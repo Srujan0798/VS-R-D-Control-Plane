@@ -1,0 +1,51 @@
+{
+  "packet_id": "MD-2026-12-02-002",
+  "source_event_id": "2026-11-29-vinay-call-001",
+  "created_at": "2026-12-02T23:45:00+05:30",
+  "priority": "UNRANKED",
+  "deadline": null,
+  "delivery_status": "accepted",
+  "target_project": "medical_dataset",
+  "classification": "ASSIGNMENT",
+  "summary": "THE MAIN UPDATE from the 29 Nov call. Scope: remove personally identifiable information (names, patient data) from the medical samples by blanking it, before any fine-tuning. The purpose is to prepare datasets for frontier-model companies. Fine-tuning has not started and was not assigned in this call, so G-TRAIN stays closed. The deliverable is de-identification.",
+  "source_evidence": [
+    "Source: the 29 Nov 2026 call with Vinay (recorded after the resolved 28 Nov disagreement; a normal working call). The transcript has no speaker labels: attributions are inferred. Event: /Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/events/2026-11-29_call_vinay_001.json. Raw: /Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/sources/Vinay_Gahlot_07976828201__20261129153435.json (read-only).",
+    "seg 016-038 (02:18-03:51): 'I'll share you one two samples', 'remove the personal identifiable information', 'making it completely blank'",
+    "seg 066-071 (07:43-08:02): fine-tuning not started; PII removal comes first; 'That's it.'",
+    "seg 072-080 (08:03-08:23): preparing datasets for frontier companies",
+    "MD-2026-12-02-001 return section 3 and section 6 (threat model and pre-activation controls)"
+  ],
+  "instructions": [
+    "FIRST: run `python3 ~/Desktop/South/scripts/skill_catalog_guard.py --block` and load the always-on list plus the matching routing rows.",
+    "Step 1, allowed now: apply the three restrictive worker controls from your MD-001 return section 6: MCP off for workers (verify `opencode mcp list` shows 0 under the Medical config), read-deny on raw audio and D2/D3 paths, and a bash allow-list for data blocks. These only reduce access; log each with its verify command.",
+    "Step 2, allowed after step 1 passes: move DRAFT W1 (QC + 16 kHz convert, local), W3 (loudnorm dry-run + TOOL_PLAN, no install) and W4 (reviewer) to ACTIVE. Rewrite W2 so its research also covers de-identification of speech data: PII span detection for Bengali and code-mixed medical speech, audio blanking (silence or tone), transcript redaction, re-identification risk, and how datasets are delivered to model labs. Text-only queries as written.",
+    "Step 3, design only: write a de-identification design: a PII taxonomy (names, phone numbers, addresses, ID numbers, dates, places, facility and doctor names, and so on), the blanking method per the call ('completely blank'), the pipeline (local ASR, PII span detection, audio blank + transcript redaction, re-identification check, QC, human review), and a synthetic-record test plan that runs before any real file.",
+    "GATE, Srujan decides: G-DL for local offline ASR/VAD/diarization models. Locating PII in audio needs speech recognition; hosted ASR stays forbidden (G-PHI closed). Prepare the exact request: candidate, licence, size, offline yes/no, install command.",
+    "GATE, Srujan decides: running de-identification on the real samples. Only after G-DL and a passing synthetic test.",
+    "Record as open (do not assume): are the 4 raw files the samples Vinay meant; data-owner authority and delivery terms; whether a transcript is part of the deliverable; target format.",
+    "Return: write /Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/05_returns/medical_dataset/MD-2026-12-02-002_return.md (aggregates and hashes only), then message vs-r-d-cp-78. First reply now: ACK accepted or blocked."
+  ],
+  "acceptance_criteria": [
+    "Step 1 controls applied, each with its verify command and output (MCP list = 0 under the Medical config).",
+    "W1, W3 and W4 PASS lines re-run and verified by the boss; W2 summary with at least 8 sources including de-identification sources.",
+    "De-identification design doc with PII taxonomy, blanking method, pipeline and synthetic test plan, marked DESIGN.",
+    "A G-DL request ready for Srujan (candidates, licences, sizes, offline yes/no).",
+    "No patient content in any log or return (state the check)."
+  ],
+  "dependencies": [
+    "MD-2026-12-02-001 completed and verified by L1 on 2026-12-02 23:25.",
+    "G-DL and the real-data run wait for Srujan.",
+    "Hack7 core adoption (Phase 4) still waits for South's gate."
+  ],
+  "excluded_scope": [
+    "No training or fine-tuning (G-TRAIN closed; not asked in the call).",
+    "No audio, transcript or excerpt to any API, hosted ASR, web service or upload (G-PHI closed).",
+    "No download or install before G-DL; no de-identification of real files before the synthetic test passes and Srujan approves.",
+    "Raw folders stay read-only.",
+    "No message to Vinay or any external party; outward notes are read by Srujan first.",
+    "Do not read, edit or copy another Vault Stack project's workspace.",
+    "Do not claim Hack7 integration or completion; your Phase 0/2 packet continues alongside."
+  ],
+  "confidence": "high",
+  "approval_required": true
+}

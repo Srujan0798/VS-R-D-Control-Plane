@@ -1,0 +1,43 @@
+{
+  "packet_id": "RR-2026-12-03-004",
+  "source_event_id": "2026-12-03-whatsapp-history-001",
+  "created_at": "2026-12-03T04:05:00+05:30",
+  "priority": "UNRANKED",
+  "deadline": "2026-12-03T16:00:00+05:30",
+  "delivery_status": "completed",
+  "target_project": "rag_rl",
+  "classification": "CLARIFICATION",
+  "summary": "Full-history context for RAG-RL (chat 8 Sep to 1 Dec, calls 13, 14, 17 and 29 Nov): the original brief, Vinay's deterministic baseline, the open asks, plus the shared rules and today's update draft.",
+  "source_evidence": [
+    "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/events/2026-12-03_whatsapp_history_001.json",
+    "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/sources/transcripts/local_whisper/Vinay_Gahlot_07976828201__20261114184726.txt (00:06-14:06, the brief)",
+    "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/sources/transcripts/local_whisper/Vinay_Gahlot_07976828201__20261113161500.txt (16:03-33:12: products, the MIT paper, demos for the Singapore FinTech Festival)",
+    "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/sources/transcripts/local_whisper/17-11-2026_07.43.txt (14:26-16:31: the checklist is fixed; Vinay is building a deterministic tool; findings go to the professor)",
+    "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/LINKS_REGISTER.csv rows 17/11 gsheet (checklist) and 17/11 gdrive-folder (new data)"
+  ],
+  "instructions": [
+    "FIRST: run the skill guard block (or read your project's SKILL_BLOCK copy) and load the matching rows.",
+    "STANDING RULES FROM VINAY (calls 13 Nov, 17 Nov, 28 Nov; chat 12 and 18 Nov). Anything meant for Vinay must be: short and plain, in Srujan's own words, 'we/our' (we are Vault Stack, not outsiders: never 'your interns', 'your 2 lakh pages'), and read line by line by Srujan before it goes. No AI-dump. Agents never message Vinay.",
+    "CONFIDENTIALITY (Vinay, 28 Nov call): Vault Stack work, data, access, GPU and results stay inside Vault Stack. Nothing from this project goes into any outside application, dataset, interview material or other workspace (e.g. Machina).",
+    "PROVIDER BUDGET (Srujan, 13 Nov call: the NVIDIA free key holds about 7-8 parallel sessions in total, shared across all three projects): South max 3, RAG-RL max 2, Medical max 2 NVIDIA sessions at once. MiniMax coding plan: limited, low volume. GLM z.ai coding plan: independent review/reasoning (M1). On a 429, rotate and log it.",
+    "TODAY'S COMMITMENT: on 2 Dec at 08:27 Srujan told Vinay 'by tomorrow evening I will update all three'. By 3 Dec 16:00 IST write UPDATE_FOR_VINAY_2026-12-03.md in your return folder: at most 6 short lines in plain words (what we did, the measured result, what is next, what we need from Vinay). It is a draft for Srujan to read; never sent by an agent.",
+    "The brief, as Vinay gave it on 14 Nov: due-diligence compliance checks (e.g. advance tax filed before the quarter date; minimum number of directors). Retrieve where the evidence sits in the filings, check it against the rule, and return the result with its full source. He wants three methods compared: the ARI method from the paper, simple RAG, and a deterministic check. Confirm your experiment registry covers all three, or say which is missing.",
+    "17 Nov: Vinay said the checklist is fixed per engagement, his team is already building a deterministic tool, and 'all the rules are in the checklist' sheet (his answer to our Section 197 question). Verify that the checklist sheet and the 17 Nov new-data Drive folder (Reliance board meetings and results, ~300-500 documents) are ingested. If not, record the gap; links are in the register. Two more issuer folders are still outstanding.",
+    "Goals stated by Vinay: financial accuracy that beats other players; a product already demonstrated to banks; share the findings with the professor (MIT) and explore a collaboration. Keep these as the frame of P2 and of the update draft.",
+    "Continue RR-002 (B1 done, R3 and P2 landed, E10 running); return when E10 is verified."
+  ],
+  "acceptance_criteria": [
+    "UPDATE_FOR_VINAY_2026-12-03.md exists: at most 6 lines, plain words, every number marked MEASURED.",
+    "A coverage line for the three methods (ARI / simple RAG / deterministic), each with a result path or GAP.",
+    "Ingestion status of the checklist sheet and the 17 Nov data folder: done with path, or GAP."
+  ],
+  "dependencies": [
+    "RR-2026-12-02-002 in progress."
+  ],
+  "excluded_scope": [
+    "No message to Vinay or the professor; drafts only.",
+    "Nothing from RAG-RL leaves Vault Stack."
+  ],
+  "confidence": "high",
+  "approval_required": false
+}

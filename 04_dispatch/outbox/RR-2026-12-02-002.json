@@ -1,0 +1,48 @@
+{
+  "packet_id": "RR-2026-12-02-002",
+  "source_event_id": "2026-11-29-vinay-call-001",
+  "created_at": "2026-12-02T23:45:00+05:30",
+  "priority": "UNRANKED",
+  "deadline": null,
+  "delivery_status": "accepted",
+  "target_project": "rag_rl",
+  "classification": "ASSIGNMENT",
+  "summary": "From the 29 Nov call: (1) test whether the intern's page-finding + answer method reproduces (B1 already does this); (2) the main objective: make the existing due-diligence engine robust enough to beat other market players on financial accuracy. Banks have shown interest; Vinay forecasts a sale in 1-2 months (a forecast, not a deadline).",
+  "source_evidence": [
+    "Source: the 29 Nov 2026 call with Vinay (recorded after the resolved 28 Nov disagreement; a normal working call). The transcript has no speaker labels: attributions are inferred. Event: /Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/events/2026-11-29_call_vinay_001.json. Raw: /Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/sources/Vinay_Gahlot_07976828201__20261129153435.json (read-only).",
+    "seg 002-016 (00:21-02:18): intern method, ~97-98% combined, benchmark = right answers to checklist questions, 'test ... reproducible or not'",
+    "seg 115-136 (11:34-12:47): product exists, banks interested, 'make that engine so robust that we beat any other player ... financial accuracy', 'just focus on ... the accuracy part'",
+    "seg 062-064: project name RAG-RL agreed",
+    "RAGRL/research_notes/peer-experiment-2026-12-02.md and STATUS.log 22:57 (B1 started)"
+  ],
+  "instructions": [
+    "FIRST: run `python3 ~/Desktop/South/scripts/skill_catalog_guard.py --block` and load the always-on list plus the matching routing rows.",
+    "Treat B1 as the call's reproduction request. Report three things side by side: the call's spoken claim (~97-98% combined, 'IBM STAIR'), the written note (96% page-finding, 54/56 right with 0 wrong, STAIR = fine-tuned Qwen 1.5B), and your measured result on the same held-out split. Verify the origin of STAIR (factchk) before any note calls it an IBM method.",
+    "Answer the call's question 'unique or random': state what in the method is known prior work and what, if anything, is new, with sources. Keep your AGENTS.md law: no ARI code and no ARI weights. If reproduction needs either, log BLOCKED and say what is missing.",
+    "Continue E10 (v9) as planned. It serves the accuracy objective directly (the Maruti and Asian Paints unseen failures).",
+    "Write a proposal (do not run it yet) for 'beat any other player on financial accuracy': the metric (wrong numbers first, then coverage and refusal rate), an unseen-company test set larger than the current one, a pre-registration rule, and a comparator slot. Comparators are named by Srujan; leave them as TBD.",
+    "Pending inputs from Vinay, through Srujan only: the intern's full written method, and the 'details' for the accuracy work (seg 133). Record them as awaited and do not ask Vinay.",
+    "Return: write /Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/05_returns/rag_rl/RR-2026-12-02-002_return.md, then message vs-r-d-cp-78. First reply now: ACK accepted or blocked."
+  ],
+  "acceptance_criteria": [
+    "B1 results note: pre-registration time before run time, the measured numbers on the held-out questions, and a reproduced / partly reproduced / not reproduced verdict with cause.",
+    "A three-way table (spoken claim, written note, our measurement) with each cell labelled MEASURED or REPORTED.",
+    "Prior-work vs novelty paragraph with sources.",
+    "E10 result recorded and verified by re-running checks, not by reading the worker log.",
+    "An accuracy-benchmark proposal with metric, test set, pre-registration rule and comparator slot, marked PROPOSAL."
+  ],
+  "dependencies": [
+    "RR-2026-12-02-001 (read-only audit) continues and is not displaced.",
+    "Awaited inputs from Vinay via Srujan: the intern's full method and the accuracy details."
+  ],
+  "excluded_scope": [
+    "No training and no weight download unless Srujan names that spend (AGENTS.md).",
+    "No demo before the trial command is in STATUS.log (AGENTS.md).",
+    "No rebuild of the existing due-diligence app or the search product.",
+    "No message to Vinay or any external party; outward notes are read by Srujan first.",
+    "Do not read, edit or copy another Vault Stack project's workspace.",
+    "Do not claim Hack7 integration or completion; your Phase 0/2 packet continues alongside."
+  ],
+  "confidence": "high",
+  "approval_required": false
+}

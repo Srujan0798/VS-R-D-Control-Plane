@@ -1,0 +1,41 @@
+{
+  "packet_id": "VV-2026-12-03-005",
+  "source_event_id": "2026-12-03-decision-ocr-pause-lift",
+  "created_at": "2026-12-03T03:55:00+05:30",
+  "target_project": "vault_vision",
+  "classification": "ASSIGNMENT",
+  "priority": "UNRANKED",
+  "summary": "OCR pause lifted. Turn Vinay ledger rows VV-L01..VV-L20 into running work alongside Hack7 Phase 1 (both continue; Phase 1 gate remains the trigger for the other projects).",
+  "source_evidence": [
+    "Srujan, 3 Dec ~03:45 IST in the L1 session: implement and integrate everything Vinay said, asked for and shared (chat + 9 calls); lift the OCR pause; keep all three projects working continuously; stop asking him for things already decided.",
+    "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/01_portfolio/VINAY_LEDGER.md"
+  ],
+  "instructions": [
+    "Skill block first.",
+    "First: for every ledger row of your project, write its status from your disk (DONE + path / IN-PROGRESS / NOT-STARTED / GAP) into LEDGER_STATUS.md in your return folder.",
+    "Base-model bake-off (VV-L15, L18, L20): candidates with an Indic tokenizer (Qwen family, PaddleOCR-VL/PP-OCRv5, Surya) plus at least one non-Chinese base (Mistral or NVIDIA, per Vinay). Licence-check each from its primary source first (Apache/MIT only for product), then score on our frozen page set (the 334-page / 21-language set and the 6,909 bench) with the same scorer. Downloads of licence-clean candidates for evaluation are allowed: keep 10 GB free on disk and log each download with its size and sha256.",
+    "Small local experiments (CPU/MPS, max 2 h each, pre-registered) are allowed. Full training waits for the Vaultstack GPU data/disk (VV-L19). That is a resource wait, not an approval wait: write the 2-3 line compute write-up for Vinay's CTO now (VV-L18).",
+    "VV-L07: if the deterministic akshara-mapping experiment (Hindi + English; Vinay's vs ours vs hybrid) has no result on disk, pre-register it and run it small. VV-L02: research cards on the two tokenizer-expansion and RL-for-Indic papers, if missing. VV-L04/L05/L06: one decision row each (adopt / trial / reject with evidence; the DocLayout-YOLO AGPL note stays).",
+    "Bodhan in product (VV-L14, Vinay's 5 Nov decision): make product/recognizers/bodhan_indic_ocr.py dev-only in Phase 1 M7, behind the dev/product checker. Move, don't delete.",
+    "Drafts for Srujan (never sent by agents): the labelling SOP package with samples and the 17 Nov video (VV-L10, L18), intern role start pages (VV-L16), and the best-model options note (VV-L15). Each in plain words.",
+    "CONTINUOUS LOOP: keep a backlog file (BACKLOG.md) built from your ledger rows. Never go idle while it has open rows. For every running worker, start a background wait (run_in_background until-loop on its done marker, with a long timeout) so its finish re-invokes you; then verify, log, and launch the next row. Respect your NVIDIA cap (South 3 / RAG-RL 2 / Medical 2); otherwise use minimax-coding-plan and zai-coding-plan (glm-5.4). Message L1 only with returns or real blockers."
+  ],
+  "acceptance_criteria": [
+    "LEDGER_STATUS.md covers VV-L01..L20.",
+    "Bake-off: a licence table plus scores on the frozen set with the run commands.",
+    "Compute write-up of 3 lines or fewer, and the drafts for Srujan, are present.",
+    "Phase 1 continues; the gate return is unchanged as the trigger."
+  ],
+  "deadline": null,
+  "dependencies": [
+    "Hack7 Phase 1 gate (South) still triggers core adoption in RAG-RL and Medical."
+  ],
+  "excluded_scope": [
+    "No message to Vinay; drafts only, for Srujan.",
+    "Nothing leaves Vault Stack (Vinay, 28 Nov).",
+    "No git push, no rm (move aside instead)."
+  ],
+  "confidence": "high",
+  "approval_required": false,
+  "delivery_status": "accepted"
+}

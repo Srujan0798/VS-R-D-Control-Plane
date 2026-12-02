@@ -1,0 +1,50 @@
+{
+  "packet_id": "MD-2026-12-02-001",
+  "source_event_id": "2026-12-02-bootstrap-001",
+  "created_at": "2026-12-02T23:10:00+05:30",
+  "priority": "UNRANKED",
+  "deadline": null,
+  "delivery_status": "completed",
+  "target_project": "medical_dataset",
+  "classification": "ASSIGNMENT",
+  "summary": "Phase 2 read-only audit and hash snapshot of the new Med Dataset harness. The board stays STAND-BY: this is not the main update that decides the data work. That update follows from the latest call, which Srujan is about to supply.",
+  "source_evidence": [
+    "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/08_prompts/FINAL_VS_RDCP_HANDOFF.md sections C, D (Phase 2, Phase 4), G",
+    "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/09_hack7_adaptation/HACK7_MASTER_SPEC.md section 7",
+    "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/09_hack7_adaptation/SOUTH_FIRST_HACK7_ROADMAP.md 'Phase 3'",
+    "Med Dataset AGENTS.md and harness/BOSS_NOW.txt ruling 1: board STAND-BY until the main update from VS R&D CP lands",
+    "L1 observation 2026-12-02 23:04 IST: not a git repository; harness set up 22:52 with board v0 STAND-BY and 4 DRAFT blocks"
+  ],
+  "instructions": [
+    "FIRST: run `python3 ~/Desktop/South/scripts/skill_catalog_guard.py --block` and load the always-on list plus the matching routing rows (global rule, boss list 2026-10-13).",
+    "Read the files in source_evidence. You are VS-MEDICAL-DATA-LEAD (Level 0). VS-RDCP (session vs-r-d-cp-78) is Level 1 and is the 'main Claude session' your AGENTS.md waits for. Your OpenCode windows are Level -1.",
+    "Keep the board STAND-BY. Do not activate DRAFT W1-W4 on this packet. The main update (scope, data steps, and whether any training is in scope) comes in a separate packet after the latest call is ingested.",
+    "Snapshot (not a git repo): sha256 manifest of every file outside the two raw audio folders, and `shasum -c harness/RAW_SHA256SUMS` for the raw audio (hash check only; do not open, play or decode audio). Write the manifest only under one new evidence folder inside the workspace. Recommend (do not run) version control for the harness files.",
+    "Inventory the harness as it exists: AGENTS.md, harness/* (BOSS_NOW, PASTES, PREP_ANALYSIS, run_window.sh, preflight.sh, boss_tick.sh, windows.conf, w1, w2, opencode), .opencode/agents. Record the provider configuration as configured, not as assumed.",
+    "Draft (do not apply) a data classification and threat model: data classes present by count and format only, where PHI can leak (worker LLM prompts, web research, logs, returns), and the gates G-PHI / G-DL as written.",
+    "Observation only: for each of M1-M7, F8, F9 and the dual layer, name the existing component that covers it, or NONE. Flag the cross-workspace dependency on ~/Desktop/South/scripts/skill_catalog_guard.py.",
+    "Return: write /Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/05_returns/medical_dataset/MD-2026-12-02-001_return.md per 05_returns/RETURN_PROTOCOL.md, holding aggregate counts and hashes only: no transcript text, no audio excerpt, no patient-identifying detail. Then message vs-r-d-cp-78. First reply now: ACK accepted or blocked, plus your planned first step."
+  ],
+  "acceptance_criteria": [
+    "RAW_SHA256SUMS check output in the return (expected 4/4 OK) and a sha256 manifest of all non-raw files.",
+    "Harness inventory table: path, purpose, observed behaviour.",
+    "Classification and threat-model draft, marked DRAFT - NOT APPLIED.",
+    "M1-M7 / F8 / F9 / dual-layer coverage table with paths or NONE.",
+    "The return holds no patient content (state the check you ran)."
+  ],
+  "dependencies": [
+    "Activating any data block waits for the call-derived main-update packet and Srujan's approval.",
+    "Phase 4 (core adoption) waits for South to pass SOUTH_HACK7_ACCEPTANCE_GATE.md."
+  ],
+  "excluded_scope": [
+    "No QC, conversion, research or reviewer block; no file under work/ created by this packet.",
+    "No audio, transcript or excerpt to any API, model, web service or upload; no worker LLM reads transcript text (G-PHI stays closed).",
+    "Raw folders 'Doctor Patient Bengali' and 'Patient Followup Bengali' are not edited, moved, renamed, decoded or copied.",
+    "No training, fine-tuning, GPU/MPS job, download, pip install, paid call or Sarvam call.",
+    "No message to Vinay or any external party.",
+    "Do not read, edit or copy another Vault Stack project's workspace.",
+    "Do not claim Hack7 integration or completion."
+  ],
+  "confidence": "high",
+  "approval_required": false
+}

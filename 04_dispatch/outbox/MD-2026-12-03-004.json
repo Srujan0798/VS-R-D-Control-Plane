@@ -1,0 +1,42 @@
+{
+  "packet_id": "MD-2026-12-03-004",
+  "source_event_id": "2026-12-03-whatsapp-history-001",
+  "created_at": "2026-12-03T04:05:00+05:30",
+  "priority": "UNRANKED",
+  "deadline": "2026-12-03T16:00:00+05:30",
+  "delivery_status": "accepted",
+  "target_project": "medical_dataset",
+  "classification": "CLARIFICATION",
+  "summary": "Details packet promised in MD-002: Vinay's 1 Dec ask ('make these audio ready for model training'; 'check what pre-processing we need for model training') plus the 29 Nov PII removal, and the downstream target he named on 29 Oct (air-gapped model deployment on CPU for healthcare).",
+  "source_evidence": [
+    "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/events/2026-12-03_whatsapp_history_001.json",
+    "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/sources/whatsapp/pasted_2026-11-30_to_12-01_new_chat.txt",
+    "chat line 670 (29 Oct): 'after finishing this ocr, will do air gapped model deployment on cpu for healthcare'",
+    "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/sources/transcripts/local_whisper/Vinay_Gahlot_07976828201__20261129153435.txt",
+    "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/LINKS_REGISTER.csv row 01/12 gdrive-folder (samples)"
+  ],
+  "instructions": [
+    "FIRST: run the skill guard block (or read your project's SKILL_BLOCK copy) and load the matching rows.",
+    "STANDING RULES FROM VINAY (calls 13 Nov, 17 Nov, 28 Nov; chat 12 and 18 Nov). Anything meant for Vinay must be: short and plain, in Srujan's own words, 'we/our' (we are Vault Stack, not outsiders: never 'your interns', 'your 2 lakh pages'), and read line by line by Srujan before it goes. No AI-dump. Agents never message Vinay.",
+    "CONFIDENTIALITY (Vinay, 28 Nov call): Vault Stack work, data, access, GPU and results stay inside Vault Stack. Nothing from this project goes into any outside application, dataset, interview material or other workspace (e.g. Machina).",
+    "PROVIDER BUDGET (Srujan, 13 Nov call: the NVIDIA free key holds about 7-8 parallel sessions in total, shared across all three projects): South max 3, RAG-RL max 2, Medical max 2 NVIDIA sessions at once. MiniMax coding plan: limited, low volume. GLM z.ai coding plan: independent review/reasoning (M1). On a 429, rotate and log it.",
+    "TODAY'S COMMITMENT: on 2 Dec at 08:27 Srujan told Vinay 'by tomorrow evening I will update all three'. By 3 Dec 16:00 IST write UPDATE_FOR_VINAY_2026-12-03.md in your return folder: at most 6 short lines in plain words (what we did, the measured result, what is next, what we need from Vinay). It is a draft for Srujan to read; never sent by an agent.",
+    "Deliverable = a training-ready, de-identified audio dataset spec plus a pipeline: (a) PII blanked in audio and transcript, per the call; (b) pre-processing for training: format and sample rate, segmentation, loudness, silence trimming, transcript and label conventions for Bengali and code-mixed medical speech, manifest, splits, QC. The target model type is not stated. The downstream use is an air-gapped CPU deployment for healthcare, so prefer CPU-friendly formats and keep the whole pipeline offline.",
+    "Check that the raw folders match Vinay's 1 Dec Drive folder: compare file names and sizes through Drive metadata only (the Google Drive connector, metadata calls). Download nothing and send no audio anywhere. Record match or mismatch.",
+    "Open questions for Srujan to put to Vinay in the update draft (plain words): target model type; dataset size beyond the samples; whether transcripts are part of the deliverable; the consent/agreement status of the recordings; the delivery format.",
+    "Gates are unchanged: G-DL (local offline ASR/VAD) and the real-data run wait for Srujan; G-PHI and G-TRAIN stay closed."
+  ],
+  "acceptance_criteria": [
+    "UPDATE_FOR_VINAY_2026-12-03.md: at most 6 lines with the open questions, no patient content.",
+    "Training-readiness pre-processing spec (DESIGN) folded into the MD-002 design.",
+    "Drive-vs-disk sample match recorded from metadata only."
+  ],
+  "dependencies": [
+    "MD-2026-12-02-002 in progress."
+  ],
+  "excluded_scope": [
+    "No audio or transcript to any provider or upload; no training."
+  ],
+  "confidence": "high",
+  "approval_required": false
+}

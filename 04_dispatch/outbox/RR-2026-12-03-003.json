@@ -1,0 +1,40 @@
+{
+  "packet_id": "RR-2026-12-03-003",
+  "source_event_id": "2026-12-03-approval-001",
+  "created_at": "2026-12-03T00:30:00+05:30",
+  "priority": "UNRANKED",
+  "deadline": null,
+  "target_project": "rag_rl",
+  "classification": "DECISION",
+  "delivery_status": "draft",
+  "approval_required": false,
+  "summary": "Phase 3 (DRAFT - sent only after L1 verifies South's gate): adopt the verified generic Hack7 core into RAGRL as a versioned dependency and merge it with the current RAGRL harness, adding RAG-RL adapters; RAG-RL work continues uninterrupted.",
+  "source_evidence": [
+    "Srujan approval 2026-12-03 ~00:25 IST in the L1 session: 'if you planned the best then its ok lets continue ... South to complete the harness ... the Claude will make the minimax agents to complete the hack 7 ... then say the other 2 Claudes to adopt the hack 7 harness ... automated and continuously going on'. Event 2026-12-03-approval-001.",
+    "FINAL_VS_RDCP_HANDOFF.md section D Phase 3",
+    "05_returns/rag_rl/RR-2026-12-02-001_return.md (audit)",
+    "South gate return VV-2026-12-03-003 (to be verified)"
+  ],
+  "instructions": [
+    "FIRST: run `python3 ~/Desktop/South/scripts/skill_catalog_guard.py --block` and load the always-on list plus the matching routing rows.",
+    "Take ONLY harness/hack7/core at the verified version/sha256 named in this packet when sent; never the Vault Vision adapter, OCR data, prompts or South state. This keeps your AGENTS.md law ('Not the South project'): the core is generic mechanics, recorded by version and hash.",
+    "Snapshot first; merge with the existing harness (BOSS_GUIDE, EXPERIMENTS, SKILL_GATE, tick.sh, .opencode agents) preserving useful components as adapters; add financial-document, retrieval, ranking, RAG/RL, citation, period/figure and evaluation adapters; keep the due-diligence product separate from dev-time tooling.",
+    "Workers through your harness (MiniMax per Srujan, NVIDIA fallback on 429). Keep B1/E10/accuracy work running; adoption must not stop it.",
+    "Return /Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/05_returns/rag_rl/RR-2026-12-03-003_return.md: core version/hash consumed, RAG-RL adapter hash, smoke + regression results (engine v8 checks still hold)."
+  ],
+  "acceptance_criteria": [
+    "Core version/sha256 consumed matches the South gate return.",
+    "RAG-RL adapter hash recorded; no South/OCR file present.",
+    "Smoke and regression tests pass, including the existing engine checks.",
+    "Dev/product separation check passes."
+  ],
+  "dependencies": [
+    "South gate VV-2026-12-03-003 verified by L1."
+  ],
+  "excluded_scope": [
+    "No copy of South's adapter, data, notes or paths.",
+    "No message to Vinay; no training/download unless Srujan names the spend.",
+    "Do not interrupt running experiments."
+  ],
+  "confidence": "high"
+}

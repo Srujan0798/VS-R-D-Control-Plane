@@ -1,0 +1,57 @@
+{
+  "packet_id": "VV-2026-12-02-001",
+  "source_event_id": "2026-12-02-bootstrap-001",
+  "created_at": "2026-12-02T23:10:00+05:30",
+  "priority": "UNRANKED",
+  "deadline": null,
+  "delivery_status": "completed",
+  "target_project": "vault_vision",
+  "classification": "ASSIGNMENT",
+  "summary": "Phase 0 for South (canonical Hack7 source): recoverable snapshot plus read-only Hack7 source audit, then a written Phase 1 upgrade plan for Srujan's approval. No modification of the existing harness.",
+  "source_evidence": [
+    "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/08_prompts/FINAL_VS_RDCP_HANDOFF.md sections C, D (Phase 0, Phase 1), H",
+    "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/09_hack7_adaptation/HACK7_MASTER_SPEC.md",
+    "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/09_hack7_adaptation/SOUTH_FIRST_HACK7_ROADMAP.md",
+    "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/09_hack7_adaptation/HACK7_SOURCE_AUDIT.md",
+    "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/09_hack7_adaptation/SOUTH_HACK7_ACCEPTANCE_GATE.md",
+    "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/09_hack7_adaptation/HACK7_30_ITEM_CATALOGUE.md",
+    "L1 observation 2026-12-02 23:04 IST: HEAD b6b17a667975507deae2ee209542b49cb1fb0bbc on main, 241 porcelain entries",
+    "User instruction 2026-12-02: South is the canonical Hack7 source and must be completed first; preserve the 30-plugin harness; integrate M1-M7, F8-F9, dual layer, A1-A7, P01-P12"
+  ],
+  "instructions": [
+    "FIRST: run `python3 ~/Desktop/South/scripts/skill_catalog_guard.py --block` and load the always-on list plus the matching routing rows (global rule, boss list 2026-10-13).",
+    "Read every file listed in source_evidence. You are VS-VAULT-VISION-LEAD (Level 0). VS-RDCP (session vs-r-d-cp-78) is Level 1. Your OpenCode windows are Level -1. That portfolio hierarchy is separate from South's internal Level 1-4 naming in AGENTS.md; keep both and say which you mean.",
+    "Snapshot: record HEAD, branch, `git status --porcelain=v1` (count + list), sha256 of every modified and untracked file, and a recoverable copy of the working tree (excluding .venv*, caches, node_modules) with its sha256 and a tested listing command. Snapshot without mutating the repo: no git commit, stash push, checkout, reset, clean, mv, rm, rename or push; no edits to tracked files. New files only under one new evidence folder you name in the return.",
+    "Audit the current harness as it exists: harness/plugins_verified.csv (the 30-plugin layer) with BOSS_NOW rulings 7-11 (6 deletes, 24 kept as S tier / Future / Confusion); harness/build (core + three host adapters, setup/rollback); W1-W5 and LV1-W1..W5 windows; ENGINE/VERDICT/MISS model; harness/kb (sources, cards, recipes, decisions, reviews); bench, scorecard, run_window.sh, boss_tick.sh, PASTES/BOSS_GUIDE; .opencode and .claude config. Fill the mandatory fields from HACK7_30_ITEM_CATALOGUE.md for every one of the 30.",
+    "Locate the Hack7 sources for M1-M7, F8-F9, dual layer, A1-A7 and P01-P12 with exact paths and observed behaviour. Root items named M1_MASTER_LEDGER, M2_COUNCIL_BUNDLE and the 'A1-A7 action items' in MEETING_2026-09-29 may NOT be Hack7 modes or agents: verify before mapping. If the seven independent agents A1-A7 are not found, record GAP; do not map W1-W5 or ENGINE/VERDICT/MISS onto A1-A7.",
+    "P01-P12 originated in ~/Desktop/RWX - Blast Radius. You may list and sha256 files there read-only to index them. Copy nothing yet. Mark RWX-only content (mission, scoring, test selection, 99.9/90-second targets, Docker/runtime limits, evaluator and submission rules) as QUARANTINE.",
+    "Write a project-local HACK7_SOURCE_AUDIT.md in South: every row of the control-plane template filled with a path + observed behaviour, or GAP. Map every existing component to KEEP / INTEGRATE / REFINE / REPLACE_WITH_APPROVAL / PROJECT_SPECIFIC / OBSOLETE_WITH_EVIDENCE.",
+    "Draft the Phase 1 plan (proposal only): exact files to preserve, integrate and modify; where the versioned generic Hack7 core lives vs the Vault Vision OCR adapter; dev-time vs product-time split; how each SOUTH_HACK7_ACCEPTANCE_GATE item will be evidenced; worker tasks with owner, scope, verification command, timeout/retry and risk.",
+    "Read-only OpenCode workers are allowed for inventory. Verify the provider first (harness/bench/BENCH_INVALID_2026-11-17.md records a MiniMax 429). Name no model in a block.",
+    "Report conflicts, do not resolve them: e.g. AGENTS.md says 'Vinay is a peer, not a boss' (2026-10-21) while the handoff says Vinay provides business/commercial direction.",
+    "Return: write /Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/05_returns/vault_vision/VV-2026-12-02-001_return.md per 05_returns/RETURN_PROTOCOL.md, then message vs-r-d-cp-78. First reply now: ACK accepted or blocked, plus your planned first step."
+  ],
+  "acceptance_criteria": [
+    "Snapshot manifest exists with HEAD, porcelain count, per-file sha256, copy path + sha256, and the listing command output.",
+    "`git status --porcelain` before vs after differs only by the new evidence folder (both outputs in the return).",
+    "HACK7_SOURCE_AUDIT.md: every row has a real path + observed behaviour, or GAP. No row is filled from inference.",
+    "30-plugin table: all 30 rows with the mandatory catalogue fields and a decision.",
+    "A1-A7: FOUND with paths and one-to-one protocol files, or GAP.",
+    "P01-P12 index: path, sha256, VERIFIED/PARTIALLY VERIFIED/UNVERIFIED/REJECTED/NOT STARTED, QUARANTINE marks.",
+    "A Phase 1 plan with file-level preserve/integrate/modify lists and the gate-evidence mapping, marked AWAITING SRUJAN APPROVAL."
+  ],
+  "dependencies": [
+    "None. This packet starts the mandatory South-first sequence.",
+    "Phase 1 implementation waits for Srujan's approval of this return."
+  ],
+  "excluded_scope": [
+    "No Phase 1 implementation and no change to the existing harness, AGENTS.md, PASTES.md, BOSS_NOW.txt or code.",
+    "Snapshot without mutating the repo: no git commit, stash push, checkout, reset, clean, mv, rm, rename or push; no edits to tracked files. New files only under one new evidence folder you name in the return.",
+    "No training, fine-tuning, GPU/MPS job, download, pip install, paid call or Sarvam call.",
+    "No message to Vinay or any external party.",
+    "Do not read, edit or copy another Vault Stack project's workspace.",
+    "Do not claim Hack7 integration or completion."
+  ],
+  "confidence": "high",
+  "approval_required": false
+}

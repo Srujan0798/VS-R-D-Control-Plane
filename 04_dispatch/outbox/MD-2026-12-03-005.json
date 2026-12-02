@@ -1,0 +1,39 @@
+{
+  "packet_id": "MD-2026-12-03-005",
+  "source_event_id": "2026-12-03-decision-ocr-pause-lift",
+  "created_at": "2026-12-03T03:55:00+05:30",
+  "target_project": "medical_dataset",
+  "classification": "ASSIGNMENT",
+  "priority": "UNRANKED",
+  "summary": "Turn ledger rows MD-L01..L03 into pipeline work that needs no new model download. G-DL, G-PHI and G-TRAIN stay CLOSED until Srujan answers G-DL explicitly.",
+  "source_evidence": [
+    "Srujan, 3 Dec ~03:45 IST in the L1 session: implement and integrate everything Vinay said, asked for and shared (chat + 9 calls); lift the OCR pause; keep all three projects working continuously; stop asking him for things already decided.",
+    "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/01_portfolio/VINAY_LEDGER.md"
+  ],
+  "instructions": [
+    "Skill block first.",
+    "First: for every ledger row of your project, write its status from your disk (DONE + path / IN-PROGRESS / NOT-STARTED / GAP) into LEDGER_STATUS.md in your return folder.",
+    "G-DL stays CLOSED. L1 asked Srujan for an explicit yes or no; do not download any model until a packet says G-DL is open.",
+    "Build now without new models: the PII taxonomy and redaction rules; transcript-side redaction plus audio blanking driven by timestamps (ffmpeg); a re-identification checklist; the training-ready manifest and splits spec; and a synthetic-record test harness (synthetic transcripts and synthetic tones only, no patient content). Prepare the exact G-DL request (candidates, licences, sizes, offline yes/no).",
+    "Shape it for MD-L01 (air-gapped CPU healthcare model): CPU-friendly formats and an offline pipeline throughout.",
+    "Keep the open questions (target model type, dataset size, transcripts in the deliverable, consent and agreement, delivery format) in the update draft for Srujan.",
+    "CONTINUOUS LOOP: keep a backlog file (BACKLOG.md) built from your ledger rows. Never go idle while it has open rows. For every running worker, start a background wait (run_in_background until-loop on its done marker, with a long timeout) so its finish re-invokes you; then verify, log, and launch the next row. Respect your NVIDIA cap (South 3 / RAG-RL 2 / Medical 2); otherwise use minimax-coding-plan and zai-coding-plan (glm-5.4). Message L1 only with returns or real blockers."
+  ],
+  "acceptance_criteria": [
+    "LEDGER_STATUS.md covers MD-L01..L03.",
+    "Redaction, blanking and manifest components pass synthetic tests, with zero PHI in logs or returns.",
+    "G-DL request ready for Srujan."
+  ],
+  "deadline": null,
+  "dependencies": [
+    "Hack7 Phase 1 gate (South) still triggers core adoption in RAG-RL and Medical."
+  ],
+  "excluded_scope": [
+    "No message to Vinay; drafts only, for Srujan.",
+    "Nothing leaves Vault Stack (Vinay, 28 Nov).",
+    "No git push, no rm (move aside instead)."
+  ],
+  "confidence": "high",
+  "approval_required": false,
+  "delivery_status": "accepted"
+}

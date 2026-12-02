@@ -1,0 +1,40 @@
+{
+  "packet_id": "MD-2026-12-03-003",
+  "source_event_id": "2026-12-03-approval-001",
+  "created_at": "2026-12-03T00:30:00+05:30",
+  "priority": "UNRANKED",
+  "deadline": null,
+  "target_project": "medical_dataset",
+  "classification": "DECISION",
+  "delivery_status": "draft",
+  "approval_required": false,
+  "summary": "Phase 4 (DRAFT - sent only after L1 verifies South's gate): adopt the verified generic Hack7 core into Med Dataset and merge it with the current harness and the privacy controls; de-identification work continues.",
+  "source_evidence": [
+    "Srujan approval 2026-12-03 ~00:25 IST in the L1 session: 'if you planned the best then its ok lets continue ... South to complete the harness ... the Claude will make the minimax agents to complete the hack 7 ... then say the other 2 Claudes to adopt the hack 7 harness ... automated and continuously going on'. Event 2026-12-03-approval-001.",
+    "FINAL_VS_RDCP_HANDOFF.md section D Phase 4",
+    "05_returns/medical_dataset/MD-2026-12-02-001_return.md",
+    "South gate return VV-2026-12-03-003 (to be verified)"
+  ],
+  "instructions": [
+    "FIRST: run `python3 ~/Desktop/South/scripts/skill_catalog_guard.py --block` and load the always-on list plus the matching routing rows.",
+    "Take ONLY harness/hack7/core at the verified version/sha256 named in this packet when sent; nothing OCR-specific. Put the harness under version control first (your MD-001 recommendation: git init with raw folders, work/, node_modules excluded; no remote).",
+    "Merge with the existing harness and the step-1 privacy controls; add privacy adapters: data classification, PII/PHI detection and de-identification, re-identification risk, data-quality gates, access controls, audit logs, approved-provider boundary. Core components must not weaken any MD-002 control (MCP off, read-deny, sandbox).",
+    "Test with synthetic records first. Workers: MiniMax per Srujan (NVIDIA fallback); no worker reads patient content.",
+    "Return /Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/05_returns/medical_dataset/MD-2026-12-03-003_return.md: core version/hash, Medical adapter hash, synthetic smoke results, proof that the privacy controls still verify."
+  ],
+  "acceptance_criteria": [
+    "Core version/sha256 consumed matches the South gate return.",
+    "Medical adapter hash recorded; MCP list = 0 and read-deny still verify after the merge.",
+    "Synthetic-record smoke tests pass.",
+    "Return holds aggregates and hashes only."
+  ],
+  "dependencies": [
+    "South gate VV-2026-12-03-003 verified by L1.",
+    "G-DL and the real-data run remain Srujan's gates."
+  ],
+  "excluded_scope": [
+    "No patient data to any provider (G-PHI closed); no training (G-TRAIN closed); no download before G-DL.",
+    "No South adapter, data or paths."
+  ],
+  "confidence": "high"
+}

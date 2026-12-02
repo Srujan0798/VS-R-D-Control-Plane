@@ -1,0 +1,44 @@
+{
+  "packet_id": "VV-2026-12-03-004",
+  "source_event_id": "2026-12-03-whatsapp-history-001",
+  "created_at": "2026-12-03T04:05:00+05:30",
+  "priority": "UNRANKED",
+  "deadline": "2026-12-03T16:00:00+05:30",
+  "delivery_status": "accepted",
+  "target_project": "vault_vision",
+  "classification": "CLARIFICATION",
+  "summary": "Full-history context for Vault Vision (chat 8 Sep to 1 Dec; calls 4, 11, 13, 28 and 29 Nov): Vinay's answers to our five 13 Nov questions, the open-model direction, the deliverables he asked for that are still not sent, and the origin of the OCR pause. Hack7 Phase 1 stays first.",
+  "source_evidence": [
+    "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/events/2026-12-03_whatsapp_history_001.json",
+    "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/sources/transcripts/local_whisper/Vinay_Gahlot_07976828201__20261113161500.txt (02:19-10:58: the five answers; 15:21 Singapore; 31:39-33:20 the OCR pause)",
+    "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/sources/transcripts/local_whisper/Vinay_Gahlot_07976828201__20261111230655.txt (Bodhan discarded; Qwen/Paddle/Surya; Indic tokenizer; 2-3 winter interns)",
+    "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/sources/transcripts/local_whisper/Vinay_Gahlot_00917976828201__20261128230507.txt 11:04-11:20 ('we have not stopped' Vault Vision)",
+    "chat lines 492-513 (VaultVision / VisionAlpha naming), 769-772 (ditch Bodhan)",
+    "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/LINKS_REGISTER.csv"
+  ],
+  "instructions": [
+    "FIRST: run the skill guard block (or read your project's SKILL_BLOCK copy) and load the matching rows.",
+    "STANDING RULES FROM VINAY (calls 13 Nov, 17 Nov, 28 Nov; chat 12 and 18 Nov). Anything meant for Vinay must be: short and plain, in Srujan's own words, 'we/our' (we are Vault Stack, not outsiders: never 'your interns', 'your 2 lakh pages'), and read line by line by Srujan before it goes. No AI-dump. Agents never message Vinay.",
+    "CONFIDENTIALITY (Vinay, 28 Nov call): Vault Stack work, data, access, GPU and results stay inside Vault Stack. Nothing from this project goes into any outside application, dataset, interview material or other workspace (e.g. Machina).",
+    "PROVIDER BUDGET (Srujan, 13 Nov call: the NVIDIA free key holds about 7-8 parallel sessions in total, shared across all three projects): South max 3, RAG-RL max 2, Medical max 2 NVIDIA sessions at once. MiniMax coding plan: limited, low volume. GLM z.ai coding plan: independent review/reasoning (M1). On a 429, rotate and log it.",
+    "TODAY'S COMMITMENT: on 2 Dec at 08:27 Srujan told Vinay 'by tomorrow evening I will update all three'. By 3 Dec 16:00 IST write UPDATE_FOR_VINAY_2026-12-03.md in your return folder: at most 6 short lines in plain words (what we did, the measured result, what is next, what we need from Vinay). It is a draft for Srujan to read; never sent by an agent.",
+    "Vinay's answers (13 Nov call) to our five questions: (1) the hackathon dataset is ours: we may test on it and publish scores; (2) the 2-lakh pages may be used; mostly PDFs; typed text can come from Wikipedia rendered in Noto; (3) clients do object to Chinese models: include at least one non-Chinese base (he named Mistral or NVIDIA) in every candidate set; (4) GPU disk is hard; he wants a 2-3 line write-up of our compute need for his CTO (his younger brother); (5) labelling: he will hire and operationalise it, and wants an SOP with samples and a short screen recording. Record these as owner answers.",
+    "Still owed to Vinay and drafted but not sent (your STATUS.log, 17 Nov: SOP, LABELLING_GUIDE, labelling demo video, samples): package them plus the compute write-up as drafts for Srujan to read.",
+    "Direction (11 Nov): build on open models with an Indic tokenizer, or add Indic tokenizers (Qwen, Paddle, Surya named); the work built on top so far is 'in the right direction', only the model changes. Product names (28 Oct): VaultVision (M1) and VisionAlpha (M2).",
+    "The OCR pause came from Vinay on 13 Nov (2-3 days during Singapore). On 28 Nov he said 'we have not stopped' Vault Vision, on 29 Nov that it continues, and on 1 Dec Srujan wrote 'I am running it'. Lifting the pause is Srujan's call (L1 recommends it); until he does, keep OCR to research and design inside the Hack7 loop. Hack7 Phase 1 (VV-003) stays first."
+  ],
+  "acceptance_criteria": [
+    "UPDATE_FOR_VINAY_2026-12-03.md: at most 6 plain lines (Hack7 progress, the answers recorded, the drafts ready for Srujan, what we need).",
+    "The five owner answers recorded in South's decision record with the call timecodes.",
+    "Drafts packaged for Srujan: SOP, labelling samples and video, compute write-up (at most 3 lines)."
+  ],
+  "dependencies": [
+    "VV-2026-12-03-003 (Phase 1) continues."
+  ],
+  "excluded_scope": [
+    "No message to Vinay; no OCR training, GPU job or download.",
+    "No Vault Vision material leaves Vault Stack."
+  ],
+  "confidence": "high",
+  "approval_required": false
+}

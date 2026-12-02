@@ -1,0 +1,26 @@
+{
+  "event_id": "2026-12-02-bootstrap-001",
+  "type": "PORTFOLIO_BOOTSTRAP",
+  "recorded_at": "2026-12-02T23:10:00+05:30",
+  "recorded_by": "VS-PORTFOLIO-ORCHESTRATOR (live alias vs-r-d-cp-78)",
+  "source": {
+    "kind": "user instruction in L1 session + control-plane scaffold",
+    "files": ["08_prompts/FINAL_VS_RDCP_HANDOFF.md", "MANIFEST.sha256 (41/41 OK at 23:04 IST)"],
+    "user_clarification": "South = Vajrastra = Vault Vision; Med Dataset and RAG-RL are their own folders on the Desktop; all three Claude sessions are open; latest call transcript follows after setup."
+  },
+  "facts": [
+    {"type": "FACT", "statement": "Vault Vision workspace = /Users/srujansai/Desktop/South; git main @ b6b17a667975507deae2ee209542b49cb1fb0bbc (2026-10-30), 241 porcelain entries at 23:04 IST.", "confidence": "high", "evidence": "git rev-parse/status run by L1"},
+    {"type": "FACT", "statement": "RAG-RL workspace = /Users/srujansai/Desktop/RAGRL; git ragrl-2026-11-17 @ 00727e6e3515d84843279976152fdf6eb2767e7a (2026-11-18), 28 porcelain entries; B1-a1 and E10-a1 started 22:57/23:00 on NVIDIA.", "confidence": "high", "evidence": "git + RAGRL/STATUS.log tail"},
+    {"type": "FACT", "statement": "Medical workspace = /Users/srujansai/Desktop/Med Dataset; not a git repo; harness created 2026-12-02 22:52; board v0 STAND-BY awaiting the VS R&D CP main update; raw audio sha256 4/4 OK per its STATUS.log.", "confidence": "high", "evidence": "Med Dataset/AGENTS.md, harness/BOSS_NOW.txt, harness/STATUS.log"},
+    {"type": "FACT", "statement": "Live sessions: south-3d, ragrl-7d, med-dataset-d4 (Level 0); vs-r-d-cp-78 (this Level 1). Registry names VS-* are not set as session names; aliases recorded in project_registry.yaml.", "confidence": "high", "evidence": "ListAgents 2026-12-02 ~23:00 IST"},
+    {"type": "FACT", "statement": "South has a 30-row plugin audit (harness/plugins_verified.csv, checked 2026-10-28) and owner lock BOSS_NOW rulings 7-11: 6 deleted (Career Ops, Caveman, Impeccable, OpenMontage, Marketing Skills, Humanizer), 24 kept as S tier / Future / Confusion.", "confidence": "high", "evidence": "South/harness/BOSS_NOW.txt rulings 7-11"}
+  ],
+  "ambiguities": [
+    {"type": "AMBIGUITY", "statement": "No location of the seven independent agents A1-A7 seen yet by L1. 'A1-A7' in South appears as meeting action items (MEETING_2026-09-29); South's agent model on disk is W1-W5, LV1-W1..W5, ENGINE/VERDICT/MISS. Routed to VV-2026-12-02-001 as a FOUND-or-GAP item.", "confidence": "medium"},
+    {"type": "AMBIGUITY", "statement": "South AGENTS.md (2026-10-21) says 'Vinay is a peer, not a boss'; the handoff says Vinay provides business/commercial direction. Not changed by L1; reported to Srujan.", "confidence": "high"},
+    {"type": "AMBIGUITY", "statement": "South's internal 'Level 1-4' naming collides with the portfolio L1/L0/L-1 naming.", "confidence": "high"}
+  ],
+  "routing": {"rag_rl": "DISPATCH", "medical_dataset": "DISPATCH", "vault_vision": "DISPATCH"},
+  "packets": ["VV-2026-12-02-001", "RR-2026-12-02-001", "MD-2026-12-02-001"],
+  "note": "All three packets are read-only Phase 0/Phase 2 work explicitly ordered by FINAL_VS_RDCP_HANDOFF.md. No upgrade runs in parallel; Phase 1 South implementation waits for Srujan's approval."
+}

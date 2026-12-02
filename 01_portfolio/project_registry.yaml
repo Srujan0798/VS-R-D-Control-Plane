@@ -1,0 +1,46 @@
+portfolio_name: Vault Stack
+control_plane: Vault Stack R&D Control Plane
+level_1_session: VS-PORTFOLIO-ORCHESTRATOR
+level_1_live_session_alias: vs-r-d-cp-78   # observed via ListAgents 2026-12-02 23:00 IST
+projects:
+  - id: rag_rl
+    name: RAG-RL
+    level_0_session: VS-RAGRL-LEAD
+    live_session_alias: ragrl-7d   # observed via ListAgents 2026-12-02 23:00 IST
+    workspace_path: "/Users/srujansai/Desktop/RAGRL"
+    scope:
+      - financial due-diligence intelligence
+      - retrieval and ranking
+      - RAG/RL experimentation and evaluation
+    harness:
+      source: "Hack7 harness in Vault Vision / South / Vajrastra"
+      status: inspect-and-adapt; do not assume structure
+  - id: medical_dataset
+    name: Medical Dataset Intelligence
+    level_0_session: VS-MEDICAL-DATA-LEAD
+    live_session_alias: med-dataset-d4   # observed via ListAgents 2026-12-02 23:00 IST
+    workspace_path: "/Users/srujansai/Desktop/Med Dataset"
+    scope:
+      - medical data preparation
+      - personally identifiable information detection and de-identification
+      - data quality and validation
+      - explicitly approved downstream dataset work
+    data_classification: sensitive-health-data
+    harness:
+      source: "Hack7 harness in Vault Vision / South / Vajrastra"
+      status: inspect-and-adapt; do not assume structure
+  - id: vault_vision
+    name: Vault Vision
+    aliases:
+      - South
+      - Vajrastra
+    level_0_session: VS-VAULT-VISION-LEAD
+    live_session_alias: south-3d   # observed via ListAgents 2026-12-02 23:00 IST
+    workspace_path: "/Users/srujansai/Desktop/South"
+    scope:
+      - Indic OCR
+      - document intelligence
+      - OCR model research and benchmarking
+    harness:
+      role: source-of-truth Hack7 harness
+      status: preserve original; do not overwrite

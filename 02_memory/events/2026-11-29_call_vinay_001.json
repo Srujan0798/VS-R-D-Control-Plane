@@ -1,0 +1,512 @@
+{
+  "event_id": "2026-11-29-vinay-call-001",
+  "source": {
+    "filename": "Vinay_Gahlot_07976828201__20261129153435.json",
+    "sha256": "5eddab6792b89bf610393ea20add635c8fdd9bad9247fb79ed38e671d7f9cc05",
+    "format": "transcribe.free JSON (title, language, duration, text, segments[start,end,text,speaker,confidence]); speaker field empty in all 149 segments",
+    "immutable_copy": "02_memory/sources/Vinay_Gahlot_07976828201__20261129153435.json"
+  },
+  "recording_date": "2026-11-29T15:34:35+05:30",
+  "speakers": [
+    "Vinay Gahlot",
+    "Srujan"
+  ],
+  "items": [
+    {
+      "type": "FACT",
+      "statement": "An intern (Madras; branch unclear) was given the professor's-paper task and tried methods: a fine-tuned encoder to find the right page for a checklist point, and a method the call calls 'by IBM called STAIR'; combined, accuracy reportedly ~97-98%.",
+      "speaker": "Vinay (inferred; transcript has no speaker labels)",
+      "confidence": "medium",
+      "evidence": {
+        "source": "Vinay_Gahlot_07976828201__20261129153435.json",
+        "pointer": "seg 002-008 (00:21-01:26)",
+        "short_quote": "when she combined that the accuracy shoot up to around 97 or 98 percent"
+      },
+      "projects": [
+        "rag_rl"
+      ],
+      "deadline": null,
+      "requires_user_approval": false
+    },
+    {
+      "type": "FACT",
+      "statement": "The benchmark for that accuracy is the right answers to the checklist questions.",
+      "speaker": "Vinay (inferred; transcript has no speaker labels)",
+      "confidence": "medium",
+      "evidence": {
+        "source": "Vinay_Gahlot_07976828201__20261129153435.json",
+        "pointer": "seg 010 (01:32)",
+        "short_quote": "benchmark is the right answers to the checklist questions"
+      },
+      "projects": [
+        "rag_rl"
+      ],
+      "deadline": null,
+      "requires_user_approval": false
+    },
+    {
+      "type": "REQUEST",
+      "statement": "Test on our end whether the intern's work is reproducible.",
+      "speaker": "Vinay (inferred; transcript has no speaker labels)",
+      "confidence": "high",
+      "evidence": {
+        "source": "Vinay_Gahlot_07976828201__20261129153435.json",
+        "pointer": "seg 012-013 (01:49-01:58)",
+        "short_quote": "maybe you test on your end like ... is reproducible or not"
+      },
+      "projects": [
+        "rag_rl"
+      ],
+      "deadline": null,
+      "requires_user_approval": false
+    },
+    {
+      "type": "OPEN_QUESTION",
+      "statement": "Is the intern's approach unique or not?",
+      "speaker": "Srujan (inferred; transcript has no speaker labels)",
+      "confidence": "medium",
+      "evidence": {
+        "source": "Vinay_Gahlot_07976828201__20261129153435.json",
+        "pointer": "seg 013 (01:58)",
+        "short_quote": "she has done something unique or not"
+      },
+      "projects": [
+        "rag_rl"
+      ],
+      "deadline": null,
+      "requires_user_approval": false
+    },
+    {
+      "type": "ASSIGNMENT",
+      "statement": "Vinay will share the intern's exact written method.",
+      "speaker": "Vinay (inferred; transcript has no speaker labels)",
+      "confidence": "high",
+      "evidence": {
+        "source": "Vinay_Gahlot_07976828201__20261129153435.json",
+        "pointer": "seg 015-016 (02:14-02:18)",
+        "short_quote": "I'll share you the exact ... all written things proper"
+      },
+      "projects": [
+        "rag_rl"
+      ],
+      "deadline": null,
+      "requires_user_approval": false
+    },
+    {
+      "type": "STATUS",
+      "statement": "Disk check 2026-12-02: a peer experiment was received and filed as RAGRL/research_notes/peer-experiment-2026-12-02.md (page finding 96%; combined 54/56 right, 0 wrong; STAIR described there as a fine-tuned Qwen 1.5B, not as an IBM method). RAGRL started B1 (reproduction) at 22:57.",
+      "speaker": "L1 (from project disk)",
+      "confidence": "high",
+      "evidence": {
+        "source": "Vinay_Gahlot_07976828201__20261129153435.json",
+        "pointer": "RAGRL/research_notes/peer-experiment-2026-12-02.md; RAGRL/STATUS.log 2026-12-02 22:57"
+      },
+      "projects": [
+        "rag_rl"
+      ],
+      "deadline": null,
+      "requires_user_approval": false
+    },
+    {
+      "type": "AMBIGUITY",
+      "statement": "Call figure ~97-98% vs the written note's 54/56 (96.4%) combined and 96% page-finding; and 'IBM STAIR' vs note's 'fine-tuned Qwen 1.5B'. Origin of STAIR unverified.",
+      "speaker": "unattributed",
+      "confidence": "high",
+      "evidence": {
+        "source": "Vinay_Gahlot_07976828201__20261129153435.json",
+        "pointer": "seg 007-008 vs peer-experiment note"
+      },
+      "projects": [
+        "rag_rl"
+      ],
+      "deadline": null,
+      "requires_user_approval": false
+    },
+    {
+      "type": "ASSIGNMENT",
+      "statement": "Vinay will share one or two samples of medical data.",
+      "speaker": "Vinay (inferred; transcript has no speaker labels)",
+      "confidence": "high",
+      "evidence": {
+        "source": "Vinay_Gahlot_07976828201__20261129153435.json",
+        "pointer": "seg 016-023 (02:18-03:22)",
+        "short_quote": "I'll share you one two samples of that data"
+      },
+      "projects": [
+        "medical_dataset"
+      ],
+      "deadline": null,
+      "requires_user_approval": false
+    },
+    {
+      "type": "REQUEST",
+      "statement": "Remove personally identifiable information (names, patient data) from the medical data, by making it completely blank.",
+      "speaker": "Vinay (inferred; transcript has no speaker labels)",
+      "confidence": "high",
+      "evidence": {
+        "source": "Vinay_Gahlot_07976828201__20261129153435.json",
+        "pointer": "seg 024-038 (03:25-03:51)",
+        "short_quote": "remove the personal identifiable information ... making it completely blank"
+      },
+      "projects": [
+        "medical_dataset"
+      ],
+      "deadline": null,
+      "requires_user_approval": false
+    },
+    {
+      "type": "FACT",
+      "statement": "Medical data request came in to Vinay's side ('we have got a request for the data'); linked to an earlier idea of fine-tuning a CPU-based model for medical data.",
+      "speaker": "Vinay (inferred; transcript has no speaker labels)",
+      "confidence": "medium",
+      "evidence": {
+        "source": "Vinay_Gahlot_07976828201__20261129153435.json",
+        "pointer": "seg 019-022 (02:42-03:16)",
+        "short_quote": "we have got a request for the data"
+      },
+      "projects": [
+        "medical_dataset"
+      ],
+      "deadline": null,
+      "requires_user_approval": false
+    },
+    {
+      "type": "STATUS",
+      "statement": "Fine-tuning has not started; before fine-tuning, PII must be removed. Asked what else to do with the data: 'That's it.'",
+      "speaker": "Vinay (inferred; transcript has no speaker labels)",
+      "confidence": "medium",
+      "evidence": {
+        "source": "Vinay_Gahlot_07976828201__20261129153435.json",
+        "pointer": "seg 066-071 (07:43-08:02)",
+        "short_quote": "before fine tuning, we just need to remove the personally identifiable information"
+      },
+      "projects": [
+        "medical_dataset"
+      ],
+      "deadline": null,
+      "requires_user_approval": false
+    },
+    {
+      "type": "FACT",
+      "statement": "Purpose: preparing datasets for frontier-model companies, likened to a company the transcript renders as 'Mercall'.",
+      "speaker": "unattributed",
+      "confidence": "medium",
+      "evidence": {
+        "source": "Vinay_Gahlot_07976828201__20261129153435.json",
+        "pointer": "seg 072-080 (08:03-08:23)",
+        "short_quote": "preparing data sets for ... frontier companies"
+      },
+      "projects": [
+        "medical_dataset"
+      ],
+      "deadline": null,
+      "requires_user_approval": false
+    },
+    {
+      "type": "HYPOTHESIS",
+      "statement": "The dataset line starts with medical; later check what other data types people process.",
+      "speaker": "unattributed",
+      "confidence": "low",
+      "evidence": {
+        "source": "Vinay_Gahlot_07976828201__20261129153435.json",
+        "pointer": "seg 081-082 (08:33-08:46)",
+        "short_quote": "it starts with medical but ... what other things people process"
+      },
+      "projects": [
+        "medical_dataset",
+        "portfolio"
+      ],
+      "deadline": null,
+      "requires_user_approval": false
+    },
+    {
+      "type": "STATUS",
+      "statement": "Disk check 2026-12-02: Med Dataset holds 4 raw audio files in 2 Bengali sets (presumed to be the shared samples; not confirmed by the call). Board STAND-BY.",
+      "speaker": "L1 (from project disk)",
+      "confidence": "medium",
+      "evidence": {
+        "source": "Vinay_Gahlot_07976828201__20261129153435.json",
+        "pointer": "Med Dataset/harness/BOSS_NOW.txt; MD-2026-12-02-001 return"
+      },
+      "projects": [
+        "medical_dataset"
+      ],
+      "deadline": null,
+      "requires_user_approval": false
+    },
+    {
+      "type": "STATUS",
+      "statement": "Third workstream is the OCR work already in progress (Vault Vision).",
+      "speaker": "Vinay (inferred; transcript has no speaker labels)",
+      "confidence": "high",
+      "evidence": {
+        "source": "Vinay_Gahlot_07976828201__20261129153435.json",
+        "pointer": "seg 039-040 (03:51-04:03)",
+        "short_quote": "third part is over that ocr part that we are already working on"
+      },
+      "projects": [
+        "vault_vision"
+      ],
+      "deadline": null,
+      "requires_user_approval": false
+    },
+    {
+      "type": "REQUEST",
+      "statement": "Watch Indian labs building Indic encoder models; a lab the transcript renders as 'Tarbam' (likely Sarvam; unverified) released many things that morning.",
+      "speaker": "Vinay (inferred; transcript has no speaker labels)",
+      "confidence": "medium",
+      "evidence": {
+        "source": "Vinay_Gahlot_07976828201__20261129153435.json",
+        "pointer": "seg 040-042 (04:03-04:37)",
+        "short_quote": "Tarbam has released many things"
+      },
+      "projects": [
+        "vault_vision"
+      ],
+      "deadline": null,
+      "requires_user_approval": false
+    },
+    {
+      "type": "STATUS",
+      "statement": "The Bodhan model was stopped because of a licence problem; free alternatives under consideration: Paddle, GLM, Qwen.",
+      "speaker": "Srujan (inferred; transcript has no speaker labels)",
+      "confidence": "medium",
+      "evidence": {
+        "source": "Vinay_Gahlot_07976828201__20261129153435.json",
+        "pointer": "seg 048-051 (05:19-05:41)",
+        "short_quote": "we have stopped that boden model because of some license problem"
+      },
+      "projects": [
+        "vault_vision"
+      ],
+      "deadline": null,
+      "requires_user_approval": false
+    },
+    {
+      "type": "REQUEST",
+      "statement": "Study how Bodhan was built on Qwen VLM (per research Vinay shared) and replicate that process, possibly with a better Qwen or other model.",
+      "speaker": "Vinay (inferred; transcript has no speaker labels)",
+      "confidence": "medium",
+      "evidence": {
+        "source": "Vinay_Gahlot_07976828201__20261129153435.json",
+        "pointer": "seg 051-061 (05:41-07:00)",
+        "short_quote": "there was a way how bodhan was built using quen vlm ... if we can replicate that"
+      },
+      "projects": [
+        "vault_vision"
+      ],
+      "deadline": null,
+      "requires_user_approval": false
+    },
+    {
+      "type": "AMBIGUITY",
+      "statement": "Licensing of replicating Bodhan's process is unresolved. One speaker voiced doubt; a statement follows that a tweaked process 'gets out of it' and 'no one will be able to check'. This is a legal question; it is not recorded as a decision.",
+      "speaker": "unattributed",
+      "confidence": "high",
+      "evidence": {
+        "source": "Vinay_Gahlot_07976828201__20261129153435.json",
+        "pointer": "seg 054-059 (06:08-06:46)",
+        "short_quote": "we can tweak and get out of it no one ... will be able to check the process"
+      },
+      "projects": [
+        "vault_vision"
+      ],
+      "deadline": null,
+      "requires_user_approval": true
+    },
+    {
+      "type": "DECISION",
+      "statement": "Project names agreed: RAG-RL for the first workstream; Medical dataset; Vault Vision.",
+      "speaker": "unattributed",
+      "confidence": "high",
+      "evidence": {
+        "source": "Vinay_Gahlot_07976828201__20261129153435.json",
+        "pointer": "seg 062-064 (07:12-07:34), 080, 086",
+        "short_quote": "let's keep it rag rl"
+      },
+      "projects": [
+        "portfolio"
+      ],
+      "deadline": null,
+      "requires_user_approval": false
+    },
+    {
+      "type": "ASSIGNMENT",
+      "statement": "Vinay will create a group for the two of them with three separate chats (RAG-RL, Vault Vision, Medical dataset).",
+      "speaker": "Vinay (inferred; transcript has no speaker labels)",
+      "confidence": "high",
+      "evidence": {
+        "source": "Vinay_Gahlot_07976828201__20261129153435.json",
+        "pointer": "seg 083-086 (08:46-09:08)",
+        "short_quote": "I will create a group just for you and me and I will create three"
+      },
+      "projects": [
+        "portfolio"
+      ],
+      "deadline": null,
+      "requires_user_approval": false
+    },
+    {
+      "type": "FACT",
+      "statement": "Vinay takes care of the commercial part; Srujan builds the three workstreams.",
+      "speaker": "Vinay (inferred; transcript has no speaker labels)",
+      "confidence": "high",
+      "evidence": {
+        "source": "Vinay_Gahlot_07976828201__20261129153435.json",
+        "pointer": "seg 092-093 (09:56-10:09)",
+        "short_quote": "that I will take care of the commercial part"
+      },
+      "projects": [
+        "portfolio"
+      ],
+      "deadline": null,
+      "requires_user_approval": false
+    },
+    {
+      "type": "STATUS",
+      "statement": "Stated target: in the next one to two months try to build something good; then it becomes Vinay's part; things to be 'formalized within us'. No terms stated.",
+      "speaker": "Vinay (inferred; transcript has no speaker labels)",
+      "confidence": "medium",
+      "evidence": {
+        "source": "Vinay_Gahlot_07976828201__20261129153435.json",
+        "pointer": "seg 093-096 (10:01-10:34)",
+        "short_quote": "in the next one two months let's take a target"
+      },
+      "projects": [
+        "portfolio"
+      ],
+      "deadline": null,
+      "requires_user_approval": true
+    },
+    {
+      "type": "FACT",
+      "statement": "RAG-RL: a product already exists and was demonstrated; some big banks showed interest.",
+      "speaker": "Vinay (inferred; transcript has no speaker labels)",
+      "confidence": "high",
+      "evidence": {
+        "source": "Vinay_Gahlot_07976828201__20261129153435.json",
+        "pointer": "seg 115-130 (11:34-12:20)",
+        "short_quote": "very big banks have shown that interest in the product"
+      },
+      "projects": [
+        "rag_rl"
+      ],
+      "deadline": null,
+      "requires_user_approval": false
+    },
+    {
+      "type": "REQUEST",
+      "statement": "Make the engine robust enough to beat any other market player on financial accuracy of results; focus on the accuracy part.",
+      "speaker": "Vinay (inferred; transcript has no speaker labels)",
+      "confidence": "high",
+      "evidence": {
+        "source": "Vinay_Gahlot_07976828201__20261129153435.json",
+        "pointer": "seg 125-132 (11:46-12:28)",
+        "short_quote": "make that engine so robust that we beat any other player ... financial accuracy"
+      },
+      "projects": [
+        "rag_rl"
+      ],
+      "deadline": null,
+      "requires_user_approval": false
+    },
+    {
+      "type": "FACT",
+      "statement": "Very high chance of selling the RAG-RL product to one or two clients in a month or two (forecast, not a deadline).",
+      "speaker": "Vinay (inferred; transcript has no speaker labels)",
+      "confidence": "medium",
+      "evidence": {
+        "source": "Vinay_Gahlot_07976828201__20261129153435.json",
+        "pointer": "seg 127-128 (12:04-12:10)",
+        "short_quote": "very high chances in a month or two"
+      },
+      "projects": [
+        "rag_rl"
+      ],
+      "deadline": null,
+      "requires_user_approval": false
+    },
+    {
+      "type": "ASSIGNMENT",
+      "statement": "Vinay will share details for the RAG-RL accuracy work.",
+      "speaker": "Vinay (inferred; transcript has no speaker labels)",
+      "confidence": "high",
+      "evidence": {
+        "source": "Vinay_Gahlot_07976828201__20261129153435.json",
+        "pointer": "seg 133 (12:36)",
+        "short_quote": "I'll share you the details"
+      },
+      "projects": [
+        "rag_rl"
+      ],
+      "deadline": null,
+      "requires_user_approval": false
+    },
+    {
+      "type": "DECISION",
+      "statement": "Work is remote from home; office attendance not required.",
+      "speaker": "Vinay (inferred; transcript has no speaker labels)",
+      "confidence": "high",
+      "evidence": {
+        "source": "Vinay_Gahlot_07976828201__20261129153435.json",
+        "pointer": "seg 141-144 (13:05-13:26)",
+        "short_quote": "not required man okay remote thing only"
+      },
+      "projects": [
+        "portfolio"
+      ],
+      "deadline": null,
+      "requires_user_approval": false
+    },
+    {
+      "type": "ASSIGNMENT",
+      "statement": "Srujan will say by the next day whether he is staying (location/arrangement).",
+      "speaker": "Srujan (inferred; transcript has no speaker labels)",
+      "confidence": "medium",
+      "evidence": {
+        "source": "Vinay_Gahlot_07976828201__20261129153435.json",
+        "pointer": "seg 141 (13:05)",
+        "short_quote": "I will say you by tomorrow"
+      },
+      "projects": [
+        "portfolio"
+      ],
+      "deadline": null,
+      "requires_user_approval": false
+    },
+    {
+      "type": "AMBIGUITY",
+      "statement": "'bhasanit thing' (seg 089) is unclear (possibly Bhashini); not routed.",
+      "speaker": "unattributed",
+      "confidence": "low",
+      "evidence": {
+        "source": "Vinay_Gahlot_07976828201__20261129153435.json",
+        "pointer": "seg 089 (09:36)",
+        "short_quote": "even like the bhasanit thing"
+      },
+      "projects": [
+        "portfolio"
+      ],
+      "deadline": null,
+      "requires_user_approval": false
+    }
+  ],
+  "routing": {
+    "rag_rl": "DISPATCH",
+    "medical_dataset": "DISPATCH",
+    "vault_vision": "DISPATCH"
+  },
+  "conflicts": [
+    "South AGENTS.md (2026-10-21) 'Vinay is a peer, not a boss' vs this call, where Vinay assigns work and owns commercial direction. Not changed; Srujan to decide.",
+    "Call's ~97-98% and 'IBM STAIR' vs written peer note's 54/56 and 'fine-tuned Qwen 1.5B'.",
+    "Bodhan licence: the call floats replicating the process to avoid the licence; South stopped Bodhan for licence reasons and South/product/bodhan_recognizer.py still exists in the product layer."
+  ],
+  "unresolved_questions": [
+    "Cross-workstream priority order: the call names three focuses; RAG-RL gets the commercial urgency (banks, 1-2 months). Is RAG-RL accuracy P0?",
+    "Medical: are the 4 audio files the samples Vinay meant; data-owner authority and delivery terms for the frontier-company dataset; is a transcript part of the deliverable?",
+    "Medical: open G-DL for local offline ASR/VAD so PII in audio can be located? (G-PHI stays closed.)",
+    "Vault Vision: where is the research Vinay shared on Bodhan built from Qwen VLM?",
+    "Has Vinay created the group with three chats?",
+    "Formalization after the 1-2 month target: no terms stated; nothing recorded beyond the statement."
+  ]
+}

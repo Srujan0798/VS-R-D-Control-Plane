@@ -1,0 +1,48 @@
+{
+  "packet_id": "VV-2026-12-02-002",
+  "source_event_id": "2026-11-29-vinay-call-001",
+  "created_at": "2026-12-02T23:45:00+05:30",
+  "priority": "UNRANKED",
+  "deadline": null,
+  "delivery_status": "completed",
+  "target_project": "vault_vision",
+  "classification": "RESEARCH_DIRECTION",
+  "summary": "From the 29 Nov call: the OCR work continues. Bodhan was stopped over its licence; free candidates are Paddle, GLM and Qwen. Vinay asks for a study of how Bodhan was built on Qwen VLM, to replicate the process, and for a watch on Indic encoder releases by Indian labs (the transcript's 'Tarbam', likely Sarvam). This is research only; the licence question goes to Srujan.",
+  "source_evidence": [
+    "Source: the 29 Nov 2026 call with Vinay (recorded after the resolved 28 Nov disagreement; a normal working call). The transcript has no speaker labels: attributions are inferred. Event: /Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/events/2026-11-29_call_vinay_001.json. Raw: /Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/sources/Vinay_Gahlot_07976828201__20261129153435.json (read-only).",
+    "seg 039-042 (03:51-04:37): OCR continues; Indian labs building Indic encoders; 'Tarbam has released many things'",
+    "seg 048-061 (05:19-07:00): Bodhan stopped over licence; Paddle/GLM/Qwen; 'how bodhan was built using quen vlm ... replicate that'",
+    "seg 054-059 (06:08-06:46): licence doubt, then 'we can tweak and get out of it ... no one will be able to check the process' (recorded as AMBIGUITY, not a decision)",
+    "South/strategy after removing bodhan.docx; South/product/bodhan_recognizer.py (observed by L1)"
+  ],
+  "instructions": [
+    "FIRST: run `python3 ~/Desktop/South/scripts/skill_catalog_guard.py --block` and load the always-on list plus the matching routing rows.",
+    "Order: VV-2026-12-02-001 (Phase 0) stays first. This packet does not displace it. Proposal: this research could serve as the bounded M3 end-to-end demonstration for the Hack7 gate (source, hypothesis, experiment, measurement, decision). Say yes or no in your Phase 1 plan.",
+    "Licence first: write a licence analysis from primary sources (Bodhan's model card and licence, its paper or report, the Qwen-VL licence). L1 does not accept 'tweak the process and no one can check' as a basis. Any replication decision needs this analysis and Srujan's approval. Use no Bodhan weights, data, code or outputs.",
+    "Flag in your Phase 0 audit whether South/product/bodhan_recognizer.py (product layer) is still active, and its licence status. Change nothing.",
+    "Locate the research Vinay shared on Bodhan built from Qwen VLM in South's records (kb, docs, sources). If absent, record GAP; L1 will ask Srujan.",
+    "Landscape: Indic OCR/encoder releases by Indian labs as of today (verify which lab 'Tarbam' was), plus a candidate table for PaddleOCR, GLM-OCR and Qwen-VL variants: licence, size, Indic script coverage, local CPU/MPS feasibility, primary source. Reuse existing harness/kb cards first. Read the web only; no Sarvam API call.",
+    "Return: write /Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/05_returns/vault_vision/VV-2026-12-02-002_return.md, then message vs-r-d-cp-78. First reply now: ACK accepted or blocked."
+  ],
+  "acceptance_criteria": [
+    "Licence analysis with primary-source links and a clear list of what is and is not permitted, marked FOR SRUJAN.",
+    "Bodhan-on-Qwen research: FOUND with path, or GAP.",
+    "Candidate table, each row with a primary source and a PRIMARY/SECONDARY label.",
+    "A replication hypothesis and minimal experiment design, marked NOT RUN, gated on the licence decision.",
+    "Bodhan product-layer status recorded."
+  ],
+  "dependencies": [
+    "VV-2026-12-02-001 Phase 0 first.",
+    "Any replication, training or download waits for the licence analysis and Srujan's approval."
+  ],
+  "excluded_scope": [
+    "No training, fine-tuning, GPU job, model download or Sarvam call.",
+    "No use of Bodhan weights, data, code or outputs.",
+    "No new public score (South Level 4 stays closed).",
+    "No message to Vinay or any external party; outward notes are read by Srujan first.",
+    "Do not read, edit or copy another Vault Stack project's workspace.",
+    "Do not claim Hack7 integration or completion; your Phase 0/2 packet continues alongside."
+  ],
+  "confidence": "medium",
+  "approval_required": true
+}

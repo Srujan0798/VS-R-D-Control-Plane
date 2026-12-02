@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vault-stack.local/schemas/normalized-call-event.schema.json",
+  "title": "Normalized Call Event",
+  "type": "object",
+  "required": ["event_id", "source", "recording_date", "items", "routing"],
+  "properties": {
+    "event_id": {"type": "string"},
+    "source": {
+      "type": "object",
+      "required": ["filename", "sha256", "format"],
+      "properties": {
+        "filename": {"type": "string"},
+        "sha256": {"type": "string"},
+        "format": {"type": "string"},
+        "immutable_copy": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "recording_date": {"type": "string", "format": "date-time"},
+    "speakers": {"type": "array", "items": {"type": "string"}},
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type", "statement", "speaker", "confidence", "evidence"],
+        "properties": {
+          "type": {"enum": ["FACT", "DECISION", "REQUEST", "ASSIGNMENT", "STATUS", "HYPOTHESIS", "INFERENCE", "AMBIGUITY", "OPEN_QUESTION"]},
+          "statement": {"type": "string"},
+          "speaker": {"type": "string"},
+          "confidence": {"enum": ["high", "medium", "low"]},
+          "evidence": {
+            "type": "object",
+            "required": ["source", "pointer"],
+            "properties": {
+              "source": {"type": "string"},
+              "pointer": {"type": "string"},
+              "short_quote": {"type": "string"}
+            },
+            "additionalProperties": false
+          },
+          "projects": {"type": "array", "items": {"enum": ["rag_rl", "medical_dataset", "vault_vision", "portfolio"]}},
+          "deadline": {"type": ["string", "null"]},
+          "requires_user_approval": {"type": "boolean", "default": false}
+        },
+        "additionalProperties": false
+      }
+    },
+    "routing": {
+      "type": "object",
+      "required": ["rag_rl", "medical_dataset", "vault_vision"],
+      "properties": {
+        "rag_rl": {"enum": ["DISPATCH", "NO_CHANGE", "UNROUTED"]},
+        "medical_dataset": {"enum": ["DISPATCH", "NO_CHANGE", "UNROUTED"]},
+        "vault_vision": {"enum": ["DISPATCH", "NO_CHANGE", "UNROUTED"]}
+      },
+      "additionalProperties": false
+    },
+    "conflicts": {"type": "array", "items": {"type": "string"}},
+    "unresolved_questions": {"type": "array", "items": {"type": "string"}}
+  },
+  "additionalProperties": false
+}

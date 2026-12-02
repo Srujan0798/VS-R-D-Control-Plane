@@ -1,0 +1,49 @@
+{
+  "packet_id": "RR-2026-12-02-001",
+  "source_event_id": "2026-12-02-bootstrap-001",
+  "created_at": "2026-12-02T23:10:00+05:30",
+  "priority": "UNRANKED",
+  "deadline": null,
+  "delivery_status": "completed",
+  "target_project": "rag_rl",
+  "classification": "ASSIGNMENT",
+  "summary": "Phase 2 read-only audit of RAGRL's current harness and a non-mutating snapshot, while South completes Hack7 first. Do not interrupt the B1/E10 runs already in flight.",
+  "source_evidence": [
+    "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/08_prompts/FINAL_VS_RDCP_HANDOFF.md sections C, D (Phase 2, Phase 3)",
+    "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/09_hack7_adaptation/HACK7_MASTER_SPEC.md sections 1, 2, 7, 8",
+    "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/09_hack7_adaptation/SOUTH_FIRST_HACK7_ROADMAP.md 'Phase 2'",
+    "L1 observation 2026-12-02 23:04 IST: HEAD 00727e6e3515d84843279976152fdf6eb2767e7a on ragrl-2026-11-17, 28 porcelain entries; STATUS.log shows B1-a1 started 22:57 and E10-a1 started 23:00",
+    "User instruction 2026-12-02: RAG-RL must preserve and audit its existing harness, and adopt the verified core only after South passes its gate"
+  ],
+  "instructions": [
+    "FIRST: run `python3 ~/Desktop/South/scripts/skill_catalog_guard.py --block` and load the always-on list plus the matching routing rows (global rule, boss list 2026-10-13).",
+    "Read the files in source_evidence. You are VS-RAGRL-LEAD (Level 0). VS-RDCP (session vs-r-d-cp-78) is Level 1. Your OpenCode windows are Level -1.",
+    "Let B1 and E10 finish. The audit must not touch their paths or the engine snapshot. If any step needs a quiet repo, defer that step and say so.",
+    "Snapshot: HEAD, branch, porcelain list with the timestamp (the count will move while B1/E10 write), sha256 of modified and untracked files, and a recoverable copy with its sha256. Snapshot without mutating the repo: no git commit, stash push, checkout, reset, clean, mv, rm, rename or push; no edits to tracked files. New files only under one new evidence folder you name in the return.",
+    "Inventory the current harness as it exists: harness/ (AUDIT_2026-11-17, BOSS_GUIDE, EXPERIMENTS, SKILLS, SKILL_GATE, WORKFLOW, tick.sh), .opencode/agents, opencode.json, scripts/, engine/, experiment/ registry and pre-registrations, reports/, and the provider state (NVIDIA answering, MiniMax server error on 2 Dec per STATUS.log). List private/ by name and size only.",
+    "Observation only: for each of M1-M7, F8, F9 and the dual layer, name the existing RAGRL component that already covers it, partly covers it, or nothing. Name the product-time system (the due-diligence engine) vs development-time tooling. Name what must survive any later core adoption.",
+    "Flag where later adoption of a shared generic core may conflict with AGENTS.md ('Not the South project': no South state, client, note or path here). Propose how a versioned generic core could enter without breaking that law. Propose only; do not decide.",
+    "Return: write /Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/05_returns/rag_rl/RR-2026-12-02-001_return.md per 05_returns/RETURN_PROTOCOL.md, then message vs-r-d-cp-78. First reply now: ACK accepted or blocked, plus your planned first step."
+  ],
+  "acceptance_criteria": [
+    "Snapshot manifest with HEAD, timestamped porcelain list, per-file sha256, copy path + sha256.",
+    "Tracked files unchanged by the audit (porcelain before/after in the return, with B1/E10 outputs identified separately).",
+    "Harness inventory table: path, purpose, observed behaviour, keep/adapter/product-time/dev-time mark.",
+    "M1-M7 / F8 / F9 / dual-layer coverage table with paths or NONE.",
+    "A list of conflicts and risks for Phase 3 adoption, marked as proposals."
+  ],
+  "dependencies": [
+    "Phase 3 (core adoption) waits for South (VV-2026-12-02-001 then Phase 1) to pass SOUTH_HACK7_ACCEPTANCE_GATE.md and for Srujan's approval."
+  ],
+  "excluded_scope": [
+    "No Hack7 integration, no fork of South's design, no South file copied, no change to the current harness.",
+    "Snapshot without mutating the repo: no git commit, stash push, checkout, reset, clean, mv, rm, rename or push; no edits to tracked files. New files only under one new evidence folder you name in the return.",
+    "Do not stop, restart or alter B1 or E10.",
+    "No training, fine-tuning, GPU/MPS job, download, pip install, paid call or Sarvam call.",
+    "No message to Vinay or any external party.",
+    "Do not read, edit or copy another Vault Stack project's workspace.",
+    "Do not claim Hack7 integration or completion."
+  ],
+  "confidence": "high",
+  "approval_required": false
+}

@@ -1,0 +1,38 @@
+{
+  "packet_id": "VV-2026-12-03-006",
+  "source_event_id": "2026-12-03-decision-all-gates-yes",
+  "created_at": "2026-12-03T04:00:00+05:30",
+  "target_project": "vault_vision",
+  "classification": "ASSIGNMENT",
+  "priority": "UNRANKED",
+  "summary": "Harness evolution: put into the reusable Hack7 core everything that today lives only in L1 packets and project habits, so every future project inherits it, and add a measured self-improvement loop.",
+  "source_evidence": [
+    "Srujan 3 Dec: make the harness continuously self-improving and inherited by future projects, not session-bound; aim far above the current level.",
+    "L1 packets VV/RR/MD-003..005 (rules that exist only in packets today)",
+    "RAG-RL audit C1-C6; Medical MD-001 threat model (MCP inheritance)"
+  ],
+  "instructions": [
+    "Skill block first.",
+    "Promote into harness/hack7/core as code + config + tests (not prose): (1) a provider router with per-key budgets (the shared NVIDIA cap), 429/hang detection, rotation and logging; (2) a worker supervisor: self-wake waits, timeouts, retry, fresh session, STOP, hung-worker kill by own pid; (3) a ledger→backlog→status loop: owner asks become rows, rows become blocks, blocks become verified PASS lines, then the next row (never idle with open rows); (4) a two-key verifier: a different model/provider re-runs each PASS command (M1); (5) an owner-voice draft gate: anything for an external person is a draft in plain words, read by the owner; agents never send; (6) a confidentiality and data-boundary policy (no MCP for data workers, read-deny, sandbox, no off-project reuse); (7) an F8 event log + decision record schema; (8) an M6 task DAG only where it beats a list.",
+    "Add M5 measurement of the harness itself: a fixed task suite (10-20 bounded tasks from our real work) run on each core version, reporting pass^k, time, tokens/cost and human interventions. Every core change must beat or match the last version on it before it is tagged. This is how 'better' is measured instead of felt.",
+    "Add an M3/M4 intake for external harness ideas: keep a research register of leading open agent harnesses and coding agents (e.g. Hermes-style agents, OpenHands, Aider, Codex CLI, Grok CLI, Kimi's multi-agent mode, Amp). One card per idea, a hypothesis, a trial on the task suite, then adopt or reject with numbers. Nothing is adopted on hype.",
+    "Keep VV-003 (gate) and VV-005 running; this work goes into the same loop and the same gate evidence."
+  ],
+  "acceptance_criteria": [
+    "Each of items (1)-(8) exists in core with a test that runs.",
+    "The harness task suite exists, with a baseline run recorded for core v0 (pass^k, time, cost).",
+    "The external-ideas register exists with at least 5 cards and a trial plan.",
+    "The gate return lists these as core components with hashes."
+  ],
+  "deadline": null,
+  "dependencies": [
+    "VV-2026-12-03-003 Phase 1 in progress."
+  ],
+  "excluded_scope": [
+    "No secrets in the core; no project data in the core.",
+    "Nothing leaves Vault Stack."
+  ],
+  "confidence": "high",
+  "approval_required": false,
+  "delivery_status": "notified"
+}

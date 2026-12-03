@@ -1,36 +1,14 @@
 [0m
-> build · MiniMax-M3.1-Flash
+> build · glm-5.4
 [0m
-I'll start by reading the protocol file and then the transcripts.
 [0m→ [0mRead PROTOCOL_EXTRACTION.md
 [0m
-[0m$ [0mls -la && ls -la inputs/transcripts/ && ls -la raw/ 2>/dev/null || echo "no raw dir"
-total 48
-drwxr-xr-x@ 10 srujansai  staff   320 Dec  3 13:12 .
-drwxr-xr-x@  8 srujansai  staff   256 Dec  3 11:09 ..
--rw-r--r--@  1 srujansai  staff  5397 Dec  3 11:09 PROTOCOL_EXTRACTION.md
-drwxr-xr-x@ 11 srujansai  staff   352 Dec  3 11:09 inputs
--rwxr-xr-x@  1 srujansai  staff   759 Dec  3 13:12 lane.sh
-drwxr-xr-x@ 12 srujansai  staff   384 Dec  3 13:12 logs
--rw-r--r--@  1 srujansai  staff  1061 Dec  3 13:12 qcheck.py
-drwxr-xr-x@  5 srujansai  staff   160 Dec  3 13:12 raw
--rwxr-xr-x@  1 srujansai  staff   718 Dec  3 11:09 run_k.sh
--rw-r--r--@  1 srujansai  staff  1396 Dec  3 13:12 tasks.txt
-total 256
-drwxr-xr-x@ 14 srujansai  staff    448 Dec  3 11:08 .
-drwxr-xr-x@ 11 srujansai  staff    352 Dec  3 11:09 ..
--r--r--r--@  1 srujansai  staff   3402 Dec  3 11:08 17-11-2026_07.26.txt
--r--r--r--@  1 srujansai  staff  10104 Dec  3 11:08 17-11-2026_07.43.txt
--r--r--r--@  1 srujansai  staff   1248 Dec  3 11:08 Vinay_Gahlot_00917976828201__20261104210731.txt
--r--r--r--@  1 srujansai  staff   3684 Dec  3 11:08 Vinay_Gahlot_00917976828201__20261104220816.txt
--r--r--r--@  1 srujansai  staff   9944 Dec  3 11:08 Vinay_Gahlot_00917976828201__20261128230507.txt
--r--r--r--@  1 srujansai  staff   4597 Dec  3 11:08 Vinay_Gahlot_07976828201__20261111230655.txt
--r--r--r--@  1 srujansai  staff  34142 Dec  3 11:08 Vinay_Gahlot_07976828201__20261113161500.txt
--r--r--r--@  1 srujansai  staff  10031 Dec  3 11:08 Vinay_Gahlot_07976828201__20261114184726.txt
--r--r--r--@  1 srujansai  staff  11772 Dec  3 11:08 Vinay_Gahlot_07976828201__20261129153435.txt
--rw-r--r--@  1 srujansai  staff   2484 Dec  3 11:08 provided_17-11-2026_07.26.transcribe-free.txt
--rw-r--r--@  1 srujansai  staff   7797 Dec  3 11:08 provided_17-11-2026_07.43.transcribe-free.txt
--rw-r--r--@  1 srujansai  staff   9565 Dec  3 11:08 provided_2026-11-29_1534.transcribe-free.txt
+[0m$ [0mwc -l -c inputs/transcripts/Vinay_Gahlot_00917976828201__20261104210731.txt inputs/transcripts/Vinay_Gahlot_00917976828201__20261104220816.txt inputs/transcripts/Vinay_Gahlot_07976828201__20261111230655.txt inputs/transcripts/Vinay_Gahlot_07976828201__20261113161500.txt; ls -la raw/ 2>/dev/null
+15    1248 inputs/transcripts/Vinay_Gahlot_00917976828201__20261104210731.txt
+      68    3684 inputs/transcripts/Vinay_Gahlot_00917976828201__20261104220816.txt
+      65    4597 inputs/transcripts/Vinay_Gahlot_07976828201__20261111230655.txt
+     506   34142 inputs/transcripts/Vinay_Gahlot_07976828201__20261113161500.txt
+     654   43671 total
 total 224
 drwxr-xr-x@  5 srujansai  staff     160 Dec  3 13:12 .
 drwxr-xr-x@ 10 srujansai  staff     320 Dec  3 13:12 ..
@@ -38,69 +16,7 @@ drwxr-xr-x@ 10 srujansai  staff     320 Dec  3 13:12 ..
 -rw-r--r--@  1 srujansai  staff    3901 Dec  3 11:21 K8_digest.md
 -rw-r--r--@  1 srujansai  staff       1 Dec  3 13:12 QUOTE_CHECK.txt
 [0m
-[0m$ [0mhead -c 2000 raw/K8.jsonl; echo; echo "---- tasks.txt ----"; cat tasks.txt; echo "---- qcheck ----"; cat qcheck.py; echo "---- lane ----"; cat lane.sh
-{"id": "K8-001", "type": "fact", "date": "2026-09-30", "speaker": "Srujan", "project": "VV", "text": "As of 30 Sep 2026 the team had measured the Indic OCR problem honestly but had built nothing that beats competitors; research wave 1 was done, no model trained, no public benchmark score.", "quote": "We have measured the problem honestly; we have not yet built anything that beats", "source": "AksharDrishti — Plan v2 vs the current PPT plan.pdf.txt", "locator": "para 14 (Where we stand today)", "status": "superseded", "supersedes": "", "confidence": "high"}
-{"id": "K8-002", "type": "fact", "date": "2026-09-30", "speaker": "Srujan", "project": "VV", "text": "On the benchmark the market quotes, Sarvam led at 87.39, Bodhan followed at 84.94 and the open engine surya scored 69.96.", "quote": "On the benchmark the market quotes, Sarvam leads at 87.39 and Bodhan follows at 84.94;", "source": "AksharDrishti — Plan v2 vs the current PPT plan.pdf.txt", "locator": "para 92 (The market today)", "status": "open", "supersedes": "", "confidence": "high"}
-{"id": "K8-003", "type": "fact", "date": "2026-09-30", "speaker": "Srujan", "project": "VV", "text": "The Sarvam Indic OCR Bench is Apache-2.0 and freely downloadable, so the team can produce its own comparable number instead of estimating Sarvam's 87.39.", "quote": "benchmark is Apache-2.0 and freely downloadable, which means we can produce our own", "source": "AksharDrishti — Plan v2 vs the current PPT plan.pdf.txt", "locator": "para 108 (Sarvam Vision 2.1 blog, opened 2026-09-30)", "status": "open", "supersedes": "", "confidence": "high"}
-{"id": "K8-004", "type": "fact", "date": "2026-09-30", "speaker": "Srujan", "project": "VV", "text": "Sarvam built the benchmark, checked its ground truth twice with human language experts and ran every competitor itself, so its lead is measured on home ground.", "quote": "Sarvam built this benchmark, checked its ground truth twice with human language", "source": "AksharDrishti — Plan 
----- tasks.txt ----
-K1|inputs/wa_K1.txt (WhatsApp lines 1-350)
-K2|inputs/wa_K2.txt (WhatsApp lines 351-700)
-K3|inputs/wa_K3.txt (WhatsApp lines 701-1049) and inputs/pasted_chat_redacted.txt
-K4|inputs/transcripts/Vinay_Gahlot_00917976828201__20261104210731.txt, inputs/transcripts/Vinay_Gahlot_00917976828201__20261104220816.txt, inputs/transcripts/Vinay_Gahlot_07976828201__20261111230655.txt, inputs/transcripts/Vinay_Gahlot_07976828201__20261113161500.txt
-K5|inputs/transcripts/Vinay_Gahlot_07976828201__20261114184726.txt, inputs/transcripts/17-11-2026_07.26.txt, inputs/transcripts/17-11-2026_07.43.txt, inputs/transcripts/provided_17-11-2026_07.26.transcribe-free.txt, inputs/transcripts/provided_17-11-2026_07.43.transcribe-free.txt, inputs/transcripts/Vinay_Gahlot_00917976828201__20261128230507.txt
-K6|inputs/transcripts/Vinay_Gahlot_07976828201__20261129153435.txt, inputs/transcripts/provided_2026-11-29_1534.transcribe-free.txt, inputs/docs/vinay_2026-11-04_slides.txt (deck Vinay shared 4 Nov), inputs/docs/vinay_2026-11-13_dianetc_ari.txt (ARI article Vinay shared 13 Nov)
-K7|inputs/docs/VINAY_DIRECTION_2026-11-12.txt, inputs/docs/REPLY_TO_VINAY_2026-11-13.md, inputs/docs/checklist-update-for-vinay.md, 'inputs/docs/RAGRL - Detailed report for Vinay - 2026-11-18.txt', 'inputs/docs/RAGRL - Short note for Vinay - 2026-11-18.txt', 'inputs/docs/RAGRL - Findings note for the professor - 2026-11-18.txt'
----- qcheck ----
-import json,sys,glob,os,re,unicodedata
-def norm(s): s=unicodedata.normalize('NFKC',s); s=re.sub(r'[‘’]',"'",s); s=re.sub(r'[“”]','"',s); return re.sub(r'\s+',' ',s).strip().lower()
-cache={}
-def text_of(src):
-    if src in cache: return cache[src]
-    cands=[p for p in glob.glob('inputs/**/*',recursive=True) if os.path.isfile(p) and (os.path.basename(p)==os.path.basename(src) or src in p)]
-    t=' '.join(open(p,encoding='utf-8',errors='ignore').read() for p in cands)
-    t=re.sub(r'(?m)^\d{4}\t','',t); cache[src]=norm(t); return cache[src]
-ok=bad=0; drops=[]
-for f in sys.argv[1:]:
-    for i,l in enumerate(open(f,encoding='utf-8')):
-        try: o=json.loads(l)
-        except Exception: drops.append(f'{f}:{i+1} BADJSON'); bad+=1; continue
-        q=norm(o.get('quote','')); 
-        if len(q)>=15 and q in text_of(o.get('source','')): ok+=1
-        else: bad+=1; drops.append(f"{o.get('id')} | {o.get('source','')[:40]} | {o.get('quote','')[:60]}")
-print(f'quote OK {ok} / {ok+bad}')
-open('raw/QUOTE_CHECK.txt','a').write('\n'.join(drops)+'\n')
----- lane ----
-#!/bin/bash
-# lane.sh "<model1,model2,...>" W1 W2 ...  -- runs workers one at a time; retries with backoff and model fallback until raw/W.jsonl is non-empty
-K="/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge"; cd "$K"
-IFS=',' read -ra MODELS <<< "$1"; shift
-for W in "$@"; do
-  FILES=$(grep "^$W|" tasks.txt | cut -d'|' -f2-)
-  for attempt in 1 2 3 4 5 6; do
-    [ -s raw/$W.jsonl ] && break
-    M=${MODELS[$(( (attempt-1) % ${#MODELS[@]} ))]}
-    echo "$(date '+%F %T') $W attempt $attempt model $M" >> logs/LANES.txt
-    ./run_k.sh "$W" "$M" "$FILES"
-    [ -s raw/$W.jsonl ] || /bin/sleep $((attempt*90))
-  done
-  echo "$(date '+%F %T') $W FINAL lines=$(wc -l < raw/$W.jsonl 2>/dev/null || echo 0)" >> logs/LANES.txt
-done
-[0m
 [0m→ [0mRead inputs/transcripts/Vinay_Gahlot_00917976828201__20261104210731.txt
 [0m→ [0mRead inputs/transcripts/Vinay_Gahlot_00917976828201__20261104220816.txt
 [0m→ [0mRead inputs/transcripts/Vinay_Gahlot_07976828201__20261111230655.txt
-[0m→ [0mRead inputs/transcripts/Vinay_Gahlot_07976828201__20261113161500.txt[90m [limit=120][0m
-[0m→ [0mRead inputs/transcripts/Vinay_Gahlot_07976828201__20261113161500.txt[90m [offset=121, limit=130][0m
-[0m→ [0mRead inputs/transcripts/Vinay_Gahlot_07976828201__20261113161500.txt[90m [limit=130, offset=251][0m
-[0m→ [0mRead inputs/transcripts/Vinay_Gahlot_07976828201__20261113161500.txt[90m [limit=130, offset=381][0m
-I've read all four transcripts fully. Now I'll generate the objects with a script that self-validates every quote against its source.
-[91m[1mError: [0mFailed query: insert into "part" ("id", "message_id", "session_id", "time_created", "time_updated", "data") values (?, ?, ?, ?, ?, ?) on conflict ("part"."id") do update set "time_updated" = ?, "data" = ?
-params: prt_23ae027cd001W1bo6IJQHoMAg2,msg_23adb3d4c001VXWMJ3QqA1wHC4,ses_dc52560f5ffetz6a2TwkeM0abH,1796284098509,1796284098510,{"snapshot":"287f700248d7a45e63574e27d646be68b14090a9","type":"step-start"},1796284098510,{"snapshot":"287f700248d7a45e63574e27d646be68b14090a9","type":"step-start"}
-[91m[1mError: [0m{
-  "name": "UnknownError",
-  "data": {
-    "message": "Unexpected server error. Check server logs for details.",
-    "ref": "err_34174819"
-  }
-}
+[0m→ [0mRead inputs/transcripts/Vinay_Gahlot_07976828201__20261113161500.txt

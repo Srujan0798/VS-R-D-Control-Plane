@@ -80,6 +80,9 @@ Version 1, 3 Dec 2026 13:40 IST. Read this first in every L1 session; it is my w
 - Open the 5 restricted Drive items in the account Vinay shared them to: the 9 Sep slides, the 1 Oct, 15 Oct and 12 Nov docs, and the 16 Oct file.
 - Read and send the Vinay update this evening.
 
+- South VV-L27: 2 remaining test fixes need (a) the missing level2/training_assets/v3 folder and (b) where the Laya ECE 0.3250 number came from. Also L09 (methodology doc) and L13 (slide-rule deck) need files that are not on this Mac.
+- DECIDE: whether free hosted models (OpenCode Zen *-free, OpenRouter :free) may read Vinay/Vault Stack material (they may log or train on it; Vinay's 28 Nov rule is that nothing leaves Vault Stack). Until Srujan decides, South uses them only for generic code and public research; L1's own extraction lanes are on them (flagged to Srujan 15:16).
+
 **Open portfolio items, raised but not blocking**
 - The offer-letter status.
 - A weekly 30-minute sync with Vinay.

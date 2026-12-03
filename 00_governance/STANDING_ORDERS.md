@@ -22,7 +22,7 @@ Version 1, 3 Dec 2026 13:40 IST. Read this first in every L1 session; it is my w
    - Every L0 arms its own self-wake.
    - Every worker chain retries with backoff and model fallback, so one 429 never ends a chain. *(2 Dec; 3 Dec 03:45: "don't stop"; 3 Dec 11:00: "don't hang or don't lag")*
 2. **Claude only plans, writes protocols, checks and monitors. OpenCode workers do the labour.** This applies to L1 and every L0. Claude's own reads stay small: tails, greps, hashes. *(3 Dec 11:00. The Claude sessions have stopped 3 times on the usage limit.)*
-3. **Providers:**
+3. **Providers** (on 3 Dec 15:15 the coding plans were capped and NVIDIA was timing out; free fallbacks that worked: opencode deepseek-v4.1-flash-free, mimo-v2.6-flash-free, hy4-flash-free, openrouter nemotron-3-ultra:free; never for patient data):
    - MiniMax coding plan (limited).
    - NVIDIA free models, about 7–8 parallel in total, split South 3 / RAG-RL 2 / Medical 2.
    - GLM z.ai coding plan (`glm-5.4`) for reasoning and review.

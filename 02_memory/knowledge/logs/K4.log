@@ -95,3 +95,12 @@ done
 [0m→ [0mRead inputs/transcripts/Vinay_Gahlot_07976828201__20261113161500.txt[90m [limit=130, offset=251][0m
 [0m→ [0mRead inputs/transcripts/Vinay_Gahlot_07976828201__20261113161500.txt[90m [limit=130, offset=381][0m
 I've read all four transcripts fully. Now I'll generate the objects with a script that self-validates every quote against its source.
+[91m[1mError: [0mFailed query: insert into "part" ("id", "message_id", "session_id", "time_created", "time_updated", "data") values (?, ?, ?, ?, ?, ?) on conflict ("part"."id") do update set "time_updated" = ?, "data" = ?
+params: prt_23ae027cd001W1bo6IJQHoMAg2,msg_23adb3d4c001VXWMJ3QqA1wHC4,ses_dc52560f5ffetz6a2TwkeM0abH,1796284098509,1796284098510,{"snapshot":"287f700248d7a45e63574e27d646be68b14090a9","type":"step-start"},1796284098510,{"snapshot":"287f700248d7a45e63574e27d646be68b14090a9","type":"step-start"}
+[91m[1mError: [0m{
+  "name": "UnknownError",
+  "data": {
+    "message": "Unexpected server error. Check server logs for details.",
+    "ref": "err_34174819"
+  }
+}

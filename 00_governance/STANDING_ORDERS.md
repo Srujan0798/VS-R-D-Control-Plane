@@ -111,3 +111,11 @@ Version 1, 3 Dec 2026 13:40 IST. Read this first in every L1 session; it is my w
 - **Local whisper.** The Google Drive connector, which sees his Gmail account only. Chrome, whose signed-in accounts are all denied Vinay's restricted items.
 - **Cross-session messaging** to the L0 leads.
 - **The run_in_background self-wake and the session cron** (job f62515fd, every 2 hours at :17).
+
+## H. Added 3 Dec ~13:50 (Srujan)
+12. **The control plane does not store project files.** Files Vinay shared (Drive downloads, WhatsApp media) go into the relevant project folder (South / RAGRL / Med Dataset), in an `_inbox_from_L1/` folder with a note to that lead. The control plane keeps hashes and an index only.
+13. **The Downloads round-trip.** Srujan downloads Vinay's links into ~/Downloads. L1 hash-compares each file against the project folders:
+    - If an identical copy already exists in a project, move the Downloads copy to Trash. Srujan approved this; use Trash, not rm.
+    - If it is new, move it into the relevant project's `_inbox_from_L1/` and tell that lead.
+14. **A new WhatsApp export from his phone, with media, is coming to ~/Downloads.** It replaces the laptop export, which lacked media. Process the new messages from Vinay and every attachment.
+15. **Calls are the richest source.** Each call becomes a JSON file of actionable findings, add-ons, checks, friction and relationship signals (Protocol C, `02_memory/knowledge/calls/`). Learn from them how Vinay works: he is not technical and does not want automated result dumps.

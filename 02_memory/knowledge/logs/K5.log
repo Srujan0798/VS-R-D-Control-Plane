@@ -1,17 +1,21 @@
 [0m
 > build · MiniMax-M3.1-Flash
 [0m
-I'll start by reading the protocol file and understanding the task.
-[0m$ [0mls -la && echo "---" && ls -la inputs/transcripts/ 2>/dev/null
-total 24
-drwxr-xr-x@  7 srujansai  staff   224 Dec  3 11:09 .
-drwxr-xr-x@  8 srujansai  staff   256 Dec  3 11:09 ..
+I'll start by reading the protocol file and the inputs.
+[0m→ [0mRead PROTOCOL_EXTRACTION.md
+[0m
+[0m$ [0mls -la "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge/" && ls -la "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge/inputs/transcripts/" && ls -la "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge/raw/" 2>/dev/null || echo "no raw dir"
+total 48
+drwxr-xr-x@ 10 srujansai  staff   320 Dec  3 13:12 .
+drwxr-xr-x@  9 srujansai  staff   288 Dec  3 13:15 ..
 -rw-r--r--@  1 srujansai  staff  5397 Dec  3 11:09 PROTOCOL_EXTRACTION.md
 drwxr-xr-x@ 11 srujansai  staff   352 Dec  3 11:09 inputs
-drwxr-xr-x@ 10 srujansai  staff   320 Dec  3 11:10 logs
-drwxr-xr-x@  2 srujansai  staff    64 Dec  3 11:09 raw
--rwxr-xr-x@  1 srujansai  staff   718 Dec  3 11:09 run_k.sh
----
+-rwxr-xr-x@  1 srujansai  staff   759 Dec  3 13:12 lane.sh
+drwxr-xr-x@ 12 srujansai  staff   384 Dec  3 13:12 logs
+-rw-r--r--@  1 srujansai  staff  1061 Dec  3 13:12 qcheck.py
+drwxr-xr-x@  8 srujansai  staff   256 Dec  3 13:39 raw
+-rwxr-xr-x@  1 srujansai  staff  1019 Dec  3 13:24 run_k.sh
+-rw-r--r--@  1 srujansai  staff  1396 Dec  3 13:12 tasks.txt
 total 256
 drwxr-xr-x@ 14 srujansai  staff    448 Dec  3 11:08 .
 drwxr-xr-x@ 11 srujansai  staff    352 Dec  3 11:09 ..
@@ -27,83 +31,93 @@ drwxr-xr-x@ 11 srujansai  staff    352 Dec  3 11:09 ..
 -rw-r--r--@  1 srujansai  staff   2484 Dec  3 11:08 provided_17-11-2026_07.26.transcribe-free.txt
 -rw-r--r--@  1 srujansai  staff   7797 Dec  3 11:08 provided_17-11-2026_07.43.transcribe-free.txt
 -rw-r--r--@  1 srujansai  staff   9565 Dec  3 11:08 provided_2026-11-29_1534.transcribe-free.txt
+total 496
+drwxr-xr-x@  8 srujansai  staff     256 Dec  3 13:39 .
+drwxr-xr-x@ 10 srujansai  staff     320 Dec  3 13:12 ..
+-rw-r--r--@  1 srujansai  staff   47507 Dec  3 13:41 K1.jsonl
+-rw-r--r--@  1 srujansai  staff   85038 Dec  3 13:38 K4.jsonl
+-rw-r--r--@  1 srujansai  staff    4007 Dec  3 13:40 K4_digest.md
+-rw-r--r--@  1 srujansai  staff  103389 Dec  3 11:21 K8.jsonl
+-rw-r--r--@  1 srujansai  staff    3901 Dec  3 11:21 K8_digest.md
+-rw-r--r--@  1 srujansai  staff       2 Dec  3 13:39 QUOTE_CHECK.txt
 [0m
-[0m→ [0mRead PROTOCOL_EXTRACTION.md
-[0m→ [0mRead run_k.sh
-[0m
-[0m# [0mTodos
-[•] Read all 6 assigned transcript files fully
-[ ] Extract objects from Vinay_Gahlot_07976828201__20261114184726.txt
-[ ] Extract objects from 17-11-2026_07.26.txt + provided_17-11-2026_07.26.transcribe-free.txt
-[ ] Extract objects from 17-11-2026_07.43.txt + provided_17-11-2026_07.43.transcribe-free.txt
-[ ] Extract objects from Vinay_Gahlot_00917976828201__20261128230507.txt
-[ ] Write raw/K5.jsonl and raw/K5_digest.md
-[ ] Verify all quotes grep-able in sources; print DONE K5 objects=<n>
-[0m
-[0m→ [0mRead inputs/transcripts/Vinay_Gahlot_07976828201__20261114184726.txt
 [0m→ [0mRead inputs/transcripts/17-11-2026_07.26.txt
-[0m→ [0mRead inputs/transcripts/provided_17-11-2026_07.26.transcribe-free.txt
+[0m→ [0mRead inputs/transcripts/Vinay_Gahlot_07976828201__20261114184726.txt
 [0m→ [0mRead inputs/transcripts/17-11-2026_07.43.txt
-[0m→ [0mRead inputs/transcripts/provided_17-11-2026_07.43.transcribe-free.txt
+[0m→ [0mRead inputs/transcripts/provided_17-11-2026_07.26.transcribe-free.txt
 [0m
-[0m$ [0mfold -s -w 190 "inputs/transcripts/provided_17-11-2026_07.26.transcribe-free.txt" | sed -n '1,200p'
-You've mentioned now the model ranking the candidates approach No, it is a without RL Okay, but without RL, what's the approach? Like rag there is a different approach then what's the 
-approach here? I'm not clear So you have mentioned the model ranking the candidates what exactly it's happening here in this approach like it is doing on a normally what normally like the 
-rag rag thing retrieving so rag you are already doing about simple rag bm25 you are already doing then how it's different there you have mentioned another rag method simple rag bm25 only 
-then the model ranking the candidate the model plus the learning step okay okay okay it is the model ranking thing like from the paper there is a model ranking concept something without rl 
-okay okay that one what a thing to be is that hello hello when I yeah I'm listening there so I just wanted to understand like what exactly it is okay like this is a without learning like 
-the rag method which he mentioned in that paper that one I am saying so yeah but without learning what it's doing like it is just doing the model ranking the candidates so can you explain 
-it in very simplistic term model ranking the candidates so give me an So if you see, like it is the previous step, like you are able to see that ranks no, 0.7, 0.2, so what we have done is 
-we have used this Gwen model, so I think that is also a bit different, so I am not having that Kimi, it needs more space to use it, so I am. man also give me in very simplistic terms and 
-don't write it via ai write in your in your terms okay with your hand okay okay okay like what this is happening in that step okay yeah and like why it's like if it's without training it's 
-so good as compared to the normal rack and why after training like it's steep is coming down so steep so like learn from a fundamental way like what's exactly happening why it was not able 
-to catch those results but overall it's good man like if without training also it's giving better accuracy it's good like not a small difference like it's 13-14% difference. There's a big 
-difference. Yeah. So, yeah, with AI, like, I still prefer, like, understand, like, running the agents and all is really good. But understanding should be also there, man. Yeah. So, have 
-your own understanding, at least have a mental model, exactly is happening where it's what's going what's coming out and all okay yeah cool man so yeah have a check it check on it and just 
-text me regarding it cool bye bye take care
+[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge/inputs/transcripts" && fold -s -w 160 provided_17-11-2026_07.26.transcribe-free.txt
+You've mentioned now the model ranking the candidates approach No, it is a without RL Okay, but without RL, what's the approach? Like rag there is a different 
+approach then what's the approach here? I'm not clear So you have mentioned the model ranking the candidates what exactly it's happening here in this approach 
+like it is doing on a normally what normally like the rag rag thing retrieving so rag you are already doing about simple rag bm25 you are already doing then 
+how it's different there you have mentioned another rag method simple rag bm25 only then the model ranking the candidate the model plus the learning step okay 
+okay okay it is the model ranking thing like from the paper there is a model ranking concept something without rl okay okay that one what a thing to be is that 
+hello hello when I yeah I'm listening there so I just wanted to understand like what exactly it is okay like this is a without learning like the rag method 
+which he mentioned in that paper that one I am saying so yeah but without learning what it's doing like it is just doing the model ranking the candidates so 
+can you explain it in very simplistic term model ranking the candidates so give me an So if you see, like it is the previous step, like you are able to see 
+that ranks no, 0.7, 0.2, so what we have done is we have used this Gwen model, so I think that is also a bit different, so I am not having that Kimi, it needs 
+more space to use it, so I am. man also give me in very simplistic terms and don't write it via ai write in your in your terms okay with your hand okay okay 
+okay like what this is happening in that step okay yeah and like why it's like if it's without training it's so good as compared to the normal rack and why 
+after training like it's steep is coming down so steep so like learn from a fundamental way like what's exactly happening why it was not able to catch those 
+results but overall it's good man like if without training also it's giving better accuracy it's good like not a small difference like it's 13-14% difference. 
+There's a big difference. Yeah. So, yeah, with AI, like, I still prefer, like, understand, like, running the agents and all is really good. But understanding 
+should be also there, man. Yeah. So, have your own understanding, at least have a mental model, exactly is happening where it's what's going what's coming out 
+and all okay yeah cool man so yeah have a check it check on it and just text me regarding it cool bye bye take care
 [0m
-[0m$ [0mfold -s -w 190 "inputs/transcripts/provided_17-11-2026_07.43.transcribe-free.txt" | sed -n '1,200p'
-Hello, I saw the message. So essentially you are saying that what we are doing is like giving the whole data set and asking the model to rank it. But doesn't it a very timely process, like 
-it is a time consuming process. Based on if it makes a shift in such a way it will be good like dividing it. Okay, maybe like can we have some like the index rules from it and the model can 
-rank the page number from the index like the table of contents we have or is it like it is happening from that or like each page we are like the model is reading all of the content of that 
-and then ranking that each page is like it will be like calling like you can see that order of the result now you can see five calls per round three rounds like 15 models call per question 
-in such way so but the issue is let's say if we have 10 000 documents okay so how like how much time it would took now 10 000 documents would be too high okay so what's the processing time 
-it's taking to rank each pages for that okay I will see that how much it like but I need these from you like these folders I need more folders from you so reliance data there are lot of big 
-big folders also okay say if you send those we can see I'm training on them and also I'll just share it and also if you can answer those three questions in the latest docs what are the 
-three questions man like uh two more folders in the same shape from issues two more folders in the shape same shape what it means here like I'm reading it like we need like how like what 
-you have sent me in such way I need um more data from you I mean those folders folders no I'll just share you right now I just check it like the conversation and you can can you read those 
-last two questions can you just point out to them I'll just look read and reward okay okay so what do you sleep like so you made an all-nighter and like what's have you woken up early 
-what's this no no I I so to to entirely reset I have slept at six o'clock and woke up at three okay woke up in three morning three okay so I'm so shocked Because I'm in Singapore, so I'm 
-like, how come you are in two different time zones? Okay, see, essentially you are working in Singapore time zone only. Ah, yes, it will be three, four hours earlier, okay. Yeah, three 
-hours. Okay, I pointed, see once, can you see the docks? Just a second. If you go to last, you can see the last 3 questions, just answer me of that sir. If more folders are in the same 
-shape, what's the key? Like if you see some are having keys, that's what I'm saying. What kind of key? One second. Keys, if you see, you sent me those docs, no? okay so is it a doc key or 
-no not doc key like a can I say that you have sent me one uh wait I'll open that what you have sent you are having the csv files no it's csv files no in the downloads what you have sent me 
-hello I'm just sharing all the documents like if you also see from these diligence like finding the page like it is not the main thing here like it's about knowing which year and figure all 
-these figures belongs to which citation like this will be the most thing we should be finding no instead of pages yeah I think having that timeline of things is very important and also 
-about these checklists you're saying these binding the figures out to the period that name names it like I am just sharing you a checklist right okay and also we can check those with the 
-previous filing no and say nothing so these are like the standard checklist okay you can also see I got three findings from what you asked I don't know okay I will see those ones also see 
-these checklists and for those three questions okay I will mention those here you can read them it is I have just added one few dogs here okay I'll open it in same list maybe I I'm adding a 
-folder new in the same the due diligence folder which I mentioned let me check if these are the folders like the more the documents more will be good for you So I have also added a new set 
-of datasets in that and the dataset name so if you go to this folder that is shared to you now if you go to new in that I've created a folder on new if you go there which you have sent me 
-sheets now first is sheet sheet is the checklist where have you sent the docs your docs you you already have that sample data now okay okay the previous one so you have sent it directly in 
-mail you know you haven't sent it in chat yeah I also put it to put the link on chat okay okay okay yes I'm seeing board meetings financial results and company updates yeah there are around 
-like 300 documents maybe around 500 Yes, I got a Reliance Industries and Financial Results and Company Updates, okay? Yeah. Okay, this I got. Okay, and you see you asked about key and like 
-from the key there are three follow-ups for you to understand and these are the last three questions I need. Okay. So like but I didn't get like fully what is key? keys like it's not 
-actually keys like the scanning filing thing like for reference that's all like that is the main thing that's why like for scanning every time it will send such type of key to remember 
-those things cool man also sorted you for the next set of experiments okay and those last two questions what other the threshold question whose rules sit in the question rather than for 
-example is cab we want the rule from you so they all the rules are in the checklist okay in which checklist checklist this one the checklist which I share to you now okay the sheets okay 
-okay yes okay the engine not the description it runs on our machine takes a folder and a checklist and 20 rows with a figure page period next place is episode so uh like in our case in most 
-of the cases like for due diligence the problem we are trying to solve the checklist is always fixed okay yeah they need to check this this this this is this kind of thing yeah one way to 
-do is like look for we know like for which point what all documents we need to check okay yeah no need to go for all the documents and just ask for model to even do not ask like this map 
-the document deterministically and provide answers from that only this can be done this like before most of the due diligence you see this is the scenario in check you can in that 
-direction. So this is how we are already building one tool. Yeah but I wanted to have like a independent point of view like without having this deterministic thing, how close we can come 
-and this method I think was good too. What you did now. So let's check on those part. Let's see what they are like my professor has built let's share the findings to the professor and let's 
-see if we can crack out some collaboration with mit or some headline with mit okay yeah man don't worry like if if you are working really good you sky's the limit and I can open up lot big 
-doors for you you're not not even thought of yeah let's experiment on this then we'll share these findings with the professor and let's see where it is okay like you have said about these 
-thresholds and also the folders and what about this engine thing so what is the engine not a description and what the engine means what do you mean by engine here like here like it is the 
-something like you can see engine is the script what we run here like a like a folder with the affiliate so that is the thing so what so it's like the thing already mentioned no you know we 
-need like the professor has used the kimi model so for using kimi model we need more storage and ssd no man kimi is so large it is so large it is so large how he has used it I think he 
-might use a paid subscription or he might have a cluster of gpu with him cool it's fine but I will check like even with the small models we can mention the professor that we we tried with 
-quen not kimmy but and we can share Cool man, take care if I have any doubts, I will mention in the chat.
+[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge/inputs/transcripts" && fold -s -w 160 provided_17-11-2026_07.43.transcribe-free.txt
+Hello, I saw the message. So essentially you are saying that what we are doing is like giving the whole data set and asking the model to rank it. But doesn't 
+it a very timely process, like it is a time consuming process. Based on if it makes a shift in such a way it will be good like dividing it. Okay, maybe like 
+can we have some like the index rules from it and the model can rank the page number from the index like the table of contents we have or is it like it is 
+happening from that or like each page we are like the model is reading all of the content of that and then ranking that each page is like it will be like 
+calling like you can see that order of the result now you can see five calls per round three rounds like 15 models call per question in such way so but the 
+issue is let's say if we have 10 000 documents okay so how like how much time it would took now 10 000 documents would be too high okay so what's the 
+processing time it's taking to rank each pages for that okay I will see that how much it like but I need these from you like these folders I need more folders 
+from you so reliance data there are lot of big big folders also okay say if you send those we can see I'm training on them and also I'll just share it and also 
+if you can answer those three questions in the latest docs what are the three questions man like uh two more folders in the same shape from issues two more 
+folders in the shape same shape what it means here like I'm reading it like we need like how like what you have sent me in such way I need um more data from 
+you I mean those folders folders no I'll just share you right now I just check it like the conversation and you can can you read those last two questions can 
+you just point out to them I'll just look read and reward okay okay so what do you sleep like so you made an all-nighter and like what's have you woken up 
+early what's this no no I I so to to entirely reset I have slept at six o'clock and woke up at three okay woke up in three morning three okay so I'm so shocked 
+Because I'm in Singapore, so I'm like, how come you are in two different time zones? Okay, see, essentially you are working in Singapore time zone only. Ah, 
+yes, it will be three, four hours earlier, okay. Yeah, three hours. Okay, I pointed, see once, can you see the docks? Just a second. If you go to last, you can 
+see the last 3 questions, just answer me of that sir. If more folders are in the same shape, what's the key? Like if you see some are having keys, that's what 
+I'm saying. What kind of key? One second. Keys, if you see, you sent me those docs, no? okay so is it a doc key or no not doc key like a can I say that you 
+have sent me one uh wait I'll open that what you have sent you are having the csv files no it's csv files no in the downloads what you have sent me hello I'm 
+just sharing all the documents like if you also see from these diligence like finding the page like it is not the main thing here like it's about knowing which 
+year and figure all these figures belongs to which citation like this will be the most thing we should be finding no instead of pages yeah I think having that 
+timeline of things is very important and also about these checklists you're saying these binding the figures out to the period that name names it like I am 
+just sharing you a checklist right okay and also we can check those with the previous filing no and say nothing so these are like the standard checklist okay 
+you can also see I got three findings from what you asked I don't know okay I will see those ones also see these checklists and for those three questions okay 
+I will mention those here you can read them it is I have just added one few dogs here okay I'll open it in same list maybe I I'm adding a folder new in the 
+same the due diligence folder which I mentioned let me check if these are the folders like the more the documents more will be good for you So I have also 
+added a new set of datasets in that and the dataset name so if you go to this folder that is shared to you now if you go to new in that I've created a folder 
+on new if you go there which you have sent me sheets now first is sheet sheet is the checklist where have you sent the docs your docs you you already have that 
+sample data now okay okay the previous one so you have sent it directly in mail you know you haven't sent it in chat yeah I also put it to put the link on chat 
+okay okay okay yes I'm seeing board meetings financial results and company updates yeah there are around like 300 documents maybe around 500 Yes, I got a 
+Reliance Industries and Financial Results and Company Updates, okay? Yeah. Okay, this I got. Okay, and you see you asked about key and like from the key there 
+are three follow-ups for you to understand and these are the last three questions I need. Okay. So like but I didn't get like fully what is key? keys like it's 
+not actually keys like the scanning filing thing like for reference that's all like that is the main thing that's why like for scanning every time it will send 
+such type of key to remember those things cool man also sorted you for the next set of experiments okay and those last two questions what other the threshold 
+question whose rules sit in the question rather than for example is cab we want the rule from you so they all the rules are in the checklist okay in which 
+checklist checklist this one the checklist which I share to you now okay the sheets okay okay yes okay the engine not the description it runs on our machine 
+takes a folder and a checklist and 20 rows with a figure page period next place is episode so uh like in our case in most of the cases like for due diligence 
+the problem we are trying to solve the checklist is always fixed okay yeah they need to check this this this this is this kind of thing yeah one way to do is 
+like look for we know like for which point what all documents we need to check okay yeah no need to go for all the documents and just ask for model to even do 
+not ask like this map the document deterministically and provide answers from that only this can be done this like before most of the due diligence you see 
+this is the scenario in check you can in that direction. So this is how we are already building one tool. Yeah but I wanted to have like a independent point of 
+view like without having this deterministic thing, how close we can come and this method I think was good too. What you did now. So let's check on those part. 
+Let's see what they are like my professor has built let's share the findings to the professor and let's see if we can crack out some collaboration with mit or 
+some headline with mit okay yeah man don't worry like if if you are working really good you sky's the limit and I can open up lot big doors for you you're not 
+not even thought of yeah let's experiment on this then we'll share these findings with the professor and let's see where it is okay like you have said about 
+these thresholds and also the folders and what about this engine thing so what is the engine not a description and what the engine means what do you mean by 
+engine here like here like it is the something like you can see engine is the script what we run here like a like a folder with the affiliate so that is the 
+thing so what so it's like the thing already mentioned no you know we need like the professor has used the kimi model so for using kimi model we need more 
+storage and ssd no man kimi is so large it is so large it is so large how he has used it I think he might use a paid subscription or he might have a cluster of 
+gpu with him cool it's fine but I will check like even with the small models we can mention the professor that we we tried with quen not kimmy but and we can 
+share Cool man, take care if I have any doubts, I will mention in the chat.
 [0m
 [0m→ [0mRead inputs/transcripts/Vinay_Gahlot_00917976828201__20261128230507.txt
+[0m→ [0mRead raw/K4_digest.md
+[0m→ [0mRead qcheck.py
+[0m→ [0mRead tasks.txt
+Protocol read. Now writing objects in chunks.

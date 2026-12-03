@@ -1,5 +1,103 @@
 [0m
-> build · glm-5.4
+> build · MiniMax-M3.1-Flash
 [0m
+I'll start by reading the protocol file and the input file.
 [0m→ [0mRead PROTOCOL_EXTRACTION.md
 [0m→ [0mRead inputs/wa_K1.txt
+[0m
+[0m$ [0mpython3 -c "
+p='inputs/wa_K1.txt'
+lines=open(p,encoding='utf-8').read().split('\n')
+for i in (55,56,83,84,1,2,12,116,133):
+    print(i+1, repr(lines[i][:140]))
+"
+56 "0056\t[16/09/26, 6:45:39\u202fPM] no need: And also i haven't got that offer letter from those formalities from ur side as per these iitgn guideli"
+57 '0057\t[16/09/26, 6:46:48\u202fPM] no need: And i am not willing to just do this and stop if there is a chance n opportunities to collaborate into '
+84 '0084\t[25/09/26, 9:26:40\u202fPM] no need: vinay i haven’t got he invite man \u200e<This message was edited>'
+85 '0085\t[25/09/26, 9:42:16\u202fPM] Vinay Gahlot: https://consensus.app/'
+2 '0002\t[08/09/26, 11:00:37\u202fAM] no need: \u200eVinay Gahlot is a contact.'
+3 '0003\t[08/09/26, 11:00:34\u202fAM] Vinay Gahlot: Hi Srujan'
+13 '0013\t[08/09/26, 11:16:28\u202fAM] Vinay Gahlot: Cool..will share the invite'
+117 '0117\t[30/09/26, 3:49:28\u202fPM] [REDACTED: line removed by L1, credential-like content]'
+134 '0134\t\u200e[30/09/26, 6:59:46\u202fPM] no need: Which_OCR_methods_report_the_lowest_character_erro.pdf • \u200e9 pages \u200edocument omitted'
+[0m
+[0m$ [0mmkdir -p raw && python3 -c "
+import re
+p='inputs/wa_K1.txt'
+s=open(p,encoding='utf-8').read()
+from collections import Counter
+c=Counter(ch for ch in s if ord(ch)>127)
+for ch,n in sorted(c.items(), key=lambda x:-x[1]):
+    print(repr(ch), hex(ord(ch)), n)
+"
+'\u202f' 0x202f 232
+'\u200e' 0x200e 35
+'—' 0x2014 8
+'→' 0x2192 6
+'•' 0x2022 6
+'–' 0x2013 3
+'’' 0x2019 2
+'👍' 0x1f44d 1
+'…' 0x2026 1
+[0m
+Now I'll append the objects in chunks of ~15 via heredocs.
+[0m$ [0mcat >> raw/K1.jsonl <<'EOJ'
+{"id":"K1-001","type":"commitment","date":"2026-09-08","speaker":"Vinay","project":"PF","text":"Vinay said the offer letter was being worked on with his team and might be released in the next few days.","quote":"for the offer letter, I am working with team, It might be released in next few days","source":"wa_K1.txt","locator":"0007","status":"open","supersedes":"","confidence":"high"}
+{"id":"K1-002","type":"request","date":"2026-09-08","speaker":"Vinay","project":"PF","text":"Vinay asked Srujan to say when they could connect on Wednesday.","quote":"Let me know when we can connect on wednesday","source":"wa_K1.txt","locator":"0008","status":"done","supersedes":"","confidence":"high"}
+{"id":"K1-003","type":"commitment","date":"2026-09-08","speaker":"Vinay","project":"PF","text":"Vinay committed to share resources so Srujan could be onboarded quickly.","quote":"I will share resources to onboard you quickly","source":"wa_K1.txt","locator":"0009","status":"open","supersedes":"","confidence":"high"}
+{"id":"K1-004","type":"fact","date":"2026-09-08","speaker":"Vinay","project":"PF","text":"Vinay said the work must adhere to IIT G guidelines.","quote":"need to adhere to IIT G guidelines","source":"wa_K1.txt","locator":"0011","status":"open","supersedes":"","confidence":"high"}
+{"id":"K1-005","type":"fact","date":"2026-09-08","speaker":"Srujan","project":"PF","text":"Srujan replied that Wednesday works, either 4pm-5pm or after 6pm.","quote":"Wednesday works — 4pm–5pm or after 6 pm","source":"wa_K1.txt","locator":"0012","status":"done","supersedes":"","confidence":"high"}
+{"id":"K1-006","type":"commitment","date":"2026-09-08","speaker":"Vinay","project":"PF","text":"Vinay said he would share the meeting invite.","quote":"Cool..will share the invite","source":"wa_K1.txt","locator":"0013","status":"done","supersedes":"","confidence":"high"}
+{"id":"K1-007","type":"request","date":"2026-09-09","speaker":"Srujan","project":"VV","text":"Srujan asked Vinay for updates because he was ready to start work.","quote":"Vinay what are the updates I am ready to start","source":"wa_K1.txt","locator":"0015","status":"done","supersedes":"","confidence":"high"}
+{"id":"K1-008","type":"resource","date":"2026-09-09","speaker":"Vinay","project":"VV","text":"Vinay shared the overall strategy document with Srujan and asked him to go through it.","quote":"I am sharing the strategy with you","source":"wa_K1.txt","locator":"0017","status":"done","supersedes":"","confidence":"high"}
+{"id":"K1-009","type":"relation","date":"2026-09-09","speaker":"Vinay","project":"VV","text":"Aryan from IIT B is also on the Vault Stack team working on the same project.","quote":"Aryan from iit b is also working on it from our team","source":"wa_K1.txt","locator":"0020","status":"open","supersedes":"","confidence":"high"}
+{"id":"K1-010","type":"commitment","date":"2026-09-09","speaker":"Vinay","project":"VV","text":"Vinay said a team call would happen within the next one to two days.","quote":"We will have a team call in next 1-2 days","source":"wa_K1.txt","locator":"0021","status":"done","supersedes":"","confidence":"high"}
+{"id":"K1-011","type":"decision","date":"2026-09-09","speaker":"Vinay","project":"VV","text":"Vinay decided the first focus is how to label the dataset Vault Stack already holds.","quote":"first focus on how to label the dataset we already have","source":"wa_K1.txt","locator":"0023","status":"open","supersedes":"","confidence":"high"}
+{"id":"K1-012","type":"commitment","date":"2026-09-09","speaker":"Srujan","project":"VV","text":"Srujan committed to work on labelling the existing dataset.","quote":"Ok i will","source":"wa_K1.txt","locator":"0024","status":"open","supersedes":"","confidence":"medium"}
+{"id":"K1-013","type":"commitment","date":"2026-09-09","speaker":"Vinay","project":"VV","text":"Vinay committed to also share the data itself.","quote":"will share the data also","source":"wa_K1.txt","locator":"0025","status":"open","supersedes":"","confidence":"high"}
+{"id":"K1-014","type":"question","date":"2026-09-09","speaker":"Srujan","project":"VV","text":"Srujan asked whether the data would be shared in the group or by direct message.","quote":"Will u be sharing it in group or dm","source":"wa_K1.txt","locator":"0026","status":"done","supersedes":"","confidence":"high"}
+{"id":"K1-015","type":"decision","date":"2026-09-09","speaker":"Srujan","project":"VV","text":"Srujan decided the dataset will be shared in the group.","quote":"Group works.","source":"wa_K1.txt","locator":"0030","status":"done","supersedes":"","confidence":"high"}
+EOJ
+wc -l raw/K1.jsonl
+15 raw/K1.jsonl
+[0m
+[0m$ [0mcat >> raw/K1.jsonl <<'EOJ'
+{"id":"K1-016","type":"fact","date":"2026-09-09","speaker":"Srujan","project":"VV","text":"Srujan's read of the strategy: labelling only applies to the proprietary government and exam scans because the public sets already come labelled.","quote":"Labelling only really lands on the proprietary govt + exam scans — the public sets already come labelled.","source":"wa_K1.txt","locator":"0032","status":"open","supersedes":"","confidence":"high"}
+{"id":"K1-017","type":"question","date":"2026-09-09","speaker":"Srujan","project":"VV","text":"Srujan flagged that whether the proprietary scans are born-digital PDFs or photographed images changes the whole approach, since a text layer would give free ground truth.","quote":"whether those scans are born-digital PDFs or photographed images","source":"wa_K1.txt","locator":"0034","status":"open","supersedes":"","confidence":"high"}
+{"id":"K1-018","type":"request","date":"2026-09-09","speaker":"Srujan","project":"VV","text":"Srujan asked for 20 to 30 sample pages before the call so he could check which format they are.","quote":"Can you send 20–30 sample pages before the call so I can check which it is?","source":"wa_K1.txt","locator":"0036","status":"open","supersedes":"","confidence":"high"}
+{"id":"K1-019","type":"commitment","date":"2026-09-09","speaker":"Vinay","project":"VV","text":"Vinay committed to share the whole dataset.","quote":"I will share the whole dataset","source":"wa_K1.txt","locator":"0037","status":"open","supersedes":"","confidence":"high"}
+{"id":"K1-020","type":"status","date":"2026-09-09","speaker":"Srujan","project":"VV","text":"Srujan reported the full labelling workflow was already prepped: annotation schema, transcription conventions and QA checks.","quote":"I've already prepped the full labeling workflow (annotation schema, transcription conventions, and QA checks)","source":"wa_K1.txt","locator":"0039","status":"done","supersedes":"","confidence":"high"}
+{"id":"K1-021","type":"commitment","date":"2026-09-09","speaker":"Vinay","project":"VV","text":"Vinay said the dataset would be with Srujan that night around 11:30.","quote":"The dataset will be with you tonight around 11:30","source":"wa_K1.txt","locator":"0040","status":"open","supersedes":"","confidence":"high"}
+{"id":"K1-022","type":"status","date":"2026-09-10","speaker":"Vinay","project":"VV","text":"The dataset upload hit an issue, so it did not arrive as promised.","quote":"There was some issue in the data upload","source":"wa_K1.txt","locator":"0042","status":"open","supersedes":"","confidence":"high"}
+{"id":"K1-023","type":"suggestion","date":"2026-09-10","speaker":"Srujan","project":"VV","text":"Srujan suggested sending the dataset by mail or any other available way.","quote":"U can send through mail or any other way as possible","source":"wa_K1.txt","locator":"0043","status":"open","supersedes":"","confidence":"high"}
+{"id":"K1-024","type":"request","date":"2026-09-10","speaker":"Srujan","project":"PF","text":"Srujan asked Vinay where to find the meeting recording and notes.","quote":"vinay where can i get the meeting recording, notes","source":"wa_K1.txt","locator":"0044","status":"done","supersedes":"","confidence":"high"}
+{"id":"K1-025","type":"request","date":"2026-09-16","speaker":"Srujan","project":"VV","text":"Srujan asked Vinay to clarify what stage the project was at and what Srujan's position was.","quote":"I am not clear what's going on what is my position what stage are u currently working on","source":"wa_K1.txt","locator":"0048","status":"done","supersedes":"","confidence":"high"}
+{"id":"K1-026","type":"commitment","date":"2026-09-16","speaker":"Vinay","project":"PF","text":"Vinay said he would share the details after returning from a project delivery in Delhi.","quote":"Will share the details, I was in a project delivery in Delhi","source":"wa_K1.txt","locator":"0050","status":"open","supersedes":"","confidence":"high"}
+{"id":"K1-027","type":"status","date":"2026-09-16","speaker":"Vinay","project":"VV","text":"Vinay said Srujan was going in the right direction.","quote":"Saw your message, you are going in the right direction","source":"wa_K1.txt","locator":"0052","status":"done","supersedes":"","confidence":"high"}
+{"id":"K1-028","type":"fact","date":"2026-09-16","speaker":"Vinay","project":"VV","text":"David is reviewing Srujan's work and will suggest the next steps.","quote":"David is reviewing your work, will suggest the next steps","source":"wa_K1.txt","locator":"0053","status":"open","supersedes":"","confidence":"high"}
+{"id":"K1-029","type":"resource","date":"2026-09-16","speaker":"Srujan","project":"VV","text":"Srujan shared his vajrAstra GitHub repository so Vinay could see the process and specs.","quote":"https://github.com/Srujan0798/vajrAstra","source":"wa_K1.txt","locator":"0055","status":"done","supersedes":"","confidence":"high"}
+{"id":"K1-030","type":"concern","date":"2026-09-16","speaker":"Srujan","project":"PF","text":"Srujan said he still had not received the offer letter required by the IITGN formalities.","quote":"I haven't got that offer letter from those formalities from ur side as per these iitgn guidelines","source":"wa_K1.txt","locator":"0056","status":"open","supersedes":"","confidence":"high"}
+EOJ
+wc -l raw/K1.jsonl
+30 raw/K1.jsonl
+[0m
+[0m$ [0mcat >> raw/K1.jsonl <<'EOJ'
+{"id":"K1-031","type":"commitment","date":"2026-09-17","speaker":"Vinay","project":"PF","text":"Vinay committed to issue the offer letter by that weekend while travelling for business work.","quote":"You will get the offer letter by this weekend, I am travelling for business work.","source":"wa_K1.txt","locator":"0060","status":"open","supersedes":"K1-001","confidence":"high"}
+{"id":"K1-032","type":"relation","date":"2026-09-16","speaker":"Srujan","project":"PF","text":"Srujan said he is not willing to just do the work and stop, and wants a chance to collaborate in Vinay's startup and be part of it.","quote":"i am not willing to just do this and stop if there is a chance n opportunities to collaborate into ur startup n be a person I am always in","source":"wa_K1.txt","locator":"0057","status":"open","supersedes":"","confidence":"high"}
+{"id":"K1-033","type":"fact","date":"2026-09-17","speaker":"Vinay","project":"PF","text":"Vinay said collaboration is definitely possible and they would talk about it in the evening.","quote":"Yes, definitely its possible.Let's talk about it in the evening","source":"wa_K1.txt","locator":"0062","status":"open","supersedes":"","confidence":"high"}
+{"id":"K1-034","type":"fact","date":"2026-09-17","speaker":"Srujan","project":"PF","text":"Srujan said he would be free from the evening of the 22nd.","quote":"From the 22nd evening I will free","source":"wa_K1.txt","locator":"0065","status":"done","supersedes":"","confidence":"high"}
+{"id":"K1-035","type":"fact","date":"2026-09-24","speaker":"Srujan","project":"PF","text":"Srujan said he had completed his exams and would be free from the next day.","quote":"I have completed my exams","source":"wa_K1.txt","locator":"0070","status":"done","supersedes":"","confidence":"high"}
+{"id":"K1-036","type":"fact","date":"2026-09-24","speaker":"Vinay","project":"VV","text":"Vinay said there were 10 days to build for the hackathon.","quote":"We have 10 days to build for the hackathon","source":"wa_K1.txt","locator":"0074","status":"open","supersedes":"","confidence":"high"}
+{"id":"K1-037","type":"resource","date":"2026-09-25","speaker":"Vinay","project":"VV","text":"Vinay sent the Consensus app link after Srujan said he had not received the invite.","quote":"https://consensus.app/","source":"wa_K1.txt","locator":"0085","status":"done","supersedes":"","confidence":"high"}
+{"id":"K1-038","type":"request","date":"2026-09-26","speaker":"Vinay","project":"VV","text":"Vinay asked Srujan to skim through the two papers mentioned in a LinkedIn post.","quote":"just skim through the 2 papers mentioned in the post","source":"wa_K1.txt","locator":"0087","status":"done","supersedes":"","confidence":"high"}
+{"id":"K1-039","type":"fact","date":"2026-09-26","speaker":"Vinay","project":"VV","text":"The first paper covers what happens to the tokenizer when it is expanded, especially for Indic languages.","quote":"They have provided details of what happens to tokenizer when we expand it","source":"wa_K1.txt","locator":"0090","status":"open","supersedes":"","confidence":"high"}
+{"id":"K1-040","type":"fact","date":"2026-09-26","speaker":"Vinay","project":"VV","text":"The second paper covers the impact of RL on Indic languages, and Vinay said both steps are already in the current process.","quote":"Also, the impact of RL on indic languages","source":"wa_K1.txt","locator":"0093","status":"open","supersedes":"","confidence":"high"}
+{"id":"K1-041","type":"suggestion","date":"2026-09-26","speaker":"Vinay","project":"VV","text":"Vinay shared another LinkedIn post and said the team will beat that accuracy.","quote":"We will beat this accuracy","source":"wa_K1.txt","locator":"0097","status":"open","supersedes":"","confidence":"high"}
+{"id":"K1-042","type":"request","date":"2026-09-28","speaker":"Vinay","project":"VV","text":"Vinay asked whether Srujan had been able to work on the draft plan.","quote":"were you able to work on the draft plan","source":"wa_K1.txt","locator":"0099","status":"done","supersedes":"","confidence":"high"}
+{"id":"K1-043","type":"status","date":"2026-09-28","speaker":"Srujan","project":"VV","text":"Srujan confirmed he was working on the draft plan.","quote":"Yes I am working","source":"wa_K1.txt","locator":"0100","status":"done","supersedes":"","confidence":"high"}
+{"id":"K1-044","type":"suggestion","date":"2026-09-29","speaker":"Srujan","project":"VV","text":"Srujan listed new methods researched to integrate: GRPO RLVR with binary unit-test rewards, region-aware data optimisation, single-VLM unified layout+text+reading-order, task-arithmetic checkpoint merging, mmBERT multilingual System-1 classifier, and 5M synthetic OCR with LoRA SFT and visual-CoT.","quote":"these are the new methods i researched to use and integrate","source":"wa_K1.txt","locator":"0108","status":"open","supersedes":"","confidence":"high"}
+{"id":"K1-045","type":"commitment","date":"2026-09-29","speaker":"Srujan","project":"VV","text":"Srujan committed to complete the final plan by the next day.","quote":"by tomorow i will complete the final plan","source":"wa_K1.txt","locator":"0111","status":"done","supersedes":"","confidence":"high"}
+EOJ
+wc -l raw/K1.jsonl
+45 raw/K1.jsonl
+[0m

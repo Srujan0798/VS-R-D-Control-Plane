@@ -75,7 +75,7 @@ Version 1, 3 Dec 2026 13:40 IST. Read this first in every L1 session; it is my w
 - Medical: W3.5 (redaction fix), W4 (reviewer), W1 (MD-003 adapter).
 
 **Waiting on Srujan (only he can do these)**
-- Type `yes, download the 12 P3a issuers` in the `ragrl-*` window.
+- ~~Type `yes, download the 12 P3a issuers` in the `ragrl-*` window.~~ DONE by Srujan 13:38; P3a running.
 - Re-export the WhatsApp chat with "Attach Media", to bring the 11 documents that are not on this Mac.
 - Open the 5 restricted Drive items in the account Vinay shared them to: the 9 Sep slides, the 1 Oct, 15 Oct and 12 Nov docs, and the 16 Oct file.
 - Read and send the Vinay update this evening.

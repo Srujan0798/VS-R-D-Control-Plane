@@ -34,3 +34,14 @@ Update 2026-12-03 evening (RAGRL board, after packet RR-2026-12-03-006):
 - RR-L09: P3a is running (twelve names picked, no manifest, no new keys). The pick note records a full-versus-free-float deviation for Srujan. P3b has not started. B1b and E10b are done, as the 08:20 update already said.
 - RR-L01: F1b3 is running. stages_done is still bm25. No results file yet.
 - RR-003: A3 is done. Gate 15 of 15, re-run 3 Dec 14:17. The 13:20 line that said A3 was running is the state at 13:20.
+
+Update 2026-12-03 18:42 (ragrl-21, after the Grok handoff):
+- RR-L12: the results for Vinay are built and with Srujan to read; nothing has been sent.
+  - `RAGRL/reports/RAGRL - Example results for Vinay - 2026-12-03.docx`: 9 real examples, each checked against the rendered filing page.
+  - `RAGRL/reports/Reliance due-diligence checklist - filled by our system.xlsx`: 20 rows, 5 answered and correct, 0 wrong, 2 partly answered, 13 "not found in filings" with reasons.
+  - The 7-line WhatsApp text.
+- RR-L03 and RR-L07: W3 method table DONE, verified (38 of 38 numbers on their cited lines).
+- RR-L06: W4 checklist map DONE, verified (map.tsv byte-identical on re-run; 9 of 140 answered).
+- RR-L11: E11 wrong-year certifier DONE. FAIL on both registered bars: 9 false alarms in one room, against at most 1, and an 86.7% catch rate, against 95%. An undisclosed fallback added after the run is recorded. E12 (engine v11, unit as printed: Sun Pharma is INR million) is RUNNING.
+- RR-L09: P3a has 2 of 12 keys and is writing the other 10. P3b starts after P3a and E12, on the newest passing freeze.
+- RR-L01: F1b3 is running, still before its a3 stage.

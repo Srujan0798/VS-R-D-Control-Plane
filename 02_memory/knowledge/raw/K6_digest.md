@@ -43,3 +43,128 @@
 - **Risk tolerance**: Willing to replicate processes with tweaks to avoid license issues (K6-009); sees competition as positive (K6-010).
 - **Timeline-driven**: Sets 1-2 month targets for commercial milestones (K6-012, K6-013).
 - **Quality gate**: "Beat any other player in the market on financial accuracy" (K6-011).
+# K6 Digest — Vinay Sources (29 Nov 2026 call + 4 Nov slides + 13 Nov ARI paper)
+
+## 29 Nov 2026 Call (call_2026-11-29_1534.txt)
+
+**Three workstreams named and confirmed** (K6-005): RAG-RL (financial due diligence), Medical Dataset (de-identified Bengali medical audio for offline CPU model), Vault Vision (Indic OCR, also South/Vajrastra/AksharDrishti).
+
+**Vault Vision licensing pivot** (K6-007, K6-009, K6-010): Stopped on Bodhan due to license issues; exploring PaddleOCR, GLM, Qwen. Srujan raised process-license concern; Vinay suggested tweaking process (A->B) to avoid license since internal process is unverifiable.
+
+**Intern's Lab 3 result** (K6-001, K6-002): Madras intern combined fine-tuned encoder for page retrieval + IBM STAIR method -> 97-98% accuracy on checklist QA. Vinay will share full write-up for reproducibility test.
+
+**Medical Dataset kickoff** (K6-003, K6-004, K6-034): Vinay will share samples; first task is PII removal (patient names, customer data) from Bengali medical audio. Originates from earlier SairGap discussion about CPU fine-tuning for medical.
+
+**RAG-RL commercial signal** (K6-012, K6-013, K6-014, K6-032): Product demoed in Singapore; big banks/institutions interested. Target: beat market on financial accuracy in 1-2 months. Vinay handles commercialization; Srujan owns technical R&D (K6-015).
+
+**Coordination structure** (K6-006): Vinay will create WhatsApp group with three separate chats (RAG-RL, Medical Dataset, Vault Vision) to avoid cross-talk.
+
+**Work arrangement** (K6-016, K6-017): Remote/WFH confirmed; Vinay advocates 5-7 focused hours at home > longer hours in hostel.
+
+**Relationship note** (K6-018, K6-019): Vinay trusts Srujan technically but notes his own beginner-stage intuition limits; commits to transparent commercial sharing.
+
+## 4 Nov 2026 Slides (vinay_2026-11-04_slides.txt) -- AksharDrishti / Bhashini Hackathon Proposal
+
+**Team** (K6-020): Vinay Gahlot (CEO, IIM Ahmedabad, MIT AI/ML TA, MERCOR), Akshay Gahlot (CTO, IIT Delhi CSE, AI systems in trading firms), David Babu (AI Advisor, Kaggle 1B param reasoning model winner).
+
+**AksharDrishti scope** (K6-021): OCR for all 22 scheduled Indic languages, closing gap between frontier OCR/VLM and production citizen-facing digitization.
+
+**Dataset strategy** (K6-022, K6-023): Six external sources (BSTD, IIIT-H handwritten, AI4Bharat Sangraha, Bhashadaan, Govt scans, Synthetic) + proprietary self-collected govt portals (e-Gazette, e-Courts, land records, RTI) and school board exams (answer scripts, mark-sheets) with human double-annotation.
+
+**Model M1 architecture** (K6-024): Stage 0 no-cleaning preprocessing (synthetic damage in training); Stage 1 DocLayout-YOLO + IndicDLP LoRA; Stage 2 Bodhan IndicOCR 0.8B + 13 LoRA adapters (42MB each) + 1 merged for 8 languages, akshara-boundary loss SFT; Stage 2b GRPO RL on CER; Stage 3 post-processing SFT (IndicBERT/Airavata/small LLM -> JSON); Stage 3b SimPO/DPO; Language router Laya v0.1 (script detection -> adapter selection).
+
+**Benchmark results** (K6-025, K6-036, K6-037, K6-039): 86.20 valid word accuracy on Sarvam Indic OCR Bench (22 langs), +0.92 over Bodhan base 85.28, gap 1.20 to Sarvam's 87.39. 20/22 languages improved. Inference 1.18s/crop (L40S) vs 9.5-13.6s M0. Model 1.77GB + 42MB/lang. Live demo on real pages (land records, legal, books).
+
+**Weak languages** (K6-026, K6-040): Kashmiri (-6.76, Perso-Arabic confusions), Sanskrit (-4.96, extra text), Gujarati (-4.32, letter/spacing), Dogri (-2.86, no training text), Tamil (-3.25, spacing). Santali 27.7% loops dropped; Urdu regressed -0.58.
+
+**Next steps & Ask** (K6-027, K6-028): 8 ordered steps (held-out test, beam search, weak-lang data/adapters, joint adapter M1-beta, GRPO RL, JSON post-processing, confidence gate, layout fine-tune). Ask: few GPU-days compute, labelled real docs (weakest first), Bhashini eval metric/format, Bodhan serving license or switch to Apache-2.0 PaddleOCR-VL-1.6.
+
+**Bodhan license** (K6-029): Open license (use, fine-tune, self-host with credit), 0.8B params, strongest open reader (2.11 behind Sarvam pre-work).
+
+## 13 Nov 2026 ARI Paper (vinay_2026-11-13_dianetc_ari.txt)
+
+**ARI resource shared** (K6-030, K6-031): Amortized Reasoning Index (Diane Tchuindjo, Devavrat Shah, Omar Khattab, Nov 6 2026) -- retriever that updates weights at inference time using gradients from reasoning model judgments, enabling test-time training to scale reasoning-model judgment to large corpora. Shared by Vinay for RAG-RL retrieval improvement.
+
+## Unresolved
+
+- Medical dataset company/engagement model unclear ("marco", "preparing datasets for frontier companies") -- K6-033
+- Bodhan serving license path: need Bodhan AI approval or pivot to Apache-2.0 reader -- K6-028
+- Weak-language data collection for Kashmiri/Dogri real printed text -- K6-027
+- WhatsApp group with three project chats not yet created -- K6-006
+- Intern's Lab 3 write-up not yet shared -- K6-002
+- Medical data samples not yet shared -- K6-003
+- RAG-RL product details not yet shared -- K6-012
+
+## Vinay's Way of Working
+
+1. **Names projects explicitly to create boundaries** -- named three workstreams in-call to stop confusion (K6-005, K6-006).
+2. **Separates commercial from technical** -- "I'll take care of commercial part" while Srujan owns R&D across three streams (K6-015).
+3. **Shares research papers as directional signals** -- sent ARI paper (13 Nov) and Bhashini proposal (4 Nov) to shape technical approach (K6-031, K6-020).
+4. **Sets aggressive but dated targets** -- "1-2 months to build sellable RAG-RL engine" (K6-014).
+5. **Advocates remote focus over hours** -- "5-7 hours at home > hostel hours" (K6-017).
+6. **Transparency commitment despite knowledge gap** -- "I have trust on you but I will also share all those things" (K6-019).
+7. **Pragmatic on licensing** -- suggests process tweaks to avoid license traps since "no one can check the process" (K6-010).
+8. **Tracks competition closely** -- noted Sarvam's rapid releases same morning (K6-011).
+
+# K6 Digest — Vinay Sources (29 Nov call + 4 Nov slides + 13 Nov ARI paper)
+
+## 29 Nov 2026 Call
+
+**Three workstreams named** (K6-005): RAG-RL (financial due diligence), Medical Dataset (de-identified Bengali medical audio for offline CPU model), Vault Vision (Indic OCR / South / Vajrastra / AksharDrishti).
+
+**Vault Vision licensing pivot** (K6-007, K6-009, K6-010): Stopped on Bodhan due to license; exploring PaddleOCR, GLM, Qwen. Srujan raised process-license concern; Vinay suggested tweaking process (A->B) since internal process unverifiable.
+
+**Intern Lab 3 result** (K6-001, K6-002): Madras intern combined fine-tuned encoder + IBM STAIR -> 97-98% accuracy on checklist QA. Vinay will share write-up for reproducibility test.
+
+**Medical Dataset kickoff** (K6-003, K6-004, K6-034): Vinay will share samples; first task PII removal (patient names) from Bengali medical audio. From earlier SairGap discussion on CPU fine-tuning.
+
+**RAG-RL commercial signal** (K6-012, K6-013, K6-014, K6-032): Product demoed in Singapore; big banks interested. Target: beat market on financial accuracy in 1-2 months. Vinay handles commercialization; Srujan owns technical R&D (K6-015).
+
+**Coordination** (K6-006): Vinay will create WhatsApp group with three separate chats.
+
+**Work arrangement** (K6-016, K6-017): Remote/WFH confirmed; Vinay advocates 5-7 focused hours at home > hostel hours.
+
+**Relationship** (K6-018, K6-019): Vinay trusts Srujan technically but notes own beginner intuition; commits to transparent commercial sharing.
+
+## 4 Nov Slides — AksharDrishti Bhashini Proposal
+
+**Team** (K6-020): Vinay (CEO, IIM Ahmedabad), Akshay (CTO, IIT Delhi CSE, trading AI), David (AI Advisor, Kaggle 1B param winner).
+
+**Scope** (K6-021): OCR for 22 scheduled Indic languages, closing gap to production citizen-facing digitization.
+
+**Dataset** (K6-022, K6-023): 6 external sources + proprietary govt portals (e-Gazette, e-Courts, land records, RTI) and school exams (answer scripts, mark-sheets) with human double-annotation.
+
+**Model M1** (K6-024): Stage 0 no-cleaning (synthetic damage in training); Stage 1 DocLayout-YOLO + IndicDLP LoRA; Stage 2 Bodhan 0.8B + 13 LoRA adapters (42MB each) + 1 merged for 8 langs, akshara-boundary SFT; Stage 2b GRPO RL on CER; Stage 3 post-processing SFT (IndicBERT/Airavata/LLM -> JSON); Stage 3b SimPO/DPO; Language router Laya v0.1.
+
+**Results** (K6-025, K6-039): 86.20 valid accuracy on Sarvam Bench (22 langs), +0.92 over Bodhan 85.28, gap 1.20 to Sarvam 87.39. 20/22 langs improved. 1.18s/crop (L40S). Model 1.77GB + 42MB/lang.
+
+**Weak languages** (K6-026, K6-040): Kashmiri -6.76, Sanskrit -4.96, Gujarati -4.32, Dogri -2.86, Tamil -3.25. Santali 27.7% loops dropped; Urdu regressed -0.58.
+
+**Next steps & Ask** (K6-027, K6-028): 8 steps (held-out test, beam search, weak-lang data/adapters, joint adapter M1-beta, GRPO RL, JSON post-processing, confidence gate, layout fine-tune). Ask: few GPU-days, labelled real docs (weakest first), Bhashini eval metric/format, Bodhan serving license or Apache-2.0 PaddleOCR-VL-1.6.
+
+**Bodhan license** (K6-029): Open (use, fine-tune, self-host with credit), 0.8B params, strongest open reader.
+
+## 13 Nov ARI Paper
+
+**ARI shared for RAG-RL** (K6-030, K6-031): Amortized Reasoning Index (Tchuindjo/Shah/Khattab, Nov 6) — retriever updating weights at inference via gradients from reasoning model judgments, enabling test-time training to scale reasoning to large corpora.
+
+## Unresolved
+
+- Medical dataset engagement model unclear ("marco", "preparing datasets for frontier companies") — K6-033
+- Bodhan serving license: need approval or pivot to Apache-2.0 — K6-028
+- Weak-language real printed data collection (Kashmiri/Dogri) — K6-027
+- WhatsApp group with three chats not created — K6-006
+- Intern Lab 3 write-up not shared — K6-002
+- Medical data samples not shared — K6-003
+- RAG-RL product details not shared — K6-012
+
+## Vinay's Way of Working
+
+1. **Names projects explicitly** to create boundaries (K6-005, K6-006).
+2. **Separates commercial from technical** — "I'll take care of commercial" (K6-015).
+3. **Shares research papers as directional signals** — ARI paper, Bhashini proposal (K6-031, K6-020).
+4. **Sets aggressive dated targets** — "1-2 months to sellable RAG-RL" (K6-014).
+5. **Advocates remote focus over hours** — "5-7 hours at home > hostel" (K6-017).
+6. **Transparency despite knowledge gap** — "I have trust but will share all" (K6-019).
+7. **Pragmatic on licensing** — process tweaks since "no one can check" (K6-010).
+8. **Tracks competition closely** — noted Sarvam's rapid releases (K6-011).

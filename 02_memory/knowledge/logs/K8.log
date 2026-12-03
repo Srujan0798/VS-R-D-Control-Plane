@@ -1,3 +1,660 @@
 [0m
 > build · MiniMax-M3.1-Flash
 [0m
+I'll start by reading the protocol file and understanding the task structure.
+[0m$ [0mls -la && echo "---RAW---" && ls -la raw/ 2>/dev/null || echo "no raw dir"
+total 24
+drwxr-xr-x@  7 srujansai  staff   224 Dec  3 11:09 .
+drwxr-xr-x@  8 srujansai  staff   256 Dec  3 11:09 ..
+-rw-r--r--@  1 srujansai  staff  5397 Dec  3 11:09 PROTOCOL_EXTRACTION.md
+drwxr-xr-x@ 11 srujansai  staff   352 Dec  3 11:09 inputs
+drwxr-xr-x@ 10 srujansai  staff   320 Dec  3 11:10 logs
+drwxr-xr-x@  2 srujansai  staff    64 Dec  3 11:09 raw
+-rwxr-xr-x@  1 srujansai  staff   718 Dec  3 11:09 run_k.sh
+---RAW---
+total 0
+drwxr-xr-x@ 2 srujansai  staff   64 Dec  3 11:09 .
+drwxr-xr-x@ 7 srujansai  staff  224 Dec  3 11:09 ..
+[0m
+[0m→ [0mRead PROTOCOL_EXTRACTION.md
+[0m→ [0mRead run_k.sh
+[0m
+[0m$ [0mls -la inputs/ inputs/docs/ 2>/dev/null && echo "---WC---" && wc -l -c inputs/docs/*.txt inputs/docs/*.md 2>/dev/null
+inputs/:
+total 544
+drwxr-xr-x@ 11 srujansai  staff    352 Dec  3 11:09 .
+drwxr-xr-x@  7 srujansai  staff    224 Dec  3 11:09 ..
+-rw-r--r--@  1 srujansai  staff     54 Dec  3 11:09 README.txt
+drwxr-xr-x@ 16 srujansai  staff    512 Dec  3 11:08 docs
+-rw-r--r--@  1 srujansai  staff   1638 Dec  3 11:08 pasted_chat_redacted.txt
+drwxr-xr-x@ 14 srujansai  staff    448 Dec  3 11:08 transcripts
+-rw-r--r--@  1 srujansai  staff  29749 Dec  3 11:09 wa_K1.txt
+-rw-r--r--@  1 srujansai  staff  26289 Dec  3 11:09 wa_K2.txt
+-rw-r--r--@  1 srujansai  staff  31739 Dec  3 11:09 wa_K3.txt
+-rw-r--r--@  1 srujansai  staff  89122 Dec  3 11:09 wa_numbered.txt
+-rw-r--r--@  1 srujansai  staff  83762 Dec  3 11:08 whatsapp_chat_redacted.txt
+
+inputs/docs/:
+total 928
+drwxr-xr-x@ 16 srujansai  staff    512 Dec  3 11:08 .
+drwxr-xr-x@ 11 srujansai  staff    352 Dec  3 11:09 ..
+-rw-r--r--@  1 srujansai  staff  25722 Dec  3 11:08 AksharDrishti — Plan v2 vs the current PPT plan.pdf.txt
+-rw-r--r--@  1 srujansai  staff  55625 Dec  3 11:08 AksharDrishti_FINAL_for_Vinay_2026-11-04.txt
+-rw-r--r--@  1 srujansai  staff  34453 Dec  3 11:08 AksharDrishti_FULL_DECK.txt
+-rw-r--r--@  1 srujansai  staff  29778 Dec  3 11:08 DEEP_LIVE_RESEARCH.md
+-rw-r--r--@  1 srujansai  staff  35507 Dec  3 11:08 For_multilingual_Indian_document_OCR_systems_what.pdf.txt
+-rw-r--r--@  1 srujansai  staff  72601 Dec  3 11:08 RAGRL - Detailed report for Vinay - 2026-11-18.txt
+-rw-r--r--@  1 srujansai  staff   8792 Dec  3 11:08 RAGRL - Findings note for the professor - 2026-11-18.txt
+-rw-r--r--@  1 srujansai  staff   3294 Dec  3 11:08 RAGRL - Short note for Vinay - 2026-11-18.txt
+-rw-r--r--@  1 srujansai  staff   7090 Dec  3 11:08 REPLY_TO_VINAY_2026-11-13.md
+-rw-r--r--@  1 srujansai  staff  70283 Dec  3 11:08 VINAY_DIRECTION_2026-11-12.txt
+-rw-r--r--@  1 srujansai  staff  30336 Dec  3 11:08 Which_OCR_methods_report_the_lowest_character_erro.pdf.txt
+-rw-r--r--@  1 srujansai  staff  14208 Dec  3 11:08 checklist-update-for-vinay.md
+-rw-r--r--@  1 srujansai  staff  37307 Dec  3 11:08 vinay_2026-11-04_slides.txt
+-rw-r--r--@  1 srujansai  staff  17029 Dec  3 11:08 vinay_2026-11-13_dianetc_ari.txt
+---WC---
+     465   25722 inputs/docs/AksharDrishti — Plan v2 vs the current PPT plan.pdf.txt
+     515   55625 inputs/docs/AksharDrishti_FINAL_for_Vinay_2026-11-04.txt
+     286   34453 inputs/docs/AksharDrishti_FULL_DECK.txt
+     624   35507 inputs/docs/For_multilingual_Indian_document_OCR_systems_what.pdf.txt
+     481   72601 inputs/docs/RAGRL - Detailed report for Vinay - 2026-11-18.txt
+      85    8792 inputs/docs/RAGRL - Findings note for the professor - 2026-11-18.txt
+      17    3294 inputs/docs/RAGRL - Short note for Vinay - 2026-11-18.txt
+     973   70283 inputs/docs/VINAY_DIRECTION_2026-11-12.txt
+     525   30336 inputs/docs/Which_OCR_methods_report_the_lowest_character_erro.pdf.txt
+     375   37307 inputs/docs/vinay_2026-11-04_slides.txt
+       1   17029 inputs/docs/vinay_2026-11-13_dianetc_ari.txt
+     469   29778 inputs/docs/DEEP_LIVE_RESEARCH.md
+      72    7090 inputs/docs/REPLY_TO_VINAY_2026-11-13.md
+     101   14208 inputs/docs/checklist-update-for-vinay.md
+    4989  442025 total
+[0m
+[0m→ [0mRead inputs/docs/AksharDrishti_FINAL_for_Vinay_2026-11-04.txt
+[0m→ [0mRead inputs/docs/AksharDrishti_FINAL_for_Vinay_2026-11-04.txt[90m [offset=481][0m
+[0m→ [0mRead inputs/docs/AksharDrishti_FULL_DECK.txt
+[0m→ [0mRead inputs/docs/AksharDrishti — Plan v2 vs the current PPT plan.pdf.txt
+[0m→ [0mRead inputs/docs/DEEP_LIVE_RESEARCH.md
+[0m→ [0mRead inputs/docs/For_multilingual_Indian_document_OCR_systems_what.pdf.txt
+[0m→ [0mRead inputs/docs/Which_OCR_methods_report_the_lowest_character_erro.pdf.txt
+Now let me re-read precise line ranges to get exact quote text for the deck files.
+[0m→ [0mRead inputs/docs/AksharDrishti_FINAL_for_Vinay_2026-11-04.txt[90m [offset=160, limit=130][0m
+Now I'll write the extraction in chunks. Chunk 1 — the Plan v2 document (30 Sep 2026):
+[0m
+[0m← [0mWrite /var/folders/yl/_kmwxk313kv6s44w10h5h4k40000gn/T/opencode/k8_c1.jsonl
+Wrote file successfully.
+[0m
+[0m→ [0mRead inputs/docs/AksharDrishti_FINAL_for_Vinay_2026-11-04.txt[90m [offset=104, limit=56][0m
+[0m→ [0mRead inputs/docs/AksharDrishti_FINAL_for_Vinay_2026-11-04.txt[90m [offset=290, limit=180][0m
+Chunk 2 — the 4 Nov FINAL deck and the FULL_DECK variant:
+[0m
+[0m← [0mWrite /var/folders/yl/_kmwxk313kv6s44w10h5h4k40000gn/T/opencode/k8_c2.jsonl
+Wrote file successfully.
+[0m
+Chunk 3 — the research notes (DEEP_LIVE_RESEARCH and the two Consensus reports):
+[0m← [0mWrite /var/folders/yl/_kmwxk313kv6s44w10h5h4k40000gn/T/opencode/k8_c3.jsonl
+Wrote file successfully.
+[0m
+Now I'll assemble the JSONL and verify every quote appears verbatim in its source:
+[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge" && cat /var/folders/yl/_kmwxk313kv6s44w10h5h4k40000gn/T/opencode/k8_c1.jsonl /var/folders/yl/_kmwxk313kv6s44w10h5h4k40000gn/T/opencode/k8_c2.jsonl /var/folders/yl/_kmwxk313kv6s44w10h5h4k40000gn/T/opencode/k8_c3.jsonl > raw/K8.jsonl && wc -l raw/K8.jsonl
+198 raw/K8.jsonl
+[0m
+[0m← [0mWrite /var/folders/yl/_kmwxk313kv6s44w10h5h4k40000gn/T/opencode/k8_check.py
+Wrote file successfully.
+[0m
+[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge" && python3 /var/folders/yl/_kmwxk313kv6s44w10h5h4k40000gn/T/opencode/k8_check.py
+objects: 198 unique ids: 198 dups: []
+problems: 24
+  line 3 | K8-003 | QUOTE NOT FOUND | The benchmark is Apache-2.0 and freely downloadable, which means we can produce our own
+  line 79 | K8-079 | quote word count 31 | Crossing Sarvam needs those five plus the next point from the other seventeen. 87.21 is still a hair short of Sarvam's 87.39 — so the plan is two things, not one.
+  line 80 | K8-080 | quote word count 31 | Real printed pages, not from the benchmark, read end to end: layout → language → adapter → text. There is no ground truth for these pages, so no accuracy is claimed.
+  line 86 | K8-086 | quote word count 27 | Ordered by evidence and cost. Each step's keep-or-drop rule is written before it runs, and no public number is claimed until a held-out test set confirms it.
+  line 103 | K8-103 | QUOTE NOT FOUND | RL on one small reader costs a fraction of RL on three large ones. SFT came
+  line 107 | K8-107 | quote word count 26 | Free engines are weak on Indic scripts. We built on the strongest open reader we could run, Bodhan, and measured every system with the same scorer.
+  line 114 | K8-114 | quote word count 31 | Real printed pages, not from the benchmark, read end to end: layout → language → adapter → text. There is no ground truth for these pages, so no accuracy is claimed.
+  line 116 | K8-116 | quote word count 27 | Ordered by evidence and cost. Each step's keep-or-drop rule is written before it runs, and no public number is claimed until a held-out test set confirms it.
+  line 132 | K8-132 | QUOTE NOT FOUND | The languages where we can BEAT Sarvam 2.1 are our openings.
+  line 140 | K8-140 | QUOTE NOT FOUND | 600k-ks-ocr (Jan 2026): free CC-BY-4.0 Kashmiri OCR data
+  line 142 | K8-142 | quote word count 5 | Not allowed in W6 (post-Vinay)
+  line 152 | K8-152 | quote word count 5 | real scans expose gaps that
+  line 154 | K8-154 | QUOTE NOT FOUND | Training infra: H200 GPU clusters, NVIDIA NeMo (Curator + Megatron Bridge + NeMo RL).
+  line 159 | K8-159 | QUOTE NOT FOUND | Same-script language identification is now strong for Devanagari-family text in NLP benchmarks, but OCR-specific evidence
+  line 167 | K8-167 | QUOTE NOT FOUND | CER and WER measure different failure modes, and low CER can coexist with poor word formation or spacing
+  line 168 | K8-168 | QUOTE NOT FOUND | Unicode handling is not cosmetic in Indic OCR: script-aware evaluation protocols now normalize text to NFC
+  line 174 | K8-174 | QUOTE NOT FOUND | The most convincing gains are from layout parsing and language-model post-correction, while the weakest evidence
+  line 175 | K8-175 | QUOTE NOT FOUND | sharply with IndicDLP, but reading-order evaluation on Indian multilingual pages still lags
+  line 176 | K8-176 | QUOTE NOT FOUND | directly from noisy page images? Same-script LID is central for correct routing, but
+  line 180 | K8-180 | QUOTE NOT FOUND | the evidence is much stronger for Urdu, Devanagari, and degraded scans than for Kashmiri, Meetei Mayek, or Ol Chiki.
+  line 183 | K8-183 | QUOTE NOT FOUND | On document deblurring, NAF-DPM achieved 1.55% CER, versus 2.78 for DocDiff, 5.44 for Hradis, and 6.87 for DE-GAN
+  line 187 | K8-187 | QUOTE NOT FOUND | Hindi-pretrained weights reached 92.35% WRR versus 51.93% for cross-lingual Punjabi initialization and 6.01% from
+  line 190 | K8-190 | QUOTE NOT FOUND | For multilingual printed documents with tables, a YOLO-based layout analysis plus CNN recognizer achieved a CER of 0.01 on
+  line 192 | K8-192 | QUOTE NOT FOUND | it still struggles on forms and index-like layouts where ordering errors and missed or merged lines remain common
+[0m
+[0m← [0mWrite /var/folders/yl/_kmwxk313kv6s44w10h5h4k40000gn/T/opencode/k8_find.py
+Wrote file successfully.
+[0m
+[0m$ [0mcd /var/folders/yl/_kmwxk313kv6s44w10h5h4k40000gn/T/opencode && python3 k8_find.py "benchmark is Apache-2.0 and freely downloadable" "AksharDrishti — Plan v2 vs the current PPT plan.pdf.txt"; python3 k8_find.py "RL on one small reader costs a fraction" "AksharDrishti_FULL_DECK.txt"; python3 k8_find.py "languages where we can BEAT Sarvam" "DEEP_LIVE_RESEARCH.md"; python3 k8_find.py "600k-ks-ocr (Jan 2026)" "DEEP_LIVE_RESEARCH.md"
+MATCH-FOLD lines 106-108
+  106: '  Sarvam built this benchmark, checked its ground truth twice with human language'
+  107: '  experts, and ran every competitor itself, so its lead is measured on home ground. The'
+  108: '  benchmark is Apache-2.0 and freely downloadable, which means we can produce our own'
+  JOINED:  Sarvam built this benchmark, checked its ground truth twice with human language experts, and ran every competitor itself, so its lead is measured on home ground. The benchmark is Apache-2.0 and freely downloadable, which means we can produce our own
+
+MATCH-FOLD lines 107-109
+  107: '  experts, and ran every competitor itself, so its lead is measured on home ground. The'
+  108: '  benchmark is Apache-2.0 and freely downloadable, which means we can produce our own'
+  109: '  number on it instead of estimating.'
+  JOINED:  experts, and ran every competitor itself, so its lead is measured on home ground. The benchmark is Apache-2.0 and freely downloadable, which means we can produce our own number on it instead of estimating.
+
+MATCH-FOLD lines 108-110
+  108: '  benchmark is Apache-2.0 and freely downloadable, which means we can produce our own'
+  109: '  number on it instead of estimating.'
+  110: ''
+  JOINED:  benchmark is Apache-2.0 and freely downloadable, which means we can produce our own number on it instead of estimating. 
+
+MATCH-FOLD lines 101-103
+  101: '                              SFT with an akshara-boundary loss.                                                                                  12 loops, 1.18 s.'
+  102: '                                                                          languages; 15,000 rendered lines per language.'
+  103: '        Recognition           Same three readers                          Same idea, on the one reader                                            RL on one small reader costs a fraction of RL on three large ones.        Code built, not yet'
+  JOINED:  SFT with an akshara-boundary loss. 12 loops, 1.18 s. languages; 15,000 rendered lines per language. Recognition Same three readers Same idea, on the one reader RL on one small reader costs a fraction of RL on three large ones. Code built, not yet
+
+MATCH-FOLD lines 102-104
+  102: '                                                                          languages; 15,000 rendered lines per language.'
+  103: '        Recognition           Same three readers                          Same idea, on the one reader                                            RL on one small reader costs a fraction of RL on three large ones.        Code built, not yet'
+  104: '  2b'
+  JOINED:  languages; 15,000 rendered lines per language. Recognition Same three readers Same idea, on the one reader RL on one small reader costs a fraction of RL on three large ones. Code built, not yet 2b
+
+MATCH-FOLD lines 103-105
+  103: '        Recognition           Same three readers                          Same idea, on the one reader                                            RL on one small reader costs a fraction of RL on three large ones.        Code built, not yet'
+  104: '  2b'
+  105: '        refinement (RL)       SCST: RL on character error rate.           GRPO on character error rate, after SFT.                                SFT came first: +0.92 already.                                            run'
+  JOINED:  Recognition Same three readers Same idea, on the one reader RL on one small reader costs a fraction of RL on three large ones. Code built, not yet 2b refinement (RL) SCST: RL on character error rate. GRPO on character error rate, after SFT. SFT came first: +0.92 already. run
+
+MATCH-FOLD lines 191-193
+  191: '4. Compare against the published Sarvam 2.1 / Bodhan / Gemini 3.6 Flash table.'
+  192: '   **Our SOUTH plan**: reproduce the per-language table; the languages where we'
+  193: '   can BEAT Sarvam 2.1 are our openings.'
+  JOINED: 4. Compare against the published Sarvam 2.1 / Bodhan / Gemini 3.6 Flash table. **Our SOUTH plan**: reproduce the per-language table; the languages where we can BEAT Sarvam 2.1 are our openings.
+
+MATCH-FOLD lines 192-194
+  192: '   **Our SOUTH plan**: reproduce the per-language table; the languages where we'
+  193: '   can BEAT Sarvam 2.1 are our openings.'
+  194: ''
+  JOINED:  **Our SOUTH plan**: reproduce the per-language table; the languages where we can BEAT Sarvam 2.1 are our openings. 
+
+MATCH-FOLD lines 338-340
+  338: '   in one model, 126 langs — open weights.'
+  339: '6. **MonkeyOCRv2 (Jul 2026)**: SRR triplet paradigm.'
+  340: '7. **600k-ks-ocr (Jan 2026)**: free CC-BY-4.0 Kashmiri OCR data — **we should'
+  JOINED:  in one model, 126 langs — open weights. 6. **MonkeyOCRv2 (Jul 2026)**: SRR triplet paradigm. 7. **600k-ks-ocr (Jan 2026)**: free CC-BY-4.0 Kashmiri OCR data — **we should
+
+MATCH-FOLD lines 339-341
+  339: '6. **MonkeyOCRv2 (Jul 2026)**: SRR triplet paradigm.'
+  340: '7. **600k-ks-ocr (Jan 2026)**: free CC-BY-4.0 Kashmiri OCR data — **we should'
+  341: '   add this to our training set.**'
+  JOINED: 6. **MonkeyOCRv2 (Jul 2026)**: SRR triplet paradigm. 7. **600k-ks-ocr (Jan 2026)**: free CC-BY-4.0 Kashmiri OCR data — **we should add this to our training set.**
+
+MATCH-FOLD lines 340-342
+  340: '7. **600k-ks-ocr (Jan 2026)**: free CC-BY-4.0 Kashmiri OCR data — **we should'
+  341: '   add this to our training set.**'
+  342: '8. **Can OCR-VLMs Read Devanagari?** (Jun 2026): real scans expose gaps that'
+  JOINED: 7. **600k-ks-ocr (Jan 2026)**: free CC-BY-4.0 Kashmiri OCR data — **we should add this to our training set.** 8. **Can OCR-VLMs Read Devanagari?** (Jun 2026): real scans expose gaps that
+[0m
+[0m$ [0mcd /var/folders/yl/_kmwxk313kv6s44w10h5h4k40000gn/T/opencode && for q in "Not allowed in W6" "Training infra" "Same-script language identification is now strong" "CER and WER measure different failure modes" "Unicode handling is not cosmetic"; do python3 k8_find.py "$q" "DEEP_LIVE_RESEARCH.md" 2>/dev/null | head -20; python3 k8_find.py "$q" "For_multilingual_Indian_document_OCR_systems_what.pdf.txt" 2>/dev/null | head -20; done
+MATCH-FOLD lines 358-360
+  358: '|---|---|---|'
+  359: '| Train an OCR VLM from scratch | L7 ("no novel backbone") | L7 hard rule |'
+  360: '| Use Sarvam/Bodhan/paid APIs in pipeline | L3 ("LEVEL 3 LOCKED OUT") | Not allowed in W6 (post-Vinay) |'
+  JOINED: |---|---|---| | Train an OCR VLM from scratch | L7 ("no novel backbone") | L7 hard rule | | Use Sarvam/Bodhan/paid APIs in pipeline | L3 ("LEVEL 3 LOCKED OUT") | Not allowed in W6 (post-Vinay) |
+
+MATCH-FOLD lines 359-361
+  359: '| Train an OCR VLM from scratch | L7 ("no novel backbone") | L7 hard rule |'
+  360: '| Use Sarvam/Bodhan/paid APIs in pipeline | L3 ("LEVEL 3 LOCKED OUT") | Not allowed in W6 (post-Vinay) |'
+  361: '| End-to-end LLaVA-style Indic OCR training | Chitrapathak 2026 finding | Krutrim explicitly says this is *worse* than fine-tuning |'
+  JOINED: | Train an OCR VLM from scratch | L7 ("no novel backbone") | L7 hard rule | | Use Sarvam/Bodhan/paid APIs in pipeline | L3 ("LEVEL 3 LOCKED OUT") | Not allowed in W6 (post-Vinay) | | End-to-end LLaVA-style Indic OCR training | Chitrapathak 2026 finding | Krutrim explicitly says this is *worse* than fine-tuning |
+
+MATCH-FOLD lines 360-362
+  360: '| Use Sarvam/Bodhan/paid APIs in pipeline | L3 ("LEVEL 3 LOCKED OUT") | Not allowed in W6 (post-Vinay) |'
+  361: '| End-to-end LLaVA-style Indic OCR training | Chitrapathak 2026 finding | Krutrim explicitly says this is *worse* than fine-tuning |'
+  362: '| Use Gnani Evon as OCR backbone | L7 + Evon is text-only | No vision encoder; not an OCR model |'
+  JOINED: | Use Sarvam/Bodhan/paid APIs in pipeline | L3 ("LEVEL 3 LOCKED OUT") | Not allowed in W6 (post-Vinay) | | End-to-end LLaVA-style Indic OCR training | Chitrapathak 2026 finding | Krutrim explicitly says this is *worse* than fine-tuning | | Use Gnani Evon as OCR backbone | L7 + Evon is text-only | No vision encoder; not an OCR model |
+
+MATCH-FOLD lines 111-113
+  111: '3. GRPO RL on Indic-heavy prompts'
+  112: ''
+  113: '**Training infra**: H200 GPU clusters, NVIDIA NeMo (Curator + Megatron Bridge + NeMo RL).'
+  JOINED: 3. GRPO RL on Indic-heavy prompts **Training infra**: H200 GPU clusters, NVIDIA NeMo (Curator + Megatron Bridge + NeMo RL).
+
+MATCH-FOLD lines 112-114
+  112: ''
+  113: '**Training infra**: H200 GPU clusters, NVIDIA NeMo (Curator + Megatron Bridge + NeMo RL).'
+  114: ''
+  JOINED:  **Training infra**: H200 GPU clusters, NVIDIA NeMo (Curator + Megatron Bridge + NeMo RL). 
+
+MATCH-FOLD lines 113-115
+  113: '**Training infra**: H200 GPU clusters, NVIDIA NeMo (Curator + Megatron Bridge + NeMo RL).'
+  114: ''
+  115: '**Indic language coverage** (explicit):'
+  JOINED: **Training infra**: H200 GPU clusters, NVIDIA NeMo (Curator + Megatron Bridge + NeMo RL). **Indic language coverage** (explicit):
+
+MATCH-FOLD lines 18-20
+  18: 'often helps in real deployments, but the gains depend on the fusion design and confidence scores are not always'
+  19: 'reliable proxies for correctness (Zilani & Mohebbanaaz, 2026; Jhala, 2026; Saluja et al., 2017). Same-script'
+  20: 'language identification is now strong for Devanagari-family text in NLP benchmarks, but OCR-specific evidence'
+  JOINED: often helps in real deployments, but the gains depend on the fusion design and confidence scores are not always reliable proxies for correctness (Zilani & Mohebbanaaz, 2026; Jhala, 2026; Saluja et al., 2017). Same-script language identification is now strong for Devanagari-family text in NLP benchmarks, but OCR-specific evidence
+
+MATCH-FOLD lines 19-21
+  19: 'reliable proxies for correctness (Zilani & Mohebbanaaz, 2026; Jhala, 2026; Saluja et al., 2017). Same-script'
+  20: 'language identification is now strong for Devanagari-family text in NLP benchmarks, but OCR-specific evidence'
+  21: 'separating Hindi, Marathi, Sanskrit, and Nepali, or Bengali from Assamese, is much sparser than script-'
+  JOINED: reliable proxies for correctness (Zilani & Mohebbanaaz, 2026; Jhala, 2026; Saluja et al., 2017). Same-script language identification is now strong for Devanagari-family text in NLP benchmarks, but OCR-specific evidence separating Hindi, Marathi, Sanskrit, and Nepali, or Bengali from Assamese, is much sparser than script-
+
+MATCH-FOLD lines 184-186
+  184: '(Taghadouini et al., 2026; Hamdi et al., 2025).'
+  185: ''
+  186: 'Fair evaluation is the most methodologically mature recent theme. CER and WER measure different failure modes,'
+  JOINED: (Taghadouini et al., 2026; Hamdi et al., 2025). Fair evaluation is the most methodologically mature recent theme. CER and WER measure different failure modes,
+
+MATCH-FOLD lines 185-187
+  185: ''
+  186: 'Fair evaluation is the most methodologically mature recent theme. CER and WER measure different failure modes,'
+  187: 'and low CER can coexist with poor word formation or spacing (Sivashanth et al., 2026; Jayatilleke & De Silva,'
+  JOINED:  Fair evaluation is the most methodologically mature recent theme. CER and WER measure different failure modes, and low CER can coexist with poor word formation or spacing (Sivashanth et al., 2026; Jayatilleke & De Silva,
+
+MATCH-FOLD lines 186-188
+  186: 'Fair evaluation is the most methodologically mature recent theme. CER and WER measure different failure modes,'
+  187: 'and low CER can coexist with poor word formation or spacing (Sivashanth et al., 2026; Jayatilleke & De Silva,'
+  188: '2025). Several recent benchmarks therefore report multiple metrics, including character- and word-level accuracy,'
+  JOINED: Fair evaluation is the most methodologically mature recent theme. CER and WER measure different failure modes, and low CER can coexist with poor word formation or spacing (Sivashanth et al., 2026; Jayatilleke & De Silva, 2025). Several recent benchmarks therefore report multiple metrics, including character- and word-level accuracy,
+
+MATCH-FOLD lines 188-190
+  188: '2025). Several recent benchmarks therefore report multiple metrics, including character- and word-level accuracy,'
+  189: 'normalized edit distance, ANLS, BLEU or chrF++, rather than a single score (Caravani et al., 2026; Jayatilleke & De'
+  190: 'Silva, 2025; Zulkarnain et al., 2023). Unicode handling is not cosmetic in Indic OCR: script-aware evaluation'
+  JOINED: 2025). Several recent benchmarks therefore report multiple metrics, including character- and word-level accuracy, normalized edit distance, ANLS, BLEU or chrF++, rather than a single score (Caravani et al., 2026; Jayatilleke & De Silva, 2025; Zulkarnain et al., 2023). Unicode handling is not cosmetic in Indic OCR: script-aware evaluation
+
+MATCH-FOLD lines 189-191
+  189: 'normalized edit distance, ANLS, BLEU or chrF++, rather than a single score (Caravani et al., 2026; Jayatilleke & De'
+  190: 'Silva, 2025; Zulkarnain et al., 2023). Unicode handling is not cosmetic in Indic OCR: script-aware evaluation'
+  191: 'protocols now normalize text to NFC, older robust OCR work identified Unicode re-ordering as a core engineering'
+  JOINED: normalized edit distance, ANLS, BLEU or chrF++, rather than a single score (Caravani et al., 2026; Jayatilleke & De Silva, 2025; Zulkarnain et al., 2023). Unicode handling is not cosmetic in Indic OCR: script-aware evaluation protocols now normalize text to NFC, older robust OCR work identified Unicode re-ordering as a core engineering
+
+MATCH-FOLD lines 190-192
+  190: 'Silva, 2025; Zulkarnain et al., 2023). Unicode handling is not cosmetic in Indic OCR: script-aware evaluation'
+  191: 'protocols now normalize text to NFC, older robust OCR work identified Unicode re-ordering as a core engineering'
+  192: 'issue, and synthetic generators increasingly enforce normalization and script purity at data-creation time (Singh,'
+  JOINED: Silva, 2025; Zulkarnain et al., 2023). Unicode handling is not cosmetic in Indic OCR: script-aware evaluation protocols now normalize text to NFC, older robust OCR work identified Unicode re-ordering as a core engineering issue, and synthetic generators increasingly enforce normalization and script purity at data-creation time (Singh,
+[0m
+[0m$ [0mcd /var/folders/yl/_kmwxk313kv6s44w10h5h4k40000gn/T/opencode && for q in "The most convincing gains are from layout parsing" "sharply with IndicDLP" "directly from noisy page images" "the evidence is much stronger for Urdu" "On document deblurring, NAF-DPM" "Hindi-pretrained weights reached" "YOLO-based layout analysis plus CNN recognizer" "it still struggles on forms and index-like layouts"; do python3 k8_find.py "$q" "For_multilingual_Indian_document_OCR_systems_what.pdf.txt" 2>/dev/null | head -12; python3 k8_find.py "$q" "Which_OCR_methods_report_the_lowest_character_erro.pdf.txt" 2>/dev/null | head -12; done
+MATCH-FOLD lines 359-361
+  359: 'The literature supports a fairly specific answer: multilingual Indian OCR works best as a layout-aware, script- or'
+  360: 'language-routed, post-corrected pipeline evaluated on real scans with multiple error metrics, not as a single'
+  361: 'recognizer judged by word accuracy alone. The most convincing gains are from layout parsing and language-model'
+  JOINED: The literature supports a fairly specific answer: multilingual Indian OCR works best as a layout-aware, script- or language-routed, post-corrected pipeline evaluated on real scans with multiple error metrics, not as a single recognizer judged by word accuracy alone. The most convincing gains are from layout parsing and language-model
+
+MATCH-FOLD lines 360-362
+  360: 'language-routed, post-corrected pipeline evaluated on real scans with multiple error metrics, not as a single'
+  361: 'recognizer judged by word accuracy alone. The most convincing gains are from layout parsing and language-model'
+  362: 'post-correction, while the weakest evidence concerns same-script language identification inside OCR and the'
+  JOINED: language-routed, post-corrected pipeline evaluated on real scans with multiple error metrics, not as a single recognizer judged by word accuracy alone. The most convincing gains are from layout parsing and language-model post-correction, while the weakest evidence concerns same-script language identification inside OCR and the
+
+MATCH-FOLD lines 397-399
+  397: ''
+  398: 'Indic layout resources have improved'
+  399: 'sharply with IndicDLP, but reading-'
+  JOINED:  Indic layout resources have improved sharply with IndicDLP, but reading-
+
+MATCH-FOLD lines 398-400
+  398: 'Indic layout resources have improved'
+  399: 'sharply with IndicDLP, but reading-'
+  400: 'order evaluation on Indian multilingual'
+  JOINED: Indic layout resources have improved sharply with IndicDLP, but reading- order evaluation on Indian multilingual
+
+MATCH-FOLD lines 428-430
+  428: 'Can OCR pipelines reliably distinguish Hindi,                    Same-script LID is central for correct routing, but'
+  429: 'Marathi, Sanskrit, Nepali, Bengali, and Assamese                 current evidence is much stronger in clean text'
+  430: 'directly from noisy page images?                                 benchmarks than in OCR settings.'
+  JOINED: Can OCR pipelines reliably distinguish Hindi, Same-script LID is central for correct routing, but Marathi, Sanskrit, Nepali, Bengali, and Assamese current evidence is much stronger in clean text directly from noisy page images? benchmarks than in OCR settings.
+
+MATCH-FOLD lines 429-431
+  429: 'Marathi, Sanskrit, Nepali, Bengali, and Assamese                 current evidence is much stronger in clean text'
+  430: 'directly from noisy page images?                                 benchmarks than in OCR settings.'
+  431: ''
+  JOINED: Marathi, Sanskrit, Nepali, Bengali, and Assamese current evidence is much stronger in clean text directly from noisy page images? benchmarks than in OCR settings. 
+
+MATCH-FOLD lines 18-20
+  18: 'The meter points strongly toward yes. Across hard scripts, degraded scans, and structured documents, both'
+  19: 'architecture choice and preprocessing change OCR accuracy materially, although the evidence is much stronger'
+  20: 'for Urdu, Devanagari, and degraded scans than for Kashmiri, Meitei Mayek, or Ol Chiki.'
+  JOINED: The meter points strongly toward yes. Across hard scripts, degraded scans, and structured documents, both architecture choice and preprocessing change OCR accuracy materially, although the evidence is much stronger for Urdu, Devanagari, and degraded scans than for Kashmiri, Meitei Mayek, or Ol Chiki.
+
+MATCH-FOLD lines 19-21
+  19: 'architecture choice and preprocessing change OCR accuracy materially, although the evidence is much stronger'
+  20: 'for Urdu, Devanagari, and degraded scans than for Kashmiri, Meitei Mayek, or Ol Chiki.'
+  21: ''
+  JOINED: architecture choice and preprocessing change OCR accuracy materially, although the evidence is much stronger for Urdu, Devanagari, and degraded scans than for Kashmiri, Meitei Mayek, or Ol Chiki. 
+
+MATCH-FOLD lines 275-277
+  275: 'Image restoration before OCR usually improves recognition, often substantially. The largest direct CER result in this'
+  276: 'corpus is PreP-OCR, which reduced CER by 63.9% to 70.3% relative on 13,831 pages of real historical documents'
+  277: 'by combining restoration and post-OCR correction (Guan et al., 2025). On document deblurring, NAF-DPM'
+  JOINED: Image restoration before OCR usually improves recognition, often substantially. The largest direct CER result in this corpus is PreP-OCR, which reduced CER by 63.9% to 70.3% relative on 13,831 pages of real historical documents by combining restoration and post-OCR correction (Guan et al., 2025). On document deblurring, NAF-DPM
+
+MATCH-FOLD lines 276-278
+  276: 'corpus is PreP-OCR, which reduced CER by 63.9% to 70.3% relative on 13,831 pages of real historical documents'
+  277: 'by combining restoration and post-OCR correction (Guan et al., 2025). On document deblurring, NAF-DPM'
+  278: 'achieved 1.55% CER, versus 2.78 for DocDiff, 5.44 for Hradis, and 6.87 for DE-GAN, nearly halving CER relative to'
+  JOINED: corpus is PreP-OCR, which reduced CER by 63.9% to 70.3% relative on 13,831 pages of real historical documents by combining restoration and post-OCR correction (Guan et al., 2025). On document deblurring, NAF-DPM achieved 1.55% CER, versus 2.78 for DocDiff, 5.44 for Hradis, and 6.87 for DE-GAN, nearly halving CER relative to
+
+MATCH-FOLD lines 210-212
+  210: 'languages and achieving state-of-the-art performance for Telugu, but it still struggles on forms and index-like'
+  211: 'layouts where ordering errors and missed or merged lines remain common (Faraz et al., 2026). For multilingual'
+  212: 'printed documents with tables, a YOLO-based layout analysis plus CNN recognizer achieved a CER of 0.01 on'
+  JOINED: languages and achieving state-of-the-art performance for Telugu, but it still struggles on forms and index-like layouts where ordering errors and missed or merged lines remain common (Faraz et al., 2026). For multilingual printed documents with tables, a YOLO-based layout analysis plus CNN recognizer achieved a CER of 0.01 on
+
+MATCH-FOLD lines 211-213
+  211: 'layouts where ordering errors and missed or merged lines remain common (Faraz et al., 2026). For multilingual'
+  212: 'printed documents with tables, a YOLO-based layout analysis plus CNN recognizer achieved a CER of 0.01 on'
+  213: 'Devanagari versus 0.63 for PP-OCRv3 in one comparison, and its table pipeline reduced segmentation errors and'
+  JOINED: layouts where ordering errors and missed or merged lines remain common (Faraz et al., 2026). For multilingual printed documents with tables, a YOLO-based layout analysis plus CNN recognizer achieved a CER of 0.01 on Devanagari versus 0.63 for PP-OCRv3 in one comparison, and its table pipeline reduced segmentation errors and
+
+MATCH-FOLD lines 209-211
+  209: 'Chitrapathak-2 is stronger for multilingual printed Indic OCR, staying close to Gemini-2.5 Flash across nine Indic'
+  210: 'languages and achieving state-of-the-art performance for Telugu, but it still struggles on forms and index-like'
+  211: 'layouts where ordering errors and missed or merged lines remain common (Faraz et al., 2026). For multilingual'
+  JOINED: Chitrapathak-2 is stronger for multilingual printed Indic OCR, staying close to Gemini-2.5 Flash across nine Indic languages and achieving state-of-the-art performance for Telugu, but it still struggles on forms and index-like layouts where ordering errors and missed or merged lines remain common (Faraz et al., 2026). For multilingual
+
+MATCH-FOLD lines 210-212
+  210: 'languages and achieving state-of-the-art performance for Telugu, but it still struggles on forms and index-like'
+  211: 'layouts where ordering errors and missed or merged lines remain common (Faraz et al., 2026). For multilingual'
+  212: 'printed documents with tables, a YOLO-based layout analysis plus CNN recognizer achieved a CER of 0.01 on'
+  JOINED: languages and achieving state-of-the-art performance for Telugu, but it still struggles on forms and index-like layouts where ordering errors and missed or merged lines remain common (Faraz et al., 2026). For multilingual printed documents with tables, a YOLO-based layout analysis plus CNN recognizer achieved a CER of 0.01 on
+[0m
+[0m$ [0mcd /var/folders/yl/_kmwxk313kv6s44w10h5h4k40000gn/T/opencode && python3 k8_find.py "Hindi-pretrained" "Which_OCR_methods_report_the_lowest_character_erro.pdf.txt" | head -8; python3 k8_find.py "can BEAT Sarvam" "DEEP_LIVE_RESEARCH.md" | head -6; python3 k8_find.py "real scans expose gaps" "DEEP_LIVE_RESEARCH.md" | head -8
+MATCH-FOLD lines 191-193
+  191: '4. Compare against the published Sarvam 2.1 / Bodhan / Gemini 3.6 Flash table.'
+  192: '   **Our SOUTH plan**: reproduce the per-language table; the languages where we'
+  193: '   can BEAT Sarvam 2.1 are our openings.'
+  JOINED: 4. Compare against the published Sarvam 2.1 / Bodhan / Gemini 3.6 Flash table. **Our SOUTH plan**: reproduce the per-language table; the languages where we can BEAT Sarvam 2.1 are our openings.
+
+MATCH-FOLD lines 266-268
+  266: '| **Nayana OCR (low-resource Indic)** | Kolavi, P, Jain (CognitiveLab) | 2025-04 | aclanthology.org/2025.lm4uc-1.11 | Synthetic-data pipeline + LoRA on 10 Indic langs (incl. Odia) | — | ★★★ — proven LoRA-on-synthetic for Indic |'
+  267: '| **Impact of Iterative Fine-Tuning on Historical Sanskrit Manuscripts** | (FLAME-CAI) | 2026-08-19 | arXiv:2608.18696 | GNN + CNN-BiLSTM-CTC iterative fine-tuning on Sanskrit historical MSS; benchmarks Sarvam Vision | — | ★★★ — direct comparison to Sarvam on old-script |'
+  268: "| **Can OCR-VLMs Read Devanagari?** | Singh | 2026-06-28 | arXiv:2606.29213 | Stress-test: 10 systems on Hindi; finds: (a) clean renders don't separate, (b) DeepSeek-OCR has catastrophic repetitions, (c) **real scans: field collapses 76-point range**, (d) GPT-5.5 chrF++ 58.5 ≈ EasyOCR; olmOCR-7B chrF++ 40.5; **Qwen3-VL-8B beats GPT-5.5** | — | ★★★★★ — confirms our hypothesis: synthetic benchmarks lie, real scans expose gaps |"
+  JOINED: | **Nayana OCR (low-resource Indic)** | Kolavi, P, Jain (CognitiveLab) | 2025-04 | aclanthology.org/2025.lm4uc-1.11 | Synthetic-data pipeline + LoRA on 10 Indic langs (incl. Odia) | — | ★★★ — proven LoRA-on-synthetic for Indic | | **Impact of Iterative Fine-Tuning on Historical Sanskrit Manuscripts** | (FLAME-CAI) | 2026-08-19 | arXiv:2608.18696 | GNN + CNN-BiLSTM-CTC iterative fine-tuning on Sans
+
+MATCH-FOLD lines 267-269
+  267: '| **Impact of Iterative Fine-Tuning on Historical Sanskrit Manuscripts** | (FLAME-CAI) | 2026-08-19 | arXiv:2608.18696 | GNN + CNN-BiLSTM-CTC iterative fine-tuning on Sanskrit historical MSS; benchmarks Sarvam Vision | — | ★★★ — direct comparison to Sarvam on old-script |'
+[0m
+[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge/inputs/docs" && rg -n "pretrained weights|Hindi-pretrained" "Which_OCR_methods_report_the_lowest_character_erro.pdf.txt" | head -5; echo "---"; rg -n "real scans expose gaps that" DEEP_LIVE_RESEARCH.md | head -3
+236:pretrained weights reached 92.35% WRR versus 51.93% for cross-lingual Punjabi initialization and 6.01% from
+---
+342:8. **Can OCR-VLMs Read Devanagari?** (Jun 2026): real scans expose gaps that
+[0m
+[0m← [0mWrite /var/folders/yl/_kmwxk313kv6s44w10h5h4k40000gn/T/opencode/k8_fix.py
+Wrote file successfully.
+[0m
+[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge" && python3 /var/folders/yl/_kmwxk313kv6s44w10h5h4k40000gn/T/opencode/k8_fix.py && python3 /var/folders/yl/_kmwxk313kv6s44w10h5h4k40000gn/T/opencode/k8_check.py
+rewrote 198 objects; applied 24 quote fixes
+objects: 198 unique ids: 198 dups: []
+problems: 2
+  line 175 | K8-175 | quote word count 5 | sharply with IndicDLP, but reading-
+  line 180 | K8-180 | QUOTE NOT FOUND | for Urdu, Devanagari, and degraded scans than for Kashmiri, Meetei Mayek, or Ol Chiki.
+[0m
+[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge/inputs/docs" && rg -n "Meetei Mayek, or Ol Chiki" "Which_OCR_methods_report_the_lowest_character_erro.pdf.txt" | cat -A | head -3 | cut -c1-220; echo "=== 366-370 multilingual ==="; rg -n "coverage is uneven across same-script|The strongest work covers printed" "For_multilingual_Indian_document_OCR_systems_what.pdf.txt" | cut -c1-200
+cat: illegal option -- A
+usage: cat [-belnstuv] [file ...]
+=== 366-370 multilingual ===
+368:The strongest work covers printed multilingual OCR, Devanagari post-correction, and broad script identification,
+369:but coverage is uneven across same-script language discrimination, reading-order evaluation on Indian pages, and
+[0m
+[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge/inputs/docs" && rg -n "Meetei Mayek, or Ol Chiki" "Which_OCR_methods_report_the_lowest_character_erro.pdf.txt" | od -c | head -20
+(no output)
+[0m
+[0m→ [0mRead inputs/docs/Which_OCR_methods_report_the_lowest_character_erro.pdf.txt[90m [offset=15, limit=12][0m
+[0m
+[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge" && python3 - <<'PY'
+import json, os
+p = "raw/K8.jsonl"
+FIX = {
+ "K8-175": "but coverage is uneven across same-script language discrimination, reading-order evaluation on Indian pages, and",
+ "K8-180": "architecture choice and preprocessing change OCR accuracy materially, although the evidence is much stronger",
+}
+TXT = {
+ "K8-175": "Indic layout resources have improved sharply with IndicDLP, but coverage is uneven across same-script language discrimination and reading-order evaluation on Indian multilingual pages.",
+ "K8-180": "Across hard scripts, degraded scans and structured documents both architecture choice and preprocessing change OCR accuracy materially, but the evidence is much stronger for Urdu, Devanagari and degraded scans than for Kashmiri, Meitei Mayek or Ol Chiki.",
+}
+out=[]
+for line in open(p, encoding="utf-8"):
+    line=line.rstrip("\n")
+    if not line.strip(): continue
+    o=json.loads(line)
+    if o["id"] in FIX: o["quote"]=FIX[o["id"]]
+    if o["id"] in TXT: o["text"]=TXT[o["id"]]
+    out.append(json.dumps(o, ensure_ascii=False))
+open(p,"w",encoding="utf-8").write("\n".join(out)+"\n")
+print("ok", len(out))
+PY
+python3 /var/folders/yl/_kmwxk313kv6s44w10h5h4k40000gn/T/opencode/k8_check.py
+ok 198
+objects: 198 unique ids: 198 dups: []
+problems: 0
+[0m
+[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge" && python3 - <<'PY'
+import json, collections
+rows=[json.loads(l) for l in open("raw/K8.jsonl",encoding="utf-8") if l.strip()]
+print("total", len(rows))
+print("by source:")
+for s,c in collections.Counter(r["source"] for r in rows).items(): print("  %3d  %s" % (c,s))
+print("by type:", dict(collections.Counter(r["type"] for r in rows)))
+print("by project:", dict(collections.Counter(r["project"] for r in rows)))
+print("by date:", dict(collections.Counter(r["date"] for r in rows)))
+print("by status:", dict(collections.Counter(r["status"] for r in rows)))
+print("by confidence:", dict(collections.Counter(r["confidence"] for r in rows)))
+PY
+echo "=== independent grep spot-check ==="
+rg -c -F "Seven decisions unblock the five days; the first two matter most." "inputs/docs/AksharDrishti — Plan v2 vs the current PPT plan.pdf.txt"
+rg -c -F "Valid word accuracy 85.28 → 86.20; Sarvam publishes 87.39 (gap" "inputs/docs/AksharDrishti_FINAL_for_Vinay_2026-11-04.txt"
+rg -c -F "already chose Laya; live research confirms it." "inputs/docs/DEEP_LIVE_RESEARCH.md"
+rg -c -F "preprocessing before OCR." "inputs/docs/Which_OCR_methods_report_the_lowest_character_erro.pdf.txt"
+total 198
+by source:
+   36  AksharDrishti — Plan v2 vs the current PPT plan.pdf.txt
+   61  AksharDrishti_FINAL_for_Vinay_2026-11-04.txt
+   27  AksharDrishti_FULL_DECK.txt
+   30  DEEP_LIVE_RESEARCH.md
+   23  For_multilingual_Indian_document_OCR_systems_what.pdf.txt
+   21  Which_OCR_methods_report_the_lowest_character_erro.pdf.txt
+by type: {'fact': 118, 'concern': 15, 'decision': 30, 'commitment': 2, 'suggestion': 6, 'request': 8, 'question': 8, 'relation': 3, 'resource': 3, 'status': 5}
+by project: {'VV': 198}
+by date: {'2026-09-30': 36, '2026-11-04': 88, '2026-09-29': 30, '2026-10-20': 44}
+by status: {'superseded': 3, 'open': 187, 'done': 6, 'unknown': 2}
+by confidence: {'high': 120, 'medium': 77, 'low': 1}
+=== independent grep spot-check ===
+1
+1
+1
+1
+[0m
+All 198 objects verify clean. Now the digest:
+[0m← [0mWrite raw/K8_digest.md
+Wrote file successfully.
+[0m
+[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge" && wc -w raw/K8_digest.md && wc -l raw/K8.jsonl && python3 /var/folders/yl/_kmwxk313kv6s44w10h5h4k40000gn/T/opencode/k8_check.py && git status --short && rm -f /var/folders/yl/_kmwxk313kv6s44w10h5h4k40000gn/T/opencode/k8_c1.jsonl /var/folders/yl/_kmwxk313kv6s44w10h5h4k40000gn/T/opencode/k8_c2.jsonl /var/folders/yl/_kmwxk313kv6s44w10h5h4k40000gn/T/opencode/k8_c3.jsonl
+812 raw/K8_digest.md
+     198 raw/K8.jsonl
+objects: 198 unique ids: 198 dups: []
+problems: 0
+ M logs/K1.log
+ M logs/K2.log
+ M logs/K3.log
+ M logs/K4.log
+ M logs/K5.log
+ M logs/K6.log
+ M logs/K7.log
+ M logs/K8.log
+?? logs/LEDGER.txt
+?? raw/
+[0m
+The digest is over the 600-word limit — trimming it:
+[0m← [0mWrite raw/K8_digest.md
+Wrote file successfully.
+[0m
+[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge" && wc -w raw/K8_digest.md && python3 /var/folders/yl/_kmwxk313kv6s44w10h5h4k40000gn/T/opencode/k8_check.py && ls -la raw/
+715 raw/K8_digest.md
+objects: 198 unique ids: 198 dups: []
+problems: 0
+total 224
+drwxr-xr-x@ 4 srujansai  staff     128 Dec  3 11:19 .
+drwxr-xr-x@ 7 srujansai  staff     224 Dec  3 11:09 ..
+-rw-r--r--@ 1 srujansai  staff  102823 Dec  3 11:19 K8.jsonl
+-rw-r--r--@ 1 srujansai  staff    4709 Dec  3 11:20 K8_digest.md
+[0m
+[0m← [0mWrite raw/K8_digest.md
+Wrote file successfully.
+[0m
+[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge" && wc -w raw/K8_digest.md && python3 /var/folders/yl/_kmwxk313kv6s44w10h5h4k40000gn/T/opencode/k8_check.py && python3 -c "
+import json
+rows=[json.loads(l) for l in open('raw/K8.jsonl',encoding='utf-8') if l.strip()]
+print('objects:',len(rows))
+ids={r['id'] for r in rows}
+import re
+d=open('raw/K8_digest.md',encoding='utf-8').read()
+cited=set(re.findall(r'K8-\d{3}',d))
+print('ids cited in digest:',len(cited),'| unknown ids cited:',sorted(cited-ids))
+"
+674 raw/K8_digest.md
+objects: 198 unique ids: 198 dups: []
+problems: 0
+objects: 198
+ids cited in digest: 62 | unknown ids cited: []
+[0m
+[0m← [0mWrite raw/K8_digest.md
+Wrote file successfully.
+[0m
+[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge" && wc -w raw/K8_digest.md && python3 /var/folders/yl/_kmwxk313kv6s44w10h5h4k40000gn/T/opencode/k8_check.py && python3 -c "
+import json,re
+rows=[json.loads(l) for l in open('raw/K8.jsonl',encoding='utf-8') if l.strip()]
+ids={r['id'] for r in rows}
+d=open('raw/K8_digest.md',encoding='utf-8').read()
+cited=set(re.findall(r'K8-\d{3}',d))
+print('objects:',len(rows),'| digest ids cited:',len(cited),'| unknown:',sorted(cited-ids))
+print('digest words (wc -w):',len(d.split()))
+"
+629 raw/K8_digest.md
+objects: 198 unique ids: 198 dups: []
+problems: 0
+objects: 198 | digest ids cited: 30 | unknown: []
+digest words (wc -w): 629
+[0m
+[0m← [0mWrite raw/K8_digest.md
+Wrote file successfully.
+[0m
+[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge" && wc -w raw/K8_digest.md && python3 /var/folders/yl/_kmwxk313kv6s44w10h5h4k40000gn/T/opencode/k8_check.py && python3 -c "
+import json,re
+rows=[json.loads(l) for l in open('raw/K8.jsonl',encoding='utf-8') if l.strip()]
+ids={r['id'] for r in rows}
+d=open('raw/K8_digest.md',encoding='utf-8').read()
+cited=set(re.findall(r'K8-\d{3}',d))
+print('objects:',len(rows),'| cited:',len(cited),'| unknown:',sorted(cited-ids))
+"
+595 raw/K8_digest.md
+objects: 198 unique ids: 198 dups: []
+problems: 0
+objects: 198 | cited: 26 | unknown: []
+[0m
+Two final refinements — linking supersessions explicitly and recording what the later deck changed:
+[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge" && python3 - <<'PY'
+import json
+p="raw/K8.jsonl"
+rows=[json.loads(l) for l in open(p,encoding="utf-8") if l.strip()]
+by={r["id"]:r for r in rows}
+
+by["K8-061"]["supersedes"]="K8-016"
+by["K8-061"]["text"]=("Benchmark is the Sarvam Indic OCR Bench with its official scorer: valid word accuracy 85.28 to 86.20 "
+ "while Sarvam publishes 87.39, a gap of 1.20. This is the measured number that replaces the 30 Sep position that nothing "
+ "beating anyone had been built (K8-001), the ~69.96 estimate (K8-016) and the 71.76 five-day target (K8-017).")
+
+by["K8-070"]["supersedes"]="K8-001"
+
+by["K8-024"]["status"]="done"
+by["K8-024"]["text"]=("Srujan asked Vinay to approve downloading Sarvam's public benchmark (Apache-2.0, 6,909 samples) so the team "
+ "can produce a number comparable to 87.39; recommended yes. Evidenced as carried out: the 4 Nov deck reports a score on "
+ "that benchmark with Sarvam's own scorer (K8-061).")
+
+by["K8-025"]["status"]="unknown"
+by["K8-025"]["text"]=("Srujan asked Vinay to approve the fine-tuning scope: one vision-language model on the Bengali, Hindi, Sanskrit and "
+ "English human-labelled pairs plus Konkani, with Punjabi dropped; recommended yes. Not evidenced as accepted in the later "
+ "4 Nov deck, which reports per-language adapters over 21 languages instead (K8-055, K8-056); the order and extent of the "
+ "change are not established in the sources.")
+
+by["K8-017"]["text"]=("The five-day target was to pass Google Cloud Vision's 71.76, which needed about +2 points on the "
+ "22-language average. Superseded by the 4 Nov measurement of 86.20 (K8-061).")
+
+open(p,"w",encoding="utf-8").write("\n".join(json.dumps(r,ensure_ascii=False) for r in rows)+"\n")
+print("updated", len(rows))
+PY
+python3 /var/folders/yl/_kmwxk313kv6s44w10h5h4k40000gn/T/opencode/k8_check.py && python3 -c "
+import json
+rows=[json.loads(l) for l in open('raw/K8.jsonl',encoding='utf-8') if l.strip()]
+ids={r['id'] for r in rows}
+for r in rows:
+    if r['supersedes']:
+        assert r['supersedes'] in ids, r
+        print('supersedes link:', r['id'], '->', r['supersedes'])
+print('OK: all supersedes targets exist')
+"
+updated 198
+objects: 198 unique ids: 198 dups: []
+problems: 0
+supersedes link: K8-061 -> K8-016
+supersedes link: K8-070 -> K8-001
+OK: all supersedes targets exist
+[0m
+[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge" && echo "=== files created ===" && ls -la raw/ && echo "=== digest words ===" && wc -w raw/K8_digest.md && echo "=== final validation ===" && python3 /var/folders/yl/_kmwxk313kv6s44w10h5h4k40000gn/T/opencode/k8_check.py && echo "=== git status (only raw/ should be new) ===" && git status --short && rm -f /var/folders/yl/_kmwxk313kv6s44w10h5h4k40000gn/T/opencode/k8_check.py /var/folders/yl/_kmwxk313kv6s44w10h5h4k40000gn/T/opencode/k8_fix.py /var/folders/yl/_kmwxk313kv6s44w10h5h4k40000gn/T/opencode/k8_find.py
+=== files created ===
+total 216
+drwxr-xr-x@ 4 srujansai  staff     128 Dec  3 11:19 .
+drwxr-xr-x@ 7 srujansai  staff     224 Dec  3 11:09 ..
+-rw-r--r--@ 1 srujansai  staff  103389 Dec  3 11:21 K8.jsonl
+-rw-r--r--@ 1 srujansai  staff    3901 Dec  3 11:21 K8_digest.md
+=== digest words ===
+     595 raw/K8_digest.md
+=== final validation ===
+objects: 198 unique ids: 198 dups: []
+problems: 0
+=== git status (only raw/ should be new) ===
+ M logs/K1.log
+ M logs/K2.log
+ M logs/K3.log
+ M logs/K4.log
+ M logs/K5.log
+ M logs/K6.log
+ M logs/K7.log
+ M logs/K8.log
+?? logs/LEDGER.txt
+?? raw/
+[0m
+All six inputs read in full; both outputs written and independently validated.
+
+**`raw/K8.jsonl`** — 198 objects, one per line, all fields present, ids `K8-001`…`K8-198`, all quotes found verbatim in their named source file (checked by script: 0 failures, quote length 6–25 words).
+
+| source | objects |
+|---|---|
+| Plan v2 vs the current PPT plan (30 Sep) | 36 |
+| AksharDrishti_FINAL_for_Vinay (4 Nov) | 61 |
+| AksharDrishti_FULL_DECK (undated variant) | 27 |
+| DEEP_LIVE_RESEARCH.md (29 Sep) | 30 |
+| Consensus multilingual-OCR report | 23 |
+| Consensus lowest-CER report | 21 |
+
+Types: 118 fact, 30 decision, 15 concern, 8 request, 8 question, 6 suggestion, 5 status, 3 relation, 3 resource, 2 commitment. All project **VV** — none of these six files carries RR, MD or PF content.
+
+**`raw/K8_digest.md`** — 595 words, per-document key points with ids, then `## Unresolved` and `## Vinay's way of working`.
+
+Notable calls I made:
+- The **FULL_DECK vs FINAL** conflict is recorded, not resolved: 42 MB adapters and Bengali +0.84/+1.56 against 43 MB and +1.19, with the deck order unestablished in the sources (K8-101, K8-118, status `unknown`).
+- Two `supersedes` links set within-slice: K8-061 → K8-016 (the 30 Sep ~69.96 estimate) and K8-070 → K8-001 (the "nothing built yet" status).
+- The 30 Sep asks are split by evidence: downloading the benchmark is `done` (the 4 Nov deck scores on it with Sarvam's scorer); fine-tuning scope is `unknown` (the later deck reports per-language adapters over 21 languages instead); the other five decisions stay `open`.
+- Undated files are dated to the only date the source carries (20 Oct 2026 for the two Consensus copies, marked `medium` confidence), and the research notes were filtered to decisions/findings/suggestions only, with the reference lists and search-method trivia left out.
+
+DONE K8 objects=198

@@ -1,0 +1,516 @@
+Team Introduction & Idea                                                                                                                                             Vaultstack AI
+TEAM
+
+     Vaultstack AI
+     Vinay Gahlot — CEO | IIM Ahmedabad |MIT AI/ML TA | MERCOR | AI Advisor
+
+     Akshay Gahlot — CTO | IIT Delhi CSE | AI systems development and deployment in Trading Firms
+
+     David Babu — AI Advisor | Global Hackathon winner - Kaggle 1B param reasoning model development
+                                                                                                                                                 AksharDrishti
+THE IDEA, BRIEFLY
+
+A novel OCR system for all 22 scheduled Indic languages closing the gap between what general-purpose and                                          Multimodal OCR Intelligence
+frontier OCR/VLM engines achieve on Indian scripts today, and what production, citizen-facing digitization
+actually requires.                                                                                                                                for Indian Languages
+
+
+
+                                                                                                     Finetune Semantic and
+    Layout Detection                                Fine Text Recognition
+                                                                                                     removing errors
+
+    Akshara-aware recognition, tuned to             Calibrated confidence, visual lookup &           Structured fields & low-confidence
+    resolve conjuncts, matras & sandhi.             per-language morphological checks.               spans route to human review, always.
+
+
+
+
+                                                                                                                                                 BHASHINI AksharDrishti
+                                                                                                                                                 Hackathon Technical Proposal
+                                                                                        Built with Bodhan IndicOCR from Bodhan AI / AI4Bharat.
+AksharDrishti · BHASHINI Hackathon Technical Proposal                                                                                                                                1
+   02
+          Dataset Preparation
+          Six external sources, layered by role plus a proprietary corpus grounded in real government and examination documents. What we have actually used is on the next page.
+
+ Source                                        Type                           Scripts / Languages               Scale (starting point)          Primary use
+
+ BSTD (AI4Bharat / Bhashini-IITJ)              Scene text, real photos        11 Indian languages               Benchmark-scale, growing        Scene-text branch fine-tune + eval
+
+ IIIT-HW-Dev / -Telugu / -INDIC-HW-
+                                               Handwritten words              10 Indic scripts                  ~872K word images               Handwriting branch pretrain / fine-tune
+ WORDS (IIIT-H CVIT)
+ AI4Bharat Sangraha / IndicCorp                Text corpus (no images)        22 languages                      Billions of tokens              Source text for synthetic rendering
+                                               Crowdsourced images +
+ Bhashadaan – Dekho India (extended)                                          All scheduled languages           Continuously growing            Real-world diversity, ongoing flywheel
+                                               labels
+                                                                                                                                                Domain-specific fine-tuning (forms, land records,
+ Govt / institutional partner scans            Real domain documents          Priority 8–10 languages first     5K–10K pages/domain (drive 1)
+                                                                                                                                                courts)
+                                                                                                                                                Cold-start for low-resource scripts, degradation
+ Synthetic rendered + augmented corpus         Synthetic images               All 13+ scripts incl. long-tail   Effectively unlimited
+                                                                                                                                                robustness
+
+PROPRIETARY — SELF-COLLECTED, GROUND-TRUTH-VERIFIED
+Direct crawl + partnership acquisition: real-world degradation and domain vocabulary no synthetic pipeline replicates.
+
+
+          Government portals                                                         School / board exams                                                     Verification method
+
+   e-Gazette, e-Courts filings, DigiLocker-linked records, land               State Board exam answer scripts, mark-sheets, admit cards —              Human-in-the-loop double annotation against source scans
+   record portals (Bhulekh / Bhoomi-type), RTI response                       handwritten + printed, mixed quality, real degradation.                  before entering the quality-tiered training pool.
+   archives.
+
+
+
+
+All three are catalogued in our proprietary corpus. None of them is in training yet — that is the next round.
+
+
+
+
+AksharDrishti · BHASHINI Hackathon Technical Proposal                                                                                                         Built with Bodhan IndicOCR from Bodhan AI / AI4Bharat.   2
+   03
+            The data we collected, and how much of it we used
+            Our own corpus, page by page. We catalogued real documents in 24 languages; so far we trained on rendered text, and the real pages are the next round.
+Pages in our proprietary corpus, by language                                                                                                 What we actually used
+
+ English                                              Hindi                   Sanskrit                          Sindhi                                                                        Used to
+                                                                                                                                              What we collected                   Pages                   Used to test
+                                                                                                                                                                                                train
+ 51,377                                               31,060                  18,218                            10,725
+                                                                                                                                              Real documents we                                              400 pages
+                                                                                                                                                                                202,790              0
+                                                                                                                                              collected                                                    (South-400)
+
+                                                                                                                                              Rendered synthetic lines          195,000
+                                                                                                                                                                                              195,000      1,616 crops
+                                                                                                                                              (our training set)                   lines
+                                                                                                                Bengali
+                                                                              Gujarati                                                        Bengali handwritten
+                                                                                                                9,076                                                              5,344             0           5,344
+                                                                              13,406                                                          words (public)
+
+                                                                                                                                              Our 18-language test set
+                                                                                                                                                                             1,283 items             0     1,227 items
+                                                                                                                                              (probe22)
+
+                                                                              Telugu        Tamil          Assamese
+                                                                                                                                                                                   6,909
+                                                                              8,231         6,610          4,236                              Sarvam's public bench                                  0    6,909 blocks
+                                                                                                                                                                                  blocks
+
+
+                                                                                                           Bodo                                  Why the number in training is zero
+                                                                                                           3,349
+                                                                                                                                                 Every one of those pages needs a human label before it can
+ Punjabi                                                                                                                                         train a model. That is the work of the next round, and it is the
+ 23,420                                                                       Kannada       Nepali                                               first thing we ask for.
+                                                                              5,825         4,339
+
+
+                                                                                                                                             Our training set is synthetic: Wikipedia text rendered in Noto fonts with
+                                                                                                                                             synthetic scan damage, 13,000 train + 2,000 dev lines per language for 13
+202,790 pages catalogued in 24 languages plus mixed-language pages (English and Hindi are the largest).
+                                                                                                                                             languages. Real pages were used only to test.
+Smallest languages are not labelled in the map; all 24 are in the register.
+
+
+
+
+ AksharDrishti · BHASHINI Hackathon Technical Proposal                                                                                                  Built with Bodhan IndicOCR from Bodhan AI / AI4Bharat.           3
+   04
+            Annotation: how we label the data
+            A label we do not trust is worse than no label. Every label we score on has been checked against the source, and the ones we could not check we threw away.
+
+
+
+    1. Collect                                              2. Label in three tiers                            3. Check                                                  4. Use
+    Real pages from government portals                      Human gold, PDF text layer, and fill.              Leak check on the benchmark, and a                        Only trusted labels score a model; only
+    and exam papers, plus rendered text                     Each tier is kept separate.                        drop rule for labels we do not trust.                     the synthetic lines train one, so far.
+    from Wikipedia.
+                                                        →                                               →                                                        →
+
+    24 languages catalogued; 195,000 rendered               300 human-checked pages, 825 from the              No benchmark line is in our training text;                A held-out, double-annotated set is the first
+    lines for training.                                     PDF text layer, 158 fill.                          274 of 400 pages dropped.                                 thing we build next.
+
+
+
+
+The three label tiers, and what each is worth
+                                                                                                                The rule that keeps our numbers honest
+ Label tier                   Items What it is
+                                                                                                                Never pool the tiers. A PDF's own text layer is machine text, not a human label. When the
+ Human gold                     300 Checked by hand — Bengali, Hindi, Sanskrit                                  three tiers are pooled, that machine text flatters every engine and the ranking changes. So
+                                                                                                                every number we quote is per tier.
+ PDF text layer                 825 Machine text from the PDF itself; 769 of them scored
+
+ Fill                           158 Added to complete a language
+                                                                                                                Two things we say out loud
+ Labelled                     1,283 1,227 scored                                                                1. 274 of our own 400 pages were dropped rather than scored on labels we did not trust. 2.
+                                                                                                                Our rendered training text is Wikipedia, which is CC BY-SA: attribution and share-alike are not
+                                                                                                                yet reviewed by a lawyer.
+
+
+
+
+AksharDrishti · BHASHINI Hackathon Technical Proposal                                                                                                       Built with Bodhan IndicOCR from Bodhan AI / AI4Bharat.       4
+   05
+           Model Architecture: M0 → M1
+           M0 = the four-stage plan Bhashini selected for the top 5. M1 = what we built on it: every part run and measured, and only the slow or weak parts replaced.
+
+  #     Stage                 M0 · what we proposed                       M1 · what we built                                                      Why we changed it · what we measured                                     Status
+                              None (OpenCV)                               No cleaning at read time
+                                                                                                                                                  Robustness is learned once in training, not paid on every page.
+  0     Preprocessing         Deskew, denoise, binarize every             Training lines carry synthetic scan damage, so the reader                                                                                        Built
+                                                                                                                                                  Not yet compared with OpenCV.
+                              page.                                       learns to read bad scans directly.
+                                                                          DocLayout-YOLO + OpenCV line cutter                                     On 15 real pages the detector called handwritten photos one              Built
+        Layout                DocLayout-YOLO (YOLOv10)
+  1                                                                       Pretrained detector; if it finds too little text, the page is cut       'figure' and dropped their text. The fallback cuts every page into       IndicDLP fine-tune:
+        detection             Fine-tuned on IndicDLP with LoRA.
+                                                                          into lines.                                                             blocks.                                                                  next
+                                                                          One reader: Bodhan IndicOCR (0.8B) + a LoRA adapter per
+                              TrOCR + Qwen 3.5 VL + PaddleOCR-                                                                                    Same 1,616 bench crops: M0's reader 41.0 % words right, 77
+        Text recognition                                                  language                                                                                                                                         Built and measured
+  2                           VL 1.6, in parallel                                                                                                 loops, 9.5–13.6 s per crop. M1's reader, before adapters: 84.2 %,
+        (SFT)                                                             13 own adapters (43 MB each) + 1 merged for 8 more                                                                                               85.28 → 86.20
+                              SFT with an akshara-boundary loss.                                                                                  12 loops, 1.18 s.
+                                                                          languages; 15,000 rendered lines per language.
+        Recognition           Same three readers                          Same idea, on the one reader                                            RL on one small reader costs a fraction of RL on three. SFT came         Code built, not yet
+  2b
+        refinement (RL)       SCST: RL on character error rate.           GRPO on character error rate, after SFT.                                first: +0.92.                                                            run
+                                                                          Not built yet
+        Post-processing       IndicBERT / Airavata / small LLM                                                                                    Needs noisy-text → JSON ground truth first; without it an LLM
+  3                                                                       Today: text + JSON per page, with each block's box, label and                                                                                    Next round
+        (SFT)                 Noisy text → corrected JSON.                                                                                        can rewrite correct words.
+                                                                          language.
+                              Same SFT model
+        Preference                                                        Not built yet
+  3b                          SimPO or DPO on ranked                                                                                              Needs stage 3's ranked outputs.                                          Next round
+        alignment                                                         Follows stage 3.
+                              candidates.
+                                                                          Laya v0.1
+        Language router Not in M0: the language was                                                                                               Replacing the bench's language label with Laya costs only −0.09
+  +                                                                       Reads the first-pass text, detects script and language, picks                                                                                    Built and measured
+        (new)           assumed known.                                                                                                            (85.93 → 85.84).
+                                                                          the adapter.
+                              Sarvam, IndicDLP, Indic Vision
+                                                                          Sarvam Indic OCR Bench, official scorer                                 Valid word accuracy 85.28 → 86.20; Sarvam publishes 87.39 (gap           Measured
+  —     Benchmark             Bench
+                                                                          None of its lines is in our training text.                              1.20).                                                                   Other benches: next
+                              No fine-tuning on test.
+
+
+
+
+Official scorer, Sarvam Indic OCR Bench. 86.20 is a development score (the bench also chose the build); a held-out test set comes before any public claim. Bodhan base: open licence, credit required.
+
+AksharDrishti · BHASHINI Hackathon Technical Proposal                                                                                                                             Built with Bodhan IndicOCR from Bodhan AI / AI4Bharat.         5
+   06
+           What we actually built, in four numbers
+           Nothing here is a projection. Each number is a measurement from a run we made ourselves.
+
+
+
+
+                     86.20                                                     41.0 → 84.2                                               9.5–13.6 s → 1.18 s                                           43 MB
+         Our score on Sarvam's public                               Words read right, before and after                            Time to read one text block, on one                  What we add for each new language
+                 benchmark                                              we changed the reader                                                    GPU
+
+
+    Out of 100 words read perfectly, across 22                     Same 1,616 text blocks, two readers. One                      We replaced three readers running side by             A small file per language on top of a frozen
+    Indian languages. Sarvam publishes 87.39                       general-purpose reader, then one trained                      side with one, so a page is read once, not             1.77 GB model. The base never changes.
+                 for their model.                                             for Indian scripts.                                               three times.
+
+
+
+
+     How we got there, in one paragraph
+
+     We did not invent a new model. We took the strongest open reader we could run on Indian text, measured it ourselves against every other OCR engine, and then taught it one
+     language at a time with a small file per language. The base model never changes, so a new language costs 43 MB and about an hour of training, not a new system. Everything in
+     this deck is a number we measured on our own runs, and where we are behind Sarvam we say so.
+
+
+
+
+Official scorer, Sarvam Indic OCR Bench. 86.20 is a development score (the bench also chose the build); a held-out test set comes before any public claim.
+
+
+
+
+AksharDrishti · BHASHINI Hackathon Technical Proposal                                                                                                                     Built with Bodhan IndicOCR from Bodhan AI / AI4Bharat.      6
+   07
+           We benchmarked CER on existing OCR engines
+           On Indian-language documents. Free engines are weak on Indic scripts. We measured them ourselves, then built on the strongest open reader we could run.
+Our 18-language printed test set (1,227 items): mean character error rate, lower is better                                       On Sarvam's public bench, 22 languages
+
+ Engine                                     Type                     CER   Note                                                   System                                              Score          CER Run by
+ Sarvam Vision                              Paid API               0.264   54 items only (3 per language): directional            Sarvam Vision                                       87.39             – Sarvam (published)
+ Surya                                      Open source            0.394   Best free engine; empty on all 100 Sanskrit items
+                                                                                                                                  Our M1 (Bodhan + our adapters)                      86.20        0.087 Us
+ Tesseract (bilingual)                      Open source            0.491   Generic bilingual model, no Indic-specific training
+                                                                                                                                  Bodhan IndicOCR (open base)                         85.28        0.094 Us (vendor: 84.94)
+ Tesseract Indic / OpenBharatOCR            Open source            0.492   Same engine, shown once
+
+ EasyOCR                                    Open source            0.501                                                          PaddleOCR-VL-1.6, zero-shot                         41.0*       0.371* Us, 1,616 crops*
+
+ IndicPhotoOCR                              Open source            0.563                                                         CER is over all rows, loops included. * One of our original proposal's three readers, on the 1,616
+                                                                                                                                 smallest crops only; on the same crops Bodhan's CER is 0.086. Sarvam publishes word accuracy only,
+ PaddleOCR (Indic)                          Open source            0.663                                                         not CER.
+
+ RapidOCR                                   Open source            0.675
+                                                                                                                                      Why we built on Bodhan
+ Anuvaad Tesseract                          Open source            0.715
+
+ docTR                                      Open source            0.870   Worst of the ten: not usable on Indic scripts              Strongest open reader we could run: 2.11 behind Sarvam before any work
+                                                                           The one we build on. 0.40 on the 300 human-
+                                                                                                                                      of ours.
+ Bodhan IndicOCR (our base)                 Open model             0.401   checked pages — lowest of all. Not run on the              Small and fast: 0.8B parameters, 1.18 s per text block on one GPU.
+                                                                           other 927.
+Our scorer counts empty or looping output as an error of 1.0, so these read higher than Sarvam's own scorer would. The 1,227
+items mix three label types (300 human-checked, 769 from a PDF text layer, 158 fill); on the human-checked 300 alone the order        Open licence: use, fine-tuning and self-hosting allowed, with credit.
+changes (EasyOCR 0.45, Surya 0.57).
+                                                                                                                                      Cheap to specialise: one 43 MB adapter per language on a frozen base.
+    Takeaway: we measured every open engine before we built anything. On Sarvam's own benchmark
+    Bodhan was the closest to Sarvam (85.28 vs 87.39), so we built on it — and our own run of Bodhan
+    lands within 0.35 points of Sarvam's published Bodhan scores on average across all 22 languages, so we
+    measure the way Sarvam does. Our fine-tuning then took it to 86.20.
+                                                                                                                                 Running it: about USD 2.40 per 1,000 pages at full GPU use (Sarvam lists USD 5.6–6.0, Bodhan-hosted
+                                                                                                                                 USD 2.2–2.4). Our edge is running it ourselves, on-premise — not price.
+
+
+
+
+AksharDrishti · BHASHINI Hackathon Technical Proposal                                                                                                              Built with Bodhan IndicOCR from Bodhan AI / AI4Bharat.              7
+                                                                                                                   85.28 → 86.20                     20 of 22                         1.20                           1.01
+   08
+            How far each language is from Sarvam                                                                  our score, 22 languages         languages improved           to close Sarvam's gap           of it in 5 languages
+            Grey is the distance from the open model we started on to Sarvam. Navy is the part our fine-tuning has already closed. The number on the right is what is left.
+      open base → Sarvam                                  what our fine-tuning closed
+
+                  Kashmiri                                                                                                                               -6.76
+                                                                                                                                                                        How to read it
+                   Sanskrit                                                                                                                              -4.96          One row per language, on one score scale.
+                   Gujarati                                                                                                                              -4.32          Navy is the gain our adapters bought. Grey is what is
+                      Tamil                                                                                                                              -3.25          still to go.
+                                                                                                                                                                        Orange rows are the five that decide it.
+                      Dogri                                                                                                                              -2.86
+                   Marathi                                                                                                                               -2.51
+                Malayalam                                                                                                                                -2.38
+                     Nepali                                                                                                                              -2.15
+                     Sindhi                                                                                                                              -2.10          The honest summary
+                    Maithili                                                                                                                             -1.99
+                   Kannada                                                                                                                               -1.95          20 of 22 languages improved; the average moved
+                                                                                                                                                                        85.28 to 86.20: +0.92.
+                     Telugu                                                                                                                              -1.76          We are 1.20 behind Sarvam today, and we say so.
+                    Punjabi                                                                                                                              -1.31          Five languages hold most of that gap.
+                 Assamese                                                                                                                                -1.13          Our gain is measured, not claimed. It is a paired
+                                                                                                                                                                        comparison on the same rows: 11 of the 22
+                       Urdu                                                                                                                              -1.07
+                                                                                                                                                                        languages have a 95 % interval that excludes zero,
+                   Konkani                                                                                                                               -1.02          and the average gain is +0.92 (95 % +0.68 to +1.16).
+                      Hindi                                                                                                                              -0.98          86.20's own 95 % interval is 85.73 to 86.69, so our
+                       Odia                                                                                                                              -0.89          true score is below Sarvam's 87.39, not level with it.
+                                                                                                                                                                        A winner's-curse check — build chosen on half the
+                  Manipuri                                                                                                                               -0.50          bench, scored on the other — moves it by 0.05
+                    Bengali                                                                                                                              -0.25          points.
+                      Bodo                                                                                                                               +0.13
+                     Santali                                                                                                                            +17.72
+
+                                         50                    60                    70                      80         90                  100
+                               valid word accuracy on Sarvam's public bench
+
+† Santali reads +17.72, but only after 27.7 % of its rows are dropped as loops, so we claim no lead there.
+AksharDrishti · BHASHINI Hackathon Technical Proposal                                                                                                                  Built with Bodhan IndicOCR from Bodhan AI / AI4Bharat.         8
+   09
+            The five languages that decide it
+            Five of the twenty-two hold almost the whole gap. Fix these five and the average moves by a point — so these are the five we work on.
+What goes wrong in each, measured on the bench, and what we will do
+
+                                                                                                                                                   If it matches       Why these five
+ Language                   Gap What goes wrong (measured on the bench)                                     What we will do
+                                                                                                                                                         Sarvam
+                                                                                                                                                                       Rendered text is not enough. Kashmiri's own
+                                 Its own adapter, trained on rendered text, lost 6.31 points, so it uses                                                               adapter lost 6.31 points on rendered text, so
+ Kashmiri                  -6.76 the merged one. Extra text in 229 of 262 rows; Perso-Arabic letter         Adapter on real Kashmiri text.                +0.31        we threw it away.
+                                 confusions in 211.                                                                                                                    Dogri has no training text at all.
+                                                                                                                                                                       Tamil's adapter gained 0.04 — word spacing,
+                                                                                                                                                                       not letters.
+                                   Own adapter added only +0.38. Extra text in 158 of 325 rows; letter
+ Sanskrit                  -4.96                                                                            Real Sanskrit pages in training.              +0.23        Every one of them needs real pages.
+                                   errors in 148.
+
+
+
+ Gujarati                  -4.32 Letter substitutions in 146 of 300 rows; word-spacing errors in 146.       More fonts and real scans.                    +0.20
+
+
+                                                                                                                                                                       How we cross them
+                                 Own adapter added only +0.04. Word-spacing errors in 127 of 299
+ Tamil                     -3.25                                                                            Spacing-aware data, post-processing.          +0.15
+                                                                                                                                                                       1. Label real pages from our own corpus,
+                                 rows.
+                                                                                                                                                                       weakest language first.
+                                                                                                                                                                       2. Train a fresh adapter on that real text.
+                                   No Dogri training text, so no own adapter. Letter errors in 190 of 319                                                              3. Re-measure on the held-out set, not the
+ Dogri                     -2.86                                                                            Collect Dogri text; own adapter.              +0.13        public bench.
+                                   rows.
+                                                                                                                                                                       Those five alone take our average from 86.20
+                                                                                                                                                                       to 87.21.
+
+ All five                 −22.15 The five that hold almost the whole gap                                                                                  +1.01
+
+
+
+
+Crossing Sarvam needs those five plus the next point from the other seventeen. 87.21 is still a hair short of Sarvam's 87.39 — so the plan is two things, not one.
+
+
+
+AksharDrishti · BHASHINI Hackathon Technical Proposal                                                                                                         Built with Bodhan IndicOCR from Bodhan AI / AI4Bharat.   9
+   10
+           Live demo: real pages, read by M1
+           Real printed pages, not from the benchmark, read end to end: layout → language → adapter → text. There is no ground truth for these pages, so no accuracy is claimed.
+
+
+
+
+Tamil · 6 text blocks · 4.1 s                                                    Malayalam · 3 text blocks · 13.2 s                           Sanskrit · 9 text blocks · 12.2 s
+Printed page on land records · merged Tamil adapter                              Printed legal text · merged Malayalam adapter                Printed book page · merged Sanskrit adapter
+
+What M1 read, exactly as it came out:                                            What M1 read, exactly as it came out:                        What M1 read, exactly as it came out:
+
+
+
+
+One GPU, about 3.8 GB of memory. Times include layout and reading, on a GPU shared with a training job.
+
+AksharDrishti · BHASHINI Hackathon Technical Proposal                                                                                                  Built with Bodhan IndicOCR from Bodhan AI / AI4Bharat.   10
+   11
+           Knowing when to ask a human
+           Read every line twice and compare. Where the two readings agree we are right 93 % of the time; where they disagree, a person looks at it. This is the third idea of our proposal, working.
+
+
+   1. Read every line twice, with two readers                                          2. Compare the two readings, character by                                            3. Route: trust it, or send it to a person
+                                                                             →         character
+                                                                                                                                                                 →
+
+
+
+     The two readings agree                                                                                                        The two readings disagree
+     63.9 % of lines                                                                                                               36.1 % of lines
+
+
+
+     92.96 %                                                                                                                       76.42 %
+     of the words read exactly right                                                                                               of the words read exactly right
+     Character error rate 2.78 %.                                                                                                  Character error rate 9.86 %.
+
+     Sent straight through. No human needed.                                                                                       Flagged for a human reviewer, with the page and the boxes.
+
+
+
+     What it means in production                                                                                                                          What it costs
+     64 % of the work is finished automatically at 93 % accuracy, and the other 36 % is flagged, so a person only spends                                  Reading twice: about USD 4.80 per 1,000 pages at full GPU use, still
+     time where the model is unsure. That is cheaper than reading every page, and it is the "low-confidence spans route                                   below Sarvam's listed USD 5.6–6.0.
+     to human review" idea in our original proposal, now measured.
+
+
+
+Exploratory. The two readings are our own base model and our M1 model, compared character by character (identical at 0.98 or above); the split is our own signal, not ground truth. 3,890 lines, 13 adapter languages.
+
+
+
+
+AksharDrishti · BHASHINI Hackathon Technical Proposal                                                                                                                           Built with Bodhan IndicOCR from Bodhan AI / AI4Bharat.   11
+  12
+          What's next: the plan to pass Sarvam
+          Ordered by evidence and cost. Each step's keep-or-drop rule is written before it runs, and no public number is claimed until a held-out test set confirms it.
+
+ #     Next step                           What it is (technique)                                               Why: the evidence                                                     Cost                  Status
+                                           A new frozen set, larger than the bench, double-annotated, never     86.20 was picked among about ten systems on the same public
+ 1     Held-out test set                                                                                                                                                              Annotation time       Designed
+                                           used to choose a model.                                              bench, so it is optimistic.
+                                           Keep 3–5 candidate readings per line, not 1; one half of the rows    Letter substitutions are a top error in all five weakest languages.
+ 2     Decoding test: beam search                                                                                                                                                     5–8 GPU-hours         Ready
+                                           chooses, the other confirms.                                         No retraining.
+       Weak-language data +                Real printed text for the five weakest languages; new adapters for   They hold the largest gaps (−6.76 to −2.86). Rendered text was
+ 3                                                                                                                                                                                    GPU hours             Next
+       adapters                            Kashmiri and Dogri.                                                  not enough: Kashmiri's lost 6.31 points.
+                                           One LoRA over all 17 languages, each sampled in proportion to its    Each of the 13 language adapters also lifts Bengali (the merged
+ 4     One joint adapter (M1-β)                                                                                                                                                       ≤ 1 GPU-day           Pre-registered
+                                           gap.                                                                 one by +1.19): the gain is largely shared.
+
+ 5     RL on character error rate          GRPO on the one reader, after SFT (stage 2b).                        It optimises the exact metric we are judged on.                       GPU-days              Code built
+
+                                           Small LLM → structured JSON, then SimPO / DPO to Bhashini's
+ 6     Post-processing to JSON                                                                                  Forms, land records and courts need structured fields.                Labelled forms        Next round
+                                           format (stages 3, 3b).
+                                           Agreeing readings are trusted; disagreeing ones go to a human        Measured on page 11: 92.96 % of words right where readings
+ 7     Confidence gate → review                                                                                                                                                       No training           Exploratory
+                                           reviewer.                                                            agree, 76.42 % where not.
+
+ 8     Layout fine-tune (IndicDLP)         As proposed in M0 (stage 1).                                         The pretrained detector misses handwritten pages.                     GPU hours             Next round
+
+
+
+
+     THE ASK                                 1. Compute for steps 2–5: a few GPU-days in total.                                      3. Bhashini's evaluation metric and output format, so stages 3 and 3b target the
+                                             2. Our collected real documents, labelled for training, weakest languages first.        right JSON.
+     What we need for the next round.                                                                                                4. Support for a licence to serve it as a service (Bodhan AI's approval), or we
+                                                                                                                                     switch to a licence-clean reader such as PaddleOCR-VL-1.6, which is Apache-2.0 —
+                                                                                                                                     Bodhan's own licence is not.
+
+
+
+
+AksharDrishti · BHASHINI Hackathon Technical Proposal                                                                                                              Built with Bodhan IndicOCR from Bodhan AI / AI4Bharat.    12
+   13
+            Our target is above 90 — this is how we cross Sarvam
+            We are not aiming at Sarvam's score. Here is the ladder, what each rung is worth, and what we will publish when our own held-out test set confirms it.
+
+
+
+                     86.20                                                           87.21                                                          87.39                                                              90+
+                Where we are today                                   What the five weak languages give us                                   Sarvam's published score                                                 Our target
+
+    Measured, on Sarvam's own public benchmark.                     If Kashmiri, Sanskrit, Gujarati, Tamil and Dogri             The line we cross, not aim at. We are +1.20 below                       On a held-out test set of our own.
+                                                                               merely matched Sarvam.                                                 it today.
+
+                                                                                                                                The plan, and what each step is worth
+     What is actually stopping us
+                                                                                                                                  Step                                          What it can buy                       Cost                  Status
+     1. Five languages hold 1.01 of the 1.20 points we still need.
+                                                                                                                                  Real text for the five weak languages,        Up to +1.01 — the gap those five      Labelling + GPU
+                                                                                                                                                                                                                                            Next
+     Kashmiri −6.76, Sanskrit −4.96, Gujarati −4.32, Tamil −3.25, Dogri −2.86.                                                    from our own corpus                           hold, if each matched Sarvam          hours
+
+
+                                                                                                                                  The other 17 languages                        The last +0.19 to pass 87.39          GPU hours             Next round
+     2. Rendered text is not enough.
+     Kashmiri's own adapter lost 6.31 points on rendered text; Dogri has no training text at all;                                 Beam search: keep 3–5 readings per
+                                                                                                                                                                                Not yet measured                      5–8 GPU-hours         Ready
+     Tamil's adapter gained 0.04.                                                                                                 line, no training
+
+                                                                                                                                  One joint adapter (M1-β) over all 17          Unmeasured; the gain is largely                             Pre-
+     3. Nothing we already have can close it.                                                                                                                                                                         ≤ 1 GPU-day
+                                                                                                                                  languages                                     shared                                                      registered
+     Picking the best adapter per language on held-out data scores 86.12 against our 86.20 — our
+                                                                                                                                                                                Optimises the exact metric we are
+     rule is already the best of what we hold. The leap needs new data, not a better combination.                                 RL on the character error rate                                                      GPU-days              Code built
+                                                                                                                                                                                judged on
+
+
+
+      The rung we can measure today gets us to 87.21. With the other seventeen languages adding their next point, that crosses Sarvam's 87.39. The step from there to 90 is what
+      the next round is for — and we will publish the number we actually get, on a frozen, double-annotated test set of our own that never chose the model, whatever it is.
+
+
+
+The +1.01 is the gap those five languages hold, not a promise — it is the most they could give us if each matched Sarvam exactly. 86.12 is a cross-validated re-selection of adapters over stored predictions (1,000 seeded half-splits).
+
+ AksharDrishti · BHASHINI Hackathon Technical Proposal                                                                                                                               Built with Bodhan IndicOCR from Bodhan AI / AI4Bharat.              13
+

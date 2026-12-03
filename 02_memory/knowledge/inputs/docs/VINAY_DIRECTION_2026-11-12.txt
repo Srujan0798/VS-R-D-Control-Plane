@@ -1,0 +1,974 @@
+Vaultstack AI · AksharDrishti                                                           Internal direction paper · 12 November 2026
+
+
+
+
+ INTERNAL · NOT FOR THE PUBLIC REPO · NOT A SCORE
+
+
+ Where this project goes after the 11 November
+ call
+ What Vinay has been asking for since September, what the night call changed, which open bases
+ can be sold, what the company can charge for, and the work a teammate or a new winter hire can
+ start without being briefed again.
+
+  This paper does not start anything. It does not name a base as decided, download a weight, run a model, call a paid
+  API, freeze a test, or publish a number. Training starts only when the owner says launch, and only after the gates in
+  section 10. A recommendation in this paper is a recommendation. It is not permission.
+
+
+ Who this is for
+ Vinay, who asked on the night of 11 November for a morning report of models and of what can be done. Srujan, who
+ holds direction. Anyone hired onto the OCR work, including the two or three people Vinay said he would bring from
+ the winter internship, and any friend he and Srujan later name. The September team names are history. They are not
+ live lanes and they are not waiting on this paper.
+
+ How to read it
+     • If you are new, read sections 1, 4, 8, 9 and 10 before you open a model card. The model table is not the job.
+     • If you are choosing a base, read sections 5 and 6, then stop at the gate. You do not name the base. The owner
+     does.
+     • If you are pricing or talking to a buyer, read section 7. Do not invent a rate. Do not say a statute forces
+     on-premises deployment.
+     • If you are about to train, score, or download, stop. Section 8 is the list of things that look like the next step and are
+     not.
+ Prices, licence sentences and public benchmark numbers below were read on 12 November 2026 from the files
+ named in section 13, which themselves quote the vendor pages and the licence files. A number printed by another
+ company is that company's exam. It is not ours.
+
+
+ 1. The decision, on one page
+ The product is an Indic document system for India's 22 scheduled languages plus English: layout, recognition, a
+ check by a person where the model is unsure, and structured output. The company is Vaultstack AI. The work is
+ AksharDrishti. The test Vinay set on 11 November is commercial. If the effort cannot be sold, there is no point doing it,
+ because a salary has to come from something the company can charge for.
+
+ Two options are discarded. Staying on the Bodhan weights is discarded. Buying a licence to keep using those
+ weights is also discarded. He offered the licence first. Srujan said build on open source. Vinay agreed that the licence
+ will keep hurting commercialisation, and that the result cannot be commercialised directly. The reason is not a rumour
+ about a 250 million dollar clause, and it is not that the weights are closed. The licence itself calls the models
+ open-weight. The reason to leave is in section 3.
+
+ What stays is everything built on top of a reader: the page geometry, the script routing, the akshara handling, the
+ human review, the harness that measures a run, and the idea in his own slides. What changes is the model. He said
+ that in one sentence: only the model needs to change.
+
+  The first base to discuss, not yet chosen: PaddleOCR-VL 1.6. Its Apache-2.0 licence file has been quoted. A copy of
+  the weights is already on this machine. Its vocabulary already contains Indic script tokens, measured from the file,
+  which is not the same thing as a reading score. He named Paddle on the call, and his own architecture slides
+  already named PaddleOCR-VL 1.6 as a recognition base. Nothing runs until he writes the name down as the base.
+
+
+
+
+Internal. For Vinay and the people who will do this work. Not a public claim.                                               Page 1
+Vaultstack AI · AksharDrishti                                                             Internal direction paper · 12 November 2026
+
+
+
+
+ The first proof, after he names a base, is a smoke on pages already on disk: for each script, READ or GAP, under a
+ rule already written and not yet executed. It is not a public number placed next to Sarvam's 87.39. That comparison
+ waits for a different test, frozen by the owner, disjoint from the set used to build the old system, larger than 6,909
+ pages, and run once under a protocol written before the run. No such test exists. The old pitched figure, 86.195233,
+ belongs to the Bodhan-era system. It is retired as a claim for any new base.
+
+ He is willing to stop running this as a small one-person project. On the call he said he will identify the right people and
+ bring two or three, from those who came for the winter internship, and that a college friend would be welcome. Srujan
+ said fourth-year friends are in placements and are not familiar with this kind of training. So the condition for growing
+ the team is not another conversation. It is a written plan a new person can execute. This paper is that plan. Hiring
+ against a price waits until three paid samples have shown that the checking costs less than the buyer pays.
+ Automation that already exists is listed in section 9. Automation that does not exist is not pretended.
+
+
+ 2. What he has been asking for, from the first meetings
+ The 11 November call is not a new company. It is the commercial sentence that was missing from a direction he has
+ repeated since September. A new hire who starts from the call alone will think the job is 'pick a model'. The job is
+ older than that.
+
+ 2.1 9 and 10 September — label what we have, and the pipeline is the right shape
+ On 9 September, in writing, he said to first focus on how to label the dataset already in hand, and that he would share
+ the whole dataset. The labelling problem he was pointing at is still the real one: government and exam scans do not
+ arrive with clean text, and a PDF that already has a text layer is free ground truth where that layer is trustworthy.
+ Code can live on GitHub. The data does not.
+
+ On 10 September he said, of the pipeline, that he had got it and that he thought it was in the right direction. He would
+ share the full data, starting with a hundred samples and with twenty samples for working experiments. The early team
+ notes name him, and name other people for ingest and for northern languages. Those assignments are history. The
+ standing rule since then is that there are no teammate lanes to revive, and that Vinay is a peer in the technical work:
+ nothing in this paper waits on his approval of a gate Srujan holds, and nothing is 'reported up' as if he were a second
+ boss of the repository. He does decide headcount, the first buyer, and whether a price is acceptable. That split is in
+ section 9.
+
+ 2.2 29 September — research, then a plan, then a cross-question, then execution
+ The 29 September meeting is the last long working session before the architecture slides became the plan. The lines
+ the project treats as his, and only those lines, say the following. Each is shortened from the verbatim note with
+ ellipses, not reworded:
+
+      L1. Research, then discuss, then execute: "whatever process I would be doing, I'll just walk you through the process.
+      You need to do that, and then based on it… we can discuss those things and then start executing."
+      L3. A flowchart before a training run: "first you need to determine, like, how to train an OCR problem… flowchart, like
+      what's the process, how to start, what to do then."
+      L5. Redo the research and compare it with the recipe already built. The recipe stands unless something better is
+      shown. That recipe is why the earlier entry reached a top five.
+      L7. Benchmark existing engines, all 22 languages, five or ten samples each. Not a giant new collection.
+      L8. Current state, target, and the papers, and only then training.
+      L10. "before, like jumping into training the OCR… very good recipe was developed… if you got something better, we
+      will go for that."
+      L11. "I think I have already prepared that architecture. This PPT I have shared with you… it's full architecture."
+      L12. A 15 to 20 minute cross-question before execution. Present the plan, question it, then execute.
+      L13. Cover languages beyond the ones already worked, before a final.
+      L14. The deliverable is a draft research plan. He discusses it. Then it is final.
+
+
+
+
+Internal. For Vinay and the people who will do this work. Not a public claim.                                                 Page 2
+Vaultstack AI · AksharDrishti                                                         Internal direction paper · 12 November 2026
+
+
+
+
+      L9. He offered more people and asked how many were needed. That offer named people from September. It is not the
+      staffing plan of 11 November.
+
+ Two sentences that appear in later write-ups were not his. "AI itself is enough" is Srujan's line. The proposal to
+ integrate existing models rather than invent a new backbone is Srujan's proposal, which the meeting records him
+ accepting. Do not put "no novel backbone", a 44-to-48-hour clock, or "decisions locked" in his mouth. He did not say
+ those words.
+
+ 2.3 The slides are the architecture, and they already named today's base
+ His slide deck, recorded in the product specification, is the architecture a new person inherits. The company line on
+ the slide has a typo; the name is Vaultstack AI. The idea on the first slide is a multimodal OCR for all 22 scheduled
+ Indic languages: layout, fine text recognition, semantic cleanup, akshara-aware handling of conjuncts, matras and
+ sandhi, a calibrated confidence, a visual lookup, per-language morphology, structured fields, and a person on every
+ low-confidence span.
+
+ The stages, in the order the slides give them:
+
+     • Stage 0. Ordinary image cleanup before any model sees the page.
+     • Stage 1. Layout. The slide names a detector fine-tuned on an Indic layout set. The licence of that layout set is still
+     unknown. Do not download it to close the gap.
+     • Stage 2. Recognition, in parallel, of three readers: a TrOCR-style model, Qwen 3.5 VL, and PaddleOCR-VL 1.6,
+     with an akshara-boundary auxiliary loss. The later technical note marks training TrOCR from scratch as the part to
+     drop. The akshara loss is the part to keep if a fine-tune is ever launched. The loss is an idea in a slide. It is not a
+     launch.
+     • Stage 2b. A reinforcement step only where the training metric and the judging metric diverge. Not the first training
+     run.
+     • Stage 3. Noisy text into structured JSON. This is the layer a buyer of records actually pays for. Plain text is the
+     commodity.
+ The slides say evaluation is direct inference, and that the test set is not what the model is fine-tuned on. That
+ sentence is the seed of the rule in section 8. His stage 2 already names PaddleOCR-VL 1.6. The months after the
+ slides went down a Bodhan path because those weights read Indic text well and were in hand. The 11 November call
+ returns the project to the open base in his own architecture and drops the Bodhan detour. It does not throw away the
+ stages.
+
+ 2.4 What the commercial test adds, and what it does not cancel
+ From September through the slides, the ask was: label the data, keep the pipeline, cover all 22 languages, compare
+ against the recipe, write a draft, cross-question it, and do not jump into training. From 11 November, the same ask
+ has a filter. A base that cannot be sold is not "something better" than the recipe. It fails before accuracy is discussed.
+ Bodhan fails that filter. Surya fails it as a base, for a different clause, and remains useful as a reader to compare
+ against. The harness, the stages, and the human review do not fail it. They are what a hire can be pointed at on the
+ first day.
+
+
+ 3. The 11 November call, in his words, and one correction
+ The call was the evening of 11 November 2026. The transcript is saved verbatim in an internal file. That file must not
+ be committed: the repository is public. This section is the part a new person needs. Quotes are his, or Srujan's where
+ labelled.
+
+
+
+
+Internal. For Vinay and the people who will do this work. Not a public claim.                                             Page 3
+Vaultstack AI · AksharDrishti                                                            Internal direction paper · 12 November 2026
+
+
+
+
+ 3.1 What was said
+      He opened by saying a different model had to be chosen, and offered a licence: "we can take some license… I will
+      send you that. There is an option, like we can use it."
+      Srujan: "No, no. But why to take a license? Like to make our own, we need to use open source and then build it on top
+      of it."
+      Vinay, after saying he had seen both options and that the other path takes more time: "that license will always hurt us
+      in terms of when we want to commercialize that." Then: "We can't directly commercialize."
+      He named the alternatives in speech. "Clan Paddle" is Paddle. "Data labs or data log" is Datalab, the company behind
+      Surya and Chandra. He then said "Surya is also there." He also said to look for some new good OCR. Datalab, Surya,
+      Chandra and Docling are not one thing. Docling is a separate MIT pipeline and is treated in section 6.
+      "So look for those models and then we'll move with things from scratch."
+      On the work already done: "what we developed as sensors on top of those things, I think these are in the right
+      direction. Only we need to change the model."
+      On the base: "we need to choose a model which have already some Indic tokenizers, or we need to add Indic
+      tokenizers to some and then make our model."
+      On the report: "which model, like so if we discard both, then which model we need to take? Maybe one, two, three."
+      And: "by morning give me some ideas what can be done then go from there."
+      On competitors: Srujan said they are competitors, so the competitor's model cannot be used again. Vinay agreed, and
+      described it as a licensed model. The spoken line "It's not open weight" is corrected in section 3.2.
+      The commercial test, twice: "if we are putting efforts, man, at least we should be able to commercialize that. If we are
+      not able to do that, no point doing that." And: "when I pay you something, how will I pay if I don't commercialize
+      anything?"
+
+
+ 3.2 The licence correction — why Bodhan is out
+ The Indic Open Model License v1.0, from the IITM Bodhan-AI Foundation, updated 5 September 2026, is on disk and
+ was read. The human summary loses where it disagrees with the full text. The points that decide the call:
+
+     • The preamble calls the models open-weight and allows no-cost research, government, nonprofit and commercial
+     use, including self-hosting your own product. Spoken "it's not open weight" is loose. Do not repeat it as the reason.
+     • A derivative includes a fine-tune, a distillation, a merge, a quantisation, or a model trained substantially on the
+     software's output. A fine-tune of Bodhan is still under this licence.
+     • "Host" means an API or endpoint where a third party submits inputs and gets output, or fine-tunes, without
+     receiving the weights. Hosting for a third party needs prior written approval and a separate commercial agreement.
+     • A product where the model is only an internal component, and no third party receives the inference interface or
+     the raw output as such, is not hosting. A paid public OCR API does not fit that room. A back office that never
+     exposes the model might. That room is not the company he described, which has to commercialise.
+     • There is a waiver if, within 90 days, you publicly release the derivative in substantially the same form under this
+     same licence and keep it current. That waiver gives the weights away. A deliberately weaker public release does
+     not qualify.
+     • A derivative that is made available must stay under this exact licence. It cannot be rebadged as proprietary.
+     Internal use of a derivative is exempt until it is made available.
+     • Attribution, when the model is made available: "Built with [Model Name] from Bodhan AI / AI4Bharat," at least as
+     prominent as any other third-party credit.
+     • Section 14, a separate licence above 500 million monthly active users or 250 million US dollars of annual
+     revenue, is not the startup problem. Do not use that line as the reason to leave.
+     • The licence does not grant rights in upstream components. The Bodhan card says the release incorporates
+     Apache-2.0 components, including a layout model, a Qwen component, and the Sarvam-30B tokenizer. A Bodhan
+     licence would not make those pieces ours. Do not lift the Sarvam tokenizer into a new base.
+     • Bodhan's own API is their hosted product. They are a competitor. He said not to build on the competitor's model.
+     Do not call that API.
+
+
+
+
+Internal. For Vinay and the people who will do this work. Not a public claim.                                                Page 4
+Vaultstack AI · AksharDrishti                                                                         Internal direction paper · 12 November 2026
+
+
+
+
+ Taking a licence is possible. He offered it. It is not the goal. The goal is a product the company can sell without asking
+ the competitor's permission each time a customer sends a page, and without being forced to publish the fine-tune
+ under their licence.
+
+ 3.3 People, written so a hire does not wait to be told
+ He will identify the right people for this OCR work. He said he now has some clarity on the type of person the system
+ needs, and that he will bring two or three, looking at who came for the winter internship. A person Srujan knows from
+ college would be welcome. Srujan said he does not have that person: fourth-year friends are preparing for
+ placements, and none of them are familiar with this kind of training, so teaching them the whole stack would be a long
+ process. He also wants Srujan on agentic work and on other projects, not only on OCR. That is why section 9 splits
+ the OCR work into three seats instead of one heroic job. A new person should be able to take one seat from this
+ paper. They should not need Srujan to re-explain the call.
+
+ The report he asked for by morning is this paper: one, two or three models, and ideas for what can be done. Section 6
+ is the models. Section 7 is the ideas. Sections 9 and 10 are how a second and a third person do the work.
+
+
+ 4. The company this becomes
+ Narrow first. Vaultstack sells Indic documents that a buyer can trust: a page goes in, a checked record comes out, the
+ uncertain spans were seen by a person, and the weights behind a product that leaves the building are weights the
+ company can keep. Broad after that, in three layers. Each layer has a different licence need. Mixing them is how the
+ Bodhan mistake gets repeated under a new name.
+
+ Layer                  What is sold                               What must be true first                        Who can start
+
+ A. Service, now as     A buyer pays for a delivered record:       The reader used on a customer's pages is       Seat 2, with Seat 3 checking
+ a design               courts, district offices, publishers,      not Bodhan and not a weight with a             the reader.
+                        archives. Scanning, reading, human         non-compete clause. Design can be
+                        check, structured file, accuracy report.   written before a base is named. A live run
+                                                                   waits until he names a base and a smoke
+                                                                   is allowed.
+
+ B. Appliance and       An air-gapped box for a land-record        A base under Apache-2.0 or MIT, quoted         Seat 1 measures. Seat 3 clears
+ extractor              office, or a self-hosted extractor for a   from its own licence file, with no revenue     the licence. He names the
+                        bank, insurer or hospital. Annual fee.     cap and no clause barring a competing          base.
+                        The model stays in their building.         OCR product. A smoke that says which
+                                                                   scripts it actually reads.
+
+ C. The engine          A sub-licensable Indic OCR, no page        A fine-tune the company owns, on clean         Nobody, until he says launch.
+ other vendors          cap, no compete clause, support and        text, judged once on a frozen disjoint         Section 10, last step.
+ embed                  fine-tune sold around weights that stay    exam. This is the last layer. It is what his
+                        free.                                      commercial test finally means.
+
+ He said he is willing to put people on this if the future is planned. The planning answer is: sell layer A as a service as
+ soon as a permitted reader can be run; build layer B on the first base whose licence file and smoke both pass; reach
+ layer C only after the fine-tune is ours. Automate the measurement, the licence ledger and the accuracy report. Hire
+ the person who can check a script the current team cannot read. Do not hire a second person to chase another
+ unmeasured model.
+
+ A cloud API that resells someone else's recogniser cannot win on price. The cheap Indic page in the market, read on
+ 12 November, is about 0.10 to 0.50 rupees. The work that can be charged for is the language the cheap tier does not
+ cover, the check, the structure, and the right to run inside the buyer's building. Section 7 has the figures and the five
+ offers.
+
+
+
+
+Internal. For Vinay and the people who will do this work. Not a public claim.                                                              Page 5
+Vaultstack AI · AksharDrishti                                                        Internal direction paper · 12 November 2026
+
+
+
+
+ 5. What a new person inherits, and what is retired
+ 5.1 The stages do not get renamed
+ The frozen pipeline keeps its stage names: geometry, script agent, hypotheses, consensus, coordinate matrix, font
+ alignment, akshara, crops, glyph bank, reread, and metrics. Those names stay. A new reader is plugged into the
+ hypotheses step, where three readers already sit side by side. The product tree that holds those stage names is not
+ edited by this paper, and a hire does not edit it on the first week. When a swap is later authorised, the interface stays
+ and the weights behind two of the three slots change. The third slot, the handwriting reader the project already owns,
+ stays.
+
+ 5.2 Carry over
+     • Page geometry, line finding, and the strip tiling used to read a full page.
+     • The script router checkpoint that is ours (the six-head checkpoint, about 104 kilobytes). It is not Bodhan.
+     • The handwriting checkpoints trained from the IndicPhotoOCR line. They are not Bodhan. Do not delete them
+     while cleaning the Bodhan folder. Do not promote an old Bengali crop number as the product score. Lane A, the
+     official Bengali word-crop set, and lane B, the public Bengali document cell, are different exams from each other
+     and from the 22-language figure. Section 11.
+     • The failure taxonomy of eight modes, the PDF writer, the dispatcher seam, and the harness that runs a recipe
+     and a test.
+     • The character scorer that lives inside the bench folder. The folder name looks like a Bodhan folder. Deleting it
+     would destroy the official scorer and the bench. Do not delete it. Do not move it unless the owner asks.
+
+
+ 5.3 Retire for anything that is sold
+     • The Bodhan reader weights, on the order of 1.8 gigabytes, including the Sarvam-30B tokenizer.
+     • The LoRA and the merged LoRA on those weights, and the quantised ports of the same model.
+     • The per-language adapters whose targets are that model's decoder. They do not transfer to a new base.
+     • Any offer, demo, or customer file that would ship those weights or call Bodhan's API.
+ A written swap list of ten files already exists, starting at the Bodhan recogniser module. It is a map. It is not an
+ instruction to edit those files this week. One step in that write-up tells a future reader to score the new base on the
+ same 6,909-row bench. That step is wrong for this project. Section 8 says why, and it overrides that write-up.
+
+ The fastest legal first plug, after he names a base and allows a run, is a local engine adapter used only for the smoke.
+ It is not an edit of the frozen pipeline, and it is not a score of the 6,909-row bench.
+
+
+ 6. Models — one, two, three, and the rest labelled honestly
+ He asked for one, two or three. These three are the answer to discuss. None is chosen. "Quoted" means the licence
+ sentence was read from a file in that model's own repository. "Declared" means a card or a README names a
+ licence and the weight repository's licence file was absent. A declaration is not a quote. Public scores in this section
+ are their exams. They are not a reason to pick.
+
+ 6.1 First to discuss — PaddleOCR-VL 1.6
+ Repository: PaddlePaddle/PaddleOCR-VL-1.6. About 0.9 billion parameters. The weight file on disk is about 1.93
+ gigabytes, 43 files, already present under the local model directory. This paper did not download it. The licence file in
+ that directory is Apache License, Version 2.0, January 2004. The grant that was quoted from it is the ordinary Apache
+ grant: reproduce, prepare derivative works, display, perform, sublicense, and distribute. An Apache fine-tune can be
+ sold if the Apache notice is kept. The same Apache text was quoted for the earlier PaddleOCR-VL card and for the
+ small ERNIE base in that family.
+
+
+
+
+Internal. For Vinay and the people who will do this work. Not a public claim.                                            Page 6
+Vaultstack AI · AksharDrishti                                                         Internal direction paper · 12 November 2026
+
+
+
+
+ Tokenizer, measured from the local tokenizer file, vocabulary 100,295 plus 1,019 added tokens. This is coverage, not
+ a reading score:
+
+ Script                                   Tokens                          Script                    Tokens
+ Arabic                                   1,546                           Kannada                   148
+
+ Devanagari                               547                             Malayalam                 155
+
+ Bengali                                  341                             Gujarati                  149
+
+ Tamil                                    156                             Gurmukhi                  116
+
+ Telugu                                   108                             Oriya                     91
+
+ The 1.6 model card's language field, as recorded in the script matrix, does not name Hindi, Tamil, Telugu or Bengali.
+ Claims for Devanagari, Tamil and Telugu in that matrix sit on an older card or on the separate PP-OCRv5
+ recognisers, which are Apache and which name those scripts, and which do not include a Bengali, Kannada,
+ Malayalam, Gujarati, Odia, Punjabi, Meitei or Ol Chiki recogniser. The script matrix does not claim Ol Chiki, and it
+ marks Manipuri absent for both Meitei and Bengali. Santali is claimed only where a Devanagari model names it. A
+ public documentation page, read as a snippet during this research and not re-fetched for this PDF, describes the VL
+ line as supporting 109 languages and names Hindi in the introduction, with Tamil, Telugu and a Devanagari family
+ visible in a FAQ snippet. That snippet is not a smoke, and it is not a claim that every one of the 109 was listed. Token
+ counts are not a claim that the model reads the language.
+ Two holes, both open. The layout model PP-DocLayoutV3 carries an Apache badge on its card and its licence file
+ was absent (the raw URL returned 404). Fit on one 46 GB L40S is UNKNOWN, because the vendor publishes no
+ memory figure. The weights are 1.93 GB, so the arithmetic is comfortable. Arithmetic is not a measured fit. A
+ competitor, BharatOCR, already sells a Hindi API built on PaddleOCR PP-OCRv5 with PP-StructureV3, at 5 rupees a
+ page. The base is not a moat. The Indic document system on top of it is the moat, and only after the scripts it cannot
+ read are measured and then trained, on text we may use.
+
+ Paddle's own structure pipeline is layout, then detection, then recognition. The default recognition model is
+ Chinese-English. Their documentation says the recognition model name and directory can be swapped, including for
+ a fine-tune exported in their format. A third-party recogniser with a different interface is not a drop-in. That is Method
+ A in the method note: start from a vocabulary that already has the script, and do not add tokens for a script the smoke
+ marks READ.
+
+ 6.2 Second — a Qwen, as the base we would add Indic tokens to
+ Bodhan's own card says it sits on a Qwen 3.5 plus a Sarvam tokenizer. The shape is worth copying: a permissive
+ vision-language model, Indic tokens added where the smoke shows a gap, akshara-boundary loss as in the slides.
+ The weights are not worth copying, and the Sarvam tokenizer is not worth copying.
+
+ Four cards were read. Qwen2.5-VL-7B-Instruct, and Qwen3-VL at 2B, 4B and 8B Instruct. On all four, the licence file
+ in the weight repository returned HTTP 404. The card header declares Apache-2.0. The Apache grant sentence
+ quoted in the research file comes from Apache's own licence text and from a different repository,
+ Qwen2-VL-7B-Instruct, which does ship an Apache file, and from the Qwen3-VL GitHub licence, which is Apache.
+ That is a declaration plus an external quote. It is not a quote of these four weight repositories. Do not write "Qwen is
+ Apache" as if the file had been opened. A sibling, Qwen2.5-VL-3B-Instruct, ships a file and that file is the Qwen
+ research licence, which is non-commercial. The family is not one licence. If he names a Qwen, the first task of seat 3
+ is to get the licence file for that exact repository, or to point the build at the GitHub Apache file in writing and accept
+ that the weight file is still absent.
+
+ None of the four cards describes adding tokens. The 7B card names English only. The three Qwen3-VL cards say "32
+ languages" and name none of them. The project README for the same generation says 32 languages counted from
+ a different predecessor. Which 32, and whether any is Indic, is unknown from the card. The shipped vocabulary was
+ measured: 279 tokens across the Indic-family rows in that count (Devanagari 71, Bengali 47, Tamil 30, Malayalam 33,
+ Kannada 25, Gujarati 16, Telugu 14, Oriya 7, Gurmukhi 10, Sinhala 26), out of 151,643. Paddle's Devanagari count
+ alone is 547. This is why Qwen is Method B, the "add tokens" route, and why it is second rather than first. Published
+ weight size fits a 46 GB card for all four (the 8B weights are about 17.5 GB). The vendor's runtime memory note is
+ UNKNOWN for all four. There is no Qwen3-VL 7B card from Qwen.
+
+
+
+
+Internal. For Vinay and the people who will do this work. Not a public claim.                                             Page 7
+Vaultstack AI · AksharDrishti                                                                        Internal direction paper · 12 November 2026
+
+
+
+
+ 6.3 Third — GLM-OCR, for forms and Latin, not as the Indic brain
+ zai-org/GLM-OCR. The README sentence is: "The GLM-OCR model is released under the MIT License." The
+ licence file in the weight repository was absent (404). The walls note marks it sellable on that README sentence plus
+ the MIT grant, and labels the grant as the OSI text because the weight file was missing. Safetensors about 2.65 GB.
+ The card's languages are Chinese, English, French, Spanish, Russian, German, Japanese and Korean. No Indic
+ language is named. The card's 94.62 on OmniDocBench is their exam. Use this name when the question is "which
+ permissive model is a clean fine-tune for forms, tables and Latin documents". Do not use it as the answer to his
+ Indic-tokenizer sentence.
+
+ 6.4 Permissive models that are not the Indic answer
+ A fifteen-model pass, read on 12 November, tallied 9 permissive, 3 walled, 3 unread. Their public scores are in that
+ file and are not repeated here as a ranking. The permissive rows, with the licence file actually read unless noted:
+
+ Model                      Licence as read                            Language the card names                   Use in this project
+
+ Qianfan-OCR (Baidu)        Apache-2.0 file in the weight repo,        Card says 192 languages, including        The only card in that fifteen that
+                            including the right to sell.               Latin, Cyrillic, Arabic, South and        names a South or Southeast
+                                                                       Southeast Asian, and CJK. The             Asian script family. Still not a list
+                                                                       South and Southeast Asian family is       of our 22. Smoke before any
+                                                                       not itemised. Card says 4B; the           claim. Not downloaded.
+                                                                       model page says 5B.
+
+ Unlimited-OCR (Baidu)      MIT file in the weight repo, Copyright     Front matter says multilingual. No        A later smoke candidate. Not
+                            2026 Baidu, including sell.                per-language list.                        the Indic brain on the card.
+
+ DeepSeek-OCR               MIT file in the weight repo, including     Multilingual, no Indic list on the card   Permissive. Their
+                            sell.                                      read for this pass.                       OmniDocBench numbers are
+                                                                                                                 theirs.
+
+ DeepSeek-OCR-2             Apache-2.0 file in the weight repo.        The language field read earlier is the    Permissive. Not an Indic claim.
+                                                                       single word multilingual.
+
+ LightOnOCR-3-4B            Apache-2.0, project licence read.          The 3-4B card has no language list.       Permissive. Not the Indic
+                                                                       The 2-1B sibling names European           tokenizer he asked for.
+                                                                       languages plus Chinese and
+                                                                       Japanese.
+
+ MiniCPM-OCR 1.0            Apache-2.0, and the card says              Primary languages Chinese and             Permissive. Not Indic.
+                            weights are included.                      English.
+
+ OvisOCR2                   Apache-2.0 file, Copyright 2026            No language field and no language         Permissive. Their leaderboard
+                            Alibaba Cloud.                             named.                                    number is theirs.
+
+ olmOCR-2-7B-1025           Apache text read in the code               English-oriented.                         Permissive with a guidelines
+                            repository. The weight repo itself has                                               pointer. Not Indic.
+                            no licence file. The card also binds Ai2
+                            responsible-use guidelines.
+
+ dots.ocr (dots-studio)     MIT plus a dots.ocr licence                An in-house bench of 100 languages        Sellable with conditions.
+                            agreement. On conflict, MIT prevails.      is named. No per-language list is         Different product from
+                            The selling sentence allows derivative     printed.                                  dots.mocr.
+                            works in proprietary products, SaaS
+                            and APIs. Attribution is mandatory on
+                            fine-tuned weights: "Built with
+                            dots.ocr." A clause requires
+                            permission before digitising
+                            copyrighted publications. No revenue
+                            cap and no compete clause in the
+                            sections read. Governing law is the
+                            PRC.
+
+ dots.mocr                  Marked sellable. The agreement             Not collapsed with dots.ocr. Read the     A conditional permissive. Not
+ (rednote-hilab)            permits selling weights and                two agreements as two documents.          the first Indic base.
+                            derivatives, including SaaS and APIs.
+                            Restrictions read as acceptable-use,
+                            not a compete clause. MIT prevails on
+                            conflict. Fine-tuned weights require
+                            "Built with dots.mocr."
+
+
+
+
+Internal. For Vinay and the people who will do this work. Not a public claim.                                                                  Page 8
+Vaultstack AI · AksharDrishti                                                       Internal direction paper · 12 November 2026
+
+
+
+
+ Qianfan's "192 languages" is the card's sentence. It is not a measured list of Assamese, Bodo, Dogri, Kashmiri,
+ Konkani, Maithili, Manipuri, Nepali, Odia, Sanskrit, Santali, Sindhi and the rest. Treating it as the Indic base because
+ the card says South Asian would repeat the mistake of trusting a badge.
+
+ 6.5 Walled — useful as a comparison, forbidden as the product base
+     • Surya (Datalab). Code is Apache-2.0, quoted. Weights: a modified AI Pubs OpenRAIL-M, free for research,
+     personal use, and startups under 5 million dollars of funding or revenue. Attachment A section 2(c) bars a product
+     or service that competes with the licensor. Output has a share-alike. He named Surya. Use it as a reader to
+     compare. Do not fine-tune the product on it. Do not train on its outputs. Do not put it inside Docling and then sell
+     the result.
+     • Chandra (Datalab). Code Apache-2.0. Weights: modified OpenRAIL-M, startups under 2 million dollars, and the
+     README says they cannot be used competitively with Datalab's API. Same competition clause. Walled. Datalab is
+     not Docling.
+     • MinerU. The current project licence is Apache-2.0 plus extra terms: commercial use without a separate licence
+     until 100 million monthly active users or 20 million US dollars of monthly revenue, then a commercial licence is
+     required; an online service must say MinerU is used; breach terminates the licence. The weights card still says
+     AGPL-3.0. No compete clause, and a company of this size will not cross those ceilings. It is still marked walled
+     because of the ceiling, the attribution, the automatic termination, and the stale AGPL card. The OCR stage ships
+     ONNX exports of Paddle models, so Paddle's Apache terms come along. Not the recommended base.
+     • MonkeyOCR and Dolphin. The licence file that ships with the weights is the Qwen research licence, even where a
+     GitHub file or a card says something friendlier. The weights file wins. Walled. This is the base-model trap: a
+     pleasant card on top of a non-commercial parent.
+     • Bodhan. Out. Section 3.
+
+
+ 6.6 Unread — do not promote, and do not download to finish the sentence
+ GOT-OCR2.0 has an Apache tag and no licence file. Nanonets-OCR-s declares nothing. Falcon-OCR has a card tag
+ and a heading, and no file and no GitHub repository found. Nougat was noted as CC-BY-NC and not checked further.
+ SmolDocling's licence was not checked. Unread means unread. It does not mean promising and it does not mean
+ forbidden.
+
+ 6.7 Docling is a shell
+ The Docling codebase is under the MIT licence, copyright the Docling contributors. The README says that for
+ individual model usage you must refer to the licence of the original package. Docling owns layout, a table model, a
+ picture classifier and a document object. It delegates OCR to RapidOCR (which can resolve to a PP-OCR recogniser;
+ language tokens include Devanagari and Kannada), EasyOCR, Tesseract, the macOS vision API, Nemotron, a
+ remote endpoint, or a vision-language model that takes the whole page. MIT covers the code. It does not cover
+ Surya, if someone selects Surya. Docling is not the Indic brain.
+
+
+ 7. Money — what he can be paid from
+ All figures were read on 12 November 2026 from the vendor pages cited in the market note. They are anchors, not
+ our quotes. The rupee-to-dollar rate was not verified, so this paper does not convert. Sarvam's documented
+ Document Digitization API is 0.50 rupees a page. A staging marketing page says 1.5 rupees a page. Both are
+ Sarvam's. That conflict is unresolved. Use 0.50 as the documented API price and do not smooth it into 1.5.
+
+
+
+
+Internal. For Vinay and the people who will do this work. Not a public claim.                                           Page 9
+Vaultstack AI · AksharDrishti                                                                      Internal direction paper · 12 November 2026
+
+
+
+
+ 7.1 What a buyer can already pay
+ Who                    Product                               Price as published
+ Sarvam                 Document digitization API             0.50 rupees / page (documented). Extraction 1.00, or 0.80 on Business.
+                                                              Translation 5 rupees / 1,000 characters per target language.
+
+ Krutrim                Document intelligence                 OCR mode 398 rupees / 1,000 pages (0.398 a page). Doc mode 100 rupees /
+                                                              1,000 (0.10 a page). Extract information 1,726 rupees / 1,000 pages.
+
+ Bhashini.ai            Cloud OCR                             1 credit a page. 1 credit is 1 rupee. This is a private company, not the
+                                                              government Bhashini division.
+
+ BharatOCR              Hindi and Devanagari API              5 rupees / page, plans from 999 rupees a month. Their blog says the engine is
+                                                              PaddleOCR PP-OCRv5 with PP-StructureV3.
+
+ Google, Azure,         Document OCR                          About 1.50 US dollars / 1,000 pages. AWS Textract's Indic claim, as read, is
+ AWS                                                          Hindi only, and the rupee sign is outside its character set.
+
+ Datalab                On-prem Surya, Team                   3,000 US dollars / month, up to 2 million pages, self-hosted.
+
+ Datalab                On-prem Marker, Team                  5,000 US dollars / month, up to 2 million pages. Enterprise is custom and
+                                                              unlimited.
+
+ Datalab                Extraction API                        Balanced 15 US dollars / 1,000 pages. Accurate 20.
+
+ AWS                    Analyze Lending                       0.07 US dollars / page, as an extraction-shaped anchor, not an Indic product.
+
+ A cloud API resale cannot win that race. The defensible band written in the market note is 1.50 to 5 rupees a page for
+ Indic work the cheap tier does not cover, or an on-premises subscription set against the 3,000 to 5,000 dollar monthly
+ anchor, with no 2 million page cap. The exact rate is the owner's. A hire does not put a number in a message to a
+ buyer.
+
+ 7.2 The statute does not do the selling
+ The DPDP Act, 2023 does not impose blanket localisation. Section 16 allows processing outside India unless the
+ government restricts it. The DPDP Rules, 2025, Rule 15, say the same. The localisation machinery for significant data
+ fiduciaries is not in force until 13 May 2027, and no restricted-country list had been notified in the sources read. A
+ salesperson who says "DPDP forces on-prem" will be caught by the buyer's counsel.
+
+ What does push a buyer inside their own building, and is already binding where it applies: the RBI payment-data
+ circular of 6 April 2018, the IRDAI requirement to store business and critical data in India, MeitY rules for government
+ cloud, and the buyer's own security reviewer. A court, a bank or a hospital that will not put a third-party SaaS in a
+ sealed room does not need a statute to say so. The wedge is the buyer's perimeter.
+
+ 7.3 Five offers
+ Offer 1. Air-gapped Indic OCR for land-record offices. An appliance, annual fee per site, no page cap. Needs weights
+ we can put in their building under Apache or MIT. This is layer B. It does not start on Bodhan.
+
+ Offer 2. Court and district record digitisation, as a service. The buyer pays for the checked record. The model stays
+ internal. eCourts Phase III has approved digitisation of about 3,100 crore documents. 753.60 crore pages had been
+ digitised as of the Rajya Sabha answer of 29 July 2026. The digitisation outlay cited is 2,038.40 crore rupees, inside a
+ 7,210 crore rupee Phase III project. Arithmetic, not a contract: 753.60 crore pages at 0.50 rupees is 376.8 crore
+ rupees of metered spend. A different parliamentary answer, from 10 August 2023, speaks of 3,108 crore pages. Do
+ not mix documents and pages, and do not mix the two answers. MindT, a services firm, quotes per page by script and
+ quality after a free 50-page sample. That shape — sample, then a fixed quote, then an accuracy report — is the
+ shape to copy. The rate is his.
+
+ Offer 3. Publisher and archive OCR to EPUB or XML (JATS, TEI, DocBook, ONIX), with a measured accuracy report
+ and a 50-page sample. Print and handwriting priced separately. Fixed quote per batch or per book. No API competes
+ at "publishable", because a cheap API returns text, not a checked book.
+
+ Offer 4. Self-hosted extraction for banks, insurers and hospitals. Schema JSON, each field with a citation and a
+ confidence. Needs owned weights in their building. Priced as an annual subscription plus an overage below the
+ extraction tier it replaces (Datalab's 15 to 20 dollars per thousand, Krutrim's 1,726 rupees per thousand). Layer B.
+
+
+
+
+Internal. For Vinay and the people who will do this work. Not a public claim.                                                             Page 10
+Vaultstack AI · AksharDrishti                                                         Internal direction paper · 12 November 2026
+
+
+
+
+ Offer 5. The engine other vendors embed. Sub-licensable, uncapped, on-premises, annual licence between the
+ Datalab Team anchor and a custom enterprise tier, sublicensing included. This is the offer that matches his sentence,
+ "if we cannot commercialise, there is no point". It cannot be sold on someone else's weights. It needs our own disjoint
+ held-out set, not Sarvam's 6,909. Layer C. Last.
+
+  What can be designed this week, and what cannot be run. Offers 2 and 3 are services. The sample sheet, the
+  accuracy-report headings, and the buyer type can be written now. They must not run on Bodhan weights, and they
+  must not run on Surya weights. A live page through Paddle waits until he names that base and a smoke is allowed.
+  Offers 1 and 4 need a base we can place in the customer's building. Offer 5 waits until the fine-tune is ours. Do not
+  tell him we can sell today on Bodhan. Do not tell a hire that a competitor's walled model is legally fine inside a sold
+  service.
+
+
+ 7.4 Three bets, in the only order that matches the call
+     • Bet 2 first, even though it is numbered second in the market note. Become the digitisation operator. Sell
+     documents delivered, on our own machines in India, with a person in the loop. It does not wait for a fine-tune and it
+     does not depend on beating 87.39. It needs two or three people who can be handed a written protocol. The signal
+     that it is real: three paid batches, each with an accuracy report and a repeat order. The first three batches must
+     show that the cost of checking is below what the buyer pays, before anyone is hired against that price. The
+     corrections become the corpus the later bets need.
+     • Bet 1 next. Publish an owned Indic OCR model under Apache-2.0, no revenue cap, no compete clause, explicit
+     sublicense, and sell support, the SLA and the fine-tune (Offer 5). Weights stay free. What kills it: no real
+     22-language document number, dirty training text, or selling the licence before the weights are clean.
+     • Bet 3 on that corpus. The layer above OCR. Schema extraction, per-field citations, a review screen whose
+     corrections become training signal, and agentic workflows on weights we own. He said he also wants agentic
+     projects. This is the agentic project that belongs to AksharDrishti, sold as the inside of Offers 1 and 4, not as a
+     separate product first. It needs Bet 2's corrected pages. Sarvam's own pages have described one-shot OCR with
+     no correction step; they have also been adding editing. Do not build the pitch on a gap that may already be closing.
+     Build it on the perimeter: a buyer who cannot send the page out.
+ The current second-generation stack still calls Bodhan. No offer ships on those weights. The swap has not been
+ done. This paper does not do it.
+
+
+ 8. What a new person must not do
+ These are job rules. They look like initiative. They are how the commercial decision gets undone, or how a number
+ gets invented.
+
+     • Do not download weights, datasets, fonts, or wheels. A Paddle wheel that was looked up on PyPI returned 404;
+     the card points at another host. Do not install it. The local Paddle tree stays where it is until he names it and a run
+     is allowed.
+     • Do not call Sarvam, Bodhan, or any paid OCR API to label pages or to "see how we compare".
+     • Do not start a fine-tune, a LoRA, or a GPU job. The machine with two 46 GB L40S cards is not a suggestion. The
+     default is that no GPU job is launched.
+     • Do not score the 6,909-row bench, and do not freeze the 10,102-row candidate. The candidate is Bengali,
+     English, Hindi and Sanskrit, mostly machine-labelled, and it is explicitly not frozen. A smoke may look at pages
+     already on disk. It must not treat that file as the exam, and it must not treat the 6,909 as the exam either.
+     • Do not follow the sentence, already on disk in the carry-over note, that says the replacement must be
+     re-measured on the same 6,909-row bench. That bench is the set Sarvam published, it overlaps data the old
+     system was built against, and project law keeps it eval-only. It is never the exam used to choose the model. A short
+     markdown draft of this same morning repeats that mistake. This PDF overrides both.
+     • The only number that may one day sit next to 87.39 comes from a disjoint manifest with more than 6,909 items,
+     frozen by the owner, never used to choose the model, and scored in one pre-registered run. That manifest does
+     not exist.
+     • 86.195233 is the Bodhan-era pitched macro (word accuracy, valid, of the merged system). It is not a score of
+     Paddle, Qwen, GLM, or anything in section 6. Do not quote 91.3 percent, 0.9229, a GPU handwriting figure, a
+
+
+
+
+Internal. For Vinay and the people who will do this work. Not a public claim.                                            Page 11
+Vaultstack AI · AksharDrishti                                                                     Internal direction paper · 12 November 2026
+
+
+
+
+     Bodhan crop figure, or 84.94 as the same exam or as a win. A local recipe metric of 1.0 is not an OCR score.
+     Another company's OmniDocBench or olmOCR-bench number is their exam. GLM's 94.62 and any Paddle
+     leaderboard number are in that class.
+     • Do not apply licence patches, number patches, or cleanup patches. Do not delete files to "tidy". A delete is a line
+     in a list the owner confirms.
+     • Training text, when a fine-tune is someday allowed: IndicCorp v2, whose card says CC-0, for the 22 scheduled
+     languages plus Khasi, English not in that split list; and Sangraha, whose card says CC BY 4.0, 22 plus English,
+     with the Santali row nearly empty. Fonts must be OFL. Renders made with a proprietary font get re-rendered.
+     Samanantar has a CC0-versus-CC-BY-SA conflict and a non-commercial contamination risk from an older
+     IndicCorp. Do not treat it as clean. IndicCorp v1 is non-commercial. Several other sets are UNKNOWN, including a
+     large server collection of his. Unknown stays unknown. Do not download them to find out.
+     • Surya output must not be the chosen side of a training pair. The OpenRAIL-M output clause is why.
+     • Do not edit the frozen first pipeline's stage names. Do not commit the call transcript.
+
+
+ 8.1 The smoke rule, written so it is not reinvented
+ When a smoke is later allowed, a script is READ only if the mean character error rate is at most 0.20, and there are at
+ least 10 pages, and at most 20 percent of pages fail the page rule. Otherwise it is GAP, with the reason printed. A
+ page the model empties is an error of 1.0, not a page to drop. A card claim is not a smoke. Word accuracy and a
+ normalised score are readouts. They do not decide the row. This rule has not been executed.
+
+
+ 9. Three seats, and what is already automated
+ He asked how the work gets off one person. The answer is three seats with written first tasks, plus the automation
+ that already exists. Srujan holds direction and the owner gates in section 12. Vinay decides headcount, which buyer is
+ first, and whether a price is acceptable. A seat does not decide those.
+
+ Seat                   Owns                                     First task, this paper, no GPU                  Does not own
+
+ 1. Measurement         The smoke, once allowed. READ or         Read the smoke plan and the page list it        Choosing the base. Training.
+                        GAP per script. The page list. The       already wrote. Count, per script, how many      Downloading the missing
+                        record of what was not run.              pages on disk have a transcription. Mark        wheel.
+                                                                 every script under 10 pages. Do not run a
+                                                                 model. Do not score 6,909.
+
+ 2. Delivery and        The 50-page sample, the                  Draft the sample sheet and the report           Inventing a rate. Shipping
+ language               accuracy-report headings, one buyer      headings for Offer 2 or Offer 3. Leave the      Bodhan or Surya. Editing the
+                        type, the human check.                   price blank. Leave the customer unnamed         product.
+                                                                 until he names one. A person who can read a
+                                                                 script the team cannot — Ol Chiki and Meitei
+                                                                 first, then whatever seat 1 marks GAP — is
+                                                                 the hire that matters.
+
+ 3. Licence and data    The licence file of the named base.      If no base is named yet: write the open holes   Legal advice. A
+                        The training-text list. The unknowns.    on one page. PP-DocLayoutV3 licence file        recommendation is not a
+                                                                 absent. Four Qwen weight licence files          cleared licence. Negotiating
+                                                                 absent. Three cards unread. Qianfan's 192       with Bodhan.
+                                                                 languages unitemised. Do not close a hole by
+                                                                 downloading weights.
+
+
+ 9.1 Already automated, so a hire does not rebuild it
+     • The harness: recipes and tests that check a claim against a file. A new person adds a check by writing a recipe,
+     not by pasting a number into a slide.
+     • The smoke rule in section 8.1, written and not run.
+     • The licence ledger: walls note, model search, Paddle note, Qwen note, pipeline note. Seat 3 extends a row. Seat
+     3 does not start a new essay.
+     • One character scorer, inside the bench folder. Do not write a second scorer. Do not point it at the 6,909 to choose
+     a model.
+     • The ten-file swap map. Read it. Do not apply it.
+
+
+
+
+Internal. For Vinay and the people who will do this work. Not a public claim.                                                          Page 12
+Vaultstack AI · AksharDrishti                                                                       Internal direction paper · 12 November 2026
+
+
+
+
+     • This paper. If a protocol disagrees with section 8 on the 6,909 bench, section 8 wins until the owner says
+     otherwise.
+
+
+ 9.2 Not automated yet, and not to be faked
+     • A smoke runner. It does not exist as an executed run. Building it is allowed only after he names the base and
+     allows the run.
+     • A filled accuracy report. The headings can be drafted. The numbers cannot, until pages have been read under
+     the smoke rule.
+     • The review screen whose corrections become training signal. That is Bet 3. It needs Bet 2's pages. Do not build
+     the training loop first and call it the product.
+     • A tokenizer-extension recipe for Qwen. It is Method B. It waits on GAP rows from a smoke. Adding tokens for a
+     script that already reads is out of scope on purpose.
+ Winter internship hiring, when he identifies the people, maps onto these seats. One person can hold seat 1 if they can
+ follow a written rule and refuse a tempting score. One person should hold seat 2 only if they can check a language, or
+ can run a sample protocol and hand the language check to someone who can. Seat 3 is a careful reader of licence
+ files, not a negotiator. If only one person arrives, they take seat 2's paper design and seat 1's page count, and they do
+ not take seat 3's unanswered holes as a reason to download.
+
+
+ 10. Ordered steps, each with a stop
+ No step authorises the next. The owner moves the gate. A hire prepares the evidence the gate needs and then stops.
+
+ Step      Action                                      Stop
+
+ 0         This paper                                  He reads it. He can reject the recommendation. Stop.
+
+ 1         He names one base                           The recommendation is PaddleOCR-VL 1.6. Qwen is the add-tokens alternative if the
+                                                       Paddle smoke shows too many GAP rows to live with, and only after its licence file is
+                                                       actually in hand. GLM is the non-Indic form model. A shortlist is not a name. Stop until
+                                                       the name is written.
+
+ 2         Smoke on pages already on disk              READ or GAP per script, under section 8.1, for the 22 languages plus English. Record
+                                                       time and memory. Do not score the 6,909. Do not freeze the 10,102-row candidate. A
+                                                       script with fewer than 10 transcribed pages is GAP for lack of pages, not a claim the
+                                                       model failed. Stop.
+
+ 3         Tokenizer plan, only for GAP rows           If he named Paddle and a script is READ, do not add tokens for it. If a script is GAP and
+                                                       the vocabulary has no tokens, that row is the plan. If the vocabulary has tokens and the
+                                                       smoke is still GAP, the plan is data and training, not a bigger vocabulary. Stop.
+
+ 4         Service instrument, in parallel with 2      Sample sheet, accuracy-report headings, one buyer type, price blank. Offers 2 or 3. No
+           and 3                                       customer email until he asks for one. No pages run through a walled model. Stop.
+
+ 5         Close the licence holes of the named        For Paddle, the open hole is the PP-DocLayoutV3 licence file. For Qwen, the open hole
+           base only                                   is the weight-repository licence file. Quote the grant. Confirm there is no revenue cap
+                                                       and no compete clause. Confirm Bodhan weights and the Sarvam tokenizer are not
+                                                       inside it. Stop.
+
+ 6         Swap the reader                             Only after 1, 2 and 5. Prefer a local engine adapter for the first plug. The ten-file map is
+                                                       the later product edit. Do not delete the bench. Do not rename the stage names. Stop.
+
+ 7         Three paid samples                          Before hiring against a price, and before Offer 5. Each sample has an accuracy report.
+                                                       The first three must show checking cost below the price he sets. A repeat order is the
+                                                       signal. Stop.
+
+ 8         Fine-tune                                   Only after he says launch. Before that word, all of the following are still open: named
+                                                       base, licence file quoted, no cap and no compete clause, Bodhan and the Sarvam
+                                                       tokenizer absent from the base, fit row written even if the row says UNKNOWN, smoke
+                                                       done, tokenizer plan limited to GAP rows, 86.195233 retired, a disjoint exam frozen by
+                                                       him with more than 6,909 items, one pre-registered run written before it is executed.
+                                                       Missing any one of these, the answer to "should we train" is no.
+
+ Eight gates already written in the pre-level-5 note match steps 1 to 3 and the last step. All eight are open. This paper
+ closes none of them. Naming Paddle in section 6.1 does not close the gate that says the owner has named one base.
+
+
+
+
+Internal. For Vinay and the people who will do this work. Not a public claim.                                                               Page 13
+Vaultstack AI · AksharDrishti                                                                       Internal direction paper · 12 November 2026
+
+
+
+
+ 11. Numbers a new person will be handed
+ People will paste these into a slide. This table is what they are.
+
+ Figure                    What it actually is                                                      May a hire quote it as our result?
+
+ 87.39                     Sarvam's published word accuracy on their 6,909-sample Indic             No. We have not beaten it. We do not claim
+                           bench, 22 languages plus 300 English. Also cited: 87.30 on               to.
+                           olmOCR-Bench. Their exam.
+
+ 86.195233                 Word accuracy, valid, of the Bodhan-era merged system, from the          Only as a retired figure. Never as the new
+                           macro table. The pitched number of that era.                             base.
+
+ 85.934165                 An earlier Bodhan-era run, not the pitched cell.                         No.
+
+ Lane A handwriting        Official Bengali word crops, 5,344 items. The best GPU exact figure      No. Not the 22-language product number.
+                           on record is leaky and is not promoted. A Mac exact run is a
+                           different number. The scorer file also contains a constant that is not
+                           the promoted result.
+
+ Lane B Bengali cell       271 public blocks. A local card near 89.40 against Sarvam near           No. Not the macro.
+                           93.47, on that cell only.
+
+ Any OmniDocBench,         That vendor's test, their protocol, often self-reported.                 No. Label it as theirs if a comparison of
+ olmOCR-bench, or                                                                                   markets needs it. Do not rank our unrun
+ vendor card percent                                                                                base by it.
+
+ 376.8 crore rupees        Arithmetic: 753.60 crore court pages times 0.50 rupees. Not a            Only with the arithmetic label, and never as
+                           contract and not our revenue.                                            a pipeline.
+
+ A recipe score of 1.0     A unit test of a harness check. The check passed. No page was            No.
+                           read.
+
+ The largest deficits on the retired Bodhan-era pitch were Kashmiri, Sanskrit and Gujarati. They describe that system.
+ They are not a forecast for Paddle. English on the Sarvam valid split is missing in our records. Do not fill it in.
+
+
+ 12. Decisions still his
+ This paper recommends. It does not take these.
+
+     • Which one base is named. Recommendation: PaddleOCR-VL 1.6. Alternatives if he rejects it: a Qwen only as an
+     add-tokens base after the licence file exists; GLM-OCR only for non-Indic forms.
+     • Whether a service sample is designed before the smoke, which this paper says yes, and whether any page is
+     run, which this paper says no until the base is named.
+     • The first buyer type: a court or publisher (Offers 2 and 3), a land office (Offer 1), or a bank (Offer 4). Offer 5 is not
+     first.
+     • The price. Blank until he sets it, after the first samples show the checking cost.
+     • Headcount, and which winter-internship people, if any.
+     • The launch word for a fine-tune.
+     • The older open gates that are not this paper: helper login, a training-text choice still marked open, freezing the
+     10,102-row candidate (default: do not), a GPU job (default: no), whether a running demo stays up (default: leave
+     it), and a delete list (default: delete nothing). None of those is decided here.
+
+
+ 13. Where the evidence lives
+ A hire who doubts a sentence opens the file. If the file and this paper disagree on a licence quote, the file wins and
+ the paper gets corrected. If they disagree on scoring the 6,909-row bench, this paper wins, because that instruction
+ conflicts with the rule that the bench is never the exam used to choose the model.
+
+ Question                                                      File
+ The call, verbatim                                            harness/pre_lv5/CALL_2026-11-11_VINAY.md (do not commit)
+
+ September meetings, his lines only                            docs/campaign/protocols/proto-103-meeting2-verbatim-truth-and-application.md
+                                                               , rows L1 to L14
+
+ 9 and 10 September                                            SOUTH_CANON.md, the dataset and pipeline sections
+
+
+
+
+Internal. For Vinay and the people who will do this work. Not a public claim.                                                            Page 14
+Vaultstack AI · AksharDrishti                                                                Internal direction paper · 12 November 2026
+
+
+
+
+ Question                                                     File
+ His architecture slides                                      docs/knowledge/06_PRODUCT/PPT_SPEC.md
+
+ Eight gates before a fine-tune                               harness/lv1/w5/PRE_LEVEL5.md
+
+ Paddle licence and the local tokenizer                       harness/w2/MODEL_PADDLE.md and harness/w4/METHOD_SPEC.md
+
+ Qwen licence absence and the 279 tokens                      harness/w5/MODEL_QWEN.md
+
+ Fifteen-model search                                         harness/lv1/w2/MODEL_SEARCH.md
+
+ Surya, Chandra, MinerU, dots.mocr, GLM, Bodhan walls         harness/lv1/w3/MODEL_LICENCE_WALLS.md
+
+ Docling, Paddle swap, MinerU thresholds                      harness/w1/METHOD_PIPELINE.md
+
+ What carries over, and the swap map to ignore until          harness/pre_lv5/C2_CARRY_OVER.md
+ authorised
+
+ Training text and the sets that are not clean                harness/pre_lv5/C1_DATA_LICENCES.md
+
+ Prices, five offers, three bets, DPDP correction             harness/pre_lv5/C3_MARKET.md
+
+ Smoke rule, not yet run                                      harness/pre_lv5/C4_SMOKE_PLAN.md
+
+ Script claims, which are not a smoke                         harness/lv1/w1/SCRIPT_MATRIX.md
+
+ Fit, mostly UNKNOWN                                          harness/lv1/w4/MODEL_FIT.md
+
+ The retired pitch                                            harness/lv1/w5/PITCH_RULE.md
+
+
+  Bottom of the page, for the person who will only skim. He wants a company that can charge for Indic documents, not
+  a one-person research project sitting on a competitor's weights. The pipeline he already approved stays. The model
+  changes to an open base the company can sell. The base to discuss first is PaddleOCR-VL 1.6, already on disk,
+  Apache file quoted, Indic tokens measured, not yet run, not yet chosen. Surya is a ruler, not a foundation. Two or
+  three new people can work from the three seats in section 9. The fine-tune is the last step, and this paper does not
+  take it.
+
+ Written 12 November 2026 from the files in section 13. No model was run to produce this paper. No weight was downloaded
+                            to produce this paper. No page was scored to produce this paper.
+
+
+
+
+Internal. For Vinay and the people who will do this work. Not a public claim.                                                   Page 15
+

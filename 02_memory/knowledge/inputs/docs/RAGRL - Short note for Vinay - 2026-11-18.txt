@@ -1,0 +1,17 @@
+Update for Vinay, 18 November 2026
+Hi Vinay, here is the update on what you asked in our last call. The full working is in the detailed report.
+1. Time for 10,000 documents. One model call takes about 3.7 seconds. The model does not read every page. For each question it reads only 40 picked pages, so the number of calls stays the same however big the folder gets. For 10,000 documents, about 55,000 pages, we estimate about 69 minutes in all on one laptop: about 50 minutes to read and index the pages once, and about 19 minutes of model time for the 20 checklist points. That is an estimate from measured timings, not a run on a real 10,000-document folder. The real risk at that size is not time but missing the right page, because 40 pages out of 55,000 is very thin.
+2. Your index idea. We tried it, and it goes straight at that risk. Pick the documents first by folder and date, then let the model rank the pages inside them. On your 253-document folder it found 64% of the evidence, against 29% without the pick, with the same number of model calls. We set the bar before the run and repeated it on TCS, where it got 90% against 48%. Picking documents by the checklist rules instead did not help much (36% against 29%).
+3. Your 253-document folder. All 20 checklist points ran in 67 seconds:
+5 answered with the figure, page, year and working, and no wrong number;
+the other 15 say what is missing or unreadable, and where we looked.
+Every figure is tied to the year and the filing it came from. In this scan, though, the text gets some figures wrong, so all 5 answers use at least one figure we read by hand off the page image.
+4. How close a model gets without the mapping. Not close. The model alone got none of the 14 balance sheet figures. On 3 questions the folder cannot answer, it gave an answer anyway, including an 80% promoter pledge that is not in the filings. The model helps find the right pages, most of all after the index pick. The figure and its year still have to be read and checked by rules.
+5. New companies. We pulled HDFC Bank's, TCS's, ITC's and Sun Pharmaceutical's public filings ourselves.
+We ran two companies nobody had seen, ITC and Sun Pharmaceutical, and the engine got no balance sheet out of either one, and not one wrong number, because it stayed silent rather than guess.
+The pages in both rooms carried the right figures, so the break was in how we recognise the page, not in the arithmetic.
+We then fixed that in general terms and re-ran: ITC now gives 3 of 3 with 0 wrong, HDFC Bank 3 of 3, TCS 3 of 3, and the room we started on is unchanged at 20 of 20.
+Sun Pharmaceutical then bound all three year ends but put two figures in wrongly at 31 March 2024, and we wrote down the cause before we ran it: a later filing restates that year end, and our rule was taking the newer filing.
+The change we wrote down for that has now run, and Sun Pharmaceutical gives 3 of 3 with 0 wrong, and the four rooms we know still hold every figure they had.
+But all four are companies we have now seen. The test that counts is still a company we have not seen, and we have not run one yet, so we are not claiming it works on any company.
+6. The professor. The findings note for your professor is attached, with these results in it, so you can forward it as it is.

@@ -1,0 +1,350 @@
+0351	[13/10/26, 10:18:29 PM] no need: Ok
+0352	[14/10/26, 12:17:59 AM] Vinay Gahlot: https://x.com/VikParuchuri/status/2110058905875460393
+0353	[14/10/26, 9:24:52 PM] no need: ‎You deleted this message.
+0354	[14/10/26, 9:56:17 PM] no need: Vinay — I need you to do 3 things on the GPU box and Tailscale admin console. No admin rights for me needed. ‎<This message was edited>
+0355	[14/10/26, 9:58:38 PM] no need: ON THE GPU BOX (the Linux machine vaultstackai / IP 100.105.243.101)
+0356	Open a terminal on that machine and run these 2 commands:
+0357	
+0358	sudo tailscale set --ssh
+0359	sudo systemctl restart tailscaled
+0360	
+0361	(This enables Tailscale SSH on the GPU box so I can connect securely.) ‎<This message was edited>
+0362	[14/10/26, 9:59:32 PM] no need: IN THE TAILSCALE ADMIN CONSOLE (https://console.tailscale.com)
+0363	
+0364	Log in with YOUR admin account (the one that owns vaultstack.com tailnet).
+0365	
+0366	Step 1 — Tag the GPU box:
+0367	
+0368	1. Go to Machines tab
+0369	2. Find vaultstackai (shows as Linux, online, IP 100.105.243.101)
+0370	3. Click it → Tags → type llm-host → press Enter → Save
+0371	
+0372	Step 2 — Add SSH access rule for me:
+0373	
+0374	1. Go to Access controls → Policy (or "ACL" / "Policy file")
+0375	2. Find the "ssh": [...] section (or add it if missing)
+0376	3. Add this rule inside the "ssh": [...] array:
+0377	{
+0378	  "action": "accept",
+0379	  "src": ["autogroup:member"],
+0380	  "dst": ["tag:llm-host"],
+0381	  "users": ["srujan"]
+0382	}
+0383	
+0384	4. Click Save / Apply ‎<This message was edited>
+0385	[14/10/26, 10:30:14 PM] Vinay Gahlot: make sure in tailscale status you can see my gpu box
+0386	then simply run 
+0387	ssh srujan@100.105.243.101 -i <path of private key>
+0388	[14/10/26, 10:33:28 PM] no need: done man
+0389	[14/10/26, 10:33:36 PM] no need: now i will start
+0390	[14/10/26, 10:53:09 PM] no need: Hi Vinay, the login works, thanks. Your RTX 5090 machine has only 4.8 GB free (the 1.2 TB disk is full), and 12 GB of the GPU is used by the gpt-oss server. To train there we need: (1) a work folder with about 80 GB free (we won't install anything until then); (2) GPU time: can we use the full 24 GB at night, or should we stay within 12 GB? (3) where the 2-lakh pages are, and whether we can profile 1,000 of them on the server without copying them off; (4) OK to install PyTorch (CUDA 12.8) in our own folder. Status: on the official 5,344 Bengali words our best system now reads 76.10% exactly; Bodhan alone reads 62.84%.
+0391	[14/10/26, 10:54:01 PM] Vinay Gahlot: Use nvtop in terminal
+0392	[14/10/26, 10:54:12 PM] Vinay Gahlot: Which users are using the GPU ?
+0393	[14/10/26, 10:58:59 PM] no need: Only one process is on the GPU: user harshil's gpt-oss-20b server (llama.cpp, PID 17474). It holds 12 GB, has been running for about 25 hours, and is at 0% use right now. Nothing of ours is on the GPU. To start, we still need a work folder with about 80 GB free, because the main disk has only 4.8 GB left. Could that server be paused at night, so we can use the full 24 GB?
+0394	[14/10/26, 10:59:45 PM] Vinay Gahlot: Stopping that process
+0395	[14/10/26, 10:59:51 PM] no need: ok
+0396	[15/10/26, 3:58:20 PM] Vinay Gahlot: Hello Srujan
+0397	[15/10/26, 3:58:32 PM] no need: Hi vinay
+0398	[15/10/26, 3:59:04 PM] Vinay Gahlot: Can we connect for 10-15 mins
+0399	[15/10/26, 3:59:11 PM] Vinay Gahlot: Let me know when you are available
+0400	[15/10/26, 3:59:26 PM] no need: Yes ... After 5pm
+0401	[15/10/26, 3:59:29 PM] no need: I am free
+0402	[15/10/26, 3:59:35 PM] Vinay Gahlot: Cool
+0403	[15/10/26, 3:59:40 PM] no need: Hmm
+0404	[15/10/26, 3:59:53 PM] Vinay Gahlot: Sharing meeting invite for 5:15 pm
+0405	[15/10/26, 3:59:58 PM] no need: Okay
+0406	[15/10/26, 6:05:20 PM] no need: share me the update docs if available ‎<This message was edited>
+0407	[15/10/26, 8:53:34 PM] Vinay Gahlot: https://docs.google.com/document/d/1K-_pUhPKEOj-mSZl4I1Ogb7c3t2kawF90ZO4xcUSWv4/edit?usp=sharing
+0408	[15/10/26, 8:53:47 PM] Vinay Gahlot: added the methodology here
+0409	[16/10/26, 12:29:37 PM] Vinay Gahlot: hello Srujan
+0410	[16/10/26, 12:29:44 PM] Vinay Gahlot: https://drive.google.com/file/d/128PIniTKWsMA9ti1JpRCHA7d-oi6m0qa/view?usp=sharing
+0411	[16/10/26, 12:29:58 PM] Vinay Gahlot: made few changes to my architecture
+0412	[17/10/26, 5:51:58 PM] Vinay Gahlot: Hello Srujan
+0413	[17/10/26, 5:52:06 PM] Vinay Gahlot: Can we have a quick connect today?
+0414	[17/10/26, 5:52:13 PM] no need: hello vinay ,,,
+0415	[17/10/26, 5:52:29 PM] no need: from my side there is no update if it is from ur side we can connet
+0416	[17/10/26, 5:52:47 PM] no need: i am working on u 2 docs filess
+0417	[17/10/26, 5:53:10 PM] Vinay Gahlot: Let's have quick chat
+0418	[17/10/26, 5:53:13 PM] no need: ok
+0419	[17/10/26, 5:53:23 PM] Vinay Gahlot: Call ?
+0420	[17/10/26, 5:53:26 PM] no need: ok
+0421	[18/10/26, 4:05:31 PM] no need: vinay i am gettign problem ,,
+0422	[18/10/26, 4:05:32 PM] no need: Vinay's server (vaultstackai) rejects the SSH key - likely the key was revoked or the server config changed. Given the earlier explicit lock ("disk 100% full, boss lock prohibits install/training"), it's not usable even if we could connect.
+0423	[18/10/26, 4:16:55 PM] Vinay Gahlot: Hi Srujan
+0424	[22/10/26, 6:25:01 PM] no need: Hi Vinay
+0425	[22/10/26, 6:25:09 PM] no need: My health is not good
+0426	[22/10/26, 6:25:15 PM] no need: Thesee 2 days
+0427	[22/10/26, 6:25:21 PM] Vinay Gahlot: Hi Srujan
+0428	[22/10/26, 6:25:22 PM] no need: I will try to come to ur office
+0429	[22/10/26, 6:25:27 PM] no need: Tommorow
+0430	[22/10/26, 6:25:36 PM] Vinay Gahlot: No man
+0431	[22/10/26, 6:25:41 PM] Vinay Gahlot: First get well
+0432	[22/10/26, 6:25:49 PM] no need: Hmm
+0433	[22/10/26, 6:25:53 PM] Vinay Gahlot: I am planning to visit your campus on Monday
+0434	[22/10/26, 6:26:00 PM] no need: Now I am okay
+0435	[22/10/26, 6:26:05 PM] Vinay Gahlot: Can meet there
+0436	[22/10/26, 6:26:14 PM] no need: I will update u tomorrow then
+0437	[22/10/26, 6:26:57 PM] Vinay Gahlot: I was at the office today, tomorrow I will not be at office
+0438	[22/10/26, 6:27:08 PM] no need: Oh ok
+0439	[22/10/26, 6:28:26 PM] Vinay Gahlot: Let's connect on gmeet tonight if you are feeling well
+0440	[22/10/26, 6:28:47 PM] no need: Today full headache man
+0441	[22/10/26, 6:28:55 PM] no need: I think I can't
+0442	[22/10/26, 6:29:03 PM] Vinay Gahlot: Take care man
+0443	[22/10/26, 6:29:06 PM] no need: Hmm
+0444	[22/10/26, 6:29:20 PM] Vinay Gahlot: Will connect tomorrow night if you are feeling well
+0445	[22/10/26, 6:29:35 PM] no need: Okay
+0446	[25/10/26, 12:26:30 PM] Vinay Gahlot: hello Srujan
+0447	[25/10/26, 12:59:26 PM] no need: Hello vinay
+0448	[26/10/26, 1:12:57 PM] Vinay Gahlot: I will be at IIT campus in evening
+0449	[26/10/26, 1:13:01 PM] Vinay Gahlot: Let's catch up
+0450	[26/10/26, 5:14:13 PM] no need: Hello
+0451	[26/10/26, 5:14:15 PM] no need: Vinay
+0452	[26/10/26, 5:31:37 PM] Vinay Gahlot: Will be there by 6:30
+0453	[26/10/26, 5:31:43 PM] no need: Okay
+0454	[26/10/26, 5:51:34 PM] Vinay Gahlot: Where shall we meet at campus?
+0455	[26/10/26, 5:51:44 PM] no need: Ok
+0456	[26/10/26, 6:00:18 PM] Vinay Gahlot: Eta 6:45
+0457	[26/10/26, 6:00:43 PM] Vinay Gahlot: Started travel from cab
+0458	[26/10/26, 6:00:47 PM] no need: Okay
+0459	[26/10/26, 6:59:17 PM] no need: Vinay
+0460	[26/10/26, 6:59:18 PM] no need: Wru
+0461	[26/10/26, 7:00:25 PM] Vinay Gahlot: Outside sports complex
+0462	[26/10/26, 7:00:37 PM] no need: Back side or front
+0463	[26/10/26, 7:01:03 PM] Vinay Gahlot: front
+0464	[26/10/26, 7:03:13 PM] no need: Oh ok
+0465	‎[26/10/26, 7:04:04 PM] Vinay Gahlot: ‎image omitted
+0466	[26/10/26, 7:04:34 PM] no need: That is the entrance!!!
+0467	[26/10/26, 7:04:45 PM] no need: Who stopped u there
+0468	[26/10/26, 7:04:55 PM] no need: U can come inside
+0469	[26/10/26, 7:05:19 PM] no need: Ok I am coming
+0470	[26/10/26, 7:05:20 PM] Vinay Gahlot: Cab left
+0471	[26/10/26, 7:06:14 PM] Vinay Gahlot: Okay
+0472	[27/10/26, 12:09:38 PM] Vinay Gahlot: Hello Srujan
+0473	[27/10/26, 12:09:57 PM] Vinay Gahlot: We need to present the ocr results tomorrow to the jury
+0474	[27/10/26, 12:10:07 PM] Vinay Gahlot: Let's create a ppt for it
+0475	[27/10/26, 12:10:26 PM] Vinay Gahlot: Text me when you get free in sometime
+0476	[27/10/26, 3:03:55 PM] no need: Yes vinay
+0477	[27/10/26, 3:03:59 PM] no need: Can we talk now
+0478	[27/10/26, 3:10:43 PM] Vinay Gahlot: Sure! Calling you in 5 mins
+0479	‎[27/10/26, 7:06:40 PM] no need: AksharDrishti_Jury_2026-10-28.zip ‎document omitted
+0480	[27/10/26, 7:06:49 PM] no need: for now this is the ,, result s,,
+0481	[27/10/26, 7:13:44 PM] Vinay Gahlot: Okay
+0482	[27/10/26, 7:15:22 PM] no need: its just raw
+0483	[27/10/26, 7:15:26 PM] no need: not perfect yet
+0484	[27/10/26, 7:15:42 PM] no need: so u can work on this until now
+0485	[27/10/26, 7:15:55 PM] Vinay Gahlot: Please share the results in structured format
+0486	[27/10/26, 7:15:59 PM] Vinay Gahlot: I am traveling
+0487	[27/10/26, 7:16:12 PM] Vinay Gahlot: Will not have much time to work on it
+0488	[27/10/26, 7:16:28 PM] no need: after the runs and all other i will send the final
+0489	[27/10/26, 7:17:24 PM] no need: hmm ok ,,i have not done yet i will send the update one and also the structured format also
+0490	[27/10/26, 7:18:03 PM] Vinay Gahlot: Yeah..cool..just share the results and the methodology for the storyline we discussed in structured format
+0491	[27/10/26, 7:18:36 PM] no need: hmm i have sent most of the data in the zip check it ,,
+0492	[27/10/26, 7:18:59 PM] Vinay Gahlot: Will check it at 11 after reaching home
+0493	[27/10/26, 7:21:55 PM] no need: i think it would be better if u read some of those from now this is just raw ,, not perfect by the time u go home i will start new ,,session of improving it a lot
+0494	[27/10/26, 7:22:46 PM] Vinay Gahlot: Can you share me the PDFs which I should read
+0495	[27/10/26, 7:23:08 PM] no need: if u open the zip u can see them i only kept thsoeee
+0496	[27/10/26, 7:23:14 PM] no need: raw which u need
+0497	[27/10/26, 7:23:17 PM] Vinay Gahlot: Okay
+0498	[28/10/26, 12:51:28 AM] no need: a reminder
+0499	[28/10/26, 12:51:29 AM] no need: testers need Hugging Face access to bodhan-ai/indic-ocr before 8 AM. ‎<This message was edited>
+0500	[28/10/26, 12:56:08 AM] Vinay Gahlot: We are naming it India ocr ?
+0501	[28/10/26, 12:59:26 AM] no need: it will be common
+0502	[28/10/26, 12:59:53 AM] no need: i kept ,, vajrastra 😁 ‎<This message was edited>
+0503	[28/10/26, 1:00:03 AM] no need: i am not sure u do it
+0504	[28/10/26, 1:02:19 AM] Vinay Gahlot: vault-lipi
+0505	[28/10/26, 1:04:15 AM] no need: lipi is good but vault is total modern adn lipi sanskrit
+0506	[28/10/26, 1:05:00 AM] Vinay Gahlot: All our products are named in vault nomenclature
+0507	[28/10/26, 1:05:13 AM] Vinay Gahlot: Like VaultDD
+0508	[28/10/26, 1:07:38 AM] no need: vault vision
+0509	[28/10/26, 1:09:31 AM] Vinay Gahlot: vaultvision 1.0
+0510	[28/10/26, 1:09:37 AM] no need: yes
+0511	[28/10/26, 1:09:53 AM] no need: but we are having 2 model know man
+0512	[28/10/26, 1:14:52 AM] Vinay Gahlot: vaultvision 1, 2
+0513	[28/10/26, 1:14:55 AM] Vinay Gahlot: ?
+0514	[28/10/26, 1:15:01 AM] no need: vision alpha
+0515	[28/10/26, 1:15:20 AM] Vinay Gahlot: alpha beta ?
+0516	[28/10/26, 1:15:28 AM] no need: yes
+0517	[28/10/26, 1:15:35 AM] Vinay Gahlot: sounds good
+0518	[28/10/26, 1:15:40 AM] no need: hmm
+0519	[28/10/26, 1:15:57 AM] no need: m2 will be the VisionAlpha as it is a new experimental mdoel ‎<This message was edited>
+0520	[28/10/26, 1:16:14 AM] no need: m1 will the original ,, base evolved ,, VaultVision ‎<This message was edited>
+0521	[28/10/26, 1:19:52 AM] Vinay Gahlot: cool
+0522	[28/10/26, 1:20:15 AM] no need: hmm
+0523	[28/10/26, 9:14:32 AM] no need: hello vinay
+0524	[28/10/26, 9:20:45 AM] Vinay Gahlot: Hello
+0525	[28/10/26, 9:21:16 AM] no need: i will send u all the updates and packs by 10 ‎<This message was edited>
+0526	[28/10/26, 9:23:45 AM] Vinay Gahlot: What is team narangi Devi
+0527	[28/10/26, 9:24:20 AM] no need: ?
+0528	[28/10/26, 9:25:14 AM] Vinay Gahlot: ignore this
+0529	[28/10/26, 9:25:21 AM] no need: hmm
+0530	[28/10/26, 9:31:38 AM] no need: have your team installed n set up the model
+0531	[28/10/26, 9:31:47 AM] no need: ..
+0532	[28/10/26, 9:32:23 AM] Vinay Gahlot: They will set up our model na
+0533	[28/10/26, 9:32:51 AM] no need: yes it needs the base model to setup
+0534	[28/10/26, 9:33:00 AM] no need: before this ,,
+0535	[28/10/26, 9:33:18 AM] Vinay Gahlot: It will not take much time
+0536	[28/10/26, 9:33:31 AM] no need: hmm
+0537	[28/10/26, 10:01:11 AM] no need: vinay few minutes i am testing the results
+0538	[28/10/26, 10:42:41 AM] no need: vinay
+0539	[28/10/26, 11:15:02 AM] no need: check i have sent it
+0540	[28/10/26, 11:20:47 AM] no need: update ur team mates to test
+0541	[28/10/26, 11:21:19 AM] no need: if they have test and give me report or update i can check from my side
+0542	[28/10/26, 11:30:03 AM] Vinay Gahlot: Sent it on email ?
+0543	[28/10/26, 11:31:29 AM] no need: from the ssh
+0544	[28/10/26, 11:31:35 AM] no need: once check
+0545	[28/10/26, 11:31:43 AM] Vinay Gahlot: In which folder
+0546	[28/10/26, 11:31:59 AM] no need: AksharDrishti_M2_TestKit_FINAL_2026-10-28.tar.gz
+0547	[28/10/26, 11:32:12 AM] Vinay Gahlot: Better share it with Google drive... they will not be able to access that
+0548	[28/10/26, 11:32:26 AM] no need: ok
+0549	[28/10/26, 11:51:36 AM] Vinay Gahlot: hello Srujan
+0550	[28/10/26, 11:51:45 AM] no need: ha vinay
+0551	[28/10/26, 11:51:48 AM] Vinay Gahlot: Please share the test files on drive
+0552	[28/10/26, 11:51:52 AM] no need: ok
+0553	[28/10/26, 11:51:58 AM] no need: i am uploading
+0554	[28/10/26, 11:52:05 AM] Vinay Gahlot: okay
+0555	[28/10/26, 11:59:31 AM] no need: https://drive.google.com/drive/folders/17jp8SPxxE9o8QXNzm4nRgIhKLYqRTZ-C?usp=sharing
+0556	[28/10/26, 11:59:36 AM] no need: check it
+0557	[28/10/26, 12:04:51 PM] Vinay Gahlot: exact which files to test
+0558	[28/10/26, 12:04:58 PM] Vinay Gahlot: and the steps to test
+0559	[28/10/26, 12:05:34 PM] no need: in the folder i mentioned clearly
+0560	[28/10/26, 12:07:03 PM] Vinay Gahlot: Provide the steps in text also..here
+0561	[28/10/26, 12:07:34 PM] Vinay Gahlot: There are 4 folders
+0562	[28/10/26, 12:07:37 PM] no need: yes in md fiels i have provided
+0563	[28/10/26, 12:07:53 PM] no need: use thos eboth taz zip files open them
+0564	[28/10/26, 12:39:14 PM] [REDACTED: line removed by L1, credential-like content]
+0565	[28/10/26, 12:43:44 PM] Vinay Gahlot: also , make a story for this we did in small scale and hope to get better accuracy than sarvam
+0566	‎[28/10/26, 1:19:20 PM] no need: AksharDrishti_Jury_FINAL.pdf • ‎18 pages ‎document omitted
+0567	‎[28/10/26, 1:19:21 PM] no need: AksharDrishti_Jury_FINAL.pptx • ‎14 slides ‎document omitted
+0568	[28/10/26, 1:20:12 PM] Vinay Gahlot: Thanks!
+0569	[28/10/26, 1:20:15 PM] Vinay Gahlot: Checking it
+0570	[28/10/26, 1:20:21 PM] no need: hmm
+0571	[28/10/26, 1:29:33 PM] no need: vinay i ahve uplaoded all the new ones inthe ,, drive chekc it
+0572	[28/10/26, 1:31:34 PM] Vinay Gahlot: New one ?
+0573	[28/10/26, 1:31:38 PM] Vinay Gahlot: Ppt ?
+0574	[28/10/26, 1:31:48 PM] no need: ..
+0575	[28/10/26, 1:32:06 PM] no need: I mean in the I just gave u sent u
+0576	[28/10/26, 1:32:25 PM] no need: Fast these ppt n slide all other. Details I have sent in drive
+0577	[28/10/26, 1:50:18 PM] Vinay Gahlot: https://meet.google.com/qcy-hyrj-dnx
+0578	
+0579	Sharing the meeting link for the evaluation. Once you are called then only join the meeting. Sharing the sequence too. 
+0580	
+0581	1. VaultStack AI- Vinay, Akshay, Srujan
+0582	2. ⁠ImmverseAI - Himanshu, Pranay
+0583	3. ⁠YellowSense Technologies - Bhaskar. Sharanya. Abhimanyu, Talha and Ashish
+0584	4. ⁠ICFOSS- Rajeev R R, Navaneeth S, Meharuniza Nazeem
+0585	5. ⁠Mwire Labs - Badal Nyalang
+0586	[28/10/26, 1:50:42 PM] no need: time
+0587	[28/10/26, 1:50:47 PM] no need: should we join
+0588	[28/10/26, 1:52:42 PM] Vinay Gahlot: 2 pm
+0589	[28/10/26, 1:52:54 PM] Vinay Gahlot: I might be one 2 min late
+0590	[28/10/26, 1:53:07 PM] Vinay Gahlot: You can start with the into
+0591	[28/10/26, 1:53:12 PM] no need: ok
+0592	[28/10/26, 2:04:15 PM] Vinay Gahlot: entered?
+0593	[28/10/26, 2:04:24 PM] no need: no
+0594	[28/10/26, 2:04:29 PM] no need: waiting room
+0595	[28/10/26, 2:04:42 PM] Vinay Gahlot: same
+0596	[28/10/26, 2:04:55 PM] no need: hmm
+0597	[28/10/26, 2:05:12 PM] no need: are u perfect with the entire ,, ppt
+0598	[28/10/26, 2:05:26 PM] no need: have u updated that last page of the slide
+0599	[28/10/26, 2:19:55 PM] no need: vinay is the connection good now
+0600	[28/10/26, 2:20:46 PM] Vinay Gahlot: yes
+0601	[28/10/26, 2:21:19 PM] no need: will they update us ,,
+0602	[28/10/26, 2:24:23 PM] Vinay Gahlot: Yes
+0603	[28/10/26, 2:24:28 PM] Vinay Gahlot: In a group
+0604	[28/10/26, 2:24:39 PM] no need: hmm ok
+0605	[28/10/26, 2:25:00 PM] no need: they will inform us know
+0606	‎[28/10/26, 2:31:10 PM] Vinay Gahlot: ‎image omitted
+0607	[28/10/26, 2:36:50 PM] Vinay Gahlot: You can join
+0608	[28/10/26, 2:38:05 PM] Vinay Gahlot: Joined ?
+0609	[28/10/26, 2:38:15 PM] no need: yes
+0610	[28/10/26, 2:39:18 PM] no need: they are asking
+0611	[28/10/26, 2:39:20 PM] no need: how
+0612	[28/10/26, 2:39:37 PM] no need: you
+0613	[28/10/26, 2:43:10 PM] no need: vinay
+0614	[28/10/26, 2:43:13 PM] no need: done man
+0615	[28/10/26, 2:43:22 PM] no need: completed
+0616	[28/10/26, 2:49:16 PM] no need: man these guys are not at all into the technical side n the results, they just asked,, about how u got these data and about annotiations ,,, he said he have seen the ,, presentation and all everythign ,, he asked about the data how u got them
+0617	[28/10/26, 2:49:32 PM] no need: u should have been for just 5 min
+0618	[28/10/26, 2:49:39 PM] Vinay Gahlot: Internal team
+0619	[28/10/26, 2:49:49 PM] Vinay Gahlot: In another meeting
+0620	[28/10/26, 2:49:59 PM] Vinay Gahlot: Will share the data with the team
+0621	[28/10/26, 2:50:05 PM] no need: ok
+0622	[28/10/26, 2:50:12 PM] no need: liek can we haev anothe r,,
+0623	[28/10/26, 2:50:14 PM] no need: meeting
+0624	[28/10/26, 2:50:25 PM] Vinay Gahlot: I will just email them
+0625	[28/10/26, 2:50:34 PM] Vinay Gahlot: Any other questions they asked ?
+0626	[28/10/26, 2:50:36 PM] no need: ok i havent answered them properlty
+0627	[28/10/26, 2:50:38 PM] no need: yes
+0628	[28/10/26, 2:50:46 PM] no need: they asked how do u
+0629	[28/10/26, 2:50:49 PM] no need: annotiate them
+0630	[28/10/26, 2:50:57 PM] no need: we actualy have stated annotiation yet
+0631	[28/10/26, 2:51:06 PM] no need: the 3 levelss whcih we haev discussed
+0632	[28/10/26, 2:51:09 PM] no need: that is it ,,
+0633	[28/10/26, 2:51:16 PM] no need: if u cna mail them send this
+0634	[28/10/26, 2:51:33 PM] Vinay Gahlot: Provide the annotation samples
+0635	[28/10/26, 2:51:41 PM] no need: "how are you getting annotations?":
+0636	"Today, none of our training labels are hand-annotated. We generate them: Wikipedia text rendered in Noto fonts with synthetic scan damage, 13,000 training lines per language. So training data is not our bottleneck.
+0637	
+0638	For scoring, we used three label tiers that we never pool into one average: 300 human gold pairs (Bengali, Hindi, Sanskrit — typed and checked by people), 825 from the PDF text layer, 158 filled from the Sarvam-bench images. And we dropped 274 of our 400 pages because their text layer was too thin or font-corrupted — we would rather score less than score against bad labels."
+0639	[28/10/26, 2:51:43 PM] Vinay Gahlot: I will write email
+0640	[28/10/26, 2:51:54 PM] no need: "how would you label the real scans and handwriting?":
+0641	"Two independent passes plus adjudication, with character-level agreement of at least 98% per language before anything enters the training pool. Illegible spans get marked, never guessed; joiners and punctuation are preserved. That is roughly 491 annotator-hours, which is why the rate card and the annotation budget are part of the ask.
+0642	] [REDACTED: line removed by L1, credential-like content]
+0643	
+0644	And we don't pay for every row: our agreement gate means only the rows where two readings disagree go to human review — the rest pass through. If you want scale, AI4Bharat's Shoonya platform already does OCR annotation and contextual verification across the 22 languages."
+0645	] [REDACTED: line removed by L1, credential-like content]
+0646	[28/10/26, 2:51:59 PM] no need: he is not askign proof
+0647	[28/10/26, 2:52:07 PM] no need: he is just ,, askign explantion
+0648	[28/10/26, 2:52:15 PM] no need: thisi what i shoudl i have said
+0649	[28/10/26, 2:52:27 PM] no need: so mention thesesee in the email and also ,,
+0650	[28/10/26, 2:52:35 PM] no need: the main question ,, he aske d,, how
+0651	[28/10/26, 2:52:36 PM] no need: how
+0652	[28/10/26, 2:52:37 PM] no need: how
+0653	[28/10/26, 2:52:46 PM] Vinay Gahlot: Okay
+0654	[28/10/26, 2:52:50 PM] no need: are u getting those ,, sample 2.5 lkh
+0655	[28/10/26, 2:52:52 PM] no need: proff
+0656	[28/10/26, 2:53:24 PM] no need: if u say ,, we got he is askign how are u getting how canwe ,, believe so give him this answers soo cleary ,,,
+0657	[28/10/26, 2:53:37 PM] no need: from where and how are gettignthos efor real ,, all that data
+0658	[28/10/26, 2:54:13 PM] no need: they are not askign sample they aked how ,,,
+0659	[28/10/26, 2:54:26 PM] no need: "how are you getting annotations?":
+0660	"Today, none of our training labels are hand-annotated. We generate them: Wikipedia text rendered in Noto fonts with synthetic scan damage, 13,000 training lines per language. So training data is not our bottleneck.
+0661	
+0662	For scoring, we used three label tiers that we never pool into one average: 300 human gold pairs (Bengali, Hindi, Sanskrit — typed and checked by people), 825 from the PDF text layer, 158 filled from the Sarvam-bench images. And we dropped 274 of our 400 pages because their text layer was too thin or font-corrupted — we would rather score less than score against bad labels."
+0663	[28/10/26, 2:54:41 PM] no need: "how would you label the real scans and handwriting?":
+0664	"Two independent passes plus adjudication, with character-level agreement of at least 98% per language before anything enters the training pool. Illegible spans get marked, never guessed; joiners and punctuation are preserved. That is roughly 491 annotator-hours, which is why the rate card and the annotation budget are part of the ask.
+0665	] [REDACTED: line removed by L1, credential-like content]
+0666	
+0667	And we don't pay for every row: our agreement gate means only the rows where two readings disagree go to human review — the rest pass through. If you want scale, AI4Bharat's Shoonya platform already does OCR annotation and contextual verification across the 22 languages."
+0668	] [REDACTED: line removed by L1, credential-like content]
+0669	[28/10/26, 2:54:43 PM] no need: .
+0670	[28/10/26, 2:55:24 PM] no need: and answer them ,,, how to do get the data more detailed and clear (proof for believing also )
+0671	[28/10/26, 2:55:39 PM] no need: just answer him or send these 2 qustions answers
+0672	[29/10/26, 6:44:32 AM] no need: vinay
+0673	[29/10/26, 6:44:44 AM] no need: why and are u aware of ,, YC
+0674	‎[29/10/26, 6:45:15 AM] no need: ‎image omitted
+0675	[29/10/26, 6:49:37 AM] no need: "Do we have any experience, a team, or interested and confident people for this? I see leading and collaborative strength in it, so why can't we focus on these types of projects? These are high-level opportunities. They aren't just following the current market trend; they involve clear research and target a real, evolving future where AI use cases are built for actual development—not just adding another superficial layer on top of AI. Even if we don't get selected for YC, this represents the next major shift in the agentic era, and it holds immense potential."
+0676	[29/10/26, 4:29:36 PM] no need: Any update from them vinay
+0677	[29/10/26, 7:21:34 PM] Vinay Gahlot: Not yet.. generally takes time for government organisations
+0678	[29/10/26, 7:25:35 PM] no need: ...
+0679	[29/10/26, 11:44:40 PM] Vinay Gahlot: yes, we have a experienced team and doing pilots with enterprises for air gapped deployments
+0680	[29/10/26, 11:45:01 PM] no need: Oh ok
+0681	[29/10/26, 11:45:37 PM] Vinay Gahlot: category 10 and 11 are relevant for us and quite senior people are in our team
+0682	[29/10/26, 11:48:06 PM] Vinay Gahlot: after finishing this ocr, will do air gapped model deployment on cpu for healthcare
+0683	[01/11/26, 11:19:03 AM] Vinay Gahlot: Hi Srujan
+0684	[01/11/26, 11:19:11 AM] Vinay Gahlot: How are you
+0685	[01/11/26, 11:19:20 AM] Vinay Gahlot: Can we connect today
+0686	[01/11/26, 11:19:26 AM] no need: Hi vinay
+0687	[01/11/26, 11:19:27 AM] no need: Yes
+0688	[01/11/26, 11:19:33 AM] Vinay Gahlot: What time ?
+0689	[01/11/26, 11:19:46 AM] no need: I am free now
+0690	[01/11/26, 11:35:37 AM] Vinay Gahlot: Can connect after 1:30
+0691	[01/11/26, 11:36:15 AM] no need: Ok
+0692	[01/11/26, 10:39:36 PM] Vinay Gahlot: hello Srujan
+0693	[01/11/26, 10:39:57 PM] Vinay Gahlot: please share the one slide to add in our existing ppt
+0694	[02/11/26, 4:11:38 PM] Vinay Gahlot: Hi Srujan
+0695	[02/11/26, 4:11:49 PM] Vinay Gahlot: hope you are doing well
+0696	[02/11/26, 4:12:17 PM] Vinay Gahlot: can you please share the. one slide we discussed on priority
+0697	[02/11/26, 5:18:27 PM] no need: Yes I will by tomorrow evening i will send i have some work
+0698	[02/11/26, 5:20:32 PM] Vinay Gahlot: Man if possible, just give a prompt..it will not take more than 5 mins
+0699	[02/11/26, 8:06:51 PM] no need: Ok
+0700	[02/11/26, 8:06:56 PM] no need: I will send it tonight

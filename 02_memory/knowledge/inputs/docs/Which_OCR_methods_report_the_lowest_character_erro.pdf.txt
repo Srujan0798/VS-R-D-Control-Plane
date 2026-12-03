@@ -1,0 +1,525 @@
+<!-- EXTERNAL COPY for the reboot audit · source: /Users/srujansai/Downloads/Which_OCR_methods_report_the_lowest_character_erro.pdf · sha256 81d5dd210e00aa37573692bc6d3de2447b492b6d0b7f3f9c8b4bea11b348514d · 409812 bytes · converted by: pdftotext -layout · 2026-10-20T23:59:17+05:30 -->
+
+Lowest-CER OCR Methods on Hard Indic Documents
+The lowest reported character error rates on the hardest Indian OCR cases come from script-specific deep
+sequence models for Urdu, transformer or CRNN-style handwritten recognizers for broader Indic scripts, and
+layout-aware pipelines for tables and forms; the biggest measured gains from restoration come before OCR, where
+enhancement often cuts CER by double-digit relative margins and sometimes by more than half.
+
+Do OCR method choice and image enhancement materially reduce character error rate on hard Indic
+document cases?
+Requires at least 5 papers that directly answer your question. Try adjusting your query to find more papers.
+
+
+
+FIGURE 1 Consensus on OCR method and enhancement effects
+
+
+The meter points strongly toward yes. Across hard scripts, degraded scans, and structured documents, both
+architecture choice and preprocessing change OCR accuracy materially, although the evidence is much stronger
+for Urdu, Devanagari, and degraded scans than for Kashmiri, Meitei Mayek, or Ol Chiki.
+
+
+Lowest CER by Case
+The literature splits into six practical subproblems: Urdu Nastaliq, other low-resource scripts, handwritten Indic
+text, structured government documents, degraded or historical scans, and preprocessing before OCR.
+
+                              Lowest
+                              reported
+Case                          result              Method                                 Caveat
+
+
+Urdu printed Nastaliq         0.91% CER           Efficient CRNN with separable          Printed text, synthetic multi-
+                                                  conv + BiGRU + CTC                     font corpus (Nasir & Malik,
+                                                                                         2024)
+
+
+Urdu handwritten text         5.27% CER           ET-Network transformer hybrid          Handwritten Urdu, not
+                                                                                         multilingual Indic (Hamza et
+                                                                                         al., 2024)
+
+
+Hindi handwritten             2.14% CER           CRNN with augmentation for             Word-level Hindi benchmark
+words                                             degraded/complex Devanagari            (Kumar et al., 2026)
+
+
+Sanskrit/classical Indic      3.71% CER           Attention-LSTM with synthetic          Challenging printed classical
+degraded print                                    augmentation                           documents (Dwivedi et al.,
+                                                                                         2020)
+
+
+Legacy Indian                 7.01 CER            Fine-tuned TrOCR + line                Proprietary archive validation
+government scans                                  detection + SymSpell                   set (Meghana et al., 2025)
+
+
+
+
+                                                           1 / 9
+                                Lowest
+                                reported
+Case                            result              Method                         Caveat
+
+
+Government forms /              89.8% exact         Parichay document VLM          Not reported as CER (Faraz
+field extraction                match                                              et al., 2026)
+
+
+FIGURE 2 Best reported OCR results by hard document case
+
+
+Urdu printed Nastaliq has the clearest lowest CER in this corpus: Efficient CRNN reports 0.91% CER and 1.49%
+WER on a 245,000-line multi-font Urdu corpus, improving on stronger recurrent and Vision Transformer baselines
+while using fewer parameters (Nasir & Malik, 2024). Older printed Urdu systems were much less accurate:
+MDLSTM-based unconstrained Nastaliq text lines reached 94.97% recognition accuracy, while CNN+MDLSTM on
+UPTI reached 98.12% recognition accuracy, both strong for their time but not directly comparable to sub-1% CER
+reporting (Naz et al., 2017).
+
+For handwritten Urdu, ET-Network is the clearest CER leader in the supplied corpus, reporting a new state-of-the-
+art 5.27% CER and 19.09% WER across NUST-UHWR, UPTI2.0, and MMU-OCR-21 (Hamza et al., 2024). Paragraph-
+level BharatOCR instead reports character recognition rates of 96.24%, 92.05%, and 94.80% on Urdu benchmarks,
+which is competitive but not directly convertible to CER (Dey et al., 2025).
+
+The corpus is thin for Kashmiri Nastaliq specifically. It contains synthetic and generated corpora for Kashmiri OCR
+and cross-domain support for Urdu-like scripts, but no Kashmiri Nastaliq paper here reports a direct end-to-end
+CER that can be ranked against Urdu systems (Nasir et al., 2021; Akoushideh et al., 2025; Rizvi et al., 2020).
+
+
+Handwritten Indic Scripts
+
+Across handwritten Indic text, modern sequence models consistently beat older feature-engineered systems. A
+Hindi CRNN trained with synthetic half-characters, conjunct-rich words, and degradation augmentation reached
+2.14% CER and 7.96% WER, clearly outperforming a ResNet-50 baseline at 3.27% CER and 11.82% WER (Kumar et
+al., 2026). A few-shot Hindi ResNet-Transformer model still needed more adaptation, landing at 6% CER and 13.0%
+WER (Equbal & Site, 2025).
+
+Indic multilingual handwritten OCR remains harder than single-script benchmarks. The ICDAR 2023 competition
+winner averaged 95.94% character recognition rate and 88.31% word recognition rate across ten languages,
+showing strong but not near-saturated performance at page scale (Mondal & Jawahar, 2023). PLATTER formalizes
+this as a two-stage page-level problem and highlights that evaluation inconsistency, detection, and data scarcity
+remain major bottlenecks across ten Indic languages (Kasuba et al., 2025).
+
+PARSeq-style transfer models now appear strongest across many Indic handwriting benchmarks, with state-of-the-
+art performance across most of ten languages and measurable benefit from transfer learning from printed to
+handwritten text (Lalitha et al., 2025). Semi-supervised learning also helps when labels are scarce: SemiHastakshar
+shows that a small labeled set plus large unlabeled handwriting pools improves robustness across writers (Evani et
+al., 2025).
+
+Handwritten setting                        Best reported metric       Method              Citation
+
+
+Hindi words                                2.14% CER                  Augmented           (Kumar et al., 2026)
+                                                                      CRNN
+
+
+
+
+                                                             2 / 9
+Handwritten setting                       Best reported metric          Method                  Citation
+
+
+Urdu handwriting                          5.27% CER                     ET-Network              (Hamza et al., 2024)
+
+
+Eight-script Indic words                  1.5% CER in Kannada           CNN-Transformer         (Gupta et al., 2023)
+
+
+Ancient Devanagari/Maithili               96.97% / 95.83%               Hybrid CNN-RNN          (Jindal & Ghosh,
+chars                                     accuracy                                              2023)
+
+
+FIGURE 3 Best handwritten Indic OCR results in the corpus
+
+
+Ancient and degraded handwritten manuscripts are still much harder. A hybrid deep model for ancient Devanagari
+and Maithili reached 96.97% and 95.83% character accuracy (Jindal & Ghosh, 2023), while a semi-self-supervised
+variant improved over prior state of the art by 2.27% and 3.48% using only 5% labeled data plus 60% unlabeled data
+(Jindal & Ghosh, 2024).
+
+
+Low-Resource Scripts Beyond Devanagari
+
+Evidence is sparse for Santali Ol Chiki, Manipuri Meitei Mayek, and Odia, and almost none of it reports CER rather
+than accuracy. That is the biggest gap in this literature.
+
+For Ol Chiki, the supplied corpus only reports handwritten digit recognition, not full OCR. A stacked CNN plus SIFT
+reached 99.13% validation accuracy on a 5,200-sample custom digit dataset (Mukherjee et al., 2025). This shows
+the script is learnable at the isolated-digit level, but it does not answer full-line OCR.
+
+For Odia, recent handwritten compound-character recognizers reach 96.64% standard-test accuracy with
+DenseNet-121 and 92.29% cross-writer accuracy with EfficientNet-B0 (Sahoo & Majhi, 2026). Simpler CNN
+baselines reach 95.6% on handwritten characters (Panda et al., 2022), while broader compound-character systems
+report 86.56% to 88.76% on 112- to 120-class tasks (Dey et al., 2022; Panda et al., 2022). Printed Odia work
+identifies nested CNNs as best in error rate and accuracy among tested deep networks, but the excerpt does not
+provide a CER number (Pattanayak et al., 2020).
+
+The provided papers do not contain a direct Manipuri Meitei Mayek OCR benchmark. That absence itself is
+informative: several surveys note that research coverage across Indian scripts is highly uneven, with far more
+mature work for Devanagari, Bangla, Telugu, and Urdu than for lesser-resourced scripts (Kataria & Jethva, 2018;
+Sharma & Kaushik, 2020).
+
+                                                 CER             Page                        Enhancement        Real
+                                                 Reported        OCR     Handwritten         Tested             Scans
+
+
+Urdu Nastaliq                                    GAP             GAP     GAP                 GAP                GAP
+
+
+Odia                                             GAP             GAP     GAP                 GAP                GAP
+
+
+Ol Chiki                                         GAP             GAP     GAP                 GAP                GAP
+
+
+Government Forms                                 GAP             GAP     GAP                 GAP                GAP
+
+
+
+
+                                                             3 / 9
+                                              CER              Page                     Enhancement        Real
+                                              Reported         OCR    Handwritten       Tested             Scans
+
+
+Degraded Scans                                GAP              GAP    GAP               GAP                GAP
+
+
+The clearest gap is script coverage:
+Urdu and Devanagari have modern
+CER-reported benchmarks, while Ol
+Chiki and Meitei Mayek mostly have
+isolated-character or no OCR evidence
+in this corpus. Odia has multiple deep-
+learning recognition papers, but they
+usually report accuracy on isolated or
+compound characters rather than CER
+on full pages (Dey et al., 2022; Sahoo &
+Majhi, 2026; Panda et al., 2022).
+
+
+FIGURE 4 Evidence coverage across hard Indic OCR subproblems
+
+
+Tables, Forms, and Government Documents
+For structured government documents, exact full-text OCR is often not the main metric; field extraction and table
+reconstruction matter more. In Indian production settings, Parichay achieves 89.8% exact match on nine
+government document types using supervised instruction fine-tuning on about 21,000 annotated samples (Faraz et
+al., 2026). It is optimized for Aadhaar-like multi-page, layout-variable records rather than generic page transcription
+(Faraz et al., 2026).
+
+Chitrapathak-2 is stronger for multilingual printed Indic OCR, staying close to Gemini-2.5 Flash across nine Indic
+languages and achieving state-of-the-art performance for Telugu, but it still struggles on forms and index-like
+layouts where ordering errors and missed or merged lines remain common (Faraz et al., 2026). For multilingual
+printed documents with tables, a YOLO-based layout analysis plus CNN recognizer achieved a CER of 0.01 on
+Devanagari versus 0.63 for PP-OCRv3 in one comparison, and its table pipeline reduced segmentation errors and
+improved final recognition accuracy (Li et al., 2025).
+
+Adaptive routing helps on mixed government corpora. Across 15,000 government documents, adaptive OCR
+engine selection improved accuracy by 23.7% over single-engine baselines (Zhang, 2026). Table-specialized
+systems also matter: TC-OCR reported 78% OCR accuracy with about a 25% gain over Table Transformer, while
+ClusTi reached F1 scores of 87.5% to 98.5% on scanned and PDF table datasets (Anand et al., 2023; Zucker et al.,
+2021).
+
+
+Old, Degraded, and Historical Scans
+Historical and degraded scans show the biggest performance spread and the biggest room for improvement. For
+challenging classical Indic print, a Sanskrit-specific attention LSTM reached 3.71% CER and 15.97% WER on long-
+word, degraded documents (Dwivedi et al., 2020). A fine-tuned TrOCR pipeline for archived Indian government
+documents reported 7.01 CER and 14.21 WER on low-resolution, faded, degraded text (Meghana et al., 2025).
+
+
+
+
+                                                           4 / 9
+Domain adaptation also helps when labels are scarce. Label-free adaptation of Indic printed OCR pushed Hindi to
+92% WRR, Kannada to 93%, and Punjabi to 77% on degraded target documents, far above EasyOCR and Tesseract
+baselines (Manna et al., 2025). The same paper shows same-script initialization matters enormously: Hindi-
+pretrained weights reached 92.35% WRR versus 51.93% for cross-lingual Punjabi initialization and 6.01% from
+scratch (Manna et al., 2025).
+
+Real degraded scans remain a stress test even for modern OCR-VLMs. On Devanagari, synthetic renders
+compressed systems into a narrow range, but real scans made nine of ten systems collapse, with EasyOCR
+dropping from chrF++ 93.6 to 58.3 and the open Qwen3-VL-8B outperforming GPT-5.5 on this script-specific
+benchmark (Singh, 2026).
+
+This trajectory has moved from classical segmentation-heavy OCR toward script-specific deep sequence models,
+then toward layout-aware and VLM-based systems.
+
+
+
+
+        7                                                                                                     17
+                                            4                                    19
+                                                                                       20
+                                                                                                  11    16          3
+                                                                       14
+                                                        10                                   2               5
+               8                            12                              18        1           15
+                                                                                                        13          6
+                                                                                                             9
+
+
+
+
+        2017       2018    2019      2020        2021        2022      2023           2024       2025        2026       2027
+
+FIGURE 5 Timeline of progress on hard OCR document cases
+
+
+The arc is clear: printed Urdu and curated handwritten benchmarks now reach low single-digit CER, but real
+degraded scans, rare scripts, and structured government forms remain much less solved. The next gains are
+coming less from larger recognizers alone than from better adaptation, layout handling, and restoration.
+
+
+Effect of Restoration Before OCR
+
+Image restoration before OCR usually improves recognition, often substantially. The largest direct CER result in this
+corpus is PreP-OCR, which reduced CER by 63.9% to 70.3% relative on 13,831 pages of real historical documents
+by combining restoration and post-OCR correction (Guan et al., 2025). On document deblurring, NAF-DPM
+achieved 1.55% CER, versus 2.78 for DocDiff, 5.44 for Hradis, and 6.87 for DE-GAN, nearly halving CER relative to
+the next-best method (Cicchetti & Comminiello, 2024).
+
+On forms and administrative documents, restoration also helps materially. A template-guided restoration system for
+degraded tax forms reached CER 0.1091 and increased full-page word coverage on 37 real documents by 4.15 to
+18.05 percentage points across three OCR engines (Peña Rojas et al., 2026). A retail-bill adaptive enhancement
+pipeline reduced CER to 18.4%, a 26.4% improvement over raw Tesseract, while also improving WER by 31.2%
+(Gaikwad, 2026).
+
+
+
+
+                                                               5 / 9
+Simpler preprocessing can still matter. A receipt-enhancement pipeline lowered average CER by up to 11 points
+(Auad et al., 2024). Deskewing, layout analysis, and preprocessing raised Tesseract word accuracy by 23% on
+complex scanned documents (Pham, 2022). Convolution-guided preprocessing lifted Tesseract character-level
+accuracy from 0.134 to 0.616 on a hard dataset, a 359% relative gain (Sporici et al., 2020).
+
+Enhancement setting             Measured OCR effect                          Citation
+
+
+Historical documents            63.9–70.3% CER reduction                     (Guan et al., 2025)
+
+
+Deblurring benchmark            CER 1.55 vs 2.78–6.87 baselines              (Cicchetti & Comminiello, 2024)
+
+
+Real tax forms                  +4.15 to +18.05 points word coverage         (Peña Rojas et al., 2026)
+
+
+Receipt images                  Up to 11-point CER drop                      (Auad et al., 2024)
+
+
+Tesseract hard images           Accuracy 0.134 to 0.616                      (Sporici et al., 2020)
+
+
+FIGURE 6 Measured OCR gains from restoration and preprocessing
+
+
+The same direction appears in lower-resource or Indic-adjacent settings. Enhancement pipelines produced 10 to 20
+percentage-point OCR accuracy gains and 10 to 25% CER reductions in a manuscript-preservation framework
+(Paulson, 2026). On low-resolution Garhwali textbook images, super-resolution helped low-resolution pages but
+hurt high-resolution ones, with best accuracies of 87.44% for ImageMagick plus super-resolution on low-resolution
+images and 88.13% for Otsu without super-resolution on high-resolution images (Rawat et al., 2021).
+
+Unsupervised enhancement also helps noisy documents. A BiLSTM-enhanced CycleGAN improved Tesseract word
+accuracy on noisy receipts by up to 23.32% over the original noisy images and 61.66% over standard CycleGAN
+(Singh et al., 2024). Angle correction, font-size normalization, and line-curvature elimination improved Tesseract
+accuracy by 2.8% on challenging Persian-like documents, showing that geometric cleanup remains useful even
+with stronger recognizers (Fateh et al., 2023).
+
+
+Bottom Line
+For the hardest Indian OCR cases in this corpus, the lowest explicit CERs are 0.91% for printed Urdu Nastaliq,
+5.27% for handwritten Urdu, 2.14% for handwritten Hindi words, and 3.71% for degraded classical Sanskrit print.
+Odia, Ol Chiki, and especially Meitei Mayek remain under-benchmarked in CER terms, so the field still lacks fair
+cross-script comparisons for some of the scripts the question asked about.
+
+The single most important shift is that script-specific deep sequence models plus layout-aware pipelines now
+outperform generic OCR on hard Indic documents. The single biggest open question is not model scale, but
+whether comparable low-CER results can be achieved on truly low-resource scripts and real degraded pages,
+rather than on isolated characters or cleaner benchmark subsets.
+
+These search results were found and analyzed using Consensus, an AI-powered search engine for research. Try it at
+https://consensus.app. © 2026 Consensus NLP, Inc. Personal, non-commercial use only; redistribution requires
+copyright holders’ consent.
+
+
+
+
+                                                            6 / 9
+References
+Akoushideh, A., Rashtehroudi, A. R., & Shahbahrami, A. (2025). Persian/Arabic Scene Text Recognition With
+Convolutional Recurrent Neural Network. IET Smart Cities. https://doi.org/10.1049/smc2.70001
+
+Anand, A., Jaiswal, R., Bhuyan, P., Gupta, M., Bangar, S., Imam, M. M., Shah, R., & Satoh, S. (2023). TC-OCR:
+TableCraft OCR for Efficient Detection & Recognition of Table Structure & Content. Proceedings of the 1st
+International Workshop on Deep Multimodal Learning for Information Retrieval.
+https://doi.org/10.1145/3606040.3617444
+
+Auad, M., Alves, S., Kakizaki, G., Reis, J. C. S., & Silva, M. (2024). A Filtering and Image Preparation Approach to
+Enhance OCR for Fiscal Receipts. 2024 37th SIBGRAPI Conference on Graphics, Patterns and Images (SIBGRAPI),
+1-6. https://doi.org/10.1109/sibgrapi62404.2024.10716295
+
+Cicchetti, G., & Comminiello, D. (2024). NAF-DPM: A Nonlinear Activation-Free Diffusion Probabilistic Model for
+Document Enhancement. ArXiv, abs/2404.05669. https://doi.org/10.48550/arxiv.2404.05669
+
+Dey, S., Alaei, A., & Roy, P. P. (2025). Handwritten Text Recognition for Low Resource Languages. ArXiv,
+abs/2512.01348. https://doi.org/10.48550/arxiv.2512.01348
+
+Dey, R., Balabantaray, R., & Mohanty, S. (2022). Offline Odia handwritten character recognition with a focus on
+compound characters. Multimedia Tools and Applications, 81, 10469 - 10495. https://doi.org/10.1007/s11042-022-
+12148-z
+
+Dwivedi, A., Saluja, R., & Sarvadevabhatla, R. K. (2020). An OCR for Classical Indic Documents Containing
+Arbitrarily Long Words. 2020 IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops
+(CVPRW), 2386-2393. https://doi.org/10.1109/cvprw50498.2020.00288
+
+Equbal, M. T., & Site, P. S. (2025). Few-Shot Hindi Handwritten Text Recognition Using Meta-Optimized ResNet-
+Transformer Networks. INTERNATIONAL JOURNAL OF SCIENTIFIC RESEARCH IN ENGINEERING AND
+MANAGEMENT. https://doi.org/10.55041/ijsrem51721
+
+Evani, L., Mondal, A., & C., J. (2025). SemiHastakshar: Generalizable Indic Handwritten OCR through Semi-
+Supervised Learning. Proceedings of the Sixteen Indian Conference on Computer Vision, Graphics and Image
+Processing. https://doi.org/10.1145/3774521.3774605
+
+Faraz, A., Kolla, R., Kulkarni, A., & Agarwal, S. (2026). Designing Production-Scale OCR for India: Multilingual and
+Domain-Specific Systems. ArXiv, abs/2602.16430. https://doi.org/10.48550/arxiv.2602.16430
+
+Fateh, A., Fateh, M., & Abolghasemi, V. (2023). Enhancing optical character recognition: Efficient techniques for
+document layout analysis and text line detection. Engineering Reports, 6. https://doi.org/10.1002/eng2.12832
+
+Gaikwad, V. (2026). Benchmarking OCR Pipelines with Adaptive Enhancement for Multi-Domain Retail Bill
+Digitization. ArXiv, abs/2604.25176. https://doi.org/10.48550/arxiv.2604.25176
+
+Guan, S.-H., Lin, M., Xu, C., Liu, X.-Y., Zhao, J., Fan, J., Xu, Q., & Greene, D. (2025). PreP-OCR: A Complete Pipeline
+for Document Image Restoration and Enhanced OCR Accuracy. ArXiv, abs/2505.20429.
+https://doi.org/10.18653/v1/2025.acl-long.749
+
+Gupta, M., Vikram, S., Dhawan, S., & Kumar, A. (2023). Handwritten OCR for word in Indic Language using Deep
+Networks. 2023 10th International Conference on Signal Processing and Integrated Networks (SPIN), 389-394.
+https://doi.org/10.1109/spin57001.2023.10117106
+
+Hamza, A., Ren, S.-B., & Saeed, U. (2024). ET-Network: A novel efficient transformer deep learning model for
+automated Urdu handwritten text recognition. PLOS ONE, 19. https://doi.org/10.1371/journal.pone.0302590
+
+
+
+
+                                                         7 / 9
+Jindal, A., & Ghosh, R. (2023). A hybrid deep learning model to recognize handwritten characters in ancient
+documents in Devanagari and Maithili scripts. Multimedia Tools and Applications, 83, 8389-8412.
+https://doi.org/10.1007/s11042-023-15826-8
+
+Jindal, A., & Ghosh, R. (2024). A semi-self-supervised learning model to recognize handwritten characters in
+ancient documents in Indian scripts. Neural Computing and Applications, 36, 11791 - 11808.
+https://doi.org/10.1007/s00521-023-09372-5
+
+Kasuba, B. V., Kudale, D., Subramanian, V., Chaudhuri, P., & Ramakrishnan, G. (2025). PLATTER: A Page-Level
+Handwritten Text Recognition System for Indic Scripts. ArXiv, abs/2502.06172.
+https://doi.org/10.48550/arxiv.2502.06172
+
+Kataria, B., & Jethva, H. (2018). Review of Advances in Digital Recognition of Indian Language Manuscripts.
+International Journal of Scientific Research in Science, Engineering and Technology.
+https://doi.org/10.32628/ijsrset1841215
+
+Kumar, S., Sourabh, S., Pati, J., & Kumar, S. (2026). Enhancing Hindi OCR robustness with CRNN-ResNet50: a data
+augmentation approach on the devanagari dataset. Scientific Reports, 16. https://doi.org/10.1038/s41598-026-
+46572-0
+
+Lalitha, E., Mondal, A., & Jawahar, C. V. (2025). Enhancing Accuracy in Indic Handwritten Text Recognition. 234-
+248. https://doi.org/10.1007/978-3-031-93688-3_17
+
+Li, D.-L., Lee, S.-K., & Liu, Y.-T. (2025). Printed document layout analysis and optical character recognition system
+based on deep learning. Scientific Reports, 15. https://doi.org/10.1038/s41598-025-07439-y
+
+Manna, A., Deshpande, R. K., Mondal, A., & Jawahar, C. V. (2025). Label-Free Adaptation of Indic Printed OCR.
+Proceedings of the Sixteen Indian Conference on Computer Vision, Graphics and Image Processing.
+https://doi.org/10.1145/3774521.3774533
+
+Meghana, A., Gupta, H., & Dubey, P. (2025). Enhanced Text Extraction from Low-Quality Legacy Documents Using
+TrOCR Assisted by Line Detection. 2025 8th World Engineering Conference on Contemporary Technologies
+(WECON), 1-9. https://doi.org/10.1109/wecon68556.2025.11414621
+
+Mondal, A., & Jawahar, C. (2023). ICDAR 2023 Competition on Indic Handwriting Text Recognition. 435-453.
+https://doi.org/10.1007/978-3-031-41679-8_25
+
+Mukherjee, A., Mukherjee, C., & Guha, T. (2025). Deploying Stacked CNN for Ol-Chiki Handwritten Digit
+Recognition Using SIFT. 2025 IEEE Pune Section International Conference (PuneCon), 1-6.
+https://doi.org/10.1109/punecon67554.2025.11377862
+
+Nasir, T., & Malik, M. K. (2024). Efficient CRNN: Towards end-to-end low resource Urdu text recognition using
+depthwise separable convolutions and gated recurrent units. Inf. Process. Manag., 61, 103544.
+https://doi.org/10.1016/j.ipm.2023.103544
+
+Nasir, T., Malik, M. K., & Shahzad, K. (2021). MMU-OCR-21: Towards End-to-End Urdu Text Recognition Using Deep
+Learning. IEEE Access, 9, 124945-124962. https://doi.org/10.1109/access.2021.3110787
+
+Naz, S., Umar, A. I., Ahmad, R., Ahmed, S., Shirazi, S. H., & Razzak, M. (2017). Urdu Nasta’liq text recognition system
+based on multi-dimensional recurrent neural network and statistical features. Neural Computing and Applications,
+28, 219-231. https://doi.org/10.1007/s00521-015-2051-4
+
+Naz, S., Umar, A. I., Ahmad, R., Siddiqi, I., Ahmed, S. B., Razzak, M., & Shafait, F. (2017). Urdu Nastaliq recognition
+using convolutional-recursive deep learning. Neurocomputing, 243, 80-87.
+https://doi.org/10.1016/j.neucom.2017.02.081
+
+
+
+
+                                                          8 / 9
+Panda, R., Dash, S., Padhy, S., & Nayak, M. (2022). CNN Based Handwritten Odia Character Recognition. 2022
+International Conference on Machine Learning, Computer Systems and Security (MLCSS), 267-273.
+https://doi.org/10.1109/mlcss57186.2022.00056
+
+Panda, R., Das, S., Padhy, S., Palo, S., & Suman, P. (2022). Complex Odia Handwritten Character Recognition using
+Deep Learning Model. 2022 IEEE International Conference of Electron Devices Society Kolkata Chapter
+(EDKCON), 479-485. https://doi.org/10.1109/edkcon56221.2022.10032934
+
+Pattanayak, S. S., Pradhan, S., & Malik, R. C. (2020). Performance Evaluation of Deep Learning Networks on Printed
+Odia Characters. Journal of Computer Science. https://doi.org/10.3844/jcssp.2020.1011.1018
+
+Paulson, H. (2026). Digital Preservation of Indian Knowledge Systems Using Artificial Intelligence: A
+Comprehensive Framework. International Journal of Computer Information Systems and Industrial Management
+Applications. https://doi.org/10.70917/ijcisim-2026-5313
+
+Peña Rojas, O. A., Sanchez-Torres, G., & Bedoya, J. B. B. (2026). A Hybrid Template-Guided Deep Learning
+Framework for OCR-Oriented Restoration of Degraded Tax Documents. Computers.
+https://doi.org/10.3390/computers15090553
+
+Pham, V. (2022). IMPROVED OCR QUALITY FOR SMART SCANNED DOCUMENT MANAGEMENT SYSTEM.
+Journal of Science and Technique. https://doi.org/10.56651/lqdtu.jst.v9.n01.60.ict
+
+Rawat, S. S., Sharma, A., & Gusain, R. (2021). ANALYSIS OF IMAGE PREPROCESSING TECHNIQUES TO IMPROVE
+OCR OF GARHWALI TEXT OBTAINED USING THE HINDI TESSERACT MODEL. ICTACT Journal on Image and
+Video Processing. https://doi.org/10.21917/ijivp.2021.0366
+
+Rizvi, S. R., Khan, M. A., Abbas, S., Asadullah, M., Anwer, N., & Fatima, A. (2020). Deep Extreme Learning Machine-
+Based Optical Character Recognition System for Nastalique Urdu-Like Script Languages. Comput. J., 65, 331-344.
+https://doi.org/10.1093/comjnl/bxaa042
+
+Sahoo, S., & Majhi, U. (2026). Handwritten Compound Odia Character Recognition using Deep Learning
+Architectures. 2026 IEEE International Conference on AI Engineering and Innovations (AIEI), 1-6.
+https://doi.org/10.1109/aiei69164.2026.11496862
+
+Sharma, R., & Kaushik, B. (2020). Offline recognition of handwritten Indic scripts: A state-of-the-art survey and
+future perspectives. Comput. Sci. Rev., 38, 100302. https://doi.org/10.1016/j.cosrev.2020.100302
+
+Singh, A. (2026). Can OCR-VLMs Read Devanagari? A Stress-Test Benchmark and Post-Correction Study. ArXiv,
+abs/2606.29213. https://doi.org/10.48550/arxiv.2606.29213
+
+Singh, K., Tata, G., Oeveren, E. V., & Ray, N. (2024). Unpaired document image denoising for OCR using BiLSTM
+enhanced CycleGAN. International Journal on Document Analysis and Recognition (IJDAR), 28, 207 - 224.
+https://doi.org/10.1007/s10032-024-00499-2
+
+Sporici, D., Cușnir, E., & Boiangiu, C. (2020). Improving the Accuracy of Tesseract 4.0 OCR Engine Using
+Convolution-Based Preprocessing. Symmetry, 12, 715. https://doi.org/10.3390/sym12050715
+
+Zhang, Q.-M. (2026). Adaptive OCR Engine Selection and Evaluation for Multi-Format Government Document
+Digitization. Artificial Intelligence and Machine Learning Review. https://doi.org/10.69987/aimlr.2026.70103
+
+Zucker, A., Belkada, Y., Vu, H., & Nguyen, V. (2021). ClusTi: Clustering Method for Table Structure Recognition in
+Scanned Images. Mobile Networks and Applications, 26, 1765 - 1776. https://doi.org/10.1007/s11036-021-01759-9
+
+
+
+
+                                                        9 / 9
+

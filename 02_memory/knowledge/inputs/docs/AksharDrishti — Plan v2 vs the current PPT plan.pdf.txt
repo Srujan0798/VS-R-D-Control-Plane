@@ -1,0 +1,465 @@
+<!-- EXTERNAL COPY for the reboot audit · source: /Users/srujansai/Downloads/AksharDrishti — Plan v2 vs the current PPT plan.pdf · sha256 5d2def5ffaa99d8efed2069252e9380bf20f398b4a09599452a3adadde6a4b6f · 540147 bytes · converted by: pdftotext -layout · 2026-10-20T23:59:17+05:30 -->
+
+AksharDrishti — Plan v2 vs the current PPT plan
+
+
+
+
+  AksharDrishti — Plan v2 vs the current PPT
+  plan
+     Sep 30, 2026          · ​@Srujan sai
+
+
+  Where we stand today
+  We have measured the problem honestly; we have not yet built anything that beats
+  anyone. Research wave 1 is finished; no model has been trained, and we have no score on
+  any public benchmark.
+
+
+     Area                                         Status                 What is on disk
+
+     22-language benchmark of                     Done                   1,283 labelled items in 18
+     existing engines                                                    languages (1,227 scored × 10
+                                                                         local engines = 12,324 scored
+                                                                         rows) + 400 South pages (126
+                                                                         scored); Sarvam run on 54 items
+
+     Research wave 1                              Done                   Competitor intel, frontier hunt, 4
+                                                                         edge ideas tested by 3 reviewers
+                                                                         each — 0 survived; mentor
+                                                                         playbook; 2 of 3 AI reviews
+                                                                         (ChatGPT review waits on a
+                                                                         paste)
+
+     Meeting packet audit                         Done                   54 corrections applied, 19 of
+                                                                         them false or unsupported
+                                                                         claims
+
+     Pre-meeting fixes to the draft               Written, not applied   Punjabi does not qualify for fine-
+     plan                                                                tuning (tie, p = 1.0); the packet
+                                                                         still says it does
+
+     Engine bugs found                            Not fixed              Paddle reads nothing in Bodo
+                                                                         and Dogri (code omits them);
+                                                                         surya returns nothing on all
+                                                                         Sanskrit items
+
+     Rare scripts (Ol Chiki, Meetei               Download approved,     No local engine outputs a single
+     Mayek)                                       not done               character of either script
+
+
+
+                                                                                                         Page 1 of 11
+AksharDrishti — Plan v2 vs the current PPT plan
+
+
+
+
+     Area                                         Status          What is on disk
+
+     Score on Sarvam's public                     Not started     We cannot compare ourselves
+     benchmark                                                    with 87.39 until we run on the
+                                                                  same benchmark and scorer
+
+     Standard metric set (confidence              Not reported    Our tables report mean and
+     intervals, error types, seconds                              median error only; the
+     per page)                                                    hackathon's official scoring rules
+                                                                  are not public
+
+     Handwriting and degraded                     Not covered     All 1,283 items are printed; public
+     scans                                                        descriptions say the hackathon
+                                                                  targets handwritten and low-
+                                                                  quality documents (not yet
+                                                                  confirmed from an official page)
+
+     Pipeline for the 5,344 unlabelled            Not started     Needs script detection first; a
+     test images                                                  script identifier exists on disk
+
+     Any training                                 Not started     Paused by decision until after
+                                                                  this review
+
+     Repo cleanup (one hierarchy,                 Approved, not   Scheduled after this meeting
+     per-file audit)                              started
+
+     Licences                                     8 checks open   Our best engine, surya, is free
+                                                                  only below $5M funding or
+                                                                  revenue
+
+
+
+
+  The market today
+  On the benchmark the market quotes, Sarvam leads at 87.39 and Bodhan follows at 84.94;
+  the open engine our system relies on most, surya, scores 69.96.
+
+
+
+
+                                                                                                 Page 2 of 11
+AksharDrishti — Plan v2 vs the current PPT plan
+
+
+
+
+  Sarvam Vision 2.1 blog, opened 2026-09-30 · 13 systems on Sarvam's Indic OCR Bench, all evaluated by Sarvam
+
+  Sarvam built this benchmark, checked its ground truth twice with human language
+  experts, and ran every competitor itself, so its lead is measured on home ground. The
+  benchmark is Apache-2.0 and freely downloadable, which means we can produce our own
+  number on it instead of estimating.
+
+
+  Vinay's PPT plan, judged against what we measured
+  The PPT is a sound modern recipe — layout, then a vision-language recogniser, then
+  reinforcement learning on character error — and nothing we measured contradicts it. But
+  none of its boxes is built, it tries to train three recognisers in about five days on one Mac,
+  and it has no answer for four problems our data exposed.
+
+
+
+
+                                                                                                        Page 3 of 11
+AksharDrishti — Plan v2 vs the current PPT plan
+
+
+
+
+     PPT box                                      Verdict                       Why
+
+     0 · OpenCV clean-up                          Keep, low priority            983 of our 1,283 items have
+                                                                                unknown scan quality;
+                                                                                restoration gains are
+                                                                                published only for Latin
+                                                                                scripts
+
+     1 · DocLayout-YOLO +                         Keep the stage, use an off-   Both market leaders ship a
+     IndicDLP LoRA                                the-shelf 2026 detector       layout stage; training YOLO
+                                                                                from scratch is not a 5-day
+                                                                                job
+
+     2 · Three recognisers trained                Cut to one                    TrOCR from scratch is
+     in parallel (TrOCR, Qwen-VL,                                               outdated; three fine-tunes
+     PaddleOCR-VL)                                                              do not fit the time or the
+                                                                                machine
+
+     2b · RL on character error                   Keep, only after supervised   This is Sarvam's own order:
+                                                  training shows a gain         supervised first, then RL
+
+     3, 3b · JSON head +                          Defer                         A product feature; the
+     preference tuning                                                          hackathon's official scoring
+                                                                                rules are not public
+
+     Evaluation on Sarvam's                       Right idea, never executed    We have not run a single
+     bench, no training on test                                                 public benchmark
+
+     Data plan S1–S6 +                            Too broad for five days       It misses the largest human-
+     proprietary sources                                                        labelled pool already on disk:
+                                                                                about 10,000 Bengali, Hindi,
+                                                                                Sanskrit and English image–
+                                                                                text pairs
+
+
+  What the PPT does not address:
+
+    1. Comparability. No plan produces a number on the benchmark the market ranks on, so
+       no claim against Sarvam can be defended.
+    2. Two dead scripts. No engine we run outputs Ol Chiki (Santali) or Meetei Mayek
+        (Manipuri) at all.
+    3. Unlabelled test images. The 5,344 test images carry no language label, so per-language
+        models need script detection first.
+
+
+
+                                                                                                           Page 4 of 11
+AksharDrishti — Plan v2 vs the current PPT plan
+
+
+
+
+    4. Licences. Our strongest engine, surya, is free only below $5M funding or revenue; eight
+       other licence checks are open.
+
+
+  Plan v2: the PPT's core, cut to what five days can build, measured
+  the way the market measures
+  Plan v2 keeps the PPT's recipe (layout → one vision-language recogniser → RL on
+  character error) but builds it in the order that produces proof: fix what is broken, get one
+  comparable number, then train one model where the gap is largest.
+
+
+     Step                             PPT            Plan v2                      Evidence for the change
+
+     1 · Comparable                   Planned,       Run our current system on    The benchmark is public,
+     score                            never run      Sarvam's public              Apache-2.0 and freely
+                                                     benchmark with Sarvam's      downloadable; it is the
+                                                     own scorer, starting with    only way to rank against
+                                                     its 1,173-sample             87.39
+                                                     representative split
+
+     2 · Fix broken                   Not in scope   Map Bodo and Dogri to        Paddle reads Hindi,
+     engines                                         paddle's Devanagari          Marathi and Nepali (same
+                                                     model; find why surya        script) with 0% empty
+                                                     returns nothing on           output; the Sanskrit bug is
+                                                     Sanskrit                     67% of the measured gain
+                                                                                  from combining engines
+
+     3 · Rare scripts                 Not in scope   Add the Ol Chiki and         The models exist; the page
+                                                     Meetei Mayek Tesseract       states no licence
+                                                     models, after a licence
+                                                     answer
+
+     4 · Routing                      Implicit       Detect the script first,     A script identifier already
+                                                     route to the best engine     ships inside
+                                                     per language, fall back      IndicPhotoOCR on disk;
+                                                     when an engine returns       tesseract takes ~2–3.5 s
+                                                     nothing, prefer the faster   per page, surya ~16 s
+                                                     engine when quality ties
+
+
+
+
+                                                                                                          Page 5 of 11
+AksharDrishti — Plan v2 vs the current PPT plan
+
+
+
+
+     Step                             PPT             Plan v2                        Evidence for the change
+
+     5 · Recogniser                   Three models    One vision-language            Surya trails Sarvam by 11.7
+     training                         in parallel     model, LoRA fine-tuned         points in Bengali and 7.4 in
+                                                      on the human-labelled          Hindi on Sarvam's
+                                                      pairs we already hold, split   benchmark; we hold about
+                                                      by source document             2,800 Bengali and 3,400
+                                                                                     Hindi pairs outside our
+                                                                                     test items
+
+     6 · RL on                        After SFT       Only if step 5 beats the       Same order as Sarvam's
+     character error                                  baseline on held-out           recipe
+                                                      documents
+
+     7 · Layout +                     Train YOLO,     Off-the-shelf detector         Our 1,283 items are all
+     clean-up                         OpenCV          and clean-up only if the       single-script printed pages
+                                                      test-set profile shows
+                                                      multi-column or degraded
+                                                      pages dominate
+
+     8 · Submission                   Not specified   Script detection → routing     Surya alone would need
+     path                                             → model → text, timed on       about 24 hours for 5,344
+                                                      50 test images before the      images on this Mac
+                                                      full 5,344
+
+
+  Konkani stays a fine-tuning candidate (surya beats every other local engine, p = 0.0033, n
+  = 100). Punjabi is dropped: surya and tesseract tie (3 of 90 items differ, p = 1.0).
+
+  How we will know it worked, without grading ourselves:
+
+        Train and test never share a source document; near-duplicate images are removed
+        before training.
+        The headline number comes from Sarvam's public benchmark and scorer — ground
+        truth checked twice by human language experts, not built by us.
+        Every comparison is reported separately for human-checked text and PDF-text-layer
+        text; on human-checked items Sarvam's error is 2–4× lower than our best engine today.
+        Significance uses paired bootstrap on character error, not our own pass/fail cut-off
+        (currently CER below 0.5).
+        A non-Claude reviewer (the ChatGPT paste) and a human spot check sign off before
+        anything reaches Vinay.
+
+
+
+
+                                                                                                             Page 6 of 11
+AksharDrishti — Plan v2 vs the current PPT plan
+
+
+
+
+  Expected gains, speed and cost
+  Only the fixes have a measured basis; the fine-tune is a target that the held-out test must
+  prove. Everything runs locally on one Apple M2 Max at $0, apart from the downloads that
+  need approval.
+
+
+     Change                             Expected effect          Time on this Mac            Proof before we
+                                                                                             claim it
+
+     Paddle                             Two languages go         2-line code change; re-     Wins on 4 pages
+     Bodo/Dogri                         from 100% empty          run 94 items at paddle's    first, then the full re-
+     mapping                            output to readable       ~95 s/page ≈ 2.5 h          run
+                                        text
+
+     Surya Sanskrit                     Removes the bug          Unknown until the           Wins on 4 pages first
+     fix                                behind 67% of the        cause is found
+                                        gain from combining
+                                        engines
+
+     Ol Chiki +                         First local reader for   ~2–4 MB download,           Character error on
+     Meetei Mayek                       2 of 22 languages        after a licence answer      the 20 Santali and 20
+     models                                                                                  Manipuri items
+
+     Comparable                         Our first number         Representative split        Sarvam's own scorer,
+     score                              against 87.39            (1,173 samples) ≤ ~5 h at   unchanged
+                                                                 surya's full-page speed;
+                                                                 full 6,909 ≤ ~31 h
+
+     One fine-tuned                     Target: close part of    Hours for LoRA at 4-bit;    Held-out documents
+     recogniser                         surya's 11.7-point       a 5-item smoke test         and Sarvam's Bengali
+                                        Bengali and 7.4-point    first                       and Hindi rows
+                                        Hindi gap to Sarvam
+
+     Script detection                   Per-language routing     Seconds per page            Accuracy of
+     + routing                          works on unlabelled                                  detected script on
+                                        images                                               our 1,283 labelled
+                                                                                             items
+
+     Full test-set run                  The submission           Surya alone ≈ 24 h for      Timed dry run on 50
+                                                                 5,344 images; tesseract     test images
+                                                                 where quality ties ≈ 3 h
+
+
+  Where this leaves us in the market (targets, not predictions):
+
+
+
+                                                                                                                Page 7 of 11
+AksharDrishti — Plan v2 vs the current PPT plan
+
+
+
+
+        Today: our routing picks surya in 9 of 12 well-measured languages, so on Sarvam's
+        benchmark we would likely score near surya's 69.96 — about 6th of 14, 17.4 points
+        behind Sarvam. This is an estimate until step 1 runs.
+        Five-day target: pass Google Cloud Vision's 71.76, which needs about +2 points on the
+        22-language average.
+        Stretch: Gemini 3.6 Flash at 79.35 needs about +9.4 points; unlikely in five days.
+        Not this week: Sarvam's 87.39 needs about +17.4 points.
+
+
+  Scorecard: PPT plan vs current plan vs Plan v2
+  Plan v2 scores 29 of 40 against 18 for today's wrap-only plan and 13 for the PPT as written.
+  These are our judgments on a 0–5 scale, not measurements; the PPT scores low mainly
+  because it is unbuilt and too large for five days, not because its recipe is wrong.
+
+
+     Criterion (0–5)                              PPT    Current     Plan   Why Plan v2 scores as it does
+                                                  plan   wrap-only   v2
+
+     Evidence behind the                          1      4           4      Built on the 22-language
+     plan                                                                   benchmark and its audit
+
+     A number the market                          1      0           4      Runs Sarvam's public
+     can compare                                                            benchmark with Sarvam's
+                                                                            scorer (needs download
+                                                                            approval)
+
+     Coverage of all 22                           2      2           4      Adds readers for the two
+     languages                                                              scripts no engine reads today
+                                                                            (licence pending)
+
+     Expected accuracy gain                       3      0           3      Bug fixes plus one targeted
+     over today                                                             fine-tune; unproven until the
+                                                                            held-out test
+
+     Feasible in ~5 days on                       1      5           3      One fine-tune instead of
+     one Mac                                                                three; depends on approvals
+
+     Honest evaluation (no                        2      4           4      External benchmark and
+     self-grading)                                                          document-level splits; our
+                                                                            score sheet's provenance is
+                                                                            still being traced
+
+
+
+
+                                                                                                       Page 8 of 11
+AksharDrishti — Plan v2 vs the current PPT plan
+
+
+
+
+     Criterion (0–5)                              PPT    Current     Plan   Why Plan v2 scores as it does
+                                                  plan   wrap-only   v2
+
+     Ready to process the                         1      1           3      Script detection and a timed
+     5,344 test images                                                      dry run are in the plan
+
+     Licence risk under                           2      2           4      Licence checks scheduled;
+     control                                                                fallbacks for surya's $5M cap
+
+     Total (of 40)                                13     18          29
+
+
+
+
+  Five-day schedule
+  Nothing is trained until Day 2 has produced a number on Sarvam's benchmark, and every
+  day ends on a gate that can stop the plan.
+
+
+
+
+                                                                                                       Page 9 of 11
+AksharDrishti — Plan v2 vs the current PPT plan
+
+
+
+
+  Plan v2 schedule · 5 days, 5 gates, day 1 = the day approvals land
+
+  Day 1 starts the day approvals land; the calendar dates depend on the submission
+  deadline, which is not yet confirmed.
+
+
+  Decisions needed from Vinay
+  Seven decisions unblock the five days; the first two matter most.
+
+    1. Download Sarvam's public benchmark (Apache-2.0, 6,909 samples) so we can
+       produce a number comparable to 87.39. Recommended: yes.
+    2. Fine-tuning scope: one vision-language model on the Bengali, Hindi, Sanskrit and
+       English human-labelled pairs plus Konkani; Punjabi dropped. Recommended: yes.
+
+
+
+
+                                                                                          Page 10 of 11
+AksharDrishti — Plan v2 vs the current PPT plan
+
+
+
+
+    3. Backbone: Qwen2.5-VL-3B (the locked choice) or GLM-OCR 0.9B. No weights are on
+        disk yet; either needs a download.
+    4. Surya licence: ship our strongest engine under its $5M funding/revenue cap, or plan
+       fallback engines per language.
+    5. Ol Chiki and Meetei Mayek models: the page states no licence — accept benchmark-
+       only use, or wait for the authors.
+    6. Deadline and scoring rules: the official submission date and metric are not public in
+       anything we could open; who confirms them with the organisers?
+    7. Handwriting: bring it into scope if the test-set profile shows a real share of
+       handwritten pages.
+
+
+  Sources
+  Opened on 2026-09-30: Sarvam Vision 2.1 blog (market table, per-language scores) · indic-
+  ocr-bench dataset card (licence, size, human review, scorer) · indic-ocr Tesseract models
+  (Ol Chiki and Meetei Mayek; no licence stated).
+
+  Measured on our disk: level2/probe22/sheet.csv and manifest.json (scores, ground-
+  truth tiers, empty outputs) · level2/probe22/scores/mcnemar_full_matrix.json
+  (Konkani and Punjabi significance) · level2/reports/LATENCY.md (seconds per page) ·
+   level2/probe22/run_probe.py lines 80–88 (paddle language map) · surya package
+  metadata line 99 (licence) · Datasets/akshardrishti_official/ (human-labelled pairs;
+  5,344 test images) · docs/architecture/PPT_SPEC.md (the PPT plan) ·
+   docs/campaign/BENCHMARK_22.md , EDGE_THESIS.md , COMPETITOR_INTEL.md .
+
+  Not confirmed: the hackathon's official scoring rules and deadline. A widely indexed
+  description of "CER with bootstrap confidence intervals, WER and seconds per page"
+  comes from a student project, not the organisers.
+
+
+
+
+                                                                                         Page 11 of 11
+

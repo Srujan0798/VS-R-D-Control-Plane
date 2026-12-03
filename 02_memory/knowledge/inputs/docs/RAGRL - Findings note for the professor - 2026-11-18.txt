@@ -1,0 +1,85 @@
+Findings note for the professor
+Amortized Reasoning Index: Scaling the Judgment of Reasoning Models Beyond Their Context Window
+We built our own implementation of the loop described in the paper and tested it on 166 pages from a diligence corpus. Our reasoning model was qwen2.5:3b, not Kimi-K3. Our learned scorer was a from-zero, 1,024-feature hashed scorer, not a pretrained Ettin cross-encoder. We used no code or weights from the paper. These choices matter. This is our implementation, not the paper's method, and the result is not evidence against the paper's method.
+What we tried
+Our corpus had 166 pages and 7 answerable checklist questions. BM25 chose a fixed candidate pool of 40 pages. Qwen ranked them in groups of 8 for 3 rounds. The learning configuration then made one RankNet step using a zero-initialized, 1,024-feature hashed scorer. The scorer was not a pretrained cross-encoder, and the candidate pool was never recut from the learned scores.
+What we measured
+Method
+Evidence recall@5
+Evidence recall@20
+Questions hit@20
+Mean first gold rank
+Teacher calls
+Static BM25
+0.286
+0.571
+5/7
+6.00
+0
+Teacher ordering, no learning
+0.286
+0.714
+6/7
+5.83
+105
+Teacher plus RankNet step
+0.071
+0.214
+3/7
+6.67
+105
+
+The teacher ordering was 0.1429 absolute recall units above BM25, while the learning configuration was 0.3571 below BM25. Each question used 15 teacher calls.
+We also ran a separate model-only evaluation on the larger data room. It used BM25 retrieval and Qwen answering, without deterministic extraction, rule-based labels, an accounting-identity check, period binding, or hand-read answers. It retrieved on 1,210 pages and scored 0.286 evidence recall@20, identical to BM25 on that room because BM25 was the retriever. Its answer-bearing cited evidence coverage was 0.143, against 0.821 for the deterministic engine. It extracted no audited figure and was silent on all 14. It cleanly refused 10 of 13 rows that the pre-existing answer key classified as non-answerable, and answered 3 of 13 anyway. It made 34 calls in 115.477 seconds. This was a different corpus and evaluation, so we keep it separate from the table.
+Index-first retrieval, on two rooms
+We then asked a different question: does it help to pick the filings first, from an index of folders and dates, and let the model rank the pages inside that pick, rather than ranking a flat BM25 pool of the whole room? We ran it on two rooms, the Reliance room of 1,210 pages and the Tata Consultancy Services room of 1,519 pages, with a 40-page pool in each, the same seven answerable questions, the same local qwen2.5:3b, the same fifteen calls a question, the same scorer, and a kill criterion registered before each run.
+Room
+Arm
+Evidence recall@20
+Registered bar
+What the bar did
+Reliance
+flat BM25 pool, model orders
+0.2857
+the control
+
+Reliance
+rules pick of 8 filings, model orders
+0.3571
+had to reach at least 0.10 above the flat pool
+fired, the gap was 0.0714
+Reliance
+folder and date pick of 12 filings, model orders
+0.6429
+registered as an arm outside the bar
+reported, and not used to overturn the criterion
+TCS
+flat BM25 pool, model orders
+0.4762
+the control
+
+TCS
+folder and date pick, model orders
+0.9048
+had to reach at least 0.10 above the flat pool
+held, the gap was 0.4286
+
+Every number in the table is measured from our run files, and the gaps are derived by subtraction.
+Two details we want to be exact about, because they changed how we read the result.
+On the Reliance room the registered criterion named the rules pick of eight filings, and it fired: 0.3571 against 0.2857 is a gap of 0.0714, short of the registered 0.10. The folder-and-date pick of twelve filings was registered as an arm outside that criterion, and it reached 0.6429. We report that number, and we do not use it to overturn a criterion that was registered on the rules pick and that the rules pick missed.
+On the TCS room the registered criterion named the folder-and-date pick, and it held: 0.9048 against 0.4762 is a gap of 0.4286, more than four times the registered bar of 0.10.
+The split between the pick and the model differs by room, and this is the part we would most like to put in front of you. On Reliance the pick was the larger part: the folder-and-date pick alone is worth 0.2143 over the flat pool at zero model calls, 0.2857 to 0.5000, and the model adds 0.1429 on top of that pool. On TCS the model's ordering inside the pick is the larger part: the pick alone is worth 0.1905, 0.3571 to 0.5476, while the model adds 0.2381 more inside the picked pool than inside the flat pool, 0.3571 against 0.1190. What the index does on both rooms is put the evidence into the forty pages in the first place. On TCS the folder-and-date pool holds every constructible evidence group, at pool coverage 1.0000 against 0.4762 for the flat pool, and the model then orders what is already there.
+We should be clear about what this is and is not. It is our version, with our local qwen2.5:3b rather than Kimi, on our own diligence corpus and our own answer key, and it does not test the method in the paper. It is two rooms and not a held-out set: the same seven questions are used in both, so the constructible evidence groups differ between them, 17 on Reliance against 13 on TCS, and the answer key's own row vocabulary sits in the index in both rooms, so the pick and the key point at the same pages. The teacher in both runs only reorders eight of the forty pages, so it is a weak reranker and it cannot reach a page that is not in the pool.
+Why we think our learning configuration failed
+The diagnosis does not identify a proven cause. Our hypotheses are:
+The learned score replaced BM25 instead of augmenting it. The learned score alone set the final order, so the useful static signal disappeared.
+Our representation did not match the evidence rule. A hashed bag of words could not see statement type, row label, period, or a number on the row. The scorer started at zero and reused its weights across questions.
+The fixed pool set a ceiling. We did not recut candidates from the learned scores, and the pool already omitted some required pages.
+Teacher pair quality is unknown. We did not save the teacher's replies, so we cannot check whether the selected winners were right.
+The teacher ordering was the strongest method in the table, but its aggregate advantage does not by itself prove good deep judgment. The diagnosis found that promoting a seeded group to the top contributed more than the ordering within that group.
+We therefore read this as a result about our from-zero scorer and our loop configuration on our diligence corpus. It is not evidence that the method in the paper fails.
+What we would like to learn or test with you
+Scorer-only ablation. Hold the teacher outputs fixed and change only the scorer: pretrained versus from-zero, BM25 plus a learned score versus learned score alone, reset versus carried weights, and recut versus fixed candidate pool. We want to know which comparison is most diagnostic.
+Index-first retrieval at scale. We have now tested the idea itself on two rooms, with a bar registered before each run, and the filing-level pick has held up: on the TCS room it puts every constructible evidence group into the candidate pool, at pool coverage 1.0000 against 0.4762 for the flat pool, and the full arm reaches 0.9048 against 0.4762. What is left is scale and model breadth rather than the idea. We would like to run the same registered comparison on a room of about 10,000 documents, where the flat pool has to compete with far more repeated filings; our own timing projection puts the whole of a 10,000-document folder at about 69 minutes, 50.2 minutes of it the corpus build, and it stays a projection because we did not run a room of that size. We would also like to repeat the arm with more than one small local model, so that we can tell whether the model's contribution inside the pick belongs to Qwen or to the design. And we want to understand how the published loop should compose with a filing-level index, since our teacher only reorders eight of the forty pages and never searches.
+A pretrained retriever. Repeat the comparison with a pretrained reranker, the same teacher outputs, and the same answer key. We want to learn what changes when the scorer starts from a real retrieval model rather than hashed features.
+Because our teacher was Qwen rather than Kimi, we would also value understanding which parts of teacher judgment matter most for pair quality and how you would test that cleanly. We would value discussing whether our setup is a useful ablation and whether a joint scorer-only experiment with your group would be worthwhile. We can share the experimental records and answer key for a technical exchange without sharing private document content.

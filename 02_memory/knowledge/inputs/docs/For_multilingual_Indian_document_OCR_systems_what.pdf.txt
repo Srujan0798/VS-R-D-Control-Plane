@@ -1,0 +1,624 @@
+<!-- EXTERNAL COPY for the reboot audit · source: /Users/srujansai/Downloads/For_multilingual_Indian_document_OCR_systems_what.pdf · sha256 ffaf090d7eb3e1a941e16195326e963269fb0f27070472c7a294e5bc40906713 · 470985 bytes · converted by: pdftotext -layout · 2026-10-20T23:59:17+05:30 -->
+
+Yes, multilingual Indian OCR now benefits from layout-aware parsing, post-
+correction, and better evaluation, but same-script language ID and fair
+benchmarking remain weak spots.
+
+1. Introduction
+Multilingual Indian document OCR has moved beyond isolated recognizers toward full pipelines that detect layout,
+infer reading order, identify script or language, apply OCR, and sometimes reconstruct structured outputs such as
+searchable HTML, XML, JSON, or field-value records (Faraz et al., 2026; Tulsyan et al., 2024; Zulkarnain et al.,
+2023; Govindaraju et al., 2004; Li et al., 2025). The strongest evidence supports three points: layout analysis
+materially affects downstream OCR quality, language-model post-correction reduces OCR error for several Indic
+languages, and evaluation choices such as CER versus WER, Unicode normalization, and real-scan testing can
+change conclusions about which system is “best” (Nath et al., 2025; Bhandari & Harit, 2026; Singh, 2026;
+Jayatilleke & De Silva, 2025; Singh, 2026).
+
+The evidence is thinner and more mixed for two other issues. Confidence-based fusion of multiple OCR engines
+often helps in real deployments, but the gains depend on the fusion design and confidence scores are not always
+reliable proxies for correctness (Zilani & Mohebbanaaz, 2026; Jhala, 2026; Saluja et al., 2017). Same-script
+language identification is now strong for Devanagari-family text in NLP benchmarks, but OCR-specific evidence
+separating Hindi, Marathi, Sanskrit, and Nepali, or Bengali from Assamese, is much sparser than script-
+identification evidence across distinct scripts (Manukonda & Kodali, 2025; Sarungbam et al., 2014; Madhani et al.,
+2023; Mathew et al., 2016).
+
+Do multilingual Indian document OCR systems benefit from layout-aware parsing, post-OCR correction, and
+evaluation protocols beyond raw word accuracy?
+Requires at least 5 papers that directly answer your question. Try adjusting your query to find more papers.
+
+
+
+FIGURE 1 Consensus on robust multilingual Indian OCR design
+
+
+2. Methods
+
+This synthesis draws on an expanded Deep Search corpus in Consensus spanning more than 220 million research
+papers indexed from Semantic Scholar, PubMed, and other sources.
+
+The evidence base was screened for papers directly addressing multilingual Indian document OCR pipelines,
+layout analysis, reading order, OCR engine fusion, post-OCR correction, language or script identification,
+structured output generation, and evaluation methodology. Priority was given to papers with explicit benchmark
+results, deployment-oriented system descriptions, or methodological discussion of error metrics and benchmark
+design.
+
+The search combined targeted queries on Indian multilingual OCR, layout and reading-order detection,
+confidence-based multi-engine fusion, Indic post-OCR correction, same-script language identification, structured
+OCR outputs, and evaluation validity.
+
+
+
+
+                                                              1 / 11
+Search Strategy
+
+
+
+  7.7M                                            802                                             100
+  Retrieved                                       Eligible                                        Included
+
+
+
+     10 searches                                Papers meeting relevance and quality           Top papers selected to be included in the
+                                                criteria, after deduplication                  final analysis
+     1 citation graph use
+
+All papers retrieved from 10 searches and
+1 citation graph use.
+
+
+
+FIGURE 2 Literature search and screening funnel for OCR studies
+
+
+3. Results
+
+3.1 Key Papers
+
+A few papers anchor this literature because they connect system design to deployment realities rather than only
+reporting script-specific recognizer accuracy. Chitrapathak and Parichay frame production-scale multilingual and
+document-specific OCR for India (Faraz et al., 2026). IndicDLP establishes that Indic layout parsing lacked
+adequate multilingual training data until recently (Nath et al., 2025). The Devanagari stress-test benchmark is
+central for evaluation because it shows how clean synthetic benchmarks can misrepresent real-scan performance
+(Singh, 2026).
+
+Paper                                  Summary
+
+
+(Faraz et al., 2026)                   Production OCR trade-offs for India (Faraz et al., 2026)
+
+
+(Singh, 2026)                          Script-aware Devanagari stress benchmark (Singh, 2026)
+
+
+(Nath et al., 2025)                    Foundational Indic layout dataset (Nath et al., 2025)
+
+
+FIGURE 3 Key papers anchoring multilingual Indian OCR literature
+
+
+3.2 Layout and Reading Order
+
+Layout analysis is consistently treated as a prerequisite for accurate OCR in multilingual and mixed-format Indian
+documents (Chaudhuri et al., 2002; Nath et al., 2025; Fateh et al., 2023). Early Indian systems focused on
+separating text from non-text, grouping multicolumn text blocks, and handling noisy page structure before
+recognition (Chaudhuri et al., 2002). Later systems moved toward word- or line-level script handling because
+whole-line monoscript assumptions fail in real Indian pages (Pati et al., 2004; Mathew et al., 2016; Kumar et al.,
+2012).
+
+
+
+
+                                                                  2 / 11
+Dimension                          Evidence
+
+
+Text/non-text separation           Core early requirement (Chaudhuri et al., 2002; Pati et al., 2004)
+
+
+Multicolumn structure              Explicitly modeled (Chaudhuri et al., 2002)
+
+
+Reading order                      Now supervised explicitly (Yang et al., 2025; Li, 2026)
+
+
+Indic data gap                     Historically underrepresented (Nath et al., 2025; Yang et al., 2025)
+
+
+OCR impact                         Better segmentation raises final accuracy (Li et al., 2025; Fateh et al., 2023)
+
+
+FIGURE 4 Layout and reading-order findings across OCR studies
+
+
+Reading-order detection itself is now treated as a first-class task rather than an afterthought. Unified parsers such
+as dots.ocr explicitly define document parsing as layout detection, text recognition, and relational understanding
+through reading-order generation (Yang et al., 2025). More general document-parsing work shows that top-down
+structure constraints or explicit relation prediction improve reading-order robustness on complex layouts (Qiao et
+al., 2024; Li, 2026). Indian OCR papers rarely report a dedicated reading-order metric, but production papers do
+report failures on dense index pages and complex forms, showing that ordering remains a practical bottleneck
+(Kumar et al., 2012; Tulsyan et al., 2024).
+
+3.3 Fusion, Post-Correction, and Language ID
+
+Confidence-based or consensus-based combination of OCR engines usually beats a weak single engine, but it
+does not automatically beat the best tuned engine in every setting (Zilani & Mohebbanaaz, 2026; Jhala, 2026;
+Saluja et al., 2017). Hybrid systems using TrOCR, Tesseract, and EasyOCR report higher aggregate multilingual
+accuracy than any one constituent engine (Zilani & Mohebbanaaz, 2026). In Indian medical documents,
+confidence-weighted fusion suppressed systematically bad outputs from one engine, but the same study also
+found that raw OCR confidence was an unreliable surrogate for actual correctness (Jhala, 2026). Older Indic
+correction frameworks likewise found that consolidated outputs from multiple OCR systems reduced required
+human correction effort (Saluja et al., 2017).
+
+Language-model post-OCR correction has stronger direct evidence. Context-aware correction reduced CER from
+10.20% to 6.73% for Hindi, 6.10% to 1.39% for Gujarati, and 8.19% to 3.29% for Marathi, outperforming seq2seq
+baselines (Bhandari & Harit, 2026). Sanskrit post-correction benchmarks report a 23-point improvement over OCR
+output using byte-level tokenization with phonetic encoding (Maheshwari et al., 2022). RoundTripOCR extends this
+to low-resource Devanagari languages by generating millions of synthetic correction pairs across Hindi, Marathi,
+Nepali, Konkani, Bodo, and Sanskrit, and finds that diverse-font training improves robustness (Kashid &
+Bhattacharyya, 2024). The main caveat is transfer: a Devanagari byte-level post-corrector improved a cheap engine
+on matched noise but did not transfer across engines (Singh, 2026).
+
+
+
+
+                                                                3 / 11
+Same-script language identification is where OCR pipelines still lean heavily on adjacent NLP work. Native-script
+IndicLID covers all 22 scheduled languages and is specifically motivated by low performance on similar languages
+(Madhani et al., 2023). Devanagari-family identification has become very strong in text benchmarks, with hybrid
+XLM-R and BiLSTM models reporting F1 0.9974 on Hindi, Marathi, Sanskrit, Nepali, Bhojpuri, and related
+languages (Manukonda & Kodali, 2025). For Bengali and Assamese, the literature mostly names the challenge
+rather than solving it inside OCR pipelines: Bangla script is shared by Bengali, Assamese, and Manipuri, and this
+similarity complicates language detection beyond script recognition (Sarungbam et al., 2014; Sharma & Bhaskaran,
+2019).
+
+3.4 Structured Outputs and Evaluation
+
+Structured output support is now common in modern OCR pipelines. IndicOCR exposes script or language ID,
+segmentation, recognition, and post-correction as pipeline components intended for printed documents in 22
+Indian languages (Tulsyan et al., 2024). bbOCR reconstructs Bengali pages into structured searchable digital output
+using layout regions, line and word boxes, and HTML reconstruction (Zulkarnain et al., 2023). Earlier multilingual
+annotation platforms already stored Unicode transcriptions in structured XML with metadata and cross-script
+markup (Govindaraju et al., 2004). More recent general OCR systems explicitly output editable JSON or Microsoft
+formats (Li et al., 2025), while compact OCR-VLMs have started predicting bounding boxes jointly with text
+(Taghadouini et al., 2026; Hamdi et al., 2025).
+
+Fair evaluation is the most methodologically mature recent theme. CER and WER measure different failure modes,
+and low CER can coexist with poor word formation or spacing (Sivashanth et al., 2026; Jayatilleke & De Silva,
+2025). Several recent benchmarks therefore report multiple metrics, including character- and word-level accuracy,
+normalized edit distance, ANLS, BLEU or chrF++, rather than a single score (Caravani et al., 2026; Jayatilleke & De
+Silva, 2025; Zulkarnain et al., 2023). Unicode handling is not cosmetic in Indic OCR: script-aware evaluation
+protocols now normalize text to NFC, older robust OCR work identified Unicode re-ordering as a core engineering
+issue, and synthetic generators increasingly enforce normalization and script purity at data-creation time (Singh,
+2026; Krishnan et al., 2014; Malik et al., 2026).
+
+Real-scan validity is another major concern. Clean synthetic text can make systems look nearly tied, while real
+Devanagari scans cause dramatic separation and expose catastrophic failures, so synthetic-only evaluation
+overstates quality (Singh, 2026). Benchmark builders increasingly try to avoid contamination or circularity by using
+human-reviewed sources, expert-corrected ground truth, and historically diverse collections (Faraz et al., 2025;
+Sivashanth et al., 2026). The strongest benchmarking work also releases tools and configurations for reproducibility
+and warns that no single OCR paradigm dominates across printed, structured, handwritten, and multilingual
+settings (Caravani et al., 2026; Tulsyan et al., 2020).
+
+
+Results Timeline
+
+Indian multilingual OCR has progressed from script-routing pipelines to layout-aware parsers and OCR-VLMs.
+
+
+
+
+                                                          4 / 11
+                                                                                                                             11
+                                                                                                          2         9
+                                                                                                   3
+                  19                                                                                                         8
+
+         17                                         20            14   16      12                       18          5
+                                                                                                                                 1
+
+                                                                                                               13       10
+              4                                                                                    15                             7
+                                                                                                                        6
+
+
+
+
+              2004       2006   2008     2010    2012      2014        2016   2018   2020   2022        2024        2026
+
+FIGURE 5 Timeline of multilingual OCR progress, larger markers more cited
+
+
+The arc is clear: early work solved page decomposition, bilingual routing, and Unicode generation; mid-period
+work emphasized segmentation-free recognizers and error detection; recent work adds layout benchmarks, OCR
+ensembles, structured outputs, and more rigorous evaluation on real degraded pages (Chaudhuri & Pal, 1997;
+Krishnan et al., 2014; Vinitha & Jawahar, 2016; Nath et al., 2025; Singh, 2026).
+
+
+Top Contributors
+
+Based on visibility within this corpus, C. V. Jawahar, A. Ramakrishnan, and U. Pal appear most frequently across
+multilingual Indian OCR, script identification, and Indic benchmarking (Faraz et al., 2026; ShivaKumarH. &
+Ramakrishnan, 2019; Pal & Chaudhuri, 2004).
+
+Type            Name                   Papers
+
+
+Author          C. V. Jawahar          [f3cc1bf701865710ba94b827b73ff0bb][f8ff9737fe085c22897d5f12c9d3ecc2]
+                                       [0c0e57467c945c82baa907e7f2673ca8][5d3fd97393185a23b173882da68d2dc9]
+                                       [4796181bda85500f9c4233b300da31b8]
+
+
+Author          A.                     [156eb7c0abba576895d763381ec8d5ee][1f0b4e712bba5694baa6bcb401ad1422]
+                Ramakrishnan           [d213b76684d75590a829d8a4c3f3c521][ae9218a65fbc5e888b13cf43a171630e]
+
+
+Author          U. Pal                 [0a317776c2b55997b874d54d4ad025d9][330ccbc516095ce4973b483e9c6373bd]
+                                       [d5e4e833ad715f98840cb58037ce538e][88604d05698d55e29d47b4da5880826b]
+
+
+Journal         ArXiv                  [f3cc1bf701865710ba94b827b73ff0bb][af7aaaed8c3e516586078a9bb57b398e]
+                                       [1d4ffe7674665b74bbd06206d36fb7cd][14efe715bce05a109b1971b97a56ce7b]
+                                       [7fe0a5f7b529561cb1dbcdf0e1df09f5]
+
+
+Journal         IEEE Access            [722c86ee26365f90a38e946f91f92e0c][7f2ddd0f213a5642bad980b8ce578b01]
+                                       [0b3a505aafdb5f3a8e973866cc8a0137][84bd63e63d2c2d51c5b93bd9da2ebe1a9f]
+
+
+
+
+                                                                  5 / 11
+Type         Name                   Papers
+
+
+Journal      Pattern                [88604d05698d55e29d47b4da5880826b]
+             Recognition            [330ccbc516095ce4973b483e9c6373bd][eae59f74267350838abbed6c88ec96e4]
+
+
+FIGURE 6 Authors and journals appearing most often in corpus
+
+
+4. Discussion
+The clearest pattern is that multilingual Indian OCR accuracy now depends less on the recognizer alone and more
+on pipeline design. Layout analysis, segmentation or parsing, script or language routing, and post-correction all
+contribute measurable gains, especially on mixed-layout or degraded documents (Faraz et al., 2026; Li et al., 2025;
+Tulsyan et al., 2024; Bhandari & Harit, 2026). That is a more mature view than older OCR systems, which largely
+optimized isolated recognition after hand-designed segmentation (Sahare & Dhok, 2018; Mishra et al., 2014;
+Ashwin & Sastry, 2002).
+
+The evidence for layout-aware design is strong because it spans old Indian page analyzers, new Indic layout
+datasets, and current end-to-end parsers that explicitly include reading order as a supervised target (Chaudhuri et
+al., 2002; Nath et al., 2025; Wang et al., 2025; Li, 2026). By contrast, the evidence for same-script language
+identification inside OCR pipelines is still indirect. The best quantitative results come from NLP shared tasks or
+native-script LID benchmarks rather than from OCR pages containing mixed Devanagari or Bangla-family content
+(Madhani et al., 2023; Manukonda & Kodali, 2025; Thapa et al., 2025).
+
+Evaluation practice has improved more rapidly than deployment practice. Recent work increasingly rejects single-
+metric reporting, adds Unicode normalization, and uses real or historically diverse scans, but many production or
+demo papers still report word accuracy, exact match, or custom metrics without enough normalization detail to
+ensure fair comparison (Singh, 2026; Caravani et al., 2026; Tulsyan et al., 2020; Faraz et al., 2026; Zulkarnain et al.,
+2023). The Devanagari stress-test is especially important because it shows that benchmark conclusions can flip
+when moving from rendered pages to real scans and when using median plus catastrophic-failure rate instead of
+only means (Singh, 2026).
+
+                                 Evidence
+Claim                            Strength              Reasoning                          Papers
+
+
+Layout analysis and                                    Supported by foundational          (Chaudhuri et al., 2002;
+reading-order modeling                                 Indian page-analysis work, new     Nath et al., 2025; Yang et
+                                 Strong
+improve multilingual                                   Indic layout resources, and        al., 2025; Li, 2026)
+OCR robustness.                                        modern parsers with explicit
+                                                       structural supervision.
+
+
+Language-model post-                                   Multiple direct studies report     (Bhandari & Harit, 2026;
+OCR correction                                         large CER or WER reductions        Maheshwari et al., 2022;
+                                 Strong
+substantially reduces                                  across Hindi, Gujarati, Marathi,   Kashid & Bhattacharyya,
+Indic OCR errors.                                      Sanskrit, and other Devanagari     2024; Saluja et al., 2017)
+                                                       languages.
+
+
+
+
+                                                               6 / 11
+                                 Evidence
+Claim                            Strength              Reasoning                           Papers
+
+
+Multi-engine fusion                                    Several studies show ensemble       (Zilani & Mohebbanaaz,
+usually beats weak single                              gains, but one deployment           2026; Jhala, 2026; Saluja et
+                                 Moderate
+engines, but confidence                                study explicitly finds              al., 2017)
+alone is insufficient.                                 confidence scores do not
+                                                       reliably indicate correctness.
+
+
+Same-script language ID                                Strong text-level LID exists, but   (Manukonda & Kodali,
+for Devanagari and                                     OCR-page evidence for mixed         2025; Madhani et al., 2023;
+                                 Weak
+Bangla families is solved                              same-script Indian documents        Sarungbam et al., 2014)
+for OCR pages.                                         is sparse.
+
+
+Fair OCR evaluation                                    Recent benchmark papers             (Sivashanth et al., 2026;
+requires CER/WER,                                      directly document metric            Jayatilleke & De Silva,
+                                 Strong
+normalization, and real-                               divergence, Unicode issues,         2025; Singh, 2026;
+scan stress tests.                                     and synthetic-to-real               Caravani et al., 2026)
+                                                       performance collapse.
+
+
+FIGURE 7 Key claims and supporting evidence across studies
+
+
+5. Conclusion
+The literature supports a fairly specific answer: multilingual Indian OCR works best as a layout-aware, script- or
+language-routed, post-corrected pipeline evaluated on real scans with multiple error metrics, not as a single
+recognizer judged by word accuracy alone. The most convincing gains are from layout parsing and language-model
+post-correction, while the weakest evidence concerns same-script language identification inside OCR and the
+reliability of confidence-only fusion.
+
+
+Research Gaps
+
+The strongest work covers printed multilingual OCR, Devanagari post-correction, and broad script identification,
+but coverage is uneven across same-script language discrimination, reading-order evaluation on Indian pages, and
+structured-output standards.
+
+                                               Indic                Real       CER         Reading
+                                               Benchmarks           Scans      Reported    Order          Deployment
+
+
+Layout Parsing                                 GAP                  GAP        GAP         GAP            GAP
+
+
+Engine Fusion                                  GAP                  GAP        GAP         GAP            GAP
+
+
+Post-Correction                                GAP                  GAP        GAP         GAP            GAP
+
+
+Same-Script LID                                GAP                  GAP        GAP         GAP            GAP
+
+
+
+
+                                                             7 / 11
+                                                Indic              Real        CER              Reading
+                                                Benchmarks         Scans       Reported         Order         Deployment
+
+
+Structured Output                               GAP                GAP         GAP              GAP           GAP
+
+
+Indic layout resources have improved
+sharply with IndicDLP, but reading-
+order evaluation on Indian multilingual
+pages still lags behind more general
+document-parsing work (Nath et al.,
+2025; Wang et al., 2025). Same-script
+language identification is the starkest
+gap: Bangla-family similarity is
+repeatedly recognized as difficult, yet
+most strong results come from text
+classification rather than OCR-page
+routing experiments (Sarungbam et al.,
+2014; Sharma & Bhaskaran, 2019).
+Structured output is increasingly
+available, but few Indian OCR papers
+standardize provenance, confidence
+semantics, or evaluation of JSON or
+PDF reconstruction quality across
+systems (Zulkarnain et al., 2023; Li et
+al., 2025; Taghadouini et al., 2026).
+
+
+
+Open Research Questions
+
+The next advances will likely come from better measurement and better routing rather than only larger recognizers.
+
+Question                                                         Why
+
+
+Can OCR pipelines reliably distinguish Hindi,                    Same-script LID is central for correct routing, but
+Marathi, Sanskrit, Nepali, Bengali, and Assamese                 current evidence is much stronger in clean text
+directly from noisy page images?                                 benchmarks than in OCR settings.
+
+
+What is the best way to evaluate reading order and               Layout-aware parsers now output structure, but Indian
+structured JSON reconstruction for Indian                        OCR benchmarks still rarely measure ordering and
+multilingual documents?                                          reconstruction fidelity directly.
+
+
+When does multi-engine fusion outperform the best                Ensemble gains are real, but confidence scores are
+single OCR model after calibration and post-                     imperfect and fair controlled comparisons against tuned
+correction?                                                      single models remain scarce.
+
+
+FIGURE 8 Open research questions for multilingual Indian OCR
+
+
+The most important shift is from script-specific recognition to document-level parsing and correction; the biggest
+open question is how to benchmark these richer pipelines fairly on real multilingual Indian pages.
+
+
+
+
+                                                               8 / 11
+These search results were found and analyzed using Consensus, an AI-powered search engine for research. Try it at
+https://consensus.app. © 2026 Consensus NLP, Inc. Personal, non-commercial use only; redistribution requires
+copyright holders’ consent.
+
+
+References
+2009 10th International Conference on Document Analysis and Recognition Hybrid Page Layout Analysis via Tab-
+Stop Detection.
+
+Ashwin, T., & Sastry, P. (2002). A font and size-independent OCR system for printed Kannada documents using
+support vector machines. Sadhana, 27, 35-58. https://doi.org/10.1007/bf02703311
+
+Bhandari, A., & Harit, G. (2026). A Framework and Dataset for Contextual Post-OCR Correction. ACM Transactions
+on Asian and Low-Resource Language Information Processing, 25, 1 - 20. https://doi.org/10.1145/3815575
+
+Caravani, V., De Cesaris, R., & Merialdo, P. (2026). Assessing and comparing document OCR systems in the era of
+Large Language Models. Inf. Process. Manag., 64, 105047. https://doi.org/10.1016/j.ipm.2026.105047
+
+Chaudhuri, A. R., Mandal, A., & Chaudhuri, B. B. (2002). Page layout analyser for multilingual Indian documents.
+Language Engineering Conference, 2002. Proceedings, 24-32. https://doi.org/10.1109/lec.2002.1182287
+
+Chaudhuri, B., & Pal, U. (1997). An OCR system to read two Indian language scripts: Bangla and Devnagari (Hindi).
+Proceedings of the Fourth International Conference on Document Analysis and Recognition, 2, 1011-1015 vol.2.
+https://doi.org/10.1109/icdar.1997.620662
+
+Faraz, A., Kolla, R., Kulkarni, A., & Agarwal, S. (2026). Designing Production-Scale OCR for India: Multilingual and
+Domain-Specific Systems. ArXiv, abs/2602.16430. https://doi.org/10.48550/arxiv.2602.16430
+
+Faraz, A., A., Khan, S., Kolla, R., Patidar, A., Goswami, S., Ravi, A., Khatri, C., & Agarwal, S. (2025). IndicVisionBench:
+Benchmarking Cultural and Multilingual Understanding in VLMs. ArXiv, abs/2511.04727.
+https://doi.org/10.48550/arxiv.2511.04727
+
+Fateh, A., Fateh, M., & Abolghasemi, V. (2023). Enhancing optical character recognition: Efficient techniques for
+document layout analysis and text line detection. Engineering Reports, 6. https://doi.org/10.1002/eng2.12832
+
+Govindaraju, V., Khedekar, S., Kompalli, S., Farooq, F., Setlur, S., & Ramanaprasad, V. (2004). Tools for enabling
+digital access to multi-lingual Indic documents. First International Workshop on Document Image Analysis for
+Libraries, 2004. Proceedings., 122-133. https://doi.org/10.1109/dial.2004.1263244
+
+Hamdi, L., Tamasna, A., Boisson, P., & Paquet, T. (2025). PILOT: A promptable interleaved layout-aware OCR
+transformer. International Journal on Document Analysis and Recognition (IJDAR).
+https://doi.org/10.1007/s10032-026-00590-w
+
+Jayatilleke, N., & De Silva, N. (2025). Zero-shot OCR Accuracy of Low-Resourced Languages: A Comparative
+Analysis on Sinhala and Tamil. 471-480. https://doi.org/10.48550/arxiv.2507.18264
+
+Jhala, J. S. (2026). PragyaDoc: A Universal Document Intelligence Framework for Multilingual Medical Document
+Understanding in Low-Resource Settings. https://doi.org/10.48550/arxiv.2608.07478
+
+Kashid, H., & Bhattacharyya, P. (2024). RoundTripOCR: A Data Generation Technique for Enhancing Post-OCR Error
+Correction in Low-Resource Devanagari Languages. ArXiv, abs/2412.15248.
+https://doi.org/10.48550/arxiv.2412.15248
+
+Krishnan, P., Sankaran, N., Singh, A., & Jawahar, C. (2014). Towards a Robust OCR System for Indic Scripts. 2014
+11th IAPR International Workshop on Document Analysis Systems, 141-145. https://doi.org/10.1109/das.2014.74
+
+
+
+
+                                                          9 / 11
+Kumar, A., Patnaik, T., & Verma, V. K. (2012). Discrimination of English to other Indian languages (Kannada and
+Hindi) for OCR system. ArXiv, abs/1205.2164. https://doi.org/10.5121/ijcsea.2012.2214
+
+Li, D.-L., Lee, S.-K., & Liu, Y.-T. (2025). Printed document layout analysis and optical character recognition system
+based on deep learning. Scientific Reports, 15. https://doi.org/10.1038/s41598-025-07439-y
+
+Li, Z.-H. (2026). Structure-Aware Multi-Task Learning for Robust Vision-Language OCR. 2026 IEEE 8th
+International Conference on Communications, Information System and Computer Engineering (CISCE), 638-643.
+https://doi.org/10.1109/cisce69494.2026.11504766
+
+Madhani, Y., Khapra, M. M., & Kunchukuttan, A. (2023). Bhasa-Abhijnaanam: Native-script and romanized
+Language Identification for 22 Indic languages. 816-826. https://doi.org/10.48550/arxiv.2305.15814
+
+Maheshwari, A., Krishna, A., & Ramakrishnan, G. (2022). A Benchmark and Dataset for Post-OCR text correction in
+Sanskrit. ArXiv, abs/2211.07980. https://doi.org/10.48550/arxiv.2211.07980
+
+Malik, H. N., Shafi, K., & Reshi, T. A. (2026). synthocr-gen: A synthetic ocr dataset generator for low-resource
+languages- breaking the data barrier. ArXiv, abs/2601.16113. https://doi.org/10.48550/arxiv.2601.16113
+
+Manukonda, D., & Kodali, R. (2025). byteSizedLLM@NLU of Devanagari Script Languages 2025: Language
+Identification Using Customized Attention BiLSTM and XLM-RoBERTa base Embeddings. 248-252.
+
+Mathew, M., Singh, A., & Jawahar, C. (2016). Multilingual OCR for Indic Scripts. 2016 12th IAPR Workshop on
+Document Analysis Systems (DAS), 186-191. https://doi.org/10.1109/das.2016.68
+
+Mishra, A., Krishnan, P., & Shekhar, R. (2014). WORD RECOGNITION IN INDIC SCRIPTS.
+
+Nath, O., Kukkala, S., Khapra, M. M., & Sarvadevabhatla, R. K. (2025). IndicDLP: A Foundational Dataset for Multi-
+lingual and Multi-domain Document Layout Parsing. ArXiv, abs/2512.20236. https://doi.org/10.1007/978-3-032-
+04614-7_2
+
+Pal, U., & Chaudhuri, B. (2004). Indian script character recognition: a survey. Pattern Recognit., 37, 1887-1899.
+https://doi.org/10.1016/j.patcog.2004.02.003
+
+Pati, P. B., Raju, S., Pati, N., & Ramakrishnan, A. (2004). Gabor filters for document analysis in Indian bilingual
+documents. International Conference on Intelligent Sensing and Information Processing, 2004. Proceedings of,
+123-126. https://doi.org/10.1109/icisip.2004.1287637
+
+Qiao, L., Li, C., Cheng, Z., Xu, Y., Niu, Y., & Li, X. (2024). Reading order detection in visually-rich documents with
+multi-modal layout-aware relation prediction. Pattern Recognit., 150, 110314.
+https://doi.org/10.1016/j.patcog.2024.110314
+
+Sahare, P., & Dhok, S. B. (2018). Multilingual Character Segmentation and Recognition Schemes for Indian
+Document Images. IEEE Access, 6, 10603-10617. https://doi.org/10.1109/access.2018.2795104
+
+Saluja, R., Adiga, D., Ramakrishnan, G., Chaudhuri, P., & Carman, M. J. (2017). A Framework for Document Specific
+Error Detection and Corrections in Indic OCR. 2017 14th IAPR International Conference on Document Analysis and
+Recognition (ICDAR), 04, 25-30. https://doi.org/10.1109/icdar.2017.308
+
+Saluja, R., Adiga, D., Chaudhuri, P., Ramakrishnan, G., & Carman, M. J. (2017). Error Detection and Corrections in
+Indic OCR Using LSTMs. 2017 14th IAPR International Conference on Document Analysis and Recognition (ICDAR),
+01, 17-22. https://doi.org/10.1109/icdar.2017.13
+
+
+
+
+                                                         10 / 11
+Sarungbam, J. K., Kumar, B., & Choudhary, A. (2014). Script identification and language detection of 12 Indian
+languages using DWT and template matching of Frequently Occurring Character(s). 2014 5th International
+Conference - Confluence The Next Generation Information Technology Summit (Confluence), 669-674.
+https://doi.org/10.1109/confluence.2014.6949300
+
+Sharma, H. R., & Bhaskaran, S. (2019). Categorization of Multilingual Text on Languages of Indic Script. 2019 Global
+Conference for Advancement in Technology (GCAT), 1-4. https://doi.org/10.1109/gcat47503.2019.8978281
+
+ShivaKumarH., R., & Ramakrishnan, A. (2019). Lipi Gnani - A Versatile OCR for Documents in any Language Printed
+in Kannada Script. ArXiv, abs/1901.00413. https://doi.org/10.48550/arxiv.1901.00413
+
+Singh, A. (2026). Can OCR-VLMs Read Devanagari? A Stress-Test Benchmark and Post-Correction Study. ArXiv,
+abs/2606.29213. https://doi.org/10.48550/arxiv.2606.29213
+
+Sivashanth, S., Sarveswaran, K., & Charles, E. Y. A. (2026). Comprehensive Evaluation of Tamil OCR Systems: A
+Survey, Dataset Creation, Benchmarking, and Error Analysis. International Journal on Advances in ICT for Emerging
+Regions (ICTer). https://doi.org/10.4038/icter.v18i3.7305
+
+Taghadouini, S., Cavaillès, A., & Aubertin, B. (2026). LightOnOCR: A 1B End-to-End Multilingual Vision-Language
+Model for State-of-the-Art OCR. ArXiv, abs/2601.14251. https://doi.org/10.48550/arxiv.2601.14251
+
+Thapa, S., Rauniyar, K., Jafri, F., Adhikari, S., Sarveswaran, K., Krishna, B., B., Veeramani, H., & Naseem, U. (2025).
+Natural Language Understanding of Devanagari Script Languages: Language Identification, Hate Speech and its
+Target Detection. 71-82.
+
+Tulsyan, K., Flemin, T., Mondal, A., & Jawahar, C. V. (2024). IndicOCR: A Pipeline for Recognizing Printed
+Documents for Indian Languages. Proceedings of the 7th Joint International Conference on Data Science &
+Management of Data (11th ACM IKDD CODS and 29th COMAD). https://doi.org/10.1145/3632410.3632502
+
+Tulsyan, K., Srivastava, N., Mondal, A., & Jawahar, C. (2020). A Benchmark System for Indian Language Text
+Recognition. 74-88. https://doi.org/10.1007/978-3-030-57058-3_6
+
+Vinitha, V., & Jawahar, C. (2016). Error Detection in Indic OCRs. 2016 12th IAPR Workshop on Document Analysis
+Systems (DAS), 180-185. https://doi.org/10.1109/das.2016.31
+
+Wang, B., Wu, B., Li, W., Fang, M., Liang, Y., Huang, Z., Wang, H., Huang, J., Chen, L., Chu, W., & Qi, Y. (2025).
+Infinity Parser: Layout Aware Reinforcement Learning for Scanned Document Parsing. ArXiv, abs/2510.15349.
+https://doi.org/10.48550/arxiv.2506.03197
+
+Yang, G., Liu, H., Wang, B., & Zhang, C. (2025). dots.ocr: Multilingual Document Layout Parsing in a Single Vision-
+Language Model. ArXiv, abs/2512.02498. https://doi.org/10.48550/arxiv.2512.02498
+
+Zilani, D. M., & M. (2026). A Hybrid Transformer–Classical Deep Learning OCR Framework for Multilingual
+Handwritten and Printed Document Recognition. 2026 International Conference on Signal Processing and
+Electronics Design (ICSPED), 222-228. https://doi.org/10.1109/icsped65817.2026.11448442
+
+Zulkarnain, I. M., Islam, S. B., Farabe, M. Z. A. Z., Shawon, M. M. H., Abedin, J. M., Hasan, B. R., Haque, M., Shihab,
+I., Mobassir, S., Ansary, M. N., Sushmit, A., & Sadeque, F. (2023). bbOCR: An Open-source Multi-domain OCR
+Pipeline for Bengali Documents. ArXiv, abs/2308.10647. https://doi.org/10.48550/arxiv.2308.10647
+
+
+
+
+                                                         11 / 11
+

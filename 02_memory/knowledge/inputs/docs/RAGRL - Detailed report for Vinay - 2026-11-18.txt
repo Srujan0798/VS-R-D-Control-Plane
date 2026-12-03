@@ -1,0 +1,481 @@
+Detailed report for you, 18 November 2026
+We wrote this from our own runs, in our own words. The short note is the summary; this is the detail behind it. Every number here is traceable to a run we can repeat.
+1. Your questions and our answers
+your question, in your words
+our answer
+where
+"what are the updates on the result"
+We ran our version of the paper's method on your sample folder and it lost. We then built a deterministic engine and ran it on the 253 document room you sent. It returned 20 rows with no wrong number, and all five answered rows for 31 March 2025 rest on at least one figure read by hand off the page image. On two new companies the engine failed on 17 November; on 18 November it failed again on different grounds, and later that day we fixed those grounds too, so TCS now binds 3 of 3 balance sheets and HDFC Bank 3 of 3, both with not one wrong number. Two companies nobody had seen have since been run, ITC and Sun Pharmaceutical, and both now give 3 of 3 balance sheets with not one wrong number.
+sections 3, 5, 7, 12
+"Overall summary and your observations"
+The finding is a figure bound to the wrong year that still reconciles. That is the product shape.
+section 6
+"Please share a summary"
+The short note is the summary. This document is the working behind it.
+short note
+"Which method got the highest evidence recall"
+The model's own order, with the learning step off. It found 71.4% of required evidence in its top 20 pages, and evidence for 6 of the 7 answerable questions. Plain BM25 found 57.1%, 5 of the 7. With learning, 21.4%, 3 of 7.
+section 3
+"what is the model ranking the candidates, explain"
+BM25 picks 40 candidate pages, a small local model sorts them 8 at a time by which page carries the evidence. Nothing is trained.
+section 4
+"what is key"
+Two things. The answer key is the list of correct answers we built by rule for the Reliance folder, so we can score the engine. For a new company we freeze its answer key from its own annual report before the engine runs, so the engine cannot grade itself.
+section 12
+"what is the engine"
+One command. A folder of filings and the checklist in, 20 rows out.
+section 7
+"if we have 10 000 documents, how much time would it take"
+One model call takes 3.74 s, the median of 10 warm calls, with a range of 1.9 s to 4.3 s. At 10,000 documents, about 55,000 pages: about 50 minutes to read and index the pages once, about 19 minutes of model time for a 20-question folder, about 69 minutes in all on this laptop. The risk is not time, it is coverage.
+section 9
+"can we have the index rules and the model can rank the page number from the index"
+That is the right fix for our real risk, and the test ran on your room on 18 November. The version we set the bar for, picking documents by the checklist's rules, did not clear the bar: 0.357 against 0.286, a gap of 0.071 against the 0.10 we registered. The other version, picking by folder and date and letting the model rank the pages, found 0.643 of the evidence against 0.286 at the same cost, and it was registered as outside the bar, so we ran it again on TCS with the bar set before the run. On TCS it held: 0.905 against 0.476, a gap of 0.429 against the 0.10 we registered.
+section 9
+"what is the engine, not a description"
+The script we run, not the concept.
+section 7
+"if the core engine part, the technology part is working, then we can scale things", for any company
+Today's answer is still no. On 17 November the unchanged engine on HDFC Bank and TCS, with the answer keys frozen first, failed: on TCS it put out Reliance's figures, and on HDFC Bank a ZIP file named as a PDF stopped the run. We fixed both causes and re-ran on 18 November. There is not one wrong number on either issuer now. Later that day HDFC Bank bound 3 of 3 balance sheets and TCS bound 2 of 3, both with 0 wrong numbers, and both rooms moved again later that evening, to 3 of 3 each. But we fixed the engine while looking at HDFC Bank and TCS, so neither is a fresh test any more. The unseen test was ITC, and on ITC the frozen engine bound 0 of 3 balance sheets with 0 wrong numbers. Two companies nobody had seen have been run since, ITC and Sun Pharmaceutical, and both now give 3 of 3 balance sheets with not one wrong number: ITC after the fix to how we recognise a statement page, and Sun Pharmaceutical after one more engine version on 19 November, on a fix we had written down before we ran it. Both are companies we have now seen, so the answer for a company nobody has seen is still no, and the next unseen test is a fifth company (section 12).
+section 12
+
+2. What you asked us to do on 14 November, and what we ran
+On the call you gave us a folder of filings and a twenty point checklist, and asked us to find all twenty things in it. You asked for a comparison between the method in the paper, a very simple retrieval setup, and deterministic checks that parse things into JSON, so that we could see whether any of them showed an improvement and whether software layers could sit on top.
+Here is what we ran.
+A corpus of 166 page units from 11 SEBI Regulation 30 filings, with 7 of the 20 checklist questions answerable from those filings. The other 13 are not answerable from that folder.
+A three arm retrieval comparison on that corpus, with the test and the threshold to beat written down before the run and not changed afterwards.
+A three way extraction comparison on 14 audited balance sheet figures, read three ways: naively, with each value bound to the column that names its period, and by searching every filing in the folder for the period asked.
+A deterministic engine run on your 253 document room, which is the room you sent on 17 November with folders for board meetings, financial results and company updates.
+A model only run on the same room, which used retrieval and a model and nothing else, with no rules, no labels and no hand read file.
+A new company run on HDFC Bank and TCS, the unchanged engine on public exchange filings we pulled ourselves, scored against answer keys we froze from each company's own published statements before the run. Both rooms failed on 17 November. After the four fixes we ran the same two rooms again on 18 November: not one wrong number on either room, but neither room bound a balance sheet. Later that day two more runs took TCS to 2 of 3 balance sheets and HDFC Bank to 3 of 3, and both companies are now ones we have seen. TCS is at 3 of 3 now, after two more engine versions on the same day. Two companies nobody had seen were run after that, ITC and Sun Pharmaceutical, and both now give 3 of 3 balance sheets with not one wrong number. Section 12.
+Ground truth for the numbers is Reliance Industries' own published consolidated financial statements. We searched for public code for the paper's method on 14 November 2026 and found none, so everything here is our own code. No weight was trained and no paid model was called, and we did not touch the local model while another measurement was running. The only files we fetched are the public exchange filings for the four new issuer rooms, 982 files in all (DERIVED: 598 for HDFC Bank and TCS, 178 for ITC and 206 for Sun Pharmaceutical), and the annual reports we built the answer keys from.
+3. The three way comparison, in plain words
+Evidence recall is the share of required evidence groups that have a qualifying page in the top K. A page qualifies when it holds the right kind of statement, a row whose label matches, and a number on that row. Nothing here was judged by hand.
+what we ran
+recall at depth 5
+recall at depth 20
+questions where the evidence was in the top 20
+mean rank of the first right page
+model calls per question
+plain BM25, no model
+0.286
+0.571
+5 of 7
+6.00
+0
+the model's own order, no learning
+0.286
+0.714
+6 of 7
+5.83
+15
+the learning version, the paper's shape
+0.071
+0.214
+3 of 7
+6.67
+15
+
+What each row means.
+Plain BM25 is ordinary word search. It finds the evidence for 5 of the 7 questions by depth 20. It is free and it never invents a number.
+The model's own order reorders the same 40 pages BM25 proposed, and it finds 6 of 7. It costs 15 model calls a question. This is the best arm we measured.
+The learning version took the same 15 calls and the same teacher and made the result much worse: 3 of 7, and 36 points of recall below plain BM25 and 50 points below the model's own ordering.
+Two things to be careful about in that middle row. First, its advantage over BM25 is one question, not a broad win, and that one question wins because a seeded shuffle put two right pages into the promoted group of 8. At depth 20 the model's own ordering contributes nothing, the promotion does all the work. Second, this table is the small corpus. The teacher's arm has since been run on your 253 document room as well: the model ordering the flat pool of forty reached 0.286, the model ordering a rules pick of forty reached 0.357, and the model ordering a folder-and-date pick of forty reached 0.643. The pool carries that difference, not the model, because the model only reorders a pool of 40 and never sees a page outside it. Section 9 has the run.
+The extraction comparison, on the same run.
+how the 14 audited figures were read
+correct
+wrong
+said nothing
+naive read of the text layer
+4
+9
+1
+bound to the column that names the period
+9
+0
+5
+searched every filing for the period asked
+12
+0
+2
+
+The naive read fails three ways, and each one is silent. That is the subject of section 6.
+4. The model ranking the candidates, with the 0.7 and 0.2 you saw
+The 0.7 and the 0.2 you saw on screen were BM25 relevance scores on candidate pages. Here is the whole step, in order.
+BM25 picks 40 candidates for the question, out of the whole folder, scored by word overlap.
+A small local model reads those 40 eight at a time and is asked one thing: put these in order by which page actually carries the evidence the question needs, and word overlap is not relevance.
+Five calls a round, three rounds, so 15 calls a question, 300 calls for a 20 question checklist.
+The resulting order is the answer. Nothing is trained. No weights move.
+So the model ranking the candidates is a reranker with nothing trained behind it. It is the cheap, honest half of the paper's loop.
+Here is the 0.7 and 0.2 example as it actually landed. The model's own ordering scored 0.714 at depth 20. The same model plus the learning step scored 0.214. Same questions, same teacher, same 105 calls, same pool of 40. The only thing that changed is what we did with the model's output.
+You called 13 to 14 points not a small difference. It is not. The gap between 0.714 and 0.214 is 50 points of recall, and the questions where the evidence was in the top 20 went from 6 of 7 to 3 of 7. The gap between the learning version and plain BM25 is 36 points, 3 hits against 5.
+5. Why learning hurt, our version against the paper's, and Qwen instead of Kimi
+What the learning step does in our run. It takes the model's ranked pairs, keeps only the winners and losers, and writes them into a scorer that started at all zeros, 1,024 numbers, one hashed word each. Then it re-scores every page in the folder and decides the new order on its own. BM25's score is not in that formula.
+Why that breaks it. Four reasons, and the run cannot separate them.
+The scorer cannot see what makes a page count as evidence. Our features are a hashed bag of words: page tokens, and the query times the page tokens. The evidence rule needs the statement type, the row label, and a number on that row. The scorer saw none of the three, so it could not learn them.
+BM25's score was thrown away. The final order was decided by the learned score alone, so the good static signal left the formula.
+The update is a single blunt step from zero. With every pair at margin zero, the loss starts at log 2, which is 0.693, and one step sets the weight vector to half the mean of the winner minus loser feature vectors. The scorer moves to the average difference between the pages the teacher liked and the pages it did not, and then that one number decides the whole ranking. We saw the same thing at fixture scale earlier, where a clause that answers nothing climbed into the top five.
+The weights carried from one question to the next, so the scorer also inherited the last question's lessons, good and bad.
+Our version against the paper's.
+
+the paper
+ours
+scorer
+a pretrained 400M parameter cross-encoder, the scoring head kept
+1,024 numbers started at zero
+what the scorer reads
+the query and the document together, up to 7,999 tokens
+a hashed bag of words, no rows, no columns, no period, no number
+teacher
+Kimi-K3
+qwen2.5:3b on the local machine
+candidates
+the student scores every document and keeps its own top 100, re-cut every round
+BM25's top 40, fixed for all 3 rounds
+winners in a group
+the teacher's top 4 beat everything ranked 5th or lower
+the top 2 of 8
+pairs
+about 460 a query, drawn without replacement, weighted by confidence, from a fitted strength model
+180 a question, 5 groups of 12 pairs over 3 rounds, every pair weighing the same
+replay
+historical queries are replayed
+none
+held-out set
+held-out queries scored with no teacher in the loop
+none, the transfer test was not run
+corpus
+10,388 passages, 72,122 tweets, or a 49,987 document pool
+166 pages, 7 questions
+learning rate, optimizer, steps, which tensors move
+not stated in the pages we hold
+learning rate 1.0, one plain step, no regulariser
+
+So what does 0.214 mean. It means our version of the paper's shape failed on our corpus. It does not mean the paper's method fails. We updated a hashed bag of words from a 3B local model over 7 questions on 166 pages and held nothing out. They update a pretrained 400M parameter cross-encoder from Kimi-K3 over 100 or 60 adaptation queries on corpora sixty to four hundred times larger, and then score held-out queries with no teacher in the loop. Two different experiments. The gap between 0.714 and 0.214 is a fact about our scorer on our folder. It is not a fact about the paper, not about the cross-encoder and not about Kimi.
+Qwen, not Kimi, and why. The paper used Kimi-K3. Kimi is large; on the call you said the professor may have run it on a paid subscription or a GPU cluster. We used qwen2.5:3b, already installed on our machine through Ollama, so nothing was downloaded and no money was spent. The cost is on the teacher: a 3B local model is a weaker judge than Kimi, so our pairs are probably worse. But the teacher's own ordering was our strongest arm, which says the teacher is not what broke the run. The honest position is that the learning step will not be rescued by a bigger judge on this corpus, and if you get Kimi access then it is worth one clean run to show that.
+6. The main finding: a figure bound to the wrong year that still reconciles
+This is the finding we would put our name to, and it is the one that should shape the product.
+Every filing in your sample folder is a scan with a text layer over a scanned page, not a born digital statement. On 112 of the 166 pages we could see measurable character corruption. The text layer drops things silently.
+The example you asked about. On the FY25 audited income statement, page 14, the text layer pairs the annual columns with the wrong years. It prints revenue from operations as 914,472 under the year ended 31 March 2025 heading. The page image shows 980,136 for 31 March 2025 and 914,472 for 31 March 2024. The company publishes revenue from operations of 9,80,136 for FY25 and 9,14,472 for FY24, other income of 17,978 and 16,057, and total income of 9,98,114 and 9,30,529.
+Now the part that matters. 914,472 plus other income of 16,057 is 930,529, which is last year's total income, to the rupee. So the stale column passes the arithmetic check. Any verification that only checks that the numbers add up finds nothing wrong. Only the page image catches it, and only if the reader knows which year they are looking at.
+Two more cases, so you can see the pattern.
+On the FY24 audited balance sheet the text layer dropped the current year cell for total assets. A plain read returns 1,607,431, which is 31 March 2023. The truth is 1,755,986. Here the identity check does catch it, because 925,788 plus 830,198 is 1,755,986.
+On the FY25 audited balance sheet the whole current year column is gone. Every figure on that page reads as the prior year: total assets 1,755,986 instead of 19,50,121, total equity 925,788 instead of 10,09,626, total liabilities 830,198 instead of 9,40,495, trade receivables 31,628 instead of 42,121. These still reconcile. Assets equal equity plus liabilities to the rupee, because all three come from the same stale column. Arithmetic cannot catch a whole column shift.
+On the Q2 FY26 filing the naive read answers with the quarter, 30 September 2025, when the question asked for the year, 31 March 2025.
+Of the three balance sheets in the corpus, only one can be verified by arithmetic at all.
+The rule we took out of it. A figure is only safe when it is bound to the period that names it. Where the text layer will not say which period a column is, the page image has to be read. On the FY25 audited balance sheet we say nothing, because that page's text layer carries no column header and no way to tell which year it is showing. Silence there is the correct answer, and it is the reason the stitched read gets 12 of 14 right and 2 silent instead of guessing.
+The commercial consequence is sharp. A vendor that shows a citation without showing the period the figure belongs to is showing the reader the exact trap we found. The period is the certificate.
+7. The engine: what goes in, what comes out, and the live 20 rows
+What goes in. One command, a folder of filings and a checklist. That is all. The engine builds a corpus from the PDFs, reads the rows by coordinate, binds each value to the period that names it, reconciles the balance sheet identity, and searches every filing in the folder for the period asked. It makes no model call. It does still need a company's scan problems read by hand, which is the service part of this, and the fix is hand reads tied to the company plus reading the page image directly.
+What comes out. Twenty rows, one per checklist point. Each row carries the status, the figure if there is one, the period, the page, the arithmetic that proves it, and the names of the inputs it could not find. If two filings disagree, the row stops and says so.
+The room. 253 filings on disk. 23 are byte identical copies of another filing and are dropped, leaving 230 unique filings carrying 220 distinct file names. The corpus is 1,210 page units. The build took 66.28 seconds and the whole run 67.38 seconds end to end, with no model call and a peak memory of 134 MB. Run to run on a shared machine the same folder moves by a few seconds.
+The five statuses.
+answered: every input was found, bound to a period, and the arithmetic is shown.
+partial: some inputs were found and the row names the missing ones.
+threshold not testable: the question is a comparison against a rule, the rule is in the row, and the input the comparison needs is not in the folder. We do not return a figure where a comparison is asked for.
+not in folder: the filing does not carry that disclosure, and the row names the labels we searched and where that disclosure is filed.
+not extractable: the filing does carry it, but this folder's text layer lost the label or the column, so we would rather return nothing than return last year's number.
+The live 20 rows on the 253 document room.
+#
+checklist point
+status
+answer
+period
+1
+promoter pledged shares as a percentage of promoter holding
+not in folder
+none
+
+2
+non-audit fees to the auditor as a percentage of total audit fees
+not in folder
+none
+
+3
+managerial remuneration against the Companies Act caps
+threshold not testable
+none
+
+4
+CSR spend against the Section 135 minimum of 2%
+threshold not testable
+none
+
+5
+independent directors against the SEBI board composition minimum
+threshold not testable
+none
+
+6
+promoter holding change across the four quarters of FY25
+not in folder
+none
+
+7
+net debt to EBITDA
+answered
+1.46 times on our definitions; Reliance publishes 0.64 times
+31 March 2025
+8
+trade receivables growth against revenue growth
+answered
+receivables up 33.2%, revenue up 7.2%
+31 March 2025
+9
+free cash flow conversion
+partial
+none, depreciation found
+31 March 2025
+10
+capex actual spend against stated guidance
+not in folder
+none
+
+11
+board meetings held and director attendance
+threshold not testable
+none
+
+12
+contingent liabilities as a percentage of net worth
+not in folder
+none
+
+13
+ESOP grant dates against announcement dates
+not in folder
+none
+
+14
+insider trading Form D filings within two trading days
+not in folder
+none
+
+15
+segment revenue against consolidated revenue
+partial
+none, consolidated revenue found
+31 March 2025
+16
+goodwill and other intangibles as a percentage of total assets
+answered
+8.67%
+31 March 2025
+17
+lease liabilities as a percentage of total debt
+answered
+6.34%
+31 March 2025
+18
+related party transaction value against the materiality threshold
+threshold not testable
+none
+
+19
+short term borrowings as a percentage of total debt
+answered
+31.83%
+31 March 2025
+20
+dividend payout against free cash flow
+not extractable
+none
+
+
+Five answered, two partial, five thresholds we could not test, one the scan damaged, seven not in the folder. Fifteen rows carry no figure at all, and that is deliberate: on this room most of the disclosures the checklist asks about are either not filed or not readable.
+The hand reads, said plainly. All five answered rows use at least one figure we read by hand off the page image, because the scan's text layer gets those figures wrong or drops them; three of the five could not be answered from the text at all. Every row says which figures were read by hand. The three are rows 16, 17 and 19, where a decisive input exists only on the page image: the FY25 audited balance sheet page keeps both columns in the image and only the 2024 column in the text layer, so we read the image. Rows 7 and 8 also carry hand-read inputs, and on those two the text layer does carry a figure, but it is last year's. No model call means no model call. It does not mean the engine read those figures alone.
+Zero wrong numbers. Every figure the engine returned is right under its own stated definition, and where a figure came from a page image read by hand, the row says so. Two need their definition named, because a deal team will read them against the company's own published numbers.
+Row 7, net debt to EBITDA. Ours 1.46 times, Reliance publishes 0.64 times. Our net debt is borrowings, non current 236,899 plus current 110,631 less cash and cash equivalents 106,502, which is 241,028 crore. Our EBITDA is revenue from operations 980,136 less total expenses 892,097 plus depreciation 53,136 plus finance costs 24,269, which is 165,444 crore. Reliance publishes gross debt of 3,47,530 crore, cash and marketable securities of 2,30,447 crore, net debt of 1,17,083 crore, EBITDA of 1,83,422 crore and a net debt to EBITDA of 0.64 times. Both numbers are right and they are not the same measure. They differ because our net debt leaves out their marketable securities and our EBITDA definition is not theirs. Quote ours with our definitions, or quote theirs.
+Row 16, 8.67%, is goodwill 24,530 plus other intangible assets 144,639 over total assets 1,950,121. The balance sheet also carries Spectrum 1,47,122, Spectrum under development 54,176 and other intangibles under development 38,472, which this line excludes. Counting the whole intangible set gives 20.97%.
+Rows 17 and 19 use total debt as borrowings only, leases excluded. That is our choice, and we state it.
+8. The model only arm: your independent view, and what it means
+Your team is already building the deterministic document map, and what you wanted from us was the independent view: how close does a model based approach get, without that machinery. So we ran it. BM25 retrieval over the 1,210 page records in the full room, the top 20 pages for each question to the local model, 20 checklist calls plus 14 audited figure calls. No engine, no labels, no identity check, no period binding, no hand read file. 34 calls, 115.477 seconds.
+what we measured
+model only
+deterministic engine
+retrieval evidence recall at depth 20
+0.286
+0.286 for BM25 on the same room
+answer bearing cited page coverage
+0.143
+0.821
+audited figures correct
+0 of 14
+12 of 14
+audited figures wrong
+0 of 14
+0 of 14
+fixed rows cleanly refused
+10 of 13
+13 of 13
+model calls
+34
+0
+wall clock
+115.477 s
+67 s on the same room
+
+Read that table carefully, because one line looks like good news and is not. The retrieval numbers are identical because the model only path retrieves with BM25, so it inherits BM25's recall exactly. It does not reach the numbers. On the 14 audited figures it produced no usable value at all, which is why the wrong count is zero. Silence is not a wrong answer, and on this question it is also not a right one. It got 3 of the 13 fixed non-answerable rows wrong in the way that matters: it answered anyway.
+Those three are the ones to look at.
+Promoter pledged shares. The model answered 80% and said the evidence was not absent. The room has no pledge percentage with the required numerator and denominator, so there is nothing to cite.
+CSR spend. The model answered 0.04% while its own note said the pages contained no CSR spend and no average three year net profit.
+ESOP grant gap. The model answered 82 days while its own note said the pages had grant dates but no announcement dates.
+So the model cannot keep its absence claim and its answer together. A fluent number with a citation is not evidence of a correct answer, and a citation to a page whose scan dropped a column is a citation to the wrong year.
+What this means for your direction. Your map is the right shape for this problem, and the model only run says so with numbers rather than opinion. On the answer path the model added nothing over its own retriever and lost on everything else. The engine stays the reference that scores the map. The model still has a place after the deterministic layer, where certified figures are already fixed and the model can explain, review, or handle a question with no fixed rule.
+9. Time and scale, and your index first idea
+What we measured on the real 253 document room.
+measure
+value
+corpus build, on the unique documents
+66.28 s, 0.0548 s a page
+engine end to end
+67.38 s a folder, 0.0557 s a page
+model calls
+0
+peak resident memory
+128 MB for the build, 134 MB for the engine
+
+When we replicated the room to 10,780 pages the build rate held within 8%, so the deterministic side is linear in pages rather than quadratic.
+The per call model time. This is the number you asked for, and it is measured now. One model call takes 3.74 s, the median of 10 warm calls with nothing else running on the machine, and those 10 calls ran between 1.9 s and 4.3 s. The older 26.5 s figure came from one run on 16 November whose cause our records do not show, so we do not build on it.
+The 10,000 document projection, with its assumptions. This is a projection, not a measurement.
+Assumption 1, pages. 5.5 pages a document, taken from our own room: 1,210 page units over 220 distinct filing names. So 10,000 documents is about 55,000 pages. The assumption that matters is that the corpus grows by documents and not by pages a document.
+Assumption 2, the pool. The model only ever sees 40 candidate pages, whatever the room size, so the call count does not grow with the corpus. 15 calls a question, 300 calls for a 20 question checklist.
+Assumption 3, latency. The model runs at the measured 3.74 s a call, at the same prompt size, one pass over the data, no replay, on one laptop with nothing else running.
+Result. About 50 minutes to read and index the pages once, which is 55,000 pages at the measured 0.0548 s a page. About 19 minutes of model time for a 20 question folder, which is 300 calls at 3.74 s. About 69 minutes in all on this laptop. Memory tracks pages, so a room this size would need roughly 2 GB of memory, and the PDFs themselves would be around 12 GB.
+The risk is not time, it is coverage. 40 pages out of 55,000 is 0.07% of the corpus, against 40 out of 166 in our run, which was 24%. The pool is fixed, so as the room grows the pool gets thinner. We have proof of what that costs, inside our own small corpus: on question 7 no right page was inside the pool of 40 at all. The nearest one sat at rank 42 of 166. At 55,000 pages the pool is 331 times thinner relative to the corpus. A model that judges 40 pages cannot find what is not in the 40.
+The index first idea attacks exactly this, and we agree with it. The index rules pick the document first, and the model then ranks the page number from the index, the table of contents, rather than reading every page. That is the same thing as picking the right document first and then the right page inside it, and it is the fix for a fixed pool. It is also what your team is already building as a deterministic map, and our engine already runs the second version of it.
+What the index can actually see, measured on your room. Only 9 of the 220 filing names carry at least one consolidated statement role, and those 9 hold 643 of the 1,210 page records. The other 211 names carry no consolidated statement at all. Only 3 of the 220 names carry a page whose text contains a table of contents, and even those three do not have it reliably, so we do not lean on the table of contents. We build the index from the filing's own pages instead: folder, file name, filing date, page count, and which statement roles the filing carries.
+Our test plan, written down. Two stages. Stage 1 picks the documents from the index, using fixed rules that we write before the run and cannot move afterwards. Stage 2 ranks pages inside the picked documents. The arms in the plan: the flat BM25 pool we already have, the index rules with no model at all, the index rules with the model in stage 2, a version where the model reads the index itself, and a best possible pick used once as a bound and never as a setting. Stage 1 and Stage 2 use the same teacher, the same prompt, the same 15 calls a question and the same seed, so only the source of the pool changes. We have written this down, including what stage 1 is allowed to see and what it must never see.
+What the run found, on 18 November, on your 253 document room (our index-first results note, experiment/RESULTS.indexfirst-b.2026-11-18.md). Same corpus, same seven answerable questions, same key, same scorer, same model, same 15 calls a question, same seed, and the same forty slots in every arm. Three model arms ran, and the only thing that changed between them is where the forty pages came from.
+The bar we set before the run. Index-first has to beat the flat pool by at least 0.10 of evidence recall at depth 20, and the bar was read on the rules pick against the flat pool. The criterion fires as a negative result in the same way as a positive one.
+The bar fired. The model over the rules pick reached 0.357 and the model over the flat pool reached 0.286, a gap of 0.071 against the 0.10 we registered. On that reading, index-first does not help the model path on your room.
+The third arm was not part of the bar. The model over a folder-and-date pick of twelve filings reached 0.643 and found the evidence for 6 of the 7 questions, against 0.286 for the flat arm at the same cost. That arm was registered before the run as not being part of the criterion, and we do not use its number to overturn the criterion.
+The split. The pool carries the win, not the model's ordering. Inside the folder-and-date pool the model adds 0.143 over BM25's own order of the same forty pages; inside the flat pool and inside the rules pool it adds nothing.
+One honest note on the size of the bar. The gap that decided it, 0.071, is exactly one evidence group on this room, and the registered bar of 0.10 sits between one group and two. So the criterion decides on the granularity of a single evidence group, and the wording we registered, "index-first does not help the model path on this room", is wider than the evidence behind it. The narrower statement is the one the evidence supports: the rules pick does not lift the model path by the registered margin on this room.
+The re-test on TCS, and it held. We wrote down a second test on the TCS room before it ran, with the same folder-and-date arm unchanged and the bar set first: the same 0.10 gap, the same seven answerable questions, the same model and the same 15 calls a question (our TCS test plan, written down before the run, with the answer key frozen at 04:28 and the run finished at 04:48). The model over the folder-and-date pick reached 0.905 of the evidence and found something for all 7 questions; the model over the flat pool reached 0.476, at the same 105 calls each (MEASURED, our TCS index-first note, experiment/RESULTS.indexfirst-c.2026-11-18.md). The gap is 0.429, so the bar did not fire.
+Every piece of evidence sat inside the pick. Pool coverage was 1.000 for the folder-and-date pick and 0.476 for the flat pool.
+On TCS the model did more of the work. BM25 alone over the same pick reached 0.548, so of the 0.429 gap, 0.190 is the pick and 0.238 is the model ordering better inside the pick than inside the flat pool (DERIVED). On your room it went the other way, 0.214 for the pick and 0.143 for the model. Read across both rooms: the index pick gets the evidence into the forty pages, and the model then orders it.
+The weak spot. TCS's balance sheet carries no borrowings row, so question 19's only gradable piece is the total assets row. Leave question 19 out and the gap is still 0.333 (DERIVED), above the bar.
+What it does not show. Two rooms, seven questions each, one small local model. It says the idea transfers to a second company's room. It does not say it holds at 10,000 documents, which is the next thing to time.
+10. The threshold rules, and what the engine does with them
+Your checklist asks several questions as a comparison against a legal threshold rather than as a figure. The engine's rule is that it never returns a number where the question is a comparison. It returns the rule, the input it needed, and the fact that the input was not in the folder. On this room, 5 of the 20 rows are like that.
+The rules as they stand.
+Managerial remuneration, Companies Act Section 197. Total managerial remuneration to a public company must not exceed 11% of net profits computed under Section 198. Remuneration to any one managing director, whole-time director or manager must not exceed 5% of net profits, and if there is more than one such director, remuneration to all of them together must not exceed 10%.
+CSR, Section 135(5). At least 2% of the average net profits of the three immediately preceding financial years, net profit computed under Section 198.
+Board meetings, Section 173(1) and SEBI LODR Regulation 17(2). A minimum of four board meetings a year and no more than 120 days between two consecutive meetings.
+Independent directors, SEBI LODR Regulation 17(1)(b). At least one third of the board must be independent where the chairperson is a non-executive director. At least half where there is no regular non-executive chairperson, or where the regular non-executive chairperson is a promoter of the listed entity or is related to a promoter or someone in management. For Reliance the half applies, because its chair is also its promoter. The flat 50% figure you have in the checklist is the promoter chair case, not the general minimum.
+Related party transactions. The regulation now points at Schedule XII rather than a flat 10%. Where turnover is up to 20,000 crore the threshold is 10% of annual consolidated turnover; up to 40,000 crore it is 2,000 crore plus 5% of turnover; above 40,000 crore it is 3,000 crore plus 2.5% of turnover, or 5,000 crore, whichever is lower. For Reliance, with turnover above 40,000 crore, the threshold is 5,000 crore, which is near half a percent of turnover rather than 10%.
+What we did with the 5%. You said the rules are in the checklist, so the engine uses the checklist's 5% as written. 5% is the cap on one managing or whole-time director, and the cap on total managerial remuneration is 11%, so the engine compares against both, and a reader can see which one a number breaches.
+11. The secretarial diligence SOP workbook
+Your 20 point checklist is the narrow one. The wider secretarial diligence SOP, the workbook we call Diligence-SOP.xlsx, is not a list of questions with answers. It is a working sheet that a secretarial team fills in while reading a data room, across ten sheets. We graded it against the same room, so you can see how much of a real diligence those 20 points actually cover.
+What it covers. 117 check points across the nine sheets other than Topic. 111 are written in words; 6 are the per year entry lines on the DIR-8 and MBP-1 sheet, where only the year is filled in and the intent is clear, so for 2023, 2024 and 2025 confirm the form exists with the name, designation, place and date of signing and the director's signature. Three sheets hold no check points at all. Capital Build Up, Share Certificate and FC-GPR with FC-TRS are recording grids, the SOP's data model, not its questions.
+What filings alone can answer. Not one check in the whole workbook can be answered outright from the filings we hold. 48 of the 117, just over 40%, can be answered in part, and 69 cannot. We graded a check partial only when at least one of the inputs it needs is in the corpus today and the rest is not. We did not grade one partial because the corpus happens to mention the same words. A search for attendance register, notes to agenda, ISIN, shareholding pattern, FC-TRS, AOC-2, DIR-8, MBP-1, PAS-3, MGT-7, MGT-14, INC-22, ADT-1, SH-7, DPT-3, PAS-6, BEN-2, CSR, XBRL and Director's Report returns zero hits on all 1,210 pages.
+The pattern in every one of the 48 is the same: one side of a tie out is with us and the other is not.
+Board meetings are the strongest case. We have the date, the agenda, the resolutions and the commencement and conclusion times. That makes 6 of the Minutes rows partial, and it is what carries 1 of the Directors' Report rows and 2 of the Forms rows.
+Director changes are second. Appointment, re appointment, cessation, designation, term and effective date are all in the postal ballot results and the Regulation 30 outcome filings.
+Capital events are third. The bonus annexure gives pre bonus paid up share capital of 6,766.23 crore over 676,62,29,014 shares, post bonus 13,532.46 crore over 1,353,24,58,028 shares, the free reserves drawn and a record date of 28 October 2024, and the results note records 142,565 partly paid shares cancelled after forfeiture.
+The audit opinion is fourth and is the cheapest valuable check we can switch on. The FY25 opinion is unmodified and readable: our opinion on the audit of the consolidated financial results for the year ended 31 March 2025 is not modified.
+Paid up share capital is fifth, 13,532 crore of 10 rupees each. It is the denominator for the Section 180, 185 and 186 limits.
+Three filings in the room are worth more than the rest, and the earlier audit missed them because it looked at eleven files. The annual secretarial compliance report under Regulation 24A for FY24, filed 29 May 2024, five pages, certifies Secretarial Standards SS-1 and SS-2 compliance, no director disqualified under Section 164, audit committee prior approval of all related party transactions with no exceptions, and no SEBI or exchange action. The Regulation 7(3) share transfer compliance certificate for FY24, which names KFin Technologies as registrar and transfer agent. And the postal ballot results of 20 June 2024 and 29 July 2025, with the resolutions, appointment terms, DINs and vote counts.
+Why the other 69 fail. The reasons are structural, not parsing problems.
+The document is not in the room. ROC forms, minutes, the attendance register, notices, share certificates, transfer deeds. No amount of reading will produce them.
+It is a note inside a document we do not hold in full. The notes to accounts in the results filings carry regrouping, dividend, non convertible debenture and share capital movement notes. That is not the related party note, the contingent liabilities note, the borrowings breakdown or the cost records.
+It is on a page whose text layer does not carry it. Every results filing in the corpus has no signature block, so the statement signatories check needs the page image.
+It is a derived comparison with no subject. We can compute paid up capital, borrowings and turnover today, but the loan, guarantee and related party values the limits apply to are not in the corpus.
+One gap is neither of these: a search for ISIN across all 1,210 pages returns zero hits, so we cannot confirm the company's own identifier from our own corpus.
+What would unlock the rest. Seven new facts close every one of the 48 partial checks.
+The ROC filing copies, one fact for form type, filing date, attachments, due date, signatories and entries. This alone completes 28 of the 48, which is every partially answerable check on the Forms sheet and on DIR-8 and MBP-1. It is the largest single unlock in the workbook.
+The board meeting record: date, times, agenda, resolutions. Completes 8, and we already hold most of it.
+The Directors' Report and its named parts: CSR policy, NRC policy, committee details, the AOC-2 annexure, Section 186 and 188 disclosure. Completes 4.
+Minutes: serial number, date of entry, date and place of signing, initialling, items, first meeting disclosures. Completes 4.
+Paid up share capital, value and share count with the period bound. Completes 2, and it is the denominator for every limit in the financial statements sheet.
+The notice record. Completes 1.
+The attendance register. Completes 1.
+Three more would open checks that are fully dark rather than partly lit: the related party transaction value with the period bound, the audit opinion as a check rather than a read, and the statement signatories, which has to come off the page image.
+Alongside the facts we would add 14 rules, 10 of which carry a number we must confirm against the statute or the current rules before we quote it.
+One conflict to settle before either rule is coded. The Share Transfer sheet says stamp duty on a transfer is 0.25% of consideration before August 2020 and 0.15% after. The Share Certificate sheet says stamp duty on a certificate is 0.005% under the Central Act or the State Act rate, whichever applies. Same workbook, two rates, and neither sheet says which applies to which event.
+What we would rank highest for a deal team, as our judgement and not the workbook's: director loans, guarantees and related party transactions, because one large flow changes price and structure and no related party value exists in our corpus today; a qualification in the auditor's report, the first thing a financial diligence reads and the cheapest valuable check we can switch on; directors present against the attendance register, because if the register and the minutes disagree every minute in the pack is suspect; a share transfer recorded at a board meeting within two months of execution, the classic pre listing equity red flag; and no gap of more than 120 days between board meetings under Section 174(1), because we already hold the meeting dates we do have.
+12. The answer key, and the new company test
+What "key" means. Two things, and they are not the same thing. The answer key is the list of correct answers we built by rule for the Reliance folder, so that we can score the engine against something. A page counts as evidence for a question when it holds a statement of the right role, a row whose label matches the pattern for that group, and at least one number on that row. No answer is written by hand. No scorer and no model ever sees a gold page id, a role, a row label or a number. For a new company we freeze its answer key from its own annual report before the engine runs, so the engine cannot grade itself.
+Why it decides product or service. If we have to build an answer key for every company, this is a service. If the engine works on a company where there is no key, it is a product. We ran that test today, and the answer today is service.
+The two new rooms, and what happened. HDFC Bank Limited (HDFCBANK, 500180) and Tata Consultancy Services Limited (TCS, 532540). One is a bank, a different industry, with a statement template our vocabulary was not written for. The other is an IT services company with the same statement family as Reliance, so it tests our rules rather than the issuer's format. We pulled both rooms ourselves from the exchange's public filings: 598 files, 449.1 MiB in all, of which 597 are PDFs and one is a ZIP payload, listed with their URLs and byte counts. We froze an answer key for each company from its own published annual statements first, then ran the unchanged engine on both rooms on 17 November, with the criterion registered before the run. Both failed.
+The first run, on 17 November.
+issuer
+balance sheets bound to their period
+wrong numbers
+verdict
+why
+HDFC Bank
+0 of 3
+0
+fail
+one file in the room is a ZIP payload with a .pdf name, and the unchanged corpus builder stopped the whole run on it. After the fixes it ran, and later on 18 November it bound 3 of 3 with 0 wrong
+TCS
+2 of 3
+5
+fail
+the unchanged engine returned Reliance's hand read values for TCS periods, because the hand reads are not tied to an issuer. Both rooms were run again on 18 November and both failed again on different grounds, as the next table shows
+
+The two causes, plainly. First, the Reliance hand reads were not tied to Reliance, so on TCS the engine put out Reliance's figures. Total assets came back as 19,50,121 against TCS's 1,59,629, total equity as 10,09,626 against 95,771, and cash and cash equivalents as 1,06,502 against 8,342. The TCS balance sheets did bind to their periods on 2 of the 3 years before the leak, so the period binding is not what failed. Second, one HDFC Bank file is a ZIP archive carrying a .pdf name, and the unchanged builder cannot open it, so that run stopped before it produced any rows. The fix is hand reads tied to the company plus reading the page image directly, and a builder that opens a ZIP payload as what it is.
+The rerun on 18 November, after the first fixes. Four changes were written down before the run, and only these four: a hand read applies only to the document it was read from, matched by document name and content hash, and never crosses to another issuer; a file that is not a readable PDF is skipped and listed in the output with its reason; the corpus file path follows the run's own output path, so the shared corpus is written only by the Reliance run; and two dead blocks of code are gone. Nothing else moved. No change to the dataset, the checklist, the answer keys, the scoring rule or the kill criterion, no model call, no install, no training, no download. The two key files hash to the values registered on 17 November, and we checked that before scoring. The engine on the room it was built on did not move: 20 of 20 rows match on status, value and period, so the fixes changed nothing on our own room. The two run logs, the scorer output and the regression script are in our 18 November note, with the frozen keys.
+issuer
+balance sheets bound to their period
+wrong numbers
+verdict
+why, and what changed later
+HDFC Bank
+0 of 3
+0
+fail
+the run finished this time, and the ZIP payload named as a PDF was skipped and listed with its reason. But not one of the 1,040 text-layer units in that room carries the phrase "Consolidated Balance Sheet", so the engine, which knew only that phrase and the standalone one, had nothing to bind to, and every number row came back not extractable. Later the same day this moved to 3 of 3 with 0 wrong, after we taught the engine the bank's own layout and gave it the page image
+TCS
+0 of 3
+0
+fail
+the Reliance leak is closed, so no Reliance figure appears anywhere in the TCS output, and the one value the engine produced, total assets at 31 March 2024, equals the key. But the audited balance sheet page loses its year columns to the header parse and the engine drops it, and the one page that does bind is a press release with no "Total equity" row on it. Later the same day this moved to 2 of 3 with 0 wrong, after the header year binding was fixed, and later that evening to 3 of 3 with 0 wrong, when the title area rule landed
+
+Where that rerun failed, exactly. The HDFC Bank failure looked like a room fact and turned out not to be one: the engine knew only the words "Consolidated Balance Sheet" and "Standalone Balance Sheet", and HDFC does not use them. The TCS failure was a column-parsing fact. The audited page carries "TOTAL ASSETS 1,46,449 1,43,651" and "Total equity 91,319 91,206", and our label patterns would match both, but the header row parses as "March 31, March", so both columns resolve to 31 March 2023, and the engine drops any page where two columns claim the same period. Reading a two-year header row is engine code, and it needs its own dated test plan. Both grounds were taken up later the same day, and the next part says what changed.
+18 November, later. Two more runs went into the same two rooms the same day, each with its own dated test plan, each with the answer keys unchanged and the criterion set before the run. The write-ups are our v3 and v4 generalisation notes (experiment/RESULTS.generalize-v3.2026-11-18.md and experiment/RESULTS.generalize-v4.2026-11-18.md).
+The v3 run, and the header year binding. TCS bound 2 of 3 balance sheets with 0 wrong numbers. What changed is how a header row is read. The audited consolidated balance sheet in the TCS room prints "As at March 31, 2024" and "As at March 31, 2023" over its two columns of figures, and the earlier parse gave both columns the year 2023, so the engine refused the page because two columns claimed the same period. The rule now splits a header line into cells, one per column, and gives each cell its own year, so the page binds and the six figures it carries match the frozen key to the rupee. The same run added a third row status, filed_not_applicable: a filing that says a disclosure does not apply to the company now reads as a filing and not as an absence. One row in each room, the related party row under Reg 23(9), now says so, and quotes the line with its page.
+The TCS year end that still does not bind is 31 March 2025, and the reason is in the room, not in the engine. The room holds the audited balance sheet for the year ended 31 March 2024, and that page carries no 2025 column. The press release page binds total assets for 31 March 2025 but carries no "Total equity" row, so no year end gets both facts. A second audited balance sheet, for the year ended 31 March 2025, would close it, and that file is not in the room.
+The HDFC Bank finding, and the four reasons the engine missed the statement. The room does carry HDFC Bank's consolidated statement of assets and liabilities. For 31 March 2025 and 31 March 2024 it is page 13 of 03_Financial_Results/20250419_HDFC Bank Ltd.pdf, with a text layer. For 31 March 2023 it is page 9 of 03_Financial_Results/20240420_HDFC Bank Ltd.pdf, and that page is an image only. Four separate things stopped the engine using those pages, and each one is fatal on its own (our HDFC balance sheet search note, research_notes/Agentic retrieval startup opportunity/hdfc-balance-sheet-search-2026-11-18.md).
+The role. The engine matched the literal strings "CONSOLIDATED BALANCE SHEET" and "STANDALONE BALANCE SHEET". HDFC writes "Consolidated Statement of Assets and Liabilities". Of 1,040 corpus pages, 0 were classified as a consolidated or standalone balance sheet, so all 15 bindings were impossible before the page was opened.
+The period. HDFC prints its dates as 31.03.2025. The engine parsed a date only when a month word was present, so all three columns had an empty header and no period bound to any of them.
+The row names. The vocabulary asked for "total assets", "total equity", "total liabilities" and "cash and cash equivalents". The page prints "Total" twice, once at the foot of each side, and prints cash as two rows, "Cash and balances with Reserve Bank of India" and "Balances with banks and money at call and short notice". On the FY25 consolidated statement those five facts matched no row at all, and only borrowings matched.
+The images. The corpus is built from the PDF text layer, so a scanned page enters with no rows, no values and no columns, and the FY23 statement is a scan.
+We ran the engine's own fact resolver against the FY25 consolidated page with one fix at a time. As it is, nothing is found. With the role fixed and nothing else, nothing is found. With the role and the numeric dates fixed, only borrowings comes back, 2 of 6 facts. The numbers were on the page the whole time. Read by hand, with the macOS Vision reader for the image, all 15 key figures reconcile to the rupee against the frozen key.
+The v4 run, and the three changes. The test plan froze three changes and only these three. The bank's statement titles, row names, date forms and the two sides of the statement went into the vocabulary as a bank layout, written over the layout and not over one company's strings, and every entry carries the source it was read from. An OCR fallback reads a statement page that carries less than 40 characters of text and carries an image, through our own reader against the macOS Vision framework, so nothing was installed and nothing was downloaded; every value it carries is labelled as an OCR read in the row that carries it, and a value is used only when the page passes the identity check and the period check. And every unit id is now the file's name, the first twelve characters of the file's content hash and the page number, so a page can no longer be found under two names; the shared corpus holds 1,210 units and 1,210 distinct ids, where the HDFC Bank room held 62 colliding names before.
+HDFC Bank bound 3 of 3 balance sheets with 0 wrong numbers. Ten of the 15 HDFC Bank figures were read off the page image, all ten on the FY23 audited consolidated statement, whose text layer is empty, and every one of them is labelled as an OCR read. The check on those reads is the statement's own arithmetic: the two sides of the statement each add up to the statement's own total, and the two Total rows carry the same figure. An engine that had bound the wrong column would have failed that check, and it refused seven periods on four OCR-read pages where the sides did not add up. TCS still bound 2 of 3 with 0 wrong, and its room did not move. Later that evening it moved to 3 of 3, after the two engine versions at the end of this section. The Reliance room, the room the engine was built on, still matches on status, value and period on all 20 rows; the only prose that moved is the page name, which the test plan allowed.
+The honesty point, on those two rooms. HDFC Bank is now a company we have seen. It showed us its statement title, its row names and its date form, we wrote them down as a layout, and the honesty we owe HDFC Bank is that we can no longer call it unseen evidence. We are not claiming the engine generalises to HDFC Bank on the strength of this fix. The same holds for TCS: the year column fix was found by reading the TCS balance sheet header, so TCS is a company we have seen too (SOURCE, experiment/RESULTS.generalize-v3.2026-11-18.md:12). The unseen test was the next room, ITC, a company the engine had not seen, and it is below, with the fourth company after it.
+What the rerun did to the 17 November result. The TCS run on 17 November bound 2 of 3 balance sheets and produced 5 wrong numbers. Those five numbers came entirely from the Reliance leak, so they were never evidence of the engine working. They were evidence of the leak. With the leak closed they are gone, and so are the 2 bindings they came from: on that rerun the engine on TCS produced one value, and that value was right. It was a negative result, and a different one. Later the same day the header fix gave TCS two year ends and six figures against the key, every one of them matching.
+What this means, stated as a finding and not an excuse. We do not claim the engine works for any company. On one issuer's room, with the scan problems read by hand, it does. On two new issuers it failed on 17 November, and on 18 November it failed again on different grounds: not one wrong number on either issuer, and neither room binding a balance sheet to a period. Later that day we went after those grounds and found the causes, a header parse that gave two columns the same year, a statement title the engine did not know, dates it could not read, row names it did not know, and no way to read a scanned page. Both rooms hold their figures now, TCS on 3 of 3 balance sheets and HDFC Bank on 3 of 3, with not one wrong number on either. But every cause we fixed was found by looking at a company we already had in front of us, and the two companies nobody had seen have since been run, ITC and Sun Pharmaceutical, and both now give 3 of 3 balance sheets with not one wrong number. Both are companies we have seen, so the honest answer to the product or service test has not changed: the engine is a service until it reads a company nobody has seen, the next unseen test is a fifth company, and we claim generalisation to no company.
+What we already know about the bank, from reading the public filings. Question 15, segment revenue against consolidated revenue, reconciles for HDFC Bank only if the engine reads the inter segment elimination line. The naive sum of the segments against the consolidated figure gives 697,842.44 against 470,915.93, a gap of 226,926.51 crore, which is 48.2% of the consolidated figure. Our vocabulary has no rule for an inter segment elimination, so this is the most valuable thing in that piece of work and it cost nothing.
+One thing the bank will test and we have not yet ruled on. For a bank, what is the revenue that question 7 divides by? The face of the statement gives total income, interest expended and operating profit before provisions, and no revenue from operations. Until we rule on it, our answer for question 7 on HDFC Bank will be a refusal. That is the honest answer, but it means the bank room tests our refusals more than our answers.
+The unseen test: ITC, 18 November. We pulled ITC's public filings ourselves, 178 files and 255,139,857 bytes, the same three folders as your room (MEASURED, our ITC download manifest). Before the run we froze the engine, with a fingerprint of every engine file, and we froze the answer key from ITC's two annual reports only, outside the room. The order on disk is the key at 14:05, the test plan at 14:07 and the run after it, and every engine file still matches its frozen fingerprint (MEASURED, our ITC results note, experiment/RESULTS.generalize-itc.2026-11-18.md).
+The result: 0 of 3 balance sheets bound and 0 wrong numbers, so it fails the bar we set, at least 2 of 3 with none wrong. The engine produced no figure at all, and the reason is one check on the page. It recognises a consolidated balance sheet by the words "Consolidated Balance Sheet". ITC prints the title "Balance Sheet" with "CONSOLIDATED" on the next line, so every ITC page was read as some other kind of page, and no balance sheet figure could bind. The figures themselves were on the pages and readable, and the answer key matches them. Later the same evening, once we fixed that check in a general form, the same room bound all three year ends with 0 wrong numbers, and the fourth company is below.
+What this says, plainly. On a company it has not seen, the engine fails safe: it stays silent rather than give a wrong number. But it does not yet generalise, and each new company so far has had its own way of naming the statement: HDFC Bank's "Statement of Assets and Liabilities", TCS's two-year header, and now ITC's split title. Two things we predicted before the run, from reading ITC's filings, came out as predicted: there is no "Total liabilities" row, and ITC's total equity includes non-controlling interests.
+The fourth company: Sun Pharmaceutical, 18 November. We pulled Sun Pharmaceutical's public filings ourselves, 206 files and 391,319,556 bytes, the same three folders as your room (MEASURED, our Sun Pharmaceutical download manifest, and the 206 rows of our issuer manifest). We froze the answer key from its two annual reports only, outside the room, and the key and the test plan were both on disk before the engine ran (MEASURED, our Sun Pharmaceutical results note, experiment/RESULTS.generalize-sunpharma.2026-11-18.md).
+The result was the same shape as ITC's: 0 of 3 balance sheets bound and 0 wrong numbers, so it failed the same bar, at least 2 of 3 with none wrong. The engine produced no figure at all, and the reason was three things on the page, none of them the arithmetic. Two engine versions that evening moved the same room to 3 of 3 bound with 2 wrong numbers, and a third engine version on 19 November took it to 3 of 3 with 0 wrong. That is below.
+The letterhead sits above the statement title. The engine decided what a page was from the first sixteen words of its text, a fixed count that fitted the rooms we had (SOURCE, the constant TITLE_WINDOW_WORDS = 16 in experiment/labels.py, as it stood that day). Sun Pharmaceutical prints a full letterhead above every page, so the statement title never entered that window. The title itself was there all the same: the page prints "Audited Consolidated Statement of Assets and Liabilities", and the scope word sits in the same title.
+The date shape. The room prints its column dates as "As at 31.03.2024", a day, a month and a year with dots and no month word, and the date rule read a month word, so every column of every balance-sheet page in that room came back with an empty header and no period.
+The letterhead's telephone number. The clustering that puts numbers into columns ran over the letterhead's "+91 22 4324 4324", and those four figures bridged the two data columns, so the two year ends collapsed into one column.
+The pages carried the right figures. Every figure the answer key holds for 31 March 2025, 31 March 2024 and 31 March 2023 is printed on those pages to the decimal, and the engine read all of it and used none of it (MEASURED, the room's own corpus, in the same results note).
+Engine v6, and the rooms we know did not move. The four changes went in as one engine version on 18 November: the title area that decides what a statement page is, the date shapes a filing prints, the numbers that are not columns of a statement, and the rule that a filing which states a year end as its own current year wins (MEASURED, our v6 results note, experiment/RESULTS.generalize-v6.2026-11-18.md).
+The rooms we know kept every figure they had. The room the engine was built on came back with the same 20 rows on status, value and period, and the two JSON files are identical once the page-id hash suffix is stripped (MEASURED, python3 private/experiment/issuers-20261118/v6/e6_regression.py). HDFC Bank binds 3 of 3 balance sheets with 0 wrong, ITC binds 3 of 3 with 0 wrong, and TCS binds 3 of 3 with 0 wrong, one year end more than the bar asked for. Sun Pharmaceutical still bound nothing, because a fifth check stood behind the four: a page has to show the year its title names among the years its columns carry, and on that room the title year was read as 1905 out of the digits of the company's registration number.
+Engine v7, and one change. A year is now read only from a number that stands as a year, so a year printed inside a registration number, a CIN, a telephone number or a PIN code can no longer become the year of a statement (MEASURED, our v7 results note, experiment/RESULTS.generalize-v7.2026-11-18.md). The rooms we know did not move again: the same 20 of 20 rows on the room the engine was built on, and HDFC Bank, ITC and TCS each bind 3 of 3 with 0 wrong, off the same pages as before.
+On 18 November, after engine v7. The Sun Pharmaceutical room went from binding nothing to binding all three year ends, with 2 wrong numbers, both at 31 March 2024. 31 March 2025 binds 921,005.8 and 724,859.5, and 31 March 2023 binds 807,435.9 and 593,154.7, and all four are the key's own figures. The two wrong figures were at 31 March 2024: the engine gave 854,996.5 for total assets where the key says 854,628.8, and 671,259.4 for total equity where the key says 671,059.7 (MEASURED, from the run output against the frozen key, experiment/keys/SUNPHARMA.json). Both of those figures were wrong on 18 November, and both were fixed on 19 November: the run now gives 854,628.8 and 671,059.7 (MEASURED, python3 private/experiment/issuers-20261118/v8/score_v8.py).
+Why those two figures were wrong. The FY25 filing restates the 31 March 2024 comparative and regroups the face of the statement, so the two filings in that room disagree about that year end (SOURCE, experiment/keys/SUNPHARMA.json, the record of the restated comparative). The answer key takes each year end from the report that first states it as its own current year, so it holds 854,628.8 and 671,059.7. The engine's rule was that when two filings carry different figures for the same line and the same period, the newer filing wins, and the FY25 filing is the newer one and carries the restated figures, so the engine took the newer filing's numbers instead of the ones the key holds.
+Two things make this honest rather than lucky. The wrongness was predicted before it could happen: our written-down change of 18 November, on which figure wins when two filings disagree on a year end, records that the two filings in that room do disagree on that year end, and it says in terms that fixing the checks that stop the room from binding anything will make the wrong numbers appear. And the fix was written down before it ran: the rule that the filing which states a year end as its own current year wins over the newer filing was written down and dated on 18 November, and the engine version that carries it ran on 19 November. The wrongness stood in the open for a day, and it is closed now.
+One change is still written down and has not run: every page reference the engine prints should resolve to exactly one page, and today 17 of the 35 hand-read citations in the room the engine was built on print the older plain form, which is not a key in the corpus, and four files in that room carry that file name (MEASURED, our written-down change of 18 November on the page reference).
+Engine v8, 19 November, and the change that was written down before it ran. The rule is now that the figure for a year end comes from the filing that states that year end as its own current period, and a comparative column is used only when no filing states it that way. Where the figure and a comparative disagree, the row carries both figures, both pages and the word restated. A second clause reads a cell as one number, so a printed figure that the scan split in two is read back whole (SOURCE, our v8 test plan of 19 November, our v8 results note, experiment/RESULTS.generalize-v8.2026-11-19.md).
+The order of the work is on the record: the plan carries a file time of 03:43:28, the copy of the output from before the change 03:44:05, and the code edit 03:45:29, and the first run came after all three (MEASURED, stat -f '%Sm %N' -t '%T', as printed in that note). Nothing was run before the change.
+The result: Sun Pharmaceutical binds 3 of 3 balance sheets with 0 wrong numbers, so the two wrong figures of 18 November are gone (MEASURED, python3 private/experiment/issuers-20261118/v8/score_v8.py). The two figures at 31 March 2024 are now 854,628.8 for total assets and 671,059.7 for total equity, off the filing that first stated that year end, and the restated comparatives sit beside them on the row with their pages (MEASURED, private/experiment/issuers-20261118/v8/scores.json, against the frozen key experiment/keys/SUNPHARMA.json).
+The rooms we know did not move. HDFC Bank, TCS and ITC each bind 3 of 3 balance sheets with 0 wrong, off the same pages as before, and the room the engine was built on came back with the same 20 rows on status, value and period, the two files identical once the page-id hash suffix is stripped (MEASURED, python3 private/experiment/issuers-20261118/v8/e8_regression.py). The shared corpus still reads 1,210 lines, so that run wrote its own corpus and did not touch ours (MEASURED, wc -l private/experiment/engine_pages.jsonl).
+Across the five rooms, 7 bindings carry a disagreement with another filing. Four of them are in the Sun Pharmaceutical room, all at 31 March 2024, where a later filing prints a restated comparative beside the figure the key holds. The other three are in the HDFC Bank room, where the other figure comes from a different line of a different statement, so the engine marks them a disagreement and not a restatement (MEASURED, python3 private/experiment/issuers-20261118/v8/restated_counts.py).
+The honesty point, today. Two companies nobody had seen have now been run, ITC and Sun Pharmaceutical, and both now give 3 of 3 balance sheets with not one wrong number. Both are companies we have seen: the title area rule was shaped around ITC's page, and we have read Sun Pharmaceutical's pages, so we owe Sun Pharmaceutical no surprise and we cannot call either of them unseen evidence. The number that decides product against service is the count of issuers we have not built a key for, and then run unseen, and that count is still zero. The unseen test is a fifth company, and nobody has seen it. We do not claim the engine generalises to any company.
+What happens next. One change is written down and has not run, and it is the cheapest useful work on the board: the page reference that resolves to exactly one page. Then a fifth company nobody has seen, under the same rules as before: the answer key built from the annual reports and the test plan written down, both before the run.
+13. What we would share with the professor
+We have a short findings note we drafted for the professor. It states plainly that our teacher was Qwen and not Kimi, that we used no code and no weights from the paper, and that our result is about our own scorer on one folder and not about the paper's method. It also lists what we would like to test with them, and it now carries the index-first results on both rooms. You said we should share these findings with the professor, so the note is ready to go with this report.
+For completeness, our reading of the paper was checked twice by a second session. The corrections were five claims labelled with a page the pages do not carry, one absence claim the source does not make, and ten source facts we had left out.
+14. What we need from you
+Nothing right now. The ITC and the Sun Pharmaceutical results are in section 12, and the next unseen company is ours to pull, because its filings are public.
+A note on the numbers. Every figure above is traceable to a file and a command in our working folder, and we will walk you through any of them. The three way comparison is in our results note from 16 November, the twenty row output is the engine run record for the room you sent, the model only run has its own note, the timing numbers are in the timing note with the commands that printed them, and the two new issuer rooms have their own run note, plus the 18 November rerun note with the frozen keys, the two run logs and the scorer output, then the same day's v3 and v4 generalisation notes and our HDFC balance sheet search note. The index-first results are our index-first results notes for your room and for TCS, each with the test plan that was written before the run, the ITC run is our ITC results note, with its frozen answer key and test plan, and the Sun Pharmaceutical run is our Sun Pharmaceutical results note, with its frozen answer key and test plan. The two engine versions of that evening are our v6 and v7 generalisation notes, the engine version of 19 November is our v8 generalisation note with the test plan that was written before that run, the score run and the regression script, and the one change still written down and not run is on the page reference that resolves to exactly one page. Where something is a projection we have said so, and where something is unknown to us we have said that too.

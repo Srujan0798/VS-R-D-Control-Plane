@@ -1,0 +1,61 @@
+{
+  "call_id": "call_2026-11-04_2208",
+  "date": "2026-11-04",
+  "start_time": "22:08",
+  "duration_min": 4,
+  "participants": ["Vinay", "Srujan"],
+  "summary": "Vinay reviews Srujan's presentation slides and requests two changes: simplify slide 11 about human-in-the-loop so the heading conveys the whole message, and add 2-3 slides with actual sample outputs for the live demo section to prove the engine generates results. Vinay is boarding a train and needs the updated slides sent by 12:30.",
+  "vinay_asks": [
+    {"ask": "Simplify slide 11 about knowing when to ask a human so the heading conveys the whole message", "project": "PF", "how_he_wants_it": "Make it simple, heading should convey whole message from the slide", "ts": "00:58", "quote": "Make it simple. The heading should convey the whole message from the slide what you want to convey."},
+    {"ask": "Add 2-3 slides with actual sample outputs for live demo section", "project": "PF", "how_he_wants_it": "One page, one output per slide, make it look realistic like from a program", "ts": "02:32", "quote": "make 2-3 slides don't put it in appendix like 10, 11, 12 actual samples one page only one slide and one output that's it"},
+    {"ask": "Show how to prove outputs come from our engine not copied", "project": "PF", "how_he_wants_it": "Screenshot or realistic display showing it comes from the engine", "ts": "02:44", "quote": "take this output how we can prove that it's coming from our engine that we can't show them live no but anything in the code side of things how we have done"}
+  ],
+  "vinay_concerns": [
+    {"concern": "Message on slide 11 about human-in-the-loop is not coming across clearly", "ts": "00:56", "quote": "But man, like the message is not coming. I am not able to get what it's conveying."},
+    {"concern": "Live demo section feels incomplete - whole output not there", "ts": "01:22", "quote": "So, it feels like the whole output is not there."},
+    {"concern": "Cannot show live demo because model runs in background", "ts": "03:06", "quote": "no no no that can't be possible because it's just the output after giving to our model it's just the output which is pasted here that's all"}
+  ],
+  "srujan_commitments": [
+    {"commitment": "Will simplify slide 11 heading to convey the message clearly", "due": "before 12:30 today", "ts": "01:12", "quote": "Okay."},
+    {"commitment": "Will add 2-3 slides with actual sample outputs in the live demo section", "due": "before 12:30 today", "ts": "02:35", "quote": "make 2-3 slides don't put it in appendix"},
+    {"commitment": "Will send updated slides by 12:30 before Vinay boards train", "due": "12:30 today", "ts": "01:46", "quote": "We have time like time till 1230 but I mentioned you 10 because I want to ensure we don't so not 1230 1159 and I'm just waiting to board a train in next 10 minutes"}
+  ],
+  "vinay_commitments": [
+    {"commitment": "Will send the updated deck after Srujan makes changes", "due": "after receiving from Srujan", "ts": "02:02", "quote": "I'll board a train now this quarter from a flight and in the train I'll send it I have email and everything is ready I just need to attach it"}
+  ],
+  "decisions": [
+    {"decision": "Slide 11 will be simplified with heading conveying full message", "by": "Vinay", "ts": "00:58", "quote": "Make it simple. The heading should convey the whole message from the slide what you want to convey."},
+    {"decision": "Live demo samples will be 2-3 slides in main deck not appendix", "by": "Vinay", "ts": "02:32", "quote": "make 2-3 slides don't put it in appendix keep it here only"},
+    {"decision": "Each sample slide: one page, one output, realistic look", "by": "Vinay", "ts": "02:38", "quote": "one page only one slide and one output that's it and how to show in that like take this output how we can prove that it's coming from our engine"}
+  ],
+  "disagreements_or_friction": [],
+  "relationship_signals": [
+    {"signal": "trust", "what_it_means_for_us": "Vinay trusts Srujan to execute quickly on feedback", "ts": "01:46", "quote": "We have time like time till 1230 but I mentioned you 10 because I want to ensure we don't"},
+    {"signal": "expectation", "what_it_means_for_us": "Vinay expects simple, clear slides that communicate instantly without jargon", "ts": "00:58", "quote": "Make it simple. I am not able to get what it's conveying."},
+    {"signal": "praise", "what_it_means_for_us": "Vinay opened with praise for the slides", "ts": "00:02", "quote": "Rojan, very good slides."}
+  ],
+  "how_vinay_wants_results": [
+    {"preference": "Plain words, simple headings that convey full message instantly", "ts": "00:58", "quote": "Make it simple. The heading should convey the whole message from the slide what you want to convey."},
+    {"preference": "Realistic sample outputs that look like they come from a program", "ts": "03:36", "quote": "make it look realistic even whatever file and anything you're getting just take a screenshot from there or it looks like it should be taken from some program or something it should not like some thing we just copied from anywhere"},
+    {"preference": "No appendix for key demo content - keep in main deck", "ts": "02:32", "quote": "don't put in appendix keep it here only"}
+  ],
+  "actionable_findings": [
+    {"finding": "Slide 11 human-in-the-loop message unclear", "action": "Rewrite slide 11 heading and content to be self-explanatory", "owner": "Srujan", "check": "Slide heading alone communicates when human review triggers", "ts": "00:56", "quote": "But man, like the message is not coming. I am not able to get what it's conveying."},
+    {"finding": "Live demo section lacks concrete sample outputs", "action": "Create 2-3 slides with realistic one-page sample outputs in main deck", "owner": "Srujan", "check": "Slides 10-12 show actual engine outputs with realistic formatting", "ts": "01:22", "quote": "So, it feels like the whole output is not there."},
+    {"finding": "Need to visually demonstrate engine provenance", "action": "Design sample slides to look like programmatic output (screenshots, code-like formatting)", "owner": "Srujan", "check": "Samples appear to come from engine not manually copied", "ts": "03:36", "quote": "make it look realistic even whatever file and anything you're getting just take a screenshot from there or it looks like it should be taken from some program"}
+  ],
+  "add_ons": [
+    {"idea": "Add visual indicator on sample slides showing 'Generated by VaultStack Engine'", "why": "Directly addresses Vinay's concern about proving engine provenance", "ts": "02:44", "quote": "take this output how we can prove that it's coming from our engine"},
+    {"idea": "Prepare a one-pager appendix with additional samples for deeper dive", "why": "Vinay may want more examples during Q&A", "ts": "01:30", "quote": "If you see, so we put it in appendix, put one appendix, one page and one output, one page, one output, kind of two, three pages you can put."}
+  ],
+  "checks": [
+    {"what_to_verify": "Slide 11 number and content matches current deck", "ts": "00:26", "quote": "There is a slide after the benchmarks knowing when to ask a human."},
+    {"what_to_verify": "Current live demo section structure and slide numbers", "ts": "01:15", "quote": "Second, that is in the live demo, real examples."},
+    {"what_to_verify": "Train timing - Vinay boards at 11:59, needs deck by 12:30", "ts": "01:46", "quote": "1230 1159 and I'm just waiting to board a train in next 10 minutes I'll board a train now"}
+  ],
+  "open_questions": [
+    {"question": "What exactly is the current slide 11 content about human-in-the-loop?", "ts": "00:37", "quote": "it is something like like mostly we will be asking a normal based on these validators but this is something like when we should ask if some rating is some accuracy is very less it will be flagged for a human to review it in such"},
+    {"question": "Which project/deck is this for - RAG-RL, Medical, or Vault Vision?", "ts": "00:00", "quote": ""}
+  ],
+  "notes": "Recognition errors: 'Rojan' for Srujan (line 3); 'quarter from a flight' likely 'caught a flight' (line 29); 'this quarter' unclear. Vinay's speech is fragmented and hard to parse in places (lines 37-40, 56-62)."
+}

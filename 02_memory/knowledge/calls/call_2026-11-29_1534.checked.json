@@ -1,0 +1,304 @@
+{
+  "call_id": "call_2026-11-29_1534",
+  "date": "2026-11-29",
+  "start_time": "15:34",
+  "duration_min": 14,
+  "participants": [
+    "Vinay",
+    "Srujan"
+  ],
+  "summary": "Vinay and Srujan discuss three active workstreams: RAG-RL for financial due diligence, Medical Dataset de-identification, and Vault Vision for Indic OCR. Vinay shares an intern's promising results (97-98% accuracy) combining encoder fine-tuning with IBM's STAIR method on Lab 3. They agree on project names: RAG-RL, Medical, and Vault Vision. Vinay will create a chat group with three separate channels. Vinay handles commercialization; Srujan focuses on technical accuracy. Target: build something commercializable in 1-2 months. Remote work confirmed.",
+  "vinay_asks": [
+    {
+      "ask": "Review intern's Lab 3 work combining encoder fine-tuning with IBM STAIR method achieving 97-98% accuracy",
+      "project": "RR",
+      "how_he_wants_it": "check if reproducible and not random",
+      "ts": "00:11",
+      "quote": "she combined that the accuracy shoot up to around 97 or 98 percent"
+    },
+    {
+      "ask": "Share medical data samples for de-identification work",
+      "project": "MD",
+      "how_he_wants_it": "I'll share you one two samples of that data",
+      "ts": "03:15",
+      "quote": "we have got a request for the data for that so one thing is like I'll share you one two samples"
+    },
+    {
+      "ask": "Decide on Vault Vision architecture after BODAN model license issue",
+      "project": "VV",
+      "how_he_wants_it": "figure out free models like paddle, glm, qwen",
+      "ts": "05:23",
+      "quote": "we have stopped with Bodan model because of some license problem"
+    },
+    {
+      "ask": "Create chat group with three separate channels for the three projects",
+      "project": "PF",
+      "how_he_wants_it": "three separate charts so that you want the data won't confuse",
+      "ts": "08:43",
+      "quote": "it would be best if we create a group for both of us we will like make three separate charts"
+    }
+  ],
+  "vinay_concerns": [
+    {
+      "concern": "BODAN model licensing blocks current Vault Vision approach",
+      "ts": "05:23",
+      "quote": "we have stopped with Bodan model because of some license problem"
+    },
+    {
+      "concern": "Replicating research process may fall under same license",
+      "ts": "06:11",
+      "quote": "i'm not clear about this licensing i think the license is something the process they have their model and also the process"
+    },
+    {
+      "concern": "Commercialization path for OCR models unclear",
+      "ts": "09:27",
+      "quote": "i haven't ever explored about this like commercializing from this ocr models even i'm not clear like how will that come out"
+    },
+    {
+      "concern": "Need to formalize relationship if commercial success achieved",
+      "ts": "10:10",
+      "quote": "then we will be able to formalize things within us that will give me that complete thing like which i mentioned now one two months"
+    }
+  ],
+  "srujan_commitments": [
+    {
+      "commitment": "Review intern's Lab 3 work for reproducibility",
+      "due": "not specified",
+      "ts": "02:16",
+      "quote": "i'll share you the exact all written things proper"
+    },
+    {
+      "commitment": "Process medical data samples for PII removal",
+      "due": "not specified",
+      "ts": "03:27",
+      "quote": "we need to process that part"
+    },
+    {
+      "commitment": "Work on Vault Vision architecture with free models",
+      "due": "not specified",
+      "ts": "05:37",
+      "quote": "we have got some phyto for uh other free models what we can use them"
+    }
+  ],
+  "vinay_commitments": [
+    {
+      "commitment": "Share intern's complete Lab 3 work and written documentation",
+      "due": "by tomorrow",
+      "ts": "02:23",
+      "quote": "i'll share you the exact all written things proper"
+    },
+    {
+      "commitment": "Share medical data samples for de-identification",
+      "due": "not specified",
+      "ts": "03:15",
+      "quote": "i'll share you one two samples of that data"
+    },
+    {
+      "commitment": "Create chat group with three project channels",
+      "due": "not specified",
+      "ts": "08:43",
+      "quote": "i will create a group just for you and me and i will create three alt vision and medical medical data set and this work a rag rl"
+    },
+    {
+      "commitment": "Handle commercialization and client relationships",
+      "due": "ongoing",
+      "ts": "09:34",
+      "quote": "that i will take care of the commercial part only part is like whatever the three are like building on three things now"
+    },
+    {
+      "commitment": "Remote work arrangement confirmed",
+      "due": "immediate",
+      "ts": "13:18",
+      "quote": "Remote thing only. Work from your home man"
+    }
+  ],
+  "decisions": [
+    {
+      "decision": "Three project names confirmed: RAG-RL, Medical, Vault Vision",
+      "by": "both",
+      "ts": "07:22",
+      "quote": "let's keep it rag rl or something rag rl yeah okay and coming to the second second thing what medical medical okay"
+    },
+    {
+      "decision": "Vinay handles commercialization; Srujan handles technical R&D",
+      "by": "both",
+      "ts": "09:34",
+      "quote": "that i will take care of the commercial part only part is like whatever the three are like building on three things now"
+    },
+    {
+      "decision": "Target 1-2 months to build commercializable product",
+      "by": "Vinay",
+      "ts": "10:10",
+      "quote": "in the next one two months let's take a target that let's try to build the region cylinder mark"
+    },
+    {
+      "decision": "Remote work from home confirmed",
+      "by": "Vinay",
+      "ts": "13:18",
+      "quote": "Remote thing only. Work from your home man"
+    },
+    {
+      "decision": "Vault Vision will explore free models (Paddle, GLM, Qwen) due to BODAN license issue",
+      "by": "both",
+      "ts": "05:37",
+      "quote": "we have got some phyto for uh other free models what we can use them so something like paddle uh glm and quen and all those"
+    }
+  ],
+  "disagreements_or_friction": [
+    {
+      "topic": "BODAN model licensing and process replication",
+      "vinay_position": "Process replication may not violate license if tweaked",
+      "srujan_position": "Unclear if replicating process falls under license",
+      "how_resolved": "open",
+      "ts": "06:11",
+      "quote": "i think if you do that won't it like come under their license like if you replicate the process part we can tweak and get out of it"
+    },
+    {
+      "topic": "Commercialization understanding",
+      "vinay_position": "Will handle commercial part once technical product exists",
+      "srujan_position": "Unclear how OCR models commercialize",
+      "how_resolved": "open",
+      "ts": "09:27",
+      "quote": "i haven't ever explored about this like commercializing from this ocr models even i'm not clear like how will that come out"
+    }
+  ],
+  "relationship_signals": [
+    {
+      "signal": "trust",
+      "what_it_means_for_us": "Vinay expresses trust in Srujan's technical ability",
+      "ts": "10:41",
+      "quote": "I have trust on you but I will also share all those things with you"
+    },
+    {
+      "signal": "role",
+      "what_it_means_for_us": "Clear division: Vinay = commercial/business, Srujan = technical R&D",
+      "ts": "09:34",
+      "quote": "that i will take care of the commercial part only part is like whatever the three are like building on three things now"
+    },
+    {
+      "signal": "praise",
+      "what_it_means_for_us": "Vinay acknowledges Srujan's technical output quality",
+      "ts": "11:00",
+      "quote": "I do like these really good technical things out of these three things maybe we are working on three one will eventually work out"
+    }
+  ],
+  "how_vinay_wants_results": [
+    {
+      "preference": "Plain language updates, no jargon",
+      "ts": "10:54",
+      "quote": "I'm unable to get the intuition of yours because I'm in the beginner stage"
+    },
+    {
+      "preference": "Focus on one commercializable outcome from three workstreams",
+      "ts": "11:00",
+      "quote": "out of these three things maybe we are working on three one will eventually work out"
+    }
+  ],
+  "actionable_findings": [
+    {
+      "finding": "Intern achieved 97-98% accuracy on Lab 3 by combining fine-tuned encoder with IBM STAIR method",
+      "action": "Review intern's complete work and verify reproducibility",
+      "owner": "Srujan",
+      "check": "Reproduce results independently",
+      "ts": "01:16",
+      "quote": "when she combined that the accuracy shoot up to around 97 or 98 percent"
+    },
+    {
+      "finding": "Medical data de-identification is immediate blocker before fine-tuning",
+      "action": "Process shared medical samples to remove PII",
+      "owner": "Srujan",
+      "check": "PII removed from sample data",
+      "ts": "03:27",
+      "quote": "we just need to remove the personally identifiable information from the data"
+    },
+    {
+      "finding": "BODAN model license blocks current Vault Vision path; free alternatives exist",
+      "action": "Evaluate Paddle, GLM, Qwen for Indic OCR",
+      "owner": "Srujan",
+      "check": "Model evaluation report",
+      "ts": "05:37",
+      "quote": "we have got some phyto for uh other free models what we can use them so something like paddle uh glm and quen"
+    },
+    {
+      "finding": "Three-project structure needs dedicated communication channels",
+      "action": "Set up chat group with three channels (Vinay to create)",
+      "owner": "Vinay",
+      "check": "Group created with three channels",
+      "ts": "08:43",
+      "quote": "it would be best if we create a group for both of us we will like make three separate charts"
+    },
+    {
+      "finding": "1-2 month target to achieve commercializable milestone",
+      "action": "Plan sprint goals for each workstream toward commercial demo",
+      "owner": "Srujan",
+      "check": "Sprint plan with milestones",
+      "ts": "10:10",
+      "quote": "in the next one two months let's take a target that let's try to build the region cylinder mark"
+    }
+  ],
+  "add_ons": [
+    {
+      "idea": "Benchmark Sarvam's new Indic encoder releases against current Vault Vision approach",
+      "why": "Vinay mentions Sarvam releasing many things rapidly; competitive intelligence",
+      "ts": "04:22",
+      "quote": "I think you should see this Sarbham. They are like coming so fast. They are doing many things."
+    },
+    {
+      "idea": "Document licensing strategy for process replication vs model usage",
+      "why": "Unresolved legal question about replicating research processes",
+      "ts": "06:11",
+      "quote": "i'm not clear about this licensing i think the license is something the process they have their model and also the process"
+    },
+    {
+      "idea": "Create evaluation framework for medical data quality post-deidentification",
+      "why": "Ensure de-identification doesn't destroy medical signal needed for fine-tuning",
+      "ts": "03:27",
+      "quote": "before fine tuning we just need to remove the personally identifiable information from the data"
+    }
+  ],
+  "checks": [
+    {
+      "what_to_verify": "Intern's Lab 3 97-98% accuracy claim and reproducibility",
+      "ts": "01:16",
+      "quote": "when she combined that the accuracy shoot up to around 97 or 98 percent"
+    },
+    {
+      "what_to_verify": "BODAN model exact license terms for process replication",
+      "ts": "06:11",
+      "quote": "i'm not clear about this licensing i think the license is something the process they have their model and also the process"
+    },
+    {
+      "what_to_verify": "Medical data sample format and PII types before processing",
+      "ts": "03:15",
+      "quote": "i'll share you one two samples of that data and what you can do what we need to do is remove the personal identifiable information"
+    },
+    {
+      "what_to_verify": "Sarvam's latest model releases and licensing",
+      "ts": "04:30",
+      "quote": "Just seen today morning like Sarbham has released many things"
+    }
+  ],
+  "open_questions": [
+    {
+      "question": "What exactly is the 'region cylinder mark' target Vinay mentions?",
+      "ts": "10:10",
+      "quote": "let's try to build the region cylinder mark"
+    },
+    {
+      "question": "Will Vinay share the intern's contact for direct technical clarification?",
+      "ts": "02:16",
+      "quote": "maybe you asked on your end like if she has done in her what she have done is reproducible or not"
+    },
+    {
+      "question": "What is the exact commercialization model for Vault Vision OCR?",
+      "ts": "09:27",
+      "quote": "i haven't ever explored about this like commercializing from this ocr models even i'm not clear like how will that come out"
+    },
+    {
+      "question": "Which free models (Paddle, GLM, Qwen versions) are suitable for Indic OCR?",
+      "ts": "05:37",
+      "quote": "something like paddle uh glm and quen and all those so we are figuring out like this"
+    }
+  ],
+  "notes": "Whisper recognition errors: 'Bodan' likely 'BODAN' or 'Bodon'; 'phyto' likely 'few to' or 'five to'; 'qun' likely 'Qwen'; 'Sarbham' likely 'Sarvam'; 'alt vision' likely 'Vault Vision'; 'region cylinder mark' unclear - possibly 'revenue milestone' or similar; 'charts' likely 'chats/channels'; 'checklist point' context unclear; 'SairGap' likely 'AirGap' or project name. Speaker attribution inferred from context as transcript lacks explicit speaker labels."
+}

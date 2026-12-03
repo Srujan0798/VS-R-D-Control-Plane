@@ -1,0 +1,159 @@
+{
+  "call_id": "call_2026-11-11_2306",
+  "date": "2026-11-11",
+  "start_time": "23:06",
+  "duration_min": 6,
+  "participants": [
+    "Vinay",
+    "Srujan"
+  ],
+  "summary": "Vinay and Srujan discuss model selection for Vault Vision OCR work. Vinay wants to avoid licensed models that prevent commercialization, preferring open-source bases with Indic tokenizers. They discuss Srujan's exam schedule (last 10 days of November), hiring winter interns, and Vinay requests a report by tomorrow morning on best model options.",
+  "vinay_asks": [
+    {
+      "ask": "Choose open-source model base instead of licensed model for commercialization freedom",
+      "project": "VV",
+      "how_he_wants_it": "open source base we can build on and commercialize",
+      "ts": "00:42",
+      "quote": "We need to use open source and then build it on top of it"
+    },
+    {
+      "ask": "Find models with existing Indic tokenizers or add Indic tokenizers to base model",
+      "project": "VV",
+      "how_he_wants_it": "model which have already some indic or tokenizer",
+      "ts": "03:06",
+      "quote": "So we need to choose a model which have already some indic or tokenizer"
+    },
+    {
+      "ask": "Report by tomorrow morning on best model options after discarding licensed ones",
+      "project": "VV",
+      "how_he_wants_it": "report by tomorrow morning",
+      "ts": "05:22",
+      "quote": "can you give me a report by tomorrow morning like about what we discussed regarding whatever models are the best options"
+    }
+  ],
+  "vinay_concerns": [
+    {
+      "concern": "Licensed models prevent commercialization and hurt future monetization",
+      "project": "VV",
+      "ts": "01:28",
+      "quote": "that license will always hurt us in terms of when we want to commercialize that we can't directly commercialize"
+    },
+    {
+      "concern": "Using competitor's licensed model is counterproductive",
+      "project": "VV",
+      "ts": "05:46",
+      "quote": "we are competitors of those no so we can't use the competitors model again"
+    },
+    {
+      "concern": "Effort without commercialization path is pointless",
+      "project": "VV",
+      "ts": "06:03",
+      "quote": "if we are putting efforts then at least we should be able to commercialize that right we are not able to do that no point doing that"
+    },
+    {
+      "concern": "Srujan's exam schedule limits immediate bandwidth",
+      "project": "PF",
+      "ts": "03:36",
+      "quote": "how is your schedule and all look like? When are your exams?"
+    }
+  ],
+  "srujan_commitments": [
+    {
+      "commitment": "Deliver model options report by tomorrow morning",
+      "project": "VV",
+      "ts": "06:25",
+      "quote": "okay",
+      "confidence": "high"
+    },
+    {
+      "commitment": "Research open-source models with Indic tokenizer support",
+      "project": "VV",
+      "ts": "03:22",
+      "quote": "I think what we developed as sensors on top of those things, I think these are in the right direction. Only we need to change the model.",
+      "confidence": "medium"
+    }
+  ],
+  "vinay_commitments": [
+    {
+      "commitment": "Identify and hire 2-3 people for winter internship",
+      "project": "VV",
+      "ts": "04:43",
+      "quote": "we'll bring two, three people in, let's aim for the winter internship"
+    },
+    {
+      "commitment": "Start building on selected model after Srujan's exams",
+      "project": "VV",
+      "ts": "03:59",
+      "quote": "once your exams are over let's start building some like with this"
+    },
+    {
+      "commitment": "Expand Srujan's scope beyond OCR to agent/other projects",
+      "project": "PF",
+      "ts": "04:25",
+      "quote": "we'll start working on them"
+    }
+  ],
+  "decisions": [
+    {
+      "decision": "Discard current licensed models (Qwen/Paddle) for Vault Vision OCR",
+      "project": "VV",
+      "ts": "01:17",
+      "quote": "we need to discard",
+      "confidence": "high"
+    },
+    {
+      "decision": "Use open-source base model with Indic tokenizer for commercialization freedom",
+      "project": "VV",
+      "ts": "00:42",
+      "quote": "We need to use open source and then build it on top of it",
+      "confidence": "high"
+    },
+    {
+      "decision": "Hire 2-3 winter interns for OCR work",
+      "project": "VV",
+      "ts": "04:50",
+      "quote": "we'll bring two, three people in, let's aim for the winter internship",
+      "confidence": "high"
+    }
+  ],
+  "disagreements_or_friction": [],
+  "relationship_signals": [],
+  "how_vinay_wants_results": [
+    {
+      "expectation": "Model options report by tomorrow morning with ranked recommendations",
+      "project": "VV",
+      "ts": "05:22",
+      "quote": "can you give me a report by tomorrow morning like about what we discussed regarding whatever models are the best options"
+    },
+    {
+      "expectation": "Open-source models only — no licensed/competitor models",
+      "project": "VV",
+      "ts": "05:46",
+      "quote": "we can't use the competitors model again yeah because this is more of a licensed model"
+    },
+    {
+      "expectation": "Models must have or support Indic tokenizers",
+      "project": "VV",
+      "ts": "03:06",
+      "quote": "So we need to choose a model which have already some indic or tokenizer"
+    },
+    {
+      "expectation": "Start building on selected model immediately after exams",
+      "project": "VV",
+      "ts": "03:59",
+      "quote": "once your exams are over let's start building some like with this"
+    }
+  ],
+  "actionable_findings": [],
+  "add_ons": [],
+  "checks": [],
+  "open_questions": [],
+  "notes": [
+    "Call recorded at 23:06 (11:06 PM) — late evening discussion",
+    "Duration ~6 minutes; concise, decision-focused",
+    "Vinay leads commercial strategy; Srujan leads technical research",
+    "No discussion of RAG-RL or Medical Dataset workstreams — focused entirely on Vault Vision (OCR)",
+    "Srujan's college network unlikely to yield interns (4th year, placement prep)",
+    "Vinay's 'Surya' reference at 02:17 unclear — could be model, person, or dataset"
+  ]
+}

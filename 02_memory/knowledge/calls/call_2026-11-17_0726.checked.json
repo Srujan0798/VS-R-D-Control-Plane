@@ -1,0 +1,168 @@
+{
+  "call_id": "call_2026-11-17_0726",
+  "date": "2026-11-17",
+  "start_time": "07:26",
+  "duration_min": 5,
+  "participants": [
+    "Vinay",
+    "Srujan"
+  ],
+  "summary": "Vinay asks Srujan to explain the model ranking candidates approach in RAG without RL. Srujan describes a two-step process: simple RAG with BM25 retrieval followed by a model ranking step (GVEN model). Vinay wants a simplistic explanation with examples and asks why accuracy drops steeply after training. Vinay notes a 13-14% accuracy improvement without training. Vinay emphasizes understanding fundamentals, not just running agents. Srujan commits to checking on it and texting Vinay.",
+  "vinay_asks": [
+    {
+      "ask": "Explain the model ranking candidates approach without RL in simplistic terms with examples",
+      "project": "RR",
+      "how_he_wants_it": "very simplistic terms, don't write it via AI, write it in your terms with your hand",
+      "ts": "01:33",
+      "quote": "can you explain it in very simplistic term model ranking the candidates so give me an example and explain that"
+    },
+    {
+      "ask": "Why does accuracy drop steeply after training when without training it's already 13-14% better",
+      "project": "RR",
+      "how_he_wants_it": "learn from a fundamental way, understand what's exactly happening",
+      "ts": "03:00",
+      "quote": "why it's like if it's without training it's so good as compared to the normal rack and why after training like it's steep it's coming down so steep"
+    },
+    {
+      "ask": "Check on the model ranking approach and text me regarding it",
+      "project": "RR",
+      "how_he_wants_it": "just text me regarding",
+      "ts": "04:16",
+      "quote": "have a check it check on it and just text me regarding"
+    }
+  ],
+  "vinay_concerns": [
+    {
+      "concern": "Not clear on what the model ranking approach actually does without RL",
+      "ts": "00:17",
+      "quote": "I'm not clear"
+    },
+    {
+      "concern": "Accuracy drops steeply after training despite good baseline",
+      "ts": "03:07",
+      "quote": "why after training like it's steep it's coming down so steep"
+    },
+    {
+      "concern": "Running agents is good but fundamental understanding is also needed",
+      "ts": "03:54",
+      "quote": "running the agents and all is really good. But understand things should be also there"
+    }
+  ],
+  "srujan_commitments": [
+    {
+      "commitment": "Check on the model ranking approach and text Vinay",
+      "due": "asap",
+      "ts": "04:27",
+      "quote": "cool man so yeah have a check it check on it and just text me regarding"
+    }
+  ],
+  "vinay_commitments": [],
+  "decisions": [],
+  "disagreements_or_friction": [],
+  "relationship_signals": [
+    {
+      "signal": "expectation",
+      "what_it_means_for_us": "Vinay expects Srujan to have deep fundamental understanding, not just run agents",
+      "ts": "03:54",
+      "quote": "running the agents and all is really good. But understand things should be also there"
+    },
+    {
+      "signal": "praise",
+      "what_it_means_for_us": "Vinay acknowledges the 13-14% accuracy improvement as significant",
+      "ts": "03:32",
+      "quote": "not a small difference, like it's a 13, 14% difference. There's a big difference"
+    }
+  ],
+  "how_vinay_wants_results": [
+    {
+      "preference": "simplistic explanation with concrete examples, written by hand not AI",
+      "ts": "02:42",
+      "quote": "give me in very simplistic terms and don't write it via AI write it in your terms okay with your hand"
+    },
+    {
+      "preference": "fundamental understanding of why things work, not just results",
+      "ts": "04:00",
+      "quote": "have your own understanding at least have a mental model what exactly is happening"
+    }
+  ],
+  "actionable_findings": [
+    {
+      "finding": "Model ranking approach (GVEN model) shows 13-14% accuracy improvement over normal RAG without any training",
+      "action": "Document the zero-shot model ranking mechanism and why it outperforms baseline RAG",
+      "owner": "Srujan",
+      "check": "Written explanation with example sent to Vinay",
+      "ts": "03:32",
+      "quote": "not a small difference, like it's a 13, 14% difference. There's a big difference"
+    },
+    {
+      "finding": "Accuracy drops steeply after training - need to investigate why",
+      "action": "Debug training dynamics causing performance degradation",
+      "owner": "Srujan",
+      "check": "Root cause analysis of training degradation",
+      "ts": "03:07",
+      "quote": "why after training like it's steep it's coming down so steep"
+    },
+    {
+      "finding": "Vinay wants hand-written simplistic explanation of model ranking with examples",
+      "action": "Create plain-language explanation document with concrete example",
+      "owner": "Srujan",
+      "check": "Document delivered to Vinay via text",
+      "ts": "02:42",
+      "quote": "give me in very simplistic terms and don't write it via AI write it in your terms okay with your hand"
+    }
+  ],
+  "add_ons": [
+    {
+      "idea": "Create a mental model diagram showing BM25 retrieval -> candidate generation -> GVEN model ranking pipeline",
+      "why": "Vinay explicitly wants fundamental understanding with visual/concrete explanation",
+      "ts": "02:42",
+      "quote": "give me in very simplistic terms and don't write it via AI write it in your terms"
+    },
+    {
+      "idea": "Investigate whether training degradation is due to overfitting, distribution shift, or optimization issues",
+      "why": "Critical for RAG-RL workstream - understanding training dynamics affects RL approach",
+      "ts": "03:12",
+      "quote": "learn from a fundamental way, like what's exactly happening, why it was not able to catch those results"
+    }
+  ],
+  "checks": [
+    {
+      "what_to_verify": "Whether the 13-14% accuracy improvement is on the same benchmark/dataset as the training degradation",
+      "ts": "03:32",
+      "quote": "not a small difference, like it's a 13, 14% difference"
+    },
+    {
+      "what_to_verify": "What exactly the GVEN model is and how it ranks candidates without training",
+      "ts": "02:33",
+      "quote": "we have used this GVEN model so I think that is also a bit different"
+    },
+    {
+      "what_to_verify": "Whether 'normal rack' refers to standard RAG with BM25 only",
+      "ts": "03:00",
+      "quote": "why it's like if it's without training it's so good as compared to the normal rack"
+    }
+  ],
+  "open_questions": [
+    {
+      "question": "What paper is Vinay referring to that mentions the model ranking concept?",
+      "ts": "00:57",
+      "quote": "From the paper there is a model ranking concept something without RL"
+    },
+    {
+      "question": "What is the GVEN model and how does it rank candidates zero-shot?",
+      "ts": "02:33",
+      "quote": "we have used this GVEN model so I think that is also a bit different"
+    },
+    {
+      "question": "Why does accuracy drop steeply after training - overfitting, catastrophic forgetting, or other?",
+      "ts": "03:12",
+      "quote": "learn from a fundamental way, like what's exactly happening, why it was not able to catch those results"
+    },
+    {
+      "question": "What benchmark/dataset are these accuracy numbers measured on?",
+      "ts": "03:32",
+      "quote": "not a small difference, like it's a 13, 14% difference"
+    }
+  ],
+  "notes": "Recognition errors: 'rack' likely means 'RAG' (03:00, 03:07). 'Kimi' at 02:33 may be a recognition error for 'GPU' or another term. 'man also' at 02:42 unclear. 'no and that ranks no 0.7 0.2' at 02:22 appears to be a fragmented explanation of ranking scores. Call is short (~5 min) so fewer items than typical 40-min call."
+}

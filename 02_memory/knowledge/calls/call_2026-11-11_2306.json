@@ -1,0 +1,80 @@
+{
+  "call_id": "call_2026-11-11_2306",
+  "date": "2026-11-11",
+  "start_time": "23:06",
+  "duration_min": 6,
+  "participants": ["Vinay", "Srujan"],
+  "summary": "Vinay and Srujan discuss model selection for Vault Vision OCR work. Vinay wants to avoid licensed models that prevent commercialization, preferring open-source bases with Indic tokenizers. They discuss Srujan's exam schedule (last 10 days of November), hiring winter interns, and Vinay requests a report by tomorrow morning on best model options.",
+  "vinay_asks": [
+    {"ask": "Choose open-source model base instead of licensed model for commercialization freedom", "project": "VV", "how_he_wants_it": "open source base we can build on and commercialize", "ts": "00:42", "quote": "We need to use open source and then build it on top of it"},
+    {"ask": "Find models with existing Indic tokenizers or add Indic tokenizers to base model", "project": "VV", "how_he_wants_it": "model which have already some indic or tokenizer", "ts": "03:06", "quote": "So we need to choose a model which have already some indic or tokenizer"},
+    {"ask": "Report by tomorrow morning on best model options after discarding licensed ones", "project": "VV", "how_he_wants_it": "report by tomorrow morning", "ts": "05:22", "quote": "can you give me a report by tomorrow morning like about what we discussed regarding whatever models are the best options"},
+    {"ask": "Put hand in agent or other projects beyond OCR", "project": "PF", "how_he_wants_it": "start working on them", "ts": "04:07", "quote": "apart from OCR I would like you to put your hand in some agent or some other projects as well"}
+  ],
+  "vinay_concerns": [
+    {"concern": "Licensed models prevent commercialization and hurt future monetization", "project": "VV", "ts": "01:28", "quote": "that license will always hurt us in terms of when we want to commercialize that we can't directly commercialize"},
+    {"concern": "Using competitor's licensed model is counterproductive", "project": "VV", "ts": "05:46", "quote": "we are competitors of those no so we can't use the competitors model again"},
+    {"concern": "Effort without commercialization path is pointless", "project": "VV", "ts": "06:03", "quote": "if we are putting efforts then at least we should be able to commercialize that right we are not able to do that no point doing that"},
+    {"concern": "Srujan's exam schedule limits immediate bandwidth", "project": "PF", "ts": "03:36", "quote": "how is your schedule and all look like? When are your exams?"}
+  ],
+  "srujan_commitments": [
+    {"commitment": "Deliver model options report by tomorrow morning", "project": "VV", "ts": "06:25", "quote": "okay", "confidence": "high"},
+    {"commitment": "Research open-source models with Indic tokenizer support", "project": "VV", "ts": "03:22", "quote": "I think what we developed as sensors on top of those things, I think these are in the right direction. Only we need to change the model.", "confidence": "medium"}
+  ],
+  "vinay_commitments": [
+    {"commitment": "Identify and hire 2-3 people for winter internship", "project": "VV", "ts": "04:43", "quote": "we'll bring two, three people in, let's aim for the winter internship"},
+    {"commitment": "Start building on selected model after Srujan's exams", "project": "VV", "ts": "03:59", "quote": "once your exams are over let's start building some like with this"},
+    {"commitment": "Expand Srujan's scope beyond OCR to agent/other projects", "project": "PF", "ts": "04:25", "quote": "we'll start working on them"}
+  ],
+  "decisions": [
+    {"decision": "Discard current licensed models (Qwen/Paddle) for Vault Vision OCR", "project": "VV", "ts": "01:17", "quote": "we need to discard", "confidence": "high"},
+    {"decision": "Use open-source base model with Indic tokenizer for commercialization freedom", "project": "VV", "ts": "00:42", "quote": "We need to use open source and then build it on top of it", "confidence": "high"},
+    {"decision": "Hire 2-3 winter interns for OCR work", "project": "VV", "ts": "04:50", "quote": "we'll bring two, three people in, let's aim for the winter internship", "confidence": "high"},
+    {"decision": "Srujan to work on agent/other projects beyond OCR after exams", "project": "PF", "ts": "04:07", "quote": "apart from OCR I would like you to put your hand in some agent or some other projects as well", "confidence": "high"}
+  ],
+  "disagreements_or_friction": [
+    {"topic": "Model licensing approach", "description": "Vinay initially suggested taking a license; Srujan pushed back advocating for open-source to enable commercialization. Vinay agreed with Srujan's position.", "project": "VV", "ts": "00:42", "resolution": "Aligned on open-source only", "confidence": "high"}
+  ],
+  "relationship_signals": [
+    {"signal": "Vinay checks on Srujan's personal schedule (exams) and adjusts timeline accordingly", "type": "accommodating", "ts": "03:36"},
+    {"signal": "Vinay expands Srujan's role beyond OCR to agent projects", "type": "trust_expansion", "ts": "04:07"},
+    {"signal": "Vinay delegates hiring to Srujan's network first", "type": "delegation", "ts": "04:50"},
+    {"signal": "Casual, direct communication style with mutual respect", "type": "rapport", "ts": "00:00"}
+  ],
+  "how_vinay_wants_results": [
+    {"expectation": "Model options report by tomorrow morning with ranked recommendations", "project": "VV", "ts": "05:22", "quote": "can you give me a report by tomorrow morning like about what we discussed regarding whatever models are the best options"},
+    {"expectation": "Open-source models only — no licensed/competitor models", "project": "VV", "ts": "05:46", "quote": "we can't use the competitors model again yeah because this is more of a licensed model"},
+    {"expectation": "Models must have or support Indic tokenizers", "project": "VV", "ts": "03:06", "quote": "So we need to choose a model which have already some indic or tokenizer"},
+    {"expectation": "Start building on selected model immediately after exams", "project": "VV", "ts": "03:59", "quote": "once your exams are over let's start building some like with this"}
+  ],
+  "actionable_findings": [
+    {"finding": "Current OCR sensors/architecture validated; only base model needs replacement", "project": "VV", "ts": "02:22", "confidence": "high"},
+    {"finding": "Srujan's exams end ~Nov 20 (last 10 days of November); 3-4 days before that to pull model research", "project": "PF", "ts": "03:43", "confidence": "high"},
+    {"finding": "Winter internship hiring target set; Srujan to refer from college network if possible", "project": "VV", "ts": "04:50", "confidence": "high"},
+    {"finding": "Srujan's scope expanding to agent/other projects post-exams", "project": "PF", "ts": "04:07", "confidence": "high"}
+  ],
+  "add_ons": [
+    {"item": "Surya mentioned as potential model option", "project": "VV", "ts": "02:17"},
+    {"item": "Qwen/Paddle identified as current licensed models to discard", "project": "VV", "ts": "01:57"}
+  ],
+  "checks": [
+    {"check": "Srujan delivers model report by morning (Nov 12)", "project": "VV", "due": "2026-11-12", "status": "pending"},
+    {"check": "Vinay identifies/hires 2-3 winter interns", "project": "VV", "due": "winter 2026", "status": "pending"},
+    {"check": "Srujan starts building on selected model after exams (~Nov 20)", "project": "VV", "due": "2026-11-20", "status": "pending"},
+    {"check": "Srujan begins agent/other project work post-exams", "project": "PF", "due": "2026-11-20", "status": "pending"}
+  ],
+  "open_questions": [
+    {"question": "Which specific open-source models have Indic tokenizer support?", "project": "VV", "context": "Need to research and rank in tomorrow's report"},
+    {"question": "Can Srujan refer candidates from college network for winter internship?", "project": "VV", "context": "Srujan indicated unlikely due to 4th year placements"},
+    {"question": "What are the 'agent or other projects' Vinay wants Srujan to work on?", "project": "PF", "context": "Not specified in call; needs clarification"},
+    {"question": "What is the exact exam end date for Srujan?", "project": "PF", "context": "Said 'last 10 days this month' — need precise date"}
+  ],
+  "notes": [
+    "Call recorded at 23:06 (11:06 PM) — late evening discussion",
+    "Duration ~6 minutes; concise, decision-focused",
+    "Vinay leads commercial strategy; Srujan leads technical research",
+    "No discussion of RAG-RL or Medical Dataset workstreams — focused entirely on Vault Vision (OCR)",
+    "Srujan's college network unlikely to yield interns (4th year, placement prep)",
+    "Vinay's 'Surya' reference at 02:17 unclear — could be model, person, or dataset"
+  ]
+}

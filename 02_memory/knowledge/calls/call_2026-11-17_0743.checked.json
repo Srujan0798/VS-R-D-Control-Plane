@@ -1,0 +1,423 @@
+{
+  "call_id": "call_2026-11-17_0743",
+  "date": "2026-11-17",
+  "start_time": "07:43",
+  "duration_min": 18,
+  "participants": [
+    "Vinay",
+    "Srujan"
+  ],
+  "summary": "Vinay and Srujan reviewed the RAG-RL due-diligence work: whether the model should rank every page of the whole dataset, and how long that takes for 10,000 documents. Vinay asked for more Reliance data folders in the same shape, answers to the last three questions in the latest docs, and the docs link on the chat. They clarified that 'key' means the scanning/filing reference with three follow-ups, and that figures must be bound to period and citation instead of just finding pages. They agreed a deterministic folder-plus-checklist engine can answer from a fixed checklist, and that an independent model ranking should also be run to see how close it gets. Vinay shared a new 'new' folder with Reliance financial results, board meetings and company updates (around 300-500 documents). They agreed to share findings with Vinay's professor and explore an MIT collaboration, using small models (Qwen) because Kimi is too large. The call ended friendly; Srujan said he will raise doubts in the chat.",
+  "vinay_asks": [
+    {
+      "ask": "Say whether the current setup ranks the whole dataset page by page, and suggest using index/TOC rules so the model can rank the page number from the index",
+      "project": "RR",
+      "how_he_wants_it": "plain words plus a concrete suggestion",
+      "ts": "00:31",
+      "quote": "can we have some like the index rules from it and the model can rank"
+    },
+    {
+      "ask": "Give the processing time it takes to rank each page, e.g. for 10,000 documents",
+      "project": "RR",
+      "how_he_wants_it": "one concrete number",
+      "ts": "01:22",
+      "quote": "documents would be too high okay so what's the processing time it's taking to rank each"
+    },
+    {
+      "ask": "Send more Reliance data folders, same shape as what was sent before",
+      "project": "RR",
+      "how_he_wants_it": "folders in the shared drive, same shape",
+      "ts": "01:38",
+      "quote": "i need more folders from you so reliance data there are a lot big big folders also okay say"
+    },
+    {
+      "ask": "Answer the three questions in the latest docs",
+      "project": "RR",
+      "how_he_wants_it": "answers written against the questions",
+      "ts": "01:53",
+      "quote": "So three questions in the latest docs."
+    },
+    {
+      "ask": "Two more folders in the same shape from issues",
+      "project": "RR",
+      "how_he_wants_it": "same folder shape as before",
+      "ts": "02:00",
+      "quote": "Like two more folders in the same shape from issues."
+    },
+    {
+      "ask": "Read the last two questions in the doc and point them out",
+      "project": "RR",
+      "how_he_wants_it": "pointed out in the doc, he reads himself",
+      "ts": "02:33",
+      "quote": "can you read those last two questions can you just point out to them"
+    },
+    {
+      "ask": "Point to the last 3 questions in the doc and answer those",
+      "project": "RR",
+      "how_he_wants_it": "answer only those, nothing else",
+      "ts": "03:33",
+      "quote": "If you go to last, you can see the last 3 questions."
+    },
+    {
+      "ask": "Put the docs link on the chat (they were sent by mail, not chat)",
+      "project": "RR",
+      "how_he_wants_it": "link visible in chat",
+      "ts": "11:34",
+      "quote": "Yeah, I'll just put the link on the chat."
+    },
+    {
+      "ask": "Explain the threshold question whose rule sits in the question itself",
+      "project": "RR",
+      "how_he_wants_it": "plain explanation",
+      "ts": "13:40",
+      "quote": "what are the the threshold question whose rule sit in the question rather than for example"
+    },
+    {
+      "ask": "Confirm all the rules are in the checklist sheet he shared",
+      "project": "RR",
+      "how_he_wants_it": "confirmation, rules in the sheets",
+      "ts": "13:57",
+      "quote": "is cab we want the rule from you so they all the rules are in the checklist okay in which"
+    }
+  ],
+  "vinay_concerns": [
+    {
+      "concern": "Ranking the whole dataset page by page may be too slow ('timely' process)",
+      "ts": "00:17",
+      "quote": "But doesn't it be a very timely process?"
+    },
+    {
+      "concern": "10,000 documents would be too many; wants the processing-time number",
+      "ts": "01:14",
+      "quote": "say if we have 10,000 documents okay so how like how much time it would took now 10,000"
+    },
+    {
+      "concern": "Finding the page is not the main thing; mapping figures to their citations is",
+      "ts": "06:20",
+      "quote": "Like it's about knowing which here and figure all these figures belongs to which citation"
+    },
+    {
+      "concern": "The professor used the Kimi model, which is too large for their setup (needs SSD/GPU)",
+      "ts": "17:16",
+      "quote": "no man Kimi is so large"
+    }
+  ],
+  "srujan_commitments": [
+    {
+      "commitment": "Measure and report how much time ranking each page takes",
+      "due": null,
+      "ts": "01:31",
+      "quote": "okay i will see that how much it like but i need these from you like these folders"
+    },
+    {
+      "commitment": "Look at the three findings and the checklists Vinay asked about",
+      "due": null,
+      "ts": "07:30",
+      "quote": "color okay I will see those ones also see these checklists and for those three"
+    },
+    {
+      "commitment": "Mark the last three questions in the doc so Vinay can read them",
+      "due": null,
+      "ts": "07:43",
+      "quote": "questions okay I will mention those are here you can read them"
+    },
+    {
+      "commitment": "Map documents deterministically to checklist points and answer from that mapping only",
+      "due": null,
+      "ts": "15:06",
+      "quote": "just map those documents deterministically and provide answers from that only."
+    }
+  ],
+  "vinay_commitments": [
+    {
+      "commitment": "Share the additional folders right now",
+      "ts": "02:25",
+      "quote": "no i'll just share you right now i just checked it like the conversation"
+    },
+    {
+      "commitment": "Put the docs link on the chat",
+      "ts": "11:34",
+      "quote": "Yeah, I'll just put the link on the chat."
+    },
+    {
+      "commitment": "Share the checklist sheet now",
+      "ts": "06:57",
+      "quote": "that name names it like i am just sharing you a checklist right okay and also we can check"
+    },
+    {
+      "commitment": "Created a folder called 'new' with a new dataset in the shared drive",
+      "ts": "10:48",
+      "quote": "In that I have created a folder called new."
+    }
+  ],
+  "decisions": [
+    {
+      "decision": "For due diligence, map documents deterministically to the fixed checklist instead of scanning all documents with the model",
+      "by": "Vinay and Srujan",
+      "ts": "15:06",
+      "quote": "just map those documents deterministically and provide answers from that only."
+    },
+    {
+      "decision": "Also run the independent (non-deterministic) model ranking to see how close it comes to the deterministic result",
+      "by": "Vinay",
+      "ts": "15:36",
+      "quote": "Yeah, but I wanted to have like an independent point of view, like without having this deterministic"
+    },
+    {
+      "decision": "Share the findings with the professor and explore a collaboration / headline with MIT",
+      "by": "Vinay",
+      "ts": "16:01",
+      "quote": "share the findings to the professor and let's see if we can crack out some collaboration"
+    },
+    {
+      "decision": "Use small models (Qwen, heard as 'Quinn') for the professor sharing instead of Kimi",
+      "by": "unclear (Vinay/Srujan)",
+      "ts": "17:37",
+      "quote": "that we did with Quinn not Kimmy but we can share that with him."
+    }
+  ],
+  "disagreements_or_friction": [
+    {
+      "topic": "What the main deliverable is: page finding vs figure-to-citation mapping",
+      "vinay_position": "Finding the page is not the main thing; figures must be tied to citations and a timeline",
+      "srujan_position": "Current work ranks and finds pages across all documents",
+      "how_resolved": "Resolved toward Vinay's framing: figure-to-citation mapping and timeline treated as the priority",
+      "ts": "06:25",
+      "quote": "like these will be the most thing we should be finding no instead of pages"
+    },
+    {
+      "topic": "Deterministic tool vs independent model ranking",
+      "vinay_position": "Wants an independent point of view: how close we can come without the deterministic mapping",
+      "srujan_position": "Already building the deterministic folder-plus-checklist tool",
+      "how_resolved": "Agreed to do both and compare the two methods",
+      "ts": "15:42",
+      "quote": "thing, how close we can come and this method I think was good too."
+    }
+  ],
+  "relationship_signals": [
+    {
+      "signal": "praise",
+      "what_it_means_for_us": "Vinay is invested in Srujan's growth and offers to open doors (MIT, professor)",
+      "ts": "16:14",
+      "quote": "really good you sky is the limit and i can open up a lot big doors for you"
+    },
+    {
+      "signal": "trust",
+      "what_it_means_for_us": "Vinay shares all documents and data freely and appreciates receiving everything",
+      "ts": "09:17",
+      "quote": "you are sending everything okay forms. Oh, these are so good"
+    },
+    {
+      "signal": "role",
+      "what_it_means_for_us": "Vinay tracks Srujan's location and hours (Singapore); keep timezone in mind for scheduling",
+      "ts": "02:59",
+      "quote": "okay woke up in three morning three okay so i'm so shocked because i'm in singapore"
+    },
+    {
+      "signal": "expectation",
+      "what_it_means_for_us": "Chat is the agreed channel for doubts and follow-ups",
+      "ts": "17:47",
+      "quote": "Okay if I have any doubts I will mention in the chat."
+    }
+  ],
+  "how_vinay_wants_results": [
+    {
+      "preference": "More data is better: send everything, in the same folder shape",
+      "ts": "09:11",
+      "quote": "Like the more the documents, the more will be good for you, no?"
+    },
+    {
+      "preference": "Answers to specific pointed questions in the docs, not a full report",
+      "ts": "03:33",
+      "quote": "If you go to last, you can see the last 3 questions."
+    },
+    {
+      "preference": "Concrete numbers, e.g. processing time per page",
+      "ts": "01:22",
+      "quote": "so what's the processing time it's taking to rank each"
+    },
+    {
+      "preference": "Sample outputs as files he can open himself (CSV in downloads)",
+      "ts": "04:41",
+      "quote": "You are having the csv files, no?"
+    },
+    {
+      "preference": "Plain words; he reads the doc himself once questions are pointed out",
+      "ts": "02:33",
+      "quote": "can you just point out to them i'll just read and reward"
+    }
+  ],
+  "actionable_findings": [
+    {
+      "finding": "Ranking 10,000 docs page by page may be too slow; Vinay wants the per-page processing time",
+      "action": "Benchmark ranking latency per page and estimate the total for 10,000 documents; send the number in chat",
+      "owner": "RR",
+      "check": "A concrete processing-time figure sent to Vinay",
+      "ts": "01:22",
+      "quote": "so what's the processing time it's taking to rank each"
+    },
+    {
+      "finding": "Vinay wants more Reliance data in the same folder shape",
+      "action": "Ingest the new folders Vinay shares and run training/eval on them",
+      "owner": "RR",
+      "check": "New folders present in the shared drive and indexed",
+      "ts": "01:38",
+      "quote": "i need more folders from you so reliance data there are a lot big big folders also okay say"
+    },
+    {
+      "finding": "The three questions in the latest docs are the current ask",
+      "action": "Answer the last 3 questions in the doc and reply in chat",
+      "owner": "Srujan",
+      "check": "Each of the 3 questions has a written answer",
+      "ts": "03:33",
+      "quote": "If you go to last, you can see the last 3 questions."
+    },
+    {
+      "finding": "'Key' means the scanning/filing reference and it carries three follow-up questions",
+      "action": "Use the filing reference as the key and work through its three follow-ups",
+      "owner": "RR",
+      "check": "All three follow-ups from the key answered",
+      "ts": "13:04",
+      "quote": "Like keys like it's not actually key it's like the scanning filing thing."
+    },
+    {
+      "finding": "Checklist is fixed for due diligence; the engine takes a folder plus a checklist (~20 rows: figure, page, period, place, episode)",
+      "action": "Build/verify the deterministic engine: folder + checklist in, answers out, no full-document scan",
+      "owner": "RR",
+      "check": "Engine runs on a folder with the shared checklist and returns the rows",
+      "ts": "14:12",
+      "quote": "okay the engine not the description it runs on our machine takes a folder and a checklist"
+    },
+    {
+      "finding": "Figures must be bound to period and citation; checklist cross-checked against previous filings",
+      "action": "Add period binding and citation mapping for every figure; compare the checklist to previous filings",
+      "owner": "RR",
+      "check": "Every figure row has page, period and citation filled",
+      "ts": "06:39",
+      "quote": "and also about these checklists you're saying these binding the figures out to the period"
+    },
+    {
+      "finding": "New 'new' folder dataset: Reliance financial results, board meetings, company updates (~300-500 docs)",
+      "action": "Pull the 'new' folder dataset and add it to the corpus",
+      "owner": "RR",
+      "check": "Dataset counted and indexed",
+      "ts": "12:04",
+      "quote": "I'm seeing board meetings, financial results and company updates."
+    },
+    {
+      "finding": "Docs were sent by mail, not chat; the link must go on the chat",
+      "action": "Post the docs link in the chat so everything is in one place",
+      "owner": "Vinay",
+      "check": "Link present in the chat",
+      "ts": "11:30",
+      "quote": "So you have sent it directly in mail, you know?"
+    },
+    {
+      "finding": "Vinay wants an independent ranking result to compare against the deterministic mapping",
+      "action": "Run the current model ranking over the corpus and compare with the deterministic answers",
+      "owner": "RR",
+      "check": "Side-by-side comparison of both methods exists",
+      "ts": "15:42",
+      "quote": "thing, how close we can come and this method I think was good too."
+    },
+    {
+      "finding": "Findings are to be shared with the professor; MIT collaboration possible",
+      "action": "Prepare a short plain-words findings summary (with Qwen results) for the professor",
+      "owner": "Srujan",
+      "check": "Summary doc ready to send",
+      "ts": "16:01",
+      "quote": "share the findings to the professor and let's see if we can crack out some collaboration"
+    },
+    {
+      "finding": "Kimi is too large locally; professor may have a paid subscription or GPU cluster",
+      "action": "Do not plan on Kimi locally; use small models (Qwen) for the professor demo",
+      "owner": "Srujan",
+      "check": "Demo runs on a small model locally",
+      "ts": "17:16",
+      "quote": "no man Kimi is so large"
+    },
+    {
+      "finding": "Srujan works Singapore time, 3-4 hours earlier than Vinay",
+      "action": "State timezone on meeting times and do not expect instant replies across the offset",
+      "owner": "PF",
+      "check": "Times always stated with timezone",
+      "ts": "03:17",
+      "quote": "Essentially you are working in Singapore time zone only."
+    }
+  ],
+  "add_ons": [
+    {
+      "idea": "Build a timeline of figures across filings",
+      "why": "Vinay called having that timeline 'very important'; goes beyond page ranking to what he values most",
+      "ts": "06:31",
+      "quote": "yeah I think having that timeline of things is a very important"
+    },
+    {
+      "idea": "Use index/TOC rules to rank page numbers instead of reading every page",
+      "why": "Cuts processing time on large corpora, which was Vinay's main worry",
+      "ts": "00:31",
+      "quote": "can we have some like the index rules from it and the model can rank"
+    },
+    {
+      "idea": "Cross-check every checklist against the previous filing as a standard validation step",
+      "why": "Vinay suggested comparing with the previous filing; cheap correctness gate on top of the standard checklist",
+      "ts": "07:07",
+      "quote": "those with the previous filing no and say nothing these are like the standard checklist okay"
+    }
+  ],
+  "checks": [
+    {
+      "what_to_verify": "Actual processing time per page and for 10,000 documents",
+      "ts": "01:22",
+      "quote": "documents would be too high okay so what's the processing time it's taking to rank each"
+    },
+    {
+      "what_to_verify": "What 'key' refers to (scanning filing reference) and its three follow-ups",
+      "ts": "12:46",
+      "quote": "from the key there are three follow-ups for you to understand and these are the last three questions I need"
+    },
+    {
+      "what_to_verify": "Which checklist sheet holds the rules and what the threshold question is",
+      "ts": "14:04",
+      "quote": "checklist this one the checklist which i share to you now okay the sheets okay okay okay"
+    },
+    {
+      "what_to_verify": "Whether the professor used a paid subscription or a GPU cluster for Kimi",
+      "ts": "17:24",
+      "quote": "how he has used it I think he might use a paid subscription or he might have a cluster"
+    },
+    {
+      "what_to_verify": "That the docs link actually arrives on the chat (it was sent by mail)",
+      "ts": "11:34",
+      "quote": "Yeah, I'll just put the link on the chat."
+    }
+  ],
+  "open_questions": [
+    {
+      "question": "What exactly is the 'threshold question' whose rule sits in the question itself?",
+      "ts": "13:40",
+      "quote": "what are the the threshold question whose rule sit in the question rather than for example"
+    },
+    {
+      "question": "Who is 'the professor' and what has he built that we should look at?",
+      "ts": "15:50",
+      "quote": "Let's see what my professor has built. Let's"
+    },
+    {
+      "question": "Should deterministic mapping or independent ranking be the primary reported method?",
+      "ts": "15:42",
+      "quote": "thing, how close we can come and this method I think was good too."
+    },
+    {
+      "question": "How many documents are in the new Reliance set, around 300 or around 500?",
+      "ts": "12:15",
+      "quote": "There are around like 300 documents."
+    },
+    {
+      "question": "Who said 'we did with Qwen' in the professor/Kimi exchange; speaker attribution is unclear",
+      "ts": "17:37",
+      "quote": "that we did with Quinn not Kimmy but we can share that with him."
+    }
+  ],
+  "notes": "Recognition errors: 'Sujan' = Srujan (00:02); 'timely' likely 'time-consuming' (00:17); 'dogs'/'dog key' likely 'docs'/'key' (04:00, 04:15); 'Quinn' = Qwen and 'Kimmy' = Kimi (17:37); 'cab' = 'can' (13:57); 'reward' likely 'read' (02:33); 'Rule-man is sorted' unclear (13:27); line 14:55 is garbled. Speaker attribution is unclear in places (e.g. 15:50, 16:01, 17:37) and mixed within some lines."
+}

@@ -622,3 +622,17 @@ cited-but-missing []
 objects 215
 sections ['## 4 Nov — OCR deck review', '## 11 Nov — model licence, hiring, report', '## 13 Nov — GPU box, labeling SOP, Singapore, RAG+RL paper', '## Unresolved', "## Vinay's way of working"]
 [0m
+[0m← [0mWrite raw/K4_digest.md
+Wrote file successfully.
+[0m
+[0m$ [0mpython3 - <<'PY'
+import re,json
+t=open('raw/K4_digest.md',encoding='utf-8').read()
+print('digest words',len(t.split()))
+ids={json.loads(l)['id'] for l in open('raw/K4.jsonl',encoding='utf-8') if l.strip()}
+cited=set(re.findall(r'K4-\d{3}',t))
+print('cited-but-missing',sorted(cited-ids))
+PY
+digest words 613
+cited-but-missing []
+[0m

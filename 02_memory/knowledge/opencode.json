@@ -22,9 +22,14 @@
       "mkdir calls": "allow",
       "mkdir -p raw": "allow",
       "mkdir -p calls": "allow",
-      "python3 validate_json.py *": "allow",
       "*..*": "deny",
-      "* /*": "deny"
+      "* /*": "deny",
+      "python3 -I validate_json.py *": "allow"
+    },
+    "edit": {
+      "*": "deny",
+      "raw/*": "allow",
+      "calls/*": "allow"
     }
   }
 }

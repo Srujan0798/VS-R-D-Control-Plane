@@ -5,6 +5,6 @@ echo "$(date '+%F %T') RESUME after provider caps" >> logs/LANES.txt
 G=zai-coding-plan/glm-5.4; X=minimax-coding-plan/MiniMax-M3.1-Flash
 ./lane.sh "$G,$X" K3 K6 &
 /bin/sleep 5
-./lane_c.sh "$G,$X" Vinay_Gahlot_07976828201__20261113161500 Vinay_Gahlot_07976828201__20261129153435 Vinay_Gahlot_00917976828201__20261128230507 Vinay_Gahlot_00917976828201__20261104220816 Vinay_Gahlot_00917976828201__20261104210731 &
-./lane_c.sh "$X,$G" Vinay_Gahlot_07976828201__20261114184726 17-11-2026_07.43 17-11-2026_07.26 Vinay_Gahlot_07976828201__20261111230655 &
+./lane_c.sh "$G,$X" call_2026-11-13_1615 call_2026-11-29_1534 call_2026-11-28_2305 call_2026-11-04_2208 call_2026-11-04_2107 &
+./lane_c.sh "$X,$G" call_2026-11-14_1847 call_2026-11-17_0743 call_2026-11-17_0726 call_2026-11-11_2306 &
 wait

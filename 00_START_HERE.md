@@ -1,6 +1,6 @@
 # VS-RDCP: start here (state as of 2026-12-03)
 
-**Read order:** this file → `CLAUDE.md` → `08_prompts/FINAL_VS_RDCP_HANDOFF.md` → `01_portfolio/VINAY_LEDGER.md` → `01_portfolio/relationship_context.md`.
+**Read order:** this file → `00_governance/STANDING_ORDERS.md` (all of Srujan's orders, limits, status; READ FIRST) → `CLAUDE.md` → `08_prompts/FINAL_VS_RDCP_HANDOFF.md` → `01_portfolio/VINAY_LEDGER.md` → `01_portfolio/relationship_context.md`.
 
 | What | Where |
 |---|---|

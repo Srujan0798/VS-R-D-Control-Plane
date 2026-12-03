@@ -1,15 +1,5 @@
 [0m
-> build · MiniMax-M3.1-Flash
+> build · glm-5.4
 [0m
-I'll start by reading the protocol document and my input file.
 [0m→ [0mRead PROTOCOL_EXTRACTION.md
 [0m→ [0mRead inputs/wa_K1.txt
-[91m[1mError: [0mFailed query: insert into "part" ("id", "message_id", "session_id", "time_created", "time_updated", "data") values (?, ?, ?, ?, ?, ?) on conflict ("part"."id") do update set "time_updated" = ?, "data" = ?
-params: prt_23ae50e5e001ALeVKeocDRgFbs,msg_23ae3b749001bR92701whWA6qP,ses_dc51c8162ffe8QkGv35ZJWsz6d,1796284419680,1796284419687,{"snapshot":"bee5de4451adbb0f6747d52d4e51b320de1fd50d","type":"step-start"},1796284419687,{"snapshot":"bee5de4451adbb0f6747d52d4e51b320de1fd50d","type":"step-start"}
-[91m[1mError: [0m{
-  "name": "UnknownError",
-  "data": {
-    "message": "Unexpected server error. Check server logs for details.",
-    "ref": "err_8b823105"
-  }
-}

@@ -14,3 +14,21 @@ drwxr-xr-x@ 10 srujansai  staff     320 Dec  3 13:12 ..
 -rw-r--r--@  1 srujansai  staff       1 Dec  3 13:12 QUOTE_CHECK.txt
 [0m
 [0m→ [0mRead inputs/wa_K1.txt
+Protocol read. Before extracting, I'll check the folder layout and the conventions another worker already used for `source`/`locator` so my objects merge cleanly.
+[0m
+[0m$ [0mls -la inputs/ && head -c 700 raw/K8.jsonl
+total 544
+drwxr-xr-x@ 11 srujansai  staff    352 Dec  3 11:09 .
+drwxr-xr-x@ 10 srujansai  staff    320 Dec  3 13:12 ..
+-rw-r--r--@  1 srujansai  staff     54 Dec  3 11:09 README.txt
+drwxr-xr-x@ 16 srujansai  staff    512 Dec  3 11:08 docs
+-rw-r--r--@  1 srujansai  staff   1638 Dec  3 11:08 pasted_chat_redacted.txt
+drwxr-xr-x@ 14 srujansai  staff    448 Dec  3 11:08 transcripts
+-rw-r--r--@  1 srujansai  staff  29749 Dec  3 11:09 wa_K1.txt
+-rw-r--r--@  1 srujansai  staff  26289 Dec  3 11:09 wa_K2.txt
+-rw-r--r--@  1 srujansai  staff  31739 Dec  3 11:09 wa_K3.txt
+-rw-r--r--@  1 srujansai  staff  89122 Dec  3 11:09 wa_numbered.txt
+-rw-r--r--@  1 srujansai  staff  83762 Dec  3 11:08 whatsapp_chat_redacted.txt
+{"id": "K8-001", "type": "fact", "date": "2026-09-30", "speaker": "Srujan", "project": "VV", "text": "As of 30 Sep 2026 the team had measured the Indic OCR problem honestly but had built nothing that beats competitors; research wave 1 was done, no model trained, no public benchmark score.", "quote": "We have measured the problem honestly; we have not yet built anything that beats", "source": "AksharDrishti — Plan v2 vs the current PPT plan.pdf.txt", "locator": "para 14 (Where we stand today)", "status": "superseded", "supersedes": "", "confidence": "high"}
+{"id": "K8-002", "type": "fact", "date": "2026-09-30", "speaker": "Srujan", "project": "VV", "text": "On the benchmark the market quote
+[0m

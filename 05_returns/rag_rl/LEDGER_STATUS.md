@@ -18,3 +18,10 @@ Set by VS-RAGRL-LEAD, session ragrl-21, 2026-12-03. Paths are relative to /Users
 | RR-L12 | The reports Vinay received; "summary please" | DONE (draft) | `05_returns/rag_rl/UPDATE_FOR_VINAY_2026-12-03.md`, 6 lines, for Srujan to read and send |
 
 Update 2026-12-03 08:20: E10b DONE (engine v9 verified and frozen; Maruti and Asian Paints 2 of 3, 0 wrong, as development results); B1b DONE (verified by re-run); W1 DONE (three drafts: `reports/mental-model-2026-12-03.md`, `reports/findings-for-professor-DRAFT-2026-12-03.md`, `reports/PROPOSAL.app-interface-2026-12-03.md`); R4 DONE (both LinkedIn posts read, `research_notes/linkedin-posts-2026-12-03.md`). P3a (the 12-company download) waits for Srujan's direct yes.
+
+Update 2026-12-03 13:20 (VS-RAGRL-LEAD, ragrl-21, after the usage-limit pause):
+- RR-L05: T4 DONE, verified by Level 0 re-run (`experiment/RESULTS.toc-first.2026-12-03.md`). Only 3 of 230 Reliance filings and 0 of 292 TCS filings carry a table of contents (MEASURED). The TOC-first arm equals flat BM25: 0.2857 on Reliance and 0.3571 on TCS for evidence recall@20. The folder-and-date pick scores 0.5000 and 0.5476. A STAIR-style method would need a built index, as STAIR itself assumes. T3 (multi-room timing) is still NOT-STARTED.
+- RR-L10: D7 DONE, verified by re-run (`experiment/DESIGN.acl-leak.2026-12-03.md`). The registered verdict was LEAK NOT DEMONSTRATED: 2 of 3 conditions fired, and A's training took B's rank-1 slot on 15 of 15 questions. This is our linear ranker, not ARI itself.
+- RR-L11: D7 DONE (`experiment/AUDIT.certify-figures.2026-12-03.md`). 36 of 64 bound figures carry all five parts; 0 of 10 arithmetic proofs name a year or a scope; 8 gaps are named as proposals.
+- RR-L01: F1b2's worker session was lost in the pause. The bm25 stage was done; the a3 stage had crashed in torch checkpointing, and the runner was left uncompilable. Continuing as F1b3: the pre-registration stays unchanged, and the fix is disclosed in an AMEND note.
+- RR-003: the Hack7 core 0.1.0 is installed and sealed by Level 0 (seal OK, 49 files, TREE equals the pin; 20 of 20 core tests PASS). Adapter worker A3 is RUNNING.

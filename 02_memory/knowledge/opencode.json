@@ -1,0 +1,20 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "permission": {
+    "webfetch": "deny",
+    "websearch": "deny",
+    "external_directory": "deny",
+    "bash": {
+      "*": "deny",
+      "cat *": "allow",
+      "wc *": "allow",
+      "ls *": "allow",
+      "head *": "allow",
+      "tail *": "allow",
+      "grep *": "allow",
+      "mkdir raw*": "allow",
+      "mkdir calls*": "allow",
+      "python3 -c *": "allow"
+    }
+  }
+}

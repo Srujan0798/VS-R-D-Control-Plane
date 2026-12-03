@@ -6,15 +6,25 @@
     "external_directory": "deny",
     "bash": {
       "*": "deny",
-      "cat *": "allow",
+      "cat inputs/*": "allow",
+      "cat PROTOCOL_*": "allow",
+      "cat raw/*": "allow",
+      "cat calls/*": "allow",
+      "cat >> raw/*": "allow",
+      "cat >> calls/*": "allow",
+      "cat > calls/*": "allow",
       "wc *": "allow",
       "ls *": "allow",
-      "head *": "allow",
-      "tail *": "allow",
-      "grep *": "allow",
-      "mkdir raw*": "allow",
-      "mkdir calls*": "allow",
-      "python3 -c *": "allow"
+      "head inputs/*": "allow",
+      "tail inputs/*": "allow",
+      "grep * inputs/*": "allow",
+      "mkdir raw": "allow",
+      "mkdir calls": "allow",
+      "mkdir -p raw": "allow",
+      "mkdir -p calls": "allow",
+      "python3 validate_json.py *": "allow",
+      "*..*": "deny",
+      "* /*": "deny"
     }
   }
 }

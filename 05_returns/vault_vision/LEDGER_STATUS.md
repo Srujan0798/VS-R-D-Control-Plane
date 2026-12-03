@@ -173,3 +173,54 @@ Score evidence:
 7. `program/BLOCKS.md:507` demands `harness/pre_lv5/tokenizer/TOKENS_TO_ADD.txt`; it does not exist.
 8. `harness/kb/decisions.csv` is a harness-agent decision log (193 rows about agent recipes). It has no decision rows for the OCR questions in VV-L04/L05/L06; the OCR decisions live in `docs/canon/04_DECISIONS.md` (JEV/Laya only) and `PLAN_V2` (layout, base, akshara mask).
 9. VV-L07 asks for Hindi + English; Plan v2 treats akshara work as an output flag with "no source shows an OCR gain". Nothing contradicts, but the experiment Vinay asked for is not in Plan v2's block list (searched `program/BLOCKS.md`: only a tokens list and a labelling guide mention aksharas).
+
+## Addendum 2026-12-03: rows VV-L21 to VV-L26 (read-only, from South's disk)
+
+Source: `01_portfolio/VINAY_LEDGER.md` lines 63-68. Same rule as above: a status needs a real path, or it is GAP. Summary: IN-PROGRESS (4): L21, L22, L25, L26. DONE (1): L24 (figure verified, but see conflict 1). GAP (1): L23 (the gate numbers). The training gate itself is a standing rule (no training without the owner).
+
+### VV-L21 (29 Sep): Srujan's researched methods (GRPO/RLVR, region-aware data, single-VLM, merging, mmBERT/Laya, 5M synthetic + LoRA). IN-PROGRESS (carded and planned; none built or scored)
+- `docs/canon/11_M2.md:24` and `:79`: the methods are listed as M2 stages (task-arithmetic merging + temperature calibration is item 4 / Stage 4); `docs/canon/12_M3.md:98` repeats the merging line.
+- `harness/pre_lv5/research/R2_RECIPE.md` section 4 (from line ~48): olmOCR-2 and LightOnOCR-2 RL recipes, with what transfers to Indic OCR.
+- `docs/canon/21_EXPERIMENTS.md` E-07 (SFT+GRPO on synthetic renders): result line says PAUSED on disk (free disk below the 20 GB floor), verdict "not run to completion". E-13 (GRPO on Qwen3.5-0.8B): "parent, not run".
+- dots.ocr single-VLM: dropped. `harness/pre_lv5/licences/dots/GATE0.md` line 10: licence section 3.3(c) forbids document scanning; line 21: the 13 Nov Vaultstack run failed on all 334 pages.
+- Laya/JEV as classifier: `docs/canon/04_DECISIONS.md` rules both out (see surprise 5 in the section above).
+- Missing: no trained or merged checkpoint from these methods. The learnability pilot `harness/pre_lv5/program/out/P3_5_PILOT.md` is written, not run.
+
+### VV-L22 (6 Oct): beat Sarvam by changing the game (agentic verifier, test-time compute, degraded-document moat). IN-PROGRESS (plan on disk; only the degraded-render experiment was run, and it was negative)
+- `docs/knowledge/06_PRODUCT/W5_BEAT_SARVAM_PLAN.md`: "Concrete Plan to Beat Sarvam Vision 2.1's 87.39 word-acc" (lines 5-9). I did not read it for the verifier or 8-candidate wording; grep for "agentic verifier" / "8 cand" found nothing in it.
+- `docs/canon/23_PRODUCT.md:11`: the OldScan cell (degraded scans) is named as the moat; `docs/canon/30_RESEARCH.md:164` lists domain data (courts, land, archives) as a durable moat.
+- `docs/canon/20_SCORES.md:493-506` (20-12.8, M2-BLADDER): training on degraded renders was NOT better than clean renders (D-ladder 85.48 vs the build at 86.1952); recorded as a negative result.
+- Missing: no agentic-verifier or 8-candidate + verifier code or score found in `docs/canon`. No 20M synthetic degraded set exists (not searched on disk outside docs/canon, level2/ and harness/pre_lv5).
+- `harness/pre_lv5/PLAN_V2_2026-11-13.md:143`: no claim to beat Sarvam until the same rule is applied to our own exam.
+
+### VV-L23 (1 Oct): training gate (IIIT Bengali val >= 92%, independent writers >= 85%, GPU capped 6 h; profile 1,000 of 2 lakh; 300-page test). GAP for the gate numbers; the owner-gate itself is DONE as a rule
+- `BOSS_CONCERNS.md:64` (K-16): "IIIT-val 92% stays withdrawn". `BOSS_CONCERNS.md:104` (S-19): "Do not send the old note that requires IIIT-val 92%". So the 92% number is withdrawn, not in force.
+- `BOSS_CONCERNS.md:110` (S-25): "No training without a signature." `AGENTS.md` COMMAND block: no training, no GPU job, no download, no Sarvam call without a boss paste or an ACTIVE block; `harness/pre_lv5/program/state/OCR_PAUSED` is in place.
+- I found no file holding the 85% independent-writer figure, the 6 h GPU cap or the "1,000 of 2 lakh" profile as a live rule (grep of AGENTS.md, BOSS_CONCERNS.md, `docs/canon/03_LAW.md`, `04_DECISIONS.md`).
+- Missing: a current, owner-signed gate with numbers. Training HAS run since (K-16: Mac runs 1-6, a GPU PARSeq run at exact 0.8284, not promoted).
+
+### VV-L24 (14 Oct): best system 76.10% exact on the 5,344 Bengali words vs Bodhan 62.84%. DONE as a measurement (number verified), with a caveat on "best"
+- `docs/campaign/gold/m2_picker_r1_run3_5344.json`: n=5344, n_exact=4067, wrr=0.761; 4067/5344 = 0.76104 (I recomputed). Its note: "Pure row recount, no model run ... Beats ... Bodhan 0.6284. Lexicon-assisted: disclose T on entry." Field `is_sarvam_comparison` is False; `is_word_crop_5344` is True.
+- `docs/canon/20_SCORES.md:190`: same row, tagged MEASURED, "the '76 %' shown to Vinay on 14 Oct".
+- Earlier 0.7378: marked oracle-inflated. `docs/canon/20_SCORES.md:188` ("MEASURED, but inflated: the picker peeked at answers") and `docs/canon/24_OPS.md:657` ("VOID - NEVER QUOTE"; flip branches conditioned on `b_pred == gt`). Its file is `docs/campaign/gold/m2_picker_r1_5344.json` (kept, not overwritten: `docs/canon/06_TIMELINE.md:57`).
+- Caveat: 76.10% is no longer the best. `docs/canon/20_SCORES.md:191` and `docs/canon/24_OPS.md:143` list Run 4 0.7659, Run 5 0.7683 (LIVE BAR; seen 0.8037 / unseen 0.6540), and mark Run 3 0.7610 SUPERSEDED. I did not open the run4-run7 JSON files; those figures are from the canon text.
+
+### VV-L25 (28 Oct): annotation story for the jury. IN-PROGRESS (tiers and SOP exist; the adjudication numbers and the 274-of-400 figure are not confirmed)
+- Three label tiers never pooled: `docs/canon/22_DATA.md:170` (C06-004) and `:656`: `official_pair_txt` 300 human gold (bn/hi/sa), `official_pdf_layer` 825, `sarvam_bench` fill 158. Matches the ledger.
+- `harness/pre_lv5/call_2026-11-13/details/drafts/LABELING_SOP.md`, `LABELING_SAMPLES.zip`, `LABELING_SAMPLES/`, `LABELING_RECORDING/`: the samples and SOP the jury or Vinay's team would get. `harness/pre_lv5/data/LABELLING_GUIDE.md` is the conventions guide.
+- "274 of 400 dropped": the nearest text is `docs/campaign/protocols/background/proto-104-project-first-critical-path.md:183` ("South 274/400 pages without CER (219 thin GT, 55 mojibake)", seen via `docs/canon/_build/PLAN/proposals.csv`). It is a count of pages without a CER, not clearly "dropped".
+- GAP inside the row: I found no file with the 98% character-agreement rule, the 491 annotator-hours, or Shoonya; no search hit in the files above (not exhaustively searched elsewhere). The 13k-per-language synthetic figure was not checked.
+
+### VV-L26 (13 Nov): broken PDF text layers in Urdu, Punjabi, Odia, Malayalam. IN-PROGRESS (checker built and run on smoke pages; not yet applied to the exam)
+- `harness/pre_lv5/PLAN_V2_2026-11-13.md:43`: "Broken PDF text ... Urdu, Kashmiri, Sindhi, Punjabi, Odia and Malayalam ... VERIFIED on our pages"; the P2.4 checker is the "missing validator". Plan v2 lists six languages, the ledger four: Kashmiri and Sindhi are extra.
+- `harness/pre_lv5/data/GT_CORRUPTION.csv` (3,540 rows, one verdict per page): CORRUPT counts I recounted: Urdu 20, Punjabi 46 (plus 2 OTHER_LANGUAGE), Odia 20, Malayalam 6, Kashmiri 20, Sindhi 26. Spec: `harness/pre_lv5/program/out/P2_4_GT_CORRUPTION.md`; block `harness/pre_lv5/program/BLOCKS.md:255`.
+- `harness/pre_lv5/data/EXAM_PROPOSAL_CLEAN.csv` is the clean-reference exam proposal (not frozen by the owner). dots.ocr dropped: see L21.
+- Missing: owner freeze of the clean exam; a rerun of the 334-page bake-off scores against clean rows only (`harness/pre_lv5/smoke/BAKEOFF.md` is the verdict of record on all pages).
+
+### Conflicts and surprises (reported, not resolved)
+1. VV-L24 calls 76.10% the "best system", but `docs/canon/20_SCORES.md:191` and `24_OPS.md:143` mark Run 3 0.7610 SUPERSEDED by Run 5 0.7683 (live bar). It is also lexicon-assisted per the JSON note. Quote it as "the figure shown to Vinay on 14 Oct", not as current best.
+2. `docs/canon/24_OPS.md:143` also lists "3-way smart 0.8739 (LIVE post-hoc)". Post-hoc, so not a pre-registered number. Not opened further.
+3. The Sarvam 87.39 target in `W5_BEAT_SARVAM_PLAN.md` is on `sarvamai/indic-ocr-bench` (6,909 packs); the 76.10% is on 5,344 Bengali word crops (`is_sarvam_comparison: False`). Same-split comparison does not exist (BOSS_CONCERNS K-08). VV-L22's "beat Sarvam" has no common yardstick yet.
+4. VV-L23's gate (92%) was withdrawn on the boss side, yet the ledger row still shows it with no answer from Vinay.
+5. VV-L26 says four languages; Plan v2 says six. The 13 Nov date matches Plan v2 and the dots.ocr GATE0 run.
+6. OCR remains paused (`harness/pre_lv5/program/state/OCR_PAUSED`), so any "next step" below that needs a run waits for the owner.

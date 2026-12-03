@@ -1,0 +1,54 @@
+{
+  "event_id": "2026-12-03-whatsapp-phone-001",
+  "source": {
+    "filename": "WhatsApp Chat with Vinay Gahlot_phone_2026-12-03.zip",
+    "sha256": "367c5d6cddebd8b01f180ccf184a386ebc0996c753b30a2a587ac1386671ca02",
+    "format": "Phone WhatsApp export with chat and 11 attachments",
+    "immutable_copy": "/Users/srujansai/Desktop/VS R&D CP/_originals_received_2026-12-03/WhatsApp Chat with Vinay Gahlot_phone_2026-12-03.zip",
+    "chat_sha256": "88295c21c0be018c3a73230a882eb8f1ea3da6f93390a982a2dca375eb899ac3",
+    "index": "02_memory/sources/whatsapp/phone_2026-12-03_index.json"
+  },
+  "recording_date": "2026-12-03T13:47:00+05:30",
+  "speakers": ["Vinay Gahlot", "Srujan"],
+  "items": [
+    {
+      "type": "REQUEST",
+      "statement": "Vinay asked for experiment results; Srujan asked him to specify which result and priority so it can be completed earlier. No reply is present in this export.",
+      "speaker": "Vinay Gahlot",
+      "confidence": "high",
+      "evidence": {"source": "whatsapp/_chat_phone_2026-12-03.txt", "pointer": "lines 1104-1120", "short_quote": "Any experiment results?"},
+      "projects": ["portfolio", "rag_rl", "medical_dataset", "vault_vision"],
+      "deadline": null,
+      "requires_user_approval": false
+    },
+    {
+      "type": "STATUS",
+      "statement": "Srujan told Vinay that all three projects are running with parallel agents and a control plane made on 2 Dec to manage them from one place; Vinay responded 'Good'.",
+      "speaker": "Srujan",
+      "confidence": "high",
+      "evidence": {"source": "whatsapp/_chat_phone_2026-12-03.txt", "pointer": "lines 1110-1116", "short_quote": "Which I can manage all... 3 projects from one place"},
+      "projects": ["portfolio"],
+      "deadline": null,
+      "requires_user_approval": false
+    },
+    {
+      "type": "RESOURCE",
+      "statement": "The phone export supplied 11 attachments. Four matched existing project files exactly; five new RAG-RL files were delivered to RAGRL/_inbox_from_L1; two personal/portfolio images remain only in the original archive.",
+      "speaker": "Srujan",
+      "confidence": "high",
+      "evidence": {"source": "whatsapp/phone_2026-12-03_index.json", "pointer": "new_rag_rl_attachments, duplicates_not_extracted, portfolio_only_in_archive"},
+      "projects": ["rag_rl", "vault_vision", "portfolio"],
+      "deadline": null,
+      "requires_user_approval": false
+    }
+  ],
+  "routing": {
+    "rag_rl": "DISPATCH attachments and experiment-results request",
+    "medical_dataset": "NO_CHANGE packet; included in existing evening results update",
+    "vault_vision": "NO_CHANGE packet; included in existing evening results update",
+    "portfolio": "Record new exchange; no automated reply to Vinay"
+  },
+  "unresolved_questions": [
+    "Which experiment result does Vinay want first? Srujan's clarifying question has no answer in this export."
+  ]
+}

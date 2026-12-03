@@ -50,8 +50,8 @@ Goal: once this is done, no one needs to go back to the original chat, calls or 
    - `raw/<WORKER>_digest.md`: under 600 words. For each date or document: the 3–6 most important points, with the ids. End with `## Unresolved` and `## Vinay's way of working`, the behaviours you observed, each with an id.
 8. When you finish, print `DONE <WORKER> objects=<n>`.
 
-## Merge step (worker K9, after K1–K8)
-Read every `raw/*.jsonl`. Drop objects whose quote is not found verbatim in their source; the list of drops is in `raw/QUOTE_CHECK.txt`. Then write:
+## Merge step (worker K9, after K1–K8 and any supplemental slices such as K10)
+Read every `raw/*.jsonl`. Drop objects whose quote is not found verbatim in their source; the list of drops is in `raw/QUOTE_CHECK.txt`. Drop any object containing a phone number, credential, OTP, authenticator code, bank number or account number in any field, even when its quote passes. Then write:
 - `DECISIONS.md`: active decisions by project, newest first. Each carries its id, date, who and source. A superseded decision is shown struck through, with the decision that replaced it.
 - `COMMITMENTS.md`: who promised what to whom, the date, and the status. Both directions: what Srujan owes and what Vinay owes.
 - `REQUESTS_AND_CONCERNS.md`: every Vinay ask or concern, by project, with its status and the work it maps to.

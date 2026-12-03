@@ -15,9 +15,9 @@
 | Hack7 spec and gate | `09_hack7_adaptation/` |
 
 **Current phase:**
-- South is building the Hack7 core (VV-003) plus the OCR backlog (VV-005).
-- RAG-RL (RR-005) and Medical (MD-005) are running their ledger backlogs.
-- When South's gate is verified by L1, RR-003 and MD-003 (core adoption) are sent.
+- South's Hack7 gate is verified; RAG-RL and Medical have adopted the pinned core. All three projects are running their ledger backlogs.
+- Protocol K is finishing K3/K6, then supplemental K10 and the K9 merged memory. Protocol C is extracting nine calls, then running the checked C9 synthesis.
+- The phone WhatsApp export with media is ingested; five new RAG-RL attachments are in `RAGRL/_inbox_from_L1/`, with RR-006 pending live-session notification.
 
 **Standing rules:**
 - Plain short updates in Srujan's words, read before sending; no agent messages Vinay.

@@ -11,8 +11,13 @@ for f in sys.argv[1:]:
     for i,l in enumerate(open(f,encoding='utf-8')):
         try: o=json.loads(l)
         except Exception: drops.append(f'{f}:{i+1} BADJSON'); bad+=1; continue
-        q=norm(o.get('quote','')); 
-        if len(q)>=15 and q in text_of(o.get('source','')): ok+=1
-        else: bad+=1; drops.append(f"{o.get('id')} | {o.get('source','')[:40]} | {o.get('quote','')[:60]}")
+        q=norm(o.get('quote',''))
+        serial=json.dumps(o,ensure_ascii=False)
+        phone=re.search(r'(?:\+91[\s-]*|0)?[6-9]\d{4}[\s-]+\d{5}',serial)
+        if len(q)>=15 and q in text_of(o.get('source','')) and not phone: ok+=1
+        else:
+            bad+=1
+            reason='PHONE' if phone else 'QUOTE'
+            drops.append(f"{o.get('id')} | {reason} | {o.get('source','')[:40]} | {o.get('quote','')[:60]}")
 print(f'quote OK {ok} / {ok+bad}')
 open('raw/QUOTE_CHECK.txt','a').write('\n'.join(drops)+'\n')

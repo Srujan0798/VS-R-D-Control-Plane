@@ -1,0 +1,39 @@
+{
+  "packet_id": "RR-2026-12-03-006",
+  "source_event_id": "2026-12-03-whatsapp-phone-001",
+  "created_at": "2026-12-03T16:12:09+05:30",
+  "target_project": "rag_rl",
+  "classification": "SOURCE_INGESTION_AND_STATUS_REQUEST",
+  "priority": "UNRANKED",
+  "summary": "Process five newly supplied RAG-RL attachments and include verified experiment results in the existing draft update for Srujan; do not guess which experiment Vinay prioritises.",
+  "source_evidence": [
+    "Phone chat lines 1104-1120: Vinay asks 'Any experiment results?'; Srujan asks which result and priority, with no answer in the export.",
+    "/Users/srujansai/Desktop/RAGRL/_inbox_from_L1/L1_NOTE.md",
+    "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/sources/whatsapp/phone_2026-12-03_index.json"
+  ],
+  "instructions": [
+    "Read the five new files in _inbox_from_L1 and classify their contents with exact source locators.",
+    "Extract actionable findings and map them to existing ledger/backlog rows; do not duplicate completed work.",
+    "Update LEDGER_STATUS.md for RR-L13 and RR-L14.",
+    "Update the existing draft for Srujan with verified experiment outcomes only. Do not message Vinay and do not claim a priority Vinay did not state.",
+    "Return aggregate findings, file hashes, and backlog mappings to L1."
+  ],
+  "acceptance_criteria": [
+    "All five new attachments are read and classified with source locators.",
+    "Every resulting task maps to an existing or new ledger row without duplicates.",
+    "The results update distinguishes measured outcomes from running or blocked work.",
+    "No content is sent to Vinay by an agent."
+  ],
+  "deadline": null,
+  "dependencies": [
+    "Existing RR-2026-12-03-005 backlog and evening Vinay draft"
+  ],
+  "excluded_scope": [
+    "No new experiment solely because an attachment mentions one; follow existing approval gates.",
+    "No git push, no rm, no external communication.",
+    "No South/OCR content or paths copied into RAG-RL project notes."
+  ],
+  "confidence": "high",
+  "approval_required": false,
+  "delivery_status": "pending_live_session_notification_unavailable_in_current_L1_toolset"
+}

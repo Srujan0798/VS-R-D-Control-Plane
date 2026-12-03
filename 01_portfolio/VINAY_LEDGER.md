@@ -1,6 +1,6 @@
-# Vinay ledger: every ask, concern, suggestion and resource (chat 8 Sep to 1 Dec, 9 calls)
+# Vinay ledger: every ask, concern, suggestion and resource (chat 8 Sep to 3 Dec, 9 calls)
 
-Sources: `02_memory/sources/whatsapp/_chat.txt` ("L" = line), the pasted 1 Dec chat, and `02_memory/sources/transcripts/local_whisper/*.txt` (call date + timecode). Links: `02_memory/LINKS_REGISTER.csv`.
+Sources: `02_memory/sources/whatsapp/_chat.txt` ("L" = line), `02_memory/sources/whatsapp/_chat_phone_2026-12-03.txt` ("phone L" = line), the pasted 1 Dec chat, and `02_memory/sources/transcripts/local_whisper/*.txt` (call date + timecode). Links: `02_memory/LINKS_REGISTER.csv`.
 Status is set by the owning project from its disk (DONE+path / IN-PROGRESS / NOT-STARTED / GAP) in its return. L1 maintains this file.
 
 ## Vault Vision (South)
@@ -71,3 +71,6 @@ Status is set by the owning project from its disk (DONE+path / IN-PROGRESS / NOT
 | RR-L12 | 16-18 Nov | The reports sent: checklist update, summary, short note, detailed report, professor findings note | "Man.. summary please" | L944-986 |
 | PF-L07 | 29 Oct | Vinay: experienced team doing enterprise air-gapped pilots; YC categories 10 and 11 relevant | - | L663-670 |
 | PF-L08 | 6 Oct | "Use open code to plan these experiments"; OpenCode free models; Srujan leads ("You can take the lead") | - | L276-287 |
+| RR-L13 | 3 Dec | Vinay asks "Any experiment results?"; Srujan asks which result and priority. No answer is present in the export. | awaiting clarification; verified results go in Srujan's evening draft | phone L1104-1120 |
+| RR-L14 | 13 Nov-18 Nov | Phone export supplies five new RAG-RL attachments: 13 Nov PDF, 14 Nov access-control images/DOCX, and 18 Nov short note | files routed to `RAGRL/_inbox_from_L1/`; classification pending | phone L901, L956, L964, L968, L1028; `phone_2026-12-03_index.json` |
+| PF-L09 | 3 Dec | Srujan reports all three projects running with parallel agents and the new control plane; Vinay responds "Good" | recorded; no automated reply | phone L1110-1116 |

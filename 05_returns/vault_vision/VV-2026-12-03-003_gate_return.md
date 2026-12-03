@@ -1,3 +1,13 @@
+# ADDENDUM 3 Dec 13:30 IST — gate now 16/16 on core 0.1.1
+- G05 now passes: `check_a1a7.py` accepts the restored copy in the control plane (`02_memory/sources/rwx_a1a7/`) as an alternate location; the recorded sha256 values are unchanged (7 of 7 match). Re-run: `python3 -I harness/hack7/adapters/vault_vision/tools/check_a1a7.py .`
+- **Core 0.1.1** (L1 follow-up 2): the tarball now contains `core.sha256` (the packager refuses an unsealed core; `test_package.sh` checks that an extracted tarball verifies against its own seal). 0.1.0 stays valid and unchanged; adopters may move to 0.1.1 whenever they like.
+  - core tree hash (0.1.1): `da6b0749d628257fdf1868fce7df5ebc137730002d9b1b7a8b64500101d39bf3`
+  - tarball `harness/hack7/dist/hack7-core-0.1.1.tar.gz` sha256 `3369c53e989b72fddcbdf33050bd61f361baff1d3f78a1b6fbf05d5b4c6af63b`
+  - adapter tree sha256 (0.1.1 pin): `b5e932ff02274e66a8db6d6bb0fe4cd72587ddbfe37c148d39b9bf922ba1f678`
+  - all 21 core test scripts pass; gate re-run 16 of 16 PASS (`harness/hack7/evidence/gate_run.json`).
+- OCR pause file moved aside (not deleted): `harness/pre_lv5/program/state/OCR_PAUSED.lifted_2026-12-03`. Vinay draft: Qwen3-VL wording changed as asked; voice gate OK.
+- The 0.1.0 sections below show the original run (15/16 with the missing archive); they are kept as history.
+
 # VV-2026-12-03-003 gate return (Hack7 Phase 1) — 3 Dec 2026, 10:50 IST
 
 **Result: 15 of 16 gate items PASS. G05 (A1–A7 reference check) FAILS, and the cause is outside the build: the RWX archives are no longer on this Mac. This needs Srujan (see Blocker).**

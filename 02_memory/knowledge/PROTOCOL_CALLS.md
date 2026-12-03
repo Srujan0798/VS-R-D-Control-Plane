@@ -47,7 +47,7 @@ A plain-English summary of no more than 500 words for Srujan, in this order:
 - **Finish** by printing `DONE C <call> items=<n>`.
 
 ## Synthesis (worker C9, after all calls)
-Read every `calls/*.json` and write `calls/CALLS_SYNTHESIS.md`:
+Read only the nine canonical `calls/<call>.checked.json` files and `calls/CALLS_QUOTE_CHECK.json`; never read unchecked, archived, incomplete or test JSON. Write `calls/CALLS_SYNTHESIS.md`:
 - how Vinay works and decides;
 - recurring requests;
 - recurring friction and what to do differently;

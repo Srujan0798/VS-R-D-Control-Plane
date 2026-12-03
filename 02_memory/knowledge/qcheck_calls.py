@@ -35,10 +35,13 @@ for call_id in sys.argv[1:]:
             quote = item.get("quote", "")
             timestamp = item.get("ts", "")
             serial = json.dumps(item, ensure_ascii=False)
-            phone = re.search(r"(?:\+91[\s-]*|0)?[6-9]\d{4}[\s-]+\d{5}", serial)
+            phone = re.search(r"(?<!\d)(?:\+91[\s-]*)?(?:0[\s-]*)?[6-9](?:[\s-]*\d){9}(?!\d)", serial)
+            credential = re.search(r"(?i)(?:\b(?:password|passwd|pwd|api[_\s-]*key|secret)\b\s*[:=]\s*\S+|\b(?:otp|one[-\s]*time\s+(?:password|code)|authenticator\s+code)\b\s*(?:is\s*[:=]?|[:=])?\s*\d{4,8}\b|\b(?:bank\s+)?account\s+(?:number|no)\.?\s*(?:is\s*[:=]?|[:=])?\s*\d{6,18}\b)", serial)
             reason = None
             if phone:
                 reason = "PHONE"
+            elif credential:
+                reason = "CREDENTIAL"
             elif not timestamp or not quote or norm(quote) not in source_text:
                 reason = "QUOTE"
             if reason:

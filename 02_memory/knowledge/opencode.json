@@ -11,8 +11,14 @@
       "cat raw/*": "allow",
       "cat calls/*": "allow",
       "cat >> raw/*": "allow",
+      "cat >> \"raw/*\"": "allow",
+      "cat >> 'raw/*'": "allow",
       "cat >> calls/*": "allow",
+      "cat >> \"calls/*\"": "allow",
+      "cat >> 'calls/*'": "allow",
       "cat > calls/*": "allow",
+      "cat > \"calls/*\"": "allow",
+      "cat > 'calls/*'": "allow",
       "wc *": "allow",
       "ls *": "allow",
       "head inputs/*": "allow",
@@ -54,7 +60,9 @@
     "edit": {
       "*": "deny",
       "raw/*": "allow",
-      "calls/*": "allow"
+      "calls/*": "allow",
+      "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge/raw/*": "allow",
+      "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge/calls/*": "allow"
     }
   }
 }

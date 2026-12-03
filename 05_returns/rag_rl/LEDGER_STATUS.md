@@ -15,7 +15,9 @@ Set by VS-RAGRL-LEAD, session ragrl-21, 2026-12-03. Paths are relative to /Users
 | RR-L09 | Reproduce the intern's method; make the engine beat any player on financial accuracy | IN-PROGRESS | B1 done and re-run by Level 0 (`experiment/RESULTS.peer-protocol.2026-12-02.md`); GLM review (`experiment/REVIEW.peer-protocol.2026-12-03.md`); B1b running; E10b (engine v9) running; P2 proposal (`experiment/PROPOSAL.accuracy-benchmark.2026-12-02.md`), whose run is now GO. |
 | RR-L10 | ARI critique (14 Nov): per-role adapters, drift rollback, distillation, a stateful proxy; ACL leak | IN-PROGRESS | Lane D7: `experiment/DESIGN.acl-leak.2026-12-03.md` (a measured CPU experiment if under 10 min, otherwise a design card). Our engine learns nothing at query time, so it cannot leak across users that way. |
 | RR-L11 | Certify figures: value, period, scope, arithmetic, page; the wrong-year figure that still reconciles | IN-PROGRESS | Lane D7: `experiment/AUDIT.certify-figures.2026-12-03.md` (the five parts against the engine JSON and the P2 benchmark, measured on the v9 outputs of 7 rooms). Engine v8 already blocks the restated-comparative wrong year (`experiment/RESULTS.generalize-v8.2026-11-19.md`). |
-| RR-L12 | The reports Vinay received; "summary please" | DONE (draft) | `05_returns/rag_rl/UPDATE_FOR_VINAY_2026-12-03.md`, 6 lines, for Srujan to read and send |
+| RR-L12 | The reports Vinay received; "summary please"; the 3 Dec 1:35pm ask | DONE (draft, rewritten 3 Dec evening; the earlier six lines are withdrawn) | `05_returns/rag_rl/UPDATE_FOR_VINAY_2026-12-03.md`. Not sent. |
+| RR-L13 | "Any experiment results?" on 3 Dec at 1:35pm. No priority named in the export. | DRAFT READY | The evening draft. Measured results are labelled as ours. The 56-question note is labelled as reported. Not sent. |
+| RR-L14 | Five attachments, 13 Nov to 18 Nov, from the phone export of 3 Dec. | CLASSIFIED | No new experiment. Mapping is in the 3 Dec evening update below. |
 
 Update 2026-12-03 08:20: E10b DONE (engine v9 verified and frozen; Maruti and Asian Paints 2 of 3, 0 wrong, as development results); B1b DONE (verified by re-run); W1 DONE (three drafts: `reports/mental-model-2026-12-03.md`, `reports/findings-for-professor-DRAFT-2026-12-03.md`, `reports/PROPOSAL.app-interface-2026-12-03.md`); R4 DONE (both LinkedIn posts read, `research_notes/linkedin-posts-2026-12-03.md`). P3a (the 12-company download) waits for Srujan's direct yes.
 
@@ -25,3 +27,10 @@ Update 2026-12-03 13:20 (VS-RAGRL-LEAD, ragrl-21, after the usage-limit pause):
 - RR-L11: D7 DONE (`experiment/AUDIT.certify-figures.2026-12-03.md`). 36 of 64 bound figures carry all five parts; 0 of 10 arithmetic proofs name a year or a scope; 8 gaps are named as proposals.
 - RR-L01: F1b2's worker session was lost in the pause. The bm25 stage was done; the a3 stage had crashed in torch checkpointing, and the runner was left uncompilable. Continuing as F1b3: the pre-registration stays unchanged, and the fix is disclosed in an AMEND note.
 - RR-003: the Hack7 core 0.1.0 is installed and sealed by Level 0 (seal OK, 49 files, TREE equals the pin; 20 of 20 core tests PASS). Adapter worker A3 is RUNNING.
+
+Update 2026-12-03 evening (RAGRL board, after packet RR-2026-12-03-006):
+- RR-L12 and RR-L13: the six-line draft is withdrawn. The evening draft is `UPDATE_FOR_VINAY_2026-12-03.md`, with the same words in `RAGRL/reports/vinay-results-draft-2026-12-03.md`. Not sent. The Asian Paints fix is done (v9 and v10). Maruti and Asian Paints are 2 of 3 with 0 wrong, as development results.
+- RR-L14: five attachments classified. Return: `RR-2026-12-03-006_return.md`. Ack: `RAGRL/_inbox_from_L1/ACK_RR-007.md`. No new experiment. The 13 Nov PDF is an Inter IIT problem statement. The 14 Nov essay and the architecture slide map to RR-L10, already done as D7. The plugins poster has no RAG-RL task. The short-note docx is the phone-export copy of RR-L12 and is not resent.
+- RR-L09: P3a is running (twelve names picked, no manifest, no new keys). The pick note records a full-versus-free-float deviation for Srujan. P3b has not started. B1b and E10b are done, as the 08:20 update already said.
+- RR-L01: F1b3 is running. stages_done is still bm25. No results file yet.
+- RR-003: A3 is done. Gate 15 of 15, re-run 3 Dec 14:17. The 13:20 line that said A3 was running is the state at 13:20.

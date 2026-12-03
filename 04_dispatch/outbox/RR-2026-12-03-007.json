@@ -1,0 +1,41 @@
+{
+  "packet_id": "RR-2026-12-03-007",
+  "source_event_id": "2026-12-03-srujan-kimi-leads-resume",
+  "created_at": "2026-12-03T17:01:00+05:30",
+  "target_project": "rag_rl",
+  "classification": "LEAD_RESUME_AND_PRIORITY_ORDER",
+  "priority": "HIGH",
+  "summary": "The new Kimi session in RAGRL is the project lead and assigns OpenCode workers. Resume the stalled lead loop without duplicating live workers; finish P3a/P3b, F1b3 and RR-006 before lower-priority backlog.",
+  "source_evidence": [
+    "Srujan, 3 Dec 2026 ~16:58 IST: the three new Kimi project sessions are to work like the former Claude leads and assign background OpenCode agents; continue and complete RAG-RL.",
+    "Live inspection: RAGRL Kimi session session_a4fb699d-2b78-4259-8aad-3870b74fa5ec is active and reading the P3a/P3b/F1b3 recovery protocols.",
+    "RAGRL STATUS.log last lead result is 14:49; P3a produced no manifest or new keys. One RAGRL OpenCode process remained at 17:01."
+  ],
+  "instructions": [
+    "Read and follow /Users/srujansai/Desktop/RAGRL/_inbox_from_L1/L1_RESUME.md.",
+    "Inventory existing workers before launching; do not interrupt the active Kimi lead or duplicate a healthy worker.",
+    "Complete the already approved P3a public-filing download and frozen keys, then the pre-registered P3b benchmark under the heavy-job guard.",
+    "Complete F1b3 under its unchanged pre-registration with AMEND disclosure and no new weights.",
+    "Process RR-2026-12-03-006's five attachments and measured-results draft without inventing Vinay's priority.",
+    "Write _inbox_from_L1/ACK_RR-007.md with concrete worker, output and blocker status."
+  ],
+  "acceptance_criteria": [
+    "The Kimi lead acknowledges with actual worker and output status.",
+    "No duplicate P3a, P3b or F1b3 chain is launched.",
+    "P3b starts only after a valid manifest and 12 checked frozen keys exist.",
+    "RR-006 attachment classification and backlog mapping are returned with hashes and locators.",
+    "Every reported experiment result has reproducing evidence."
+  ],
+  "deadline": null,
+  "dependencies": [
+    "RR-2026-12-03-005 backlog",
+    "RR-2026-12-03-006 attachment ingestion"
+  ],
+  "excluded_scope": [
+    "No agent message to Vinay, no git push, no rm, no new weights and no unapproved downloads or trials.",
+    "Do not bypass a live session lock or another session's permission gate."
+  ],
+  "confidence": "high",
+  "approval_required": false,
+  "delivery_status": "delivered_shared_filesystem_pending_ack"
+}

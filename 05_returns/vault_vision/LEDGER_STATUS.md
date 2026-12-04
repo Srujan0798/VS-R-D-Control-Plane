@@ -19,6 +19,21 @@ Rule used: a status needs a real path, or it is GAP. Nothing is inferred. "PARTI
 - GAP (6): L02, L03, L11, L12, L13, L19.
 - Each row below carries its own evidence.
 
+## Update 2026-12-04 (South lead; Hack7 blocks lead-verified, return `VV-2026-12-03-005_return.md`)
+
+Deltas against the 2026-12-03 audit below; row texts left unchanged.
+
+- **L02**: papers identified (arXiv 2610.15373, arXiv 2611.16228) and carded DERIVED — still GAP until read (`harness/hack7/research/cards/`).
+- **L04, L05, L06**: decision rows drafted with file:line evidence and reopen conditions (`harness/hack7/decisions/VV-L04_L05_L06.md`); L04 REJECT, L05/L06 TRIAL — all "lead-draft, owner confirms". Stay IN-PROGRESS.
+- **L07**: text side DONE — akshara NOT_WORTH_IT_ON_TEXT_EVIDENCE on Hindi, NO_LOSS on English (`harness/hack7/experiments/akshara/REPORT.md`); Vinay's arm + image side stay NOT-STARTED.
+- **L08**: LlamaIndex, OpenDocRouter, Surya 2.5, LightOnOCR-2 carded (9 cards, confidence-graded); the X-data link was never supplied — that item stays GAP.
+- **L10, L13, L16, L25**: jury drafts written, marked NOT SENT (`harness/hack7/drafts/`); they wait on the deck files and the owner's read. L12/L13 stay GAP (no deck on disk).
+- **L21, L22, L23**: plans written (`harness/hack7/plans/`); L23 carries a PROPOSED gate line for the owner's signature; 92% withdrawn (K-16). Pilot itself still needs GPU + owner.
+- **L24**: DONE (re-verified) — 76.10% and 62.84% reproduced byte-identically; R-LEAK re-measured at 85.5% (vs 78.9% in `20_SCORES.md`); safe wording and must-not-say list in `harness/hack7/analysis/L24/REPORT.md`.
+- **L26**: analysis DONE — Urdu re-extract, Malayalam drop, Punjabi/Odia/Hindi/Bengali score-as-is (`harness/hack7/analysis/L26/REPORT.md`); the re-score itself stays blocked on the exam freeze.
+- **L27**: 4 of 6 reds fixed (E1); t2 root cause found — `verification.py:288` vs the file's move into `_archive/`, one-line fix awaiting owner OK; t1 needs `level2/training_assets/v3/` restored (truly external).
+- **Core (not a ledger row)**: hack7 core 0.1.2 sealed, gate 16/16 (see `VV-2026-12-03-003_gate_return.md`, 4 Dec addendum).
+
 ## Rows
 
 ### VV-L01 (9 Sep): label the dataset we already have. IN-PROGRESS (preparation done; labelling itself waits on Vinay's hires)

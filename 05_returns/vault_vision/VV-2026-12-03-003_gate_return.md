@@ -1,3 +1,20 @@
+# ADDENDUM 4 Dec 2026 IST — core 0.1.2 sealed; gate 16/16 (third consecutive full pass)
+
+**Core 0.1.2** carries the five fixes from blocks G1 (lead-verified 3 Dec 15:45) and G2 (lead-verified 4 Dec: `BLOCK_G2.verify` re-run from the repo root, then the diff against the 0.1.1 tarball read line by line):
+1. task_suite quotes `{ROOT}` with shlex and refuses pre-quoted placeholders;
+2. two_key substitutes the artifact into one argv element, `shell=False` (no shell string);
+3. data_boundary resolves relative globs against `--project-root`, with `**` zero-level variants and WARN on never-matching globs;
+4. `heavy_guard.py` now watches free memory WHILE the job runs: own process group (`start_new_session`), SIGSTOP below `--pause-below` (20), SIGCONT at `--resume-at` (30), CONT→TERM→grace→KILL below `--kill-below` (12) returning 137, `--kind {job,probe,smoke}`, `--log PATH`, `PYTORCH_MPS_HIGH_WATERMARK_RATIO=0.5` (never overrides a lower caller value), test hooks `HEAVY_FAKE_FREE` / `HEAVY_FAKE_FREE_FILE` / `HEAVY_NO_LOCKF`; exit code 3 (never enough memory) and 2 (bad usage) unchanged;
+5. `check_core_purity.py` skips only the root `core.sha256` (realpath-relative compare); a nested `sub/core.sha256` is scanned like any file (`test_purity_nested.sh` proves it).
+
+- core tree hash (0.1.2, 54 files): `TREE 81d11e25f98261c6900b8ce7769ad2a4e510c19d0cef7c50ef6d2e46ca104f7f` (`core/core.sha256` last line)
+- tarball `harness/hack7/dist/hack7-core-0.1.2.tar.gz` sha256 `d12825a7fa95f3b49e66f1fc66019a7c226a1f448cef93af1e2968937bf87e5e` (sidecar beside it; 0.1.0 and 0.1.1 tarballs kept, unchanged)
+- adapter tree sha256 (0.1.2 pin): `220bafa0a0e82acbdb2e5a49ee9d3f01176e44e4d23586d091f3eb48b248d9f3`
+- versions: `core/VERSION` and `harness/hack7/VERSION` = 0.1.2; `adapters/vault_vision/adapter.json` `core_version_tested` = 0.1.2; `ARCHITECTURE.md` lines 3 and 63 updated
+- all 25 core test scripts pass (incl. `test_heavy_watch.sh` a–f and `test_purity_nested.sh`); purity OK (9 words, 54 files); seal `--verify` OK
+- gate re-run 4 Dec: **16 of 16 PASS**, per-item JSON inspected (no FAIL, no error output; `harness/hack7/evidence/gate_run.json`, `GATE_EVIDENCE.md`). G16 shows the 0.1.2 TREE above.
+- one gate repair by the lead, recorded honestly: G02 failed once on 4 Dec because the pinned sha256 of `harness/BOSS_NOW.txt` was stale — rulings 15 and 16 were appended by the boss on 3 Dec (both logged in `harness/STATUS.log`). Rulings 7–11 are unchanged at the recorded lines 9–13; the pin was refreshed to sha256 `c4424880ed23…` with `"rulings": "7 to 16"` and an audit note in `adapter.json`. No ruling text was edited.
+
 # ADDENDUM 3 Dec 13:30 IST — gate now 16/16 on core 0.1.1
 - G05 now passes: `check_a1a7.py` accepts the restored copy in the control plane (`02_memory/sources/rwx_a1a7/`) as an alternate location; the recorded sha256 values are unchanged (7 of 7 match). Re-run: `python3 -I harness/hack7/adapters/vault_vision/tools/check_a1a7.py .`
 - **Core 0.1.1** (L1 follow-up 2): the tarball now contains `core.sha256` (the packager refuses an unsealed core; `test_package.sh` checks that an extracted tarball verifies against its own seal). 0.1.0 stays valid and unchanged; adopters may move to 0.1.1 whenever they like.

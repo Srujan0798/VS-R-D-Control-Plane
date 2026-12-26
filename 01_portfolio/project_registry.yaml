@@ -1,5 +1,5 @@
 # Project registry — Vault Stack portfolio
-# Current-state projection. Updated 2026-12-27 03:57 IST by L2 (VS-L2-ORCHESTRATOR).
+# Current-state projection. Updated 2026-12-27 04:33 IST by L2 (VS-L2-ORCHESTRATOR).
 # Authority: 00_governance/CURRENT_PROTOCOLS_2026-12-23/00A_OWNER_DIRECTIVE_AND_RESTART_DELTA_2026-12-23.md,
 # 00_GOVERNING_FINAL_OPERATING_CONTRACT.md, 05_L2_OWNER_TRAINING_AND_L1_MONITORING.md,
 # 01_portfolio/L2_ACTIVE_ORDER.md §0g (GOVERNING — §0f is now superseded history),
@@ -12,7 +12,7 @@
 
 portfolio_name: Vault Stack
 control_plane: /Users/srujansai/Desktop/VS R&D CP
-updated_at: "2026-12-27T03:57:00+05:30"
+updated_at: "2026-12-27T04:33:00+05:30"
 updated_by: VS-L2-ORCHESTRATOR (2a3aa31c-bfa3-4bac-8c7e-f7277890d696)
 authority:
   protocol_pack: 00_governance/CURRENT_PROTOCOLS_2026-12-23/
@@ -261,6 +261,10 @@ projects:
     boundary: "HOLD — preserve, no swarm."
 
 change_log:
+  - at: "2026-12-27T04:33:00+05:30"
+    by: VS-L2-ORCHESTRATOR
+    what: "Commit 54b2f4b — full project snapshot (2470 files, 1,638,049 insertions): all 01_portfolio/02_memory/03_call_ingestion/04_dispatch/05_returns/06_reports/07_training/scripts/root changes committed; L2 canon re-base and commercial readiness gap ledger persisted; immutable raw original Vinay-20261202T192507Z-1-001.zip restored (byte-identical to HEAD blob 43293c1a...); 41 intentional deletions recorded (governance consolidation, source migrations, test/scratch cleanup)."
+    previous_sha256: be0e913644decaccd0776e46ab614428b2a4207469a2df6022b3e92ad9d16c72
   - at: "2026-12-27T03:57:00+05:30"
     by: VS-L2-ORCHESTRATOR
     what: "27 Dec re-base after the protocol-distribution push and L1 return verification. (a) Corrected the P05 verifier claim — it exits 0 with 13/13 CLEAN PASS, not a failing 6-passed/7-warnings state; added the P05 monitoring blind spot (returns land in the project workspace, not CP 05_returns/). (b) Corrected roles.L2.provider from the stale 'antigravity/gemini-pro-orchestrator' to the verified 'minimax-code' / MiniMax-M4. (c) Added authoritative fleet truth: all three L0s closed, L1-SB closed 01:42 IST, L1-B NEWLY closed 02:03:34 IST, only L1-A idle-alive, zero workers — execution layer DARK; recorded the wake-mechanism defect as root cause and L0-A's route-exhaustion error as point-in-time. (d) Added Theme A findings: type_of_rights has no source (BLOCKED on Vinay), human gold 0/168, and the material finding that the scorecard claims 100% provenance while rows 85 and 139 are unsupported. (e) Added Theme B findings: A5/A8 is UNRUN not unmeasurable (eval script exists), plus five eval-integrity defects including an empty unseen holdout. (f) Re-synced the Source Vault mirror, which had been stale since 24 Dec 23:11 while the header claimed byte-identity; scripts/fleet_health_probe.py now enforces it."

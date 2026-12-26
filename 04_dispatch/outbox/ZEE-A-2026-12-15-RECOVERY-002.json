@@ -1,0 +1,23 @@
+{
+  "packet_id": "ZEE-A-2026-12-15-RECOVERY-002",
+  "created_at": "2026-12-15T11:45:00+05:30",
+  "target_project": "zee_theme_a_contract_ocr",
+  "target_l1": "b0eedd8d-c199-4880-b653-508e785852be",
+  "prior_l0": "42b767a3-8b97-4573-a566-22326bff981b (provider 429 after full runs; preserve all work)",
+  "frozen_candidate_sha256": "e33bd2c7571245349dabb08625716759f030de441f4179232bddcff0e381c91f",
+  "verified_full_run_artifacts": {
+    "adwise": {"path": "~/zee-ocr-finder/candidate_attempt2/adwise_candidate_v2_full.json", "pages": 21, "success_pages": 20, "error_pages": [10], "seconds_per_page": 29.1633, "consolidated_found": 14},
+    "dubuzz": {"path": "~/zee-ocr-finder/candidate_attempt2/dubuzz_candidate_v2_full.json", "pages": 22, "success_pages": 20, "error_pages": [8, 16], "seconds_per_page": 24.1319, "consolidated_found": 14},
+    "etisalat": {"path": "~/zee-ocr-finder/candidate_attempt2/etisalat_candidate_v2_full.json", "pages": 32, "success_pages": 31, "error_pages": [9], "seconds_per_page": 31.9581, "consolidated_found": 14}
+  },
+  "required_execution": [
+    "Preserve the three original full-run JSONs and frozen candidate code. Copy the local verification/semantic scripts to the remote only as new files; do not overwrite candidate code or prior evidence.",
+    "Run backend/verify_scanned_candidate.py and semantic checks on all three outputs. Report counts, errors, latency and any wrong-row/duplicate-clause defects. Consolidated 14/14 from other pages does not erase failed pages.",
+    "Retry ONLY Adwise page 10, Dubuzz pages 8 and 16, and Etisalat page 9 using the same frozen candidate and attempt-unique recovery outputs. Do not rerun the other 71 pages or start a second GPU job. Preserve original failures and merge successful retries into a separately named candidate output with full lineage and hashes.",
+    "If retries still fail, preserve ERROR and seek L1 adjudication; do not hide the pages or call the run complete. If they pass, produce final candidate JSONs with zero unresolved error pages and independently rerun the verifier.",
+    "Complete direct-v3 remediation of the round-4 MAJOR value-quality list using the deterministic direct-text path and actual PDF evidence: Siddharth pair, FWD fee/excluded-territory/permitted-languages, RDC+Syndication sub-licensee fragments and 21 colon-contaminated slots. Preserve v2 and require byte-identical v3 reproduce plus independent provenance review; do not hardcode values against the independent reviewer without checking the PDFs.",
+    "Stop writers before independent scanned/direct review. Return exact artifacts, commands, counts, hashes, defects and remaining gates to ZEE L1. L1 alone grants final acceptance."
+  ],
+  "excluded_scope": "No whole-scan rerun, no new model, no UI, no external send, no touching Nilesh processes, no deleting prior evidence, no forced 14/14 or 101/126 acceptance claim.",
+  "route": "Use a live non-Claude route where practical; do not let one provider failure stop the checkpoint."
+}

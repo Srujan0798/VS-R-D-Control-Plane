@@ -1,0 +1,110 @@
+{
+  "info": {
+    "id": "ses_da0d8ac6effeXPnl4J3ejkMAQV",
+    "projectID": "802d3c355ad3af433de72db980549e9f2afc72de",
+    "agent": "notools",
+    "model": {
+      "id": "hy4-flash-free",
+      "providerID": "opencode",
+      "variant": "default"
+    },
+    "cost": 0,
+    "tokens": {
+      "input": 5136,
+      "output": 14,
+      "reasoning": 129,
+      "cache": {
+        "read": 384,
+        "write": 0
+      }
+    },
+    "outcome": "succeeded",
+    "time": {
+      "created": 1796892742546,
+      "updated": 1796892745415,
+      "busy": 1796892742552,
+      "idle": 1796892745107
+    },
+    "title": "Reply with ROUTE_OK token",
+    "location": {
+      "directory": "/Users/srujansai/Desktop/VS R&D CP"
+    }
+  },
+  "messages": [
+    {
+      "id": "msg_25f27539500196gMabH3MR9L3u",
+      "time": {
+        "created": 1796892742557
+      },
+      "text": "Reply with exact token ROUTE_OK only.",
+      "files": [],
+      "type": "user"
+    },
+    {
+      "id": "msg_25f2753a30018O0j0TB8hhUXVK",
+      "time": {
+        "created": 1796892742567,
+        "firstToken": 1796892744955,
+        "streamed": 1796892745094,
+        "completed": 1796892745106
+      },
+      "type": "assistant",
+      "agent": "notools",
+      "model": {
+        "id": "hy4-flash-free",
+        "providerID": "opencode",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "The user wants me to reply with exact token \"ROUTE_OK\" only.",
+          "native": {
+            "reasoningField": "reasoning",
+            "reasoningDetails": [
+              {
+                "type": "reasoning.text",
+                "text": "The user wants me to reply with exact token \"ROUTE_OK\" only.",
+                "format": "unknown",
+                "index": 0
+              }
+            ]
+          },
+          "time": {
+            "created": 1796892744956,
+            "completed": 1796892745092
+          }
+        },
+        {
+          "type": "text",
+          "text": "ROUTE_OK"
+        }
+      ],
+      "snapshot": {
+        "start": "41401ab3056197236875a20e5c24b832ab7f6162",
+        "end": "41401ab3056197236875a20e5c24b832ab7f6162",
+        "files": []
+      },
+      "finish": "stop",
+      "rawFinish": "stop",
+      "cost": 0,
+      "tokens": {
+        "input": 5045,
+        "output": 5,
+        "reasoning": 16,
+        "cache": {
+          "read": 0,
+          "write": 0
+        }
+      }
+    },
+    {
+      "id": "msg_25f275d930013ADeCciSrHLFzS",
+      "time": {
+        "created": 1796892745107
+      },
+      "type": "idle",
+      "outcome": "succeeded"
+    }
+  ]
+}

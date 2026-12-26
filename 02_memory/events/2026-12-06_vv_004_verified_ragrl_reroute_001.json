@@ -1,0 +1,50 @@
+{
+  "event_id": "2026-12-06_vv_004_verified_ragrl_reroute_001",
+  "recorded_at": "2026-12-06T14:22:00+05:30",
+  "recorder": "VS-PORTFOLIO-ORCHESTRATOR (L1)",
+  "kind": "RETURN_VERIFICATION+STALL_RECOVERY+DISPATCH",
+  "confidence": "high",
+  "facts": [
+    {
+      "fact": "VV-2026-12-06-004 completed by VS-VAULT-VISION-LEAD (08688782-7509-49d7-a98c-79e31cd10378) and independently L1-verified PASS: python3 -m unittest discover -s harness/hack7/analysis/VV-L21 -p 'test_*.py' -v ran 4 tests in 0.001s (OK); all 8 output SHA-256 hashes in 05_returns/vault_vision/VV-2026-12-06-004_return.md matched disk byte-identically; git status -s product/ docs/canon/ level2/out/ level2/reports/ confirmed zero unauthorized edits.",
+      "source": "L1 command rerun + SHA-256 verification + 05_returns/vault_vision/VV-2026-12-06-004_return.md",
+      "classification": "VERIFIED"
+    },
+    {
+      "fact": "VV-L21 confusion extraction aligned 5,344 rows across PARSeq-BN, Tesseract-BN, PARSeq-ext, and Bodhan (15,268 engine-specific confusion types; 68 matra/conjunct substitution candidates in preparation-only hard_negatives_v1.json; M2 Picker summary-only n=5,344 / exact=4,067 / WRR=0.761; R-LEAK 4,218/5,344 = 78.9% disclosed). VV-L15 tokenizer audit inspected 8 local metadata files across 3 Apache-2.0 dirs (zero weight loading, zero GPU): on small inline synthetic samples, LightOnOCR-2-1B and Qwen3-VL-2B-Instruct reached 2.4062 tokens/codepoint on Odia and 1.9333 on Gurmukhi (0 standalone sample graphemes in vocab) vs 1.0938 and 1.0000 on PaddleOCR-VL (byte_fallback=true, 256 byte tokens). Small synthetic samples left TOKENS_TO_ADD_CANDIDATES.json empty.",
+      "source": "05_returns/vault_vision/VV-2026-12-06-004_return.md; South/harness/hack7/bakeoff/BASE_RECONCILIATION_2026-12-06.md",
+      "classification": "FACT"
+    },
+    {
+      "fact": "South holds 22 local Indic text corpora under data/corpus/*_combined.txt (asm, ben, brx, doi, gom, guj, hin, kan, kas, mai, mal, mar, mni, npi, ori, pan, san, sat, snd, tam, tel, urd) plus data/corpus/DATA_CARD.md, enabling a statistically grounded CPU-only 22-language tokenizer fertility and TOKENS_TO_ADD candidate study alongside VV-L21 Step 7 decision-rule verification and VV-L22 Exp C selective reread simulation.",
+      "source": "ls -lh /Users/srujansai/Desktop/South/data/corpus/*_combined.txt; L21_pilot_checklist.md",
+      "classification": "FACT"
+    },
+    {
+      "fact": "VS-RAGRL-LEAD (08b68192-13c1-4288-add2-06d0ef6d305f) stalled on pplx-orch-a/perplexity/glm-5.3-flash for 9 minutes (updateCount stayed at 144 from 14:11:06 IST after writing experiment/PREREG.rr-l11-certifier-v2.2026-12-06.md, with stray CJK token glitching observed in its editing stream).",
+      "source": "Paseo get_agent_status + get_agent_activity at 14:15-14:19 IST",
+      "classification": "FACT"
+    },
+    {
+      "fact": "Latency probes at 14:19 IST passed (ROUTE_OK) for opencode/subq-savant-1.4-free (1.31s), opencode/deepseek-v4.1-flash-free (1.78s), opencode/mimo-v2.6-flash-free (5.59s), and opencode/tinsel-alpha-free (1.81s).",
+      "source": "Direct opencode run --agent notools probes (task-131)",
+      "classification": "FACT"
+    },
+    {
+      "fact": "VS-MEDICAL-DATA-LEAD (43329fe5-ff6a-4c02-8597-19dbf9a24935) remains actively running on nvidia/minimaxai/minimax-m3.1-flash (updateCount 2507), executing MD-2026-12-06-004.",
+      "source": "Paseo get_agent_status + get_agent_activity at 14:18-14:20 IST",
+      "classification": "STATUS"
+    }
+  ],
+  "decisions": [
+    "Cancel stalled Perplexity turn on VS-RAGRL-LEAD (08b68192), switch its model to probed opencode/subq-savant-1.4-free (1.31s; with opencode/deepseek-v4.1-flash-free fallback), and resume RR-2026-12-06-003 after checking PREREG.rr-l11-certifier-v2.2026-12-06.md for stray non-ASCII glitch tokens.",
+    "Dispatch VV-2026-12-06-005 (CPU-only) to VS-VAULT-VISION-LEAD (08688782): corpus-grounded 22-language tokenizer fertility + statistical TOKENS_TO_ADD candidates (read-only on data/corpus/), VV-L21 Step 7 decision-rule verifier, and VV-L22 Exp C two-pass selective reread simulation."
+  ],
+  "requests": [],
+  "inferences": [],
+  "ambiguities": [],
+  "actions": [
+    "Marked VV-2026-12-06-004 completed and verified.",
+    "Prepared VV-2026-12-06-005 for South and rerouting plan for RAG-RL."
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "packet_id": "RR-2026-12-06-011",
+  "supersedes": null,
+  "source_event_id": "2026-12-06_rr_010_verified_001",
+  "created_at": "2026-12-06T22:10:00+05:30",
+  "target_project": "rag_rl",
+  "target_agent_id": "8575eb00-3986-4dc9-bd4d-20657e5425ce",
+  "classification": "CANDIDATE_MEASUREMENT",
+  "priority": "MEDIUM",
+  "summary": "Srujan directed 2026-12-06 ~20:45 IST: do not stop, keep leads working (route change if a model runs out). RR-011 takes RR-010's substantive find as its starting point: on COALINDIA's rebuilt pages the right digits exist as tokens the parser will not join (260 + 198.37; 1.03.883.36; 2,60.198.37; 57.034.46), and forcing the page role still bound nothing. This packet censuses split-numeric tokens across all 19 rooms' stored corpora and simulates conservative, key-blind join rules over corpus copies through the frozen scorer's resolve path (RR-008 pattern), measuring bound/correct/wrong and cells-rewritten per variant. Distinct from RR-008's unregistered split-cell join M4 (cell-level, 42,499 cells rewritten): this is token-level numeric joining inside cells, measured separately. No engine/corpus/registered-corpus edit; adoption needs a separate approved packet.",
+  "source_evidence": {
+    "prior_packet": "RR-2026-12-06-010 (L1-verified PASS): control/candidate-A/candidate-B all 0 bound 0 wrong for COALINDIA; OCR branch recovered column dates (asterisk date unrebuilt); blockers = title misread (srATEMENT), fill-columns guard, split numeric tokens parser will not join; text layer itself damaged on p12 borrowings row",
+    "rr008_simulation": "RR-008 harness reproduces frozen baseline exactly (41 bound / 136 correct / 0 wrong over 19 rooms, L1-verified by direct summation); M4 split-cell join measured +2 correct but rewrote 42,499 cells and was left unregistered — this packet must not silently re-run M4 as-is",
+    "frozen_corpora": "Registered room corpora *-pages.jsonl + pools.sha256 (54/54 verified through RR-010); simulation over copies only, as RR-008/010 did",
+    "census_tokens": "RR-010 ocr_words.json (private/tmp/rr010/) holds the COALINDIA OCR word tokens incl. split numerics with coordinates"
+  },
+  "instructions": [
+    "Skill block first, then read this packet, RR-010 return (esp. candidate-B blockers + p12 text-layer finding), RR-008 return M4 section and DRAFT prereg mechanism list (to keep this packet distinct from M4).",
+    "Task 1 — Pre-register the rules before simulating. Write experiment/PREREG.numeric-join-v18.2026-12-06.md defining 2-3 key-blind join rule variants from token shape alone (never from key values): e.g. adjacent digit-token joining when the joined form matches an Indian/Western digit-grouping pattern and the cell's other tokens are non-numeric; declare for each variant the exact regex/shape conditions, which cells it may touch, and the prediction: rooms/facts expected to change. Rules that consult key values in any way are forbidden — state that constraint in the preregistration. Baseline first: the harness must reproduce frozen 41/136/0 over 19 rooms before any variant runs (halt and report if it does not).",
+    "Task 2 — Census. Over all 19 rooms' stored corpora (copies), count cells containing split-numeric token patterns matching each variant's shape (per room totals), so blast radius (cells rewritten) is measured before any binding claim. COALINDIA candidate_ocr corpus from RR-010 may be included as a labelled extra arm only if clearly separated from the 19 registered corpora census — never merged into registered totals.",
+    "Task 3 — Simulate. For each variant, run the frozen scorer resolve path over corpus copies with the join applied at the cell-token level only (simulation copy; engine untouched), reporting per room bound/correct/wrong vs frozen baseline, total cells rewritten, and every wrong bind verbatim (fact, value, key, page). A variant producing any wrong bind is reported NOT MET for adoption evidence — no tuning after seeing wrongs without declaring a new variant and re-registering it in the return as exploratory.",
+    "Task 4 — Return to experiment/RETURN.rr-2026-12-06-011.md + byte-identical CP copy 05_returns/rag_rl/RR-2026-12-06-011_return.md: preregistration sha + mtime ordering proof (prereg before simulation outputs), census table, per-variant results, recommendation labelled as recommendation only, freeze checks 9/12/54 before/after, sha256 ledger, EXACT reproducing commands, one append-only EXPERIMENTS.md row, STATUS.log lines."
+  ],
+  "acceptance_criteria": [
+    "Preregistration file written before any variant simulation, with key-blind rule shapes stated, baseline-reproduction halt condition (41/136/0) declared.",
+    "Baseline reproduction exact (41 bound / 136 correct / 0 wrong over 19 rooms) demonstrated in artefacts before variant results are presented.",
+    "Per-variant: cells rewritten (census), bound/correct/wrong deltas per room, every wrong bind verbatim; >0 wrong = variant NOT MET, reported without rounding.",
+    "Registered corpora byte-unchanged (pools.sha256 54/54 re-verified; per-room corpus shas for touched copies recorded before/after); engine freeze 9/9, keys 12/12; no engine/scorer/vocabulary/key edit; EXPERIMENTS.md append-only.",
+    "No model call/pull/download, training, GPU/MPS, git push, deletion or Vinay contact; reports/ untouched; RR-008 M4 not re-registered by implication (any overlap with M4 named explicitly)."
+  ],
+  "deadline": null,
+  "dependencies": [
+    "Registered 19-room corpora + frozen scorer resolve path (RR-008 simulation pattern, imports read-only)",
+    "RR-010 artefacts in private/tmp/rr010/ (candidate_ocr corpus + ocr_words.json) as labelled extra evidence only",
+    "CPU/local simulation only; /usr/local/bin/python3 where PyMuPDF imports require it"
+  ],
+  "excluded_scope": [
+    "No engine, scorer, vocabulary, key or registered-corpus edit; simulation over copies only.",
+    "No key-peeking rule design: variants defined from token shape only, declared before running.",
+    "No adoption recommendation as decision; no corpus swap (COALINDIA rebuild stays unadopted per RR-010).",
+    "No SBILIFE scope or ULTRACEMCO title work in this packet."
+  ],
+  "confidence": "medium",
+  "approval_required": false,
+  "delivery_status": "completed",
+  "acknowledged": true,
+  "l1_verification_event": "02_memory/events/2026-12-06_rr_011_verified_001.json",
+  "return_path": "05_returns/rag_rl/RR-2026-12-06-011_return.md",
+  "return_sha256": "67fbdca97ac69be3211db905935861fecc1bce3ebf58edc09e9c0b29c14d8d4a"
+}

@@ -1,0 +1,32 @@
+{
+  "event_id": "2026-12-06_vv_008_verified_001",
+  "ts": "2026-12-06T17:48:00+05:30",
+  "type": "L1_RETURN_VERIFICATION",
+  "project": "vault_vision",
+  "packet_id": "VV-2026-12-06-008",
+  "executing_agent_id": "694bcc5c-cfac-4f02-8da4-0538c305878e",
+  "agent_lifecycle_at_verification": "idle (finished)",
+  "return_path": "05_returns/vault_vision/VV-2026-12-06-008_return.md (L1-copied byte-identical from South workspace; lead was permission-blocked from CP path)",
+  "return_sha256": "15a59ee222dfbce7ecb0ca897c617de5f5f966da681d91cc5f19f30f32e081b5",
+  "verdict": "PASS. Expansion sizing reproduced exactly by L1 recomputation from the VV-007 complete table and ranked gap list under the build script's actual selection rule. Proposal remains PROPOSAL_NOT_APPROVED; hard_negatives_v1.json byte-unchanged.",
+  "claims_confirmed": [
+    {"claim": "Return sha256 15a59ee2...; proposal sha bed34bba...; WT file f4b23409...", "evidence": "shasum -a 256 reproduces all three; CP return copy made by L1 hashes identically", "confidence": "high"},
+    {"claim": "hard_negatives_v1.json unchanged", "evidence": "sha256 03c90b7d8eab9a55783dfd24b5c2f0dbfd38b407bc4296f25c1e88923ea6fc4d on disk, matches VV-007 recorded value", "confidence": "high"},
+    {"claim": "50% added classes 1878 / 2628 / 257 / 368 and result masses 5388/10776, 4093/8185, 476/952, 1645/3290", "evidence": "L1 recomputed from coverage_gap_ranked_full.csv filtered matra_or_conjunct_class=True AND edit_mass_gap=True, sorted by -observed_edit_count then rank_by_substitution_count, existing mass 663/0/149/700 (VV-007 verified), threshold ceil(target*denominator). All four counts and masses reproduce exactly.", "confidence": "high"},
+    {"claim": "80% reference: PARSeq_bn +5111 (8621/10776), PARSeq_ext +543 (762/952), Bodhan +1355 (2632/3290) reached; Tesseract_ben unattainable (eligible pool 3956 classes, 5421/8185 = 66.231% max)", "evidence": "same recomputation reproduces all figures exactly, including the Tesseract cap (eligible mass 5421 < ceil(0.8*8185)=6548)", "confidence": "high"},
+    {"claim": "Overlap: 369 shared pair types at 50% (5131 tagged, 4693 distinct), 912 at 80% (10965 tagged, 9860 distinct)", "evidence": "L1 recomputed pair-type sharing across the four selected sets; exact match", "confidence": "high"},
+    {"claim": "Marginal gains at 1st/10th/50th/100th per engine", "evidence": "all 16 table entries reproduce exactly (counts and cumulative percentages to 6dp)", "confidence": "high"},
+    {"claim": "Write scope contained; WT block closed PASS; disclosures retained", "evidence": "find newer than 17:39 outside harness/** + return returns only L1's own inbox packet copy and .git/FETCH_HEAD; WT-VV-L21-EXPAND-20261206.md Status: CLOSED — PASS; R-LEAK 78.9% and M2 Picker summary-only restated; no VV-L22(c) freeze claimed; BACKLOG sha cb8c26af... matches return", "confidence": "high"}
+  ],
+  "defects_found_in_the_return": [
+    {"severity": "low", "defect": "Reproduction prose incomplete: the return's selection sentence (and the proposal JSON selection string) say 'unhit substitution rows marked matra_or_conjunct_class=True' but omit the additional edit_mass_gap=True filter that build_expansion_design.py line 93 actually applies. L1's first recompute from prose alone (matra filter only) gave different added counts (1228/141/67 for PARSeq_bn/PARSeq_ext/Bodhan at 50%; Tesseract unchanged). With the code's filter, every figure reproduces exactly. The numbers are correct; the prose under-specifies the rule.", "confidence": "high"}
+  ],
+  "substantive_finding": "Reaching 50% matra/conjunct substitution coverage from the current 68 candidates requires 1,878-2,628 additional classes per engine for PARSeq_bn/Tesseract_ben (257 PARSeq_ext, 368 Bodhan) — a 27x-39x expansion of the candidate rows for the two Bengali engines. Tesseract_ben cannot reach 80% from eligible matra/conjunct gaps at all (66.231% ceiling). Marginal gains decay fast: the 100th added PARSeq_bn class adds 0.065 percentage points. The proposal is recommendation-only (per-engine organisation); any generation or adoption is Srujan's decision. No VV packet follows automatically.",
+  "risks_carried_forward": [
+    "R-LEAK 78.9% inherited: all expansion arithmetic describes stored predictions, not independent validation.",
+    "Proposal sidecar (bed34bba...) is unapproved design only; hard_negatives_v1.json remains PREPARATION_ONLY_NOT_RENDERED.",
+    "Remaining VV backlog is owner-blocked: proposal approval/generation, VV-L15 pilot bases (CV.PILOT unsigned), VV-L23 UNROUTED items, VV-L26 exam freeze, VV-L27 missing training_assets. VV disposition: NO_CHANGE pending Srujan."
+  ],
+  "next_dispatch": "none — VV NO_CHANGE pending owner decisions",
+  "confidence": "high"
+}

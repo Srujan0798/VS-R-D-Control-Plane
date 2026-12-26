@@ -1,0 +1,86 @@
+{
+  "schema": "l2_raw_source_census_partial_acceptance_v1",
+  "packet": "L2-CP-INGESTION-CENSUS-2026-12-20",
+  "lane": "control_plane",
+  "written_at": "2026-12-20T10:02:00+05:30",
+  "written_by": "L2 orchestrator 2a3aa31c-bfa3-4bac-8c7e-f7277890d696",
+  "worker_agent": {
+    "agent_id": "6e01921e-587d-48da-94a3-b03a64595a41",
+    "route": "opencode/opencode/nemotron-3.5-lightning-free",
+    "prior_failures": "first attempt died on freellmapi ECONNREFUSED"
+  },
+  "overall": "PARTIAL - backlog and manifest findings ACCEPTED, the file census itself REJECTED",
+  "accepted_findings": {
+    "manifest_verification": {
+      "claim": "All 3 existing manifests verified with zero mismatches",
+      "l2_verdict": "CONFIRMED by independent spot-check",
+      "l2_evidence": "2026-12-17_call_vinay_1135.manifest.json transcript_txt claimed e7fe3b9d9ebb0a31032cec67da4487ee, actual e7fe3b9d9ebb0a31032cec67da4487ee - MATCH. transcript_json claimed b87a728b58dbf5979e1d559dc2e3f7d3, actual b87a728b58dbf5979e1d559dc2e3f7d3 - MATCH."
+    },
+    "ingestion_backlog": {
+      "claim": "6 call transcripts have no corresponding ingestion manifest",
+      "l2_verdict": "CONFIRMED",
+      "l2_evidence": "Disk holds 8 transcript files under recordings/. The vinay_20261217_1135 txt and json are covered by an existing manifest. The remaining 6 files are uncovered.",
+      "precision_note": "6 FILES across 5 DISTINCT CALLS. nilesh_20261217_175322 exists as both .txt (4412 B) and .json (11177 B), which is one call in two formats. An earlier L2 dashboard line said 'at least five transcripts' - that counted calls. The census counted files. Both are correct at their own unit; the file count is the precise one for ingestion work."
+    },
+    "inbox_2026_12_07": {
+      "claim": "transcript_timed.txt and whisper_raw.json remain UNPROCESSED, awaiting parse, normalize, extract items, append event",
+      "l2_verdict": "CONFIRMED - both files present in 03_call_ingestion/inbox/"
+    },
+    "medical_privacy": {
+      "claim": "No patient-level medical data inspected; medical_snapshots listed by path and size only",
+      "l2_verdict": "CONFIRMED - the census JSON contains no medical content"
+    }
+  },
+  "rejected_findings": {
+    "total_files_undercount": {
+      "severity": "MATERIAL",
+      "claimed": 480,
+      "l2_measured": 524,
+      "discrepancy": 44 files, 8.4 percent undercount",
+      "l2_method": "find 02_memory/sources -type f | wc -l",
+      "l2_breakdown_by_top_level_dir": {
+        "audio": 1,
+        "control_plane_packs": 26,
+        "control_plane_setup": 1,
+        "downloads_migration_quarantine": 29,
+        "medical_snapshots": 9,
+        "owner_directives": 74,
+        "project_reference": 33,
+        "recordings": 33,
+        "rwx_a1a7": 9,
+        "sessions": 127,
+        "transcripts": 64,
+        "whatsapp": 74,
+        "zee_contract_ocr": 15,
+        "files_at_sources_root": 29
+      },
+      "consequence": "The status breakdown of INGESTED 3 / NOT_INGESTED 38 / NOT_APPLICABLE 439 is computed over the wrong population and cannot be relied upon."
+    },
+    "per_file_census_table_absent": {
+      "severity": "MATERIAL - acceptance criterion not met",
+      "required": "A census of EVERY raw source file with path, bytes, SHA-256, type and date, as a full source census table",
+      "found": "The JSON contains only aggregate keys: census_date, source_root, total_files, directory_tree_depth, ingestion_statuses, manifest_verification, ingestion_backlog, summary_notes. There is NO file list. The MD is 9241 B over 133 lines with only 19 table rows, which cannot represent 480 or 524 files.",
+      "consequence": "The census is not independently auditable. A reader cannot verify any individual file's classification, which was the entire point of requiring a table."
+    },
+    "schema_defect": {
+      "severity": "MINOR",
+      "finding": "summary_notes is stored as a single 726-character string rather than an array of notes. Content is intact and readable; the shape does not match the intended structure."
+    }
+  },
+  "hard_limits_observed": {
+    "read_only": "YES - only the two census outputs were created in the control plane",
+    "raw_sources_modified": "none",
+    "manifests_created": "none",
+    "processed_or_inbox_modified": "none",
+    "medical_data_opened": "none",
+    "stakeholders_contacted": "none",
+    "external_sends": "none"
+  },
+  "corrective_action": "Re-dispatched to produce the actual per-file census table with the corrected population count. The accepted backlog and manifest findings stand and are not re-derived.",
+  "remaining_gates": [
+    "Full per-file census table with correct population - RE-DISPATCHED",
+    "Actual ingestion of the 6 backlog transcript files - NOT STARTED, requires the corrected census first",
+    "Processing of the 2026-12-07 inbox items - NOT STARTED",
+    "portfolio_state.yaml refresh - deliberately deferred, depends on the corrected census"
+  ]
+}

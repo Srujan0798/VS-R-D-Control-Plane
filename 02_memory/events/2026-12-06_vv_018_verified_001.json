@@ -1,0 +1,28 @@
+{
+  "event_id": "2026-12-06_vv_018_verified_001",
+  "ts": "2026-12-06T22:20:00+05:30",
+  "type": "L1_RETURN_VERIFICATION",
+  "project": "vault_vision",
+  "packet_id": "VV-2026-12-06-018",
+  "executing_agent_id": "ae40e7a2-e5c4-488f-a467-e4aab9f90394",
+  "agent_lifecycle_at_verification": "idle/closed (finished)",
+  "return_path": "05_returns/vault_vision/VV-2026-12-06-018_return.md (L1-copied byte-identical from South workspace)",
+  "return_sha256": "6c96ffc460da62b2588504aa289f650863b1c478a9f5b0095d56076901a50827",
+  "verdict": "PASS with one low defect (WT header disposition FAIL vs return PASS wording). Census complete and accurate: neither specified pilot base exists locally as a runnable set.",
+  "claims_confirmed": [
+    {"claim": "Return sha 6c96ffc4...; WT sha e479463a...; ledger/census hashes in return", "evidence": "shasum reproduces return/WT; config unchanged 03c90b7d...", "confidence": "high"},
+    {"claim": "Qwen3.5-0.8B: weights NOT FOUND; tokenizer.json (12,807,982 B, sha 5f9e4d49...) + config.json (2,907 B, sha b90b86f3...) FOUND at harness/pre_lv5/tokenizer/files/qwen35/ (Nov 13 metadata dir, not a weights checkout)", "evidence": "L1 shasum + ls -la on both files match return exactly (sizes and hashes); directory listing shows no weight files", "confidence": "high"},
+    {"claim": "Qwen3-VL-4B: no weights/tokenizer/config/windows.conf entry locally; licence evidence note exists (566 B, Dec 3) recording apache-2.0 tag read 2026-12-03 and explicitly no LICENSE file in source tree", "evidence": "grep windows.conf for either specified name: no hits; bakeoff/weights/ contains only the three VV-010 tokenizer sets; licence note file present at cited path", "confidence": "high"},
+    {"claim": "Reverse census honest: complete tokenizer+config pairs listed include the three bakeoff sets plus pre_lv5 qwen35/qwen3vl/deepseek2/paddle/qianfan/sarvam30b dirs and a .tmp Qwen3-VL-8B 4-bit bundle — variant of qwen3vl dir explicitly not assumed 4B", "evidence": "return table with per-directory label sourcing; L1 verified bakeoff weights dir listing (3 sets) and qwen35 dir contents"}
+  ],
+  "defects_found_in_the_return": [
+    {"severity": "low", "defect": "Disposition wording inconsistency: WT header reads 'Status: CLOSED — FAIL' while the return head reads 'Status: PASS — read-only census complete'. The packet's acceptance criteria are census-completeness criteria (met), so PASS is the correct packet disposition; FAIL presumably encodes 'specified bases unavailable' outcome. A board reader scanning WT headers could misread the work as failed. Substance unaffected.", "confidence": "high"}
+  ],
+  "substantive_finding": "Neither specified pilot base (Qwen3.5-0.8B, Qwen3-VL-4B) exists locally as a runnable set: Qwen3.5-0.8B has tokenizer+config+README metadata but no weights; Qwen3-VL-4B has only a licence evidence note (apache-2.0 tag recorded 2026-12-03, no LICENSE file in its source tree) and no artefacts. windows.conf has no entry for either. The retain/source-vs-revise decision therefore cannot be executed locally today for either specified base — sourcing weights (with licence gate) or revising the base list is squarely Srujan's call, now on a complete local picture. No substitute base is recommended by this census.",
+  "risks_carried_forward": [
+    "Pre_lv5 qwen3vl tokenizer set's exact variant is unverified (not assumed 4B) — do not cite it as Qwen3-VL-4B presence in any future packet.",
+    "Licence facts are recorded-as-read notes (2026-12-03), not fresh licence determinations; pilot sourcing still needs its licence gate."
+  ],
+  "next_dispatch": "VV-2026-12-06-019 (VV-L15 full-list completion: round-trip + savings for remaining ranks to list end, k=max per tokenizer) — keep-working directive",
+  "confidence": "high"
+}

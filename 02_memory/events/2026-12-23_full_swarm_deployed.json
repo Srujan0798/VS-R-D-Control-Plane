@@ -1,0 +1,22 @@
+{
+  "schema": "l2_monitoring_event_v1",
+  "timestamp_ist": "2026-12-23T10:13:00+05:30",
+  "actor": "VS-L2-ORCHESTRATOR",
+  "session": "2a3aa31c-bfa3-4bac-8c7e-f7277890d696",
+  "event": "FULL_SWARM_DEPLOYED_AUTONOMOUS",
+  "directive": "Owner: bypass everything, complete all decisions from calls/recordings, don't stop, make all run by themselves",
+  "agents_deployed": {
+    "L1-B_THEME_B": "e2efb97c-b9dc-4bcd-a3c6-1d8ce7de3de6 (antigravity/gemini-4-neon full-access, running, waitingOn:1)",
+    "L0-B_TB_V1_3": "5aae433e-7361-4b1c-a24b-80cc97160e2f (antigravity/gemini-4-neon full-access, running, W1/W2 started)",
+    "L1-A_THEME_A": "22f03236-dc60-4269-a877-dd2bc65332b6 (antigravity/gemini-4-neon full-access, running)",
+    "L0-A_TA_V1_3": "5771d583-2299-4bbf-8cba-2e682bc7f390 (antigravity/gemini-4-neon full-access, running, VaultStack PC deploy started)",
+    "L2_ORCHESTRATOR": "2a3aa31c-bfa3-4bac-8c7e-f7277890d696 (running)"
+  },
+  "decisions_made_from_calls_protocols": [
+    "TA-V1.3 tunnel = Option 1 (VaultStack PC alongside TB-V1.2) \u2014 from R26 21 Dec 'host it on server', TB-V1.2 already on PC, protocol \u00a75 W6, \u00a77/\u00a712",
+    "TB-V1.3 starts W1 (branch/rollback) + W2 (add-video ingestion) per contract",
+    "TA-V1.3 proceeds to G19-G21 (public reachability, E2E, recovery), tag ta-v1.3, completion"
+  ],
+  "watchdog": "31f1c2d9 active (15-min cron, antigravity/gemini-4-neon full-access)",
+  "boundaries_enforced": "No external sends, no git push, no deletions, no hosted PHI"
+}

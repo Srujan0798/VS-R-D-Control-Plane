@@ -1,0 +1,89 @@
+{
+  "info": {
+    "id": "ses_db5862c2dffeDGmGNG7Wmufiw8",
+    "projectID": "802d3c355ad3af433de72db980549e9f2afc72de",
+    "agent": "notools",
+    "model": {
+      "id": "glm-5.4",
+      "providerID": "zai-coding-plan",
+      "variant": "default"
+    },
+    "cost": 0,
+    "tokens": {
+      "input": 461,
+      "output": 16,
+      "reasoning": 525,
+      "cache": {
+        "read": 0,
+        "write": 0
+      }
+    },
+    "outcome": "failed",
+    "time": {
+      "created": 1796545827810,
+      "updated": 1796545838505,
+      "busy": 1796545827839,
+      "idle": 1796545828578
+    },
+    "title": "ROUTE_OK token response",
+    "location": {
+      "directory": "/Users/srujansai/Desktop/VS R&D CP"
+    }
+  },
+  "messages": [
+    {
+      "id": "msg_24a79d3ee001WqeTd1ORm8uuma",
+      "time": {
+        "created": 1796545827861
+      },
+      "text": "Reply with exact token ROUTE_OK only.",
+      "files": [],
+      "type": "user"
+    },
+    {
+      "id": "msg_24a79d424001711CZMYu72oprC",
+      "time": {
+        "created": 1796545827885,
+        "completed": 1796545828575
+      },
+      "type": "assistant",
+      "agent": "notools",
+      "model": {
+        "id": "glm-5.4",
+        "providerID": "zai-coding-plan",
+        "variant": "default"
+      },
+      "content": [],
+      "snapshot": {
+        "start": "eb3487ccf68b3b67615284092b474356cdcfe5ee",
+        "end": "eb3487ccf68b3b67615284092b474356cdcfe5ee",
+        "files": []
+      },
+      "finish": "error",
+      "error": {
+        "type": "provider.quota",
+        "message": "Weekly/Monthly Limit Exhausted. Your limit will reset at 2026-12-06 20:52:38",
+        "status": 429,
+        "response": {
+          "body": "{\"error\":{\"code\":\"1310\",\"message\":\"Weekly/Monthly Limit Exhausted. Your limit will reset at 2026-12-06 20:52:38\"}}"
+        }
+      }
+    },
+    {
+      "id": "msg_24a79d6e20011JzYwuKyT6IkRT",
+      "time": {
+        "created": 1796545828578
+      },
+      "type": "idle",
+      "outcome": "failed",
+      "error": {
+        "type": "provider.quota",
+        "message": "Weekly/Monthly Limit Exhausted. Your limit will reset at 2026-12-06 20:52:38",
+        "status": 429,
+        "response": {
+          "body": "{\"error\":{\"code\":\"1310\",\"message\":\"Weekly/Monthly Limit Exhausted. Your limit will reset at 2026-12-06 20:52:38\"}}"
+        }
+      }
+    }
+  ]
+}

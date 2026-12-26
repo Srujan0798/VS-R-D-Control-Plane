@@ -1,0 +1,49 @@
+{
+  "always_on_skills": ["graphify", "catchup", "readchk", "nba", "factchk", "mandela", "ssotize", "laya-gate", "ecc:deep-research", "ecc:research-ops", "ecc:ecc-guide", "ecc:ecc-recipes", "ecc:market-research", "ecc:scientific-thinking-literature-review", "ecc:eval-harness", "ecc:benchmark-methodology", "ecc:pytorch-patterns", "ecc:mle-workflow", "ecc:verification-loop", "ecc:unified-memory", "ecc:terminal-ops", "ecc:council-multi-model", "ecc:living-docs-governance", "ecc:santa-method", "ecc:loop-design-check", "ecc:security-review", "ecc:product-lens", "ecc:operator-approval-loop", "ecc:cost-tracking", "superpowers:systematic-debugging", "superpowers:verification-before-completion", "superpowers:dispatching-parallel-agents", "workflow-authoring", "anthropic-skills:docs"],
+  "packet_id": "MC-2026-12-13-004",
+  "source_event_id": "2026-12-13_owner_pin_mediacell_execute_001",
+  "created_date_ist": "2026-12-13",
+  "target_project": "mediacell",
+  "target_workspace_id": "wks_d90968e3bafc9f67",
+  "classification": "OWNER_PINNED_EXECUTION_SOURCE_INGEST_BASELINE_AND_OFFICIAL_ROUTE_DELTA",
+  "priority": "ACTIVE_OWNER_PINNED",
+  "summary": "Resume mediaCell only. Preserve MC-002 and every accepted output, refresh durable memory, ingest new mediaCell-relevant sources, poll for explicit owner outreach/asset directives, and perform a bounded read-only delta check of the seven existing P1 official routes. No external action.",
+  "source_evidence": {
+    "owner_pin": "/Users/srujansai/Desktop/VS R&D CP/02_memory/events/2026-12-13_owner_pin_mediacell_execute_001.json",
+    "mc002_return_sha256": "5120f12d40c06e3c3e4cea27817cd1f4aa598a73a36461e7ca30ee7a2414c34e",
+    "mc003_return_sha256": "51ecf27612fd9f3df67d3b3291dfe6df76f2d466063ce0dd9116b4fd4eac58c6",
+    "accepted_rows": "196 = 165 active + 31 HOLD; accepted canonical outputs are byte-frozen",
+    "existing_p1_scope": "Arabic.ai, AudioShake, Mubert, Snorkel AI, SoundCloud, Stability AI, Toloka only",
+    "rights_gate": "No rights-cleared local asset; ten rights dimensions MISSING; no outreach directive is inferred from the general execution resume"
+  },
+  "instructions": [
+    "Follow /Users/srujansai/Desktop/mediaCell/AGENTS.md START HERE: read STATUS.md, this packet, run the append-only raw-memory all refresh and current verifier, then read the refreshed owner-input index before acting.",
+    "Verify shasum -a 256 -c MANIFEST.sha256, the sealed MC-002 return hash, and byte identity of the local and CP MC-003 returns. Do not modify any accepted or sealed file.",
+    "Inventory and ingest only genuinely new mediaCell-relevant WhatsApp, call, Drive and control-plane source material already available locally. Preserve source bytes or exact text under attempt-unique paths in 02_memory/sources/, with a hash/path/provenance manifest. Do not ingest P05 content, patient content, credentials, or unrelated personal material.",
+    "Poll the newly available owner-source material for an explicit mediaCell outreach directive or rights-cleared asset directive. If none exists, record NO_NEW_OWNER_OUTREACH_DIRECTIVE and NO_NEW_RIGHTS_CLEARED_ASSET; do not manufacture either directive.",
+    "Using only the existing seven P1 official URLs and the MC-003 evidence as baseline, make a bounded read-only official-source delta check. Record access status, page date where published, material route/procurement/data-licence/rights changes, exact official URLs and evidence quotes under work/mc004/. No forms, account creation, submissions, contact expansion or new contact details.",
+    "Write work/mc004/MC-2026-12-13-004_return.md and a byte-identical CP copy at /Users/srujansai/Desktop/VS R&D CP/05_returns/mediacell/MC-2026-12-13-004_return.md. Include commands, hashes, source deltas, baseline integrity, P04 separation, owner-directive poll result, exceptions and genuine remaining gates. Do not call the return frozen, retired, independently reviewed or externally ready.",
+    "After this bounded pass, continue only genuine new source ingestion or a new explicit owner mediaCell directive. Do not create make-work research or dispatch additional agents without owner approval."
+  ],
+  "acceptance_criteria": [
+    "Accepted manifest verifies 6/6 and sealed MC-002 hash remains 5120f12d40c06e3c3e4cea27817cd1f4aa598a73a36461e7ca30ee7a2414c34e.",
+    "Raw-memory refresh and current verifier complete with reproducible output; any changed check count is reported rather than forced to 59/59.",
+    "Every ingested source has path, hash, provenance and mediaCell relevance; P05 and patient content are excluded.",
+    "Seven existing P1 routes have official-source delta records or explicit unavailable dispositions under work/mc004/.",
+    "Owner outreach and asset directive poll results are explicit; no external action occurs without a specific owner directive.",
+    "Local and CP return copies are byte-identical and no freeze, retirement, external readiness or independent-review claim is invented."
+  ],
+  "excluded_scope": [
+    "No P05 or other-project sources, execution or writes",
+    "No external outreach, email, message, form, account, procurement, sale or commitment",
+    "No patient/medical content or credentials",
+    "No modification of accepted 196-row outputs or sealed returns",
+    "No generic contact-list expansion or make-work research",
+    "No additional agent dispatch, freeze or retirement without owner approval",
+    "No git push, rm or deletion"
+  ],
+  "delivery_status": "CANCELLED_BEFORE_DISPATCH_OPEN_PAUSED_NO_WORK",
+  "acknowledged": false,
+  "confidence": "high for owner pin, preserved baselines and authorized bounded scope; unknown for new sources and current official-page deltas",
+  "return_path": "05_returns/mediacell/MC-2026-12-13-004_return.md"
+}

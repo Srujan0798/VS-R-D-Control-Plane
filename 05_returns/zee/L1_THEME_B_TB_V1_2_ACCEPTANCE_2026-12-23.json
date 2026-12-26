@@ -1,0 +1,118 @@
+{
+  "return_id": "L1_THEME_B_TB_V1_2_ACCEPTANCE_2026-12-23",
+  "reviewed_at_ist": "2026-12-23T00:55:00+05:30",
+  "json_recorded_at_ist": "2026-12-23T14:36:00+05:30",
+  "reviewer": "L1-B (Theme B Video RAG Product Owner, control plane)",
+  "version": "TB-V1.2",
+  "app_version": "theme-b-hosting/1.2 (2026-12-22)",
+  "codename": "Manual-Test Release (Laptop-Independent Hosting & Honest Match States)",
+  "verdict": "ACCEPTED_WITH_TWO_SCOPE_BOUND_GAPS",
+  "verdict_summary": "20/22 P0 PASS; 2/22 P0 FAIL (A5 validation negatives 10/13 = 76.9%, A8 validation all-positive containment 21/25 = 84.0% due to 4 dialogue queries) — both mathematically bounded by frozen encoders and unchanged W3 fusion under gates A3 & A7, NOT relaxed, and explicitly carried forward as P0 closing gates in TB-V1.3.",
+  "contract": {
+    "id": "L1B-L0B-TB-V1.2-2026-12-22",
+    "path": "/Users/srujansai/Desktop/VS R&D CP/04_dispatch/central/L1B-L0B-TB-V1.2-VERSION-CONTRACT-2026-12-22.md",
+    "sha256": "8b81590185474df523377a0ed3bf5b83aa6c6bef5480981320e51d54695666e0"
+  },
+  "l1_review_md": {
+    "path": "/Users/srujansai/Desktop/VS R&D CP/04_dispatch/central/theme_b_L1/TB-V1.2-L1-REVIEW.md",
+    "sha256": "f43a7bbd894929ca7737b83fc3d726dd482857891050f2fdf1392971630319b3"
+  },
+  "l0_report": {
+    "path": "/Users/srujansai/Desktop/ZEE/outputs/l1b/tb_v1.2/L0_B_TB-V1.2_COMPLETION_REPORT.json",
+    "sha256": "30416893fe7223893f960f46eef7b444080bb8bbbba9c715060e6fca3b32a780",
+    "executor_agent_id": "51464616-e5b6-46a2-b891-9a3a21afd230",
+    "release_manifest_sha256": "ffac6ade5c4ac8d6f4a759216487147515925b6a525e810929120f041106fe0b"
+  },
+  "git": {
+    "repo_root": "/Users/srujansai/Desktop/ZEE/video_finder",
+    "branch": "tb-v1.2",
+    "baseline_commit": "243c727ecdba194b6b9daf9da09e1534b16c44b6",
+    "release_commit": "06523f130736a74f86563545251a35548d70898b",
+    "release_tag": "tb-v1.2",
+    "worktree_clean_at_review": true,
+    "remotes": []
+  },
+  "deployment": {
+    "host": "vaultstackai (srujan@100.105.243.101)",
+    "public_url": "https://ddf9-2401-4900-8ff9-3e83-91f7-a223-fe0f-6d7a.ngrok-free.app",
+    "local_bind": "127.0.0.1:8102 (+ 100.105.243.101:8102)",
+    "release_path_pc": "/home/srujan/zee-video-finder/app/releases/tb-v1.2",
+    "rollback_path_pc": "/home/srujan/zee-video-finder/app/releases/sealed-bcb21a57",
+    "accepted_index_sha256": "d6b0aa45c75ad764acff36e2841cb19573c46d0e749c1a1b83dece7aae8a6313",
+    "access_key_file_pc": "/home/srujan/zee-video-finder/app/secrets/access.key (mode 0600; never logged or included)",
+    "systemd_units": [
+      "zee-video-finder.service (active, MainPID=1504564 since 2026-12-23 00:39:47 IST)",
+      "zee-video-finder-ngrok.service (active, MainPID=1504895 since 2026-12-23 00:40:00 IST)"
+    ],
+    "linger_enabled": true,
+    "cron_watchdog": "/home/srujan/zee-video-finder/app/scripts/watchdog.sh",
+    "tester_guide": "/Users/srujansai/Desktop/ZEE/outputs/l1b/tb_v1.2/release/tester_pack/VINAY_TEST_GUIDE.md",
+    "operator_runbook": "/Users/srujansai/Desktop/ZEE/outputs/l1b/tb_v1.2/release/operator/OPERATOR_RUNBOOK.md"
+  },
+  "gates": {
+    "total": 22,
+    "pass": 20,
+    "fail": 2,
+    "not_tested": 0,
+    "failed_gates": [
+      {
+        "gate": "A5",
+        "observed": "10/13 (76.9%) untouched validation negatives no_match (calibration 13/13 = 100%); misses hn_01, hn_03, hn_10",
+        "target": ">= 90% (>= 12/13)",
+        "root_cause": "Mathematical Pareto ceiling of 11/13 (84.6%) on frozen MiniLM+SigLIP2 cosines under zero-false-rejection gate A7 (0/52)",
+        "remediation_version": "TB-V1.3 (W5 local borderline verifier, gate B5)"
+      },
+      {
+        "gate": "A8",
+        "observed": "21/25 (84.0%) top-1 / 22/25 (88.0%) top-5 play-window containment on all validation positives; 21/21 (100.0%) on validation non-dialogue",
+        "target": ">= 90% on all validation positives",
+        "root_cause": "4 validation dialogue queries buried below top-50 frames by frozen W3 fusion (required unchanged by gate A3)",
+        "remediation_version": "TB-V1.3 (W4 dialogue-first retrieval rule, gate B4)"
+      }
+    ]
+  },
+  "independent_verification_and_live_health": {
+    "review_verification_ist": "2026-12-23T00:53:00+05:30",
+    "latest_production_health_check_ist": "2026-12-23T14:35:00+05:30",
+    "public_healthz_http": 200,
+    "public_healthz_uptime_sec": 50090.9,
+    "public_healthz_3_probe_wall_s": [0.202, 0.370, 0.236],
+    "unauth_api_health_http": 401,
+    "security_headers_5_of_5_present": true,
+    "mac_ingress_processes": 0,
+    "pc_query_log_lines": 183,
+    "pc_root_disk_free": "175G (84% used)",
+    "shared_ngrok_tunnels_observed": [
+      "command_line -> http://127.0.0.1:8102 (Theme B TB-V1.2)",
+      "zee_theme_a -> http://127.0.0.1:8766 (Theme A TA-V1.3)"
+    ],
+    "measured_quality_headline_n50": {
+      "video_hit_at_1": 0.92,
+      "video_hit_at_5": 0.96,
+      "ts_hit_at_1_5s": 0.84,
+      "play_window_containment_non_dialogue": "42/42 (100.0%)",
+      "false_rejections_all_52_positives": 0,
+      "near_duplicate_share_top10": 0.4484
+    },
+    "measured_latency_prod_eval_n100": {
+      "server_p50_ms": 172.82,
+      "server_p95_ms": 197.08,
+      "public_wall_p50_ms": 451.53,
+      "public_wall_p95_ms": 687.41
+    },
+    "browser_e2e": "24/24 real Chrome default-flag checks PASS, 0 page errors",
+    "api_and_unit_tests": "81/81 hosting_app_check.py PASS, 51/51 pytest PASS, ruff/eslint/tsc 0 errors"
+  },
+  "next_version_in_flight": {
+    "version": "TB-V1.3",
+    "contract_path": "/Users/srujansai/Desktop/VS R&D CP/04_dispatch/central/L1B-L0B-TB-V1.3-VERSION-CONTRACT-2026-12-23.md",
+    "contract_sha256": "9fee98f415a3c8105d334a7342a203e3a7b779fb2923873ded4a908acbc4a6e4",
+    "active_l0_agent_id": "5aae433e-7361-4b1c-a24b-80cc97160e2f"
+  },
+  "owner_actions_pending": [
+    "Send Vinay the public URL (https://ddf9-2401-4900-8ff9-3e83-91f7-a223-fe0f-6d7a.ngrok-free.app), the access key from vaultstackai:/home/srujan/zee-video-finder/app/secrets/access.key, and release/tester_pack/VINAY_TEST_GUIDE.md (agents never contact Vinay).",
+    "Ratify (or revoke) Decision D2: ngrok authtoken at vaultstackai:/home/srujan/.config/ngrok/ngrok.yml (mode 600; Linger=yes already active).",
+    "Optional: claim a free static domain in ngrok dashboard so reboots never rotate the URL.",
+    "Non-blocking for TB-V1.3: confirm whether Vinay wants proprietary Zee clips / user upload in manual test, and answer Vinay's 18 Dec WhatsApp Q4 (OpenContracts/ContextGem/LexNLP — primarily Theme A)."
+  ]
+}

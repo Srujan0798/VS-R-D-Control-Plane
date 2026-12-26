@@ -1,0 +1,46 @@
+{
+  "packet_id": "VV-2026-12-06-026",
+  "supersedes": null,
+  "source_event_id": "2026-12-06_vv_025_verified_001",
+  "created_at": "2026-12-06T23:48:00+05:30",
+  "target_project": "vault_vision",
+  "target_agent_id": "fd00ab4a-0166-4163-a60e-9d81d3f986e3",
+  "classification": "READINESS_CENSUS_AND_SPEC",
+  "priority": "LOW",
+  "summary": "Srujan directed 2026-12-06 ~20:45 IST: do not stop, keep leads working (route change if a model runs out). VV-026 advances VV-L09 (methodology doc and revised architecture, Google docs) by readiness census + diff-protocol spec: BACKLOG VV-L09 says 'owner exports the two Google docs to text; diff against docs/canon/10_M1/01_DESIGN.md. Needs: owner. Blocked by: the docs are outside South.' This packet verifies from disk what exists today (01_DESIGN.md current state/hash/lines, any exported Google-doc text already in repo from prior sessions, related canon design docs), drafts the diff protocol (section mapping, claim-level comparison rules, output format) as a sidecar for owner approval, and lists the exact export requests as owner TBDs. No web access, no doc edits, no diff computed against imagined exports.",
+  "source_evidence": {
+    "prior_packet": "VV-2026-12-06-025 (L1-verified PASS): labelling send package complete on disk (6/6 components), nothing sent; SOP internal 540-row figure flagged stale vs 4,331 queue",
+    "vv_l09_row": "BACKLOG VV-L09 (IN-PROGRESS): methodology doc and revised architecture (Google docs). Next: owner exports the two Google docs to text; diff against docs/canon/10_M1/01_DESIGN.md. Needs: owner. Blocked by: the docs are outside South",
+    "design_target": "docs/canon/10_M1/01_DESIGN.md (verify existence/hash/line count from disk; it is the diff baseline)",
+    "export_search_space": "Repo-wide text exports of the two Google docs if any prior session already exported them (search docs/, harness/ for exported methodology/architecture texts by content markers from 01_DESIGN.md headings) — census must report found/not-found per location class, not assume absence"
+  },
+  "instructions": [
+    "Task 0 — Named WT block first (board rule). harness/PASTES.md (ACTIVE Phase 1 block) authorises only dispatched Hack7 workers running named WT blocks from harness/hack7/tasks/WT-*.md. Before any census, create harness/hack7/tasks/WT-VV-L09-SPEC-20261206.md with Status: ACTIVE, this packet id (VV-2026-12-06-026), scope, hard limits and closeout mirroring the VV-007-025 WT pattern (header Status updated to CLOSED at closeout, not only the Result section), then work only under that block. If you judge even this insufficient authority, decline again plainly and stop — do not touch docs/canon either way (read-only in this packet regardless). Scratch only under harness/hack7/** (no /tmp writes).",
+    "Task 1 — Baseline census (read-only). Verify docs/canon/10_M1/01_DESIGN.md: exists, sha256, line count, top-level section headings inventory (list them). Search the repo for any existing text exports of the two Google docs (methodology + revised architecture): candidate locations docs/, harness/hack7/research/, docs/campaign/ — report per found file: path, sha256, size, heading overlap with 01_DESIGN.md (which sections it covers), or explicit NOT FOUND per search class with commands. Do not open external URLs; disk only.",
+    "Task 2 — Diff protocol spec (sidecar). Under harness/hack7/analysis/VV-L09/ write the diff protocol: section-mapping method (heading alignment across export vs 01_DESIGN.md), claim-level comparison rules (added/removed/changed/unchanged per section, with quotations), output format (per-section verdict table + annex of verbatim differing passages, hashes for both source texts), and conflict handling (canon wins unless owner decides otherwise — stated as protocol default for owner confirmation, not assumed). If no exports exist on disk, the spec is explicitly conditional ('applies when owner exports land') with the exact export request list (which docs, format, naming, destination path suggestion) as numbered owner TBDs.",
+    "Task 3 — Return to 05_returns/vault_vision/VV-2026-12-06-026_return.md in your workspace (state if CP copy needed L1 copying), sha256 ledger (01_DESIGN.md + any exports found + spec + WT), STATUS.log PASS lines, BACKLOG.md VV-L09 row appended (readiness known, exports still owner-gated). Close WT header + Result CLOSED."
+  ],
+  "acceptance_criteria": [
+    "WT-VV-L09-SPEC-20261206.md ACTIVE before census, header CLOSED at end; writes only harness/hack7/** + harness/STATUS.log + return; docs/canon and all export candidates read-only throughout.",
+    "01_DESIGN.md verified from disk (sha256, lines, section inventory); export search completed per location class with found/not-found evidence and commands reproduced in return.",
+    "Diff protocol sidecar complete (mapping, claim rules, output format, conflict default flagged for owner confirmation) with export requests as numbered owner TBDs if exports absent — zero invented export content or diff results.",
+    "hard_negatives_v1.json byte-unchanged (03c90b7d...); candidate file byte-unchanged (8cea6d0b...); CV.PILOT unsigned + OCR_PAUSED untouched; VV-005-025 artefacts not rewritten; R-LEAK 78.9% + M2 Picker disclosures restated; no web access, training/inference/GPU/download/Sarvam call; no git push, deletion, or Vinay contact."
+  ],
+  "deadline": null,
+  "dependencies": [
+    "docs/canon/10_M1/01_DESIGN.md + repo-wide export candidates on disk (read-only)",
+    "BACKLOG VV-L09 row text as scope authority",
+    "CPU/local static census only (find/grep/read/hash); scratch under harness/hack7/** only"
+  ],
+  "excluded_scope": [
+    "No diff computed against nonexistent exports; no exports created, requested from any external party, or fetched from web.",
+    "No canon/design doc edits of any kind; protocol draft only.",
+    "No owner decisions taken (export format/destination, conflict default, approval gate all TBD).",
+    "No edits outside harness/hack7/**, harness/STATUS.log and the return path."
+  ],
+  "confidence": "medium",
+  "approval_required": false,
+  "delivery_status": "delivered",
+  "acknowledged": false,
+  "delivery_endpoint": "opencode/opencode/subq-savant-1.4-free"
+}

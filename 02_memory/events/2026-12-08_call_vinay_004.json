@@ -1,0 +1,244 @@
+{
+  "event_id": "2026-12-08_call_vinay_004",
+  "source": {
+    "filename": "Vinay Gahlot(00917976828201)_20261208140339.mp3",
+    "sha256": "30834bc9511dd8b282b1b1a49e3f4df813b596b74e95b609824208f8ed831fd4",
+    "format": "mp3",
+    "immutable_copy": "02_memory/sources/recordings/2026-12-08/Vinay Gahlot(00917976828201)_20261208140339.mp3"
+  },
+  "recording_date": "2026-12-08T14:03:39+05:30",
+  "speakers": [
+    "Vinay Gahlot",
+    "Srujan Sai"
+  ],
+  "items": [
+    {
+      "type": "REQUEST",
+      "statement": "Vinay asked Srujan to share the prepared company sample/test datasets used for RAG-RL; he recalled testing on approximately 19-20, but the exact referent and count must be verified from project evidence.",
+      "speaker": "Vinay Gahlot",
+      "confidence": "high",
+      "evidence": {
+        "source": "Vinay_Gahlot_00917976828201__20261208140339.json",
+        "pointer": "segments 3-8 and 15, 00:05-00:34 and 00:52-00:54",
+        "short_quote": "Can you share those files, like the test data sets which you have prepared?"
+      },
+      "projects": ["rag_rl"],
+      "deadline": null,
+      "requires_user_approval": true
+    },
+    {
+      "type": "STATUS",
+      "statement": "Vinay said his side is running other experiments in parallel, sees some promising approaches, and intends to combine approaches. This is his report, not independently verified project evidence.",
+      "speaker": "Vinay Gahlot",
+      "confidence": "medium",
+      "evidence": {
+        "source": "Vinay_Gahlot_00917976828201__20261208140339.json",
+        "pointer": "segments 9-12, 00:34-00:50",
+        "short_quote": "We are also doing some other experiments in parallel."
+      },
+      "projects": ["rag_rl", "portfolio"],
+      "deadline": null,
+      "requires_user_approval": false
+    },
+    {
+      "type": "STATUS",
+      "statement": "Srujan said his laptop is working and that he is working.",
+      "speaker": "Srujan Sai",
+      "confidence": "medium",
+      "evidence": {
+        "source": "Vinay_Gahlot_00917976828201__20261208140339.json",
+        "pointer": "segments 17-21, 00:57-01:02",
+        "short_quote": "My laptop is fine. I am working."
+      },
+      "projects": ["portfolio"],
+      "deadline": null,
+      "requires_user_approval": false
+    },
+    {
+      "type": "STATUS",
+      "statement": "Srujan described a second Medical part as made and referred to four audio calls previously sent. This is a call status statement only; it does not close the verified Medical detector, human-review or consent gates.",
+      "speaker": "Srujan Sai",
+      "confidence": "medium",
+      "evidence": {
+        "source": "Vinay_Gahlot_00917976828201__20261208140339.json",
+        "pointer": "segments 22-29, 01:02-01:20",
+        "short_quote": "I have also made this medical data sets the second part."
+      },
+      "projects": ["medical_dataset"],
+      "deadline": null,
+      "requires_user_approval": false
+    },
+    {
+      "type": "FACT",
+      "statement": "Vinay said he does not understand Bengali and knows Telugu. Speaker attribution is inferred from the dialogue because the transcript has no diarization.",
+      "speaker": "Vinay Gahlot",
+      "confidence": "medium",
+      "evidence": {
+        "source": "Vinay_Gahlot_00917976828201__20261208140339.json",
+        "pointer": "segments 30-38, 01:20-01:33",
+        "short_quote": "I know this is Bengali but I don't know Bengali."
+      },
+      "projects": ["medical_dataset"],
+      "deadline": null,
+      "requires_user_approval": false
+    },
+    {
+      "type": "STATUS",
+      "statement": "Srujan reported residual personal-data 'overlapping', rendered inconsistently by ASR as '16-11' and '11 to 12', and said it is not ready. The count and definition are not reliable enough to use as a verified metric.",
+      "speaker": "Srujan Sai",
+      "confidence": "low",
+      "evidence": {
+        "source": "Vinay_Gahlot_00917976828201__20261208140339.json",
+        "pointer": "segments 28-29, 39-40 and 45-49, 01:15-01:20, 01:33-01:40 and 01:49-02:14",
+        "short_quote": "So it's not ready."
+      },
+      "projects": ["medical_dataset"],
+      "deadline": null,
+      "requires_user_approval": false
+    },
+    {
+      "type": "OPEN_QUESTION",
+      "statement": "Vinay asked what 'overlapping' means and whether the AI model failed to identify the exact personal data, including non-numeric information such as names.",
+      "speaker": "Vinay Gahlot",
+      "confidence": "high",
+      "evidence": {
+        "source": "Vinay_Gahlot_00917976828201__20261208140339.json",
+        "pointer": "segments 41-61, 01:40-02:50",
+        "short_quote": "was the AI model not able to identify like what's the exact personal data?"
+      },
+      "projects": ["medical_dataset"],
+      "deadline": null,
+      "requires_user_approval": false
+    },
+    {
+      "type": "REQUEST",
+      "statement": "Vinay proposed starting with a timestamped transcript, identifying the personal-information spans from the text, mapping those words to the audio timeline, and removing the corresponding audio intervals.",
+      "speaker": "Vinay Gahlot",
+      "confidence": "high",
+      "evidence": {
+        "source": "Vinay_Gahlot_00917976828201__20261208140339.json",
+        "pointer": "segments 62-70, 02:50-03:27",
+        "short_quote": "then I'll map it on the timeline."
+      },
+      "projects": ["medical_dataset"],
+      "deadline": null,
+      "requires_user_approval": false
+    },
+    {
+      "type": "HYPOTHESIS",
+      "statement": "Vinay expected the direct timestamp-mapping approach to improve quality but warned that a brute-force implementation could consume excessive time, memory and storage on longer or more complex inputs.",
+      "speaker": "Vinay Gahlot",
+      "confidence": "medium",
+      "evidence": {
+        "source": "Vinay_Gahlot_00917976828201__20261208140339.json",
+        "pointer": "segments 71-84, 03:28-04:18",
+        "short_quote": "the main thing we need to solve is the time efficiency and the memory"
+      },
+      "projects": ["medical_dataset"],
+      "deadline": null,
+      "requires_user_approval": false
+    },
+    {
+      "type": "HYPOTHESIS",
+      "statement": "Srujan proposed profiling one audio properly, measuring step-wise resource use, and then combining sequential and parallel execution across steps and multiple audios rather than assuming full parallelization is safe or efficient.",
+      "speaker": "Srujan Sai",
+      "confidence": "medium",
+      "evidence": {
+        "source": "Vinay_Gahlot_00917976828201__20261208140339.json",
+        "pointer": "segments 85-95, 04:18-04:52",
+        "short_quote": "do one time properly then see like how much memory and all are doing"
+      },
+      "projects": ["medical_dataset"],
+      "deadline": null,
+      "requires_user_approval": false
+    },
+    {
+      "type": "DECISION",
+      "statement": "Vinay told Srujan to try the timestamped redaction approach. This authorizes bounded method mapping and planning; it is not evidence of consent for a full patient-dataset run or a release decision.",
+      "speaker": "Vinay Gahlot",
+      "confidence": "high",
+      "evidence": {
+        "source": "Vinay_Gahlot_00917976828201__20261208140339.json",
+        "pointer": "segments 96-103, 04:52-05:09",
+        "short_quote": "So yeah try this way."
+      },
+      "projects": ["medical_dataset"],
+      "deadline": null,
+      "requires_user_approval": false
+    },
+    {
+      "type": "HYPOTHESIS",
+      "statement": "Vinay cited prior video-analysis work as support for the approach and predicted it would work for audio. That prior work and the prediction were not independently verified in this call.",
+      "speaker": "Vinay Gahlot",
+      "confidence": "medium",
+      "evidence": {
+        "source": "Vinay_Gahlot_00917976828201__20261208140339.json",
+        "pointer": "segments 104-109, 05:09-05:31",
+        "short_quote": "we have already done some video analysis on this type of way"
+      },
+      "projects": ["medical_dataset"],
+      "deadline": null,
+      "requires_user_approval": false
+    },
+    {
+      "type": "REQUEST",
+      "statement": "Vinay repeated the RAG data request and explicitly asked for a Drive folder. The package must distinguish evaluation data from any claimed training data and must remain owner-review-only until Srujan approves release.",
+      "speaker": "Vinay Gahlot",
+      "confidence": "high",
+      "evidence": {
+        "source": "Vinay_Gahlot_00917976828201__20261208140339.json",
+        "pointer": "segments 110-117, 05:31-05:50",
+        "short_quote": "So just share a folder and drive."
+      },
+      "projects": ["rag_rl"],
+      "deadline": null,
+      "requires_user_approval": true
+    },
+    {
+      "type": "AMBIGUITY",
+      "statement": "The local Whisper transcript has no reliable speaker diarization. Speaker assignments in this event are inferred from conversational roles and content; exact quotations remain provisional pending human audio verification.",
+      "speaker": "VS-PORTFOLIO-ORCHESTRATOR",
+      "confidence": "high",
+      "evidence": {
+        "source": "Vinay_Gahlot_00917976828201__20261208140339.json",
+        "pointer": "transcript metadata note and segments 0-124",
+        "short_quote": "No reliable speaker labels."
+      },
+      "projects": ["portfolio"],
+      "deadline": null,
+      "requires_user_approval": false
+    },
+    {
+      "type": "AMBIGUITY",
+      "statement": "The closing RAG exchange uses both 'training' and 'evaluation'. It is not evidence that a new RL training run occurred; the verified deliverable requested is the existing sample/evaluation data folder.",
+      "speaker": "VS-PORTFOLIO-ORCHESTRATOR",
+      "confidence": "high",
+      "evidence": {
+        "source": "Vinay_Gahlot_00917976828201__20261208140339.json",
+        "pointer": "segments 110-116, 05:31-05:49",
+        "short_quote": "I'm having evaluation."
+      },
+      "projects": ["rag_rl"],
+      "deadline": null,
+      "requires_user_approval": false
+    }
+  ],
+  "routing": {
+    "rag_rl": "DISPATCH",
+    "medical_dataset": "DISPATCH",
+    "vault_vision": "NO_CHANGE"
+  },
+  "conflicts": [
+    "Srujan's statement that a Medical second part was made does not supersede the verified NOT COMPLETE/NOT RELEASED state: independent detector gate 6/206 leaked gold spans, human review and full-dataset consent remain open.",
+    "The ASR-rendered 11-12/16-11 'overlap' count is undefined and cannot be equated with the independent 6/206 detector result, the 21 kept-audio plus 9 blank-edge human-review flags, or zero measured residual on four samples.",
+    "Vinay's recollection of 19-20 must not be silently converted into a company count or coverage claim. Current production coverage remains 22/260 across the canonical checklist; 42/260 remains unadopted sidecar evidence.",
+    "The 7 December direction to limit extra Medical effort and the 8 December direction to try this approach together permit bounded method mapping/preparation, not an automatic full-dataset or heavy patient-audio run.",
+    "Vinay's prediction that the approach will definitely work is a hypothesis, not independent validation or an anonymization claim."
+  ],
+  "unresolved_questions": [
+    "Which exact company input files, evaluation labels/keys and result artefacts does Srujan approve for the Drive folder, and does the recalled 19-20 refer to companies, checklist points or something else?",
+    "Will Srujan authorize only synthetic profiling initially, or a separately approved bounded real-audio profiling run after human review and privacy gates?",
+    "Who is the competent Bengali human reviewer for the four staged samples, given Vinay said he does not understand Bengali?",
+    "What corrected replacements and full-dataset consent will close the existing Medical release gates?"
+  ]
+}

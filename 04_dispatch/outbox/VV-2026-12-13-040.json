@@ -1,0 +1,48 @@
+{
+  "always_on_skills": ["graphify", "catchup", "readchk", "nba", "factchk", "mandela", "ssotize", "laya-gate", "ecc:deep-research", "ecc:research-ops", "ecc:ecc-guide", "ecc:ecc-recipes", "ecc:market-research", "ecc:scientific-thinking-literature-review", "ecc:eval-harness", "ecc:benchmark-methodology", "ecc:pytorch-patterns", "ecc:mle-workflow", "ecc:verification-loop", "ecc:unified-memory", "ecc:terminal-ops", "ecc:council-multi-model", "ecc:living-docs-governance", "ecc:santa-method", "ecc:loop-design-check", "ecc:security-review", "ecc:product-lens", "ecc:operator-approval-loop", "ecc:cost-tracking", "superpowers:systematic-debugging", "superpowers:verification-before-completion", "superpowers:dispatching-parallel-agents", "workflow-authoring", "anthropic-skills:docs"],
+  "packet_id": "VV-2026-12-13-040",
+  "source_event_id": "2026-12-13_owner_pin_vision_resume_002",
+  "created_at": "2026-12-13T09:15:00+05:30",
+  "target_project": "vault_vision",
+  "target_agent_id": "cfa69c15-b94d-43d9-b1a0-817dafc2987b",
+  "classification": "PILOT_INCIDENT_ROOT_CAUSE_AND_RERUN_READINESS_CPU_ONLY",
+  "priority": "HIGH",
+  "summary": "After the owner pin 'resume exicute now man', do bounded CPU-only Vault Vision work: verify the VV-039 sealed history, finish the VV-029/031 pilot incident root-cause record with exact file:line evidence, deliver a tested total-wall-clock guard patch proposal without modifying the preserved harness in place, and write a re-run readiness checklist. No GPU, no training, no cleanup, no process signals, no personal-source ingestion.",
+  "source_evidence": {
+    "owner_pin": "02_memory/events/2026-12-13_owner_pin_vision_resume_002.json",
+    "sealed_return": "05_returns/vault_vision/VV-2026-12-11-039_return.md (sha256 80a0462bd20e1786e0c4db2e2eadd0e9404d56591cc7bf9edf4451cfc2a5a6d2)",
+    "launcher_log": "/tmp/vv029_pilot_run3.log (247 lines; sha256 4ce2efa92f58ccbe2b43b452637ec8c9e3f1eae53b287c26a1a88342b44e81c6 at L1 check)",
+    "local_out_logs": "harness/pre_lv5/vaultstack/out/pilot_paddle.txt (892 B, 0c527038...) and pilot_qwen3vl.txt (894 B, c921abfc... at L1 check)",
+    "remote_results_dir": "srujan@100.105.243.101:~/akd/south/harness/hack7/pilot/manifests/results/ (paddle_eval.jsonl 303183 B, paddle_run.json 521 B, paddle_train.jsonl 0 B, qwen3vl_eval.jsonl 536819 B, qwen3vl_run.json 636 B status running, qwen3vl_train.jsonl 0 B, no paddle.json, no qwen3vl.json)"
+  },
+  "instructions": [
+    "Verify and record the sealed history hashes for VV-039 (South and CP copies must both be 80a0462bd20e1786e0c4db2e2eadd0e9404d56591cc7bf9edf4451cfc2a5a6d2 and byte-identical). Read-only: never modify VV-039 or any sealed return.",
+    "Root-cause the pilot overrun from the actual scripts, quoting exact file:line: harness/pre_lv5/vaultstack/run_6h_pilot_now.sh (TOTAL_MINUTES, PER_BASE_MINUTES, sequential base loop) and harness/pre_lv5/vaultstack/pilot.sh (invocation of pilot_train with --minutes 180 per base, absence of any total wall-clock deadline or timeout around the sequential pair).",
+    "Reconcile the pilot evidence into one timeline: Paddle before-eval then SSH connection reset -> rc 255, zero training records, no final paddle.json; Qwen started 2026-12-11 00:11:19 (3h18m after the 360-minute window closed 2026-12-10 20:52:46), completed before-eval, printed the TRAINING banner with 'training window -2638.4s', persisted zero training records, entered AFTER eval, and was cut by SSH connection reset -> rc 255; qwen3vl_run.json stayed 'running' and was never finalized. Distinguish before-eval from training from a final result.",
+    "At most ONE read-only SSH capture is allowed to refresh remote process/result state (BatchMode, ConnectTimeout 15, read-only commands only: date, uptime, ps, ls, wc, cat of run metadata). No remote write, no signal, no restart, no GPU command. If it is denied or fails, record that as the evidence gap and continue.",
+    "Write a total-wall-clock guard patch PROPOSAL as a unified diff against the exact recorded file hashes of run_6h_pilot_now.sh and pilot.sh (e.g. a deadline computed once and enforced between bases / wrapped around the sequential pair), plus a test that simulates the deadline logic without executing the real launcher. Do NOT modify harness/pre_lv5 in place. Put patch, tests and their output under 05_returns/vault_vision/workers/VV-040_run/.",
+    "Write a re-run readiness checklist with every prerequisite and owner gate: NVML/admin driver alignment and reboot (VV-037 STILL_BLOCKED), owner base decision (Qwen3-VL-4B vs 2B identity/licence), explicit owner training approval, manifest presence, disk headroom, total-deadline enforcement, monitoring commands, stop conditions and evidence capture.",
+    "Return the evidence, patch, test output, checklist and residual gaps to South 05_returns/vault_vision/VV-2026-12-13-040_return.md and a byte-identical CP copy 05_returns/vault_vision/VV-2026-12-13-040_return.md."
+  ],
+  "acceptance_criteria": [
+    "VV-039 hashes verified in both locations and unchanged.",
+    "Overrun root cause is supported by exact file:line citations from the launcher scripts.",
+    "Timeline separates before-evaluation, training banner, persisted training records and final-result absence with evidence.",
+    "Patch applies cleanly to the recorded file hashes and its test passes; nothing under harness/pre_lv5 is modified in place.",
+    "Readiness checklist names every owner/admin gate and no step is executed.",
+    "No process is signalled, no GPU/training/inference runs, no cleanup or deletion happens, no personal source is ingested, no external contact is made."
+  ],
+  "excluded_scope": [
+    "No GPU/MPS/training/inference/model load",
+    "No process kill/signal/restart",
+    "No cleanup or deletion of VV-029/031 artifacts (requires explicit owner approval)",
+    "No WhatsApp/call/Drive/personal-source ingestion",
+    "No external contact, git push or rm",
+    "No modification of sealed returns, raw.md/raw_refined.md or the preserved harness in place"
+  ],
+  "hard_gates": ["No process kill", "No new training without owner approval", "VV-039 stays frozen"],
+  "delivery_status": "ready_for_dispatch",
+  "acknowledged": false,
+  "confidence": "high for local evidence; remote process state refreshed at most once read-only",
+  "return_path": "05_returns/vault_vision/VV-2026-12-13-040_return.md"
+}

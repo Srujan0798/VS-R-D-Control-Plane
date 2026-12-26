@@ -1,0 +1,31 @@
+{
+  "id": "2026-12-26_0345_u1_u5_ui_increment_verified_accepted",
+  "timestamp": "2026-12-26T03:45:00+05:30",
+  "actor": "VS-L2-ORCHESTRATOR",
+  "type": "l1_return_verified_accepted",
+  "l1_a_u1_u5_increment": {
+    "status": "ACCEPTED (L2 disk-verified)",
+    "return": "05_returns/zee/L2A_RETURN_U1_U5_UI_FEATURES_2026-12-26.md (4,793 B, 4c38fff0919e5dca88bf6497eae41862b9c7fe9d1a0a06c8f6c231f3ca93cf15 - exact match)",
+    "features": {
+      "U1_resizable_panel": "pdf-scroll container resize:both + overflow:auto",
+      "U2_page_jump_full_page_highlight": "page-jump form + goToPage(); full-page overlay when geometry null (photo-PDF)",
+      "U3_ctrl_f_search": "pdf-search-input with Ctrl-F/Cmd-F + results counter",
+      "U4_photo_pdf_page_numbers": "Page X of Y always + photo-pdf-badge + data-photo-pdf",
+      "U5_flag_for_another_review": "pre-existing ReviewDecision 'flagged' with opinion wording confirmed"
+    },
+    "component": "frontend/src/components/PdfViewer.tsx 14,727 B mtime 03:41:23 + PdfViewer.test.tsx 6,966 B; all 5 feature markers present",
+    "new_bundle": {
+      "file": "frontend/dist/assets/index-ipB5RbU9.js",
+      "sha256": "a59fa9505c89907b19ff2897a513c4a2f80bbe34644452b3f4890f03bec15c39 (exact match)",
+      "bytes": 773591,
+      "claimed_bytes": 773590,
+      "note": "L2-measured size 1 B above L1-A's claimed 773,590 - cosmetic, hash is authoritative",
+      "deployed": false
+    },
+    "tests": "L1-A reports 102/102 pass (+7 new), typecheck pass, build success; L2 did not re-run tests - test-run claim recorded as L1-reported",
+    "engine_freeze_verified": "decide.py 22,161 B / 22:04:18 unchanged; pipeline.py, schema.py mtimes 23 Dec unchanged",
+    "prod": "still serves stale TA-V1.3 index-BUDfHPUC.js per 03:05 probe; nothing deployed"
+  },
+  "owner_decision_now_ships": "approving redeploy ships viewer fix (current build replaces stale TA-V1.3) AND all five Vinay UI asks in one production change; pin OCR engine (rapidocr vs tesseract) in the same pass",
+  "l2_purity": "no project code written, no worker dispatch, no model routing, no external contact, no git push"
+}

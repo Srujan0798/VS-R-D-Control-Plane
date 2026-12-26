@@ -1,0 +1,99 @@
+Subject: Vault Stack R&D — verified progress, current outputs and next milestones
+
+Hi Vinay,
+
+Here is one consolidated update across the three workstreams. I have separated what is demonstrable today from ongoing work and blockers. The short position is: financial due diligence has a working evidence-backed demonstration but needs much broader checklist coverage; Medical has four locally processed review samples, and the latest second-pass checks report zero measured residual identifiers on all four, pending my ear-check before release; and Vault Vision has its next training preparation ready locally, but GPU training has not started because the server connection is blocked.
+
+1. Financial due diligence
+
+Objective
+Turn company filings into due-diligence answers that an analyst can verify directly against the source document.
+
+What is working now
+The current system produces a 20-point checklist with the figure, filing, page, reporting period, scope and supporting arithmetic for answered rows. It refuses to provide a figure when the evidence is incomplete or ambiguous.
+
+A fresh demonstration on 11 Reliance PDFs containing 166 pages produced five fully answered rows and two partial rows. The other rows were explicitly classified as not extractable, not in the folder, or not testable. One demonstration calculates goodwill and intangibles as 8.67% of total assets and shows the underlying figures, periods, scope, filings and pages.
+
+Measured result
+Across the 12 benchmark companies with previously fixed answer keys, the system bound 81 of 144 audited figures with no wrong figures against those answers. Ten of 13 benchmark companies met the defined pass bar; the six development companies also passed, but they are not independent validation. Reliance’s 12 milestone items remain unscored because their answer key is unknown.
+
+Coverage is still limited: 22 of 260 checklist rows are fully answered. A measured processing run also took 32.32 minutes on 1,235 PDFs containing 6,876 pages; that is a separate timing measurement, not a claim that every checklist item was answered.
+
+What is differentiated
+The useful distinction is the verification layer: the system checks the figure, year, reporting scope, arithmetic and source location rather than producing an unsupported narrative answer.
+
+What the RL test actually showed
+We ran a small learning experiment in which the retriever was trained using exact evidence checks as its reward. The verified-reward approach tied simple keyword search at 25 of 55 certified answers and retained one wrong restated figure inherited from the keyword-search candidates. It therefore failed the zero-wrong requirement. This is a real reinforcement-learning mechanism, but it is not an RL improvement to report.
+
+A separate title-expansion test moved zero checklist points. The path to broader coverage is therefore new document-type readers and answer rules, not simply adding more statement titles.
+
+Business value and next step
+This can reduce the time an analyst spends locating and checking financial figures. It is not yet a complete due-diligence product because most checklist rows remain unanswered.
+
+Next, we are expanding annual-report, shareholding and insider-trading coverage and adding only those extraction and comparison rules that preserve the same period, scope, arithmetic and citation checks. Any further RL work must outperform simple keyword search on held-out questions before we present it as an improvement.
+
+Target outcome
+The next target is at least 60 fully answered checklist rows with no wrong key-checked outputs, supported by a fresh reproducible evidence demonstration. This is a target, not the current result or a customer commitment.
+
+Resources
+No additional compute or commercial commitment is needed for the next technical step.
+
+2. Medical Dataset Intelligence
+
+Objective
+Prepare the Bengali medical recordings for downstream use while reducing exposure of identifying information and keeping patient content inside the authorized environment.
+
+Current position
+Four recordings have completed first-pass processing locally. Detected person names, doctor names and localities were replaced with silence. No audio was sent to an external processing service.
+
+Measured result
+Across approximately 952.6 seconds of audio, 100 detected spans were blanked: 93 person-name, 4 doctor-name and 3 locality spans. About 700.2 seconds fall within blanked regions.
+
+Automated first-pass checks found zero defective silent regions, zero recognized words cut in half, and zero detected spans that could not be mapped to audio time. All four staged copies are hash-identical to their processed outputs.
+
+The second-pass re-transcription and residual check found residual identifiers in two files. Bounded remediation was applied, and a fresh second-pass recheck now reports zero measured residual hits on all four files. The machine-readable recheck evidence has been persisted and the stats reconciled. This is not a claim of anonymization; my end-to-end human ear-check remains the release gate.
+
+Differentiation and business value
+The work uses local offline processing with a reproducible record of detected spans, audio transformations and automated checks. It also measures residual risk instead of treating name removal as proof of anonymization. This gives us a concrete privacy-validation process, but not yet a cleared dataset.
+
+Next step
+I will listen to all four files end to end and record a pass/fail decision for each. Only after that human review will I decide whether to send them. Additional Medical work remains paused after this closeout.
+
+Resources
+No new compute is required. Any external handover or broader use needs an explicit approved process after validation; the audio is not attached to this report.
+
+Target outcome
+Four locally reviewed samples with a zero-residual second-pass result and a clear release/no-release decision, including the remaining voice re-identification limitations.
+
+3. Vault Vision — Indic OCR
+
+Objective
+Produce a reliable Indic OCR model whose improvement is demonstrated on properly held-out evaluation data.
+
+Current position
+We have prepared 10,092 training and held-out records across five languages: 8,576 training and 1,516 held-out. Checks found zero page or document overlap with the 300-page candidate test set.
+
+Two candidate configurations, PaddleOCR-VL and Qwen3-VL-2B-Instruct, are prepared locally. LightOnOCR-2-1B remains on disk but is not yet connected to the training pipeline.
+
+Measured result and limitations
+On the stored 5,344-word set, the specialist reader recorded 85.4% word accuracy versus 76.1% for the aggregate picker measurement. Because 78.9% of this set overlaps training labels, this is non-independent method-ranking evidence, not a public benchmark or validated generalization result.
+
+A separate 22-language text-splitting simulation showed 15.9%–35.5% fewer tokens. Actual OCR quality and training-speed improvements remain unmeasured.
+
+Differentiation and business value
+The approach combines locally trainable models with Indic-specific text preparation, targeted vowel/conjunct error examples and selective second reads for uncertain words. This preserves a credible path toward an Indic OCR system we control and can evaluate properly. Deployment claims should wait for an independent held-out result and an executable model demonstration.
+
+Ongoing/blocker
+The existing GPU host is not reachable, so no training has started and no remote GPU, storage or software readiness is confirmed. The proposed pilot records before/after character-error results but does not save a reusable trained model file. A separate checkpoint save/reload and inference path has now been implemented and passed 36 small local tests, including malformed-input and approval checks. That is a tested local capability, not a real trained checkpoint or deployable model.
+
+Next step
+Restore the secure server connection, verify the remote GPU, storage, model files and dependencies, and only then run the capped sequential pilot for PaddleOCR-VL and Qwen3-VL-2B. The labelling scope is now reconciled at 300 pages / 300 documents / 21 languages, with a clean SOP, worked samples and a process video; the older 540-page text is historical. The evaluation set still needs its human transcription and checks, so it is not yet a completed gold-labelled set.
+
+Resources
+We need the existing Linux GPU host restored to the Vault Stack Tailscale network or a reachable address for it. I am not requesting new hardware or GPU permission again before those checks.
+
+Target outcome
+Independently verified before/after character-error results for the two runnable candidates, leading to a go/no-go decision on fuller fine-tuning. A deployable model will require a separate model-saving and held-out evaluation step.
+
+Regards,
+Srujan

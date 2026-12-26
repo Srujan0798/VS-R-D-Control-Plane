@@ -1,0 +1,35 @@
+{
+  "always_on_skills": ["graphify", "catchup", "readchk", "nba", "factchk", "mandela", "ssotize", "laya-gate", "ecc:deep-research", "ecc:research-ops", "ecc:ecc-guide", "ecc:ecc-recipes", "ecc:market-research", "ecc:scientific-thinking-literature-review", "ecc:eval-harness", "ecc:benchmark-methodology", "ecc:pytorch-patterns", "ecc:mle-workflow", "ecc:verification-loop", "ecc:unified-memory", "ecc:terminal-ops", "ecc:council-multi-model", "ecc:living-docs-governance", "ecc:santa-method", "ecc:loop-design-check", "ecc:security-review", "ecc:product-lens", "ecc:operator-approval-loop", "ecc:cost-tracking", "superpowers:systematic-debugging", "superpowers:verification-before-completion", "superpowers:dispatching-parallel-agents", "workflow-authoring", "anthropic-skills:docs"],
+  "packet_id": "MD-2026-12-11-034",
+  "source_event_id": "2026-12-11_owner_p05_live_raw_restart_directive_001",
+  "created_at": "2026-12-11T01:14:00+05:30",
+  "target_project": "medical_dataset",
+  "target_agent_id": "de58a69b-0aca-48d7-9214-748207039e1f",
+  "classification": "LOCAL_ONLY_PROJECT_SESSION_RAW_REFINED_RECONSTRUCTION",
+  "priority": "HIGH",
+  "summary": "Build Medical's raw.md/raw_refined.md from all available project-relevant Claude, Grok, OpenCode and Paseo sessions using deterministic local extraction. G-PHI remains closed: hosted agents must not read, print, quote or return patient/session content; CP receives only aggregate counts, paths and hashes.",
+  "source_evidence": {
+    "owner_event": "02_memory/events/2026-12-11_owner_p05_live_raw_restart_directive_001",
+    "reference_builder": "_inbox_from_L1/reference_raw_reconstruction/build_raw_owner_inputs_v2_2026-12-10.py",
+    "reference_verifier": "_inbox_from_L1/reference_raw_reconstruction/verify_raw_owner_inputs_2026-12-10.py",
+    "privacy_boundary": "No patient audio, patient text, real derived patient output or raw session message content may enter a hosted prompt/tool result or leave the Medical workspace."
+  },
+  "instructions": [
+    "Inventory source paths and metadata only. Adapt the deterministic CP builder/verifier for Medical without opening raw session message bodies in the hosted agent. If semantic review of potentially sensitive content is required, stop that item and leave it in a local review queue; do not send it to a model.",
+    "Run extraction entirely locally with stdout restricted to counts, hashes, source paths and non-content error types. Write raw.md/raw_refined.md only inside Med Dataset, with backups before replacement and a source/evidence manifest. Owner-typed text and agent/harness text remain separate; duplicates are linked and gaps explicit.",
+    "Run the independent verifier locally and print only aggregate results and hashes. Do not cat, grep, read or otherwise expose raw.md/raw_refined.md or source message content to the hosted session. No raw export is copied to CP.",
+    "Add an incremental local refresh/idle-restart procedure. On idle, refresh locally, reload current packet/state and resume only genuine unblocked work. Medical's real-data, adoption, listening, corrected-replacement and consent gates remain closed; do not manufacture another synthetic variant for activity.",
+    "Return only aggregate counts, file hashes, source counts, review-gap counts and verifier status to CP `05_returns/medical_dataset/MD-2026-12-11-034_return.md`. Preserve live detector dea4fa66, MD-031 sidecar-only status and all existing gates."
+  ],
+  "acceptance_criteria": [
+    "Local raw.md/raw_refined.md and evidence manifest exist with no patient/session content exposed to hosted providers or CP.",
+    "Aggregate independent verification passes or failures are reported without raw content.",
+    "Incremental local refresh and idle-restart process is recorded without reopening real audio/ASR/remediation/release.",
+    "Live detector, protected files, holdouts and all sealed returns remain unchanged."
+  ],
+  "excluded_scope": ["No patient/session content in prompts, logs, tool results or CP", "No ASR/listening/real-audio/remediation/adoption/release", "No external contact, git push or rm"],
+  "delivery_status": "ready_for_dispatch",
+  "acknowledged": false,
+  "confidence": "high for instruction and privacy boundary; unknown for raw coverage until local verifier runs",
+  "return_path": "05_returns/medical_dataset/MD-2026-12-11-034_return.md"
+}

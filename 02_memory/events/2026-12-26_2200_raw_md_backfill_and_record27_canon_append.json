@@ -1,0 +1,130 @@
+{
+ "event_id": "2026-12-26_2200_raw_md_backfill_and_record27_canon_append",
+ "recorded_at": "2026-12-26T22:00:56+05:30",
+ "recorder": "VS-L2-ORCHESTRATOR (L2)",
+ "kind": "SOURCE_VAULT_UPDATE",
+ "owner_instruction": "Update all four raw MD files with the new content and the new transcript, keep the Vinay meetings clear and dated, then message the owner.",
+ "what_changed": {
+  "raw_md": {
+   "entries_added": "O-1159..O-1249 (91)",
+   "before": {
+    "size": 7612731,
+    "sha256": "dedf45054f5d75d322581fdeca78e982777197847f1d89012ba4cdb4df3279f2"
+   },
+   "after": {
+    "size": 7799277,
+    "sha256": "90617816001a2f6e250e886c2882022e767fdd2e4bb1b8900fcb001b54cbafdb"
+   },
+   "prefix_integrity": "PASS"
+  },
+  "raw_refined_md": {
+   "file": "raw_refined.md",
+   "pre_size": 344769,
+   "pre_sha": "7ea41a2ef37f0afa53641a41d76ae47327841b0736876205dc81cd4270c227b0",
+   "post_size": 360112,
+   "post_sha": "f91f1b32902d5893d8e7b575de5ebf91264a544dbbb60649e2e985d5a42a5c91",
+   "prefix_integrity": "PASS",
+   "entries_indexed": 91,
+   "cluster_counts": {
+    "RX-5 prescriptions / PII removal": 28,
+    "General directive": 25,
+    "Protocols / harness / swarm / L1-L0": 16,
+    "Vinay / Nilesh communication & access": 16,
+    "Status / keep going": 5,
+    "Raw files / vault hygiene": 1
+   }
+  },
+  "raw_call_transcripts_md": {
+   "file": "raw_call_transcripts.md",
+   "pre_size": 367839,
+   "pre_sha": "4d1ef16cba60be7e375af699a744fbad1b4dd3db5bccecd2ae0066d1644cf7ca",
+   "post_size": 396808,
+   "post_sha": "d022218646fed6fecf736f3f45b811392e1f6d9c7a7f75937d48eb3d8c95b66d",
+   "prefix_integrity": "PASS",
+   "appended_bytes": 28969,
+   "record27": {
+    "transcript": "02_memory/sources/owner_ingest_2026-12-25_vinay_call_and_contracts/call/TRANSCRIPT_whisper_large_v3.txt",
+    "transcript_sha256": "f79db9917943298c1ee4e22465a351d1cf8d074509c5551934a1acfe4698e1f9",
+    "transcript_bytes": 17676,
+    "audio": "02_memory/sources/owner_ingest_2026-12-25_vinay_call_and_contracts/call/Vinay Gahlot(00917976828201)_20261225160544.mp3",
+    "audio_sha256": "994d71669899c9dafb7f0e90917631ec39f3da1f0bf72e18c21e9ac8cd7e7ed4",
+    "audio_bytes": 6753600,
+    "body_byte_identical": true
+   },
+   "meetings_verified": {
+    "dec9": {
+     "path": "02_memory/sources/transcripts/provided/2026-12-09/sync_setup_evals_bank_transcript.md",
+     "sha256": "d7c872b5bdd84d88a1fe8c37cc3bbd942caab97a504ed88c6af75a518fb79d63"
+    },
+    "dec11": {
+     "path": "02_memory/sources/transcripts/provided/2026-12-11/Dec 11 meeting.txt",
+     "sha256": "9a7015bd73c5fa630bce0c47ed8a60dcb3cf7f7ece61ba0331e2c0a1886dcd9c"
+    }
+   }
+  },
+  "raw_call_transcripts_refined_md": {
+   "file": "raw_call_transcripts_refined.md",
+   "pre_size": 139181,
+   "pre_sha": "bf6c604e0c6b501be0cbdb2e96f0d24d42351e255a3ca580399913ddb21e8d64",
+   "post_size": 150999,
+   "post_sha": "f6c49f30561fc0e41be48b7a9f5682130d826789654fee42dfb80e8393c9803e",
+   "prefix_integrity": "PASS",
+   "appended_bytes": 11818,
+   "quotes_verified": 23
+  },
+  "vault_copies_synced": [
+   {
+    "vault_copy": "00_SOURCE_VAULT/02_RAW_CALL_TRANSCRIPTS.md",
+    "source": "raw_call_transcripts.md",
+    "before": {
+     "sha256": "4d1ef16cba60be7e375af699a744fbad1b4dd3db5bccecd2ae0066d1644cf7ca",
+     "size": 367839
+    },
+    "after": {
+     "sha256": "d022218646fed6fecf736f3f45b811392e1f6d9c7a7f75937d48eb3d8c95b66d",
+     "size": 396808
+    },
+    "identical_to_source": true
+   },
+   {
+    "vault_copy": "00_SOURCE_VAULT/03_RAW_REFINED_CALL_TRANSCRIPTS.md",
+    "source": "raw_call_transcripts_refined.md",
+    "before": {
+     "sha256": "bf6c604e0c6b501be0cbdb2e96f0d24d42351e255a3ca580399913ddb21e8d64",
+     "size": 139181
+    },
+    "after": {
+     "sha256": "f6c49f30561fc0e41be48b7a9f5682130d826789654fee42dfb80e8393c9803e",
+     "size": 150999
+    },
+    "identical_to_source": true
+   }
+  ]
+ },
+ "vinay_meetings": {
+  "on_record": [
+   {
+    "date": "2026-12-09",
+    "record": 14,
+    "local_audio": false,
+    "note": "Fathom link only"
+   },
+   {
+    "date": "2026-12-11",
+    "record": 17,
+    "local_audio": false,
+    "note": "Fathom link only; no recording supplied"
+   },
+   {
+    "date": "2026-12-25 16:05 IST",
+    "record": 27,
+    "local_audio": true,
+    "note": "local mp3 verified"
+   }
+  ],
+  "searched": "control plane, Desktop (depth 6) and Downloads for *meeting* / *vinay* folders and files",
+  "not_found": "no third separate Vinay meeting transcript on this machine"
+ },
+ "evidence_boundary": "This event records file-level changes and hashes. It does not claim any product work was executed or accepted.",
+ "external_action": "none"
+}

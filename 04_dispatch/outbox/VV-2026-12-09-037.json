@@ -1,0 +1,48 @@
+{
+  "packet_id": "VV-2026-12-09-037",
+  "created_at": "2026-12-09T15:35:00+05:30",
+  "target_project": "vault_vision",
+  "target_agent_id": "d096ca38-6713-4cc3-bad2-4f975134b938",
+  "target_workspace_id": "wks_180bacfc49ead9a3",
+  "classification": "POST_CALL_READ_ONLY_GPU_AND_STORAGE_REVALIDATION",
+  "priority": "HIGH",
+  "summary": "After VV-036 seals, revalidate the remote GPU/storage state because Vinay said most technical requests were completed and NVIDIA-SMI appeared to need a restart. Use bounded read-only SSH checks with the already approved identity reference; do not reboot, install, clean, train or infer readiness from the call.",
+  "source_evidence": {
+    "call_event": "_inbox_from_L1/2026-12-09_call_vinay_005.json",
+    "call_segments": "0-4, 00:00-00:35",
+    "prior_state": "SSH authentication works with ~/.ssh/vinay_ocr_rsa; loaded NVIDIA kernel 595.99.02 versus installed/NVML 595.112.07/595.112 and root disk 98% full/about 23 GB free",
+    "vv036_boundary": "finish and preserve VV-036 independently before this preflight; no new OCR inference or ordering variant"
+  },
+  "fanout_required": {
+    "lead": "Existing Vault Vision lead performs this only after VV-036 closeout; four bounded evidence/preflight/review/product roles may be used without duplicating SSH probes.",
+    "workers": [
+      {"id": "VV-A", "scope": "Verify prior GPU/storage evidence and define one bounded read-only command set and timeout/stop conditions. Never print or copy credentials."},
+      {"id": "VV-B", "scope": "Run the single read-only SSH preflight: authentication, nvidia-smi/NVML state, root disk capacity and existing dependency visibility only. No state changes."},
+      {"id": "VV-C", "scope": "Independently inspect captured outputs and compare with the prior mismatch/disk state; classify READY_FOR_OWNER_DECISION or STILL_BLOCKED with exact evidence."},
+      {"id": "VV-D", "scope": "State the next owner/admin action. Even if checks pass, do not start training; name the remaining pilot authorization/preflight. If blocked, preserve the exact blocker without repeated probes."}
+    ]
+  },
+  "instructions": [
+    "Complete VV-036 first and verify its return/CP copy. Do not interrupt method closeout with this check.",
+    "Use only BatchMode and bounded read-only SSH commands with ~/.ssh/vinay_ocr_rsa. Capture return codes and outputs without secrets. No reboot, driver reload, install, cleanup, process kill, download, OCR inference or training.",
+    "Check current nvidia-smi/NVML and root-disk state once, plus read-only Python dependency visibility needed for the existing pilot preflight. Authentication success alone is not GPU readiness.",
+    "Write one integrated VV-2026-12-09-037_return.md plus byte-identical CP copy and append harness/STATUS.log. If blocked, stop after the single evidence set; if ready, report READY_FOR_OWNER_DECISION only, not training started.",
+    "No external messages, new delivery variant, git push or rm."
+  ],
+  "acceptance_criteria": [
+    "VV-036 is sealed before preflight begins",
+    "One bounded read-only evidence set records current NVML, storage and dependency state with return codes",
+    "Independent review distinguishes authentication, GPU readiness and training authorization",
+    "No state-changing command or training/checkpoint/readiness claim",
+    "cmp-clean return copies and exact next owner/admin action"
+  ],
+  "excluded_scope": [
+    "No reboot, install, cleanup, process kill, download or state change",
+    "No training, OCR inference, new model variant or checkpoint claim",
+    "No external messages/git push/rm"
+  ],
+  "external_release_requires_owner": true,
+  "delivery_status": "pending",
+  "acknowledged": false,
+  "confidence": "high"
+}

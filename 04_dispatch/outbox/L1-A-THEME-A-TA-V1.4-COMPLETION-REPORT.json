@@ -1,0 +1,106 @@
+{
+  "packet_id": "L1-A-THEME-A-TA-V1.4-COMPLETION-REPORT-2026-12-24",
+  "timestamp_ist": "2026-12-24T02:15:00+05:30",
+  "source_agent": "VS-L1-A (Theme A Contract OCR Project Lead)",
+  "target_agent": "VS-L2-ORCHESTRATOR",
+  "theme": "Theme A — Contract OCR",
+  "version": "TA-V1.4",
+  "version_label": "Many Contracts & Attribute Accuracy",
+  "status": "COMPLETED_VERSION",
+  "l0_agent": "bdf8fe12-4701-40c7-81c0-895361fe3acf",
+  "l0_workspace": "wks_b6bb33db51071719 (ZEE)",
+  "contract_file": "/Users/srujansai/Desktop/VS R&D CP/04_dispatch/central/L1A-L0-TA-V1.4-VERSION-CONTRACT-DRAFT-2026-12-23.md",
+  "contract_sha256": "42c3943a44bb4bf36dbb56cfbea32ac7ae730d147d2f3a25dd21cf6e4f662538",
+  "contract_dispatch_time": "2026-12-23 21:03 IST",
+  "git": {
+    "branch": "ta-v1.4",
+    "tag": "ta-v1.4",
+    "head_commit": "de26dd5",
+    "worktree_clean": true,
+    "remotes": 0,
+    "content_hits": 0
+  },
+  "release": {
+    "files": 150,
+    "bytes": 43113294,
+    "manifest_sha256": "ac8a893db94e6720e582a55e4d4979e45ecbe67db4b32f1edc6cc159dfa8913f",
+    "verify_release_tree": "150/150 PASS, 0 mismatches, 0 missing",
+    "rebuilt": true,
+    "delta_bytes_vs_prior": 2085
+  },
+  "gates": {
+    "total": 27,
+    "passed": 26,
+    "failed": 0,
+    "not_tested": 1,
+    "not_tested_gate": "G21 — recovery test forbidden while stakeholders test live ta-v1.3; TA-V1.4 not deployed so G18-G21 out of deployment scope",
+    "authoritative_run": "post-commit (pre-commit G12 FAIL superseded by post-commit G12 PASS)"
+  },
+  "tests": {
+    "pytest": "127 passed",
+    "vitest": "95 passed",
+    "ruff": "0 findings",
+    "tsc": "exit 0",
+    "npm_build": "green",
+    "e2e": "7/7 steps PASS, 0 console errors, 0 page errors, 7 unique screenshots (SHA-256), labeled local_loopback_dev_server + production_verification:false"
+  },
+  "engine": {
+    "version": "1.1.0 (unchanged)",
+    "positive_improvement_claimed": false,
+    "ablation_net_improvement": 0,
+    "regressions": 0,
+    "honesty_lock": "correctness vs human gold: NOT MEASURED"
+  },
+  "deployment": {
+    "live_ta_v1_3_vaultstack_pc": "UNTOUCHED throughout",
+    "ta_v1_4_deployed": false,
+    "cutover_authorized": false,
+    "documented_in": ["DEFECTS.md", "hosting/runbook.md", "acceptance.g21_note"]
+  },
+  "work_items": {
+    "W1_W5": "COMPLETED (23 Dec) — gates, frontend, E2E, privacy, engine/batch",
+    "W6": "COMPLETED — cross-contract grid UI + deep links",
+    "W6_Frontend": "All 9 features YES (upload modal, selector, N×14 grid, sticky col, filter, badges+empty-cell reasons, deep link, corrected_value editor, CSV/JSON/gold-seed exports). Build green, vitest 95/95, tsc 0",
+    "W6_Backend": "All ZIP caps+rejections YES, review.json/result.json immutable, 30-day cookie (2592000s), 401 on all 6 batch routes, pytest 127, ruff 0, engine 1.1.0",
+    "W6_Deep_Links": "Cell click → /runs/<run_id>?field=<field_key> auto-select + PDF bbox highlight verified line-by-line; no router dep",
+    "W7": "COMPLETED — security review, docs",
+    "W7_Security": "evidence/v1.4/security_review.md written + independently audited (ZIP safety, caps, CSV neutralization =+ -@ \\t\\r\\n, 401 gate, key-absence 0, G17 verdict PASS)",
+    "W7_Docs": "DEFECTS.md D12/D13 RETIRED in TA-V1.4 with reasons, TA-V1.4 defect status section added, TESTER_GUIDE + runbook updated, cutover decision documented (NOT AUTHORIZED)"
+  },
+  "worker_swarm": {
+    "total_workers": 23,
+    "live_continuously": true,
+    "min_live_maintained": 5,
+    "finished_workers_replaced": true,
+    "routes_used": ["freellmapi/claude-sonnet-4-5", "freellmapi/claude-haiku-4-5", "freellmapi/gemini-3.1-flash-lite", "freellmapi/auto", "openrouter/nvidia/nemotron-3.5-super-vl:free", "hermes/nous:*"],
+    "verification_supplements": 8,
+    "supplement_note": "8 verification/support workers settling — outcomes do not alter authoritative gate result"
+  },
+  "key_events": [
+    "Release-Int caught stale manifest (149/150, DEFECTS.md mismatch) after docs edits → REL-REBUILD rebuilt; caught builder template regression (would have reverted retirement edits untracked) and synced template first — builder now reproduces final docs from tracked sources (committed in de26dd5)",
+    "Gate-Final raced the commit (ran pre-commit) → G12 FAIL; superseded by post-commit authoritative run: G12 PASS",
+    "W6-E2E hit provider 429 (free-key limit) after evidence already green + cross-checked; retry worker spawned on haiku",
+    "Unit-test coverage gaps honestly disclosed (non-blocking): MAX_PDF_BYTES, MAX_ZIP_BYTES, symlink/encrypted/nested-archive rejection lack dedicated pytest cases; G22 evidence checks (8 cases) cover traversal/ratio/entry-cap/401 behaviorally"
+  ],
+  "gold_seed": {
+    "export_verified": true,
+    "location": "batches.py:513-544",
+    "cross_check": "Batch Check Land == gold_seed_corrected_value, result.json unchanged",
+    "G24_immutable": true
+  },
+  "honesty_lock": {
+    "correctness_vs_human_gold": "NOT MEASURED",
+    "engine_version": "1.1.0",
+    "positive_improvement": false,
+    "production_claims": 0,
+    "evidence_labels": "all local_loopback_dev_server + production_verification:false"
+  },
+  "completion_report": "/Users/srujansai/Desktop/ZEE/outputs/l2_1423/theme_a_product/L0_COMPLETION_TA-V1.4.json",
+  "verification_round_2": true,
+  "worker_ids_round_2": 23,
+  "communication_discipline": "workers → L0 only; L0 → L1 only at complete version; L1 → L2 only at completed version",
+  "no_fabrication": true,
+  "no_owner_contact": true,
+  "no_git_push": true,
+  "next_steps": "TA-V1.5 — human-reviewed gold set for measured correctness (requires owner decision on gold set creation). TA-V1.4 complete and defensible."
+}

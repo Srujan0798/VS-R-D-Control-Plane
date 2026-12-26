@@ -1,0 +1,35 @@
+{
+  "always_on_skills": ["graphify", "catchup", "readchk", "nba", "factchk", "mandela", "ssotize", "laya-gate", "ecc:deep-research", "ecc:research-ops", "ecc:ecc-guide", "ecc:ecc-recipes", "ecc:market-research", "ecc:scientific-thinking-literature-review", "ecc:eval-harness", "ecc:benchmark-methodology", "ecc:pytorch-patterns", "ecc:mle-workflow", "ecc:verification-loop", "ecc:unified-memory", "ecc:terminal-ops", "ecc:council-multi-model", "ecc:living-docs-governance", "ecc:santa-method", "ecc:loop-design-check", "ecc:security-review", "ecc:product-lens", "ecc:operator-approval-loop", "ecc:cost-tracking", "superpowers:systematic-debugging", "superpowers:verification-before-completion", "superpowers:dispatching-parallel-agents", "workflow-authoring", "anthropic-skills:docs"],
+  "packet_id": "MC-2026-12-11-002",
+  "source_event_id": "2026-12-11_owner_p05_live_raw_restart_directive_001",
+  "created_at": "2026-12-11T01:14:00+05:30",
+  "target_project": "mediacell",
+  "target_workspace_id": "wks_d90968e3bafc9f67",
+  "classification": "PROJECT_SESSION_RAW_REFINED_RECONSTRUCTION_AND_CONTINUATION",
+  "priority": "MEDIUM_SIDE_LANE",
+  "summary": "Create mediaCell's raw.md/raw_refined.md from all available project-relevant Claude, Grok, OpenCode and Paseo sessions and install idle restart. Preserve the accepted 196-row outputs and the owner asset/rights/outreach gates; do not merge with P05 or invent new contact research.",
+  "source_evidence": {
+    "owner_event": "02_memory/events/2026-12-11_owner_p05_live_raw_restart_directive_001",
+    "reference_builder": "_inbox_from_L1/reference_raw_reconstruction/build_raw_owner_inputs_v2_2026-12-10.py",
+    "reference_verifier": "_inbox_from_L1/reference_raw_reconstruction/verify_raw_owner_inputs_2026-12-10.py",
+    "accepted_outputs": "MEDIACELL_CONTACTS.md/.csv, MEDIACELL_OUTREACH.md, MEDIACELL_VERIFICATION.md and work/FINAL_QA.md; 196 rows = 165 active routes + 31 HOLD/gap companies",
+    "boundary": "P04 side exploration only; P05 is a distinct product project."
+  },
+  "instructions": [
+    "Inventory all mediaCell-relevant Claude, Grok, OpenCode and Paseo session sources and reconstruct project-root raw.md/raw_refined.md plus evidence JSON. Preserve originals/backups and use the CP scripts only as reference. Keep owner text verbatim and separate from agent/harness messages, with source/text hashes, chronological order, duplicate links, review queue and gaps.",
+    "Add deterministic incremental builder and independent verifier. Verify counts, IDs, hashes, provenance, owner/agent separation, refined coverage and source recounts without modifying the accepted contact CSV/MD/outreach/QA files.",
+    "Before stopping or when idle, refresh raw memory and reload it with current state/packet, then continue only the highest-value unblocked side-lane work. If the real asset/rights pack and owner outreach decision remain the only gates, report them; no generic row expansion or external contact.",
+    "Return aggregate counts, hashes, source coverage, review gaps and verification output to CP `05_returns/mediacell/MC-2026-12-11-002_return.md`. No external messages, forms, procurement or rights/consent claim."
+  ],
+  "acceptance_criteria": [
+    "raw.md/raw_refined.md and evidence manifest exist with complete declared source coverage and independent verification.",
+    "Incremental refresh and idle-restart procedure is recorded in STATUS/AGENTS documentation.",
+    "Accepted 196-row outputs and final QA hashes remain unchanged.",
+    "No P05 mixing, new outreach, contact submission, external write, git push or rm occurs."
+  ],
+  "excluded_scope": ["No new contact/lab research merely for activity", "No P05 requirements or sources", "No external contact, dataset sale, rights claim, git push or rm"],
+  "delivery_status": "ready_for_dispatch",
+  "acknowledged": false,
+  "confidence": "high",
+  "return_path": "05_returns/mediacell/MC-2026-12-11-002_return.md"
+}

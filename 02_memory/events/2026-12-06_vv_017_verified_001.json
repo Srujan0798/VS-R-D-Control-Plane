@@ -1,0 +1,28 @@
+{
+  "event_id": "2026-12-06_vv_017_verified_001",
+  "ts": "2026-12-06T22:32:00+05:30",
+  "type": "L1_RETURN_VERIFICATION",
+  "project": "vault_vision",
+  "packet_id": "VV-2026-12-06-017",
+  "executing_agent_id": "617f080f-d01e-4b37-beda-9badb8c60cef",
+  "agent_lifecycle_at_verification": "idle/closed (finished)",
+  "return_path": "05_returns/vault_vision/VV-2026-12-06-017_return.md (L1-copied byte-identical from South workspace)",
+  "return_sha256": "ac557a49e1ae6db681dadd16b3b8e48956e63f2fe2df4a43c5a72346963b1d7b",
+  "verdict": "PASS, no defects. Decision-row draft grounded in located ruling sources; decisions.csv untouched; owner confirmation correctly left pending.",
+  "claims_confirmed": [
+    {"claim": "Return ac557a49..., proposal CSV bec856fb..., annex 83cd43e9..., WT 3830de77...", "evidence": "shasum -a 256 reproduces all four hashes from the agent report; WT header Status: CLOSED — PASS", "confidence": "high"},
+    {"claim": "decisions.csv byte-unchanged", "evidence": "sha 18edd91db789e566673e556b29348d2fe0602c596348c9bb4371988d321fb02f matches agent-reported retained hash; mtime 17:40 IST predates packet dispatch (22:17) by hours", "confidence": "high"},
+    {"claim": "24_OPS.md:520 script-ID claim grounded", "evidence": "L1 read docs/canon/24_OPS.md lines 514-526: the script-identification bullet states routing must use Unicode ranges on recognised text (Ol Chiki U+1C50-1C7F, Mayek U+ABC0-ABFF) and IndicLID/GlotLID for same-script languages — matches proposal evidence citation", "confidence": "high"},
+    {"claim": "Proposal row schema-identical to decisions.csv and labelled proposal-only", "evidence": "headers identical (id,recipe_or_card,verdict,reason,evidence,decided_by,date); verdict field PROPOSAL_NOT_APPROVED with D-L3 reopen conditions (oracle gap >=0.02 CER + deterministic bad-output check) and explicit 'confirm whether the 30 Sep ruling stands after the 1 Oct Vinay artefacts' — no ruling presumed", "confidence": "high"},
+    {"claim": "Behaviour claims traced as cited (no JEV implementation/product caller found; Unicode-range script detection exists in product code; Laya slot blocked on missing weights)", "evidence": "proposal evidence field cites product/script_id.py, product/m2/stage0_script_detector.py, product/m2/laya.py with line ranges; census classifications in annex; VV-014 audit independently found no JEV/LLM rewrite in product paths, consistent", "confidence": "high"},
+    {"claim": "Write scope contained", "evidence": "find -newermt packet start outside harness/** + return returns only L1 inbox copies and .git/FETCH_HEAD; config unchanged 03c90b7d..."}
+  ],
+  "defects_found_in_the_return": [],
+  "substantive_finding": "VV-L04 is now owner-decidable with evidence on the table: the 30 Sep ruling (proto-31-w3-laya-jev-verdict.md + 04_DECISIONS.md:90-93) says JEV not used; current code has Unicode-range script detection (script_id.py/stage0 detector) but no JEV implementation or product caller found, and the Laya slot is blocked on missing weights. The draft row (NOT USED + D-L3 reopen conditions: oracle gap >=0.02 CER for a language AND a deterministic bad-output check missing recoverable errors worth >=0.02 CER) awaits Srujan's confirmation that the ruling still stands after the 1 Oct Vinay artefacts — nothing was decided by the lead.",
+  "risks_carried_forward": [
+    "Proposal row dated 2026-12-06 with decided_by 'Paseo L0 — proposal only' must never be copied into decisions.csv without the owner's confirmation act.",
+    "R-LEAK/M2 disclosures retained; no classifier behaviour was executed in this packet (static only)."
+  ],
+  "next_dispatch": "VV-2026-12-06-018 (VV-L15 pilot-base local-availability census for Qwen3.5-0.8B/Qwen3-VL-4B, WT first) — keep-working directive",
+  "confidence": "high"
+}

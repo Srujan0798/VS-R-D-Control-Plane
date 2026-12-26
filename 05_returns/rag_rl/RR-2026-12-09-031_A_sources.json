@@ -1,0 +1,82 @@
+{
+  "role": "RR-A",
+  "packet_id": "RR-2026-12-09-031",
+  "verdict": "SOURCE_MISSING",
+  "canonical_event_sha256": "00e7cea39a0001ef7d0aea0b8a57457c20fcbb99d4d400243c12e8cbd476e559",
+  "evidence_files": {
+    "meeting_event": {"path": "/Users/srujansai/Desktop/RAGRL/_inbox_from_L1/2026-12-09_meeting_vinay_006.json", "sha256": "00e7cea39a0001ef7d0aea0b8a57457c20fcbb99d4d400243c12e8cbd476e559", "matches_canonical": true},
+    "transcript": {"path": "/Users/srujansai/Desktop/RAGRL/_inbox_from_L1/2026-12-09_sync_setup_evals_bank_transcript.md", "sha256": "d7c872b5bdd84d88a1fe8c37cc3bbd942caab97a504ed88c6af75a518fb79d63", "lines": "342-394", "timestamps": "1:03:26-1:09:20"},
+    "packet": {"path": "/Users/srujansai/Desktop/RAGRL/_inbox_from_L1/RR-2026-12-09-031.json", "sha256": "94ffba402034ac5f6a362edff7becd377c6f221814c3884ef47d72f366813576"}
+  },
+  "phases": [
+    {"phase": 1, "title": null, "author": "Srujan (online Gemini/agent lane)", "date_approx": "2026-12-07", "format": "Google Doc (link pending)", "local_path": null, "sha256": null, "merge_status": "produced; merge incomplete (transcript 1:06:55)", "receipt_proven": false},
+    {"phase": 2, "title": null, "author": "Srujan (online lane)", "date_approx": "2026-12-07", "format": "Google Doc", "local_path": null, "sha256": null, "merge_status": "one-tenth/one-fifteenth part; 15 parts to re-merge (1:06:55)", "receipt_proven": false},
+    {"phase": 3, "title": null, "author": "Srujan (online lane)", "date_approx": "2026-12-07", "format": "Google Doc", "local_path": null, "sha256": null, "merge_status": "produced; merge incomplete", "receipt_proven": false},
+    {"phase": 4, "title": null, "author": "Srujan (online lane)", "date_approx": "2026-12-07/08", "format": "Google Doc", "local_path": null, "sha256": null, "merge_status": "completed; one last phase still open (1:08:53)", "receipt_proven": false}
+  ],
+  "links": [
+    {"note": "No link pointing at any of the four phases exists locally. Links were to be posted in the community after the meeting (1:06:29, 1:06:55); newest local chat export ends 2026-12-07 13:42 IST with no Google links.", "found_links_not_phases": [
+      {"url": "https://docs.google.com/presentation/d/1wNioGhzL20LGu93qbWUOH0lLGcAuT02D/edit", "date": "2026-09-09 / 2026-11-04", "sender": "Vinay", "source_file": "/Users/srujansai/Desktop/VS R&D CP/02_memory/LINKS_REGISTER.csv"},
+      {"url": "https://docs.google.com/document/d/1zaF5ai95SZP1ny5lyJH3coXRAMgUrp1O63GKASUE-70/edit", "date": "2026-10-01", "sender": "Vinay", "source_file": "/Users/srujansai/Desktop/VS R&D CP/02_memory/LINKS_REGISTER.csv"},
+      {"url": "https://docs.google.com/document/d/1K-_pUhPKEOj-mSZl4I1Ogb7c3t2kawF90ZO4xcUSWv4/edit", "date": "2026-10-15", "sender": "Vinay", "source_file": "/Users/srujansai/Desktop/VS R&D CP/02_memory/LINKS_REGISTER.csv"},
+      {"url": "https://docs.google.com/document/d/1y1oh0ITdPik_u9Ivf1V97TSsYD8vxoUrXYqRlYLX3kw/edit", "date": "2026-11-12", "sender": "Vinay", "source_file": "/Users/srujansai/Desktop/VS R&D CP/02_memory/LINKS_REGISTER.csv"},
+      {"url": "https://drive.google.com/file/d/128PIniTKWsMA9ti1JpRCHA7d-oi6m0qa/view", "date": "2026-10-16", "sender": "Vinay", "source_file": "/Users/srujansai/Desktop/VS R&D CP/02_memory/LINKS_REGISTER.csv"},
+      {"url": "https://drive.google.com/drive/folders/17jp8SPxxE9o8QXNzm4nRgIhKLYqRTZ-C", "date": "2026-10-28", "sender": "Srujan", "source_file": "/Users/srujansai/Desktop/VS R&D CP/02_memory/LINKS_REGISTER.csv"},
+      {"url": "https://drive.google.com/drive/folders/1UxVUb5f_llRL4vfwcMaYg5IakfPXz9z8", "date": "2026-11-17", "sender": "Vinay", "source_file": "/Users/srujansai/Desktop/VS R&D CP/02_memory/LINKS_REGISTER.csv"}
+    ]}
+  ],
+  "nearest_not_phase": [
+    {"path": "/Users/srujansai/Desktop/RAGRL/research_notes/Agentic retrieval startup opportunity/*", "files": 22, "count_basis": "find . -maxdepth 1 -type f | wc -l = 22 top-level files; find . -maxdepth 1 | wc -l = 24, which counts the '.' entry and the subdirectories as well as the files; find . -type f | wc -l = 26 files in the tree, including the 4 PNGs under evidence/", "examples_sha256": {"lane-product-architecture.md": "c812ea2ae05f08746dfb401cbf44401058d35465e6ddd38d127b867f98d0e773", "lane-alternative-wedges.md": "d6df044b1aa7e2cdca76e0c87b3e2fad7084f56680439d50b54519f505fc1a9c"}, "why_not": "older Agentic Retrieval startup-idea lane (2026-11-17/18), predates the Dec-7 online phase run; packet forbids substituting it"},
+    {"path": "/Users/srujansai/Desktop/RAGRL/research_notes/Amortized Reasoning Index/*", "files": 7, "examples_sha256": {"foundations.md": "e6c7f383e8138ffd5b3cbdd70b4af458f4e23b4c521000ef7f9ec1a4dbe38f09"}, "why_not": "ARI paper-lane notes; project law bars ARI material from standing in for phases"},
+    {"path": "/Users/srujansai/Desktop/RAGRL/paper/*", "examples_sha256": {"LINK.txt": "8c826f5fe7f4cdfcf09d1b7e37c13257ef92261035c263eeee7081df2fb9420a"}, "why_not": "professor's paper reading workspace, not phase documents"},
+    {"path": "/Users/srujansai/Desktop/RAGRL/experiment/RETURN.rr-2026-12-08-027.md", "sha256": "df1ac6934126736a02d82132256ea92aa83ac9473857d8c0eccabdc1178f778a", "why_not": "sealed RR-027 return; hash matches packet citation"},
+    {"path": "/Users/srujansai/Desktop/RAGRL/experiment/RETURN.rr-2026-12-09-029.md", "sha256": "61e05078eba343fad0db381682bf8e9826e070e6d3eb9ef86a313586a0d88986", "why_not": "sealed RR-029 return; hash matches packet citation"},
+    {"path": "/Users/srujansai/Desktop/RAGRL/experiment/RETURN.rr-2026-12-09-030.md", "sha256": "9e8c73887f59325e25bfc5c7a69036e15bf744eb339ced13d59130d52e19dbda", "why_not": "sealed RR-030 return"},
+    {"path": "/Users/srujansai/Desktop/RAGRL/RAG_RL_METHODOLOGY.md", "sha256": "1b4d093291f0a9bd0a9a903c8d93d6fe3c8840f845a88dabcf638457dae62bad", "why_not": "local method write-up (the 'current project' to integrate), not the online idea phases"},
+    {"path": "/Users/srujansai/Desktop/RAGRL/RAG_RL_METHODOLOGY.docx", "sha256": "0046e539e9bd2b12b398832ed618219adfa3250f859de0acd5ae9481b64a0eed", "why_not": "same content as the .md"},
+    {"path": "/Users/srujansai/Desktop/VS R&D CP/01_portfolio/COMMERCIALIZATION_NEXT_2026-12-08.md", "sha256": "56150b7bdf2ef9d9dda626c7279982c2dfb2f10f7f2ac6f88d23b1aa7a068072", "hash_as_of": "2026-12-10 02:13:59 IST, measured by the lead; the CP lane is live, so re-hash before quoting", "why_not": "CP commercialization memo from 12-08, different lane"},
+    {"path": "/Users/srujansai/Desktop/VS R&D CP/01_portfolio/METHOD_EVOLUTION_AND_COMMERCIALIZATION.md", "sha256": "22c224cdcb01e42a4bda17f27585a74f7b5301bea52e7eb63edb5b57da40eaaf", "hash_as_of": "2026-12-10 02:33:46 IST, measured by the lead; the CP lane is live, so re-hash before quoting — the file was rewritten again at 2026-12-10 05:39:46 IST after that measurement (hash at that moment f29ce8a67dfc7d3f6641a450d51d90faa9d59ddba21d330bf641b98d311759ad), which is why the stamp matters", "why_not": "CP method-evolution memo, different lane"},
+    {"path": "/Users/srujansai/Desktop/VS R&D CP/02_memory/sources/rwx_a1a7/AGENT_A[1-7]_PHASE1_FINAL.zip", "why_not": "RWX/BLAST_RADIUS quarantined archives (restored 2026-12-03); 'PHASE1' in the name is coincidental"}
+  ],
+  "needed_artifacts": [
+    "For each phase 1-4: phase label and document title exactly as shared in the community",
+    "Author (Srujan) and completion date (~2026-12-07/08)",
+    "Google Docs share link https://docs.google.com/document/d/<ID>/edit for each of the four docs, OR exported Markdown/PDF of each",
+    "Export landing path: /Users/srujansai/Desktop/RAGRL/_inbox_from_L1/sources/phases/phase<N>_<short-title>.<md|pdf>",
+    "If a phase lives only in the online Gemini/Antigravity web lane (local Antigravity store shows no RAGRL activity after 2026-12-05 18:04 IST), only Srujan can export that conversation",
+    "Optionally the community post (WhatsApp Vault Stack, 08-09/12) containing the four links, as exported chat or screenshot, to capture the doc IDs"
+  ],
+  "unblock": "Srujan pastes the four Google Docs links or exports; RR-A then re-inventories (hash + per-doc phase mapping) and flips to FOUND. Until then ranking of the ~100 exploratory ideas must not proceed (packet acceptance criterion 4); no one on our side opens any Google link.",
+  "commands_run": [
+    "sed -n '342,394p' /Users/srujansai/Desktop/RAGRL/_inbox_from_L1/2026-12-09_sync_setup_evals_bank_transcript.md",
+    "python3 extraction of item C14-A03 + evidence_boundary from _inbox_from_L1/2026-12-09_meeting_vinay_006.json",
+    "find /Users/srujansai/Desktop/RAGRL -iname '*phase*' (md/txt/pdf/docx/json)",
+    "find '/Users/srujansai/Desktop/VS R&D CP' -iname '*phase*'",
+    "unzip -l + cat README: '/Users/srujansai/Desktop/VS R&D CP/02_memory/sources/rwx_a1a7/AGENT_A1_PHASE1_FINAL.zip' (RWX/BLAST_RADIUS quarantine)",
+    "grep -rli 'phase' /Users/srujansai/Desktop/RAGRL/_inbox_from_L1/",
+    "ls _inbox_from_L1 reports SEND_TO_VINAY _L1_PACK experiment (RAGRL)",
+    "grep -rli 'phase one|phase 1|hundred|100 ideas' across RAGRL content dirs",
+    "find /Users/srujansai/Desktop/RAGRL/private -maxdepth 3 -not -path '*/datasets/*'",
+    "grep -rli 'docs.google.com|drive.google.com' /Users/srujansai/Desktop/RAGRL '/Users/srujansai/Desktop/VS R&D CP'",
+    "cat '/Users/srujansai/Desktop/VS R&D CP/02_memory/LINKS_REGISTER.csv'",
+    "grep -o google links over CP 02_memory/sources/whatsapp/_chat*.txt (all 09/09/26-04/12/26, none are phases)",
+    "ls + unzip -p '/Users/srujansai/Desktop/RAGRL/_inbox_from_L1/sources/whatsapp/2026-12-07/WhatsApp Chat with RAG RL 📥.zip' (streamed; ends 07/12 1:42pm; no Google links; no phases)",
+    "find /Users/srujansai/Desktop -maxdepth 3 -iname '*phase*' (md/txt/pdf/docx/json/html)",
+    "mdfind -onlyin /Users/srujansai \"(kMDItemFSName == '*phase*'cd) && (md|txt|pdf|docx)\"",
+    "mdfind -onlyin /Users/srujansai/Desktop \"(kMDItemFSContentPhraseMatch = '*phase*'cd) && (kMDItemFSCreationDate >= 2026-12-06)\" -> nothing",
+    "ls /Users/srujansai/.codex /Users/srujansai/.claude /Users/srujansai/.config/opencode /Users/srujansai/.cursor /Users/srujansai/.agentsroom",
+    "ls /Users/srujansai/.claude/projects (RAGRL + VS-R-D-CP stores present)",
+    "grep -rl 'phase one|Phase 1' /Users/srujansai/.claude/projects/-Users-srujansai-Desktop-RAGRL/ -> 2 hits: 44fb3a30 (2026-11-18, unrelated 'static JSON data artifact') and 88e75d78 (31MB, 2026-12-09 = today's own RR-031 session, circular, excluded)",
+    "grep 'phase two|Phase Two|phase 2' over 30c00c7a/846cb43d/bc3b578f RAGRL sessions (2026-12-09) -> zero matches",
+    "find /Users/srujansai/.codex/sessions/2026/12/{07,08,09} -> only rollout-2026-12-09T13-27-04, cwd /Users/srujansai/Desktop/South",
+    "find /Users/srujansai/.gemini -type f/-type d; ~/.gemini/tmp has bin, swa-erp only",
+    "python3 scan of /Users/srujansai/.gemini/antigravity-cli/cache/conversation_metadata.json (sha 942a21b6...): RAGRL-workspace Gemini convs last touched 2026-12-05 18:04 IST, before the Dec-7 online lane; last_conversations.json names only swa-erp",
+    "ls /Users/srujansai/.cursor/agents (empty); .agentsroom structure walked, no RAG-RL phase store",
+    "shasum -a 256 on all cited evidence, nearest-material, and named-substitution files"
+  ],
+  "coverage_bounds": [
+    "CP .playwright-mcp page YAMLs (2026-12-07) not opened individually; content-phrase mdfind over Desktop created >= 2026-12-06 returned nothing",
+    ".agentsroom deep logs and remote Machina cloud spaces not swept",
+    "Today's own RR-031 orchestration session excluded as circular evidence"
+  ]
+}

@@ -1,0 +1,16 @@
+DRAFT FOR SRUJAN ONLY — NOT SENT
+
+Bro, my Video Finder backend is hosted on VaultStack port 8101. It is loopback-only and CPU-only; your 8100 service and processes are untouched.
+
+Run:
+ssh -N -L 8101:127.0.0.1:8101 yourname@vaultstackai
+
+Then try:
+http://127.0.0.1:8101/health
+http://127.0.0.1:8101/search?q=a%20giant%20white%20rabbit%20in%20a%20grassy%20meadow&top_k=10
+
+The 14 accepted queries reproduce the same per-query ranks through the hosted API, and emotion filtering has zero leaks. The index is unchanged.
+
+One correction to the numbers I sent earlier: the evaluator used a top-10 window while naming the fields @5. Literal timestamp Hit@5 is 78.57% and MRR@5 is 0.6667. The earlier 92.86% and 0.6871 values are actually Hit@10 and MRR@10. Video-level numbers are unchanged. Sorry for the labeling error—the hosted ranks themselves match exactly.
+
+Emotion filtering works mechanically, but emotion-label quality is still weak. Also, this remains a 3-clip demo, not production-library accuracy. You can run your test cases now and we can compare both implementations on the same queries.

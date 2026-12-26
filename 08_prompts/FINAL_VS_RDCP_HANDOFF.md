@@ -12,7 +12,10 @@ Read these files before acting:
 - `09_hack7_adaptation/SOUTH_FIRST_HACK7_ROADMAP.md`
 - `09_hack7_adaptation/HACK7_30_ITEM_CATALOGUE.md`
 - `09_hack7_adaptation/HACK7_SOURCE_AUDIT.md`
-- `03_call_ingestion/CALL_INGESTION_PROTOCOL.md`
+- `03_call_ingestion/CALL_INGESTION_PROTOCOL.md` — **RETIRED 23 Dec 2026 22:00 IST.** The call-ingestion
+  pipeline is superseded by the canonical source vault `00_SOURCE_VAULT/`. Bytes preserved at
+  `_archive_2026-12-23/retired_legacy_2026-12-23_2200/03_call_ingestion/CALL_INGESTION_PROTOCOL.md`.
+  For source handling read `00_SOURCE_VAULT/00_INDEX.md` instead.
 - `04_dispatch/SESSION_MESSAGING_PROTOCOL.md`
 
 ## A. YOUR LEVEL 1 MISSION

@@ -1,0 +1,31 @@
+{
+  "packet_id": "VV-2026-12-10-038",
+  "created_at": "2026-12-10T14:20:00+05:30",
+  "project": "Vault Vision",
+  "destination": "/Users/srujansai/Desktop/South",
+  "source_event": "2026-12-10_owner_three_primary_mediacell_local_online_001",
+  "depends_on": ["VV-2026-12-06-018 local pilot-base census", "VV-2026-12-09-036 order track stopped", "VV-2026-12-09-037 measured NVML blocker"],
+  "owner_instruction": "Keep Vault Vision among the three primary workstreams and continue genuine work while the GPU admin gate remains. Resolve the open pilot-base identity/licence evidence through local and official online sources without downloading or training.",
+  "task": "Produce a current, independently checked pilot-base evidence note comparing the originally specified Qwen3-VL-4B-Instruct and Qwen3.5-0.8B with the locally present Qwen3-VL-2B-Instruct. Establish exact official model/repo identity, current official licence-tag versus actual LICENSE-file evidence, known lineage/availability and the remaining owner decision. Do not select or adopt a base on Srujan's behalf.",
+  "roles": {
+    "A_local_identity": "Reproduce the existing local availability facts and hashes for Qwen3-VL-2B-Instruct, Qwen3.5-0.8B metadata and the Qwen3-VL-4B licence note; preserve VV-018/036/037 and all protected files; no model loading.",
+    "B_official_online_evidence": "Read current official Qwen/Hugging Face/GitHub documentation for the exact model names, revisions where available, model cards, licence metadata and actual LICENSE files. Distinguish tag metadata from license text and record URLs/date/access failures. No third-party licence claims as authority.",
+    "C_independent_review": "Independently open the official sources and check local hashes, exact model identity, licence claims, evidence boundaries and any retain-versus-revise recommendation. Return VERIFIED or exact defects.",
+    "D_product_decision_support": "Summarize retain-specified-bases versus revise-to-local-2B as owner decision support, including availability, licence evidence, required next downloads only if later approved, and NVML/CV.PILOT gates. No quality, accuracy, commercial-readiness or legal-clearance claim."
+  },
+  "acceptance_criteria": [
+    "Exact official model names and URLs are established for each candidate; no confusion between Qwen3-VL-4B-Instruct and the local Qwen3-VL-2B-Instruct.",
+    "For each candidate, licence metadata and actual licence-file presence/absence are separately reported with official evidence and access date.",
+    "Local availability facts match VV-018 and current disk; no weights/config/tokenizer presence is inferred from a licence note or metadata-only directory.",
+    "The return names what is resolved, what remains an owner/legal decision and what separate approval would be required for any future download or pilot.",
+    "Independent C verifies the evidence and all three return copies match; no GPU, training, inference, download or protected-harness change occurs."
+  ],
+  "excluded_scope": [
+    "No model/dataset downloads, GPU/MPS, training, inference or model-quality comparison.",
+    "No CV.PILOT signature, base adoption, legal clearance, client claim or external contact.",
+    "No alteration of VV-036/037, the stopped order track, canonical lineage or protected harness.",
+    "No DOCX/ZIP/delivery variant, git push, rm or credential exposure."
+  ],
+  "delivery": "One integrated Markdown evidence return with official-source ledger, independent C review and byte-identical CP copy; owner decision remains open.",
+  "confidence": "high for local hashes and directly retrieved official evidence; unresolved licence/lineage gaps must remain explicit"
+}

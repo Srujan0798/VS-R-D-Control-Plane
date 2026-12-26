@@ -1,0 +1,18 @@
+{
+  "event_id": "2026-12-11_owner_p05_l0_manager_hierarchy_001",
+  "recorded_at": "2026-12-11T22:05:41+05:30",
+  "source": {
+    "type": "owner_typed_management_hierarchy_and_end_to_end_monitoring_directive",
+    "raw_text": "02_memory/sources/owner_directives/2026-12-11/P05_L0_MANAGER_HIERARCHY_AND_E2E_MONITORING.txt"
+  },
+  "summary": "Srujan requires a strict management hierarchy and end-to-end monitoring. For the current single-project phase, L1 and L2 are the same control-plane function. A4 is the P05 L0 lead manager. L1 gives the complete detailed assignment to A4; A4 dispatches and manages L-1 workers, monitors every file/source, verifies actual completion and reports to L1. Future multi-project work may use L2 separately.",
+  "items": [
+    {"id":"P05HIER-D01","class":"DECISION","speaker":"Srujan","statement":"Every project has an L0 lead manager. L1 sends the entire detailed assignment to that L0; L0 dispatches and manages the workers, not L1 driving each worker directly.","confidence":"high"},
+    {"id":"P05HIER-D02","class":"DECISION","speaker":"Srujan","statement":"Workers report their updates to L0; L0 checks what is actually completed and reports verified status to L1.","confidence":"high"},
+    {"id":"P05HIER-D03","class":"DECISION","speaker":"Srujan","statement":"Monitor end to end: every file and every source must be carefully utilized and worked on without neglect.","confidence":"high"},
+    {"id":"P05HIER-D04","class":"DECISION","speaker":"Srujan","statement":"For the current one-project phase L2 and L1 are the same; future multi-project control may use L2 separately. P05 remains the only active project.","confidence":"high"}
+  ],
+  "reconciliation": "Existing parallel workers continue their assigned file scopes, but management, follow-ups, quality rejection and returns transfer immediately to A4 as L0. No new research, competing proposals, permanent deletion or external delivery is authorized.",
+  "routing": {"p05_media_second_brain":"P05-2026-12-11-005C-L0-MANAGER-HIERARCHY","other_projects":"STOPPED_NO_CHANGE"},
+  "external_action": "none"
+}

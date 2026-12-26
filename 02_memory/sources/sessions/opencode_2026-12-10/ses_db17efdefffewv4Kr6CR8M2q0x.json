@@ -1,0 +1,91 @@
+{
+  "info": {
+    "id": "ses_db17efdefffewv4Kr6CR8M2q0x",
+    "projectID": "802d3c355ad3af433de72db980549e9f2afc72de",
+    "agent": "notools",
+    "model": {
+      "id": "deepseek-v4.1-flash-free",
+      "providerID": "opencode",
+      "variant": "default"
+    },
+    "cost": 0,
+    "tokens": {
+      "input": 4743,
+      "output": 14,
+      "reasoning": 58,
+      "cache": {
+        "read": 640,
+        "write": 0
+      }
+    },
+    "outcome": "succeeded",
+    "time": {
+      "created": 1796613407249,
+      "updated": 1796613409411,
+      "busy": 1796613407255,
+      "idle": 1796613408933
+    },
+    "title": "Exact token ROUTE_OK",
+    "location": {
+      "directory": "/Users/srujansai/Desktop/VS R&D CP"
+    }
+  },
+  "messages": [
+    {
+      "id": "msg_24e810214001V0PtTXLO28Ev6L",
+      "time": {
+        "created": 1796613407259
+      },
+      "text": "Reply with exact token ROUTE_OK only.",
+      "files": [],
+      "type": "user"
+    },
+    {
+      "id": "msg_24e810222001MF12x0PHr6ijSk",
+      "time": {
+        "created": 1796613407269,
+        "firstToken": 1796613408907,
+        "streamed": 1796613408913,
+        "completed": 1796613408929
+      },
+      "type": "assistant",
+      "agent": "notools",
+      "model": {
+        "id": "deepseek-v4.1-flash-free",
+        "providerID": "opencode",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "ROUTE_OK"
+        }
+      ],
+      "snapshot": {
+        "start": "5a3e564158ef9c32ba534ccaade288d51f1c3853",
+        "end": "5a3e564158ef9c32ba534ccaade288d51f1c3853",
+        "files": []
+      },
+      "finish": "stop",
+      "rawFinish": "stop",
+      "cost": 0,
+      "tokens": {
+        "input": 4652,
+        "output": 5,
+        "reasoning": 0,
+        "cache": {
+          "read": 256,
+          "write": 0
+        }
+      }
+    },
+    {
+      "id": "msg_24e8108a5001YHLkgoS51urdd2",
+      "time": {
+        "created": 1796613408933
+      },
+      "type": "idle",
+      "outcome": "succeeded"
+    }
+  ]
+}

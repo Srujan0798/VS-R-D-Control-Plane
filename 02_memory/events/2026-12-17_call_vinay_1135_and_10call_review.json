@@ -1,0 +1,196 @@
+{
+  "event_id": "2026-12-17_call_vinay_1135_and_10call_review",
+  "recorded_at": "2026-12-17T11:35:53+05:30",
+  "recording_date": "2026-12-17",
+  "kind": "phone_call_recording_plus_10call_review",
+  "source": {
+    "audio_filename": "Vinay Gahlot(00917976828201)_20261217113553.mp3",
+    "audio_immutable_copy": "02_memory/sources/recordings/2026-12-17/Vinay Gahlot(00917976828201)_20261217113553.mp3",
+    "audio_bytes": 962496,
+    "audio_sha256": "3c9073443fd0c2db3617cbeae099c0b8805e42be4d990b12a03415175c8d7da1",
+    "transcript_txt": "02_memory/sources/recordings/2026-12-17/vinay_20261217_1135_transcript.txt",
+    "transcript_txt_sha256": "e7fe3b9d9ebb0a31032cec67da4487ee2beee88d8df32723565c804a854bed31",
+    "transcript_json": "02_memory/sources/recordings/2026-12-17/vinay_20261217_1135_transcript.json",
+    "transcript_json_sha256": "b87a728b58dbf5979e1d559dc2e3f7d30c8b5d24b2b119d4740c0ddd36988ae7",
+    "whatsapp_vinay_zip": "02_memory/sources/whatsapp/2026-12-17/WhatsApp Chat with Vinay Gahlot.zip",
+    "whatsapp_vinay_zip_sha256": "403e2cf236fbb65143a2a21329f544ca5beb8239e5858ee391b04ead1f735d22",
+    "whatsapp_vinay_txt": "02_memory/sources/whatsapp/2026-12-17/WhatsApp Chat with Vinay Gahlot.txt",
+    "whatsapp_nilesh_zip": "02_memory/sources/whatsapp/2026-12-17/WhatsApp Chat with Nilesh.zip",
+    "whatsapp_nilesh_zip_sha256": "002a4abe127b68cd6785687bb448622e64e48a66b1b1c525db334301623573eb",
+    "whatsapp_nilesh_txt": "02_memory/sources/whatsapp/2026-12-17/WhatsApp Chat with Nilesh.txt",
+    "duration_seconds": 240.6,
+    "speakers": [
+      "Choda Srujan Sai",
+      "Vinay Gahlot"
+    ],
+    "attribution_limit": "Local offline faster-whisper-large-v3 (int8, cpu) transcript without speaker diarization; speaker turns inferred from dialogue context."
+  },
+  "summary": "17 Dec 11:35:53 IST call (4m01s) between Vinay Gahlot and Srujan. (1) Vinay acknowledged the shared medical items and immediately asked for ZEE Contract OCR status. (2) Srujan reported >92% accuracy yesterday (segment 1) and noted both he and Nilesh are working across Video Finder and Contract OCR, needing Contract OCR sample outputs ready for client-team verification. (3) Srujan asked Vinay to clarify the commercial thesis across Video, Contract OCR, Medical OCR, and Vault Vision. (4) Vinay explained all three active commercial drivers: Video Finder (emotion + scene search) grabs client attention and targets a large market; Contract OCR must be delivered fast because it unlocks closing the active ZEE contract and requires showing exact PDF source-location provenance; Medical Dataset is for data-broker sales leveraging Vinay's connects — contract revenue funds Vault Stack's internal research division and custom model training. (5) Vinay committed to reconnecting this afternoon to inspect the ZEE Contract OCR samples live.",
+  "items": [
+    {
+      "id": "C17-S01",
+      "type": "STATUS",
+      "speaker": "Vinay Gahlot",
+      "statement": "Vinay referenced medical items shared earlier and asked for the current status of media Contract OCR (Theme A).",
+      "confidence": "high",
+      "evidence": {
+        "source": "vinay_20261217_1135_transcript.txt",
+        "pointer": "segment 0 [000.30 --> 025.40]",
+        "short_quote": "I have sent you the medical things you have shared. So I just wanted to know what's the status of that OCR for the contracts thing."
+      },
+      "projects": [
+        "medical_dataset",
+        "portfolio"
+      ]
+    },
+    {
+      "id": "C17-S02",
+      "type": "STATUS",
+      "speaker": "Choda Srujan Sai",
+      "statement": "Srujan reported achieving above 92% accuracy yesterday on Contract OCR and stated both he and Nilesh are working on OCR and Video Finder, needing outputs ready for the client team to check.",
+      "confidence": "high",
+      "evidence": {
+        "source": "vinay_20261217_1135_transcript.txt",
+        "pointer": "segments 1, 9-14 [025.40 --> 102.50]",
+        "short_quote": "i have got it almost 92 percent like above 92 percent accuracy yesterday ... i am doing both ... we need to give some outputs so that their team can check"
+      },
+      "projects": [
+        "portfolio"
+      ]
+    },
+    {
+      "id": "C17-F03",
+      "type": "FACT",
+      "speaker": "Vinay Gahlot",
+      "statement": "Vinay reiterated exact PDF source-location provenance for Contract OCR and explained that Contract OCR is urgent to deliver fast because it is needed to close an active client contract.",
+      "confidence": "high",
+      "evidence": {
+        "source": "vinay_20261217_1135_transcript.txt",
+        "pointer": "segments 5-7, 25-27 [050.04 --> 072.28, 166.90 --> 187.30]",
+        "short_quote": "from the pdf it will point out where we have brought it from ... we need to deliver it fast okay because we need to close the contract"
+      },
+      "projects": [
+        "portfolio"
+      ]
+    },
+    {
+      "id": "C17-F04",
+      "type": "FACT",
+      "speaker": "Vinay Gahlot",
+      "statement": "Vinay stated the commercial thesis for Medical Dataset: selling de-identified data through data brokers/connects who trust Vinay, using contract revenue to fund Vault Stack's research division and build proprietary models.",
+      "confidence": "high",
+      "evidence": {
+        "source": "vinay_20261217_1135_transcript.txt",
+        "pointer": "segments 28-32 [187.30 --> 223.44]",
+        "short_quote": "the medical thing in online this is for selling data so we are trying to get some data brokers ... we will have some money man from that money you can set up our research division and maybe use the same data to build our own models"
+      },
+      "projects": [
+        "medical_dataset",
+        "portfolio"
+      ]
+    },
+    {
+      "id": "C17-R05",
+      "type": "REQUEST",
+      "speaker": "Vinay Gahlot",
+      "statement": "Vinay scheduled an afternoon check-in today (17 Dec) to inspect the ZEE Contract OCR deliverable.",
+      "confidence": "high",
+      "evidence": {
+        "source": "vinay_20261217_1135_transcript.txt",
+        "pointer": "segments 33-34 [223.44 --> 236.58]",
+        "short_quote": "so I'll connect with you in afternoon and just show me that OCR contract part then we'll take it from there"
+      },
+      "projects": [
+        "portfolio"
+      ],
+      "deadline": "2026-12-17 afternoon IST"
+    }
+  ],
+  "routing": {
+    "rag_rl": "NO_CHANGE",
+    "medical_dataset": "DISPATCH",
+    "vault_vision": "NO_CHANGE",
+    "mediacell": "DISPATCH",
+    "zee_theme_a": "DISPATCH",
+    "zee_theme_b": "DISPATCH"
+  },
+  "conflicts": [],
+  "unresolved_questions": [
+    "Clarify afternoon 17 Dec demo exact Contract OCR metrics to present to Vinay alongside the bounded 42/42 OLD-lineage Scanned score vs Direct-v4 vs 12 NEW-v2 adjudicated slots.",
+    "Medical RX-05 release still requires owner visual box approval and designation of independent human clinical reviewer before any external data-broker sharing."
+  ],
+  "review_of_recent_calls_dec7_to_dec17": [
+    {
+      "call_date": "2026-12-07",
+      "event_id": "2026-12-07_call_vinay_003",
+      "counterparty": "Vinay Gahlot",
+      "key_directives_and_threads": "Send playable PII-removed Bengali audio files first; study RL fundamentals deeply beyond agent outputs; stop stalling on Vault Vision and prepare GPU request; establish R&D Owner replica reporting style."
+    },
+    {
+      "call_date": "2026-12-08",
+      "event_id": "2026-12-08_call_vinay_004",
+      "counterparty": "Vinay Gahlot",
+      "key_directives_and_threads": "Share prepared RAG-RL sample/test datasets (~19-20 companies); Medical Bengali audio PII removal still reported 11-12 residual overlaps — parallelize timestamp-script-audio masking."
+    },
+    {
+      "call_date": "2026-12-09 (14:07)",
+      "event_id": "2026-12-09_call_vinay_005",
+      "counterparty": "Vinay Gahlot",
+      "key_directives_and_threads": "Explained Certifier v3 / 5-step cross-encoder re-ranker & test-time weight update paper; Vinay emphasized intuitive problem modeling before firing agents; mediaCell buyer-company scouting discussed (skip OpenAI/Anthropic direct pitches, target mid-tier buyers via protocol); share 2nd variant of blanked medical audio."
+    },
+    {
+      "call_date": "2026-12-09 (sync)",
+      "event_id": "sync_setup_evals_bank_transcript.md",
+      "counterparty": "Vinay Gahlot",
+      "key_directives_and_threads": "73-min screen-share sync reviewing Pesio/OpenCode IDE setup, Vault Vision (South) status, and evaluation methodology."
+    },
+    {
+      "call_date": "2026-12-10 (16:59)",
+      "event_id": "2026-12-10_call_vinay_007",
+      "counterparty": "Vinay Gahlot",
+      "key_directives_and_threads": "Introduced confidential media client (ZEE) 'Second Brain' creative-process proposal (high conversion priority; autonomous research + interactive sourced QA + normalized geography tables; avoid infrastructure distractions)."
+    },
+    {
+      "call_date": "2026-12-11",
+      "event_id": "2026-12-11_call_vinay_008",
+      "counterparty": "Vinay Gahlot",
+      "key_directives_and_threads": "Close Project GUT (ZEE Second Brain) high-level technical proposal by EOD; Vinay owns pricing; preserve Run/Create/Invest phasing and explainable evidence."
+    },
+    {
+      "call_date": "2026-12-12 (18:27)",
+      "event_id": "2026-12-12_owner_call_013_summary.md",
+      "counterparty": "Vinay Gahlot",
+      "key_directives_and_threads": "Deliver the final 3 canonical Second Brain docs only (no drafts, no raw model names/semifiles, no ZIP artifacts); creativity temperature slider discussed; keep focus cleanly on final architecture."
+    },
+    {
+      "call_date": "2026-12-14 (11:47)",
+      "event_id": "2026-12-14_call_vinay_009",
+      "counterparty": "Vinay Gahlot",
+      "key_directives_and_threads": "PUT Second Brain on HOLD for client experiments; redirect top priority to ZEE Contract OCR (~14-16 attributes, 1-click PDF exact-location link, tabular country normalization) + ZEE Video Finder (scene/emotion/dialogue retrieval + embeddings), plus reminder on mediaCell company list & Medical audio variant 2."
+    },
+    {
+      "call_date": "2026-12-14 (12:52)",
+      "event_id": "2026-12-14_call_nilesh_001",
+      "counterparty": "Nilesh",
+      "key_directives_and_threads": "Scoped ZEE Contract OCR (14 attributes, 10-12 15-20pp sample PDFs, PyMuPDF direct + Qwen2.5VL/PaddleOCR scanned, Python backend + deferred React/TS frontend, click-through to exact PDF page/location) and ZEE Video Finder (Qwen2.5VL frame captions + SigLIP2 + RRF + Whisper dialogue on VaultStack GPU)."
+    },
+    {
+      "call_date": "2026-12-15 (22:14)",
+      "event_id": "2026-12-15_call_vinay_010",
+      "counterparty": "Vinay Gahlot",
+      "key_directives_and_threads": "mediaCell buyer report acknowledged in group (plus WhatsApp shareable report ask); ZEE Contract OCR target >=90% accuracy, try Surya OCR / 3-4 methods + deterministic table/section verification (like RAG-RL checklist), send 4-5 passing & 4-5 failing samples; ZEE Video Finder shared with Nilesh (top-15/timestamps). WhatsApp 15 Dec 21:51 added 5 prescription photos (IMG-20261215-WA0002..0006) for top patient-info removal + MedGemma digitization."
+    },
+    {
+      "call_date": "2026-12-16 (13:28)",
+      "event_id": "2026-12-16_call_vinay_011",
+      "counterparty": "Vinay Gahlot",
+      "key_directives_and_threads": "Prescription doctor-handwriting verification: ask Srujan's brother (ex-doctor) to verify 2-3 medicine items; Vinay checking with medical data providers for medicine list; commercial angle = selling medical data with partner providers."
+    },
+    {
+      "call_date": "2026-12-17 (11:35)",
+      "event_id": "2026-12-17_call_vinay_1135_and_10call_review",
+      "counterparty": "Vinay Gahlot",
+      "key_directives_and_threads": "Contract OCR (>92% reported) urgent for afternoon inspection to close contract with exact PDF location; Video emotion search = broad commercial hook; Medical data = data-broker monetization to fund R&D division and custom model building."
+    }
+  ]
+}

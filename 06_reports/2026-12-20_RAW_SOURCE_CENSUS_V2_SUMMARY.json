@@ -1,0 +1,204 @@
+{
+  "census_id": "2026-12-20_RAW_SOURCE_CENSUS_V2",
+  "supersedes": "06_reports/2026-12-20_RAW_SOURCE_INGESTION_CENSUS.json (rejected: total_files=480, no per-file table)",
+  "generated_at": "2026-12-20T10:02:59+05:30",
+  "generated_by": "control-plane census worker (repair pass 2)",
+  "root": "02_memory/sources",
+  "per_file_table": "06_reports/2026-12-20_RAW_SOURCE_CENSUS_V2.jsonl",
+  "total_files": 524,
+  "total_bytes": 506158262,
+  "per_directory_counts": {
+    "sessions": 127,
+    "owner_directives": 74,
+    "whatsapp": 74,
+    "transcripts": 64,
+    "project_reference": 33,
+    "recordings": 33,
+    "(sources root)": 29,
+    "downloads_migration_quarantine": 29,
+    "control_plane_packs": 26,
+    "zee_contract_ocr": 15,
+    "medical_snapshots": 9,
+    "rwx_a1a7": 9,
+    "audio": 1,
+    "control_plane_setup": 1
+  },
+  "per_directory_sum_check": {
+    "sum_of_buckets": 524,
+    "matches_total": true
+  },
+  "status_breakdown": {
+    "INGESTED": 8,
+    "PARTIAL": 0,
+    "NOT_INGESTED": 130,
+    "NOT_APPLICABLE": 384,
+    "UNVERIFIED": 2,
+    "total": 524
+  },
+  "type_breakdown": {
+    "other": 224,
+    "transcript": 67,
+    "call_recording": 33,
+    "whatsapp_chat": 38,
+    "owner_directive": 74,
+    "attachment": 86,
+    "meeting": 2
+  },
+  "not_ingested_distinct_content": {
+    "files": 130,
+    "distinct_sha256": 103,
+    "duplicate_copies": 27,
+    "byte_identical_to_ingested_file": 6
+  },
+  "privacy_restricted_files": {
+    "count": 9,
+    "rule": "path+size only; contents not opened; sha256=null by design",
+    "scope": "02_memory/sources/medical_snapshots/"
+  },
+  "manifest_verification": {
+    "manifests_checked": 3,
+    "hash_claims_at_file_level": 8,
+    "verified_matches": 8,
+    "mismatches": 0,
+    "files_named_in_manifest_without_hash": [
+      "02_memory/sources/whatsapp/2026-12-17/WhatsApp Chat with Nilesh.txt",
+      "02_memory/sources/whatsapp/2026-12-17/WhatsApp Chat with Vinay Gahlot.txt"
+    ],
+    "per_manifest": {
+      "2026-11-29_call_vinay_001.manifest.json": {
+        "files_claimed": 1,
+        "all_match": true
+      },
+      "2026-12-08_call_vinay_004.manifest.json": {
+        "files_claimed": 2,
+        "all_match": true
+      },
+      "2026-12-17_call_vinay_1135.manifest.json": {
+        "files_claimed": 5,
+        "all_match": true
+      }
+    }
+  },
+  "ingestion_backlog": {
+    "accepted_finding_unchanged": "6 transcript FILES across 5 DISTINCT CALLS (L2-accepted; not re-derived)",
+    "files": [
+      {
+        "rel_path": "recordings/2026-12-14/nilesh_20261214_1252_transcript.txt",
+        "bytes": 7995,
+        "sha256": "0ee7c38e4d6161aa024a24a8f6437a52a06ef517cf4c3d69207ebff8eaacb01c",
+        "status": "NOT_INGESTED",
+        "evidence": "no ingestion manifest binds this path"
+      },
+      {
+        "rel_path": "recordings/2026-12-14/vinay_20261214_1147_transcript.txt",
+        "bytes": 9599,
+        "sha256": "b5c2c599b4f8e6749c87c4b9526d4f7d4b3029de22123941debe1cfedc09f1ae",
+        "status": "NOT_INGESTED",
+        "evidence": "no ingestion manifest binds this path"
+      },
+      {
+        "rel_path": "recordings/2026-12-15/vinay_20261215_2214_transcript.txt",
+        "bytes": 13632,
+        "sha256": "acd82057e82acb4b8158216264470549ddd3765f0a322800a6833174ad5432be",
+        "status": "NOT_INGESTED",
+        "evidence": "no ingestion manifest binds this path"
+      },
+      {
+        "rel_path": "recordings/2026-12-16/Vinay_Gahlot_20261216_132842_transcript.json",
+        "bytes": 27213,
+        "sha256": "e0aeae327682772c92997f42772416f241cba7f66029a17d486075cc6f936a52",
+        "status": "NOT_INGESTED",
+        "evidence": "no ingestion manifest binds this path"
+      },
+      {
+        "rel_path": "recordings/2026-12-17/nilesh_20261217_175322_transcript.txt",
+        "bytes": 4412,
+        "sha256": "c0764ce28344a74ad173aa2220530731a70a6fd0ba969a6d30b0b29fcbe4765c",
+        "status": "NOT_INGESTED",
+        "evidence": "no ingestion manifest binds this path"
+      },
+      {
+        "rel_path": "recordings/2026-12-17/nilesh_20261217_175322_transcript.json",
+        "bytes": 11177,
+        "sha256": "e875fb08bc62d309c86301258c39886d739a6e8247c95964e560ace3cf380711",
+        "status": "NOT_INGESTED",
+        "evidence": "no ingestion manifest binds this path"
+      }
+    ],
+    "distinct_calls": 5,
+    "note": "recordings/2026-12-17/nilesh_20261217_175322_transcript.txt and .json are one call in two formats."
+  },
+  "v1_defect_reconciliation": {
+    "v1_total": 480,
+    "v2_total": 524,
+    "delta": 44,
+    "delta_pct_of_true_total": 8.4,
+    "v1_published_per_directory_breakdown": false,
+    "attribution_of_44_file_shortfall": "UNVERIFIED",
+    "why_unverifiable": "V1 recorded no per-directory breakdown and no file list, so the composition of its 480 cannot be reconstructed from the artifact. Candidate subsets that each equal 44 exist (e.g. zee_contract_ocr 15 + 29 sources-root files; or project_reference 33 + rwx_a1a7 9 + audio 1 + control_plane_setup 1). No candidate is asserted.",
+    "depth_hypothesis_tested": {
+      "files_at_depth_gt_5": 0,
+      "explains_44": false
+    }
+  },
+  "excluded_non_regular_entries": [
+    {
+      "path": "02_memory/sources/medical_snapshots/data",
+      "kind": "symlink-to-directory",
+      "target": "/Users/srujansai/Desktop/Med Dataset/work/scripts/data",
+      "counted": false,
+      "reason": "os.walk and find -type f do not follow symlinks; the target lies outside 02_memory/sources and is medical workspace data. Not traversed, not counted, not hashed."
+    }
+  ],
+  "count_commands": {
+    "total": "find 02_memory/sources -type f | wc -l",
+    "per_directory": "find 02_memory/sources -mindepth 1 -maxdepth 1 -type d | while read d; do printf '%s  %s\\n' \"$(find \"$d\" -type f | wc -l | tr -d ' ')\" \"$(basename \"$d\")\"; done",
+    "sources_root_files": "find 02_memory/sources -mindepth 1 -maxdepth 1 -type f | wc -l"
+  },
+  "depth_histogram": {
+    "1": 29,
+    "2": 28,
+    "3": 326,
+    "4": 110,
+    "5": 31
+  },
+  "notes": [
+    "Total is 524, measured independently with `find 02_memory/sources -type f | wc -l`. This agrees with L2's 524, and the 13 sub-directory counts plus 29 sources-root files sum to 524 exactly.",
+    "The 480 figure in V1 is a 44-file (8.4%) undercount. V1 published no per-directory breakdown and no file list, so which files it omitted cannot be reconstructed; the attribution is marked UNVERIFIED rather than guessed.",
+    "The per-file table is the JSONL file named in per_file_table: one JSON object per line, 524 lines, no sampling and no truncation.",
+    "Ingestion status is bound per path and verified at hash level: INGESTED requires a manifest that records a sha256 for that exact path and a disk hash equal to it. Filename presence alone never yields INGESTED.",
+    "8 files carry manifest hash claims across the 3 manifests: 1 for the 29 Nov transcript, 2 for the 8 Dec call, 5 for the 17 Dec call. All 8 match. PARTIAL=0.",
+    "2 WhatsApp extracted .txt files are named in the 17 Dec manifest as extracted_txt, but the manifest records no hash for them. They are UNVERIFIED because hash-level verification is impossible, not because they are suspect.",
+    "NOT_INGESTED is counted per path, so it includes duplicate and quarantined copies. Distinct-content counts are in not_ingested_distinct_content, and 6 NOT_INGESTED files are byte-identical to an INGESTED file and flagged in content_ingested_via.",
+    "The accepted backlog (6 transcript files / 5 distinct calls) is reproduced unchanged and not re-derived; this census only adds per-file bytes and hashes for those rows.",
+    "Medical snapshots (9 files under 02_memory/sources/medical_snapshots/) are recorded by path and size only. Contents were not opened and sha256 is null by design; they are NOT_APPLICABLE because they are redaction code and artifacts, not call or chat sources.",
+    "medical_snapshots/data is a symlink to a directory outside the sources tree. It is not followed, so it contributes 0 files to the 524. Its contents are unenumerated and UNVERIFIED by design.",
+    "Files inside control_plane_packs/, rwx_a1a7/, sessions/ and control_plane_setup/ are packaged or tooling artifacts, including a bundled copy of call transcripts (docs/04_CALL_TRANSCRIPTS_FULL.md). They are classified `other` / NOT_APPLICABLE as derivatives, not raw inbound sources.",
+    "date is derived from the filename first, then the directory path, then filesystem mtime; date_source records which rule fired so no date is silently invented.",
+    "The source tree was read-only throughout: no manifest was created, processed/ and inbox/ were untouched, and no raw source was modified.",
+    "The source tree diverges from git HEAD, so git is not a valid population reference: `git ls-files 02_memory/sources | wc -l` = 49 tracked files, and 12 of those tracked files are absent from disk (1 under audio/, 8 under vinay_shared/, 3 under whatsapp/). Those deletions predate this census and were not made by it; the census measures the disk (524), which is canonical. The 12 absent files are not counted and cannot be reconstructed here.",
+    "Two present files (whatsapp/.DS_Store and owner_directives/2026-12-13/workpackages/.DS_Store) are gitignored; they are ordinary files on disk and are counted."
+  ],
+  "git_divergence_observation": {
+    "git_tracked_at_head": 49,
+    "tracked_but_absent_from_disk": 12,
+    "absent_paths": [
+      "02_memory/sources/audio/Vinay-20261202T192507Z-1-001.zip",
+      "02_memory/sources/vinay_shared/2026-09-09_gslides_1wNioG.pdf",
+      "02_memory/sources/vinay_shared/2026-10-01_gdoc_1zaF5a.txt",
+      "02_memory/sources/vinay_shared/2026-10-15_gdoc_1K-_pU.txt",
+      "02_memory/sources/vinay_shared/2026-10-16_gfile_128PIn.bin",
+      "02_memory/sources/vinay_shared/2026-11-04_gslides_16-EjW.pdf",
+      "02_memory/sources/vinay_shared/2026-11-12_gdoc_1y1oh0.txt",
+      "02_memory/sources/vinay_shared/2026-11-13_dianetc_ari.html",
+      "02_memory/sources/vinay_shared/2026-11-17_gsheet_1Tt9YS.xlsx",
+      "02_memory/sources/whatsapp/WhatsApp Chat - Vinay Gahlot.zip",
+      "02_memory/sources/whatsapp/_chat_phone_2026-12-03.txt",
+      "02_memory/sources/whatsapp/phone_2026-12-03_index.json"
+    ],
+    "disk_is_canonical": true,
+    "why_it_matters": "git is not a valid population reference for this tree: most of the 524 files are untracked or gitignored, and 12 tracked files are absent from disk. A reader who counts with `git ls-files` will not reach 524.",
+    "deletions_predate_this_census": true,
+    "action_taken": "none; restoring or removing these paths is an L2 decision, not a census action"
+  }
+}

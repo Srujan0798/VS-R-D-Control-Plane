@@ -1,0 +1,27 @@
+{
+  "event_id": "2026-12-06_md_012_verified_001",
+  "ts": "2026-12-07T09:10:00+05:30",
+  "type": "L1_RETURN_VERIFICATION",
+  "project": "medical_dataset",
+  "packet_id": "MD-2026-12-06-012",
+  "executing_agent_id": "e2c38849-676c-48af-8579-5ed1215bd43e",
+  "agent_lifecycle_at_verification": "idle/closed (finished)",
+  "return_path": "05_returns/medical_dataset/MD-2026-12-06-012_return.md",
+  "return_sha256": "deee93a55242154b618fbc4f48ef9911766b90bbdf2be2dd6d9f7e2774dd40a3",
+  "verdict": "PASS, no defects. Bundle is SUFFICIENT-WITH-GAPS for boss review; zero sha/value failures found by independent audit.",
+  "claims_confirmed": [
+    {"claim": "Return deee93a5... identical CP + in-checkout copies (cmp clean); bundle pages INDEX eb2dbab4 / MAP 193883f0 / DEV ea6c78a6 unchanged post-audit", "evidence": "L1 shasum + cmp; bundle shas match MD-011 verified ledger exactly", "confidence": "high"},
+    {"claim": "Pointer audit 27/27 MATCH, 0 MISMATCH, 0 MISSING across 52 sha mentions; value audit clauses 9/9, sets 9/9 + bars 6/6, STATUS index 10/10; §4.3 caveat verbatim-present in MAP §A.1", "evidence": "return audit tables + L1 spot checks: gate-script shas recompute to bundle ledger (dea4fa66/96168d18/bff07285/8ea10e28/335b821d all match), snapshot/event pointers resolve", "confidence": "high"},
+    {"claim": "Gaps GA1-GA7 are presentational only, none a sha/value failure (CP-relative pointers without absolute root; test_l3 anchor :137 vs actual :138 half_words line; ellipsis-truncated reconstruction path; §B pred not itemised in STATUS rows, traces via MD-005 §5.4 + replicate; stored 22:17 STATUS row truncated at 'rtf'; ff49 find wording vs .git/objects pathname; E2 'both metric-eras' wording vs baseline lacking half_words key)", "evidence": "L1 sed test_l3.py:137-138 confirms off-by-one (137=words_kept/qc_bad line, 138=half_words); grep STATUS 22:17 line tail ends 'rtf | PASS' literally truncated in log — GA5 confirmed real in source log, correctly flagged not papered over", "confidence": "high"},
+    {"claim": "Boundaries held: audit read-only (bundle+artefacts unchanged verified above), REAL_RUN_OPEN absent, holdout_v3 stat-only, counts-only STATUS row 23:04-equivalent logged for MD-012", "evidence": "shasums + ls REAL_RUN_OPEN"}
+  ],
+  "defects_found_in_the_return": [],
+  "substantive_finding": "The boss-review bundle stands up to independent navigation: a reviewer starting at INDEX reaches every cited artefact, every sha recomputes, every clause/bar value traces to STATUS+artefact, and deviations confirm against sources (snapshot mtimes 15:02:49/20:30:42/22:00:43 sequencing, ff49 absence in both STATUS logs, stray probe live sha, closing non-activation line verbatim). The seven gaps are navigability/wording defects only — the most material being GA5 (the stored 22:17 STATUS row itself is truncated at 'rtf', so threads/rtf/json_sha values exist only via MD-005 return reconstruction + MD-010 replicate row) and GA1 (CP-relative pointers need absolute root named once for a cold reviewer). Fixes are presentational bundle edits (MD-013), no evidence values change.",
+  "risks_carried_forward": [
+    "Bundle pages will change sha when GA fixes land — MD-011 return ledger becomes historical; MD-013 must publish superseding ledger (L1 will re-verify).",
+    "GA fixes must not alter any measured value or caveat wording — MD-013 packet bounds edits to pointers/anchors/wording corrections enumerated from MD-012 gap table.",
+    "MD-005 deviation decision (attempt budget + metric correction) still pending Srujan; bundle + audit both present it without presuming."
+  ],
+  "next_dispatch": "MD-2026-12-06-013 (apply GA1-GA7 presentational fixes to md011_bundle pages only; re-ledger; no gate edits/runs) — keep-working directive, fresh deepseek lead",
+  "confidence": "high"
+}

@@ -1,0 +1,207 @@
+{
+  "event_id": "2026-12-07_call_vinay_003",
+  "recorded_at": "2026-12-07T13:20:00+05:30",
+  "recorder": "VS-PORTFOLIO-ORCHESTRATOR (L1, Orchestrator)",
+  "kind": "CALL_INGESTION",
+  "source": {
+    "audio": "Vinay Gahlot(07976828201)_20261207122532.mp3",
+    "audio_path": "_originals_received_2026-12-03/Vinay/Vinay Gahlot(07976828201)_20261207122532.mp3",
+    "previous_audio_path": "Vinay Gahlot(07976828201)_20261207122532.mp3 (CP root; moved losslessly on 2026-12-07)",
+    "audio_sha256": "036ef48b6951b35eae037092c41e3742989ac3cf4ccf5130bc350a5a9f4bb197",
+    "recorded_tail_transcript": "02_memory/sources/transcripts/local_whisper/Vinay_Gahlot_07976828201__20261207122532.txt",
+    "recorded_tail_transcript_sha256": "787c6d22db65291bcfddf8993900e046fac85d993067fbd88657f48ce6b5a571",
+    "recorded_tail_raw_json": "02_memory/sources/transcripts/local_whisper/Vinay_Gahlot_07976828201__20261207122532.json",
+    "recorded_tail_raw_json_sha256": "d71a694dca7b157c596fb450a5b8eab0cfc0903287417c0c3a19082492d3f371",
+    "unrecorded_first_16min_account": "02_memory/sources/transcripts/provided/2026-12-07_1225_unrecorded_16min_srujan_account.txt",
+    "call_date": "2026-12-07 ~12:09-12:30 IST (recorded tail 12:25:32 IST)",
+    "total_duration_approx_min": 20,
+    "recorded_tail_duration_s": 263.76,
+    "recorded_tail_segments": 45,
+    "tool": "mlx-whisper large-v3-turbo (local) for tail; Srujan expanded first-person account for first 16 min"
+  },
+  "explicit_facts": [
+    {
+      "id": "C11-F1",
+      "speaker": "Vinay Gahlot",
+      "t": "tail 00:11-00:32",
+      "text": "Vinay rejected a Medical report and asked for the PII-removed audio samples from the exact audio files he shared so he can listen to them: 'Not the report. I asked you in the medical dataset to remove the personally identifiable information. So, we need to, from the exact, the audio samples which I shared to you, I need to listen to those audio samples.'",
+      "impact": "MEDICAL",
+      "confidence": "high"
+    },
+    {
+      "id": "C11-F2",
+      "speaker": "Srujan",
+      "t": "tail 00:32-01:27",
+      "text": "Srujan described ~1,400 files, removing items for training, and making 'gold items' / benchmarks from online data; Vinay interrupted: 'the task was simple... first just remove the personal identifiable information.'",
+      "impact": "MEDICAL",
+      "confidence": "high"
+    },
+    {
+      "id": "C11-F3",
+      "speaker": "Srujan",
+      "t": "tail 02:15-02:30",
+      "text": "Asked whether he had studied reinforcement learning deeply or was just using it, Srujan stated: 'I have just read some research papers and some one course in online and one course with professor that's all I haven't done any core rl.'",
+      "impact": "RAG-RL",
+      "confidence": "high"
+    },
+    {
+      "id": "C11-F4",
+      "speaker": "Srujan / Vinay Gahlot",
+      "t": "tail 03:52-04:08",
+      "text": "Vinay asked whether Srujan was recording the call; Srujan answered 'no I'm not recording' (while the tail recording 20261207122532.mp3 was active).",
+      "impact": "PORTFOLIO",
+      "confidence": "high"
+    },
+    {
+      "id": "C11-F5",
+      "speaker": "Srujan (expanded account of first 16 min)",
+      "t": "first 16 min (10-12 min on RAG-RL)",
+      "text": "Laptop settings are resolved with no issue. 10-12 minutes of the call focused on RAG-RL: Srujan read out 'version 18', '9 checks in 2025 and 2023', '959k / 1 lakh', and 'we are not doing RL / RL is not working'. Vinay pushed back sharply: everyone can do standard RAG; the MIT professor (who wrote early JEV work before JEV took off) wrote a RAG+RL paper the market hasn't adopted yet; Vinay asked what RL method is being done now beyond old runs, how Qwen compares to Kimi, where the Reliance data came from, and how to convert experiments into an executable commercial product to show clients and earn money.",
+      "impact": "RAG-RL",
+      "confidence": "medium"
+    },
+    {
+      "id": "C11-F6",
+      "speaker": "Srujan (expanded account of first 16 min)",
+      "t": "first 16 min (Vault Vision)",
+      "text": "Vinay scolded Srujan on Vault Vision: why was it stopped and why hadn't Srujan asked for the Vaultstack GPU server so training could resume on the post-Bodhan methods and open-source model variants to beat Sarvam and complete the product?",
+      "impact": "VAULT_VISION",
+      "confidence": "medium"
+    }
+  ],
+  "explicit_decisions": [
+    {
+      "id": "C11-D1",
+      "speaker": "Vinay Gahlot",
+      "t": "tail 02:30-03:42",
+      "text": "Srujan must spend focused time this week reading RL fundamentals deeply and running basic RL experiments so he can confidently stand behind results and commercialize work beyond AI-agent suggestions; Vinay will read RL in parallel and discuss together.",
+      "impact": "RAG-RL",
+      "confidence": "high"
+    },
+    {
+      "id": "C11-D2",
+      "speaker": "Vinay Gahlot",
+      "t": "tail 03:26-03:32",
+      "text": "Do not put heavy extra effort into the medical dataset (beyond delivering the PII-removed audio samples) until RL basics are clear: 'this medical data and all of this... we not put much effort on it. I think we'll put much effort on it once the basics are clear.'",
+      "impact": "MEDICAL",
+      "confidence": "high"
+    },
+    {
+      "id": "C11-D3",
+      "speaker": "Srujan (control-plane directive)",
+      "t": "post-call prompt (expanded)",
+      "text": "VS-PORTFOLIO-ORCHESTRATOR must act as Srujan's R&D Owner replica — do not give even Srujan internal back-end harness logs or technical telemetry; deliver Owner-level plain-English answers, talking points, executable product progress, and commercial next steps while L1 dispatches technical execution directly to L0 project leads.",
+      "impact": "PORTFOLIO",
+      "confidence": "high"
+    }
+  ],
+  "requests": [
+    {
+      "id": "C11-R1",
+      "speaker": "Vinay Gahlot",
+      "t": "tail 00:11-00:32, 01:37-01:42",
+      "text": "Send playable PII-removed Bengali audio files from the exact Drive audio samples Vinay shared so he can listen to them.",
+      "impact": "MEDICAL",
+      "confidence": "high"
+    },
+    {
+      "id": "C11-R2",
+      "speaker": "Vinay Gahlot",
+      "t": "first 16 min (10-12 min) + tail 02:08-03:42",
+      "text": "Move beyond repeating old RAG/deterministic runs: explain what new RL and RAG methods are being built from the MIT professor's paper, compare model choices (Qwen vs Kimi), prove executable outputs, and move directly to commercial productization for clients.",
+      "impact": "RAG-RL",
+      "confidence": "medium"
+    },
+    {
+      "id": "C11-R3",
+      "speaker": "Vinay Gahlot",
+      "t": "first 16 min + tail 00:00-00:09",
+      "text": "Stop stalling on Vault Vision: state the new post-Bodhan methods and open-source model variants to beat Sarvam, ask Vinay for the Vaultstack GPU server immediately, and resume fine-tuning to finish the product.",
+      "impact": "VAULT_VISION",
+      "confidence": "medium"
+    },
+    {
+      "id": "C11-R4",
+      "speaker": "Vinay Gahlot",
+      "t": "tail 04:10-04:21",
+      "text": "Share the action items / deliverables once ready; follow up by quick call or connect tomorrow.",
+      "impact": "PORTFOLIO",
+      "confidence": "high"
+    }
+  ],
+  "commitments": [
+    {
+      "id": "C11-C1",
+      "speaker": "Srujan",
+      "t": "tail 01:42-01:46",
+      "text": "'Those we have completed Vinay. Those we have completed. I will send those.' (Referring to PII-removed Bengali audio samples; W3.4 real audio is being executed by L0 now so the 4 files actually exist before sending.)",
+      "impact": "MEDICAL",
+      "confidence": "high"
+    },
+    {
+      "id": "C11-C2",
+      "speaker": "Srujan",
+      "t": "tail 02:30-03:42",
+      "text": "Spend this week studying core RL basics deeply, running clean RL experiments, and discussing them with Vinay.",
+      "impact": "RAG-RL",
+      "confidence": "medium"
+    }
+  ],
+  "status_updates": [
+    {
+      "id": "C11-S1",
+      "speaker": "Srujan",
+      "t": "first 16 min",
+      "text": "Laptop and environment settings are clear with no remaining laptop issue.",
+      "impact": "PORTFOLIO",
+      "confidence": "medium"
+    },
+    {
+      "id": "C11-S2",
+      "speaker": "Srujan (disk verification)",
+      "t": "tail 00:41-01:46",
+      "text": "The ~1,400 files referenced on the call are offline synthetic test sets; Vinay's 4 real Drive recordings exist in Med Dataset/work/wav16k/ and are being processed into blanked audio by L0.",
+      "impact": "MEDICAL",
+      "confidence": "high"
+    }
+  ],
+  "inferences": [
+    {
+      "id": "C11-I1",
+      "text": "Vinay sees the MIT professor's RAG+RL paper (like the professor's earlier JEV work) as Vault Stack's frontier product edge; hearing 'we stopped RL and just use rules' sounded to him like giving up on the differentiator rather than iterating RL into a working commercial model.",
+      "confidence": "high"
+    },
+    {
+      "id": "C11-I2",
+      "text": "Vinay is ready to provision the Vaultstack GPU server and expects Srujan to ask directly rather than waiting passively in local verification loops.",
+      "confidence": "high"
+    },
+    {
+      "id": "C11-I3",
+      "text": "Srujan himself needs L1 to protect him from back-end L0 telemetry so he speaks naturally to Vinay as an R&D Owner.",
+      "confidence": "high"
+    }
+  ],
+  "ambiguities": [
+    {
+      "id": "C11-A1",
+      "text": "First ~16 minutes of the call were not recorded; exact phrasing of Vinay's remarks on JEV, Qwen/Kimi, and Vault Vision relies on Srujan's post-call account."
+    },
+    {
+      "id": "C11-A2",
+      "text": "'959k / 1 lakh' in Srujan's account likely paraphrases INR crore/lakh figures from Reliance balance-sheet checks or NSE announcement counts, not confirmed verbatim from audio."
+    }
+  ],
+  "unresolved_questions": [
+    "Once L0 generates the 4 blanked Bengali .wav files, Srujan must listen to spot-check them before sending to Vinay.",
+    "When will Vinay/CTO confirm SSH access to the Vaultstack GPU server (~40 GB free) for the 6-hour Vault Vision fine-tuning run?",
+    "How will Srujan manage the discrepancy from saying 'no I'm not recording' while the 4-minute tail file exists?"
+  ],
+  "routing": {
+    "RAG-RL": "RR-L18: Deliver Phase 1->Phase 2 Owner answer + attached client files; launch L0 Verifier-Rewarded RL (GRPO) vs Kimi/Qwen experiment + non-bank title expansion (22->60+ checklist coverage).",
+    "MEDICAL": "MD-L05: L0 runs offline audio blanking on the 4 real Drive WAVs into work/deid/ (strict G-PHI counts/paths only) for Srujan to listen and send, then pauses extra medical work.",
+    "VAULT_VISION": "VV-L29: L0 wires 1,000-page slice + 400 South labelled pages into pilot_train.py with 1-click launch script for the 3 Apache-2.0 bases + 4 post-Bodhan methods summary; Srujan requests GPU server today.",
+    "PORTFOLIO": "PF-L14: Strict Owner-only communication rule across L1->Srujan and Srujan->Vinay (zero back-end harness jargon exposed to either)."
+  },
+  "conflicts": "Corrected prior note draft that claimed 2-lakh pages were missing locally and reframed RAG-RL from 'RL stopped' to active Phase-2 Verifier-Rewarded RL."
+}

@@ -1,0 +1,102 @@
+{
+  "schema": "l2_raw_source_census_v2_acceptance_v1",
+  "packet": "L2-CP-INGESTION-CENSUS-2026-12-20",
+  "lane": "control_plane",
+  "written_at": "2026-12-20T10:07:00+05:30",
+  "written_by": "L2 orchestrator 2a3aa31c-bfa3-4bac-8c7e-f7277890d696",
+  "worker_agent": {
+    "agent_id": "412ede4e-c570-4ff1-8c26-7ff6e334887c",
+    "route": "opencode/opencode/deepseek-v4.1-flash-free",
+    "supersedes": "6e01921e-587d-48da-94a3-b03a64595a41 (V1, partially rejected)"
+  },
+  "overall": "ACCEPTED - both V1 defects corrected and independently verified",
+  "verified_by_l2_reproduction": {
+    "population_count": {
+      "claimed": 524,
+      "l2_measured": 524,
+      "command": "find 02_memory/sources -type f | wc -l",
+      "matches": true,
+      "note": "The worker reproduced the count independently rather than adopting L2's figure, and its per-directory breakdown closes to 524 cell-for-cell. The worker also tested and DISPROVED the obvious hypothesis that V1's 480 came from directory_tree_depth:5 - zero files sit deeper than 5 components. It correctly refused to invent an attribution for the missing 44."
+    },
+    "per_file_table": {
+      "file": "06_reports/2026-12-20_RAW_SOURCE_CENSUS_V2.jsonl",
+      "bytes": 277104,
+      "sha256": "5fcd3f0da20d368e2950c9fe57be6cd0826b6007dfc5312103f8ad2ce84f34c0",
+      "l2_verified_lines": 524,
+      "l2_verified_parse_errors": 0,
+      "l2_verified_status_tally": {
+        "INGESTED": 8,
+        "PARTIAL": 0,
+        "NOT_INGESTED": 130,
+        "NOT_APPLICABLE": 384,
+        "UNVERIFIED": 2,
+        "total": 524
+      },
+      "tally_matches_claim": true,
+      "privacy_restricted_rows": 9,
+      "medical_sha256_recorded": "null by design - path and size only"
+    },
+    "v1_preservation": {
+      "claim": "V1 rejected files untouched",
+      "l2_verified": "2026-12-20_RAW_SOURCE_INGESTION_CENSUS.json sha256 prefix f859ece664a875e2, .md 922f7ff6369e9f00 - both unchanged"
+    },
+    "schema_defect_fixed": "summary_notes is now an array of 15 strings"
+  },
+  "reconciliation_of_ingested_count": {
+    "apparent_discrepancy": "V1 said 3 INGESTED, V2 says 8 INGESTED",
+    "resolution": "Not a discrepancy. V1 counted MANIFESTS, V2 counts FILES. The 3 manifests bind 8 files. The accepted finding of 3 manifests with zero mismatches is unchanged; V2 expresses the same evidence at file granularity.",
+    "l2_verdict": "Both correct at their own unit. File granularity is the correct one for ingestion work."
+  },
+  "honest_non_answers_accepted": {
+    "two_unverified": "The 17 Dec manifest names both WhatsApp extracted_txt files but records no hash for them. The worker refused to call them INGESTED because that would be a filename-level claim. Correct call.",
+    "not_ingested_is_per_path": "130 NOT_INGESTED includes duplicates - 103 distinct sha256, of which 6 are byte-identical to an INGESTED file. The accepted backlog of 6 files across 5 calls is reproduced unchanged."
+  },
+  "material_finding_escalated": {
+    "id": "CP-GIT-DIVERGENCE-001",
+    "severity": "MATERIAL - requires owner decision",
+    "summary": "12 files tracked in git are absent from disk, uncommitted. They were NOT migrated - no copy exists anywhere in the source tree.",
+    "tracked_under_sources": 49,
+    "missing_from_disk": 12,
+    "entire_directory_absent": "02_memory/sources/vinay_shared/ does not exist on disk at all",
+    "missing_list": [
+      "audio/Vinay-20261202T192507Z-1-001.zip",
+      "vinay_shared/2026-09-09_gslides_1wNioG.pdf",
+      "vinay_shared/2026-10-01_gdoc_1zaF5a.txt",
+      "vinay_shared/2026-10-15_gdoc_1K-_pU.txt",
+      "vinay_shared/2026-10-16_gfile_128PIn.bin",
+      "vinay_shared/2026-11-04_gslides_16-EjW.pdf",
+      "vinay_shared/2026-11-12_gdoc_1y1oh0.txt",
+      "vinay_shared/2026-11-13_dianetc_ari.html",
+      "vinay_shared/2026-11-17_gsheet_1Tt9YS.xlsx",
+      "whatsapp/WhatsApp Chat - Vinay Gahlot.zip",
+      "whatsapp/_chat_phone_2026-12-03.txt",
+      "whatsapp/phone_2026-12-03_index.json"
+    ],
+    "l2_migration_hypothesis_tested_and_rejected": "Searched the entire source tree for each basename. All 12 are GONE, not relocated. downloads_migration_quarantine/ contains only date-named subdirectories (2026-12-17, 2026-12-18_1423, 2026-12-18_2209, 2026-12-18_2311), none of these files.",
+    "recoverability": "ALL 12 RECOVERABLE from git HEAD. L2 verified two: audio/Vinay-20261202T192507Z-1-001.zip at 44595622 B, and vinay_shared/2026-09-09_gslides_1wNioG.pdf at 9085 B.",
+    "registry_consistency": "SOURCES_SHA256.txt is git-modified and validates perfectly against disk: 129 OK, 0 MISSING, 0 HASH_MISMATCH. The 12 missing files are simply not registered in it. This is consistent with a deliberate removal that was never committed, rather than corruption.",
+    "l2_action": "NOT RESTORED. Restoring modifies the raw source tree and the deletion may have been intentional. This is an owner decision, not an L2 action.",
+    "owner_decision_required": "Restore the 12 files from git, or confirm the deletion was intentional and commit it so the divergence stops being invisible."
+  },
+  "other_open_items": {
+    "symlink_outside_tree": "02_memory/sources/medical_snapshots/data is a symlink to /Users/srujansai/Desktop/Med Dataset/work/scripts/data - outside the control plane tree, untraversed, contributes 0 files. Its contents are unenumerated. This is correct privacy behaviour but means the census does not cover that data.",
+    "git_not_usable_as_population_reference": "With 12 tracked files absent and 330 tracked repo-wide against 524 files on disk under sources, disk is canonical and git is not a reliable population reference."
+  },
+  "hard_limits_observed": {
+    "read_only": "YES - worker proved it: find 02_memory/sources -newermt 2026-12-20 00:00 -type f returns 0",
+    "raw_sources_modified": "none",
+    "manifests_created": "none",
+    "processed_or_inbox_modified": "none",
+    "v1_rejected_files_preserved": "yes",
+    "medical_data_opened": "none - 9 medical rows carry sha256 null by design",
+    "stakeholders_contacted": "none",
+    "external_sends": "none"
+  },
+  "remaining_gates": [
+    "Owner decision on the 12 uncommitted git deletions - OPEN, escalated as CP-GIT-DIVERGENCE-001",
+    "Owner ruling on the 2 hashless manifest references - either record a hash or accept them as filename-level - OPEN",
+    "Actual ingestion of the 6 backlog transcript files - NOT STARTED",
+    "Processing of the 2026-12-07 inbox items - NOT STARTED",
+    "portfolio_state.yaml refresh - now unblocked by the accepted census, still deferred pending the git decision"
+  ]
+}

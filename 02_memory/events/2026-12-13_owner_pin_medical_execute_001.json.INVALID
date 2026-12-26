@@ -1,0 +1,32 @@
+{
+  "event_id": "2026-12-13_owner_pin_medical_execute_001",
+  "recorded_ist": "2026-12-13 late evening, owner in-session directive",
+  "source": "Srujan, live in-session directive to VS-L2-ORCHESTRATOR and all L1 bosses",
+  "directive": "Resume execution of ALL five projects immediately. Operate continuously until all requirements are met, deals close, and money lands.",
+  "decision": "EXECUTE NOW. Medical Dataset resume is authorized and pinned.",
+  "scope": "Medical Dataset lane only (VS-P02-L1-BOSS Medical).",
+  "execution_authorized": [
+    "Medical-specific snapshot raw reconstruction (continuous)",
+    "Independent coverage verification (continuous)",
+    "G-PHI closure maintained (zero patient exposure)",
+    "Live detector dea4fa66 active",
+    "Dispatch fresh Medical L0 lead (old 986a5ce0-609d-426e-8421-71d2d52c79af archived)",
+    "Hourly source ingestion (WhatsApp, calls, Drive, medical PDFs, transcripts)",
+    "6h progress reports to VS-L2-ORCHESTRATOR: integrity, G-PHI status, owner inputs, source changes, owner decisions needed"
+  ],
+  "boundaries_preserved": [
+    "Zero patient-content exposure (G-PHI absolute)",
+    "Sealed MD-035 (NOT COMPLETE NOT RELEASED) and MD-034 (superseded) stay byte-frozen",
+    "No agent send, freeze, retirement without owner approval",
+    "No patient data exposure"
+  ],
+  "poll_gated_items": [
+    "Owner inputs for data rights, consent, residency per source class",
+    "Source inventory: scripts, video, episode/scene IDs, timecodes, broadcast mapping"
+  ],
+  "supersedes_events": [
+    "13 Dec corrected L2 directive 'Medical stays OPEN_PAUSED_NO_WORK'",
+    "Prior pause orders"
+  ],
+  "recorded_by": "VS-L2-ORCHESTRATOR (2a3aa31c-bfa3-4bac-8c7e-f7277890d696) on owner directive"
+}

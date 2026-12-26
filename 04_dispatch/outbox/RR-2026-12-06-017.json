@@ -1,0 +1,49 @@
+{
+  "packet_id": "RR-2026-12-06-017",
+  "supersedes": null,
+  "source_event_id": "2026-12-06_rr_016_verified_001",
+  "created_at": "2026-12-07T08:58:00+05:30",
+  "target_project": "rag_rl",
+  "target_agent_id": "d85a9a6d-73c7-4da2-8702-cc2faf118911",
+  "classification": "DRAFT_KEY_COMPLETION",
+  "priority": "MEDIUM",
+  "summary": "Srujan directed 2026-12-06 ~20:45 IST: do not stop, keep leads working (route change if a model runs out), and 2026-12-07 08:46 IST placed the control plane on 24-hour autonomous hourly revision cycles. RR-017 drafts the RELIANCE key completion as a sidecar JSON proposal (canonical key untouched): RR-016 (L1-verified) inventoried 12 UNKNOWN facts in the frozen RELIANCE key (private/experiment/issuers-20261203/keys/RELIANCE.json, sha256 147aacff...) and traced candidate page values for all 12 in the stored corpus. This packet builds the completed-key DRAFT (values from RR-016 traces with SOURCE evidence citations, DERIVED borrowings with exact component arithmetic, ambiguous 2025 cash left UNKNOWN-pending with both readings listed), self-audits it (schema match to canonical, Decimal component sums, evidence completeness), and presents the diff vs canonical as owner-sign-off material. No canonical key edit, no re-freeze, no scoring change in this packet.",
+  "source_evidence": {
+    "prior_packet": "RR-2026-12-06-016 (L1-verified PASS): 12/12 UNKNOWN entries (value null, evidence 'no key built from annual report'); candidates traced per fact (2025 p12, 2024 p16, 2023 comparative col3); 2025 cash ambiguous (106502 garbled I! row, no text cell on scores page)",
+    "canonical_key": "private/experiment/issuers-20261203/keys/RELIANCE.json sha256 147aacff69140eb511569d83995e1c8b2a430e9a156bfed9deab05acb2c9841c (L1-verified); RELIANCE is NOT in keys-freeze manifest (12 files) and experiment/keys/RELIANCE.json does not exist (RR-016 correction)",
+    "corpus": "Registered RELIANCE stored corpus (RR-016 cited sha 3a08429b...458db, 1210 pp — locate exact path from RR-016 return artefacts; read-only)",
+    "key_schema_precedent": "Other canonical keys' fact-entry shape (value/label/evidence/components for DERIVED) as in experiment/keys/*.json + RR-015 audit method (Decimal exact 2dp)"
+  },
+  "instructions": [
+    "Skill block first, then read this packet, RR-016 return (Task 1 inventory + Task 2 traces + completion-gap table), and the canonical RELIANCE key structure.",
+    "Task 1 — Draft completion (sidecar only). Copy canonical RELIANCE key JSON to private/tmp/rr017/RELIANCE.key-completion-DRAFT.json and complete ONLY the 12 UNKNOWN facts from RR-016 traced page values: each filled fact gets value (exact stored cell value, no rounding), label SOURCE (or DERIVED with components for total_borrowings sums), evidence citing page unit_id + row label + corpus sha context. 2025 cash_cash_equivalents: if RR-016 traces leave it ambiguous, keep it UNKNOWN in the draft with an annex listing both candidate readings (106502 garbled-row value and scores-page absence) — never guess-fill. 2023 comparative-column values: record stored period-label anomaly (None / [2023,3,31] on empty col4 per RR-016) inside the evidence text.",
+    "Task 2 — Self-audit the draft. (a) Schema: draft top-level + fact-entry keys identical in shape to canonical (diff the key sets programmatically, report extra/missing fields = none allowed silently). (b) Arithmetic: every DERIVED borrowings total recomputes from its components at exact Decimal 2dp (RR-015 method); any sum mismatch halts filled status for that fact (leave UNKNOWN-pending with reason). (c) Diff report: list every changed fact (path, old UNKNOWN, new value/label) — exactly the 12, no others touched; canonical file sha before/after identical proven.",
+    "Task 3 — Return to experiment/RETURN.rr-2026-12-06-017.md + byte-identical CP copy 05_returns/rag_rl/RR-2026-12-06-017_return.md: draft diff table, self-audit results (schema/arithmetic), ambiguous-case annex, explicit statement that canonical key is untouched and adoption needs owner-approved packet including keys-freeze manifest inclusion decision, sha256 ledger, freeze checks 9/12/54, exact reproducing commands, one append-only EXPERIMENTS.md row, STATUS.log lines."
+  ],
+  "acceptance_criteria": [
+    "Draft sidecar JSON exists under private/tmp/rr017/ labelled DRAFT in filename/content; canonical RELIANCE.json sha256 147aacff... unchanged before/after (proven in return).",
+    "Exactly the 12 UNKNOWN facts addressed: filled ones carry SOURCE/DERIVED labels with page evidence per RR-016 traces; any fact not safely fillable (incl. ambiguous 2025 cash if unresolved) remains UNKNOWN with reason — zero guessed values.",
+    "Self-audit clean: schema key-sets identical to canonical, every DERIVED sum exact at Decimal 2dp (recomputed in return artefacts), diff confined to the 12 facts.",
+    "Engine freeze 9/9, keys freeze 12/12, pools 54/54 before/after; no key/engine/scorer/vocab/corpus edit anywhere; EXPERIMENTS.md append-only.",
+    "No model call/pull/download, training, GPU/MPS, git push, deletion or Vinay contact; reports/ untouched. Route contingency: if endpoint errors mid-packet, leave artefacts + STATUS line stating state and stop — L1 re-routes continuation."
+  ],
+  "deadline": null,
+  "dependencies": [
+    "Canonical RELIANCE key (private/experiment/issuers-20261203/keys/RELIANCE.json) read-only + RR-016 traces (private/tmp/rr016/)",
+    "Registered RELIANCE stored corpus read-only for any re-trace needed (exact path+sha from RR-016 return)",
+    "RR-015 Decimal audit method for self-audit arithmetic"
+  ],
+  "excluded_scope": [
+    "Draft sidecar only: no canonical key edit, no freeze-manifest change, no adoption.",
+    "No guessed values: ambiguous facts stay UNKNOWN-pending with both readings annexed.",
+    "No scoring/binding simulation in this packet (draft correctness is arithmetic+evidence only).",
+    "No other rooms' keys touched or completed."
+  ],
+  "confidence": "medium",
+  "approval_required": false,
+  "delivery_status": "completed",
+  "acknowledged": true,
+  "l1_verification_event": "02_memory/events/2026-12-06_rr_017_verified_001.json",
+  "return_path": "05_returns/rag_rl/RR-2026-12-06-017_return.md",
+  "return_sha256": "588d678ce18c73defa053f3b8a0b21d814b1a9b65d33d0d9e498d7996586acfc"
+}

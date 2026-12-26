@@ -1,0 +1,52 @@
+{
+  "packet_id": "L2-RX-W3-COMPLETION-2026-12-20",
+  "source_event_id": "L2-WAKE-2026-12-20-DISK-CENSUS",
+  "created_at": "2026-12-20T09:52:00+05:30",
+  "target_project": "medical_rx",
+  "classification": "ASSIGNMENT",
+  "priority": "P0",
+  "summary": "Finish the 11-variant RX-W3 comparison that two prior agents left incomplete. Visual scoring is complete for all 11 variants; OCR-across-variants, PII scan, and the ranking/best-variant decision were never produced. This is the critical path blocker for Medical RX-05.",
+  "source_evidence": [
+    "W3_COMPARE/visual_scores.json - 157532 B, Dec 19 19:45 - all 11 variants, 5/5 pages each, errors=[]",
+    "W3_COMPARE/ocr_variants.py - 18528 B, Dec 20 00:25 - written, never run to completion",
+    "W3_COMPARE/pii_scan_variants.py - 6664 B, Dec 19 22:37 - written, never run",
+    "W3_COMPARE/ocr_checkpoint.json - 12658 B, Dec 19 20:26 - partial OCR state",
+    "W3_VARIANT_V2/W3_VARIANT_V2_RUN_REPORT.json - V2 Telea sweep, independently verified PASS, failed_pages=[]",
+    "W3_VARIANT_COMPARISON.json - SUPERSEDED, 3 variants only, generated 2026-12-19T16:00:48",
+    "W3_COMPREHENSIVE_ATTEMPT1/ocr_v2_manifest.json - COMPLETE_4_OF_5_WITH_ABSENT_PAGE_RX05, local Ollama qwen2.5vl:7b"
+  ],
+  "instructions": [
+    "Run OCR across all 11 variants, 5 pages each, Mac-local Ollama only. Record per-variant per-page status, bytes, uncertainty markers, token/attempt budget, seconds.",
+    "Run the PII scan across all 11 variants for the 9 identity fields (name, dob, age, gender, mrn, ssn, address, phone, email). Report phone/email separately as permitted contact fields.",
+    "Rank all 11 variants with PII as a hard GATE, not a weight. Zero identity-field hits is the owner release requirement; a high visual score cannot override a PII hit.",
+    "Name the single best production candidate, or state honestly that no variant qualifies, with per-rejection evidence.",
+    "If a candidate exists, state the exact next step for RX-W2 attempt 3."
+  ],
+  "acceptance_criteria": [
+    "W3_COMPARE/W3_COMPREHENSIVE_RANKING.json on disk with a stated schema, PII gate applied, arithmetic shown.",
+    "W3_COMPARE/W3_COMPARISON_COMPLETION_REPORT.md on disk.",
+    "Per-variant per-page PII hit counts for all 9 identity fields, measured not inferred.",
+    "Honest disposition: either a named candidate with evidence, or a no-candidate verdict with per-rejection evidence.",
+    "V3 unreadability, V2 scorer insensitivity (64/64 identical 1/5/0), and residue-probe INSTRUMENT_NOT_VALIDATED on 4/5 pages carried forward as disclosures, not laundered into a clean pass.",
+    "RX-05 VISIT_DATE absence preserved as evidence (3 instruments incl. L1_IDENTITY_REGION_DETECTION_V4.json sha16 f0a8e8cea1076f05).",
+    "Byte sizes and SHA-256 reported for both deliverable files."
+  ],
+  "deadline": null,
+  "dependencies": [
+    "Mac-local Ollama reachable at 127.0.0.1 with qwen2.5vl:7b",
+    "W3_COMPARE/visual_scores.json remains unmodified"
+  ],
+  "excluded_scope": [
+    "Do not redo visual scoring - it is complete and errors=[].",
+    "Do not delete or modify W3_VARIANT_V2/superseded_partial_2026-12-19_163713/.",
+    "Do not edit verify_w3_v2.py, V2 manifests, or any frozen/hashed artifact.",
+    "Do not send patient content to any hosted or external model - G-PHI closed.",
+    "Do not treat W3_VARIANT_COMPARISON.json as current.",
+    "Do not retry V3 expecting a different OCR result - it is a documented systematic flaw.",
+    "No external send, push, deploy, or destructive deletion.",
+    "This is not a release. Owner visual/clinical review and independent audit remain open gates."
+  ],
+  "confidence": "high",
+  "approval_required": false,
+  "delivery_status": "notified"
+}

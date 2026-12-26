@@ -1,0 +1,97 @@
+{
+  "event_id": "2026-12-10_update_package_merge_001",
+  "recorded_at": "2026-12-10T23:20:00+05:30",
+  "recorder": "VS-PORTFOLIO-ORCHESTRATOR (L1)",
+  "kind": "SOURCE_INGESTION",
+  "title": "VS-RDCP-FINAL-UPDATE-2026-12-10-R2 overlay merged non-destructively; P05 registered as provisional",
+  "owner_instruction": "Srujan instructed in the L1 session on 2026-12-10 to take the update package, adapt it, treat project 5 as the new main priority and not neglect the other projects.",
+  "package": {
+    "zip_path": "/Users/srujansai/Downloads/VS-RDCP-FINAL-UPDATE-2026-12-10-R2.zip",
+    "zip_sha256": "0d718b26773e60cadaea35611aeb89342dea82267fd2262c9cb718d2e1878bed",
+    "zip_bytes": 62066413,
+    "staging_path": "/Users/srujansai/Desktop/VS-RDCP-INCOMING/2026-12-10-R2",
+    "staged_files": 52,
+    "manifest_verification": "MANIFEST_SHA256.txt checked after extraction: 51 hashed entries, 51 OK, 0 mismatch, 0 missing",
+    "merge_policy": "copy-only; nothing overwritten, moved or deleted; byte-identical existing copies recorded instead of duplicated",
+    "merge_script": "scripts/merge_update_pack_2026-12-10.py (sha256 2cca79db55a4a4f745f3e0669621c91fc270ac17b0196b6b770a2a7ec5af3b74)",
+    "inventory": "02_memory/sources/UPDATE_PACK_2026-12-10-R2_INVENTORY.json (sha256 a416fe3d039dc9c2a7ceac622e5938ce45e1cc9b7d9f092aee3c51a4a1793765)"
+  },
+  "merge_result": {
+    "copied": 35,
+    "duplicate_of_existing": 8,
+    "quarantined_duplicate_of_existing": 9,
+    "details": {
+      "overlay_docs_and_manifest": "9 docs plus README_MERGE_FIRST.md and MANIFEST_SHA256.txt copied to 02_memory/sources/control_plane_packs/VS-RDCP-FINAL-UPDATE-2026-12-10-R2/",
+      "overlay_reference": "3 reference files copied, including the 7 Dec owner operating pack; reference only, not current authority",
+      "transcripts": "5 package transcripts copied to 02_memory/sources/transcripts/provided/2026-12-10-R2/",
+      "whatsapp_sanitized": "4 sanitised exports copied to 02_memory/sources/whatsapp/2026-12-10-R2/; the package states credentials, authenticator seed and SSH key material were redacted and the raw archive is not embedded",
+      "project_reference": "12 attachments copied to 02_memory/sources/project_reference/2026-12-10-R2/; 2 further attachments matched existing files and were not duplicated",
+      "audio": "All 15 package recordings were compared by content hash. 6 already existed byte-identically and were recorded only. 9 were copied under ' (1)' filenames and then quarantined after a content-hash recheck proved them identical to the retained originals under _originals_received_2026-12-03/Vinay/."
+    }
+  },
+  "self_correction": {
+    "issue": "The first merge run compared audio by filename, so package copies carrying a ' (1)' suffix were copied even though identical recordings already existed under different names.",
+    "detection": "A content-hash comparison against every control-plane audio file showed all 9 copied recordings were exact duplicates.",
+    "resolution": "The 9 copies were moved to 02_memory/sources/recordings/_quarantine/2026-12-10-R2-duplicates/ (reversible, nothing deleted). The seven now-empty dated folders created by that run were removed; no file was deleted. scripts/merge_update_pack_2026-12-10.py now deduplicates audio by content hash.",
+    "manifest": "02_memory/sources/AUDIO_DUPLICATE_QUARANTINE_2026-12-10.json (sha256 895226d0f64265cb427e5ebcafaad2d176456de2b6766746423bc6f63a68c91e)",
+    "quarantine_script": "scripts/quarantine_duplicate_audio_2026-12-10.py (sha256 170a2a8416f377ff690568a65ca2b789ab3367645105a821a0c7c28ae58a0905)"
+  },
+  "downloads_consolidation": {
+    "recordings_moved_into_project": [
+      "Vinay Gahlot(00917976828201)_20261210165507.mp3 -> 02_memory/sources/recordings/2026-12-10/ (new canonical)",
+      "Vinay Gahlot(07976828201)_20261210165932.mp3 -> 02_memory/sources/recordings/2026-12-10/ (new canonical)",
+      "Vinay Gahlot(07976828201)_20261209140740.mp3 -> 02_memory/sources/recordings/_quarantine/2026-12-09/ (byte-identical to the retained 9 Dec canonical copy)",
+      "Vinay Gahlot(07976828201)_20261209140740 (1).mp3 -> 02_memory/sources/recordings/_quarantine/2026-12-09/ (byte-identical duplicate)"
+    ],
+    "note": "No project recording remains in Downloads. The update ZIP remains in Downloads and was extracted to the staging folder outside the repository."
+  },
+  "new_transcription": {
+    "reason": "The package lists the 10 Dec 16:59 call as untranscribed. It is the only substantive P05 source, so it was transcribed locally and offline.",
+    "tool": "mlx-whisper large-v3-turbo, cached model, HF_HUB_OFFLINE=1 and TRANSFORMERS_OFFLINE=1",
+    "script": "scripts/transcribe_local_whisper.py (sha256 faec562f57d70d0c708580321b0d5ce1f5102e97bb5184ae8997e5beec1946cf)",
+    "outputs": [
+      "02_memory/sources/transcripts/local_whisper/Vinay_Gahlot_07976828201__20261210165932.{json,txt} (58 segments, 497.928 s)",
+      "02_memory/sources/transcripts/local_whisper/Vinay_Gahlot_00917976828201__20261210165507.{json,txt} (29 segments, 64.368 s)"
+    ],
+    "environment_note": "mlx-whisper was installed but missing tiktoken, tqdm, scipy, httpx, pyyaml and filelock. Those were installed into ~/.local/whisper-deps and used via PYTHONPATH; the managed Homebrew environment was not modified.",
+    "caveat": "Machine transcripts carry no reliable speaker labels and may mis-render mixed English/Hindi/Telugu speech. Quotations require audio verification."
+  },
+  "portfolio_changes": {
+    "P05_registered": "Media's Second Brain is registered as provisional intake only. Evidence: 02_memory/events/2026-12-10_call_vinay_007.json and 01_portfolio/P05_MEDIA_SECOND_BRAIN_INTAKE_2026-12-10.md (sha256 ad8986c1c62d9aa580b290d655c6fb86c45808d81be3325b7e60489dab363310).",
+    "P04_registered": "mediaCell is now listed in the project registry as the parallel side exploration it already was in portfolio_state.yaml, with the explicit boundary that it must not be merged with P05.",
+    "priority": "Srujan instructed that P05 is the main priority and that the other projects must not be neglected. Vinay's spoken reason is that the proposal has the highest probability of converting into a client.",
+    "no_change": "No ownership, employment, compensation, equity, legal or medical-data-use change is recorded by this package or these calls."
+  },
+  "conflicts_and_reconciliation": [
+    {
+      "topic": "P05 source call",
+      "package_claim": "docs/07 treats the 9 Dec 14:07 call and the 10 Dec 16:59 call as the two untranscribed P05 sources.",
+      "verified": "The 9 Dec call is Call 13, already ingested, and covers RAG-RL/commercial/protocol content with no P05 requirement. The 10 Dec 16:59 call carries the P05 requirements and is now transcribed.",
+      "disposition": "P05 sourcing corrected; the package claim is retained as history."
+    },
+    {
+      "topic": "Registry schema",
+      "package_claim": "docs/02_PROJECT_REGISTRY.yaml uses P01-P05 ids and a different field set from the local registry.",
+      "verified": "The local registry uses project ids rag_rl / medical_dataset / vault_vision plus live session and agent fields.",
+      "disposition": "The package registry is preserved as overlay evidence; local canonical entries were extended in the local schema rather than replaced."
+    },
+    {
+      "topic": "Package dispatch recommendations",
+      "package_claim": "docs/06_EXECUTION_DISPATCH.md lists next-cycle tasks for P01, P02, P03 and P05.",
+      "verified": "These are recommendations from the package's own baseline, not new owner instructions, and they overlap work already tracked locally.",
+      "disposition": "Recorded as reference only. No new packet was dispatched to RAG-RL, Medical or Vault Vision on this basis."
+    }
+  ],
+  "not_done": [
+    "The P05 master-protocol archive referenced by the package (P05-MEDIAS-SECOND-BRAIN-MASTER-PROTOCOLS-2026-12-10.zip / P05_MEDIA_SECOND_BRAIN_PROTOCOLS.zip) is not present in Downloads and was not ingested.",
+    "No P05 workspace, repository, agent session, code or research run was created.",
+    "No message was sent to Vinay or any external party.",
+    "No git commit or push was performed."
+  ],
+  "open_items": [
+    "Srujan to confirm the P05 intake and decide whether to open a P05 lead session.",
+    "Srujan to supply the P05 master-protocol archive if the research protocol is to be used.",
+    "Record receipt and hashes of Vinay's requirements PDF, video and synthesised material when they arrive.",
+    "Confirm the proposal format, audience detail and any deadline with Vinay."
+  ]
+}

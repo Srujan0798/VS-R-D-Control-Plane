@@ -1,0 +1,58 @@
+{
+  "event": "operative_protocol_set_fixed",
+  "recorded_ist": "2026-12-24 18:35 IST",
+  "recorded_by": "L2 2a3aa31c-bfa3-4bac-8c7e-f7277890d696",
+  "owner_instruction": "read all raw md files, the two chat zips and the 7-8 protocol md files; work out what to do; use 10-20 sub-agents; then execute continuously",
+  "fanout": {
+    "deleg_e75db954": "10 tasks; 2 failed with HTTP 429 (tasks 1 and 4); rate-limited, no usable briefs",
+    "deleg_3fc9334b": "4 tasks; both stopped before returning usable briefs",
+    "substitute": "L2 read the governing files directly; raw.md structurally mapped (91,192 lines, 1,152 O- entries, 449 H1s, master directive at line 11,086)"
+  },
+  "operative_set": {
+    "active": [
+      "00_GOVERNING_FINAL_OPERATING_CONTRACT.md",
+      "01_SOURCE_INVENTORY_AND_TRANSCRIPT_TRUTH.md",
+      "02_L1_L0_WORKER_EXECUTION_AND_COMMUNICATION.md",
+      "03_PROTOCOL_UPDATE_AND_SOURCE_RECONCILIATION.md",
+      "04_THEME_A_THEME_B_COMPLETE_PRODUCT_CONTRACT.md",
+      "05_L2_OWNER_TRAINING_AND_L1_MONITORING.md",
+      "RAW_CALL_TRANSCRIPTS.md",
+      "RAW_REFINED_CALL_TRANSCRIPTS.md"
+    ],
+    "addendum": "00A_OWNER_DIRECTIVE_AND_RESTART_DELTA_2026-12-23.md",
+    "history": [
+      "07_CHANGELOG_AND_WORK_STATUS_2026-12-23.md",
+      "08_CHANGELOG_AND_VERIFICATION_2026-12-23.md"
+    ]
+  },
+  "corrections_recorded": [
+    {
+      "file": "01_SOURCE_INVENTORY_AND_TRANSCRIPT_TRUTH.md",
+      "stale_claim": "no verified full transcription for 26+ calls; raw.md 568 owner + 1,098 agent/harness + 18 metadata; raw(2).md present",
+      "verified_facts": "26-record canonical pair hashes 26/26; root raw.md has 1,152 O- entries; no raw(2).md",
+      "effect": "status paragraph stale, rules unchanged"
+    },
+    {
+      "file": "03_PROTOCOL_UPDATE_AND_SOURCE_RECONCILIATION.md",
+      "stale_claim": "/mnt/data is the current accessible workspace, not the actual root",
+      "verified_facts": "actual root is /Users/srujansai/Desktop/VS R&D CP",
+      "effect": "mountain note historical only"
+    }
+  ],
+  "deliverables": [
+    "00_governance/CURRENT_PROTOCOLS_2026-12-23/09_TRANSCRIPT_SOURCE_CANONICAL_2026-12-24.md",
+    "00_governance/CURRENT_PROTOCOLS_2026-12-23/10_OPERATIVE_PROTOCOL_SET_2026-12-24.md"
+  ],
+  "fleet_state": {
+    "L0_SB_workers": 0,
+    "L1_MED_closeout_canonical_copy": "pending",
+    "note": "L0-SB rerun running with 0 children; L0-SB roster claim remains unverified under 02 worker-visibility rule"
+  },
+  "hard_limits_upheld": [
+    "no source file edited, moved or deleted",
+    "no external contact",
+    "no git push",
+    "no rm",
+    "no owner message"
+  ]
+}

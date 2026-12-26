@@ -1,0 +1,49 @@
+{
+  "packet_id": "VV-2026-12-06-022",
+  "supersedes": null,
+  "source_event_id": "2026-12-06_vv_021_verified_001",
+  "created_at": "2026-12-06T23:16:00+05:30",
+  "target_project": "vault_vision",
+  "target_agent_id": "6e33a445-ac8c-4892-8da2-9fec9653194f",
+  "classification": "DRAFT_LINEAGE_EXTENSION",
+  "priority": "LOW",
+  "summary": "Srujan directed 2026-12-06 ~20:45 IST: do not stop, keep leads working (route change if a model runs out). VV-022 advances VV-L18 item 3 (a non-Chinese base) as far as disk evidence allows: BACKLOG says 'add one non-Chinese candidate to the licence and lineage table (Mistral-family or an NVIDIA model; Nemotron-3.5-Parse is already NEEDS OWNER in R1_LICENCE_LINEAGE.md:102). Needs: web read for licence; a download only later and only with owner approval. Blocked by: owner naming which one.' This packet drafts the lineage-table extension sidecar from facts ALREADY recorded on disk (VV-L28 Nemotron card with CC-v1/Specialized terms analysis, R1_LICENCE_LINEAGE.md existing rows, LICENCE_TABLE.md) — no web access, no download, no candidate chosen: each candidate's row marks disk-grounded facts vs NOT RECORDED LOCALLY, for owner naming/sign-off.",
+  "source_evidence": {
+    "prior_packet": "VV-2026-12-06-021 (L1-verified PASS): VV-L06 readiness census + spec complete; run blocked on crops + owner decisions",
+    "vv_l18_item3": "BACKLOG VV-L18 item 3: add one non-Chinese candidate to licence/lineage table (Mistral-family or NVIDIA; Nemotron-3.5-Parse already NEEDS OWNER in R1_LICENCE_LINEAGE.md:102); needs web read for licence, download only later with owner approval; blocked by owner naming which one",
+    "vv_l28_card": "harness/hack7/research/cards/VV-L28-nemotron-open-indic-2026-12-06.md (L1-verified in VV-005 cycle): CC-v1 files require NVIDIA training-only agreement; Specialized records source-specific terms incl CC BY-SA/GFDL exceptions; Parse 3.5 research candidate only, no local evaluation",
+    "lineage_targets": "R1_LICENCE_LINEAGE.md (find exact path/line 102 claim from disk) + harness/hack7/bakeoff/licences/ evidence notes (e.g. Qwen3-VL-4B note verified VV-018) — read-only sources for the draft"
+  },
+  "instructions": [
+    "Task 0 — Named WT block first (board rule). harness/PASTES.md (ACTIVE Phase 1 block) authorises only dispatched Hack7 workers running named WT blocks from harness/hack7/tasks/WT-*.md. Before any drafting, create harness/hack7/tasks/WT-VV-L18-LINEAGE-20261206.md with Status: ACTIVE, this packet id (VV-2026-12-06-022), scope, hard limits and closeout mirroring the VV-007-021 WT pattern (header Status updated to CLOSED at closeout, not only the Result section), then work only under that block. If you judge even this insufficient authority, decline again plainly and stop — do not touch lineage files either way (read-only in this packet regardless).",
+    "Task 1 — Disk-facts census (read-only, no web). For each candidate family the backlog names (Mistral-family, NVIDIA/Nemotron incl. Nemotron-3.5-Parse already NEEDS OWNER): extract exactly what is already recorded on disk — licence terms as recorded (with file:line), lineage/provenance notes, prior NEEDS OWNER flags, any local artefact presence (weights/config/tokenizer — expected none for new candidates; verify). Classify each fact GROUNDED (quoted disk line) or NOT RECORDED LOCALLY. Do not browse, do not reconstruct licence terms from memory, do not guess URLs.",
+    "Task 2 — Draft lineage extension (sidecar only). Under harness/hack7/analysis/VV-L18/ write draft table rows in the EXACT schema of the existing lineage table (copy its header/format from disk) for each candidate family, with grounded facts in cells and NOT RECORDED LOCALLY where disk is silent, plus a short annex listing the exact owner questions (which candidate to name; whether web-read licence verification is authorised; download gate). Label the sidecar PROPOSAL_NOT_APPROVED in filename and header. The canonical lineage file is NOT edited.",
+    "Task 3 — Return to 05_returns/vault_vision/VV-2026-12-06-022_return.md in your workspace (state if CP copy needed L1 copying), sha256 ledger (draft rows, annex, inputs hashed, canonical lineage file before/after sha unchanged proof), STATUS.log PASS lines, BACKLOG.md VV-L18 row appended (draft ready, owner naming pending). Close WT header + Result CLOSED."
+  ],
+  "acceptance_criteria": [
+    "WT-VV-L18-LINEAGE-20261206.md ACTIVE before drafting, header CLOSED at end; writes only harness/hack7/** + harness/STATUS.log + return; canonical lineage/licence files read-only (sha before/after in return).",
+    "Per candidate family: facts classified GROUNDED (file:line quoted) vs NOT RECORDED LOCALLY; zero invented licence terms, URLs, or provenance claims; no web access of any kind (search commands static only).",
+    "Draft rows schema-identical to existing lineage table, sidecar clearly PROPOSAL_NOT_APPROVED; owner questions enumerated (candidate naming, web-read authorisation, download gate).",
+    "hard_negatives_v1.json byte-unchanged (03c90b7d...); candidate file byte-unchanged (8cea6d0b...); CV.PILOT unsigned + OCR_PAUSED untouched, no base chosen or sourced; R-LEAK 78.9% + M2 Picker disclosures restated; no training/inference/GPU/download/Sarvam call; no git push, deletion, or Vinay contact."
+  ],
+  "deadline": null,
+  "dependencies": [
+    "R1_LICENCE_LINEAGE.md + LICENCE_TABLE.md + VV-L28 card + bakeoff/licences/ notes (all read-only disk sources)",
+    "BACKLOG VV-L18 item 3 text as scope authority",
+    "CPU/local, static reading only; scratch only under harness/hack7/**"
+  ],
+  "excluded_scope": [
+    "No web access and no licence re-determination — recorded facts only, silences labelled.",
+    "No candidate selection: owner names the base; this packet drafts rows for whichever families disk evidence supports.",
+    "No download/sourcing of any weights or artefacts; no pilot preparation beyond lineage drafting.",
+    "No edits outside harness/hack7/**, harness/STATUS.log and the return path; canonical lineage files untouched."
+  ],
+  "confidence": "medium",
+  "approval_required": false,
+  "delivery_status": "completed",
+  "acknowledged": true,
+  "delivery_endpoint": "opencode/opencode/tinsel-alpha-free",
+  "l1_verification_event": "02_memory/events/2026-12-06_vv_022_verified_001.json",
+  "return_path": "05_returns/vault_vision/VV-2026-12-06-022_return.md (L1-copied byte-identical from South workspace)",
+  "return_sha256": "b75b9082405d491d69f3405e63478467d89312591ff602b72cff62b04269e9ac"
+}

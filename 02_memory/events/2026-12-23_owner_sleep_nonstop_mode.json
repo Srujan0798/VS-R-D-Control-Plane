@@ -1,0 +1,36 @@
+{
+  "schema": "l2_monitoring_event_v1",
+  "timestamp_ist": "2026-12-23T01:08:00+05:30",
+  "actor": "VS-L2-ORCHESTRATOR",
+  "session": "2a3aa31c-bfa3-4bac-8c7e-f7277890d696",
+  "event": "OWNER_SLEEP_NONSTOP_MODE_ACTIVATED",
+  "directive": "Owner instructed: take protocols from Downloads, swarm, ramp up, use all calls/chats/transcripts/recordings, mainly protocols, don't stop, make all run by themselves.",
+  "actions_taken": [
+    "Upgraded active protocol set to 2026-12-23 Downloads version (10 files from ~/Downloads/VINAY_VAULT_PROTOCOLS_UPDATED_2026-12-23/) at 01:05 IST",
+    "Previous 2026-12-22 set archived to 00_governance/ARCHIVE/PROTOCOLS_2026-12-22_UNIFIED_FINAL/",
+    "CURRENT_LIVE_STATE.md updated with 01:06 IST top projection reflecting new protocol set and current lane states",
+    "Watchdog schedule 31f1c2d9 already active (15-min cron, antigravity/gemini-4-neon full-access) \u2014 continues autonomously",
+    "TB-V1.3 L0-B r4 running W1 (add-video ingestion pipeline, new evaluation suite, emotion audit)",
+    "TB-V1.2 L1-B r4 running, reviewing completion report (accepted with 2 recorded gaps A5/A8)",
+    "TA-V1.3 L0-A r2 idle waiting on L1-A tunnel decision (L1-A r4 quota-limited, 2x decision requests sent)",
+    "L1-A decision needed: authorize TA-V1.3 on VaultStack PC (recommended), separate ngrok token, or alternate tunnel",
+    "Call transcripts completed: raw_call_transcripts.md (26 records verbatim) + raw_call_transcripts_refined.md (26 records structured with priority rules, latest updates, current to-do)",
+    "Protocol 01_SOURCE_INVENTORY_AND_TRANSCRIPT_TRUTH.md requires inventory ledger linking every source to complete raw+refined transcript+review state for 26+ call claim"
+  ],
+  "autonomous_operation": {
+    "watchdog": "31f1c2d9 (15-min cron, antigravity/gemini-4-neon full-access) \u2014 error/idle recovery, lane monitoring",
+    "tb_v1_3_l0": "51464616-e5b6-46a2-b891-9a3a21afd230 running on TB-V1.3 contract W1",
+    "tb_v1_2_l1": "88047fab-d0ef-4c29-9da8-49c736d90006 running, reviewing",
+    "ta_v1_3_l0": "09bc311b-b5b6-4953-b85b-b17efc30010f idle waiting on L1-A",
+    "ta_v1_3_l1": "abacd93a-7d77-4b77-a078-7bd0a78957ae idle quota-limited",
+    "medical_mediacell": "owner-held/paused per 22 Dec install decision",
+    "no_external_sends": "enforced",
+    "no_git_push": "enforced",
+    "no_deletions": "move-only archives only"
+  },
+  "owner_actions_pending_wakeup": [
+    "Theme B: send Vinay live URL + access key + tester guide; ratify ngrok authtoken; optional static domain",
+    "Theme A: resolve tunnel decision (L1-A authority) \u2014 recommend Option 1 (VaultStack PC alongside TB-V1.2)",
+    "Vinay 18 Dec WhatsApp Q4: OpenContracts/ContextGem/LexNLP"
+  ]
+}

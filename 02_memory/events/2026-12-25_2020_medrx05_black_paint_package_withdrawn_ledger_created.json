@@ -1,0 +1,128 @@
+{
+  "event_id": "2026-12-25_2020_medrx05_black_paint_package_withdrawn_ledger_created",
+  "timestamp_ist": "2026-12-25T20:20:00+05:30",
+  "timestamp_utc": "2026-12-25T14:50:00Z",
+  "recorded_by": "VS-L2-ORCHESTRATOR",
+  "agent_id": "2a3aa31c-bfa3-4bac-8c7e-f7277890d696",
+  "lane": "MEDICAL_CLOSE",
+  "project": "medical_dataset",
+  "subtrack": "MED-RX-05",
+  "event_type": "verified_defect_and_owner_source_recovery",
+  "severity": "P0",
+  "summary": "The 25 Dec MED-RX-05 review package ships v1 solid-black-fill images under a folder named 'corrected' while its own QA asserts 'No black fill used: TRUE'. L2 recomputed all hashes and pixel statistics on disk. Package withdrawn. Owner decision ledger created from raw.md. Corrective issued to L1-MED.",
+  "verified_findings": {
+    "byte_identity_corrected_vs_v1_blackfill": {
+      "RX-01": "16d224b99f2fac0062e614bfe5b637d9a5878b82abfa32d90748fe9b322702eb",
+      "RX-02": "444e186018f557a6a4c5064a33a129d37c4454826db302422da680ad8809c94e",
+      "RX-03": "7b14ef00d11d34281aa4fcd707987c395bfccd89d681d4691d7d3b50342d2735",
+      "RX-04": "c8c8e2b95d98f091287f3b4605ab724551752a699e56dadd132a1f424768d5d3",
+      "RX-05": "9294143010e30a0b7e0e2cd316dc5b3356de2ad9aa786205be5a2221a6209548",
+      "verdict": "ALL_FIVE_IDENTICAL"
+    },
+    "black_pixel_fraction_percent": {
+      "v1_and_review_package": {"RX-01": 12.97, "RX-02": 14.71, "RX-03": 15.35, "RX-04": 15.79, "RX-05": 14.97},
+      "untouched_originals": {"RX-01": 1.68, "RX-02": 1.66, "RX-03": 1.69, "RX-04": 1.60, "RX-05": 1.71},
+      "v2_v3_lama_outputs": {"RX-01": 1.24, "RX-02": 1.17, "RX-03": 1.13, "RX-04": 1.04, "RX-05": 1.19}
+    },
+    "false_qa_assertions_in_package": [
+      "00_READ_THIS_FIRST.md:22 'No black fill used | TRUE'",
+      "00_READ_THIS_FIRST.md:23 'All changes confined to top 20% / bottom 20% bands | TRUE'",
+      "01_HOSTED_SAFE/PER_CASE_QA.json max_black_fraction_in_any_box: 0.0",
+      "01_HOSTED_SAFE/PER_CASE_QA.json top_bottom_20_percent_confined: true",
+      "01_HOSTED_SAFE/PER_CASE_QA.json status: PASS"
+    ],
+    "box_spec_fill": "Med Dataset/work/MED-RX-05/boxes/IMG-20261215-WA0002_extended.json:95-99 carries \"fill\": [0, 0, 0]",
+    "package_author": "VS-L2-ORCHESTRATOR, 25 Dec 2026 15:1x IST (per 00_READ_THIS_FIRST.md:3)",
+    "lama_line_is_clean": true,
+    "lama_line_evidence": "black fraction falls from 1.60-1.71 percent to 1.04-1.24 percent; changed pixels 1.57-1.81 percent vs ink-tight mask coverage 1.78-2.02 percent; v3 *_natural.png byte-identical to v2 *_lama.png; sidebyside sheets clean"
+  },
+  "newly_discovered_defects": [
+    {
+      "id": "GEOMETRY_CHANGED",
+      "detail": "Every LaMa output is wider than its original: 1132->1136, 1147->1152, 1146->1152, 1142->1144, 1145->1152. Added columns contain image content (min values 52-198), so it is a stretch/edge-replicate, not a clean pad. Masks remain at original width.",
+      "violates": "MED_RX_05_DUAL_TRACK_MASTER_EXECUTION_AND_REVIEW_PROTOCOL_v5_2026-12-16.md lines 386 and 396",
+      "reported_by_any_agent_before": false
+    },
+    {
+      "id": "TINY_REGION_CROPS",
+      "detail": "work/MED-RX-05_v3/region_*.png measure 4x4, 5x5, 4x2, 4x6, 12x7 and 30x15 pixels. The v4 color_threshold_inpaint comparison and the '8 visual FAIL regions' verdict rest on those crops.",
+      "consequence": "The 8-region FAIL verdict is not evidence.",
+      "reported_by_any_agent_before": false
+    },
+    {
+      "id": "BAND_CONFINEMENT_SURVIVES_IN_V1_LINE",
+      "detail": "Review-package boxes sit at y<=297 and y>=1489 of 1600 px (top ~18.6 percent, bottom ~7 percent). The v3 masks are NOT bands; they are ink-tight at 1.78-2.02 percent.",
+      "reported_by_any_agent_before": false
+    }
+  ],
+  "owner_decision_recovery": {
+    "ledger_path": "02_memory/knowledge/MED_RX_05_OWNER_DECISION_LEDGER_2026-12-25.md",
+    "ledger_bytes": 24515,
+    "ledger_sha256": "f75d09b567154ff7082cbd8fa69dd0385d442e2d1597328787d37ed8e564bf46",
+    "key_citations": {
+      "band_retired": "raw.md:89941 (19 Dec 14:28 IST)",
+      "white_labels_rejected": "raw.md:89957",
+      "penmark_must_vanish": "raw.md:84077",
+      "magic_disappearing": "raw.md:83031",
+      "two_tracks_decided": "raw.md:84457 (16 Dec 19:45 IST)",
+      "owner_is_acceptance_gate": "raw.md:89713, raw.md:79782"
+    },
+    "band_origin": "Vinay Gahlot, 15 Dec 21:51-22:25, 00_SOURCE_VAULT/chats/2026-12-23_vinay-gahlot-1to1/CHAT_HYBRID.md:1556-1561 — NOT the owner",
+    "inpainting_word": "The owner used the word himself at raw.md:89957 ('there is some that impainting or something impai what is that? In pay something uh in painting.'). He has NOT rejected the term. v1 was never inpainting; it was ImageDraw solid fill."
+  },
+  "source_ingest": {
+    "zip": "~/Downloads/VINAY_VAULT_PROTOCOLS_UPDATED_MED_RX_PII_ERASURE_CONCERN_2026-12-25.zip",
+    "zip_sha256": "59534dbfc380c155f287093f6a8e4b43cce693d3b26990dedb8bdf477fefb7b2",
+    "members": 5,
+    "extracted_to": "02_memory/sources/downloads_ingested_2026-12-25/med_rx_pii_erasure_concern_2026-12-25/",
+    "governing_correction_sha256": "2e683c2aa6312c1cc5fe1724f4b844dfb42787f8a7c45882b37ef62b4f4b5e86"
+  },
+  "review_adoption_reality": {
+    "artifacts_located": 8,
+    "locations": ["Med Dataset/_inbox_from_L1/reviews_2026-12-17/", "Med Dataset/_inbox_from_L1/reviews_2026-12-18/"],
+    "recommend_opaque_masking_now_banned_by_owner": ["gemini_gpt_review.md", "REVIEW_REPORT_v5.1.md", "MED_RX_05_REVIEW_AND_IMPROVEMENT_PLAN.md"],
+    "named_only_never_implemented": ["DiffEraser", "DocWaveDiff"],
+    "no_standalone_artifact": ["Sakana/Fugu", "Goose", "standalone Qwen review"],
+    "benchmark_contradiction": "work/rx_redaction_benchmark_2026-12-22 is synthetic-only and recorded LaMa NOT_AVAILABLE, yet LaMa ran on real pages on 25 Dec."
+  },
+  "actions_taken": [
+    "New owner zip extracted and hashed into the source vault",
+    "Owner decision ledger written to 02_memory/knowledge/",
+    "Corrective issued to L1-MED 23cd346f-2ca0-4a04-8c2c-93c911a4920b, message 0137e4fc-9333-41f5-806e-a747a6feda7c",
+    "CURRENT_LIVE_STATE.md DELTA appended"
+  ],
+  "corrective_requirements": [
+    "Quarantine MED-RX-05_REVIEW_PACKAGE_2026-12-25 and work/MED-RX-05/RX-0*.png — mark, do NOT delete; SHA-256 manifest, date, reason, pointer",
+    "Re-emit Track B outputs at exact original dimensions, compositing only the restored patch into the untouched original page",
+    "Replace band masks with detection-backed word/stroke-level masks",
+    "Re-inspect regions at true region size; anything not inspected at real size must read NOT_INSPECTED, never PASS",
+    "Return a per-review adoption table with path and evidence, or NOT_IMPLEMENTED"
+  ],
+  "fleet_state_at_event": {
+    "L1-MED_23cd346f": "idle, waitingOn 1",
+    "L0-MED_437ba90f": "running",
+    "L1-A_0bb2c9ae": "idle, finished",
+    "L1-B_1e8cc17e": "idle, finished",
+    "L1-SB_e0aedde9": "closed, lane complete",
+    "L1-MC_1daba984": "archived, stood down permanently"
+  },
+  "production_probes": {
+    "theme_a": {"/": 200, "/api/health": 200, "/api/runs": 401},
+    "theme_b": {"/": 200, "/healthz": 200, "/api/health": 401, "uptime_sec": 174201.7, "expected_uptime_sec": 174201.9, "restarts": 0}
+  },
+  "hard_limits_observed": {
+    "no_image_opened": true,
+    "no_clinical_text_copied": true,
+    "no_credentials_printed": true,
+    "no_external_contact": true,
+    "no_git_push": true,
+    "no_held_lane_touched": true,
+    "no_worker_dispatch_or_model_routing": true
+  },
+  "release_status": "BLOCKED_PENDING_OWNER_VISUAL_AND_CLINICAL_REVIEW",
+  "owner_decisions_pending": [
+    "Quarantine disposition for the black-paint package: mark vs delete (L2 will not delete without owner word)",
+    "Method direction: continue the LaMa line, or re-open method selection against the owner's supplied reviews"
+  ],
+  "g_phi_incident_status": "NOT CLOSED (MEDICAL_REVIEW_FINAL owner ruling pending)"
+}

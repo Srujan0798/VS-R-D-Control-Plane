@@ -1,0 +1,48 @@
+{
+  "event_id": "2026-12-07_rr024_sealed_001",
+  "recorded_at": "2026-12-07T22:52:00+05:30",
+  "kind": "PACKET_SEALED",
+  "packet": "RR-2026-12-07-024",
+  "supersedes_statement_in": "2026-12-07_vinay_email_qa_001.json — that event recorded RR-D STEP-2 as outstanding and the pack as possibly changing again. Both are now resolved.",
+  "sealed_artifacts": {
+    "return": "RAGRL/experiment/RETURN.rr-2026-12-07-024.md sha256 40b068ec2eb141137ee997aee8c23d747303c578fb78889b785bbfd914127b9f",
+    "cp_copy": "05_returns/rag_rl/RR-2026-12-07-024_return.md — byte-identical, same sha256",
+    "current_pack_docx": "b3a0eb065382a8c4e5bdeb52031bd40ceef0e024ff015ac72b9e971c469c97f4",
+    "send_to_vinay_manifest": "231b0ba852ec070a0cc44b7e39d9dce30cf689b608cc547815a18b031cf0b454",
+    "status_log": "RAGRL/STATUS.log — RR-024 complete and sealed rows appended 22:50"
+  },
+  "l1_independent_verification": {
+    "method": "L1 recomputed sha256 for the return pair, the pack DOCX and the manifest, then extracted the DOCX text layer and tested the claims directly",
+    "results": {
+      "return_pair_byte_identical": true,
+      "pack_hash_matches_lead_report": true,
+      "manifest_hash_matches_lead_report": true,
+      "headline_42_of_260_present": true,
+      "headline_43_of_260_absent": true,
+      "rejected_delta_literals_absent": true,
+      "lt_point1_rejection_stated": true,
+      "grasim_ultracemco_not_yet_measured_stated": true,
+      "coverage_in_force_22_of_260_stated": true,
+      "sidecar_not_adopted_stated": true,
+      "no_rl_claim_disclaimer_present": true
+    },
+    "note": "The pack hash changed between L1's first verification (dbb8e1e7) and the seal (b3a0eb06), so the content tests were re-run against the final artefact rather than assumed from the earlier pass."
+  },
+  "correction_to_earlier_l1_statement": "L1 told the owner that the pack cited the rejected delta figures and that the lead's status line was inaccurate. That was wrong. Direct inspection of both the conformed and final pack found no -11/-12/-23 literals in source or DOCX text. RR-D's 'cites B delta as fact: True' flag was a literal-string scan matching '-12' inside the date 2026-12-07. The lead's original statement was correct.",
+  "rr_b_reverification": "Lead reran b_shareholding_rules.py (exit 0; 11/13, 10/13, regression 0/144 reproduced). RR-D reran it as a subprocess twice (exit 0 both times; determinism byte-identical after ISO-timestamp normalisation). B's originally recorded json/out hashes are superseded by the rerun bytes; current disk hashes are cited in the return. B's summary turn timed out after its artefacts were complete, and no unverified B claim appears in the pack.",
+  "portfolio_state": {
+    "rag_rl": "RR-024 sealed. Pack is current and independently verified.",
+    "vinay_package": "Still NOT sendable. The ZIP ships the superseded 22:15 pack (5f8eac22) and has not been refreshed. Refresh remains blocked on the three material email defects and the owner's wording decisions.",
+    "medical": "No live lead. Parked at the owner's human ear-check; consent open; G-PHI closed. The stale blanked_s re-measurement is still outstanding and has no session to run it.",
+    "vault_vision": "No live lead. Parked on the unreachable GPU host with CV.PILOT unsigned."
+  },
+  "still_open_for_srujan": [
+    "How the Medical section states word retention and the segment-level intervention.",
+    "Whether to disclose the detector's virgin final-gate failure (leaks=6 of 206 gold spans).",
+    "Whether the commercial milestone goes in the email.",
+    "Whether to create a bounded Medical session to re-measure blanked seconds from the staged files.",
+    "Whether to reconcile the seven stale outbox delivery_status values and re-log the package hash."
+  ],
+  "privacy": "No patient audio or transcript was read or analysed by L1 at any point.",
+  "confidence": "high"
+}

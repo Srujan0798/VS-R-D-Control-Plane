@@ -1,0 +1,137 @@
+{
+  "schema": "l1_dispatch_record_v1",
+  "dispatch_id": "L1A-L0-TA-V1.3-RELEASE-CONTRACT-2026-12-22",
+  "written_ist": "2026-12-22T01:12:00+05:30",
+  "from": "THEME-A-L1 (session THEME-A-L1, control plane /Users/srujansai/Desktop/VS R&D CP)",
+  "to": {
+    "role": "L0-A",
+    "agent_id": "b2723d7b-f8e7-4665-9d84-b7984a520973",
+    "title": "L0-A Theme A TA-V1.2 Release Lead",
+    "provider": "minimax-code/m:minimax:MiniMax-M3:v:",
+    "mode": "default",
+    "features": {"auto_accept": true},
+    "workspace_id": "wks_b6bb33db51071719",
+    "cwd": "/Users/srujansai/Desktop/ZEE",
+    "lane_root": "/Users/srujansai/Desktop/ZEE/outputs/l2_1423/theme_a_product"
+  },
+  "contract": {
+    "path_cp": "/Users/srujansai/Desktop/VS R&D CP/04_dispatch/outbox/L1A-L0-TA-V1.3-RELEASE-CONTRACT-2026-12-22.md",
+    "path_project": "/Users/srujansai/Desktop/ZEE/_inbox_from_L1/2026-12-22_TA-V1.3/CONTRACT.md",
+    "sha256": "08b02ac3ce9a1a0db56d2c9fb938dcb277864900392c25e2b26a7a52cb3ddedc",
+    "bytes": 27845,
+    "byte_identical_copies": true,
+    "supersedes": [
+      "L1A-L0-TA-V1.2-RELEASE-CONTRACT-2026-12-22.md (00:35 IST 22 Dec — L0 died on dead route opencode/zai-coding-plan/glm-5.4 before integration finished)",
+      "L2-THEME-A-2026-12-21-FINAL",
+      "L2-THEME-A-2026-12-21-003",
+      "L2-THEME-A-2026-12-21-002"
+    ],
+    "protocol_basis": [
+      "00_governance/CURRENT_PROTOCOLS_2026-12-21/00_READ_FIRST_NEW_GOVERNING_PROTOCOL.md",
+      "00_governance/CURRENT_PROTOCOLS_2026-12-21/01_L1_PROJECT_OWNER_PROTOCOL.md",
+      "00_governance/CURRENT_PROTOCOLS_2026-12-21/02_L0_EXECUTION_AND_WORKER_LOOP.md",
+      "00_governance/CURRENT_PROTOCOLS_2026-12-21/03_THEME_A_CONTRACT_OCR_VERSION_CONTRACT.md",
+      "00_governance/CURRENT_PROTOCOLS_2026-12-21/07_PROTOCOL_UPDATE_ARCHIVE_AND_REPLACEMENT_RULE.md"
+    ]
+  },
+  "dispatch_form": "ENTIRE version contract in ONE message — whole completion, not subtasks (00_READ_FIRST §2, 02_L0_EXECUTION_AND_WORKER_LOOP)",
+  "release_version_tag": "TA-V1.2",
+  "objective_definition_of_done": {
+    "command": "cd /Users/srujansai/Desktop/ZEE/outputs/l2_1423/theme_a_product && /usr/local/bin/python3 tools/gate_checks.py",
+    "success_criterion": "prints all_pass=True and exits 0",
+    "note": "Pre-existing objective harness; L0 must satisfy it honestly and must not edit or weaken it."
+  },
+  "l1_verified_state_at_dispatch": {
+    "verified_by": "THEME-A-L1, 2026-12-22 00:45-01:05 IST, direct execution + file inspection",
+    "server_boots": {
+      "command": "PYTHONPATH=product python3 -m server --host 127.0.0.1 --port 8791",
+      "result": "GET /api/health -> HTTP 200",
+      "health_body_key_fields": {"ok": true, "release_version": "TA-V1.2", "frontend_mounted": false, "engine_version": "1.1.0", "runs_on_disk": 12},
+      "interpretation": "Backend launch path FIXED (this was the 'unable to connect' defect). Stakeholder symptom NOT yet closed: no one-command release and no built SPA."
+    },
+    "gate_checks_at_dispatch": {
+      "all_pass": false,
+      "gates_pass": [2, 3],
+      "gate_8_subcase_8h": "PASS",
+      "gates_not_tested": [1, 4, 5, 6, 7, 8, 9, 10, 11],
+      "checks_passing": ["schema", "docx", "no_hallucination", "provenance", "locator_accuracy", "corpus_real", "corpus_synthetic", "geometry_parimala", "partial_extraction", "failure_cases"],
+      "checks_failing": ["regression", "claims", "pytest", "vitest", "build", "e2e", "clean_setup_worker", "clean_setup_l0", "worksheet", "l0_row_verification", "l0_timeout"]
+    },
+    "gaps_found": [
+      "frontend/src has 4 files (types/engine.ts, api/engineClient.ts, api/engineClientTypes.ts, adapters/engineResult.ts) and NO components, NO App.tsx, NO main.tsx, NO dist/",
+      "release/ tree does not exist at all",
+      "tools/build_release.py does not exist",
+      "e2e/ta_e2e is missing browser.py, steps.py and the runner",
+      "tests/ missing required top-level test_regression, test_security, test_spa, test_ocr_failure",
+      "evidence/ missing pytest.log, vitest.log, build.log, typecheck.log, clean_setup.log, l0_clean_setup.log, review_worksheet.csv, baseline_sha256_after.json, e2e_browser/, l0_verification/"
+    ]
+  },
+  "field_schema_provenance": {
+    "source": "/Users/srujansai/Desktop/ZEE/contract_ocr/samples/List of attributes.docx",
+    "sha256": "9faefc2e4145e1dcff34918689bdf1a1d8ff9bb098912ee56cefe53599c75e2a",
+    "attribute_count": 14,
+    "labels": [
+      "Term of the Agreement", "Territory", "excluded territory", "Permitted Languages",
+      "License Fees and Payment Tranches", "Dubbing Rights", "Sub-titling Rights", "Exclusivity",
+      "Holback", "Excluded Rights", "Specific Restrictions", "Kind of Licensed Rights",
+      "Name of the Sub-Licensee", "Name and link of YT Channels incase of YT deals"
+    ],
+    "engine_file": "product/contract_extractor/schema.py",
+    "independent_check": "tools/gate_checks.py docx check PASSED — docx paragraphs parsed from word/document.xml compared against the engine's label set; engine_label_sets_seen=1 (one distinct label set across all 31 result files) and it equals the docx list exactly",
+    "rule": "Never invent a field. Labels are reproduced verbatim (including the stakeholder spelling 'Holback')."
+  },
+  "immutability_baseline_l1_side": {
+    "before_snapshot": "/Users/srujansai/Desktop/VS R&D CP/05_returns/zee/l1_tools/immutable_snapshot_before_L0.json",
+    "after_snapshot": "/Users/srujansai/Desktop/VS R&D CP/05_returns/zee/l1_tools/l1_immutable_snapshot_after_L0.json",
+    "run_count": 12,
+    "all_runs_sha256sums_ok": true,
+    "result_sha256_unchanged_vs_0022_snapshot": true,
+    "note": "L1 takes its own before/after snapshots independently of L0's evidence so the immutability claim is not self-certified."
+  },
+  "l1_independent_verifier": {
+    "path": "/Users/srujansai/Desktop/VS R&D CP/05_returns/zee/l1_tools/verify_TA-V1.2.py",
+    "usage": "python3 verify_TA-V1.2.py --release <release dir> --out <evidence dir>",
+    "scope": "Runs against a FRESH COPY of the release tree, never the working tree. Checks M/S/U/G/E/R/F/D/I/P mapped to the 03_ acceptance gates.",
+    "note": "Left behind by the interrupted L1-A session; reused, not rewritten."
+  },
+  "communication_protocol": {
+    "workers_to_l0": "continuous",
+    "l0_to_l1": "one completion report when the full version is integrated with acceptance evidence",
+    "l1_to_l2": "one milestone/evidence report at Theme A completion, or a decision request",
+    "no_status_spam": true
+  },
+  "routes": {
+    "primary": "minimax-code/m:minimax:MiniMax-M3:v:",
+    "allowed_fallbacks": ["opencode/nvidia/z-ai/glm-5.3-flash", "opencode/nvidia/minimaxai/minimax-m3.1-flash", "nvidia-nim/nvidia/z-ai/glm-5.3-flash", "grok/grok-4.7"],
+    "dead_do_not_use": {
+      "opencode/zai-coding-plan/glm-5.4": "5h limit, resets 07:44 IST 22 Dec — killed the previous L0-A",
+      "copilot": "monthly quota exceeded",
+      "antigravity": "quota to ~23:45 IST 22 Dec",
+      "codex": "capped 11 Jan",
+      "glm-acp-agent": "no key",
+      "nvidia-nim/nvidia/nemotron-3-ultra-550b": "404"
+    }
+  },
+  "stakeholder_constraints_carried": {
+    "priority": "Video extraction (Theme B) first, Contract OCR (Theme A) second — Vinay verbatim, 21 Dec 16:29 call seg 140-143. Theme B must not be slowed; Theme A still must complete.",
+    "completion_bar": "One thing fully closed with command evidence — 'try to close one thing, please' (seg 296-301). Every 03_ gate must PASS.",
+    "no_fabrication": "Never claim accuracy/100%/benchmark/deployment/access/stakeholder approval. There is NO human-reviewed gold set; correctness vs human gold is NOT MEASURED. The 20 Dec spoken '90 percent' remark has no corpus, denominator or metric and is never reported as achieved accuracy.",
+    "code_quality": "Vinay 21 Dec seg 259-262: agents 'put up a very rubbish code'; 'build production level code, how to structure the code'. L1 reviews structure and quality, not only function.",
+    "no_external_sends": "No messages to Vinay, Nilesh or Harshal — the owner sends. No ngrok/tunnel. No git push.",
+    "project_separation": "MED-RX-05, Second Brain, Medical lanes, mediaCell, RAG-RL, Vault Vision untouched."
+  },
+  "l0_acceptance_gates": [
+    "1 Upload-to-results works on supported real PDFs",
+    "2 Attribute schema is explicit and versioned",
+    "3 Values are not hallucinated when absent or unreadable; status distinguishes missing, uncertain, unreadable",
+    "4 Every displayed field has a provenance record or explicit 'source not located' state",
+    "5 Clicking evidence opens the correct PDF page",
+    "6 Highlight/region matches the cited source where coordinate evidence exists",
+    "7 Right-side source viewer works on realistic multi-page documents",
+    "8 Failure cases: malformed PDF, scanned-only PDF, OCR failure, unsupported field, duplicate upload, timeout, large file, partial extraction",
+    "9 Regression set and expected outputs are versioned",
+    "10 Quality claims use a human-reviewed gold set and clearly defined metrics; no unsupported '90%/top-tier' assertion",
+    "11 Demo can be run from clean setup by a reviewer without developer-only hidden steps"
+  ],
+  "status": "DISPATCHED — L0-A running"
+}

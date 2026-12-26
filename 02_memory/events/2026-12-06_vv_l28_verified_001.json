@@ -1,0 +1,38 @@
+{
+  "event_id": "2026-12-06_vv_l28_verified_001",
+  "recorded_at": "2026-12-06T04:03:58+05:30",
+  "recorder": "VS-PORTFOLIO-ORCHESTRATOR (L1, opencode session)",
+  "kind": "RETURN_VERIFIED+RESEARCH_BOUNDARY",
+  "confidence": "high",
+  "facts": [
+    {
+      "fact": "VV-2026-12-06-003 is accepted and complete. L1 reran its ordinary HTTP HEAD command; all four NVIDIA short links redirect then return HTTP 200. Destinations are NVIDIA Developer Program, NVIDIA-NeMo/Nemotron, the HF Scaling Indic Pretraining article, and NVIDIA Build Nemotron 3.5 Super VL.",
+      "source": "the return's exact curl loop, rerun by L1 at this check",
+      "classification": "VERIFIED"
+    },
+    {
+      "fact": "Research card and slide hashes match the return: card aa1a24ccb7f30ecce0dbc7b859d358bdc95fea5b25a2b309ab960329a43b9f5a; slide 3d19f4856c5752dc8a65b2bce9af5aedbdb998051f6e1cd6a4df7ba22249012f.",
+      "source": "test -s and shasum -a 256 in /Users/srujansai/Desktop/South",
+      "classification": "VERIFIED"
+    },
+    {
+      "fact": "The card distinguishes measured redirect/metadata facts, publisher claims, inference and unknowns. It reports current dataset-card totals 2.1558T + 0.2958T = 2.4516T versus the article's 2.8256T headline, a 0.3740T unexplained difference. CC-v1 has a gated NVIDIA model-training agreement and Specialized-v1 preserves source-specific terms. Whole-corpus commercial use is not cleared.",
+      "source": "05_returns/vault_vision/VV-2026-12-06-003_return.md and harness/hack7/research/cards/VV-L28-nemotron-open-indic-2026-12-06.md",
+      "classification": "FACT"
+    }
+  ],
+  "decisions": [
+    "Do not accept dataset terms, download corpus/model assets, change tokenizer content or start Parse evaluation without separate owner authorization.",
+    "Do not repeat 2.8T as a verified current file inventory or claim commercial licence clearance."
+  ],
+  "requests": [],
+  "inferences": [],
+  "ambiguities": [
+    "The 0.3740T publisher-count difference is unexplained.",
+    "Exact record/source/generation-model rights and local Parse quality/serving fit remain unverified."
+  ],
+  "actions": [
+    "Packet marked acknowledged/completed; return logged VERIFIED.",
+    "No Vinay draft change because this is a read-only research boundary, not a new measured project-result improvement."
+  ]
+}

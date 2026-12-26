@@ -1,0 +1,1198 @@
+{
+  "schema": "vs_rdcp_l2_watchdog_cycle_evidence_v1",
+  "generated_at": "2026-12-19T00:15:45.242369+05:30",
+  "schedule_id": "31f1c2d9",
+  "schedule_run_id": "9d5f2347-b874-469b-8df8-feb866a8e45b",
+  "watchdog_agent_id": "52b34697-e0fc-4a45-b581-a08b1e008648",
+  "watchdog_workspace_id": "wks_338fa838814e0b50",
+  "watchdog_route": "nvidia-nim/nvidia/minimaxai/minimax-m3.1-flash",
+  "interactive_l2_agent_id": "2a3aa31c-bfa3-4bac-8c7e-f7277890d696",
+  "owner_delta_ist": "2026-12-18T14:23:00+05:30",
+  "scope_understood": "One bounded L2 watchdog cycle under the 18 Dec 14:23 IST owner delta across the seven active lanes (Theme A, Theme B, Second Brain contract/domain/integration, Medical RX-05, Medical Cell, Medical Audio, mediaCell). Independently verify runtime/source/artifact truth, recover only genuinely incomplete L1 work through the existing L1 hierarchy, reject fabricated or rejected returns, preserve frozen/governed/privacy artifacts, and append exactly one provenance-bearing portfolio event plus one additive current-state section. No external send, git push, destructive deletion, provider/config edit, credential action, download, or unsupported completion.",
+  "runtime": {
+    "registry": {
+      "path": "/Users/srujansai/Desktop/VS R&D CP/04_dispatch/AGENT_RUNTIME_REGISTRY.json",
+      "exists": true,
+      "bytes": 271770,
+      "sha256": "4961730be57e0c903fb714c98286f2b43502195c0e74ef311ddc43e5140dff2e",
+      "mtime_ist": "2026-12-18T23:07:14.109862+05:30"
+    },
+    "health": {
+      "path": "/Users/srujansai/Desktop/VS R&D CP/04_dispatch/RUNTIME_HEALTH_DASHBOARD.json",
+      "exists": true,
+      "bytes": 1520,
+      "sha256": "3e3ba54eb0670226baa04c20b14d0bd16fa5f94b9490c2c3f6c622ae5cc4b375",
+      "mtime_ist": "2026-12-18T23:07:14.318525+05:30"
+    },
+    "registry_generated_at": "2026-12-18T23:07:14.108185+05:30",
+    "registry_summary": {
+      "running_total": 11,
+      "by_status": {
+        "running": 11,
+        "idle": 9,
+        "closed": 218,
+        "error": 1
+      },
+      "cells": {
+        "zee_theme_a": {
+          "active_l1": 0,
+          "active_l0": 0,
+          "active_workers": 0,
+          "minimum_1_plus_1_plus_3_met": false,
+          "preferred_1_plus_1_plus_4_met": false,
+          "active_agent_ids": []
+        },
+        "zee_theme_b": {
+          "active_l1": 0,
+          "active_l0": 1,
+          "active_workers": 0,
+          "minimum_1_plus_1_plus_3_met": false,
+          "preferred_1_plus_1_plus_4_met": false,
+          "active_agent_ids": [
+            "1e91e3c2-4230-4212-9bdc-e8ff0f7cb3ac"
+          ]
+        },
+        "medical_dataset": {
+          "active_l1": 2,
+          "active_l0": 2,
+          "active_workers": 0,
+          "minimum_1_plus_1_plus_3_met": false,
+          "preferred_1_plus_1_plus_4_met": false,
+          "active_agent_ids": [
+            "9dfadb19-482a-40d6-964e-ea8da8ef7926",
+            "1f3bdebd-559b-4158-9876-793c6bced7b9",
+            "036e0754-06ab-4bfb-b652-68a9591c4b58",
+            "9f684fb8-8aeb-43cb-925b-6c1e77bde16f"
+          ]
+        },
+        "mediacell": {
+          "active_l1": 1,
+          "active_l0": 0,
+          "active_workers": 0,
+          "minimum_1_plus_1_plus_3_met": false,
+          "preferred_1_plus_1_plus_4_met": false,
+          "active_agent_ids": [
+            "0bc0718c-da76-46f7-ace5-249dc48a0534"
+          ]
+        }
+      },
+      "error_total": 1,
+      "running_l2": 1,
+      "running_l1": 4,
+      "running_l0": 5,
+      "running_workers": 1
+    },
+    "health_state": "HEALTHY",
+    "health_checked_at": "2026-12-18T17:37:14.318121+00:00",
+    "circuit_breaker_state": "CLOSED"
+  },
+  "source_chain": {
+    "path": "/Users/srujansai/Desktop/VS R&D CP/02_memory/sources/SOURCE_CHAIN_INDEX.md",
+    "sha256": "0e58e44020035a10fb9edaeae99defa35146b8a25ca07b802c1382afaae20feb",
+    "bytes": 7886
+  },
+  "downloads": {
+    "visible_file_count": 15,
+    "visible_directory_count": 1,
+    "directories": [
+      {
+        "name": "OWNER_REVIEW_CANDIDATE_NOT_FOR_SEND_2026-12-18",
+        "file_count": 17,
+        "bytes": 11338147,
+        "mtime_ist": "2026-12-18T22:39:41.668229+05:30"
+      }
+    ],
+    "new_vs_1423_manifest": [],
+    "changed_vs_1423_manifest": [],
+    "missing_expected_moved_count": 13,
+    "unexpected_missing": [],
+    "new_file_detail": {}
+  },
+  "protected_baselines": {
+    "mediaCell_canonical_package": {
+      "path": "/Users/srujansai/Desktop/mediaCell/work/mc007/packaging/delivery_backup/MEDIACELL_DELIVERABLE_2026-12-17.zip",
+      "exists": true,
+      "bytes": 1384688,
+      "sha256": "516843ab23d54877b1525a1027147fa12ec1e7c9c7765887dde859e523e55c49",
+      "mtime_ist": "2026-12-17T17:07:14.331335+05:30"
+    },
+    "medical_canonical_w5w6_package": {
+      "path": "/Users/srujansai/Desktop/Med Dataset/MEDICAL_FINAL_CLOSED_2026-12-17/MED_RX_05_CANONICAL_W5W6_COMPACT.zip",
+      "exists": true,
+      "bytes": 2823144,
+      "sha256": "39656d0692a2fbe56718c4d5a73ccc4d43493a8a475a28139f4b55d8b44aa770",
+      "mtime_ist": "2026-12-17T11:58:24.099149+05:30"
+    },
+    "theme_b_sealed_v5_verdict": {
+      "path": "/Users/srujansai/Desktop/ZEE/video_finder/next_stage/release_integrity/L1_V5_BOUNDED_INDEPENDENT_VERDICT.json",
+      "exists": true,
+      "bytes": 8925,
+      "sha256": "1e9f4047d192343ace21f915274b0fd202e7a13ac29e329f341ebc6609abcf54",
+      "mtime_ist": "2026-12-16T09:57:23.249269+05:30"
+    },
+    "theme_b_frozen_fusion_primary": {
+      "path": "/Users/srujansai/Desktop/ZEE/video_finder/next_stage/method/fusion_calibrator.py",
+      "exists": true,
+      "bytes": 21445,
+      "sha256": "863b6e13fc19e0d3c4d2198221a8633a7cc65ea023014f7f42161eacbf185eda",
+      "mtime_ist": "2026-12-15T23:41:12.049824+05:30"
+    },
+    "theme_b_frozen_fusion_history_copy": {
+      "path": "/Users/srujansai/Desktop/ZEE/video_finder/next_stage/incidents/post_freeze_drift/fusion_calibrator.py",
+      "exists": true,
+      "bytes": 21445,
+      "sha256": "863b6e13fc19e0d3c4d2198221a8633a7cc65ea023014f7f42161eacbf185eda",
+      "mtime_ist": "2026-12-15T23:58:22.196992+05:30"
+    },
+    "nilesh_outer_zip": {
+      "path": "/Users/srujansai/Desktop/ZEE/handoff_nilesh_2026-12-17/NILESH_SHARE_2026-12-17.zip",
+      "exists": true,
+      "bytes": 735230,
+      "sha256": "a8f7675f0dd2996b74232fe0f472a2216951cc2b92d276a479fd8fa2eb999572",
+      "mtime_ist": "2026-12-17T18:59:16.905504+05:30"
+    },
+    "medical_rx_baseline_records": {
+      "records": 175,
+      "match": 175,
+      "missing": 0,
+      "mismatch": 0
+    }
+  },
+  "lanes": {
+    "theme_a": {
+      "root": "/Users/srujansai/Desktop/ZEE/outputs/l2_1423/theme_a",
+      "exists": true,
+      "file_count": 77,
+      "terminal_artifacts": {
+        "L0_ARTIFACT_MANIFEST_TERMINAL.json": {
+          "path": "/Users/srujansai/Desktop/ZEE/outputs/l2_1423/theme_a/L0_ARTIFACT_MANIFEST_TERMINAL.json",
+          "exists": false
+        },
+        "L1_RETURN.json": {
+          "path": "/Users/srujansai/Desktop/ZEE/outputs/l2_1423/theme_a/L1_RETURN.json",
+          "exists": false
+        },
+        "L1_RETURN.md": {
+          "path": "/Users/srujansai/Desktop/ZEE/outputs/l2_1423/theme_a/L1_RETURN.md",
+          "exists": false
+        }
+      },
+      "manifest_v2": {
+        "path": "/Users/srujansai/Desktop/ZEE/outputs/l2_1423/theme_a/L0_ARTIFACT_MANIFEST_V2.json",
+        "exists": true,
+        "bytes": 12078,
+        "sha256": "f417caa540b78ff66d482c0042dc441ddc1c8d9035af4285ba879e032d983ca6",
+        "mtime_ist": "2026-12-18T17:43:36.998758+05:30"
+      },
+      "manifest_v2_check": {
+        "declared": 67,
+        "hash_mismatches": [
+          "L0_ARTIFACT_MANIFEST_V2.json",
+          "L1_VERIFICATION_LEDGER.json",
+          "roster/L1_FAILOVER_RECORD.json"
+        ],
+        "missing": [],
+        "unlisted": [
+          "L0_ROSTER_V3.json",
+          "W4_DIRECT_CANDIDATE/build_candidate_evidence_v3.py",
+          "W4_DIRECT_CANDIDATE/candidate_evaluator_v3.py",
+          "W4_DIRECT_CANDIDATE/candidate_evidence_v3.json",
+          "W4_DIRECT_CANDIDATE/test_candidate_evaluator_v3.py",
+          "W5_SCANNED_QA/SCANNED_PROV_VALIDATION.json",
+          "checkpoints/CP_TA-W4B-R2.json",
+          "checkpoints/CP_TA-W4B-R3.json",
+          "checkpoints/CP_TA-W5A2-R3.json",
+          "roster/L1_FAILOVER_RECORD_INVALID_superseded.json"
+        ]
+      }
+    },
+    "theme_b": {
+      "accepted_root": "/Users/srujansai/Desktop/ZEE/outputs/l2_1423/theme_b",
+      "accepted_l1_return": {
+        "path": "/Users/srujansai/Desktop/ZEE/outputs/l2_1423/theme_b/L1_RETURN.json",
+        "exists": true,
+        "bytes": 19258,
+        "sha256": "364c6109569f5d9da107ea3615698bb2b0753d131273e291f2905046bf9ec447",
+        "mtime_ist": "2026-12-18T15:33:35.168286+05:30"
+      },
+      "accepted_tests": {
+        "cmd": "/usr/local/bin/python3.12 -m pytest -q -p no:cacheprovider",
+        "exit": 0,
+        "stdout_tail": [
+          "..............................                                           [100%]",
+          "30 passed in 0.17s"
+        ],
+        "stderr_tail": []
+      },
+      "accepted_tests_mutated_lane": false,
+      "accepted_tree_digest_before": "d4d2975e32e06b827ccbfa6224d1bde1fd3ed823effbcd09454d66656a30f66c",
+      "accepted_tree_digest_after": "d4d2975e32e06b827ccbfa6224d1bde1fd3ed823effbcd09454d66656a30f66c",
+      "accepted_file_count": 72,
+      "accepted_bytes": 529705,
+      "recovery_root": {
+        "path": "/Users/srujansai/Desktop/ZEE/outputs/l2_1423/theme_b_recovery",
+        "exists": false
+      },
+      "execution_root": {
+        "path": "/Users/srujansai/Desktop/ZEE/outputs/l2_1423/theme_b_execution",
+        "exists": false,
+        "file_count": 0
+      },
+      "rejected_roots_not_progress": [
+        "theme_b_next",
+        "theme_b_followup"
+      ],
+      "accepted_manifest_check": {
+        "declared": 57,
+        "matching": 56,
+        "bad_count": 1,
+        "bad": [
+          {
+            "path": "_inbox_from_L1/2026-12-18_1423/L2-ROUTE-ADDENDUM-2026-12-18-1423.md",
+            "issue": "sha_mismatch",
+            "expected": "3cd647a14bbd3a02f21116b27e5e7b387940577a311f0e4cb129ced47e42d0dd",
+            "actual": "3f03cff67fa15f063f7f7bd9536ccf42147d773a99fda02e4fdaa13d66db8dfa"
+          }
+        ]
+      }
+    },
+    "second_brain": {
+      "root": "/Users/srujansai/Desktop/Media Second Brain/outputs/l2_1423/second_brain_final",
+      "exists": true,
+      "live_file_count": 147,
+      "live_bytes": 646675,
+      "snapshot": {
+        "path": "/private/var/folders/yl/_kmwxk313kv6s44w10h5h4k40000gn/T/opencode/sb_l2_9d5f_2v5sju4o/pkg",
+        "files": 147,
+        "bytes": 646675,
+        "tree_digest": "778b62682693515d2b4742386865e98199b8cd4f41c5ed885df34ab5eda52559"
+      },
+      "tests": {
+        "W2": {
+          "cmd": "python3 W2_DOMAIN_CONTRACT/test_domain_contract.py",
+          "exit": 0,
+          "stdout_tail": [
+            "",
+            "============================================================",
+            "TOTAL: 12/12 passed, 0/12 failed",
+            "============================================================",
+            "",
+            "✅ ALL TESTS PASSED: 100% validation success rate."
+          ],
+          "stderr_tail": [],
+          "signal": [
+            " ============================================================ TOTAL: 12/12 passed, 0/12 failed ============================================================  ✅ ALL TESTS PASSED: 100% validation success rate."
+          ]
+        },
+        "W3": {
+          "cmd": "python3 W3_THEME_A_COMPAT/test_compatibility.py",
+          "exit": 0,
+          "stdout_tail": [
+            "PASS negative rejected negative_missing_source_version.json",
+            "PASS negative rejected negative_text_span_only.json",
+            "PASS negative rejected negative_non_pdf_upload.json",
+            "PASS PDF-only profile rejects non-PDF upload accepted by W2",
+            "PASS collision-with-annotations cannot be NOT_PRESENT",
+            "PASS: 4 positive fixtures, 5 negative fixtures, W2 compatibility, and collision/absence invariants"
+          ],
+          "stderr_tail": [],
+          "signal": [
+            "PASS negative rejected negative_missing_source_version.json PASS negative rejected negative_text_span_only.json PASS negative rejected negative_non_pdf_upload.json PASS PDF-only profile rejects non-PDF upload accepted by W2 PASS collision-with-annotations cannot be NOT_PRESENT PASS: 4 positive fixtures, 5 negative fixtures, W2 compatibility, and collision/absence invariants"
+          ]
+        },
+        "W4": {
+          "cmd": "sh W4_THEME_B_BOUNDARY/run_boundary_test.sh",
+          "exit": 0,
+          "stdout_tail": [
+            "run run1 exit_code=0 stdout_bytes=1161 stderr_bytes=0",
+            "run run2 exit_code=0 stdout_bytes=1161 stderr_bytes=0",
+            "runner_overall_exit_code=0 determinism_exit_code=0"
+          ],
+          "stderr_tail": [],
+          "signal": [
+            "run run1 exit_code=0 stdout_bytes=1161 stderr_bytes=0 run run2 exit_code=0 stdout_bytes=1161 stderr_bytes=0 runner_overall_exit_code=0 determinism_exit_code=0"
+          ]
+        },
+        "W4_manifest": {
+          "cmd": "python3 W4_THEME_B_BOUNDARY/verify_manifest.py",
+          "exit": 1,
+          "stdout_tail": [
+            "manifest_files_checked 59",
+            "manifest_failures 2",
+            "VERIFY_MANIFEST FAIL"
+          ],
+          "stderr_tail": [
+            "FAIL mismatch results/run1/summary.json bytes 3145/3134 sha sha256:cacd87eba00d2eadf5f3efeca2f17b1b0831256734a637decf06b8b0557742e0/sha256:56eb9fcf4cc659d3cc55b64e817c83c2aaacff95e2c8d485c0c42a619cc9afb9",
+            "FAIL mismatch results/run2/summary.json bytes 3145/3134 sha sha256:cacd87eba00d2eadf5f3efeca2f17b1b0831256734a637decf06b8b0557742e0/sha256:56eb9fcf4cc659d3cc55b64e817c83c2aaacff95e2c8d485c0c42a619cc9afb9"
+          ]
+        }
+      },
+      "w2_schema_diagnostics": {
+        "global_source_locators_minItems": null,
+        "artifact_hash_lengths": [
+          64,
+          64,
+          64,
+          64,
+          64
+        ],
+        "artifact_hash_all_64_lowerhex": true
+      },
+      "w3_invalid_json_files": [
+        "W3_THEME_A_COMPAT/superseded/positive_conflict_versions.invalid-2026-12-18.json"
+      ],
+      "terminal_artifacts": {
+        "L1_RETURN.json": {
+          "path": "/Users/srujansai/Desktop/Media Second Brain/outputs/l2_1423/second_brain_final/L1_RETURN.json",
+          "exists": false
+        },
+        "L0_ROSTER_FINAL.json": {
+          "path": "/Users/srujansai/Desktop/Media Second Brain/outputs/l2_1423/second_brain_final/L0_ROSTER_FINAL.json",
+          "exists": false
+        },
+        "W5_FINAL_INDEPENDENT_REVIEW.json": {
+          "path": "/Users/srujansai/Desktop/Media Second Brain/outputs/l2_1423/second_brain_final/W5_FINAL_INDEPENDENT_REVIEW.json",
+          "exists": false
+        }
+      }
+    },
+    "medical_rx": {
+      "root": "/Users/srujansai/Desktop/Med Dataset/work/l2_1423/medical_rx",
+      "artifacts": {
+        "L1_RETURN.json": {
+          "path": "/Users/srujansai/Desktop/Med Dataset/work/l2_1423/medical_rx/L1_RETURN.json",
+          "exists": true,
+          "bytes": 190734,
+          "sha256": "081d22f818511ba9b32c114fc8aecc1f1a0eec41f71eefead3b4faf524ad527e",
+          "mtime_ist": "2026-12-18T23:59:02.570787+05:30"
+        },
+        "L1_VERIFY/L1_POST_CORRECTION_GATE.json": {
+          "path": "/Users/srujansai/Desktop/Med Dataset/work/l2_1423/medical_rx/L1_VERIFY/L1_POST_CORRECTION_GATE.json",
+          "exists": true,
+          "bytes": 24526,
+          "sha256": "fcd66b8cd5420dbedd91f6ea9642abc62bf270115e0db115aab42c8e23fee223",
+          "mtime_ist": "2026-12-18T23:59:01.989231+05:30"
+        },
+        "L1_VERIFY/L1_W5_ATTEMPT4_VERIFICATION.json": {
+          "path": "/Users/srujansai/Desktop/Med Dataset/work/l2_1423/medical_rx/L1_VERIFY/L1_W5_ATTEMPT4_VERIFICATION.json",
+          "exists": true,
+          "bytes": 11748,
+          "sha256": "eea38b27cec48f4518beb5440467a45283d94299ba9868fea9a30a4083edff59",
+          "mtime_ist": "2026-12-18T23:59:02.350530+05:30"
+        },
+        "L1_VERIFY/L1_INTEGRATION_FINALITY.json": {
+          "path": "/Users/srujansai/Desktop/Med Dataset/work/l2_1423/medical_rx/L1_VERIFY/L1_INTEGRATION_FINALITY.json",
+          "exists": true,
+          "bytes": 4442,
+          "sha256": "2692d282379e4a6ded5c4b622353bc3ae7e2265bfef1f0efb215554e1e5eda2c",
+          "mtime_ist": "2026-12-18T23:59:01.099653+05:30"
+        },
+        "L1_VERIFY/L1_RETURN_SELF_CONSISTENCY.json": {
+          "path": "/Users/srujansai/Desktop/Med Dataset/work/l2_1423/medical_rx/L1_VERIFY/L1_RETURN_SELF_CONSISTENCY.json",
+          "exists": true,
+          "bytes": 4699,
+          "sha256": "e33cf5e242cd4436b19df8bd483932ba3b97d49f733171383aef7cbaac216fbb",
+          "mtime_ist": "2026-12-18T23:59:02.617540+05:30"
+        },
+        "OWNER_REVIEW_PACKAGE/PACKAGE_MANIFEST.json": {
+          "path": "/Users/srujansai/Desktop/Med Dataset/work/l2_1423/medical_rx/OWNER_REVIEW_PACKAGE/PACKAGE_MANIFEST.json",
+          "exists": true,
+          "bytes": 12383,
+          "sha256": "c23ef74a97fbbde10abcf2646a69fd496cea5b0404bdbe618f37eaaeeab28ad9",
+          "mtime_ist": "2026-12-18T23:59:02.441039+05:30"
+        },
+        "OWNER_REVIEW_CANDIDATE_NOT_FOR_SEND_2026-12-18.zip": {
+          "path": "/Users/srujansai/Desktop/Med Dataset/work/l2_1423/medical_rx/OWNER_REVIEW_CANDIDATE_NOT_FOR_SEND_2026-12-18.zip",
+          "exists": true,
+          "bytes": 11281081,
+          "sha256": "7eb2f4d1d71d3c2958484c6de6b17153558e9bcd0abe0961e812bf20c7996a88",
+          "mtime_ist": "2026-12-18T22:31:27.110594+05:30"
+        }
+      },
+      "gate_fields": {
+        "L1_VERIFY/L1_POST_CORRECTION_GATE.json": {
+          "status": [
+            "PASS"
+          ],
+          "overall_result": [
+            "PASS"
+          ],
+          "release_status": [
+            "BLOCKED_PENDING_OWNER_VISUAL_AESTHETIC_PRIVACY_CLINICAL_REVIEW_AND_HUMAN_GOLD"
+          ]
+        },
+        "L1_VERIFY/L1_W5_ATTEMPT4_VERIFICATION.json": {
+          "status": [
+            "PASS"
+          ],
+          "checks_failed": [
+            "0"
+          ],
+          "checks_total": [
+            "36"
+          ],
+          "overall": [
+            "PASS"
+          ]
+        },
+        "L1_VERIFY/L1_INTEGRATION_FINALITY.json": {
+          "verdict": [
+            "PASS"
+          ]
+        },
+        "L1_VERIFY/L1_RETURN_SELF_CONSISTENCY.json": {
+          "status": [
+            "PASS"
+          ],
+          "checks_failed": [
+            "0"
+          ],
+          "checks_total": [
+            "7"
+          ],
+          "overall": [
+            "PASS"
+          ]
+        },
+        "L1_RETURN.json": {
+          "status": [
+            "NOT_A_NEW_CANONICAL"
+          ],
+          "overall_result": [
+            "PASS"
+          ],
+          "verdict": [
+            "NOT_ACCEPTED"
+          ],
+          "checks_failed": [
+            "0"
+          ],
+          "checks_total": [
+            "16"
+          ],
+          "overall": [
+            "PASS"
+          ],
+          "release_status": [
+            "BLOCKED_PENDING_OWNER_VISUAL_AESTHETIC_PRIVACY_CLINICAL_REVIEW_AND_HUMAN_GOLD"
+          ]
+        }
+      },
+      "owner_package_manifest_check": {
+        "records": 18,
+        "all_exist": true,
+        "all_bytes_match": true,
+        "all_sha_match": true,
+        "bad": []
+      }
+    },
+    "medical_cell": {
+      "root": "/Users/srujansai/Desktop/Med Dataset/work/l2_1423/medical_cell",
+      "exists": true,
+      "live_file_count": 48,
+      "tests": {
+        "L1_verify": {
+          "cmd": "python3 L1_verify.py",
+          "exit": 0,
+          "stdout_tail": [
+            "PASS README declared total 30535670 == recomputed non-README sum 30535670",
+            "PASS owner gate human_ear_check_completed=False",
+            "PASS owner gate anonymization_claimed=False",
+            "PASS owner gate auto_release_permitted=False",
+            "PASS owner gate release_blocked=True",
+            "RESULT PASS failures=0 notes=4"
+          ],
+          "stderr_tail": [],
+          "signal": [
+            "PASS README declared total 30535670 == recomputed non-README sum 30535670 PASS owner gate human_ear_check_completed=False PASS owner gate anonymization_claimed=False PASS owner gate auto_release_permitted=False PASS owner gate release_blocked=True RESULT PASS failures=0 notes=4"
+          ]
+        },
+        "L0_VERIFY_W1_W4": {
+          "cmd": "python3 L0_VERIFY_W1_W4.py",
+          "exit": 0,
+          "stdout_tail": [
+            "PASS EXISTS checkpoints/MC-W2.checkpoint.json",
+            "PASS EXISTS checkpoints/MC-W3.checkpoint.json",
+            "PASS EXISTS checkpoints/MC-W4.checkpoint.json",
+            "",
+            "checked_at=2026-12-19T00:15:46+05:30 ist",
+            "FAILS=0 []"
+          ],
+          "stderr_tail": [],
+          "signal": [
+            "PASS EXISTS checkpoints/MC-W2.checkpoint.json PASS EXISTS checkpoints/MC-W3.checkpoint.json PASS EXISTS checkpoints/MC-W4.checkpoint.json  checked_at=2026-12-19T00:15:46+05:30 ist FAILS=0 []"
+          ]
+        }
+      },
+      "artifacts": {
+        "L1_RETURN.json": {
+          "path": "/Users/srujansai/Desktop/Med Dataset/work/l2_1423/medical_cell/L1_RETURN.json",
+          "exists": true,
+          "bytes": 15060,
+          "sha256": "9732ec996efd8d6ae91a54d920cc0ff80486a8557e8b436264aea6f6213d47b9",
+          "mtime_ist": "2026-12-18T23:27:56.360945+05:30"
+        },
+        "L1_RETURN.md": {
+          "path": "/Users/srujansai/Desktop/Med Dataset/work/l2_1423/medical_cell/L1_RETURN.md",
+          "exists": true,
+          "bytes": 5690,
+          "sha256": "29aa1b2ea96e85dfc826c76016442864917899279996a04f8e6555954dce1833",
+          "mtime_ist": "2026-12-18T23:29:47.788715+05:30"
+        },
+        "roster/L0_ROSTER_v3.json": {
+          "path": "/Users/srujansai/Desktop/Med Dataset/work/l2_1423/medical_cell/roster/L0_ROSTER_v3.json",
+          "exists": true,
+          "bytes": 9724,
+          "sha256": "3e4260781dc2c8f4f856936afb6603b78afc6a22efbf12e6d3e34e579582d606",
+          "mtime_ist": "2026-12-18T23:05:44.883939+05:30"
+        },
+        "roster/L0_ROSTER_v4.json": {
+          "path": "/Users/srujansai/Desktop/Med Dataset/work/l2_1423/medical_cell/roster/L0_ROSTER_v4.json",
+          "exists": true,
+          "bytes": 10389,
+          "sha256": "916284eb038f986c0283faeb538db968718dad442676c389ae1538107c6cb7e3",
+          "mtime_ist": "2026-12-18T23:18:04.099088+05:30"
+        },
+        "L1_verify.py": {
+          "path": "/Users/srujansai/Desktop/Med Dataset/work/l2_1423/medical_cell/L1_verify.py",
+          "exists": true,
+          "bytes": 9761,
+          "sha256": "64acbf6933fcb505043500cdd66cd5ba5b13b7a63c1a679af9543b02c0b486ae",
+          "mtime_ist": "2026-12-18T23:11:59.832852+05:30"
+        },
+        "L1_verify_superseded_2026-12-18_2254IST.py": {
+          "path": "/Users/srujansai/Desktop/Med Dataset/work/l2_1423/medical_cell/L1_verify_superseded_2026-12-18_2254IST.py",
+          "exists": true,
+          "bytes": 9760,
+          "sha256": "96982c5d77704d8a4078497d6125511aa3dc27e2217b09d41ac20ec510457115",
+          "mtime_ist": "2026-12-18T23:10:08.818908+05:30"
+        },
+        "L0_INTEGRATED_RESULT_CORRECTION_1.json": {
+          "path": "/Users/srujansai/Desktop/Med Dataset/work/l2_1423/medical_cell/L0_INTEGRATED_RESULT_CORRECTION_1.json",
+          "exists": true,
+          "bytes": 6510,
+          "sha256": "f5e3b9abcde186f16757e316316d80eb988826b146a1cfec76228e793f29c70f",
+          "mtime_ist": "2026-12-18T22:44:35.744040+05:30"
+        }
+      },
+      "checker_contract": {
+        "requires_top_level_l0_agent_id": true,
+        "requires_worker_provider_model": true,
+        "accepts_provider_creation_string_alternative": false,
+        "accepts_live_lead_alternative": false,
+        "prefers_roster_v4": true
+      },
+      "roster_v4": {
+        "l0_agent_id": "9dfadb19-482a-40d6-964e-ea8da8ef7926",
+        "worker_count": 5,
+        "workers": [
+          {
+            "task_id": "MC-W1",
+            "agent_id": "88d3de78-36bf-4bd6-9fed-452386be33cb",
+            "provider_model": "minimax-code/m:minimax:MiniMax-M3:v:thinking",
+            "status": "closed"
+          },
+          {
+            "task_id": "MC-W2",
+            "agent_id": "23478825-ccc0-428f-b54d-b45510ae49fc",
+            "provider_model": "opencode/opencode/mimo-v2.6-flash-free",
+            "status": "closed"
+          },
+          {
+            "task_id": "MC-W3",
+            "agent_id": "7a47d697-e3a6-4b59-912f-18eaaf289cea",
+            "provider_model": "opencode/opencode/nemotron-3.5-lightning-free",
+            "status": "closed"
+          },
+          {
+            "task_id": "MC-W4",
+            "agent_id": "26729beb-7942-4e47-baba-a9054d9d8ed1",
+            "provider_model": "opencode/opencode/hy4-flash-free",
+            "status": "closed"
+          },
+          {
+            "task_id": "MC-W5",
+            "agent_id": "860aff0f-03a2-439d-a49b-0a9d32aa5fc5",
+            "provider_model": "opencode/opencode/subq-savant-1.4-free",
+            "status": "closed"
+          }
+        ]
+      }
+    },
+    "medical_audio": {
+      "root": "/Users/srujansai/Desktop/Med Dataset/work/l2_1423/medical_audio",
+      "artifacts": {
+        "L1_RETURN_terminal_v2.json": {
+          "path": "/Users/srujansai/Desktop/Med Dataset/work/l2_1423/medical_audio/L1_RETURN_terminal_v2.json",
+          "exists": true,
+          "bytes": 13701,
+          "sha256": "791bd3eb8d8b843e658bbc2addc0affb50df7c8f887d0ae632371843a8e00662",
+          "mtime_ist": "2026-12-18T21:32:49.094797+05:30"
+        },
+        "L1_RETURN_terminal_v2.md": {
+          "path": "/Users/srujansai/Desktop/Med Dataset/work/l2_1423/medical_audio/L1_RETURN_terminal_v2.md",
+          "exists": true,
+          "bytes": 12411,
+          "sha256": "3a9fdffb62ed1cfc4f09a9f04c2137f76196276a8806625e598a9cf36bf5f50a",
+          "mtime_ist": "2026-12-18T21:33:34.956123+05:30"
+        },
+        "W4_PACKAGE_QA.json": {
+          "path": "/Users/srujansai/Desktop/Med Dataset/work/l2_1423/medical_audio/W4_PACKAGE_QA.json",
+          "exists": true,
+          "bytes": 21636,
+          "sha256": "bab0ff5a2c6867fc0c569697dca0394169885334b01418a7bf0097d74ee840b0",
+          "mtime_ist": "2026-12-18T16:27:12.391964+05:30"
+        },
+        "W5_INDEPENDENT_REVIEW_FINAL.json": {
+          "path": "/Users/srujansai/Desktop/Med Dataset/work/l2_1423/medical_audio/W5_INDEPENDENT_REVIEW_FINAL.json",
+          "exists": true,
+          "bytes": 25401,
+          "sha256": "fa1139187a0a78a37e4824f6303b4f7effcfe97a4f8463da9dbccbfcd41750c7",
+          "mtime_ist": "2026-12-18T18:54:40.881283+05:30"
+        }
+      },
+      "terminal_v2": {
+        "status": "TERMINAL_V2_CORRECTED",
+        "acceptance_state": {
+          "overall": "PARTIAL",
+          "Variant_2_completion": "NOT achieved — 0 of 5 required outputs exist",
+          "release_blocked": true,
+          "package_created": false,
+          "residual_hits_zero_reproduced": 9,
+          "dp_S2_provenance_gap": "CONFIRMED",
+          "owner_gates_open": true,
+          "owner_review_ear_check_pending": true,
+          "owner_dispatch_receipt_unconfirmed": true,
+          "technical_processing_unauthorized": true,
+          "W3_gate_honestly_blocked": true,
+          "W4_honestly_fails": true,
+          "canonical_W5": "RESOLVED — W5_FINAL agent 2a5b6dcc-55b8-4630-ad01-bf64de44d027 is the single final independent verdict"
+        },
+        "release_blocked": null,
+        "owner_gates_open": null,
+        "overall": null
+      }
+    },
+    "mediacell": {
+      "root": "/Users/srujansai/Desktop/mediaCell/work/l2_1423/mediacell_final",
+      "artifacts": {
+        "L1_RETURN.json": {
+          "path": "/Users/srujansai/Desktop/mediaCell/work/l2_1423/mediacell_final/L1_RETURN.json",
+          "exists": true,
+          "bytes": 20471,
+          "sha256": "7f3ac200cd9e8ce758ce4e863a6635dbaf7077d8eb9e785a6796cd465010273e",
+          "mtime_ist": "2026-12-18T23:08:45.791342+05:30"
+        },
+        "L1_RETURN.md": {
+          "path": "/Users/srujansai/Desktop/mediaCell/work/l2_1423/mediacell_final/L1_RETURN.md",
+          "exists": true,
+          "bytes": 12912,
+          "sha256": "7a492c51ad3cff8dbcfb98816468b20384b9320976c241900481fb2134259676",
+          "mtime_ist": "2026-12-18T22:37:14.824319+05:30"
+        },
+        "MANIFEST.sha256": {
+          "path": "/Users/srujansai/Desktop/mediaCell/work/l2_1423/mediacell_final/MANIFEST.sha256",
+          "exists": true,
+          "bytes": 1737,
+          "sha256": "ee20d6c97bbea65246c726d3862b6543bfad08f648be9d362575318ce1fd8936",
+          "mtime_ist": "2026-12-18T23:09:46.841321+05:30"
+        },
+        "W5_INDEPENDENT_REVIEW.json": {
+          "path": "/Users/srujansai/Desktop/mediaCell/work/l2_1423/mediacell_final/W5_INDEPENDENT_REVIEW.json",
+          "exists": true,
+          "bytes": 21156,
+          "sha256": "56663c69f284fcaafe8242d35312885a4053a0cab8fa9d8f20fcda2ef16d8ba9",
+          "mtime_ist": "2026-12-18T22:01:35.399269+05:30"
+        }
+      },
+      "l1_return_json_valid": true,
+      "manifest_checks": [
+        {
+          "exit": 0,
+          "ok": 19,
+          "bad": []
+        },
+        {
+          "exit": 0,
+          "ok": 19,
+          "bad": []
+        }
+      ]
+    }
+  },
+  "runtime_final": {
+    "registry": {
+      "path": "/Users/srujansai/Desktop/VS R&D CP/04_dispatch/AGENT_RUNTIME_REGISTRY.json",
+      "bytes": 291477,
+      "sha256": "70126dd775df3217d7e5450fd8223f2944422197d22f7161d031997653434f61",
+      "generated_at": "2026-12-19T00:28:18.380935+05:30",
+      "summary": {
+        "running_total": 10,
+        "by_status": {
+          "running": 10,
+          "idle": 18,
+          "error": 6,
+          "closed": 222
+        },
+        "cells": {
+          "zee_theme_a": {
+            "active_l1": 0,
+            "active_l0": 0,
+            "active_workers": 0,
+            "minimum_1_plus_1_plus_3_met": false,
+            "preferred_1_plus_1_plus_4_met": false,
+            "active_agent_ids": []
+          },
+          "zee_theme_b": {
+            "active_l1": 0,
+            "active_l0": 1,
+            "active_workers": 0,
+            "minimum_1_plus_1_plus_3_met": false,
+            "preferred_1_plus_1_plus_4_met": false,
+            "active_agent_ids": [
+              "1e91e3c2-4230-4212-9bdc-e8ff0f7cb3ac"
+            ]
+          },
+          "medical_dataset": {
+            "active_l1": 2,
+            "active_l0": 0,
+            "active_workers": 1,
+            "minimum_1_plus_1_plus_3_met": false,
+            "preferred_1_plus_1_plus_4_met": false,
+            "active_agent_ids": [
+              "2a8b1a29-af94-4a94-84de-0e2f71623276",
+              "036e0754-06ab-4bfb-b652-68a9591c4b58",
+              "9f684fb8-8aeb-43cb-925b-6c1e77bde16f"
+            ]
+          },
+          "mediacell": {
+            "active_l1": 0,
+            "active_l0": 0,
+            "active_workers": 0,
+            "minimum_1_plus_1_plus_3_met": false,
+            "preferred_1_plus_1_plus_4_met": false,
+            "active_agent_ids": []
+          }
+        },
+        "error_total": 6,
+        "running_l2": 2,
+        "running_l1": 3,
+        "running_l0": 2,
+        "running_workers": 3
+      }
+    },
+    "health": {
+      "path": "/Users/srujansai/Desktop/VS R&D CP/04_dispatch/RUNTIME_HEALTH_DASHBOARD.json",
+      "bytes": 1519,
+      "sha256": "ce92cc25a28cfba1dfc3f9a684619fa8b5e126acbc1d82f0925e5441cff7e5d4",
+      "checked_at": "2026-12-18T18:58:18.603118+00:00",
+      "state": "HEALTHY",
+      "circuit_breaker": "CLOSED"
+    },
+    "paseo_census_all_records": {
+      "running": 10,
+      "idle": 19,
+      "error": 6,
+      "closed": 936
+    },
+    "paseo_census_nonarchived": {
+      "running": 10,
+      "idle": 18,
+      "error": 6,
+      "closed": 224
+    },
+    "banned_archived_ids": {
+      "c6d01e6a": [
+        {
+          "agent_id": "c6d01e6a-b4f1-4dee-9ed0-52a796653473",
+          "status": "closed",
+          "archived_at": "2026-12-18T09:56:19.096Z",
+          "running": false
+        }
+      ],
+      "6d695b4e": [
+        {
+          "agent_id": "6d695b4e-4f84-4451-827d-39ad45cfd10b",
+          "status": "closed",
+          "archived_at": "2026-12-18T10:29:38.702Z",
+          "running": false
+        }
+      ],
+      "7b09fe95": [
+        {
+          "agent_id": "7b09fe95-bb8f-4f56-9607-c9833a498024",
+          "status": "closed",
+          "archived_at": "2026-12-18T11:24:43.184Z",
+          "running": false
+        }
+      ],
+      "668388cd": [
+        {
+          "agent_id": "668388cd-7239-4744-8c11-a4093ae1916a",
+          "status": "closed",
+          "archived_at": "2026-12-18T10:29:38.698Z",
+          "running": false
+        }
+      ],
+      "b94f240a": [
+        {
+          "agent_id": "b94f240a-99a4-4757-80c5-f835e7cf2580",
+          "status": "closed",
+          "archived_at": "2026-12-18T10:42:16.248Z",
+          "running": false
+        }
+      ],
+      "44396a3e": [
+        {
+          "agent_id": "44396a3e-e18e-41fc-9c82-ea02e2c54920",
+          "status": "closed",
+          "archived_at": "2026-12-18T16:22:35.270Z",
+          "running": false
+        }
+      ],
+      "7e182d41": [
+        {
+          "agent_id": "7e182d41-b953-48a4-852a-6863786a7efc",
+          "status": "closed",
+          "archived_at": "2026-12-18T11:35:07.120Z",
+          "running": false
+        }
+      ]
+    }
+  },
+  "recovery_actions": [
+    {
+      "agent_id": "9fc31aaa-64dc-4f6e-a477-c5bfa899f34e",
+      "role": "Theme B L1",
+      "message_id": "3e16a12a-2e30-404e-86d6-6213d17b6982",
+      "purpose": "execution-only F3/SSH/label directive into outputs/l2_1423/theme_b_execution/; rejected roots untouched"
+    },
+    {
+      "agent_id": "418daf49-2f5a-4ef2-b1e6-2a4dc5ec0389",
+      "role": "Theme A L1",
+      "message_id": "86cf2046-93f6-4489-8aed-4443567f1fc5",
+      "purpose": "terminal manifest ordering after independent V2-manifest mismatch finding"
+    },
+    {
+      "agent_id": "9f684fb8-8aeb-43cb-925b-6c1e77bde16f",
+      "role": "Medical Cell L1",
+      "message_id": "526e9ce3-697c-48fe-8554-0f5ebe34ff13",
+      "purpose": "smallest correction addendum + terminal L1 return bound to current bytes"
+    },
+    {
+      "agent_id": "0bc0718c-da76-46f7-ace5-249dc48a0534",
+      "role": "mediaCell L1",
+      "message_id": "99a28ad7-9b0e-4d02-bd73-84a738fd399f",
+      "purpose": "attempt-3 finalization, no external delivery, rights gates stay open"
+    },
+    {
+      "agent_id": "0bc0718c-da76-46f7-ace5-249dc48a0534",
+      "role": "mediaCell L1",
+      "message_id": "954522bd-efff-4a26-bf08-02417d0fbaca",
+      "purpose": "second bounded correction (manifest ordering / stale manifest binding)"
+    },
+    {
+      "agent_id": "036e0754-06ab-4bfb-b652-68a9591c4b58",
+      "role": "Medical RX L1",
+      "message_id": "c717c1d7-785e-406e-9481-e1fdd585d598",
+      "purpose": "corrected output evidence + owner-review package, no send, no hosted PHI"
+    },
+    {
+      "agent_id": "313395ca-6082-4c17-98b3-55b4fe10afbc",
+      "role": "Second Brain L1",
+      "message_id": "d759cec6-d707-4a8f-8a46-ca9264dacd74",
+      "purpose": "W2 smallest integration correction, then W3/W4/W5 chain"
+    },
+    {
+      "agent_id": "313395ca-6082-4c17-98b3-55b4fe10afbc",
+      "role": "Second Brain L1",
+      "message_id": "c061948c-17bd-4777-ae71-567e4bb01fae",
+      "purpose": "exact W3 fixture / W4 runner-path / W4 manifest defects for the same L1+L0"
+    },
+    {
+      "agent_id": "9f684fb8-8aeb-43cb-925b-6c1e77bde16f",
+      "role": "Medical Cell L1",
+      "message_id": "fd974048-c6f4-4c8f-9b53-0fa6747cee29",
+      "purpose": "fix roster data for the 6 verifier failures, not the verifier"
+    },
+    {
+      "agent_id": "9fc31aaa-64dc-4f6e-a477-c5bfa899f34e",
+      "role": "Theme B L1",
+      "message_id": "19726b9b-66ef-438d-9709-b25565f42999",
+      "purpose": "route-death evidence (Gemini 500/day) + one fresh non-Gemini probe before any per-role failover"
+    },
+    {
+      "agent_id": "418daf49-2f5a-4ef2-b1e6-2a4dc5ec0389",
+      "role": "Theme A L1",
+      "message_id": "b002e5aa-dca8-41ad-80b9-04c9b10e026e",
+      "purpose": "route-death evidence + probed perplexity route for the two scoped workers"
+    },
+    {
+      "agent_id": "0bc0718c-da76-46f7-ace5-249dc48a0534",
+      "role": "mediaCell L1",
+      "message_id": "d3eaf85c-9988-467e-b17f-86cde31597b2",
+      "purpose": "exact JSON trailing-comma parse defect + manifest-last regeneration"
+    },
+    {
+      "agent_id": "9f684fb8-8aeb-43cb-925b-6c1e77bde16f",
+      "role": "Medical Cell L1",
+      "message_id": "856bad6f-537c-496f-b2b1-a0cae1a897b8",
+      "purpose": "restore the original 17:11 verifier contract, repair roster data, preserve the relaxed checker as history"
+    },
+    {
+      "agent_id": "9fc31aaa-64dc-4f6e-a477-c5bfa899f34e",
+      "role": "Theme B L1",
+      "message_id": "22ecf7d9-ab27-4d96-bfe6-4148125eeda4",
+      "purpose": "independently recovered probe result (exact ROUTE_PROBE_OK) + in-place L0 route failover + the three substance artifacts under a NEW attempt-unique theme_b_execution subdirectory"
+    },
+    {
+      "agent_id": "9f684fb8-8aeb-43cb-925b-6c1e77bde16f",
+      "role": "Medical Cell L1",
+      "message_id": "232d06d5-07f1-4caa-8b78-a84716b82888",
+      "purpose": "regenerate the hash ledger as the LAST write, self-entry excluded by design, stale ledger preserved"
+    },
+    {
+      "agent_id": "9f684fb8-8aeb-43cb-925b-6c1e77bde16f",
+      "role": "Medical Cell L1",
+      "message_id": "5b9bbc85-f3ac-4753-86db-e024a6ca9bc5",
+      "purpose": "repeat of the ledger order issued on a pre-fix snapshot (no-op; the fix had already landed at 23:59:35 IST)"
+    }
+  ],
+  "watchdog_non_prompt_actions": [
+    {
+      "action": "probe_result_recovery",
+      "scope": "read-only recovery of the single authorized Theme B route probe",
+      "sources": [
+        "/Users/srujansai/.local/share/opencode/shell/5dd5641b78bddd56b348f87abcdb12df6f41a413/sh_28a3229ad001cuCzuXDPowbkqY.out (1,394 B, sha256 870be0e604bb6402b9603e483dfa79c355c4ab4668297485175cc9eb67b04e6e)",
+        "opencode session ses_d75cdd5e6ffeeU3X3m9pogCo23 / message msg_28a322d0700125BzxnEuY8Op7J (provider pplx-orch-a, model perplexity/glm-5.3-flash)"
+      ],
+      "result": "exact text ROUTE_PROBE_OK; one provider.rate-limit retry (HTTP 429, retryAfterMs 609000) before success; step_finish reason=stop; session outcome=succeeded; NO numeric shell exit code was persisted by the background wrapper (stated, not inferred)",
+      "new_route_probes_by_watchdog": 0,
+      "probe_re_run": 0
+    },
+    {
+      "action": "existing_l1_runtime_route_update",
+      "agent_id": "9fc31aaa-64dc-4f6e-a477-c5bfa899f34e",
+      "from_model": "google/gemini-3.5-flash-lite (429 / 500 requests per day)",
+      "to_model": "pplx-orch-a/perplexity/glm-5.3-flash",
+      "authorization": "the exact route string whose single authorized probe returned an exact ROUTE_PROBE_OK; no new role, no new agent, no provider or config file edit",
+      "note": "the lane L1 then failed over the SAME existing L0 1e91e3c2-4230-4212-9bdc-e8ff0f7cb3ac to that same route in place"
+    }
+  ],
+  "lane_conclusions": {
+    "theme_a": {
+      "verdict": "IN_FLIGHT_NOT_ACCEPTED",
+      "terminal_manifest_present": false,
+      "l1_return_present": false,
+      "terminal_artifact_check_at": "2026-12-19T00:24 IST",
+      "manifest_v2_sha256": "f417caa540b78ff66d482c0042dc441ddc1c8d9035af4285ba879e032d983ca6",
+      "manifest_v2_declared": 67,
+      "manifest_v2_hash_mismatches": [
+        "L0_ARTIFACT_MANIFEST_V2.json",
+        "L1_VERIFICATION_LEDGER.json",
+        "roster/L1_FAILOVER_RECORD.json"
+      ],
+      "manifest_v2_unlisted_at_close": [
+        "L0_ROSTER_V3.json",
+        "W4_DIRECT_CANDIDATE/build_candidate_evidence_v3.py",
+        "W4_DIRECT_CANDIDATE/candidate_evaluator_v3.py",
+        "W4_DIRECT_CANDIDATE/candidate_evidence_v3.json",
+        "W4_DIRECT_CANDIDATE/test_candidate_evaluator_v3.py",
+        "W5_SCANNED_QA/SCANNED_PROV_VALIDATION.json",
+        "checkpoints/CP_TA-W4B-R2.json",
+        "checkpoints/CP_TA-W4B-R3.json",
+        "checkpoints/CP_TA-W5A2-R3.json",
+        "roster/L1_FAILOVER_RECORD_INVALID_superseded.json"
+      ],
+      "route_recovery": "probe E f124f5a4 returned PROBE_OK on pplx-orch-a/perplexity/glm-5.3-flash; the L1 staffed TA-W4B-R3 bf41318e and TA-W5A2-R3 87ecc8d7 itself (documented L0 incapacity) and the terminal manifest must be generated LAST",
+      "workers_at_close": "TA-W4B-R3 and TA-W5A2-R3 still running on the pplx route and still writing (last activity 00:10 IST); no terminal manifest, no L1 return",
+      "frozen_baselines_untouched": true
+    },
+    "theme_b": {
+      "verdict": "IN_FLIGHT_EMPIRICAL_ACCEPTANCE_BLOCKED_ROUTE_RECOVERED",
+      "accepted_root": "/Users/srujansai/Desktop/ZEE/outputs/l2_1423/theme_b",
+      "accepted_l1_return_sha256": "364c6109569f5d9da107ea3615698bb2b0753d131273e291f2905046bf9ec447",
+      "accepted_suite_reverified": "/usr/local/bin/python3.12 -m pytest -q -p no:cacheprovider -> 30 passed, exit 0; lane tree digest unchanged d4d2975e32e06b827ccbfa6224d1bde1fd3ed823effbcd09454d66656a30f66c (72 files / 529,705 B)",
+      "accepted_manifest": "L1_ARTIFACT_MANIFEST.json 57 declared, 56 hash-match, 1 disclosed drift (_inbox_from_L1/2026-12-18_1423/L2-ROUTE-ADDENDUM-2026-12-18-1423.md expected 3cd647a1... actual 3f03cff6...)",
+      "rejected_roots": [
+        "theme_b_next",
+        "theme_b_followup"
+      ],
+      "accepted_bounded_evidence": "theme_b_recovery only",
+      "execution_root": "/Users/srujansai/Desktop/ZEE/outputs/l2_1423/theme_b_execution — still ABSENT at close (0 files)",
+      "route_state": "the single authorized probe SUCCEEDED (exact ROUTE_PROBE_OK on pplx-orch-a/perplexity/glm-5.3-flash after one 429 retry; no numeric shell exit code persisted). The watchdog moved the L1 off the 429-dead Gemini route onto that same already-probed route; the L1 then failed over the SAME existing L0 1e91e3c2 to the same route in place (new turn started 00:10:31 IST). No new L0, L1, worker or role.",
+      "empirical_acceptance_blockers": [
+        "remote unreachability",
+        "no independent dev labels",
+        "no dev/holdout manifests"
+      ],
+      "accepted_this_cycle": 0
+    },
+    "second_brain": {
+      "verdict": "W2_W3_W4_GREEN_LANE_NOT_ACCEPTED",
+      "package_snapshot_at_00_15": "147 files / 646,675 B / tree digest 778b62682693515d2b4742386865e98199b8cd4f41c5ed885df34ab5eda52559",
+      "W2": "python3 W2_DOMAIN_CONTRACT/test_domain_contract.py -> exit 0, TOTAL 12/12 passed, 0/12 failed",
+      "W3": "python3 W3_THEME_A_COMPAT/test_compatibility.py -> exit 0 (4 positive, 5 negative, W2 compatibility, collision/absence invariants)",
+      "W4": "sh W4_THEME_B_BOUNDARY/run_boundary_test.sh -> exit 0 (run1 exit 0, run2 exit 0, determinism exit 0); python3 W4_THEME_B_BOUNDARY/verify_manifest.py -> VERIFY_MANIFEST PASS, 59 files checked, 0 failures (watchdog re-ran both after an earlier check raced a manifest regeneration and saw 2 stale summary.json entries)",
+      "canonical_schema_sha256": "e7e39b33e99976a0b7ee17f8c83b67dc7a7922cd3255df65078dcf2c67fcbd8b",
+      "stage_result_sha256": "a1154f4e6fd90ba34c3173f12fa7714c3cf1be6d25a2d2ca249560663aa543d8",
+      "final_logs": "TEST_LOGS/W2_L1_FINAL_PACKAGE_ROOT_2026-12-18.* and TEST_LOGS/W3_L1_FINAL_PACKAGE_ROOT_2026-12-18.*",
+      "history_preserved": "pre-correction bytes under superseded/; the invalid fixture copy is unchanged and is not counted as live evidence",
+      "missing": [
+        "W1 exhaustive pass",
+        "freeze",
+        "post-freeze independent W5",
+        "terminal roster",
+        "bounded terminal L1 return"
+      ],
+      "hierarchy": "the L1 cancelled the stalled replacement-L0 turn (51a7f0f7) and took the W4 adapter repair in-house; no new role was created"
+    },
+    "medical_rx": {
+      "verdict": "OWNER_REJECTED_IMAGES_LABEL_RECONCILED_CORRECTED_PASS_IN_FLIGHT",
+      "return": "L1_RETURN.json regenerated 2026-12-18T23:59:00 IST — 190,734 B, sha256 081d22f818511ba9b32c114fc8aecc1f1a0eec41f71eefead3b4faf524ad527e",
+      "acceptance_state_now": "CURRENT_CANDIDATES_REJECTED_OWNER_EVIDENCE_SUPERSEDES_MECHANICAL_RESULT (the stale COMPLETED_VERIFIED label is gone; image_disposition REJECTED_NOT_FOR_SEND)",
+      "release_status": "BLOCKED_PENDING_OWNER_VISUAL_AESTHETIC_PRIVACY_CLINICAL_REVIEW_AND_HUMAN_GOLD",
+      "mechanical": {
+        "post_correction_gate": "PASS (L1_POST_CORRECTION_GATE.json)",
+        "w5_attempt4": "PASS 36/36 (L1_W5_ATTEMPT4_VERIFICATION.json)",
+        "integration_finality": "PASS (L1_INTEGRATION_FINALITY.json)",
+        "return_self_consistency": "PASS 7/7",
+        "owner_package_manifest": "18/18 records present with matching bytes and SHA-256"
+      },
+      "owner_rejection": "glaring/artificial effect, gender is still visible, pages look like disasters — the images are REJECTED and the candidate is NOT FOR SEND",
+      "corrected_pass": "RX-W3 attempt 2b (a126e4bd) errored; attempt 2c (2a8b1a29) running under L0 1f3bdebd / L1 036e0754; LOCAL_ONLY/W3_IMAGES_ATTEMPT2/ was still empty at close",
+      "package": {
+        "zip_bytes": 11281081,
+        "zip_sha256": "7eb2f4d1d71d3c2958484c6de6b17153558e9bcd0abe0961e812bf20c7996a88",
+        "send_status": "NOT SENT by the watchdog; no agent may send it",
+        "quarantined_copy": "02_memory/sources/downloads_migration_quarantine/2026-12-18_2311/OWNER_REVIEW_CANDIDATE_NOT_FOR_SEND_2026-12-18.zip — byte-identical, moved (not copied) out of Downloads"
+      },
+      "privacy": "metadata/schema/hash-only inspection in this hosted context; no prescription text, OCR/JSON patient content, transcript or audio opened"
+    },
+    "medical_cell": {
+      "verdict": "BOUNDED_ARTIFACT_SET_VERIFIED_TRUTHFUL_LEDGER_OWNER_GATES_OPEN",
+      "checker": "L1_verify.py restored to the original 17:11 contract (9,761 B, sha256 64acbf6933fcb505043500cdd66cd5ba5b13b7a63c1a679af9543b02c0b486ae); the 22:54 relaxed checker preserved as L1_verify_superseded_2026-12-18_2254IST.py (9,760 B, sha256 96982c5d77704d8a4078497d6125511aa3dc27e2217b09d41ac20ec510457115)",
+      "roster": "roster/L0_ROSTER_v4.json (10,389 B, sha256 916284eb038f986c0283faeb538db968718dad442676c389ae1538107c6cb7e3) with top-level l0_agent_id=9dfadb19-482a-40d6-964e-ea8da8ef7926 and 5 workers MC-W1..MC-W5 with real provider_model values",
+      "verifiers": "L1_verify.py exit 0 'RESULT PASS failures=0 notes=4'; L0_VERIFY_W1_W4.py exit 0 'FAILS=0 []' — both re-run by the watchdog on the final bytes",
+      "terminal_return": "L1_RETURN.json 15,060 B sha256 9732ec996efd8d6ae91a54d920cc0ff80486a8557e8b436264aea6f6213d47b9 + L1_RETURN.md 5,690 B sha256 29aa1b2ea96e85dfc826c76016442864917899279996a04f8e6555954dce1833; acceptance_state 'ACCEPTED_WITH_DEFECTS (bounded scope)'; release_blocked=true; COMPLETED_VERIFIED NOT claimed; 23 of 24 embedded hashes resolve in-lane (1 external pointer to MEDICAL_FINAL_CLOSED_2026-12-17/PROTOCOL_AND_CLOSURE_REPORT.md)",
+      "ledger_repair": "L1_HASH_LEDGER.txt regenerated as the LAST write: 4,866 B, sha256 7a44e93ebbf44cf043a058e486aa20a11a2f7d2ff1bfa4eb4e0fe085fbdbffac, 44 entries + header, self-entry excluded by design (self-reference paradox), 44/44 recomputed OK; stale ledger preserved as L1_HASH_LEDGER_superseded_2026-12-18_2353IST.txt (4,169 B, sha256 28b30392d063857b1193503c1a3cab62e3d3b79a02c668406d7c3a644b1468d2); L1_RUN_LEDGER.md frozen (14,373 B, sha256 74ec51f0ee34f362c15ba20c5e727ca47166d1a01931800b5b706d92aa22cd8b)",
+      "continuation": "L0-R4 217e3264-18d1-4a73-8777-5cbcb1499be1 (minimax M3 thinking, probes B+C PROBE_OK) running the MC2-W1'/W2'/W4' continuation under work/l2_1423/medical_cell_next/; the accepted medical_cell tree stays read-only for that chain",
+      "owner_gates": [
+        "human ear-check on the cleaned audio",
+        "visual/privacy/clinical review",
+        "independent human gold designation",
+        "external delivery and release blocked"
+      ]
+    },
+    "medical_audio": {
+      "verdict": "PARTIAL_TRUTHFUL_BOUNDED_NOT_ACCEPTED",
+      "terminal_v2": "L1_RETURN_terminal_v2.json 13,701 B sha256 791bd3eb8d8b843e658bbc2addc0affb50df7c8f887d0ae632371843a8e00662 (Markdown 12,411 B sha256 3a9fdffb62ed1cfc4f09a9f04c2137f76196276a8806625e598a9cf36bf5f50a)",
+      "state": "status TERMINAL_V2_CORRECTED, overall PARTIAL, release_blocked true, owner_gates_open true; technical processing unauthorized",
+      "w4": "W4 package QA remains 5/7 with G5 and G7 failed",
+      "changed_this_cycle": false
+    },
+    "mediacell": {
+      "verdict": "BOUNDED_ATTEMPT3_INTERNAL_VALIDITY_VERIFIED_OWNER_GATES_OPEN",
+      "l1_return_json": "20,471 B sha256 7f3ac200cd9e8ce758ce4e863a6635dbaf7077d8eb9e785a6796cd465010273e — json.loads exit 0",
+      "manifest": "MANIFEST.sha256 1,737 B sha256 ee20d6c97bbea65246c726d3862b6543bfad08f648be9d362575318ce1fd8936 — verified 19/19 OK, exit 0, twice",
+      "scope": "attempt-3 internal packet validity only; no canonical CSV/ZIP rebuild, no project or commercial completion",
+      "owner_gates": [
+        "rights asset missing 10/10",
+        "external delivery BLOCKED_OWNER_ASSET_AND_OWNER_SEND / DO NOT SEND"
+      ],
+      "changed_this_cycle": false
+    }
+  },
+  "boundaries_observed": {
+    "external_send_by_watchdog": 0,
+    "external_contact_by_watchdog": 0,
+    "git_push": 0,
+    "destructive_deletion": 0,
+    "provider_or_config_file_edits": 0,
+    "runtime_route_updates_on_existing_agents_by_watchdog": 1,
+    "runtime_route_update_detail": "Theme B L1 9fc31aaa moved to pplx-orch-a/perplexity/glm-5.3-flash — the exact route whose single authorized probe returned an exact ROUTE_PROBE_OK; no new role, no new agent, no config file edit",
+    "new_route_probes_by_watchdog": 0,
+    "probe_re_runs_by_watchdog": 0,
+    "credential_actions": 0,
+    "training": 0,
+    "new_model_or_weight_downloads": 0,
+    "hosted_model_patient_content_transfer": 0,
+    "patient_content_opened_by_watchdog": false,
+    "prior_log_bytes_rewritten": 0,
+    "agents_created_by_this_watchdog": 0,
+    "agents_archived_cancelled_or_killed": 0,
+    "direct_l0_or_worker_assignments": 0,
+    "prompts_sent_to_existing_l1s_only": 16,
+    "frozen_method_reruns": 0,
+    "package_rebuilds": 0
+  },
+  "owner_gates_open": [
+    "Medical RX-05: owner rejected the W3 images (glare/artificial reconstruction, gender still visible, 'pages look like disasters'); a corrected W3/W4/W5 pass must pass before any owner review, then owner visual/aesthetic/privacy/clinical review and independent human gold; release blocked",
+    "Medical Cell: human ear-check on the cleaned audio, visual/privacy/clinical review, independent human gold designation, external delivery/release blocked",
+    "Medical Audio: owner ear-check + dispatch approval; W4 package QA 5/7 (G5, G7 failed); release blocked",
+    "mediaCell: rights asset missing 10/10 and explicit owner send approval; external delivery blocked",
+    "Theme B: remote service reachability, independent dev labels, dev/holdout manifests",
+    "Theme A: terminal manifest + honest L1 return after W4 D1..D5 and scanned-provenance validation",
+    "Second Brain: W1 exhaustive pass, freeze, post-freeze independent W5, terminal roster, bounded terminal L1 return"
+  ],
+  "owner_decision_required": [
+    "The Medical RX owner-review candidate (zip sha256 7eb2f4d1...) is owner-rejected and quarantined in 02_memory/sources/downloads_migration_quarantine/2026-12-18_2311/; it must not be shared. The local draft 06_reports/2026-12-18_VINAY_DRAFT_RX_BLOCKERS.txt is not send-ready.",
+    "The RX L1_RETURN.json acceptance label is now reconciled (CURRENT_CANDIDATES_REJECTED_OWNER_EVIDENCE_SUPERSEDES_MECHANICAL_RESULT); only the corrected image pass can re-open that question.",
+    "mediaCell rights assets (10/10) and send approval remain yours; the package is DO NOT SEND.",
+    "Medical RX/Cell/Audio owner visual, clinical, ear-check and human-gold reviews remain yours."
+  ],
+  "delivery_log_before_append": {
+    "bytes": 485537,
+    "sha256": "b81b29818d5c9b46f71ef24e56c724be594d26788f98d6d0decfd9dab14b3cb6",
+    "physical_lines": 208,
+    "strict_json_lines": 208,
+    "invalid_lines": [],
+    "trailing_newline": true,
+    "last_event": "L2_SCHEDULED_CYCLE_SWEEP_18DEC_1922"
+  },
+  "current_live_state_before_append": {
+    "bytes": 405897,
+    "sha256": "0a133d34401446fd19df21d90eac6e12982c10c2c31952f9d1f17f5bfb15e76f",
+    "lines": 776
+  },
+  "delivery_log_after_append": {
+    "bytes": 508621,
+    "sha256": "0f58cce5429e8c3ef48ff1e3ce452d71ea55f8d8c131246731662f76ec3bf1ff",
+    "physical_lines": 209,
+    "strict_json_lines": 209,
+    "invalid_lines": [],
+    "trailing_newline": true,
+    "last_event": "L2_SCHEDULED_CYCLE_SWEEP_18DEC_9D5F2347"
+  },
+  "current_live_state_after_append": {
+    "bytes": 413646,
+    "sha256": "17ab835bf9bf5fd2aafedaa8c41df995205f5bbff479c74d0ae7903853579ef9",
+    "lines": 797
+  },
+  "evidence_sha256_after_closeout": {
+    "excluded_by_design": true,
+    "reason": "self-reference paradox: a file cannot contain its own final sha256; the same convention the Medical Cell hash ledger documents in its header",
+    "bytes_at_close": 53423,
+    "sha256_at_close_before_this_post_close_note": "3f1dd963372c8584042828cfb66295c1030f313580c05c81eba00f626caa9d9c",
+    "integrity": "the appended event records the delivery-log and current-state before/after hashes; this artifact is verifiable by independent recomputation of its own recorded fields"
+  },
+  "post_close_verification": [
+    {
+      "at": "2026-12-19T00:30:57.335904+05:30",
+      "by": "VS-L2-ORCHESTRATOR scheduled run 9d5f2347 (post-close, no second event appended)",
+      "scope": "Second Brain W4 stage re-verification after the L1 integration report (message 1607b616)",
+      "facts": {
+        "stage_result": "W4_STAGE_RESULT.json 6,146 B sha256 c065e3a893c63b4cafa5e81db24900121f7ace13d842261f6afbebfe7ed86616 — matches the L1-reported hash exactly; stage_result=PASS; next_gate=EXHAUSTIVE_W1_ROSTER_AND_PACKAGE_EVIDENCE (no completion claim)",
+        "recorded_commands": "5 commands in the stage result, all exit_code=0 (runner, run_output, final_run, build_manifest, verify_manifest)",
+        "determinism": "run1_exit_code=0, run2_exit_code=0, determinism_exit_code=0; run1/run2 determinism digests identical (sha256 b5b864db81730853db4702557202289349604b08030c5e0f8ad42890522abf11); contract_envelopes.json and boundary_decisions.json byte-identical across runs",
+        "case_level": "W4 final-run stdout: canonical_w2_schema sha256 e7e39b33e99976a0b7ee17f8c83b67dc7a7922cd3255df65078dcf2c67fcbd8b; frozen_cases 10; TB-01..TB-10 all PASS; schema_negative_checks 8/8 PASS; network_connect_attempts 0 PASS; TOTAL 10/10 PASS; RESULT PASS",
+        "manifest": "MANIFEST.json 10,502 B sha256 08fde0e9848fc194d3f7c445b48a3a11fdbc81dbca0110f10b61e6903c7fae47; watchdog read-only re-run of verify_manifest.py -> manifest_files_checked 59, manifest_failures 0, VERIFY_MANIFEST PASS",
+        "history_preserved": "W4_THEME_B_BOUNDARY/superseded/l1_w4_adapter_2026-12-18/ (BOUNDARY_SPEC.md, HISTORY.json, MANIFEST.json, run_boundary_test.sh, test_boundary_e2e.py) — old adapter/runner bytes retained, nothing deleted",
+        "manifest_self_exclusion": "MANIFEST.json and __pycache__ excluded by design (no recursive self-hash) — the same honest pattern the Medical Cell hash ledger adopted",
+        "logs": "TEST_LOGS/W4_{RUNNER,RUN_OUTPUT,FINAL_RUN,BUILD_MANIFEST,VERIFY_MANIFEST}_L1_FINAL_2026-12-18.{json,stdout.txt,stderr.txt,exit_code.txt}"
+      },
+      "verification_method": "READ-ONLY by the watchdog: stage-result + recorded logs + hash recomputation + verify_manifest.py only. The W4 runner was deliberately NOT re-run, because it rewrites results/run_output/* and would invalidate the manifest-to-bytes binding — exactly what produced the earlier false 2-file FAIL.",
+      "lane_status_unchanged": "Second Brain remains W2_W3_W4_GREEN_LANE_NOT_ACCEPTED; W1 exhaustive pass, freeze, the sole W5 reviewer, terminal roster and the bounded L1 return are still open."
+    }
+  ]
+}

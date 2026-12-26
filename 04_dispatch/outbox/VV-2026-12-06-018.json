@@ -1,0 +1,49 @@
+{
+  "packet_id": "VV-2026-12-06-018",
+  "supersedes": null,
+  "source_event_id": "2026-12-06_vv_017_verified_001",
+  "created_at": "2026-12-06T22:32:00+05:30",
+  "target_project": "vault_vision",
+  "target_agent_id": "ae40e7a2-e5c4-488f-a467-e4aab9f90394",
+  "classification": "READONLY_CENSUS",
+  "priority": "MEDIUM",
+  "summary": "Srujan directed 2026-12-06 ~20:45 IST: do not stop, keep leads working (route change if a model runs out). VV-018 advances VV-L15's owner decision with a read-only census: the specified pilot bases are Qwen3.5-0.8B and Qwen3-VL-4B, and the 6 Dec metadata prep recorded 'no exact matching base is established in the inspected local set' across PaddleOCR-VL/LightOnOCR-2-1B/Qwen3-VL-2B-Instruct tokenizer/config files, with BASE_RECONCILIATION_2026-12-06.md as owner review and CV.PILOT unsigned. This packet censuses exactly what exists on this machine today for the two specified bases (weights, tokenizer/config JSONs, harness windows.conf entries, bakeoff dirs, docs) — present/absent per artefact with paths+hashes — so the retain/source-vs-revise decision is made on a complete local picture. No download, no sourcing action, no base decision taken.",
+  "source_evidence": {
+    "prior_packet": "VV-2026-12-06-016/013 (L1-verified PASS): tokenizer measurements used PaddleOCR-VL, LightOnOCR-2-1B, Qwen3-VL-2B-Instruct local JSONs — none is a specified pilot base",
+    "vv_l15_record": "BACKLOG VV-L15: specified pilot bases remain Qwen3.5-0.8B and Qwen3-VL-4B; no exact matching base established in inspected local set; BASE_RECONCILIATION_2026-12-06.md is owner review; CV.PILOT unsigned; OCR_PAUSED unchanged",
+    "harness_refs": "harness/hack7/windows.conf (model entries), harness/hack7/bakeoff/weights/ (three local tokenizer sets), harness/hack7/bakeoff/BASE_RECONCILIATION_2026-12-06.md — exact inventory is Task 1's job, do not assume completeness",
+    "licence_context": "harness/hack7/research/cards/VV-L28-nemotron-open-indic-2026-12-06.md and R1_LICENCE_LINEAGE.md record licence-review gates for corpus/model use — cite, do not re-decide"
+  },
+  "instructions": [
+    "Task 0 — Named WT block first (board rule). harness/PASTES.md (ACTIVE Phase 1 block) authorises only dispatched Hack7 workers running named WT blocks from harness/hack7/tasks/WT-*.md. Before any census, create harness/hack7/tasks/WT-VV-L15-BASECENSUS-20261206.md with Status: ACTIVE, this packet id (VV-2026-12-06-018), scope, hard limits and closeout mirroring the VV-007-017 WT pattern (header Status updated to CLOSED at closeout, not only the Result section), then work only under that block. If you judge even this insufficient authority, decline again plainly and stop — do not touch bakeoff/weights either way (read-only in this packet regardless).",
+    "Task 1 — Per-base existence census (read-only). For each specified base (Qwen3.5-0.8B, Qwen3-VL-4B): search the South workspace (excluding .git objects) for weights files, tokenizer.json/config.json, model cards/configs, windows.conf entries, bakeoff/eval references, and docs mentions. Report per base: FOUND items (path, size, sha256 for tokenizer/config at minimum; weights by path+size+sha256 if present) or explicit NOT FOUND per artefact class (weights / tokenizer / config / harness entry / doc mention). Also census the reverse: which model bases DO have complete local tokenizer+config sets today (the three VV-010/013/016 tokenizers expected) — one table, no inference beyond presence.",
+    "Task 2 — Sourcing-gap statement (no action). For each specified base, state from existing repo docs only (lineage/licence cards, BASE_RECONCILIATION): what artefact set a pilot would still need locally, and any licence/size facts already recorded on disk. Do not browse the web, do not download, do not estimate beyond recorded docs; where docs are silent, write 'not recorded locally'.",
+    "Task 3 — Return to 05_returns/vault_vision/VV-2026-12-06-018_return.md in your workspace (state if CP copy needed L1 copying), with the census table, search commands reproduced, sha256 ledger, STATUS.log PASS lines, BACKLOG.md VV-L15 row appended (census complete, decision still owner's). Close WT header + Result CLOSED."
+  ],
+  "acceptance_criteria": [
+    "WT-VV-L15-BASECENSUS-20261206.md ACTIVE before census, header CLOSED at end; writes only harness/hack7/** + harness/STATUS.log + return; weights/tokenizer/config files read-only (hashing reads are fine, zero writes outside harness).",
+    "Per specified base (Qwen3.5-0.8B, Qwen3-VL-4B): present/absent verdict per artefact class with paths+hashes for found items and explicit NOT FOUND otherwise; search commands reproduced.",
+    "Reverse census of complete local tokenizer+config sets present today, tabulated without recommending a substitution decision.",
+    "Sourcing-gap statement sourced only to existing repo docs (licence/lineage recorded facts); silences labelled 'not recorded locally'; no web browse, download, or sourcing action.",
+    "hard_negatives_v1.json byte-unchanged (03c90b7d...); TOKENS_TO_ADD_CORPUS_V1.json byte-unchanged (8cea6d0b...); CV.PILOT unsigned and OCR_PAUSED untouched, no base decision taken or assumed; VV-005-017 artefacts not rewritten; R-LEAK 78.9% + M2 Picker disclosures restated; no training/inference/GPU/Sarvam call; no git push, deletion, or Vinay contact."
+  ],
+  "deadline": null,
+  "dependencies": [
+    "South workspace on disk (harness/hack7/bakeoff/weights/, windows.conf, docs) read-only",
+    "BASE_RECONCILIATION_2026-12-06.md + licence/lineage cards as recorded context",
+    "CPU/local, static file census only (hashing reads permitted)"
+  ],
+  "excluded_scope": [
+    "No download/sourcing of any base or artefact; no web access of any kind in this packet.",
+    "No retain/source/revise recommendation as decision — census evidence only, decision is Srujan's.",
+    "No tokenizer/vocab/weights modification; no pilot run preparation beyond census.",
+    "No edits outside harness/hack7/**, harness/STATUS.log and the return path."
+  ],
+  "confidence": "medium",
+  "approval_required": false,
+  "delivery_status": "completed",
+  "acknowledged": true,
+  "l1_verification_event": "02_memory/events/2026-12-06_vv_018_verified_001.json",
+  "return_path": "05_returns/vault_vision/VV-2026-12-06-018_return.md (L1-copied byte-identical from South workspace)",
+  "return_sha256": "6c96ffc460da62b2588504aa289f650863b1c478a9f5b0095d56076901a50827"
+}

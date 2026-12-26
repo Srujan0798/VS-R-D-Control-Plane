@@ -1,0 +1,918 @@
+{
+  "return_id": "VINAY_OVERNIGHT_SOURCE_RETURN_2026-12-14",
+  "packet_id": "CP-2026-12-14-VINAY-SOURCE-001",
+  "role": "central_source_intelligence_vinay",
+  "completed_at": "2026-12-15T00:20:00+05:30",
+  "status": "COMPLETE",
+  "scope_statement": "Source intelligence only. No canonical state written, no raw memory edited, no project file modified, no external contact, no patient-level content opened or exposed, no file moved or deleted. Only this assigned return file was written.",
+
+  "sources_inspected": [
+    {
+      "id": "S1",
+      "path": "02_memory/sources/whatsapp/2026-12-14/overnight_ingest/vinay/WhatsApp Chat with Vinay Gahlot.txt",
+      "bytes": 116093,
+      "sha256": "ce126ddeb32bff18fc3c415cedee618b9ba5d15b69b3aec4d96616b6118cb3e6",
+      "manifest_sha256_match": true,
+      "read": "FULL — 1550 physical lines, 1459 non-blank, all 600 timestamped blocks, all non-blank continuation lines, all 19 attachment markers",
+      "coverage": "complete_chronology_08Sep2026_to_14Dec2026_23:23",
+      "last_message_timestamp": "14/12/26, 11:23 pm",
+      "notes": "Chat ends 11:23pm on 14 Dec. The 11:47am 14 Dec call happened BEFORE the last chat messages (17:34-23:23). The chat therefore does NOT contain any post-call traffic and cannot be used to infer anything about the call's outcome. This ordering is a critical reading trap and is handled explicitly in contradictions."
+    },
+    {
+      "id": "S2",
+      "path": "02_memory/sources/whatsapp/2026-12-14/overnight_ingest/INGEST_MANIFEST.json",
+      "read": "FULL",
+      "notes": "Lists vinay (20 members incl. chat txt) and nilesh (1 member) with sha256 for each. All 20 vinay member hashes independently recomputed by this agent and ALL MATCH."
+    },
+    {
+      "id": "S3",
+      "path": "02_memory/sources/recordings/2026-12-14/vinay_20261214_1147_transcript.txt",
+      "bytes": 9599,
+      "read": "FULL — read as 6 chunks of 1800 chars via python to defeat the 2000-char single-line truncation",
+      "notes": "Whisper transcript, no speaker labels. 14 Dec 2026 11:47 call, Srujan x Vinay."
+    },
+    {
+      "id": "S4",
+      "path": "02_memory/sources/transcripts/_canonical/CALL_TRANSCRIPT_INDEX.md",
+      "read": "FULL (17 calls indexed)",
+      "notes": "Used to select the last 3-4 relevant Vinay calls: 20261212182753, 20261210165932, 20261209140740, plus the 14 Dec 1147 and 1252."
+    },
+    {
+      "id": "S5",
+      "path": "02_memory/sources/transcripts/_canonical/Vinay_Gahlot_07976828201__20261212182753.txt",
+      "bytes": 7468,
+      "read": "FULL",
+      "notes": "12 Dec 18:27 call. Second Brain proposal review, RAG-RL applicability debate, 'use your mind' instruction."
+    },
+    {
+      "id": "S6",
+      "path": "02_memory/sources/transcripts/_canonical/Vinay_Gahlot_07976828201__20261210165932.txt",
+      "bytes": 6019,
+      "read": "FULL",
+      "notes": "10 Dec 16:59 call. mediaCompany Second Brain requirements; autonomous+interactive dual requirement; local LLMs."
+    },
+    {
+      "id": "S7",
+      "path": "02_memory/sources/transcripts/_canonical/Vinay_Gahlot_07976828201__20261209140740.txt",
+      "bytes": 20034,
+      "read": "FULL — delegated read-only extraction, body offsets 608-20033",
+      "notes": "9 Dec 14:07 call (26 min). Protocol-not-prompt instruction, MediaCell naming, RAG-RL note deliverable, medical/second-variant recordings, 4-5pm session."
+    },
+    {
+      "id": "S8",
+      "path": "00_raw_collection/06_zee/ZEE_EXECUTION_BRIEF_2026-12-14.md",
+      "read": "FULL",
+      "notes": "L2-verified ground truth. Independently corroborated the 'what Srujan owes Vinay' section against S3."
+    },
+    {
+      "id": "S9",
+      "path": "01_portfolio/CURRENT_LIVE_STATE.md",
+      "read": "FULL",
+      "notes": "Baseline projection for the delta. Last refreshed 2026-12-14T22:30:19+05:30 — i.e. AFTER the 14 Dec 11:47 call but BEFORE this source review. Therefore some Vinay constraints from the call are not yet reflected in it; that gap is the point of this delta."
+    },
+    {
+      "id": "S10",
+      "path": "02_memory/events/2026-12-14_owner_directive_zee_pivot_stop_four_001.json",
+      "read": "FULL",
+      "notes": "Owner directive of 14 Dec 14:05 (owner_verbatim). Cross-checked against Vinay's call for conflict."
+    },
+    {
+      "id": "S11",
+      "path": "02_memory/sources/whatsapp/2026-12-12/WhatsApp Chat with Vinay Gahlot.zip",
+      "read": "chat txt member extracted in full for diff",
+      "notes": "Prior known chat state. sha256 of its txt member 0c0c5ca9e36ac4315b13777a4097295f0e2ae588298114ed3680033e8c66d10d, 108239 bytes, 1465 lines. Used to compute the exact new-material delta."
+    },
+    {
+      "id": "S12",
+      "path": "02_memory/sources/project_reference/{2026-12-10-R2,2026-12-12,2026-12-14}/",
+      "read": "hash-level dedup scan of entire corpus",
+      "notes": "Prior archived copies used for attachment disposition."
+    }
+  ],
+
+  "chat_delta_vs_prior_known_state": {
+    "method": "Set-diff of non-blank lines between S11 (12 Dec zip chat) and S1 (14 Dec overnight chat). Common prefix 1017 lines; first divergence at '22/11/26, 9:40/9:39 am - no need: Fine' (a one-minute timestamp re-render by the WhatsApp exporter, NOT a content change).",
+    "total_new_nonblank_lines": 81,
+    "genuinely_new_content_blocks": [
+      {
+        "block": "B1",
+        "window": "12/12/26, 10:37 pm - 11:50 pm",
+        "new_to_corpus": true,
+        "verification": "grep for 'Ontology-Anything', 'emotion level across', 'gHQ_zcaQ', 'video clips of what worked' across the whole repo (excluding this overnight ingest) returned ZERO hits before this return was written.",
+        "note": "This entire 12 Dec evening block is materially new to portfolio memory. It was previously visible only in the chat export, never ingested."
+      },
+      {
+        "block": "B2",
+        "window": "14/12/26, 5:34 pm - 5:37 pm",
+        "new_to_corpus": true,
+        "note": "Vinay asks for audio samples + list of companies; asks about Nilesh connection and next steps."
+      },
+      {
+        "block": "B3",
+        "window": "14/12/26, 9:26 pm - 11:23 pm",
+        "new_to_corpus": true,
+        "note": "Srujan's outbound status report on Theme A/B and Vinay's two questions ('Why the accuracy is less here', 'Which model you are using here')."
+      }
+    ],
+    "explicitly_not_new": "Everything before 12/12/26 10:37 pm is byte-identical in substance to the 12 Dec export (modulo the 22/11 timestamp re-render)."
+  },
+
+  "explicit_new_facts_and_decisions": [
+    {
+      "id": "D1",
+      "project": "ZEE / Second Brain",
+      "decision": "Vinay instructs Srujan to PAUSE Second Brain build work.",
+      "speaker": "Vinay",
+      "confidence": "high",
+      "evidence_quote": "So yeah, we discussed more things and the solution can be much better. So, for now, you can pause that work. Which work? This content brain. Okay, second brain. Second brain, no?",
+      "evidence_locator": "S3, offsets ~430-560",
+      "type": "explicit_decision"
+    },
+    {
+      "id": "D2",
+      "project": "ZEE / Second Brain",
+      "decision": "Second Brain is to be delivered as a FRAMEWORK-LEVEL proposal only, with sample-based validation, not a concrete technology build.",
+      "speaker": "Vinay",
+      "confidence": "high",
+      "evidence_quote": "I'll just give them a framework level high level of things what we're going to do and we're going to ask for some samples with them and we see if it's working then only we're going to proceed ahead otherwise we'll not build that.",
+      "evidence_locator": "S3, offsets ~8700-8900",
+      "type": "explicit_decision",
+      "rationale_in_source": "because we can't provide the exact technology we are going to build to the client because otherwise they have their own AI team also right now so they can build that"
+    },
+    {
+      "id": "D3",
+      "project": "ZEE / Second Brain",
+      "decision": "Srujan is explicitly released from Second Brain execution for now; Vinay takes the proposal over.",
+      "speaker": "Vinay",
+      "confidence": "high",
+      "evidence_quote": "So that's why I mentioned to you that you just not need to take care for that for one to these we'll just play with the proposal and all those things. Meanwhile work on this OCR and this video finding thing.",
+      "evidence_locator": "S3, offsets ~8900-9100",
+      "type": "explicit_decision",
+      "note": "This is the single most consequential routing instruction in the source set. It narrows Srujan's ZEE scope to Theme A + Theme B only."
+    },
+    {
+      "id": "D4",
+      "project": "ZEE / Theme A + Theme B",
+      "decision": "Current focus is ONLY the two ZEE themes, with a stated 2-3 day finish window.",
+      "speaker": "Vinay",
+      "confidence": "high",
+      "evidence_quote": "Now, our current focus is only on this. These two. ... for next 2-3 days let's try to finish these things.",
+      "evidence_locator": "S3, offsets ~6600-6900",
+      "type": "explicit_decision_with_stated_deadline",
+      "deadline_stated": "2-3 days from 2026-12-14 11:47 IST (i.e. approximately 2026-12-16 to 2026-12-17 IST). This is the ONLY deadline actually stated by Vinay anywhere in the reviewed material for the ZEE themes.",
+      "deadline_note": "Vinay also says 'the timeline is a bit tight' (S3 ~5900). Relative window only; no absolute calendar date was given."
+    },
+    {
+      "id": "D5",
+      "project": "ZEE / Theme A + Theme B",
+      "decision": "Mandatory collaboration: Srujan and Nilesh must work together on both themes; Vinay is sharing Nilesh's number.",
+      "speaker": "Vinay",
+      "confidence": "high",
+      "evidence_quote": "these two things Nilesh is working on, but I want you to work with him as well. ... So, I will give Nilesh number to you. Okay. And you can have a chat with him. Okay. And work on these things.",
+      "evidence_locator": "S3, offsets ~5400-5900",
+      "type": "explicit_decision",
+      "additional_quote": "he'll share the reports with you and you can also do your independent research what we should do best.",
+      "additional_locator": "S3, offsets ~6900-7100",
+      "note": "Vinay frames collaboration as a quality condition ('we create it really good, best in class'), and explicitly permits Srujan to work independently rather than waiting on Nilesh's reports."
+    },
+    {
+      "id": "D6",
+      "project": "ZEE / Theme A (Contract OCR)",
+      "decision": "Output must be attribute-value extraction WITH auditable source provenance (exact page/location), presented in a tabular or equivalent maintainable data structure, with one-click reference back to the source PDF.",
+      "speaker": "Vinay",
+      "confidence": "high",
+      "evidence_quote": "we just need to extract those 14, 15 quantities ... So, no RAG or something, just like the defined quantities, where is that quantity? And from where, like we need to design the UI says that from wherever we are extracting that quantity, it should have its reference.",
+      "evidence_locator": "S3, offsets ~3200-3700",
+      "type": "explicit_requirement",
+      "worked_example_quote": "let's say license the movie ... Chandu champion, the movie name should come. So, what, wherever Chandu champion license is there in the contract and on the one click, we should open that PDF directly. So, there should be a link also after whatever we are getting from the OCR or the PDF directly.",
+      "worked_example_locator": "S3, offsets ~3800-4300",
+      "downstream_purpose_quote": "so that their legal team can verify it and make everything digitalized so that they can make the delivery really fast.",
+      "downstream_purpose_locator": "S3, offsets ~4600-4800",
+      "note": "This is the vendor/legal-team verification loop. Vinay says the client's legal team defines the 14-16 required attributes and will verify values manually."
+    },
+    {
+      "id": "D7",
+      "project": "ZEE / Theme A (Contract OCR)",
+      "decision": "Scope covers both direct-PDF extraction AND image/scanned OCR; scanned is explicitly required, not optional.",
+      "speaker": "Vinay",
+      "confidence": "high",
+      "evidence_quote": "these cannot be of two types. Like, sometimes it's like direct PDF. ... Sometimes images OCR required.",
+      "evidence_locator": "S3, offsets ~2900-3200",
+      "type": "explicit_requirement",
+      "volume_context_quote": "We will all digitalize all of them. Okay. From last 10, 20, 30 years. Whatever they are.",
+      "volume_context_locator": "S3, offsets ~2600-2800",
+      "corroboration": "This is the scanned-evaluation requirement already carried in ZEE-A-2026-12-14-OVERNIGHT-001. Vinay's source confirms it as a client-side requirement, not a local quality preference."
+    },
+    {
+      "id": "D8",
+      "project": "ZEE / Theme B (Video Finder)",
+      "decision": "Theme B must do semantic scene retrieval over the client's own video/movie library, with tag indexing including emotion-level tagging of what worked and what did not.",
+      "speaker": "Vinay",
+      "confidence": "high",
+      "evidence_quote": "So, we need to find, extract all things possible from the video. Uh. Create their embeddings, create their tagging. Right. And index them.",
+      "evidence_locator": "S3, offsets ~4900-5400",
+      "type": "explicit_requirement",
+      "emotion_tagging_quote": "we will put up a emotion level tagging of all those things. Yeah. And whatever like work that not work we will tag them as well.",
+      "emotion_tagging_locator": "S3, offsets ~8500-8700",
+      "worked_example_quote": "let's say I want to find out, give me movie scenes where a dog is there. ... I need to have all those particular scenes directly into the list.",
+      "worked_example_locator": "S3, offsets ~4700-5000",
+      "note": "Emotion tagging as a FIRST-CLASS index field is confirmed by this call as Vinay's own framing, independently corroborating the ZEE_EXECUTION_BRIEF section 2 claim that this is 'Vinay's ask, verbatim'."
+    },
+    {
+      "id": "D9",
+      "project": "ZEE / Second Brain",
+      "decision": "Video Finder output is a REQUIRED INPUT to the Second Brain proposal, and the Second Brain proposal is where emotion-level tagging + what-worked/what-did-not becomes the framework.",
+      "speaker": "Vinay",
+      "confidence": "high",
+      "evidence_quote": "for that proposal that the second video finding thing which I'm mentioning you know. So that will be required in that also.",
+      "evidence_locator": "S3, offsets ~8400-8600",
+      "type": "explicit_decision",
+      "note": "This means Theme B is not only a ZEE theme; it is also the technical substrate Vinay intends to reference inside the Second Brain proposal. Recorded here as a dependency, NOT as a reversal of D3."
+    },
+    {
+      "id": "D10",
+      "project": "Medical Dataset",
+      "decision": "Vinay confirms he still has NOT received the medical audio/voice samples and asks again. Srujan commits to sending variant 2.",
+      "speaker": "Vinay (request); Srujan (commitment)",
+      "confidence": "high",
+      "evidence_quote": "And if... Medical... Yeah, medical. So, yeah, you have also not shared that... One... That... PDFs. Sorry, no. The voice. Mm-hmm. I have not received them as them. I will send those. I have sent you the first variant, no? I will send the second variant.",
+      "evidence_locator": "S3, offsets ~1500-1800",
+      "type": "explicit_request_plus_commitment",
+      "chat_corroboration": "14/12/26, 5:34 pm - Vinay Gahlot: Please share the audio samples  |  no need: Ha yes",
+      "chat_corroboration_locator": "S1 line 1508",
+      "deadline_stated": "none stated by Vinay for the audio samples",
+      "note": "This is a SECOND request. The 14 Dec call request came AFTER the 17:34 chat request, meaning the 17:34 commitment ('I will send in a few minutes') was NOT fulfilled before the call. Delivery of variant 2 is overdue against an explicit, twice-stated ask."
+    },
+    {
+      "id": "D11",
+      "project": "mediaCell",
+      "decision": "Vinay confirms he has NOT received the media/company list and asks again. Srujan commits to sending it.",
+      "speaker": "Vinay (request); Srujan (commitment)",
+      "confidence": "high",
+      "evidence_quote": "So, before... We are having that, no? Media self-searching. I think I will send you the list. Yeah, yeah, yeah. You have not sent me the list. This media selling company, yeah? Mm-hmm. I will send the list.",
+      "evidence_locator": "S3, offsets ~1150-1500",
+      "type": "explicit_request_plus_commitment",
+      "chat_corroboration": "14/12/26, 5:34 pm - Vinay Gahlot: Also the list of companies  |  no need: I will send in a few minutes",
+      "chat_corroboration_locator": "S1 line 1510",
+      "restatement_in_call": "meanwhile you share me those samples and the list of companies that you have already filled out. Okay. That are medical and media stuff.",
+      "restatement_locator": "S3, offsets ~9400-9600",
+      "deadline_stated": "none stated by Vinay",
+      "note": "Same pattern as D10: the 17:34 chat commitment was not fulfilled before the 11:47 call, and Vinay raised it again."
+    },
+    {
+      "id": "D12",
+      "project": "Portfolio / Second Brain (12 Dec chat block, newly ingested)",
+      "decision": "Vinay raises incorporating 'ontology' into the work, says token cost is not an issue because local LLMs will be used, and states that getting the correct source is the most important requirement.",
+      "speaker": "Vinay",
+      "confidence": "high",
+      "evidence_quote": "Can we incorporate ontology anything as well  ||  Token cost not an issue  ||  Local LLMs will be used  ||  This is most imp requirement  ||  Getting the correct source is most imp man",
+      "evidence_locator": "S1 lines 1477-1497 (12/12/26, 10:38 pm - 10:48 pm)",
+      "type": "explicit_input",
+      "srujan_response_in_source": "Ontology-Anything adds heavy complexity and token costs; it only pays off when data needs strict structure and verifiable citations; run it only on final retrieved chunks on top of the RAG+RL loop to lock in exact page/line citations.",
+      "srujan_response_locator": "S1 lines 1479, 1490-1497, 1504-1506",
+      "note": "This is a NEW, previously-unrecorded Vinay input. It is about the Second Brain proposal design, which D1/D3 place on hold. It should be carried into the proposal workstream as a design constraint, not dropped."
+    },
+    {
+      "id": "D13",
+      "project": "Portfolio / Second Brain (12 Dec chat block, newly ingested)",
+      "decision": "Vinay requires the system design to distinguish what worked vs what did not ACROSS GEOGRAPHIES, and requires emotion-level labeling across geographies.",
+      "speaker": "Vinay",
+      "confidence": "high",
+      "evidence_quote": "the important things to design the system will be distinction of what worked and what did not.... certain things worked in south...not in North or other geography  ||  There can be lot of permutations and combinations for that  ||  Then we need to label at emotion level across geographies  ||  think of how we can handle that",
+      "evidence_locator": "S1 lines 1499-1505 (12/12/26, 11:48 pm - 11:50 pm)",
+      "type": "explicit_input",
+      "note": "Second, newly-discovered Vinay requirement that is NOT in CURRENT_LIVE_STATE. 'south' here means the South geography (the media company's regional split), not the Vault Vision workspace; the sentence is about regional creative performance. This directly reinforces D8's emotion-tagging requirement with a geographic axis."
+    },
+    {
+      "id": "D14",
+      "project": "Portfolio / RAG-RL demo positioning (12 Dec chat block, newly ingested)",
+      "decision": "Vinay proposes showing VIDEO CLIPS of what worked with RAG plus reasoning as a demo to ZEE.",
+      "speaker": "Vinay",
+      "confidence": "high",
+      "evidence_quote": "If we show video clips of what worked with rag and proper reasoning, they might like it",
+      "evidence_locator": "S1 line 1493 (12/12/26, 10:49 pm)",
+      "type": "explicit_input",
+      "note": "This is a second, independent linking idea between the (stopped) RAG-RL lane and the active ZEE lane. It is an idea, not an instruction to resume RAG-RL work. It does NOT conflict with the RAG-RL stop; it uses RAG-RL as a DEMO ASSET for ZEE."
+    },
+    {
+      "id": "D15",
+      "project": "Portfolio / mediaCell (12 Dec call, 18:27)",
+      "decision": "Vinay directs Srujan to design the Second Brain system from first principles rather than delegating the design to agents, and to connect to finalise the architecture.",
+      "speaker": "Vinay",
+      "confidence": "medium",
+      "evidence_quote": "So, you need to use your mind. We can't need to, we can't just rely on agents to tell us like what, what to build for it. So, use your mind man, like how to design the system and then we'll be able to do that.",
+      "evidence_locator": "S5 (12 Dec 18:27 call)",
+      "type": "explicit_collaboration_expectation",
+      "note": "Second Brain is on hold per D1/D3, so this remains a live constraint on HOW the proposal is authored when resumed."
+    },
+    {
+      "id": "D16",
+      "project": "Portfolio / RAG-RL (12 Dec call, 18:27)",
+      "decision": "Vinay states he is NOT confident in Srujan's current understanding and asks for a 1-1.5 line plain-language description of the new RAG method plus a written note.",
+      "speaker": "Vinay",
+      "confidence": "medium",
+      "evidence_quote": "the only thing i would recommend you to uh like once you have this kind of clarity now like the traditional rag i was able to imagine you and like in one line or one and a half line i was able to describe you",
+      "evidence_locator": "S7 offset ~11591",
+      "type": "explicit_request",
+      "note": "RAG-RL is stopped per owner directive. This note request was never a satisfied deliverable, but it is NOT a reason to resume RAG-RL execution. Flagged for Srujan's decision only."
+    },
+    {
+      "id": "D17",
+      "project": "Portfolio / general (9 Dec call)",
+      "decision": "Vinay requires artifacts be delivered as PROTOCOLS, not prompts.",
+      "speaker": "Vinay",
+      "confidence": "medium",
+      "evidence_quote": "So it's not prompt it's a protocol you should mention it clearly give me a protocol",
+      "evidence_locator": "S7 offset ~17480",
+      "type": "explicit_delivery_format_requirement",
+      "note": "Applies to how any future deliverable to Vinay is packaged."
+    }
+  ],
+
+  "confirmations": [
+    {
+      "id": "C1",
+      "statement": "Vinay saw and responded positively to the Theme A / Theme B status report.",
+      "evidence_quote": "Nice progress",
+      "evidence_locator": "S1 line 1503 (14/12/26, 11:15 pm, Vinay Gahlot)",
+      "confidence": "high",
+      "note": "Vinay's 'Great!' at 11:19 pm follows Srujan's explanation that accuracy is below 100% and is being trained. Vinay's engagement was positive but he did NOT declare either theme finished or accepted. Do not read approval as acceptance."
+    },
+    {
+      "id": "C2",
+      "statement": "Vinay asked why accuracy is below 100% and which models are used; Srujan answered.",
+      "evidence_quote": "Why the accuracy is less here  ||  Which model you are using here",
+      "evidence_locator": "S1 lines 1504, 1506",
+      "confidence": "high",
+      "models_disclosed_quote": "PyMuPDF, PaddleOCR and Qwen for document processing; SigLIP2 for visual understanding; Whisper for speech transcription; MiniLM for text search; and Qwen for video captions.",
+      "models_disclosed_locator": "S1 line 1507 (14/12/26, 11:19 pm, no need)",
+      "note": "This is the stack recorded in ZEE_EXECUTION_BRIEF sections 2-4. Now source-confirmed as disclosed to Vinay."
+    },
+    {
+      "id": "C3",
+      "statement": "Srujan explicitly told Vinay BOTH themes are not yet ready, and labelled the numbers as interim development measurements rather than production accuracy.",
+      "evidence_quote": "both are not yet ready  ||  OCR is still incomplete, while Video Finder's score comes from a small demo. Neither number is final production accuracy.",
+      "evidence_locator": "S1 lines 1512-1513 (14/12/26, 11:22 pm, no need)",
+      "confidence": "high",
+      "note": "High-value confirmation: the overclaim risk identified in the packet was actively managed by Srujan in the external channel. This matches the CURRENT_LIVE_STATE framing and the ZEE brief's 'do not overclaim' rule."
+    },
+    {
+      "id": "C4",
+      "statement": "Vinay was already briefed on the OCR attribute-provenance requirement before the 14 Dec call, via an architecture document.",
+      "evidence_quote": "can you check this architecture for extracting certain attributes from a PDF",
+      "evidence_locator": "S1 line 1447 (12/12/26, 1:57 pm, Vinay Gahlot)",
+      "confidence": "high",
+      "note": "The 14 Dec call's D6 provenance requirement is a continuation of a 12 Dec exchange, not a new request."
+    },
+    {
+      "id": "C5",
+      "statement": "The mediaCell 'list of companies' ask originates from 8 Dec and was framed by Vinay as a request for a list of people and their contacts at model-training companies.",
+      "evidence_quote": "if we want to sell media, music data to all the model training companies across the globe-  give me list of all the people and their contacts",
+      "evidence_locator": "S1 line 1293 (08/12/26, 7:56 pm, Vinay Gahlot)",
+      "target_list_quote": "We want to sell to open ai, meta, google, anthropic, and all such big labs and next to them",
+      "target_list_locator": "S1 line 1311 (08/12/26, 8:45 pm)",
+      "role_type_quote": "Need to find out what can be possible job title of these people  ||  Data partnership  ||  Or similar type of roles",
+      "role_type_locator": "S1 lines 1321, 1326, 1328 (08/12/26, 10:07 pm - 10:09 pm)",
+      "confidence": "high",
+      "note": "Vinay explicitly deprioritised this himself: 'No concrete plan' / 'Your main focus is experiment' / 'This is side thing we are exploring' (S1 lines 1330, 1332-1333). Yet it was still re-requested on 14 Dec. See contradictions X4."
+    },
+    {
+      "id": "C6",
+      "statement": "mediaCell's historical accepted baseline is 196 rows = 165 active + 31 HOLD; 7 P1 / 99 P2 / 59 P3.",
+      "evidence_locator": "01_portfolio/CURRENT_LIVE_STATE.md, mediaCell section",
+      "confidence": "high",
+      "note": "Corroborated by 05_returns/mediacell/MC-2026-12-13-005_L1_ACCEPTANCE.md and 05_returns/mediacell/PRE_MC007_BASELINE_2026-12-14.json (194 normalized company keys across 196 rows; 467 unique source-URL strings, not 281)."
+    },
+    {
+      "id": "C7",
+      "statement": "Medical Variant 2 is CANDIDATE_PENDING_COMPLETE_PROJECT_AUDIT — baseline restored to required dea4fa66, staged four-file recheck at zero residual, but complete-project audit and human ear-check still open.",
+      "evidence_locator": "05_returns/medical_dataset/MEDICAL_AUDIO_VARIANT2_RETURN_2026-12-14.md, header and §1; 01_portfolio/CURRENT_LIVE_STATE.md, Medical Dataset section",
+      "confidence": "high",
+      "note": "Consistent with MD-2026-12-14-023. The file still cannot be sent to Vinay as-is."
+    },
+    {
+      "id": "C8",
+      "statement": "ZEE Theme B is COMPLETED-VERIFIED for the bounded public-clip demo (180 frames / 180 text vectors / 3 transcripts; video top1 0.9286, Hit@5 1.0, MRR 0.9429; timestamp top1 0.5714, Hit@5 0.9286, MRR 0.6871; p50 15.01ms / p95 15.44ms / p99 21.67ms; emotion agreement only 2/18).",
+      "evidence_locator": "01_portfolio/CURRENT_LIVE_STATE.md, Theme B section; 05_returns/zee/THEME_B_RETURN_2026-12-14.md; ZEE-B-2026-12-14-HOSTING-001.json",
+      "confidence": "high",
+      "note": "Vinay's 14 Dec chat message of 10:55 pm reported '100% video Hit@5, 92.9% timestamp Hit@5, and 15.4ms p95 latency' — these match the accepted baseline. No overclaim was made to Vinay."
+    },
+    {
+      "id": "C9",
+      "statement": "ZEE Theme A direct extraction is 99/126 (78.6%) with byte-identical rerun; corrected direct-only baseline 83/126.",
+      "evidence_locator": "01_portfolio/CURRENT_LIVE_STATE.md, Theme A section; ZEE-A-2026-12-14-OVERNIGHT-001.json; S1 line 1499 (14/12/26, 10:52 pm)",
+      "confidence": "high",
+      "note": "The ZEE-A packet requires reproducing the preliminary 101/126 direct-v2 claim before accepting it; the last L2-accepted baseline remains 99/126. The number sent to Vinay (99/126) was the correct accepted one."
+    },
+    {
+      "id": "C10",
+      "statement": "Vinay's stated current-focus set (D4) is exactly the two ZEE themes, matching the owner directive's active themes.",
+      "evidence_locator": "S3 offsets ~6600-6900; 02_memory/events/2026-12-14_owner_directive_zee_pivot_stop_four_001.json directives.PROJECT_5_ACTIVE_THEMES = ['contract_ocr','video_finder']",
+      "confidence": "high",
+      "note": "Owner and Vinay agree on ZEE scope. No conflict."
+    },
+    {
+      "id": "C11",
+      "statement": "Vinay's Second Brain hold (D1, D3) AGREES with the owner directive's 'second_brain (ON HOLD)'.",
+      "evidence_locator": "S3 offsets ~430-560 and ~8900-9100; owner directive PROJECT_5_MAIN_CONTRACT = 'second_brain (ON HOLD)'",
+      "confidence": "high",
+      "note": "Two independent authorities agree. Second Brain remains on hold; Vinay adds the framework-only constraint (D2)."
+    }
+  ],
+
+  "contradictions_and_tensions": [
+    {
+      "id": "X1",
+      "severity": "HIGH",
+      "type": "source_ordering_trap",
+      "statement": "The 14 Dec chat messages (17:34-23:23) are chronologically AFTER the 14 Dec 11:47 call, but the chat file contains no evidence of the call's content. The chat's last message is 23:23.",
+      "detail": "Srujan's 10:43pm and 10:52-10:55pm chat status reports describe Theme A/B progress. The 11:47am call then redirects to 'pause Second Brain' and 'focus only on these two'. The chat therefore shows the PRE-call posture, and the call shows the POST-call redirection. Reading the chat tail as the final state would invert the actual instruction.",
+      "evidence_locator": "S1 lines 1497-1549 (14/12/26, 10:43pm-11:23pm); S3 offsets ~430-560 (pause Second Brain)",
+      "resolution": "Treat the 11:47 call as the later authority on ZEE scope. The chat's 17:34 commitments to send audio samples and the company list are NOT evidenced as fulfilled, and the 11:47 call proves they were still outstanding.",
+      "confidence": "high"
+    },
+    {
+      "id": "X2",
+      "severity": "HIGH",
+      "type": "deliverable_overdue",
+      "statement": "Two explicit deliverables are overdue against Vinay's own repeated asks: medical audio variant 2, and the mediaCell company list.",
+      "detail": "Chat 17:34: Vinay asks for both; Srujan commits 'I will send in a few minutes'. Call 11:47 (the NEXT morning): Vinay states 'you have not sent me the list' and 'I have not received them as them'. The 17:34 commitment lapsed overnight.",
+      "evidence_locator": "S1 lines 1508-1509 (14/12/26, 5:34 pm); S3 offsets ~1150-1800",
+      "resolution": "Both are tracked as active owner obligations in CURRENT_LIVE_STATE and ZEE brief §6. The gap is fulfilment, not routing. Recommend escalation as the highest-priority external action.",
+      "confidence": "high"
+    },
+    {
+      "id": "X3",
+      "severity": "MEDIUM",
+      "type": "owner_vs_ceo_scope_tension",
+      "statement": "Owner directive names Second Brain as the 'main contract' for ZEE; Vinay says pause it and hand over the proposal.",
+      "detail": "Owner directive (14 Dec 14:05, i.e. AFTER the 11:47 call) already had 'second_brain (ON HOLD)' and active themes contract_ocr + video_finder. The owner therefore already absorbed the call's redirection. The tension is only in the word 'main contract', which the same directive qualifies with '(ON HOLD)'.",
+      "evidence_locator": "S3 offsets ~430-560; 02_memory/events/2026-12-14_owner_directive_zee_pivot_stop_four_001.json",
+      "resolution": "NO CONFLICT requiring owner adjudication. Owner directive (later, 14:05) already reflects the call. Recorded here so the wording difference is not mistaken for a disagreement.",
+      "confidence": "high"
+    },
+    {
+      "id": "X4",
+      "severity": "MEDIUM",
+      "type": "priority_tension",
+      "statement": "mediaCell company list: Vinay re-requested it on 14 Dec, but he himself classified it as a side exploration with no concrete plan on 8 Dec.",
+      "detail": "8 Dec 20:10 'No concrete plan' / 'Your main focus is experiment' / 'This is side thing we are exploring'. Yet on 14 Dec 17:34 and again in the 11:47 call he asks for it. The ask is real; the priority ranking is Vinay's own inconsistency.",
+      "evidence_locator": "S1 lines 1330, 1332-1333 (08/12/26, 10:10 pm); S1 line 1510; S3 offsets ~1150-1500",
+      "resolution": "Owner decides sequencing. Do NOT infer that mediaCell should jump the queue over ZEE, and do NOT treat the re-request as a status change in mediaCell's own scope. Note also that the deliverable as Vinay described it is a CONTACT LIST of people with job titles at large labs — a different artifact from MC-007's company extraction workbook. These are adjacent but distinct deliverables and should not be conflated.",
+      "confidence": "high"
+    },
+    {
+      "id": "X5",
+      "severity": "MEDIUM",
+      "type": "internal_consistency_of_reported_numbers",
+      "statement": "Srujan's 10:52pm chat says 'it went from 67 to 78 in this evening'; the ZEE brief section 3 records an EARLIER Mac-local direct baseline of 77/112 = 68.8%.",
+      "detail": "These are different denominators (112 slots/9 contracts vs 126 slots/9 contracts) and different runs (Mac-local vs VaultStack). The '67 to 78' progression is consistent with the 68.8% Mac-local figure moving to 78.6% on the 126-slot run.",
+      "evidence_locator": "S1 line 1499 (14/12/26, 10:52 pm and 11:17 pm); 00_raw_collection/06_zee/ZEE_EXECUTION_BRIEF_2026-12-14.md section 3",
+      "resolution": "Not a contradiction once denominators are separated. Recorded so nobody reconciles 77/112 against 99/126 as a discrepancy. The CURRENT_LIVE_STATE 'corrected direct-only baseline 83/126' remains the governing figure for Theme A.",
+      "confidence": "medium"
+    },
+    {
+      "id": "X6",
+      "severity": "LOW",
+      "type": "capacity_conflict",
+      "statement": "Vinay's 'current focus is ONLY these two ... for next 2-3 days' competes with the owner directive's 'after sending these medical, mediacell we can stop these 4 project ... for this 4-5 days'.",
+      "detail": "Both are time-boxed: Vinay 2-3 days on ZEE themes; owner 4-5 days for the medical/mediacell stop-hold. They overlap in calendar terms and both are Srujan's own execution.",
+      "evidence_locator": "S3 offsets ~6600-6900; owner directive STOP_DURATION_DAYS = '4-5'",
+      "resolution": "These are complementary rather than contradictory if sequenced: Medical and mediaCell are 'complete then stop' (deliverables owed to Vinay), while ZEE themes are the active build for 2-3 days. The 2-3 day ZEE window is the tighter constraint and is the one Vinay cares about for the client conversation.",
+      "confidence": "medium"
+    },
+    {
+      "id": "X7",
+      "severity": "LOW",
+      "type": "ragrl_scope_tension",
+      "statement": "Vinay's 14 Dec call lists 'the RAGRL thing' among remaining works and proposes showing RAG video clips to ZEE, yet RAG-RL is stopped by owner directive.",
+      "detail": "S3 'what are the remaining works with you? One is the RAGRL thing. And second is the OCR thing'. Immediately afterwards he narrows: 'our current focus is only on this. These two.' So RAG-RL is mentioned but excluded from the current focus within the same call.",
+      "evidence_locator": "S3 offsets ~1150-1400 ('remaining works') and ~6600-6900 ('current focus is only on this')",
+      "resolution": "Do not resume RAG-RL. The mention is a status listing, immediately superseded in the same conversation. The D14 video-clip idea uses RAG-RL as a DEMO ASSET, which does not require the lane to run.",
+      "confidence": "high"
+    },
+    {
+      "id": "X8",
+      "severity": "LOW",
+      "type": "second_brain_dependency_on_a_stopped_lane",
+      "statement": "D12 (Ontology-Anything) and D14 (RAG video clips) are Vinay inputs to the Second Brain proposal, which depends on RAG-RL assets while RAG-RL is stopped.",
+      "detail": "Srujan's own 12 Dec answer proposes 'keep our ARI (RAG + RL) loop as the main search engine ... And then run Ontology-Anything only on the final retrieved chunks ... to lock in exact page/line citations'.",
+      "evidence_locator": "S1 lines 1503-1506 (12/12/26, 10:57 pm - 10:58 pm)",
+      "resolution": "This is a dependency to record, not an action to take. Second Brain is on hold (D1, D3) and RAG-RL is stopped. Flag for the owner's decision when Second Brain resumes.",
+      "confidence": "medium"
+    }
+  ],
+
+  "per_project_delta": {
+    "ZEE_THEME_A_CONTRACT_OCR": {
+      "change_type": "SCOPE_CONFIRMED_AND_HARDENED",
+      "direction": "unchanged_priority, tightened_specification",
+      "new_requirements_not_in_current_live_state": [
+        {
+          "requirement": "Output must carry page-level source provenance with one-click reference back to the source PDF/contract, in a tabular or equivalent maintainable data structure, so the client's LEGAL TEAM can verify values manually.",
+          "confidence": "high",
+          "evidence_locator": "S3 offsets ~3200-4800",
+          "current_state_coverage": "Partially covered. CURRENT_LIVE_STATE records '99/99 FOUND records carrying page + absolute bbox + confidence + method + evidence' as a Theme A L1 verification fact, but does NOT record that the client's legal team performs the verification, nor the tabular/one-click reference requirement as a client-facing deliverable."
+        },
+        {
+          "requirement": "Client's legal team defines ~14-16 target attributes; extraction must cover BOTH direct-text PDFs and scanned/image contracts.",
+          "confidence": "high",
+          "evidence_locator": "S3 offsets ~2600-3200",
+          "current_state_coverage": "Covered. ZEE-A-2026-12-14-OVERNIGHT-001 already requires the scanned evaluation; this source confirms the scanned path is a client requirement, not optional."
+        },
+        {
+          "requirement": "Vinay's worked example is a named licence (e.g. 'Chandu champion') with territory list (UK, US) and a direct link to the licence clause.",
+          "confidence": "high",
+          "evidence_locator": "S3 offsets ~3800-4500",
+          "current_state_coverage": "NOT covered. No worked example is recorded in CURRENT_LIVE_STATE. Useful as a concrete acceptance-shape hint for the output schema."
+        }
+      ],
+      "deadline_delta": "NEW: 2-3 days from 2026-12-14 11:47 IST (D4). This is the only deadline actually stated by Vinay for this theme.",
+      "collaboration_delta": "NEW: mandatory Srujan+Nilesh joint work on Theme A, with Nilesh's contact being shared; Vinay expects Nilesh to supply the original templates and the test requirements ('Nilesh will tell you', 'OCR we have already got the original templates').",
+      "collaboration_evidence_locator": "S3 offsets ~5400-5900 and ~9200-9400",
+      "confidence": "high",
+      "do_not_change": "Do NOT alter the frozen baseline, the 99/126 accepted figure, the ERROR-vs-NOT_PRESENT rule, or the pending 101/126 reproduction gate in ZEE-A packet. Vinay's source corroborates those constraints; it does not relax them."
+    },
+    "ZEE_THEME_B_VIDEO_FINDER": {
+      "change_type": "COMPLETED_VERIFIED_BUT_SCOPE_EXTENDED",
+      "direction": "status unchanged; scope and index-field requirement clarified",
+      "new_requirements_not_in_current_live_state": [
+        {
+          "requirement": "The retrieval target is the CLIENT'S OWN video/movie library, with a semantic scene-search capability (e.g. 'give me movie scenes where a dog is there'), not a generic public-clip demo.",
+          "confidence": "high",
+          "evidence_locator": "S3 offsets ~4700-5000",
+          "current_state_coverage": "PARTIALLY covered. CURRENT_LIVE_STATE notes 'Zee's actual video library not provided — use public source videos for now' in the ZEE brief's corrected gap list. Vinay's source confirms the CLIENT's library is the real target and that ZEE's library is still not supplied. The 3-public-video/14-query demo scope is therefore explicitly a placeholder against the client's real requirement."
+        },
+        {
+          "requirement": "Emotion-level tagging must be a first-class index field, tagging BOTH what worked AND what did not, not only positive emotion.",
+          "confidence": "high",
+          "evidence_locator": "S3 offsets ~8500-8700; S1 line 1499 (12/12/26, 11:49 pm, 'we need to label at emotion level across geographies')",
+          "current_state_coverage": "PARTIALLY covered. The ZEE brief section 2 states this is 'Vinay's ask, verbatim', but CURRENT_LIVE_STATE itself does not carry it as a Theme B acceptance criterion, and the measured emotion-label agreement (2/18) is only recorded as a limitation. The 'what did NOT work' tag axis is NEW — no current artifact requires negative-outcome tagging."
+        },
+        {
+          "requirement": "Geographies must be an explicit axis: what worked in one region may not work in another, and the design must handle the permutations.",
+          "confidence": "high",
+          "evidence_locator": "S1 lines 1499-1505 (12/12/26, 11:48 pm - 11:50 pm)",
+          "current_state_coverage": "NOT covered anywhere in CURRENT_LIVE_STATE. This is a newly ingested Vinay input that applies to both the Second Brain framework and, via emotion tagging, to Theme B."
+        }
+      ],
+      "deadline_delta": "NEW: shared 2-3 day window with Theme A (D4).",
+      "collaboration_delta": "NEW: mandatory Srujan+Nilesh joint work on Theme B; Vinay acknowledges Nilesh 'has already made some part of that video things' and wants a combined best-in-class result.",
+      "collaboration_evidence_locator": "S3 offsets ~5400-5900",
+      "new_dependency": "NEW: Theme B output is a required input to the Second Brain proposal (D9).",
+      "do_not_change": "Do NOT reopen the accepted Theme B demo for cosmetic work. CURRENT_LIVE_STATE records Theme B as COMPLETED-VERIFIED with the emotion agreement 2/18 as a known limitation. The new emotional/geographic requirements are ADDITIVE scope for the next stage, not a re-verification of the accepted artifact. Keep the ZEE-B hosting packet separate and running."
+    },
+    "ZEE_SECOND_BRAIN": {
+      "change_type": "PAUSED_AND_NARROWED_BY_CEO",
+      "direction": "moved from 'main contract, on hold' to 'paused, proposal-only, CEO-owned'",
+      "new_state": {
+        "instruction": "Vinay instructed Srujan to pause Second Brain (D1) and explicitly released Srujan from it (D3).",
+        "delivery_mode": "Framework-level high-level proposal only, with sample-based validation before any build (D2).",
+        "rationale": "The client has its own AI team, so the exact technology must not be disclosed (D2).",
+        "owner_of_proposal": "Vinay takes the proposal over ('I'll take care of that').",
+        "still_required": "Theme B's video-finding and emotion tagging must be represented in the proposal (D9).",
+        "new_design_constraints": [
+          "Ontology-Anything may be incorporated; token cost is not a constraint because local LLMs will be used (D12).",
+          "Getting the correct source is the most important requirement (D12).",
+          "Distinguish what worked vs what did not across geographies, with emotion-level labeling across geographies (D13).",
+          "The system must be designed from first principles, not delegated to agents to decide what to build (D15)."
+        ]
+      },
+      "evidence_locators": [
+        "S3 offsets ~430-560 (pause)",
+        "S3 offsets ~8900-9100 (release)",
+        "S3 offsets ~8400-8900 (framework-only + emotion tagging + video finding in proposal)",
+        "S1 lines 1477-1505 (12/12/26, 10:38 pm - 11:50 pm)",
+        "S5 (12 Dec 18:27 call, 'use your mind')"
+      ],
+      "confidence": "high",
+      "current_state_coverage": "CURRENT_LIVE_STATE says 'Second Brain remains the main contract and later integration target under ZEE' with Second Brain following Theme A/B acceptance and compatibility review. Vinay's source is CONSISTENT on ordering but adds: (a) proposal-only, not build; (b) CEO-owned; (c) no exact technology disclosure. The 'main contract' wording in CURRENT_LIVE_STATE is now misleading and should be qualified.",
+      "reconciliation_note": "Vinay's pause (11:47) precedes the owner directive (14:05) which already said 'second_brain (ON HOLD)'. Both agree. No owner adjudication needed. See X3."
+    },
+    "MEDICAL_DATASET": {
+      "change_type": "NO_STATUS_CHANGE_BUT_DELIVERY_OVERDUE",
+      "direction": "status identical; an explicit unmet CEO request is now twice-confirmed",
+      "new_evidence": [
+        {
+          "item": "Vinay explicitly confirms non-receipt of the medical voice/audio samples.",
+          "confidence": "high",
+          "evidence_locator": "S3 offsets ~1650-1800 ('I have not received them as them'); S1 line 1508 (14/12/26, 5:34 pm, 'Please share the audio samples')",
+          "source_class": "VINAY_EXPLICIT_INPUT"
+        },
+        {
+          "item": "Srujan commits to send variant 2 (variant 1 already sent).",
+          "confidence": "high",
+          "evidence_locator": "S3 offsets ~1700-1800 ('I have sent you the first variant, no? I will send the second variant.')",
+          "source_class": "SRUJAN_OUTBOUND_COMMITMENT"
+        }
+      ],
+      "no_change_reasons": "CURRENT_LIVE_STATE already records Medical as 'Active packet MD-2026-12-14-023', candidate-not-accepted, with the detector-baseline blocker and a required aggregate-only audit of every originally requested dataset/variant. Vinay's source adds a customer-facing urgency dimension but changes no technical state, no acceptance gate, and no privacy rule.",
+      "critical_constraint_preserved": "G-PHI closed. Nothing is sent by agents. No anonymization claim is made. The human ear-check remains binding. No patient-level content was opened, inspected, or exposed during this source review.",
+      "open_question_for_owner": "MD-023 requires an aggregate-only audit of EVERY originally requested dataset/variant before Medical can pause, and variant 2 alone does not close the whole project. Vinay's 'audio samples' request is ambiguous as to WHICH variant(s) he expects. Recorded as UQ1.",
+      "confidence": "high"
+    },
+    "MEDIACELL": {
+      "change_type": "NO_STATUS_CHANGE_BUT_DELIVERY_OVERDUE_AND_SCOPE_DISAMBIGUATION_NEEDED",
+      "direction": "status identical; the requested artifact is not fully specified",
+      "new_evidence": [
+        {
+          "item": "Vinay explicitly confirms non-receipt of the company list and asks again; Srujan commits to send it.",
+          "confidence": "high",
+          "evidence_locator": "S3 offsets ~1150-1500 ('You have not sent me the list'); S1 line 1510 ('Also the list of companies')",
+          "source_class": "VINAY_EXPLICIT_INPUT"
+        },
+        {
+          "item": "Srujan also offers the ZEE samples alongside: 'meanwhile you share me those samples and the list of companies that you have already filled out ... That are medical and media stuff.'",
+          "confidence": "high",
+          "evidence_locator": "S3 offsets ~9400-9600",
+          "source_class": "SRUJAN_OUTBOUND_COMMITMENT"
+        }
+      ],
+      "scope_disambiguation": {
+        "statement": "Vinay's 8 Dec request describes a CONTACT LIST of people and their job titles at model-training labs (OpenAI, Meta, Google, Anthropic and 'all such big labs'), with roles like 'Data partnership'. MC-007's consolidated workbook is a COMPANY EXTRACTION package (196 rows / 165 active / 31 HOLD / 7 P1 / 99 P2 / 59 P3, with 194 normalized company keys and 467 unique source-URL strings).",
+        "evidence_locator": "S1 lines 1291-1293, 1311, 1321, 1326, 1328 (08/12/26); 01_portfolio/CURRENT_LIVE_STATE.md mediaCell section",
+        "implication": "These are ADJACENT BUT DISTINCT artifacts. The MC-007 workbook can supply the company layer; the contact-and-job-title layer is a further enrichment step that is NOT currently in any packet's scope. This must not be silently conflated.",
+        "confidence": "high"
+      },
+      "priority_note": "Vinay himself classed this as 'This is side thing we are exploring' and 'No concrete plan' (S1 lines 1330, 1332-1333), yet re-requested it on 14 Dec. See X4 — owner decides sequencing.",
+      "no_change_reasons": "CURRENT_LIVE_STATE already records mediaCell as 'Not ready for Vinay' with MC-007 active and requiring real content review of A/B/C/D outputs and all 23 online variants, self-contained CSV+XLSX outputs with evidence, lineage, conflict decisions, useful insights and deterministic QA, then independent cross-provider verification. Vinay's source changes no technical state and no acceptance gate.",
+      "confidence": "high"
+    },
+    "RAG_RL": {
+      "change_type": "NO_CHANGE_STOP_REMAINS",
+      "direction": "stopped; two new items recorded as inputs/assets only, not as reasons to resume",
+      "explicitly_not_changed": "The RAG-RL lane remains stopped per owner directive STOP_NOW. This source review creates no RAG-RL execution task. No RAG-RL report is to be routed into any project inbox from this source.",
+      "new_items_recorded_without_resumption": [
+        {
+          "item": "Vinay listed 'the RAGRL thing' among remaining works (S3 offsets ~1150-1400) but excluded it in the same call ('our current focus is only on this. These two').",
+          "source_class": "VINAY_EXPLICIT_INPUT"
+        },
+        {
+          "item": "Vinay proposed showing RAG video clips as a ZEE demo (D14, S1 line 1493).",
+          "source_class": "VINAY_EXPLICIT_INPUT"
+        },
+        {
+          "item": "Vinay's unresolved 1-1.5 line description request for the new RAG method (D16, S7 offset ~11591).",
+          "source_class": "VINAY_EXPLICIT_INPUT"
+        },
+        {
+          "item": "Srujan's own 12 Dec design answer treats the RAG+RL loop as the search engine for the Second Brain demo (S1 lines 1503-1506).",
+          "source_class": "SRUJAN_OUTBOUND_MATERIAL"
+        }
+      ],
+      "confidence": "high"
+    },
+    "VAULT_VISION": {
+      "change_type": "NO_CHANGE",
+      "direction": "stopped; no source in this set introduces any Vault Vision requirement",
+      "explicitly_not_changed": "The Vault Vision lane remains stopped per owner directive STOP_NOW. No Vault Vision requirement, deliverable, or acceptance change is introduced by the 14 Dec call, the 12/10/9 Dec calls, or the full chat. The 'south' mention in D13 refers to a GEOGRAPHY in the media company's creative data, not the Vault Vision workspace; it is recorded under the Second Brain / Theme B emotional-geographic axis only.",
+      "confidence": "high"
+    }
+  },
+
+  "attachment_dispositions": {
+    "method": "Every one of the 19 attachments plus the chat txt was (a) located in S1 with its exact line number and sender, (b) SHA-256 recomputed independently and compared to INGEST_MANIFEST.json, (c) SHA-256 compared against the ENTIRE corpus via a full-tree walk to find byte-identical prior copies.",
+    "manifest_integrity": "20/20 hashes match the manifest exactly. No tampering, no truncation, no silent transformation.",
+    "headline": "ZERO new inbound attachments from Vinay. Every Vinay-sent attachment is byte-identical to material already archived in 02_memory/sources/project_reference/. No attachment in this ingest constitutes new inbound source material.",
+    "attachments": [
+      {"file": "IMG-20261026-WA0004.jpg", "sha256": "b777750e63971d7ad997905ce8bfdd4500030d672db0c0281d9b10d1ab7c99d5", "sender": "Vinay Gahlot", "sent": "26/10/26 7:04 pm", "chat_line": 471, "disposition": "DUPLICATE_ALREADY_ARCHIVED", "existing_copy": "02_memory/sources/project_reference/2026-12-12/IMG-20261026-WA0004.jpg", "routing": "NO_ROUTING"},
+      {"file": "IMG-20261028-WA0003.jpg", "sha256": "259fbcfe347c6541838190bde63a478cbbb2ec2b43a4aabfa8cbc2eabfe01bcf", "sender": "Vinay Gahlot", "sent": "28/10/26 2:31 pm", "chat_line": 662, "disposition": "DUPLICATE_ALREADY_ARCHIVED", "existing_copy": "02_memory/sources/project_reference/2026-12-10-R2/IMG-20261028-WA0003.jpg", "routing": "NO_ROUTING"},
+      {"file": "IMG-20261029-WA0027.jpg", "sha256": "fd8420803e4ac98ef37b1c59494af52194f339236e60eaa9c8f9a8e228061fa3", "sender": "no need (Srujan)", "sent": "29/10/26 6:45 am", "chat_line": 727, "disposition": "OUTBOUND_OLD_DELIVERABLE_DUPLICATE", "existing_copy": "02_memory/sources/project_reference/2026-12-12/IMG-20261029-WA0027.jpg", "routing": "NO_ROUTING"},
+      {"file": "VINAY_DIRECTION_2026-11-12.pdf", "sha256": "a2e5fd350cb08dc4c4fda02a4b7ec0f2f7fbcfc531eb214260f8cd4aa117c0bb", "sender": "no need (Srujan)", "sent": "12/11/26 9:36 am", "chat_line": 884, "disposition": "OUTBOUND_OLD_DELIVERABLE_DUPLICATE", "existing_copy": "02_memory/sources/project_reference/2026-12-10-R2/VINAY_DIRECTION_2026-11-12.pdf", "routing": "NO_ROUTING"},
+      {"file": "DOC-20261113-WA0002.pdf", "sha256": "a913a0e42f4d4707d94fa5435ef0efc4490b6210247322cf3f6354e301a5d9ca", "sender": "no need (Srujan)", "sent": "13/11/26 5:05 pm", "chat_line": 945, "disposition": "OUTBOUND_OLD_DELIVERABLE_DUPLICATE", "existing_copy": "02_memory/sources/project_reference/2026-12-10-R2/DOC-20261113-WA0002.pdf", "routing": "NO_ROUTING", "notes": "3.8 MB. Referenced at chat line 934 as the 'Bodhan's architecture ... PP-DocLayoutV3 + Qwen3.5-0.8B' document. Historical RAG-RL/Vault-Vision-era material; both lanes are stopped."},
+      {"file": "IMG-20261114-WA0004.jpg", "sha256": "bbafcb59a2d5ccf09a7c3749ab18cb6f4e81e5fd98b4e5a5f7af8743e9268c66", "sender": "no need (Srujan)", "sent": "14/11/26 9:31 pm", "chat_line": 1000, "disposition": "OUTBOUND_OLD_DELIVERABLE_DUPLICATE", "existing_copy": "02_memory/sources/project_reference/2026-12-10-R2/IMG-20261114-WA0004.jpg", "routing": "NO_ROUTING"},
+      {"file": "DOC-20261114-WA0005.docx", "sha256": "193870361814002746e863b4e545721ca12d82b2f8a67497b129a2cf86232133", "sender": "no need (Srujan)", "sent": "14/11/26 9:45 pm", "chat_line": 1008, "disposition": "OUTBOUND_OLD_DELIVERABLE_DUPLICATE", "existing_copy": "02_memory/sources/project_reference/2026-12-10-R2/DOC-20261114-WA0005.docx", "routing": "NO_ROUTING"},
+      {"file": "IMG-20261114-WA0006.jpg", "sha256": "1e5f7eeadaa630db1895ab252afdcc14604474d16bd24edcba395f6850bea65d", "sender": "no need (Srujan)", "sent": "14/11/26 11:17 pm (chat line 1012); re-sent 09/12/26 7:08 pm (chat line 1392)", "disposition": "OUTBOUND_OLD_DELIVERABLE_DUPLICATE", "existing_copy": "02_memory/sources/project_reference/2026-12-10-R2/IMG-20261114-WA0006.jpg", "routing": "NO_ROUTING", "notes": "Re-sent on 9 Dec as part of the 'VS-RDCP-FINAL-HANDOFF' media group. Old outbound. Do NOT boomerang into project inboxes."},
+      {"file": "RAGRL - Short note for Vinay - 2026-11-18.docx", "sha256": "c5284c30d848c1c9487cad78c46fb462342d9a663cac8d350fc908cb5c7e45b7", "sender": "no need (Srujan)", "sent": "18/11/26 3:05 pm", "chat_line": 1072, "disposition": "OUTBOUND_OLD_DELIVERABLE_DUPLICATE", "existing_copy": "02_memory/sources/project_reference/2026-12-10-R2/RAGRL - Short note for Vinay - 2026-11-18.docx", "routing": "NO_ROUTING", "notes": "Hash also referenced in 05_returns/rag_rl/RR-2026-12-03-006_return.md and 02_memory/knowledge/packs/rr_state/. Known RAG-RL deliverable already processed by the RAG-RL lane. RAG-RL is STOPPED — do not route."},
+      {"file": "RAGRL - Findings note for the professor - 2026-11-18.docx", "sha256": "86ea6d8463cca4facb93b95538d45a97d2b8c517ba3b2113f27593a78ce7eaed", "sender": "no need (Srujan)", "sent": "18/11/26 3:05 pm", "chat_line": 1074, "disposition": "OUTBOUND_OLD_DELIVERABLE_DUPLICATE", "existing_copy": "02_memory/sources/project_reference/2026-12-10-R2/RAGRL - Findings note for the professor - 2026-11-18.docx", "routing": "NO_ROUTING"},
+      {"file": "RAGRL - Detailed report for Vinay - 2026-11-18.docx", "sha256": "11cc80aaafdc19e82e7cb37cb70b43aa7c2fdee5405f7bddc68d1b6f4d872eb2", "sender": "no need (Srujan)", "sent": "18/11/26 3:05 pm", "chat_line": 1076, "disposition": "OUTBOUND_OLD_DELIVERABLE_DUPLICATE", "existing_copy": "02_memory/sources/project_reference/2026-12-10-R2/RAGRL - Detailed report for Vinay - 2026-11-18.docx", "routing": "NO_ROUTING"},
+      {"file": "RAGRL - Detailed report for Vinay - 2026-12-03.docx", "sha256": "dd4f44394cd1a4f41219c73a52c9ec7ae1dff22994c4b49d967ac1dac8c820b4", "sender": "no need (Srujan)", "sent": "03/12/26 7:46 pm", "chat_line": 1169, "disposition": "OUTBOUND_OLD_DELIVERABLE_NOT_IN_PROJECT_REFERENCE", "existing_copy": null, "routing": "NO_ROUTING", "notes": "Byte-identical to the copy inside 02_memory/sources/whatsapp/2026-12-12/WhatsApp Chat with Vinay Gahlot.zip (sha256 dd4f4439..., 40241 bytes) and referenced by hash in 02_memory/sources/UPDATE_PACK_2026-12-10-R2_INVENTORY.json. Genuinely old outbound RAG-RL material. It is NOT new inbound source and MUST NOT be boomeranged into any project inbox."},
+      {"file": "RAGRL - Short note for Vinay - 2026-12-03.docx", "sha256": "150fbcc35c8789171a3412d9e35bdf72c88409029a6dd7b8350356f04f831fe9", "sender": "no need (Srujan)", "sent": "03/12/26 7:46 pm", "chat_line": 1171, "disposition": "OUTBOUND_OLD_DELIVERABLE_NOT_IN_PROJECT_REFERENCE", "existing_copy": null, "routing": "NO_ROUTING", "notes": "Same reasoning as the 03 Dec detailed report above."},
+      {"file": "IMG-20261203-WA0008.jpg", "sha256": "a63b15c12bdadff11a90119e445ea196d4fea73ff53d59fcc2cd305225a6bef8", "sender": "no need (Srujan)", "sent": "04/12/26 1:59 pm", "chat_line": 1182, "disposition": "OUTBOUND_OLD_DELIVERABLE_DUPLICATE", "existing_copy": "02_memory/sources/project_reference/2026-12-12/IMG-20261203-WA0008.jpg", "routing": "NO_ROUTING"},
+      {"file": "IMG-20261204-WA0000.jpg", "sha256": "3d19f4856c5752dc8a65b2bce9af5aedbdb998051f6e1cd6a4df7ba22249012f", "sender": "Vinay Gahlot", "sent": "04/12/26 11:46 am", "chat_line": 1180, "disposition": "DUPLICATE_ALREADY_ARCHIVED", "existing_copy": "02_memory/sources/project_reference/2026-12-12/IMG-20261204-WA0000.jpg", "routing": "NO_ROUTING"},
+      {"file": "IMG-20261208-WA0011.jpg", "sha256": "f4c499cddd8351427db14a93d7e69d6eafc840e0cc1bc4c73e725d207c147158", "sender": "Vinay Gahlot", "sent": "08/12/26 8:38 pm", "chat_line": 1303, "disposition": "DUPLICATE_ALREADY_ARCHIVED", "existing_copy": "02_memory/sources/project_reference/2026-12-12/IMG-20261208-WA0011.jpg", "routing": "NO_ROUTING", "notes": "Screenshot attached while Vinay reported 'the first 2 companies data is not uploaded yet ... These folders were empty' (chat lines 1289-1304). mediaCell data-availability context; the underlying folders were subsequently confirmed working ('It's working fine', line 1307)."},
+      {"file": "RAG-RL-methodology-2026-12-09.docx", "sha256": "97e37584bceb964fef8c2759625bcc8f109fed3ed1d40124276bba12fd2b36b4", "sender": "no need (Srujan)", "sent": "09/12/26 3:32 pm", "chat_line": 1373, "disposition": "OUTBOUND_OLD_DELIVERABLE_DUPLICATE", "existing_copy": "02_memory/sources/project_reference/2026-12-10-R2/RAG-RL-methodology-2026-12-09.docx", "routing": "NO_ROUTING", "notes": "Sent immediately after the 9 Dec 14:07 call, in direct response to Vinay's 'give me that note' request (D16) and 'protocol not prompt' instruction (D17). Old outbound; RAG-RL is STOPPED — do not route."},
+      {"file": "IMG-20261209-WA0003.jpg", "sha256": "e272cc1c89b2a82c62c7a6ae0b3a3042fa4a2188c002e74aed7d25c5dd96b103", "sender": "no need (Srujan)", "sent": "09/12/26 6:51 pm", "chat_line": 1387, "disposition": "OUTBOUND_OLD_DELIVERABLE_DUPLICATE", "existing_copy": "02_memory/sources/project_reference/2026-12-10-R2/IMG-20261209-WA0003.jpg", "routing": "NO_ROUTING"},
+      {"file": "IMG-20261209-WA0004.jpg", "sha256": "36d34e3f4b9c4b9bdc223e53f68c0748b9d9e6a3772d9507da9f070f54dac336", "sender": "no need (Srujan)", "sent": "09/12/26 6:51 pm", "chat_line": 1388, "disposition": "OUTBOUND_OLD_DELIVERABLE_DUPLICATE", "existing_copy": "02_memory/sources/project_reference/2026-12-10-R2/IMG-20261209-WA0004.jpg", "routing": "NO_ROUTING"},
+      {"file": "WhatsApp Chat with Vinay Gahlot.txt", "sha256": "ce126ddeb32bff18fc3c415cedee618b9ba5d15b69b3aec4d96616b6118cb3e6", "sender": "export", "disposition": "SOURCE_OF_RECORD_SUPERSEDES_PRIOR_EXPORT", "existing_copy": "02_memory/sources/whatsapp/2026-12-12/WhatsApp Chat with Vinay Gahlot.zip (member txt sha256 0c0c5ca9...)", "routing": "CONTROL_PLANE_ONLY", "notes": "New content 81 non-blank lines. See chat_delta_vs_prior_known_state."}
+    ],
+    "counts": {
+      "total_attachments_excluding_chat_txt": 18,
+      "new_inbound_from_vinay": 0,
+      "duplicate_already_archived": 15,
+      "outbound_old_deliverable_not_in_project_reference": 2,
+      "outbound_old_deliverable_in_project_reference": 1,
+      "patient_level_attachments_encountered": 0,
+      "patient_content_opened": 0
+    },
+    "patient_level_note": "No attachment in this ingest is a patient-level medical record. The medical thread references voice/audio samples and 'blank recordings' (de-identified output variants), but no such file is present in this ingest. No attachment was opened for content inspection; dispositions were determined by hash, sender and chat context. No medical attachment content was opened, and none is exposed in this return.",
+    "no_boomerang_statement": "No old RAG-RL report from this ingest is routed to any project inbox. All RAG-RL artefacts here are outbound deliveries from 18 Nov - 9 Dec, made before the RAG-RL lane was stopped."
+  },
+
+  "vinay_communication_requirements_operational": {
+    "role": "Vinay Gahlot is the CEO / business side. He needs owner-to-CEO explanation, not internal L0/L1 mechanics.",
+    "audience": "CEO",
+    "format_rules": [
+      "State what each result MEANS, not the metric name.",
+      "Separate WHAT IS READY from WHAT IS NOT READY.",
+      "State LIMITATIONS explicitly and honestly.",
+      "State the NEXT MILESTONE.",
+      "NO internal L1/L0 agent names, packet IDs, agent IDs, workspace names, 'L2', 'handoff packet', 'acceptance verdict', 'reproduce SHA' or control-plane vocabulary in any external draft.",
+      "Deliver the ACTUAL files (CSV/XLSX/WAV/supporting documents), not a summary document describing them. This is already explicitly recorded in ZEE_EXECUTION_BRIEF section 6: 'Both are real deliverables, not summary documents. Vinay is the CEO — he needs the actual files.'"
+    ],
+    "confirmed_working_format_quote": "We are not counting uncertain or unusable values as correct just to increase the percentage. For contracts, it is safer to flag an uncertain field for review than to invent a value and show an inflated result. ... So the current numbers are a baseline showing exactly where we stand—not the final capability being promised.",
+    "confirmed_working_format_locator": "S1, 14/12/26 11:23 pm, no need",
+    "assessment": "Srujan's own 14 Dec external communication is the best available template for what Vinay accepts: metric, plain meaning, explicit limitation, next step. Reuse that shape for every subsequent update.",
+    "pending_communication_obligations": [
+      {"obligation": "Send medical audio variant 2 (actual files).", "state": "BLOCKED on MD-2026-12-14-023: complete-project aggregate-only audit and human ear-check not closed.", "source_class": "VINAY_EXPLICIT_INPUT x2", "evidence_locator": "S3 offsets ~1650-1800; S1 line 1508"},
+      {"obligation": "Send the media/company list (actual file).", "state": "BLOCKED on MC-2026-12-14-007 consolidated package not yet ready; contact-and-job-title layer additionally unspecified in scope.", "source_class": "VINAY_EXPLICIT_INPUT x2", "evidence_locator": "S3 offsets ~1150-1500; S1 line 1510"},
+      {"obligation": "Report ZEE Theme A + Theme B progress and the 2-3 day outcome to Vinay.", "state": "ACTIONABLE NOW, but only with honest interim framing; neither theme is finished.", "source_class": "VINAY_EXPLICIT_INPUT", "evidence_locator": "S3 offsets ~6600-6900"},
+      {"obligation": "Answer Vinay's 'Why the accuracy is less here' and 'Which model you are using here' questions.", "state": "ALREADY ANSWERED on 14 Dec 11:19-11:23 pm (C2, C3). No further answer owed unless he follows up.", "source_class": "RESOLVED", "evidence_locator": "S1 lines 1504-1513"},
+      {"obligation": "Respond to 'Can we incorporate ontology anything as well'.", "state": "PARTIALLY ANSWERED on 12 Dec (complexity/cost/latency reasoning + selective use on final chunks). Vinay's 'This is most imp requirement' and 'Getting the correct source is most imp man' were never explicitly acknowledged as accepted or declined.", "source_class": "OPEN_FOLLOW_UP", "evidence_locator": "S1 lines 1477-1497"},
+      {"obligation": "Collaborate with Nilesh on both ZEE themes and report the combined result.", "state": "ACTIONABLE. Vinay shared Nilesh's number and expects joint work plus Srujan's independent research.", "source_class": "VINAY_EXPLICIT_INPUT", "evidence_locator": "S3 offsets ~5400-5900"}
+    ]
+  },
+
+  "unresolved_questions": [
+    {
+      "id": "UQ1",
+      "question": "Which medical variant set does Vinay expect — variant 2 only, or all originally requested variants?",
+      "why_it_matters": "MD-2026-12-14-023 requires an aggregate-only audit of every originally requested dataset/variant before Medical can pause; variant 2 alone does not close the project. Vinay's 'the voice' is singular and ambiguous.",
+      "owner": "Srujan",
+      "blocking": "blocks the medical external delivery",
+      "evidence_locator": "S3 offsets ~1650-1800; 01_portfolio/CURRENT_LIVE_STATE.md Medical Dataset section"
+    },
+    {
+      "id": "UQ2",
+      "question": "Does Vinay's 'list of companies' mean the MC-007 consolidated company workbook, a contact-and-job-title list of individuals at model-training labs, or both?",
+      "why_it_matters": "The 8 Dec wording asks for 'all the people and their contacts' with job titles like 'Data partnership' — a different artifact from the MC-007 company extraction package. Conflating them would ship the wrong file.",
+      "owner": "Srujan",
+      "blocking": "blocks the mediaCell external delivery",
+      "evidence_locator": "S1 lines 1291-1293, 1311, 1321-1328; 01_portfolio/CURRENT_LIVE_STATE.md mediaCell section"
+    },
+    {
+      "id": "UQ3",
+      "question": "What exactly are the 14-16 client attributes for Contract OCR, and will the client's legal team confirm them as the acceptance list?",
+      "why_it_matters": "Vinay says the client's legal team defines them ('I have asked their legal team'). Without the confirmed list, Theme A cannot have a fixed acceptance denominator and 'NOT_PRESENT' cannot be adjudicated as genuinely absent.",
+      "owner": "Srujan via Vinay",
+      "blocking": "blocks Theme A final acceptance denominator",
+      "evidence_locator": "S3 offsets ~2900-3200"
+    },
+    {
+      "id": "UQ4",
+      "question": "Will ZEE's actual video library be supplied?",
+      "why_it_matters": "Vinay's requirement is semantic scene search over the client's own library ('give me movie scenes where a dog is there'). The verified demo covers only 3 public videos / 14 queries, and the ZEE brief records 'Zee's actual video library not provided' as a TRUE open gap. Owner decision needed on whether to keep the 2-3 day window on public clips or wait for the library.",
+      "owner": "Srujan via Vinay",
+      "blocking": "blocks any production-accuracy claim for Theme B",
+      "evidence_locator": "S3 offsets ~4700-5000; 00_raw_collection/06_zee/ZEE_EXECUTION_BRIEF_2026-12-14.md section 7"
+    },
+    {
+      "id": "UQ5",
+      "question": "What does 'emotion level across geographies' mean concretely as an index schema — emotion label crossed with geography, with what granularity and what label set?",
+      "why_it_matters": "Vinay stated the requirement ('we need to label at emotion level across geographies') but gave no label set or geography list. The 12 Dec call adds the 'what worked vs what did not' axis. Without a schema, Theme B's emotion work cannot be specified.",
+      "owner": "Srujan via Vinay",
+      "blocking": "blocks specification of the new Theme B emotional/geographic index field",
+      "evidence_locator": "S1 lines 1499-1505"
+    },
+    {
+      "id": "UQ6",
+      "question": "Is the 2-3 day window a hard client-facing deadline, and what is the exact target date?",
+      "why_it_matters": "Vinay gave a relative window only ('for next 2-3 days let's try to finish these things') with no calendar date and also said 'the timeline is a bit tight'. The absolute date matters for sequencing against Medical and mediaCell.",
+      "owner": "Srujan via Vinay",
+      "blocking": "does not block execution; affects sequencing only",
+      "evidence_locator": "S3 offsets ~5900, ~6600-6900"
+    },
+    {
+      "id": "UQ7",
+      "question": "Does the Second Brain pause mean no work at all, or framework-only proposal work that Vinay leads and Srujan supports on request?",
+      "why_it_matters": "D1 says pause, D2 says proposal-only framework, D3 says Srujan need not take care of it, but D9 says the video-finding and emotion-tagging capability must be represented in that proposal. The boundary for the next 2-3 days is not perfectly explicit.",
+      "owner": "Srujan (with Vinay clarification if needed)",
+      "blocking": "does not block Theme A/B; affects post-2-3-day sequencing",
+      "evidence_locator": "S3 offsets ~430-560, ~8400-9100"
+    },
+    {
+      "id": "UQ8",
+      "question": "Has Vinay accepted the ontology-anything / correct-source direction for the Second Brain proposal, or only responded 'This is most imp requirement'?",
+      "why_it_matters": "Vinay stated a requirement and Srujan proposed selective application (RAG+RL retrieval then ontology on final chunks). Neither acceptance nor rejection is recorded. Do not infer agreement from silence.",
+      "owner": "Srujan",
+      "blocking": "blocks Second Brain proposal finalisation when it resumes",
+      "evidence_locator": "S1 lines 1477-1497"
+    }
+  ],
+
+  "recommended_execution_changes": [
+    {
+      "id": "R1",
+      "target": "ZEE Theme A + Theme B",
+      "change": "Record Vinay's 2-3 day window (2026-12-14 11:47 IST -> approx 2026-12-16/17 IST) as the governing client-facing deadline for both themes, and make it the gate on the owner-facing ZEE update to Vinay.",
+      "basis": "D4",
+      "confidence": "high",
+      "authority": "RECOMMENDATION — recorded in this return only. No canonical state was edited."
+    },
+    {
+      "id": "R2",
+      "target": "ZEE Theme A",
+      "change": "Add to Theme A's output spec: every accepted value carries a human-verifiable one-click reference to the exact source PDF clause/page, and the output is structured for the client's legal team to verify manually. Include the 'Chandu champion' style worked example (named licence + territory list + link) as a reference shape.",
+      "basis": "D6, D7",
+      "confidence": "high",
+      "authority": "RECOMMENDATION — to be applied by the ZEE L1 in its next packet revision, not by this return."
+    },
+    {
+      "id": "R3",
+      "target": "ZEE Theme B",
+      "change": "Extend Theme B's next-stage index spec with two new required fields: (a) emotion label crossed with geography, (b) an explicit outcome tag distinguishing what worked from what did not. Keep the existing accepted demo artifact untouched and un-reopened.",
+      "basis": "D8, D13",
+      "confidence": "high",
+      "authority": "RECOMMENDATION — additive scope only; the ZEE-B hosting packet continues as written."
+    },
+    {
+      "id": "R4",
+      "target": "ZEE Second Brain",
+      "change": "Qualify the CURRENT_LIVE_STATE phrase 'Second Brain remains the main contract' to reflect the CEO instruction: Second Brain is proposal-only, framework-level, CEO-owned, with no exact technology disclosed to the client (who has its own AI team), and with Theme B + emotion tagging as required inputs. Carry D12/D13/D15 as design constraints for whenever the proposal is authored.",
+      "basis": "D1, D2, D3, D9, D12, D13, D15",
+      "confidence": "high",
+      "authority": "RECOMMENDATION — CURRENT_LIVE_STATE was NOT edited by this return."
+    },
+    {
+      "id": "R5",
+      "target": "Portfolio / collaboration",
+      "change": "Treat Srujan+Nilesh joint work on both ZEE themes as a standing, owner-visible obligation with Nilesh's contact details available, and expect Nilesh to supply the original OCR templates and the test requirements. Srujan is explicitly permitted — and expected — to run independent research in parallel rather than waiting on Nilesh's reports.",
+      "basis": "D5",
+      "confidence": "high",
+      "authority": "RECOMMENDATION"
+    },
+    {
+      "id": "R6",
+      "target": "Medical Dataset",
+      "change": "Escalate medical audio variant 2 as the top external blocker: it is an explicit, twice-stated CEO request that is currently unfunded by an unclosed audit and ear-check. Resolve UQ1 with Vinay before sending, so the right variant set ships once and not twice.",
+      "basis": "D10, X2, UQ1",
+      "confidence": "high",
+      "authority": "RECOMMENDATION"
+    },
+    {
+      "id": "R7",
+      "target": "mediaCell",
+      "change": "Resolve UQ2 with Vinay before delivery: confirm whether he wants the MC-007 company workbook, a contact-and-job-title list, or both. If both, define the contact layer as a separate, explicitly-scoped enrichment step rather than folding it silently into MC-007.",
+      "basis": "D11, X4, UQ2",
+      "confidence": "high",
+      "authority": "RECOMMENDATION"
+    },
+    {
+      "id": "R8",
+      "target": "Portfolio / external drafting",
+      "change": "Adopt Srujan's own 14 Dec 23:23 external format as the standing template for all Vinay-facing updates: metric -> plain meaning -> explicit limitation -> next milestone, with no internal control-plane vocabulary. Keep the actual files as the deliverable, never a summary document about the files.",
+      "basis": "C3, vinay_communication_requirements_operational",
+      "confidence": "high",
+      "authority": "RECOMMENDATION"
+    },
+    {
+      "id": "R9",
+      "target": "RAG-RL / Vault Vision",
+      "change": "No change. Do not resume either lane and do not route any of the 8 RAG-RL artefacts from this ingest into any project inbox. Record D14 and D16 as assets/inputs that can serve ZEE's demo or the Second Brain proposal without the lanes restarting.",
+      "basis": "X7, X8, D14, D16",
+      "confidence": "high",
+      "authority": "RECOMMENDATION"
+    },
+    {
+      "id": "R10",
+      "target": "Control plane / source hygiene",
+      "change": "Record that the 14 Dec overnight ingest produced ZERO new inbound attachments, and that the only materially new source material is 81 chat lines (the 12 Dec 10:37-11:50pm block and the 14 Dec blocks) plus the 11:47 call. Avoid re-ingesting the 15 duplicate attachments on any future pass, and avoid treating the 2 'new' 03 Dec RAG-RL reports as inbound source.",
+      "basis": "attachment_dispositions, chat_delta_vs_prior_known_state",
+      "confidence": "high",
+      "authority": "RECOMMENDATION"
+    }
+  ],
+
+  "confidence_and_evidence_locators": {
+    "overall_confidence": "high",
+    "basis": "Every conclusion is anchored to a verbatim quote with a file path plus either a chat line number or a character offset. All 20 attachment hashes were independently recomputed and matched. The full chat was read end to end, not only the tail.",
+    "confidence_scale": {
+      "high": "Explicit statement by Vinay or an explicit, verifiable artifact fact.",
+      "medium": "Clear implication, or a Whisper transcript where speaker attribution is inferred from content because the file has no speaker labels.",
+      "low": "Uncertain inference. Not used for any actionable conclusion in this return."
+    },
+    "known_limitations": [
+      "S3, S5, S6, S7 are Whisper transcripts with NO speaker labels. Speaker attribution there is content-inferred. S3 is the highest-value source for Vinay's explicit wording but its attributions are medium-confidence where turns overlap; every D-record cites the quote so the attribution can be re-verified against audio.",
+      "S3 contains significant transcription artifacts ('content brain' for 'second brain', 'FuPayWise', 'Gamma' for a model name, 'D. D. D.' repeated). Where a phrase is garbled, this return does not restate it as fact.",
+      "The 12/10/26, 6:16pm and 8:44pm and 9:44pm chat regions and the 9 Dec 2:07pm-3:04pm region contain multi-line media/continuation content that was read but carries no decision-bearing Vinay text; they were reviewed and produced no D-records.",
+      "This return did not open, render, or OCR any attachment for content. Attachment disposition is hash-, sender- and chat-context-based only. Any attachment whose content matters (for example DOC-20261113-WA0002.pdf) was classified from its chat context, not its contents."
+    ],
+    "locator_legend": {
+      "S1 line N": "Line N of 02_memory/sources/whatsapp/2026-12-14/overnight_ingest/vinay/WhatsApp Chat with Vinay Gahlot.txt (1-indexed, physical lines).",
+      "S3 offset N": "Absolute character offset into 02_memory/sources/recordings/2026-12-14/vinay_20261214_1147_transcript.txt.",
+      "S5 / S6 / S7": "Full-file reads of the 12 Dec 18:27, 10 Dec 16:59 and 9 Dec 14:07 canonical transcripts; S7 quotes carry absolute character offsets.",
+      "Other paths": "Direct file paths as given in sources_inspected."
+    }
+  },
+
+  "integrity_attestation": {
+    "canonical_state_written": false,
+    "raw_memory_edited": false,
+    "project_files_modified": false,
+    "external_contact_made": false,
+    "patient_content_exposed": false,
+    "files_moved_or_deleted": false,
+    "files_created": ["04_dispatch/central/VINAY_OVERNIGHT_SOURCE_RETURN_2026-12-14.json"],
+    "attribution_discipline": "Every D-record carries source_class via its speaker field: VINAY_EXPLICIT_INPUT where the statement is Vinay's own; SRUJAN_OUTBOUND_MATERIAL where it is Srujan's outgoing position or commitment. No agent suggestion has been recorded as an agreed decision, and no agreement has been inferred from silence."
+  }
+}

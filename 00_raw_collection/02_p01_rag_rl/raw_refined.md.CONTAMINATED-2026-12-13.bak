@@ -1,0 +1,200 @@
+# P01 RAG-RL — Raw Refined
+**Project:** P01 RAG-RL  
+**Status:** EXECUTING — Genuine owner pin active  
+**Owner Pin:** `2026-12-13_owner_pin_ragrl_execute_001.json` (Srujan typed "Execute now")  
+**L0 Lead:** e3a929f1-643a-4f34-abad-6dd6a3825c8f (fresh, replaces archived 5951029d)  
+**Status:** EXECUTING — Continuous lifetime execution  
+
+---
+
+## Executive Summary
+
+**P01 RAG-RL** is the ONLY other executing project besides P05. It has a GENUINE owner pin (Srujan typed "Execute now" in the RAG-RL L1 session). The pin is recorded in `02_memory/events/2026-12-13_owner_pin_ragrl_execute_001.json`.
+
+### Current State
+- **Status:** EXECUTING — Continuous lifetime execution
+- **Owner Pin:** GENUINE — `2026-12-13_owner_pin_ragrl_execute_001.json` (Srujan typed "Execute now")
+- **Execution:** Continuous lifetime execution with bounded cycles
+- **L0 Lead:** e3a929f1-643a-4f34-abad-6dd6a3825c8f (fresh, replaces archived 5951029d)
+
+---
+
+## Core Execution: RR-033 Refresh Cycle
+
+### Adopted as Standing Mechanism
+- **Command:** `scripts/rr033_idle_restart.py` (full-path, per cycle)
+- **Cycle:** Two consecutive full-path runs VERIFIED 42/42
+- **Entries:** 905 (402 owner / 427 agent / 76 summary)
+- **STATUS:** Row appended (666 lines, hash e65ac705…)
+- **Drift Check:** Run B re-verified 42/42 ×2 (raw 27ee631c…, same 905 entries — byte churn only from live paseo recorder)
+
+### Baseline Preservation
+- Pre-refresh Dec-11 generation preserved + hashed at `research_notes/session_reconstruction/baseline_before_2026-12-13_refresh/`
+- Raw: `9f9f8e5b…`, Refined: `4bb4a976…`, Evidence: `ce62ec62…`
+
+### Fresh L0 Dispatched
+- **Agent:** `e3a929f1-643a-4f34-abad-6dd6a3825c8f`
+- **Route:** `opencode/pplx-orch-a/perplexity/deepseek-v4.1-flash`
+- **Workspace:** `/RAGRL`
+- **Replaces:** Archived `5951029d` (2026-12-11)
+
+### Continuous Cycles (Bounded, Not 999999)
+| Schedule | Cadence | Runs/Window | Purpose |
+|---|---|---|---|
+| `2a729f48` | Hourly | 48 runs / 48h | Light ingest + source delta check |
+| `95bfb6b6` | 6-hour | 8 runs / 48h | Full report to L2 (integrity, gates, owner inputs, source changes) |
+
+---
+
+## Sealed State (Immutable)
+
+| Artifact | Hash | Status |
+|---|---|---|
+| RR-031 | `20213df7…` | FROZEN — byte-identical |
+| RR-032 | `0c4b2e6e…` | FROZEN — byte-identical |
+| RR-033 | `08a6df0b…` | FROZEN — byte-identical |
+| Engine | 9/9 | FROZEN |
+| Keys | 12/12 | FROZEN |
+| Pools | 54/54 | FROZEN |
+| Freeze Manifests | 8/8 | FROZEN |
+
+**Rule:** Sealed returns stay byte-frozen; idle-restart may verify, never rewrite.
+
+---
+
+## Exceptions Closed at Root
+
+| Exception | Root Cause | Resolution |
+|---|---|---|
+| Two `--check-only` FAILs | Live source drift (paseo recorder + owner-side Claude jsonl append continuously) | Same-run rebuild+verify = stable green |
+| L0 stale status read | Turn-interleave with in-flight batch | Re-measured clean twice (666 lines, e65ac705) |
+
+**Nothing sealed moved:** RR-031 `20213df7…` OK, RR-032 `0c4b2e6e…` OK, RR-033 `08a6df0b…` frozen.
+
+---
+
+## Poll-Gated Items (Owner Only — Never Agent)
+
+| Gate | Description | Status |
+|---|---|---|
+| **G1** | Bank's actual workflow | Awaiting owner input |
+| **G2** | One untouched company + fixed, manifested document set | Awaiting owner input |
+| **G3** | Named independent reviewer (not the builder) | Awaiting owner input |
+| **Production 22/260** | Move to adopted | Owner explicit decision |
+| **Sidecar 42/260** | Move to adopted | Owner explicit decision |
+| **Owner Review Queue** | 46-item triage | Owner decision |
+
+**Rule:** Poll-gated items require verified owner-provenance inputs. Moment verified owner input arrives → per-order execution begins. No new trials/packages/demos while gates open.
+
+---
+
+## Automation & Monitoring (Active)
+
+### Hourly Ingest (`2a729f48`)
+- Light source delta check (48 runs / 48h)
+- No execution — just ingestion and delta detection
+- Bounded: 48 runs / 48h (renewable)
+
+### 6-Hour Reports (`95bfb6b6`)
+- Every 6 hours to L2: integrity, gates status, owner inputs received, source changes, owner decisions needed
+- 8 runs / 48h (bounded, renewable)
+
+### L0 Cycle (Bounded)
+- Full-path `scripts/rr033_idle_restart.py` per cycle
+- `--check-only` light pass + full `--append-status` pass
+- 48h renewable, not 999999
+
+---
+
+## Hard Gates (Enforced)
+
+| Gate | Enforcement |
+|---|---|
+| No agent send, freeze, retirement | Owner approval required |
+| Sealed RR-031/032/033 | Byte-frozen; verify only, never rewrite |
+| Production 22/260 | Stays 22/260 until owner adoption decision |
+| Sidecar 42/260 | Stays unadopted until owner decision |
+| RR-032 three owner gates | Reported-only, never worked around |
+| No agent send, freeze, retirement | Owner approval required |
+
+---
+
+## Poll-Gated Execution Rule
+
+**When verified owner-provenance input arrives → that item executes immediately per standing orders.**
+
+No new trials, packages, or demos while gates are open.
+
+---
+
+## L0 Coordination
+
+- **L0 Lead:** `e3a929f1-643a-4f34-abad-6dd6a3825c8f` (fresh)
+- **Route:** `opencode/pplx-orch-a/perplexity/deepseek-v4.1-flash`
+- **Workspace:** `/RAGRL`
+- **Replaces:** Archived `5951029d` (2026-12-11)
+- **Mode:** Bounded cycles only, no unbounded loops
+
+---
+
+## Reporting Cadence
+
+| Report | Frequency | Content |
+|---|---|---|
+| Hourly silence | Every hour | Green (no report = green) |
+| 6-hour report | Every 6 hours | Integrity, gates status, owner inputs, source changes, owner decisions needed |
+| Exception report | On exception | Persistent verifier failure, new owner inputs, drift detection |
+
+---
+
+## Owner Pin (GENUINE)
+
+**Event:** `2026-12-13_owner_pin_ragrl_execute_001.json`
+- **Owner typed:** "Execute now (Recommended)"
+- **Recorded by:** VS-P01-L1-BOSS RAG-RL (60f50c5a)
+- **Scope:** RAG-RL lane only
+- **Supersedes:** 13 Dec corrected L2 directive, 12/13 Dec 'Stay paused' prompts
+
+---
+
+## Automation Rules (Self-Evolving)
+
+### Raw.md Update Rule
+- **Every hour:** Append new raw inputs from L2, L1, WhatsApp, calls, Drive
+- **When about to close:** Full raw.md sync + raw_refined.md update
+
+### Raw Refined Update Rule
+- **Every cycle:** Distill raw → refined (executive summary, status, gates, blockers)
+- **On exception:** Immediate refined update with exception details
+
+### Self-Evolution Triggers
+| Trigger | Action |
+|---|---|
+| New exception type | Add to exception taxonomy, create handling rule |
+| New gate type | Add to gate taxonomy, create polling rule |
+| New owner concern | Add to concern registry, create monitoring rule |
+| New automation failure | Add to failure taxonomy, create prevention rule |
+
+---
+
+## Current Execution State
+
+| Component | Status |
+|---|---|
+| RR-033 Refresh | ✅ Adopted (42/42 VERIFIED ×2) |
+| Baseline Preservation | ✅ Complete |
+| Fresh L0 | ✅ Dispatched (e3a929f1) |
+| Hourly Ingest | ✅ Live (2a729f48) |
+| 6h Reports | ✅ Live (95bfb6b6) |
+| Sealed State | ✅ Immutable |
+| Poll Gates | ✅ Active (awaiting owner) |
+| Automation | ✅ Live |
+
+---
+
+## Next Actions (Automated)
+
+1. **Hourly:** Ingest source deltas, check for owner inputs on poll gates
+2. **6-hourly:** Report integrity, gates, owner inputs, source changes to L2
+3. **On owner input:** Execute poll-gated item immediately
+4. **On exception:** Report to L2, evolve automation rule

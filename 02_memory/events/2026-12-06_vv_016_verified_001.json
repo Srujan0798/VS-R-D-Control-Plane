@@ -1,0 +1,27 @@
+{
+  "event_id": "2026-12-06_vv_016_verified_001",
+  "ts": "2026-12-06T22:16:00+05:30",
+  "type": "L1_RETURN_VERIFICATION",
+  "project": "vault_vision",
+  "packet_id": "VV-2026-12-06-016",
+  "executing_agent_id": "e74a627f-8af1-4646-80f2-6911bba3faab",
+  "agent_lifecycle_at_verification": "idle/closed (finished)",
+  "return_path": "05_returns/vault_vision/VV-2026-12-06-016_return.md (lead-written directly to CP; South-workspace copy absent — CP file is authoritative, sha verified)",
+  "return_sha256": "9787674aa93d8f65bb747d02bc0d498de3f5990bc08e56356b3a494c8975ad74",
+  "verdict": "PASS, no defects. Extended tiers measured with identical methods; diminishing returns quantified honestly.",
+  "claims_confirmed": [
+    {"claim": "Return sha 9787674a... at CP path; WT header Status: CLOSED; ledger sha c74f50aa... matches agent report", "evidence": "shasum reproduces return/WT/ledger; WT head Status: CLOSED (header, this time)", "confidence": "high"},
+    {"claim": "Round-trip k=5000/10000 all defensible, zero failures, all tokenizers", "evidence": "top5000_roundtrip.csv 15,000 rows all defensible=true; top10000_roundtrip.csv 30,000 rows all defensible=true (L1 counted rows + defensible flags directly). Agent summary's '30,000 checks' counts distinct candidate×tokenizer pairs at the max tier; SUMMARY table per-tier counts unambiguous — clarification noted, not a defect.", "confidence": "high"},
+    {"claim": "Full ranking reproduced; first 2,000 entries identical to immutable TOKENS_TO_ADD_CORPUS_V1.json per tokenizer (JSON values)", "evidence": "L1 compared token sequences: Paddle/LightOn/Qwen top2000 identical True/True/True; full lengths 20148/20228/20228 match VV-010 recorded counts", "confidence": "high"},
+    {"claim": "Savings arithmetic and curve: Paddle 18.83%/19.80%, LightOn=Qwen 40.45%/41.74% at k=5000/10000; marginals flatten (Paddle +2.96pts then +0.96pts; LightOn/Qwen +5.00pts then +1.28pts)", "evidence": "SUMMARY tables + savings_report.json baselines (Paddle 7,816,835; LightOn/Qwen 12,722,077) — deltas/percents recomputed by L1 spot arithmetic (e.g. 12,722,077-7,412,230=5,309,847=41.737%); LightOn=Qwen identity independently proven in VV-013 verification and re-measured independently here", "confidence": "high"},
+    {"claim": "Sample identity held: ordered digest 8d5479fc... reproduced (field present in savings_report.json; sampler imported from VV-005 script per VV-013 method)", "evidence": "digest string present in extension savings_report.json; candidate file sha 8cea6d0b... and hard_negatives 03c90b7d... unchanged on disk (L1 shasum)", "confidence": "high"}
+  ],
+  "defects_found_in_the_return": [],
+  "substantive_finding": "The curve flattens hard: moving k=5000->10000 (5,000 more tokens/tokenizer) buys only +0.96pts (Paddle) / +1.28pts (LightOn/Qwen) of sample token reduction, vs +2.92/+6.35pts for k=1000->2000. Measured defensible candidacy extends to k=10000 with zero round-trip failures, but marginal value per added token collapses — any future vocabulary-size decision should weigh k=5000 as the knee on this evidence. Savings remain added-token simulation on the sample, not retrained-vocab measurements; pilot bases unmeasured (owner decision).",
+  "risks_carried_forward": [
+    "Extrapolation beyond k=10000 measured tiers is not supported (full lists ~20k; flattening trend suggests limited headroom, unmeasured).",
+    "R-LEAK 78.9% + M2 aggregate-only disclosures retained in SUMMARY; no OCR-quality inference drawn."
+  ],
+  "next_dispatch": "VV-2026-12-06-017 (VV-L04 decision-row draft + ruling reconfirmation evidence, WT first) — keep-working directive",
+  "confidence": "high"
+}

@@ -1,0 +1,28 @@
+{
+  "event_id": "2026-12-06_rr_018_verified_001",
+  "ts": "2026-12-07T09:05:00+05:30",
+  "type": "L1_RETURN_VERIFICATION",
+  "project": "rag_rl",
+  "packet_id": "RR-2026-12-06-018",
+  "executing_agent_id": "03663c82-870b-4f32-a8d1-9b3a9be79cdf",
+  "agent_lifecycle_at_verification": "idle/closed (finished)",
+  "return_path": "05_returns/rag_rl/RR-2026-12-06-018_return.md",
+  "return_sha256": "6cfceda9edde57bb14c8c1e529281e0d798790dc3757c0ba9789a77e4b5b2619",
+  "verdict": "PASS, no defects. Draft key scores +7 correct at zero wrong with control exact and zero leakage to other rooms.",
+  "claims_confirmed": [
+    {"claim": "Return/CP sha 6cfceda9... identical (cmp clean); prereg f17923a4... mtime 09:00:56 precedes simulate.json/out 09:01:44", "evidence": "L1 shasum + cmp + stat ordering", "confidence": "high"},
+    {"claim": "Freezes 9/12/54 OK; EXPERIMENTS diff 29/0 (RR-L27 row); draft key input sha verified 46f207c1... (RR-017 L1-verified value) used from copied key dir only", "evidence": "freeze greps + git numstat + simulate.json inputs block (draft_key_sha256/canonical_before/canonical_after fields present)", "confidence": "high"},
+    {"claim": "Control exact: baseline_totals 41/136/0 over 19 rooms; RELIANCE-as-is bound 2 correct 0 wrong 0, bound_periods [2025,2024], 8 UNKNOWN-key reads at stored values/pages (incl. cash 106502.0 on fb1d955d020a::p16 row 'cash'), 4 missing 2023 bindings — halt not triggered", "evidence": "L1 read simulate.json: control_totals {41,136,0}; reliance_control_check fields match agent summary verbatim incl. unknown_reads records", "confidence": "high"},
+    {"claim": "Draft arm: totals 41/143/0 (+7 correct, bound unchanged, 0 lost, 0 wrong); per-fact matches at exact 2dp for 2025 assets/equity/borrowings + 2024 all four; 2025 cash unbound UNKNOWN-pending (engine reads 106502.0, draft null — never correct); 2023x4 unbound no_binding; other-18-rooms identical arm-for-arm (blast_radius_other18_identical true, leakage rooms [])", "evidence": "simulate.json draft_totals + blast_radius fields read by L1; return per-fact table consistent; engine reads identical across arms flag true in artefact"},
+    {"claim": "Canonical RELIANCE key 147aacff... and draft inputs unchanged; no canonical edit/adoption (copied key dir only); freezes byte-identical logs claim consistent with re-run greps", "evidence": "L1 shasum canonical key + draft file"}
+  ],
+  "defects_found_in_the_return": [],
+  "substantive_finding": "Adoption evidence for the RELIANCE draft key is now complete and clean: with the draft substituted (simulation only), RELIANCE gains +7 correct (2025 assets/equity/borrowings + 2024 all four at exact 2dp) at zero wrong and zero lost, bound unchanged at room level (2023 stays unbound no_binding — comparative-column readings do not bind under frozen rules), and 2025 cash correctly stays unbound (engine's 106502.0 read on fb1d::p16 vs draft null = not correct, never counted). Other 18 rooms byte-identical scores — no harness leakage. Remaining adoption gates are owner decisions: canonical key replacement + RELIANCE inclusion in keys-freeze manifest + 2025 cash resolution (RR-019 page-image verification).",
+  "risks_carried_forward": [
+    "Draft-key correctness inherits RR-016 trace fidelity; component values were not re-verified against PDFs in RR-017/018 (stored-cell traces only).",
+    "2023 comparative readings (assets 1607431 etc.) exist in draft but do not bind under frozen rules — adoption alone will not move 2023 bound count without a separate mechanism decision.",
+    "Route mortality continues (deepseek free limit, seaglass timeouts, codex quota) — rotation pool probed OK this morning: subq/tinsel/deepseek/seaglass."
+  ],
+  "next_dispatch": "RR-2026-12-06-019 (RELIANCE 2025 cash page-image verification fb1d955d020a::p16, read-only render+extract) — keep-working directive, fresh deepseek lead",
+  "confidence": "high"
+}

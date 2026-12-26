@@ -1,0 +1,31 @@
+{
+  "event": "L2_THEME_B_RECOVERY_BOUNDED_ACCEPTANCE",
+  "accepted_at": "2026-12-18T21:43:28.872374+05:30",
+  "candidate": "/Users/srujansai/Desktop/ZEE/outputs/l2_1423/theme_b_recovery/L1_RETURN.json",
+  "acceptance_state": "RECOVERY_EVIDENCE_VERIFIED__BOUNDED_ACCEPTANCE",
+  "independent_reproduction": {
+    "manifest_declared": 53,
+    "manifest_listed": 53,
+    "manifest_checked": 53,
+    "errors": [],
+    "return_manifest_bytes_match": true,
+    "return_manifest_sha256_match": true,
+    "n5_verdict": "QA_REVIEW_COMPLETE__BOUNDED_BLOCKERS_CONFIRMED",
+    "return_sha256": "fa92118d4ad6d50f80ef018182cd352de337801678a4fa4a9bc8592921d9e8d9"
+  },
+  "blockers": [
+    "remote unreachable",
+    "no independent dev labels",
+    "rev3 manifests absent",
+    "no local index",
+    "F3 weight conflict"
+  ],
+  "not_accepted": [
+    "Theme B completion",
+    "dev or holdout score",
+    "remote service/index proof",
+    "live retrieval demo",
+    "production/commercial readiness"
+  ],
+  "next_packet": "04_dispatch/outbox/L2-THEME-B-FOLLOWUP-2026-12-18-2140.md"
+}

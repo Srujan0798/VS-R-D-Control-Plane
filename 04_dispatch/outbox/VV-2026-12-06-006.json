@@ -1,0 +1,65 @@
+{
+  "packet_id": "VV-2026-12-06-006",
+  "supersedes": null,
+  "source_event_id": "2026-12-06_vv_005_verified_001",
+  "created_at": "2026-12-06T17:00:00+05:30",
+  "target_project": "vault_vision",
+  "target_agent_id": "4bb5d4f4-3f86-4d6d-adf1-69e50bbc6329",
+  "classification": "L1_RECOMMENDED_COVERAGE_ANALYSIS",
+  "priority": "MEDIUM",
+  "summary": "VV-2026-12-06-005 closed the WT block PASS and L1 has verified it. The VV-L21 confusion work produced 15,268 unique observed confusion types but only 68 matra/conjunct substitution candidates in a preparation-only config, and nothing anywhere states what fraction of the actual edit mass those 68 cover. Until that is measured, the candidate set cannot be prioritised or sized for the pilot. This packet measures the coverage. It is L1-recommended, not owner-requested: it needs no owner decision, no GPU, no render and no download.",
+  "source_evidence": {
+    "source_return": "05_returns/vault_vision/VV-2026-12-06-005_return.md",
+    "l1_verification_event": "02_memory/events/2026-12-06_vv_005_verified_001.json",
+    "confusion_extraction": "South/harness/hack7/analysis/VV-L21/confusion_matrix.py with confusion_matrix_report.json and top_confusions.csv: 4 row-level engines over 5,344 aligned rows, 15,268 unique observed confusion types. Edit totals (sub/del/ins): PARSeq-BN 10,776/1,536/3,223; Tesseract 8,185/11,754/1,668; PARSeq-ext 952/71/42; Bodhan 3,290/178/848.",
+    "candidate_set": "South/harness/hack7/pilot/hard_negatives_v1.json: schema_version 1, 68 candidates, generation block present, R-LEAK disclosure present. Status is preparation-only; generation and render are disabled.",
+    "backlog_row": "South/harness/hack7/BACKLOG.md VV-L21: 68 observed matra/conjunct substitution candidates in preparation-only config; generation/render disabled; no synthesis, transcription, training or inference ran. R-LEAK remains 78.9%.",
+    "why_this_is_the_open_gap": "The 68 candidates are drawn from 15,268 observed confusion types with no recorded coverage figure, so there is no basis to say whether 68 is nearly enough or nearly nothing, and no basis to rank what to add next.",
+    "l1_verification_of_the_prior_block": "All 16 sha256 values in the VV-005 return reproduced exactly (10 deliverables, 6 read-only inputs). Zero files modified outside harness/ since the packet started. CV.PILOT absent. OCR_PAUSED unchanged."
+  },
+  "instructions": [
+    "Skill block first, then read this packet, 05_returns/vault_vision/VV-2026-12-06-005_return.md and harness/hack7/BACKLOG.md row VV-L21.",
+    "Create one ACTIVE task file harness/hack7/tasks/WT-VV-L21-COVERAGE-20261206.md before running any analysis or writing any code.",
+    "Task 1 — Coverage of the 68-candidate set against the observed edit mass (CPU-only, read-only on the stored predictions). Using the stored confusion report and top_confusions.csv as the denominator and harness/hack7/pilot/hard_negatives_v1.json as the numerator, compute for each of the four row-level engines what fraction of that engine's substitution edits, and separately of its deletion and insertion edits, fall inside the 68 candidate classes. Report the fraction by edit count and, if the stored data carries it, by distinct confusion type. State the matching rule you used explicitly, because a loose match will inflate coverage: say whether a candidate covers an observed confusion only on an exact class match or also on a family match.",
+    "Task 2 — Ranked gap list. From the uncovered residual, produce a ranked list of the confusion classes that carry the most uncovered edit mass, so the next candidate additions can be sized. Report the cumulative coverage curve: how many classes are needed to cover 50, 80, 90 and 95 percent of the substitution edit mass, for each engine. This is a description of the stored data, not a claim about what a model would learn.",
+    "Task 3 — Retain every disclosure. R-LEAK stays 78.9% (4,218 of 5,344) and this analysis inherits it: it is non-independent error evidence, not validation, and it does not freeze VV-L22(c). M2 Picker stays summary-only (n=5,344, exact 4,067, WRR 0.761) and must stay excluded from row-wise counts. No silent normalisation and no spell rewrite.",
+    "Task 4 — Sync and return. Update harness/hack7/BACKLOG.md, append the exact reproducing commands and PASS/FAIL lines to harness/STATUS.log, close the WT block, and write /Users/srujansai/Desktop/VS R&D CP/05_returns/vault_vision/VV-2026-12-06-006_return.md with sha256 values for every artefact created or touched and the input hashes."
+  ],
+  "acceptance_criteria": [
+    "An ACTIVE WT-VV-L21-COVERAGE-20261206.md exists and was created before code or analysis, and is closed on completion.",
+    "Coverage of the 68-candidate set is reported per engine for substitution, deletion and insertion edits separately, with the matching rule stated explicitly.",
+    "A cumulative coverage curve is reported for each engine at 50, 80, 90 and 95 percent of substitution edit mass, with the class counts.",
+    "R-LEAK 78.9% is disclosed in the report and in the return; no independent-validation claim is made and VV-L22(c) is not frozen.",
+    "M2 Picker remains excluded from row-wise counts.",
+    "Unit tests for the new analysis pass under unittest discovery, and the exact commands are recorded in harness/STATUS.log.",
+    "Write scope strictly limited to harness/hack7/**, harness/STATUS.log and the CP return. Zero edits to product/, docs/canon/, data/, level2/out/ or level2/reports/. No CV.PILOT sign-off, no OCR_PAUSED change, no GPU/MPS, no training, no weights loaded, no download, no Sarvam call, no Vinay contact."
+  ],
+  "deadline": null,
+  "dependencies": [
+    "harness/hack7/analysis/VV-L21/confusion_matrix_report.json and top_confusions.csv as VV-2026-12-06-004 left them",
+    "harness/hack7/pilot/hard_negatives_v1.json (68 candidates, preparation-only)",
+    "The stored 5,344-row prediction JSONs in docs/campaign/gold/ (read-only)",
+    "Codex service_tier=default and plan_mode=false"
+  ],
+  "excluded_scope": [
+    "No model weight loading, no torch, no GPU/MPS, no training, no inference, no synthetic image rendering, no HF or web download, no Sarvam API call.",
+    "No candidate generation, no hard-negative synthesis and no render: the 68-candidate config stays preparation-only and this packet only measures coverage of what is already stored.",
+    "No tokenizer vocabulary change and no edit to TOKENS_TO_ADD_CORPUS_V1.json or CORPUS_TOKENIZER_22LANG_2026-12-06.md.",
+    "No VV-L22(c) exam freeze, no CV.PILOT approval, no OCR_PAUSED change, no edit to product/, docs/canon/, data/, level2/out/ or level2/reports/, no git push, no deletion, no Vinay contact."
+  ],
+  "confidence": "medium",
+  "confidence_note": "The task itself is unambiguous and fully within CPU/local scope, but it is L1-recommended rather than owner-requested: no source names a coverage analysis as the next step. It is offered as a recommended technical priority under L1's authority to draft priorities, and Srujan may decline it without affecting any other lane.",
+  "approval_required": false,
+  "delivery_status": "completed",
+  "acknowledged": true,
+  "delivery_endpoint": "codex/gpt-6-luna",
+  "delivered_at": "2026-12-06T17:05:00+05:30",
+  "workspace_local_copy": true,
+  "return_path": "05_returns/vault_vision/VV-2026-12-06-006_return.md",
+  "return_sha256": "17789af30e27210300c3549e519a1224f646d89ddd048ede9b026edc249bce38",
+  "verification_event_id": "2026-12-06_vv_006_verified_001",
+  "l1_verified": true,
+  "l1_verified_at": "2026-12-06T17:15:00+05:30",
+  "l1_verification_note": "PASS as a bounded measurement. Return is honest and correctly caveated as lower bounds. But the numerator source is truncated (218 retained substitution classes against 15,268 unique confusion types) while denominators are complete, so ceilings are 24.52/7.33/20.59/23.92 percent and the 50-95 percent thresholds are unfalsifiable from this source. VV-L21 68-candidate adequacy remains UNKNOWN, not inadequate.",
+  "successor_packet": "VV-2026-12-06-007"
+}

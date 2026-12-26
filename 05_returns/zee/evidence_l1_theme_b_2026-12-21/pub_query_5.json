@@ -1,0 +1,635 @@
+{
+  "query": "tears of steel robot",
+  "top_k": 10,
+  "emotion_filter": null,
+  "run_id": "vaultstackai-8102-20261221T061351Z-3239419",
+  "version": "theme-b-hosting/1.1 (2026-12-21)",
+  "model_version": "all-MiniLM-L6-v2 + ViT-B-16-SigLIP2/webli | w3 route fusion",
+  "index_sha256": "d6b0aa45c75ad764acff36e2841cb19573c46d0e749c1a1b83dece7aae8a6313",
+  "route": {
+    "router_label": "HYBRID",
+    "fusion_route": "mixed",
+    "weights": {
+      "text": 0.35,
+      "visual": 0.35,
+      "transcript": 0.3
+    },
+    "weights_fingerprint": "bed557014ef8e3af7e2380a41ab88057e30ca89682396cde4cbf056882a689a1",
+    "weights_status": "authoritative_live",
+    "weights_source": "W3_FUSION preregistered ROUTE_CONFIGS",
+    "router_confidence": {
+      "confidence": 0.0,
+      "fallback": true,
+      "basis": "lexical_heuristic (uncalibrated)"
+    }
+  },
+  "fusion": {
+    "method": "route_weighted_minmax_sum",
+    "ranker": "w3_fusion_candidate.candidate_rank",
+    "rrf_k": 60,
+    "streams": [
+      "text",
+      "visual",
+      "transcript"
+    ]
+  },
+  "result_count": 10,
+  "results": [
+    {
+      "rank": 1,
+      "id": "tears_of_steel:000021",
+      "row_type": "frame",
+      "video_id": "tears_of_steel",
+      "title": "Tears of Steel",
+      "video_filename": "tears_of_steel.mp4",
+      "query": "tears of steel robot",
+      "run_id": "vaultstackai-8102-20261221T061351Z-3239419",
+      "model_version": "all-MiniLM-L6-v2 + ViT-B-16-SigLIP2/webli | w3 route fusion",
+      "locator": {
+        "kind": "indexed_frame",
+        "interval_s": [
+          21.0,
+          22.0
+        ],
+        "frame_timestamp_s": 21.0,
+        "frame_sampling_interval_s": 1.0,
+        "precision": "one indexed frame every 1 s; this is the frame sampled at 21 s (no sub-second localisation)",
+        "basis": "frame image + caption similarity"
+      },
+      "start": 21.0,
+      "end": 22.0,
+      "caption": "A black screen with the text 'TEARS OF STEEL' in white.",
+      "transcript": null,
+      "dominant_emotion": "neutral",
+      "emotions": {
+        "anger": 0.013299158142640195,
+        "disgust": 0.1353458399859836,
+        "fear": 0.014140230863213749,
+        "joy": 0.011935358300150118,
+        "neutral": 0.6696118990423094,
+        "sadness": 0.06110789336589858,
+        "surprise": 0.09455962029980436
+      },
+      "frame_url": "/api/frame/tears_of_steel:000021.jpg",
+      "play_start": 19.0,
+      "play_end": 25.0,
+      "clip_url": "/api/video/tears_of_steel.mp4#t=21",
+      "clip_available": true,
+      "scores": {
+        "fused": 0.7,
+        "text": 0.49253,
+        "visual": 0.158013,
+        "transcript": null,
+        "norm": {
+          "text": 1.0,
+          "visual": 1.0,
+          "transcript": 0.0
+        }
+      },
+      "evidence": [
+        "text",
+        "visual"
+      ]
+    },
+    {
+      "rank": 2,
+      "id": "tears_of_steel:000023",
+      "row_type": "frame",
+      "video_id": "tears_of_steel",
+      "title": "Tears of Steel",
+      "video_filename": "tears_of_steel.mp4",
+      "query": "tears of steel robot",
+      "run_id": "vaultstackai-8102-20261221T061351Z-3239419",
+      "model_version": "all-MiniLM-L6-v2 + ViT-B-16-SigLIP2/webli | w3 route fusion",
+      "locator": {
+        "kind": "indexed_frame",
+        "interval_s": [
+          23.0,
+          24.0
+        ],
+        "frame_timestamp_s": 23.0,
+        "frame_sampling_interval_s": 1.0,
+        "precision": "one indexed frame every 1 s; this is the frame sampled at 23 s (no sub-second localisation)",
+        "basis": "frame image + caption similarity"
+      },
+      "start": 23.0,
+      "end": 24.0,
+      "caption": "A black screen with the text 'TEARS OF STEEL' in white.",
+      "transcript": null,
+      "dominant_emotion": "neutral",
+      "emotions": {
+        "anger": 0.013299158142640195,
+        "disgust": 0.1353458399859836,
+        "fear": 0.014140230863213749,
+        "joy": 0.011935358300150118,
+        "neutral": 0.6696118990423094,
+        "sadness": 0.06110789336589858,
+        "surprise": 0.09455962029980436
+      },
+      "frame_url": "/api/frame/tears_of_steel:000023.jpg",
+      "play_start": 21.0,
+      "play_end": 27.0,
+      "clip_url": "/api/video/tears_of_steel.mp4#t=23",
+      "clip_available": true,
+      "scores": {
+        "fused": 0.694122,
+        "text": 0.49253,
+        "visual": 0.155646,
+        "transcript": null,
+        "norm": {
+          "text": 1.0,
+          "visual": 0.983205,
+          "transcript": 0.0
+        }
+      },
+      "evidence": [
+        "text",
+        "visual"
+      ]
+    },
+    {
+      "rank": 3,
+      "id": "tears_of_steel:000022",
+      "row_type": "frame",
+      "video_id": "tears_of_steel",
+      "title": "Tears of Steel",
+      "video_filename": "tears_of_steel.mp4",
+      "query": "tears of steel robot",
+      "run_id": "vaultstackai-8102-20261221T061351Z-3239419",
+      "model_version": "all-MiniLM-L6-v2 + ViT-B-16-SigLIP2/webli | w3 route fusion",
+      "locator": {
+        "kind": "indexed_frame",
+        "interval_s": [
+          22.0,
+          23.0
+        ],
+        "frame_timestamp_s": 22.0,
+        "frame_sampling_interval_s": 1.0,
+        "precision": "one indexed frame every 1 s; this is the frame sampled at 22 s (no sub-second localisation)",
+        "basis": "frame image + caption similarity"
+      },
+      "start": 22.0,
+      "end": 23.0,
+      "caption": "A black screen with the text 'TEARS OF STEEL' in white.",
+      "transcript": null,
+      "dominant_emotion": "neutral",
+      "emotions": {
+        "anger": 0.013299158142640195,
+        "disgust": 0.1353458399859836,
+        "fear": 0.014140230863213749,
+        "joy": 0.011935358300150118,
+        "neutral": 0.6696118990423094,
+        "sadness": 0.06110789336589858,
+        "surprise": 0.09455962029980436
+      },
+      "frame_url": "/api/frame/tears_of_steel:000022.jpg",
+      "play_start": 20.0,
+      "play_end": 26.0,
+      "clip_url": "/api/video/tears_of_steel.mp4#t=22",
+      "clip_available": true,
+      "scores": {
+        "fused": 0.693881,
+        "text": 0.49253,
+        "visual": 0.155549,
+        "transcript": null,
+        "norm": {
+          "text": 1.0,
+          "visual": 0.982517,
+          "transcript": 0.0
+        }
+      },
+      "evidence": [
+        "text",
+        "visual"
+      ]
+    },
+    {
+      "rank": 4,
+      "id": "tears_of_steel:000024",
+      "row_type": "frame",
+      "video_id": "tears_of_steel",
+      "title": "Tears of Steel",
+      "video_filename": "tears_of_steel.mp4",
+      "query": "tears of steel robot",
+      "run_id": "vaultstackai-8102-20261221T061351Z-3239419",
+      "model_version": "all-MiniLM-L6-v2 + ViT-B-16-SigLIP2/webli | w3 route fusion",
+      "locator": {
+        "kind": "indexed_frame",
+        "interval_s": [
+          24.0,
+          25.0
+        ],
+        "frame_timestamp_s": 24.0,
+        "frame_sampling_interval_s": 1.0,
+        "precision": "one indexed frame every 1 s; this is the frame sampled at 24 s (no sub-second localisation)",
+        "basis": "frame image + caption similarity"
+      },
+      "start": 24.0,
+      "end": 25.0,
+      "caption": "A black screen with the text 'TEARS OF STEEL' in white.",
+      "transcript": null,
+      "dominant_emotion": "neutral",
+      "emotions": {
+        "anger": 0.013299158142640195,
+        "disgust": 0.1353458399859836,
+        "fear": 0.014140230863213749,
+        "joy": 0.011935358300150118,
+        "neutral": 0.6696118990423094,
+        "sadness": 0.06110789336589858,
+        "surprise": 0.09455962029980436
+      },
+      "frame_url": "/api/frame/tears_of_steel:000024.jpg",
+      "play_start": 22.0,
+      "play_end": 28.0,
+      "clip_url": "/api/video/tears_of_steel.mp4#t=24",
+      "clip_available": true,
+      "scores": {
+        "fused": 0.693546,
+        "text": 0.49253,
+        "visual": 0.155414,
+        "transcript": null,
+        "norm": {
+          "text": 1.0,
+          "visual": 0.981559,
+          "transcript": 0.0
+        }
+      },
+      "evidence": [
+        "text",
+        "visual"
+      ]
+    },
+    {
+      "rank": 5,
+      "id": "tears_of_steel:000002",
+      "row_type": "frame",
+      "video_id": "tears_of_steel",
+      "title": "Tears of Steel",
+      "video_filename": "tears_of_steel.mp4",
+      "query": "tears of steel robot",
+      "run_id": "vaultstackai-8102-20261221T061351Z-3239419",
+      "model_version": "all-MiniLM-L6-v2 + ViT-B-16-SigLIP2/webli | w3 route fusion",
+      "locator": {
+        "kind": "indexed_frame",
+        "interval_s": [
+          2.0,
+          3.0
+        ],
+        "frame_timestamp_s": 2.0,
+        "frame_sampling_interval_s": 1.0,
+        "precision": "one indexed frame every 1 s; this is the frame sampled at 2 s (no sub-second localisation)",
+        "basis": "frame image + caption similarity"
+      },
+      "start": 2.0,
+      "end": 3.0,
+      "caption": "A futuristic scene with a glowing, mechanical figure in a dark, industrial setting. The figure is surrounded by red and blue lights, and there is a bright, fiery explosion in the background.",
+      "transcript": null,
+      "dominant_emotion": "anger",
+      "emotions": {
+        "anger": 0.775407390722178,
+        "disgust": 0.19483805117741737,
+        "fear": 0.005773410813813479,
+        "joy": 0.0010891570108639516,
+        "neutral": 0.014678191514981122,
+        "sadness": 0.004495083106370946,
+        "surprise": 0.0037187156543751223
+      },
+      "frame_url": "/api/frame/tears_of_steel:000002.jpg",
+      "play_start": 0.0,
+      "play_end": 6.0,
+      "clip_url": "/api/video/tears_of_steel.mp4#t=2",
+      "clip_available": true,
+      "scores": {
+        "fused": 0.50236,
+        "text": 0.349844,
+        "visual": 0.114491,
+        "transcript": null,
+        "norm": {
+          "text": 0.744112,
+          "visual": 0.691201,
+          "transcript": 0.0
+        }
+      },
+      "evidence": [
+        "text",
+        "visual"
+      ]
+    },
+    {
+      "rank": 6,
+      "id": "tears_of_steel:000035",
+      "row_type": "frame",
+      "video_id": "tears_of_steel",
+      "title": "Tears of Steel",
+      "video_filename": "tears_of_steel.mp4",
+      "query": "tears of steel robot",
+      "run_id": "vaultstackai-8102-20261221T061351Z-3239419",
+      "model_version": "all-MiniLM-L6-v2 + ViT-B-16-SigLIP2/webli | w3 route fusion",
+      "locator": {
+        "kind": "indexed_frame",
+        "interval_s": [
+          35.0,
+          36.0
+        ],
+        "frame_timestamp_s": 35.0,
+        "frame_sampling_interval_s": 1.0,
+        "precision": "one indexed frame every 1 s; this is the frame sampled at 35 s (no sub-second localisation)",
+        "basis": "frame image + caption similarity"
+      },
+      "start": 35.0,
+      "end": 36.0,
+      "caption": "A hand holding a newspaper with a headline about 'Optician Creates Killer Robots'. The newspaper is partially obscured by a plastic bag.",
+      "transcript": null,
+      "dominant_emotion": "disgust",
+      "emotions": {
+        "anger": 0.01666346406242355,
+        "disgust": 0.8998103663484995,
+        "fear": 0.011061382053054718,
+        "joy": 0.0032538441259722627,
+        "neutral": 0.058442908349506204,
+        "sadness": 0.006131227721771821,
+        "surprise": 0.00463680733877194
+      },
+      "frame_url": "/api/frame/tears_of_steel:000035.jpg",
+      "play_start": 33.0,
+      "play_end": 39.0,
+      "clip_url": "/api/video/tears_of_steel.mp4#t=35",
+      "clip_available": true,
+      "scores": {
+        "fused": 0.478128,
+        "text": 0.29867,
+        "visual": 0.117668,
+        "transcript": null,
+        "norm": {
+          "text": 0.652337,
+          "visual": 0.713743,
+          "transcript": 0.0
+        }
+      },
+      "evidence": [
+        "text",
+        "visual"
+      ]
+    },
+    {
+      "rank": 7,
+      "id": "tears_of_steel:000044",
+      "row_type": "frame",
+      "video_id": "tears_of_steel",
+      "title": "Tears of Steel",
+      "video_filename": "tears_of_steel.mp4",
+      "query": "tears of steel robot",
+      "run_id": "vaultstackai-8102-20261221T061351Z-3239419",
+      "model_version": "all-MiniLM-L6-v2 + ViT-B-16-SigLIP2/webli | w3 route fusion",
+      "locator": {
+        "kind": "indexed_frame",
+        "interval_s": [
+          44.0,
+          45.0
+        ],
+        "frame_timestamp_s": 44.0,
+        "frame_sampling_interval_s": 1.0,
+        "precision": "one indexed frame every 1 s; this is the frame sampled at 44 s (no sub-second localisation)",
+        "basis": "frame image + caption similarity"
+      },
+      "start": 44.0,
+      "end": 45.0,
+      "caption": "A dark, industrial scene with a large, cylindrical structure in the foreground, surrounded by various mechanical and electronic equipment. The setting appears to be a high-tech facility or a spaceship, with a blueish hue and a sense of mystery.",
+      "transcript": null,
+      "dominant_emotion": "disgust",
+      "emotions": {
+        "anger": 0.0064510432312797315,
+        "disgust": 0.4323251187084843,
+        "fear": 0.42062195629314136,
+        "joy": 0.0048557995518984645,
+        "neutral": 0.04227864391841059,
+        "sadness": 0.07384720577634749,
+        "surprise": 0.019620232520438083
+      },
+      "frame_url": "/api/frame/tears_of_steel:000044.jpg",
+      "play_start": 42.0,
+      "play_end": 48.0,
+      "clip_url": "/api/video/tears_of_steel.mp4#t=44",
+      "clip_available": true,
+      "scores": {
+        "fused": 0.426353,
+        "text": 0.25078,
+        "visual": 0.108923,
+        "transcript": null,
+        "norm": {
+          "text": 0.566453,
+          "visual": 0.6517,
+          "transcript": 0.0
+        }
+      },
+      "evidence": [
+        "text",
+        "visual"
+      ]
+    },
+    {
+      "rank": 8,
+      "id": "tears_of_steel:000059",
+      "row_type": "frame",
+      "video_id": "tears_of_steel",
+      "title": "Tears of Steel",
+      "video_filename": "tears_of_steel.mp4",
+      "query": "tears of steel robot",
+      "run_id": "vaultstackai-8102-20261221T061351Z-3239419",
+      "model_version": "all-MiniLM-L6-v2 + ViT-B-16-SigLIP2/webli | w3 route fusion",
+      "locator": {
+        "kind": "indexed_frame",
+        "interval_s": [
+          59.0,
+          60.0
+        ],
+        "frame_timestamp_s": 59.0,
+        "frame_sampling_interval_s": 1.0,
+        "precision": "one indexed frame every 1 s; this is the frame sampled at 59 s (no sub-second localisation)",
+        "basis": "frame image + caption similarity"
+      },
+      "start": 59.0,
+      "end": 60.0,
+      "caption": "A military vehicle is seen through a scope, with bright lights and a gun mounted on top, moving over rooftops in a town.",
+      "transcript": null,
+      "dominant_emotion": "disgust",
+      "emotions": {
+        "anger": 0.024641829051269777,
+        "disgust": 0.5392002151995773,
+        "fear": 0.3530728315091547,
+        "joy": 0.0033571238553694645,
+        "neutral": 0.029444616450400817,
+        "sadness": 0.0042852603218647275,
+        "surprise": 0.045998123612363204
+      },
+      "frame_url": "/api/frame/tears_of_steel:000059.jpg",
+      "play_start": 57.0,
+      "play_end": 60.0,
+      "clip_url": "/api/video/tears_of_steel.mp4#t=59",
+      "clip_available": true,
+      "scores": {
+        "fused": 0.425132,
+        "text": 0.224011,
+        "visual": 0.115197,
+        "transcript": null,
+        "norm": {
+          "text": 0.518446,
+          "visual": 0.696216,
+          "transcript": 0.0
+        }
+      },
+      "evidence": [
+        "text",
+        "visual"
+      ]
+    },
+    {
+      "rank": 9,
+      "id": "tears_of_steel:000041",
+      "row_type": "frame",
+      "video_id": "tears_of_steel",
+      "title": "Tears of Steel",
+      "video_filename": "tears_of_steel.mp4",
+      "query": "tears of steel robot",
+      "run_id": "vaultstackai-8102-20261221T061351Z-3239419",
+      "model_version": "all-MiniLM-L6-v2 + ViT-B-16-SigLIP2/webli | w3 route fusion",
+      "locator": {
+        "kind": "indexed_frame",
+        "interval_s": [
+          41.0,
+          42.0
+        ],
+        "frame_timestamp_s": 41.0,
+        "frame_sampling_interval_s": 1.0,
+        "precision": "one indexed frame every 1 s; this is the frame sampled at 41 s (no sub-second localisation)",
+        "basis": "frame image + caption similarity"
+      },
+      "start": 41.0,
+      "end": 42.0,
+      "caption": "A train is moving through a tunnel, with its headlights on, illuminating the tracks ahead.",
+      "transcript": null,
+      "dominant_emotion": "fear",
+      "emotions": {
+        "anger": 0.019491720672346828,
+        "disgust": 0.07381164924504725,
+        "fear": 0.6103494082063053,
+        "joy": 0.0043744779512126285,
+        "neutral": 0.23114581083209518,
+        "sadness": 0.00975558800032938,
+        "surprise": 0.051071345092663374
+      },
+      "frame_url": "/api/frame/tears_of_steel:000041.jpg",
+      "play_start": 39.0,
+      "play_end": 45.0,
+      "clip_url": "/api/video/tears_of_steel.mp4#t=41",
+      "clip_available": true,
+      "scores": {
+        "fused": 0.424509,
+        "text": 0.21426,
+        "visual": 0.117411,
+        "transcript": null,
+        "norm": {
+          "text": 0.500959,
+          "visual": 0.711925,
+          "transcript": 0.0
+        }
+      },
+      "evidence": [
+        "text",
+        "visual"
+      ]
+    },
+    {
+      "rank": 10,
+      "id": "tears_of_steel:000036",
+      "row_type": "frame",
+      "video_id": "tears_of_steel",
+      "title": "Tears of Steel",
+      "video_filename": "tears_of_steel.mp4",
+      "query": "tears of steel robot",
+      "run_id": "vaultstackai-8102-20261221T061351Z-3239419",
+      "model_version": "all-MiniLM-L6-v2 + ViT-B-16-SigLIP2/webli | w3 route fusion",
+      "locator": {
+        "kind": "indexed_frame",
+        "interval_s": [
+          36.0,
+          37.0
+        ],
+        "frame_timestamp_s": 36.0,
+        "frame_sampling_interval_s": 1.0,
+        "precision": "one indexed frame every 1 s; this is the frame sampled at 36 s (no sub-second localisation)",
+        "basis": "frame image + caption similarity"
+      },
+      "start": 36.0,
+      "end": 37.0,
+      "caption": "A hand holding a newspaper with a headline about 'Optician Closes' and 'Laser Robots'. The newspaper is partially folded and the hand is wearing a glove.",
+      "transcript": null,
+      "dominant_emotion": "disgust",
+      "emotions": {
+        "anger": 0.06909805217724892,
+        "disgust": 0.6907594481552087,
+        "fear": 0.023062771985673147,
+        "joy": 0.004311290836512207,
+        "neutral": 0.12415523999772558,
+        "sadness": 0.04730575313639382,
+        "surprise": 0.04130744371123755
+      },
+      "frame_url": "/api/frame/tears_of_steel:000036.jpg",
+      "play_start": 34.0,
+      "play_end": 40.0,
+      "clip_url": "/api/video/tears_of_steel.mp4#t=36",
+      "clip_available": true,
+      "scores": {
+        "fused": 0.422675,
+        "text": 0.21283,
+        "visual": 0.117034,
+        "transcript": null,
+        "norm": {
+          "text": 0.498394,
+          "visual": 0.709248,
+          "transcript": 0.0
+        }
+      },
+      "evidence": [
+        "text",
+        "visual"
+      ]
+    }
+  ],
+  "timing_ms": {
+    "text_encode": 47.95,
+    "visual_encode": 146.51,
+    "rank": 0.86,
+    "total": 195.73
+  },
+  "http_latency_ms": 195.73,
+  "retrieval": {
+    "run_id": "vaultstackai-8102-20261221T061351Z-3239419",
+    "app_version": "theme-b-hosting/1.1 (2026-12-21)",
+    "index_sha256": "d6b0aa45c75ad764acff36e2841cb19573c46d0e749c1a1b83dece7aae8a6313",
+    "index_matches_accepted": true,
+    "models": {
+      "text": {
+        "name": "all-MiniLM-L6-v2",
+        "kind": "local"
+      },
+      "visual": {
+        "name": "ViT-B-16-SigLIP2/webli",
+        "kind": "local",
+        "endpoint": null
+      }
+    },
+    "weights_sha256": {
+      "text": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db",
+      "visual": "d0a51069d2fa6c95b371b3bffd2a2c765c1815004798ee99f075290dbca73041",
+      "visual_verified_by": "this host"
+    },
+    "identity_status": "ready",
+    "accepted_weights_sha256": {
+      "text": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db",
+      "visual": "d0a51069d2fa6c95b371b3bffd2a2c765c1815004798ee99f075290dbca73041"
+    },
+    "fusion_method": "w3",
+    "frame_sampling_interval_s": 1.0
+  }
+}

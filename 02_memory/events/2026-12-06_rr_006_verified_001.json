@@ -1,0 +1,28 @@
+{
+  "event_id": "2026-12-06_rr_006_verified_001",
+  "ts": "2026-12-06T17:44:00+05:30",
+  "type": "L1_RETURN_VERIFICATION",
+  "project": "rag_rl",
+  "packet_id": "RR-2026-12-06-006",
+  "executing_agent_id": "4eb8bbd3-f7bc-4400-b0a6-accd1d5c2ea5",
+  "agent_lifecycle_at_verification": "idle (finished)",
+  "return_path": "05_returns/rag_rl/RR-2026-12-06-006_return.md",
+  "return_sha256": "eb9926310e00df0513aa5050dfbe1c17815e390c58f01dcdeafbc0a771605c10",
+  "verdict": "PASS. The third registered certifier-v2 measurement is measured from the artefact, recorded append-only, and the bar is MET on the registered definition.",
+  "claims_confirmed": [
+    {"claim": "Return sha256 eb992631... in both copies", "evidence": "shasum -a 256: experiment/RETURN.rr-2026-12-06-006.md and CP copy identical", "confidence": "high"},
+    {"claim": "Registered wording quoted from PREREG section 5 (Measurement), third bullet", "evidence": "L1 read experiment/PREREG.rr-l11-certifier-v2.2026-12-06.md lines 82-85: 'Proof-year-and-scope completeness: count of clean certificate rows whose emitted bounded proof directly carries the row's year and scope... v2 must report a 100% bounded rate on emitted certificates.' Return quote is exact.", "confidence": "high"},
+    {"claim": "165 emitted certificates, 165 proof_year_scope_bound true (1.0000 vs 100% bar); 158/158 among certified; literal period/scope string check 165/165", "evidence": "L1 re-ran private/tmp/measure_proof_bound_v2.py read-only (rc=0): emitted 165, bound true 165/165 (1.0000), literal 165/165, certified 158 with 158/158 bound. Per-room rows sum to the same totals.", "confidence": "high"},
+    {"claim": "EXPERIMENTS.md append-only, sha 3d72bbe3...", "evidence": "git diff --numstat harness/EXPERIMENTS.md = 17 insertions / 0 deletions (16 pre-existing from RR-005 + this 1); new E11r third-measurement row present at tail with bar MET and first-recording date 2026-12-06", "confidence": "high"},
+    {"claim": "Freezes intact; sidecar untouched", "evidence": "engine freeze 9/9 OK and keys freeze (private/boss/keys-freeze-2026-12-03.sha256) 12/12 OK re-run by L1; engine/certify_v2.py sha 0cb7ed3c... unchanged; no engine/*.py or vocabulary mtime inside the packet window; measure script sha e8df821c... reproduces", "confidence": "high"},
+    {"claim": "Honest tool limit disclosed", "evidence": "certify_v2.py CLI does not print proof_year_scope_bound; lead aggregated the per-certificate return read-only without editing the sidecar. Correct handling; no substitute metric used.", "confidence": "high"}
+  ],
+  "defects_found_in_the_return": [],
+  "substantive_finding": "The certifier v2 lane is now fully recorded: catch bar MET (316/316), false-alarm bar NOT MET (7 Grasim P3 alarms, honestly preserved), and the third registered measurement MET (165/165 bounded proofs, 1.0000). The bounded-proof property held even on the 7 false-alarmed rows' certificates (158 certified rows subset is also 158/158; denominator is all 165 emitted). No Vinay-draft change: the draft's certifier claims are v3 numbers (165/165 certified, 0 false alarms, 330/330 caught) and do not depend on the v2 bounded-rate measurement.",
+  "risks_carried_forward": [
+    "Engine v18 freeze and keys freeze remain the integrity anchor; git status shows pre-existing uncommitted changes in engine/ and reports/ from before this packet (workspace dirty at session start) — freeze sha checks, not git cleanliness, are the control.",
+    "RR-005 cost finding stands: BM25-20 pool construction is 88.4% of arm B time (ranking 3.443s vs tokenization 0.672s, correlation 0.875 with room page count). A cheaper ranker is the named lever; adoption is a direction decision for Srujan."
+  ],
+  "next_dispatch": "RR-2026-12-06-007 (L1-recommended, pre-registered cheaper-ranker measurement on frozen v18: local deterministic candidates only, no pulls; adoption decision remains Srujan's)",
+  "confidence": "high"
+}

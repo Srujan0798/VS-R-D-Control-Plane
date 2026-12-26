@@ -1,0 +1,203 @@
+{
+  "acceptance_granted": false,
+  "acceptance_probe": "refused",
+  "bundle_check_states": {
+    "anchored-evidence-currency": "UNRESOLVED",
+    "contradiction-detection": "FAIL",
+    "current-truth-promotion": "PASS",
+    "evidence-claim-measurement": "FAIL",
+    "instruction-reduction": "PASS",
+    "source-path-integrity": "BLOCKED",
+    "stakeholder-omission": "NOT_RUN"
+  },
+  "bundle_classification": "CURRENT",
+  "bundle_path": "06_eval/context_assembly/live_request_e15.json",
+  "bundle_returncode": 0,
+  "bundle_schema": "context-assembly-2",
+  "bundle_sha256": "0993cfe180e3e702c192ed37fe6098298d699ca2ba547d33dd8b27741f3f1ab0",
+  "census_path": "06_eval/raw_census/e15_census.json",
+  "citation_attempted": true,
+  "citation_binds": true,
+  "citation_classification": "CURRENT",
+  "citation_path": "06_eval/raw_census/live_citation_sample_e15.json",
+  "citation_returncode": 0,
+  "citation_schema": "raw-oid-citation-sample-2",
+  "citation_sha256": "7196c4105ad6ca3873d45dcdda39b65cae6347a9ca43ad37417d0bd77e586f79",
+  "classification_root": "snapshot",
+  "current_designation": "CURRENT",
+  "hooks_invoked": [],
+  "lineage": [
+    {
+      "path": "01_portfolio/L2_ACTIVE_ORDER.md",
+      "sha256": "6fc02326393c848af425134e90d273f21093f38d150970f9689fcf2a21723d86",
+      "status": "PRESENT"
+    },
+    {
+      "path": "00_governance/OWNER_CONCERNS_AS_RULES_2026-12-13.md",
+      "sha256": null,
+      "status": "BLOCKED"
+    },
+    {
+      "path": "01_portfolio/OWNER_INSTRUCTION_REGISTER.md",
+      "sha256": "038b215b168cfe319237b63a9ceeba660019fa25500e13d81a23831088fab32e",
+      "status": "PRESENT"
+    },
+    {
+      "path": "raw.md",
+      "sha256": "6936f339f06dda26814b4a16d5b9ef8eee0eb587eeed07c055df65d708d70def",
+      "status": "PRESENT"
+    },
+    {
+      "path": "scripts/execution_gate.py",
+      "sha256": "6c41e3b41aec518961fb5257ac36df7e26adda1a85bf1c66e094aed20849b181",
+      "status": "PRESENT"
+    },
+    {
+      "path": "09_hack7_adaptation/SOUTH_HACK7_ACCEPTANCE_GATE.md",
+      "sha256": "a24b1eefac8a688487311ce484580edd2f8841ccfdf6d25683d0e69a2b67f7fd",
+      "status": "PRESENT"
+    },
+    {
+      "path": "01_portfolio/portfolio_state.yaml",
+      "sha256": "fec172b4e991dfe20c2f77703d6deceb360b1fae24f3371cf497222ed6183b7d",
+      "status": "PRESENT"
+    },
+    {
+      "path": "06_reports/2026-12-18_NIGHT_SEND_PACK.md",
+      "sha256": null,
+      "status": "EXPECTED_ABSENT"
+    }
+  ],
+  "live_inventory_promotion": "not_performed",
+  "lookups_path": "06_eval/raw_census/e15_lookups.json",
+  "manifest_sha256": "ee633234abd0cf7dc3bbe922950769dce2f8c5296b75b2a7f7120245a547e31b",
+  "producer_hashes_after": {
+    "context_assembly.py": "08c639fd6ac53ad22e930a9cc739fbcea660268f688a0a2e2d594a85192bb09a",
+    "raw_census.py": "35e59501ed756a3e1550708f6c30674aa8387538ae9830beebc8ce65c11c6e28"
+  },
+  "producer_hashes_before": {
+    "context_assembly.py": "08c639fd6ac53ad22e930a9cc739fbcea660268f688a0a2e2d594a85192bb09a",
+    "raw_census.py": "35e59501ed756a3e1550708f6c30674aa8387538ae9830beebc8ce65c11c6e28"
+  },
+  "producers_edited": false,
+  "quarantined": [],
+  "refusal_reason": null,
+  "reproducible_build_proven": false,
+  "safe_for_acceptance": false,
+  "selection": {
+    "bundle": "06_eval/context_assembly/live_request_e15.json",
+    "citation": "06_eval/raw_census/live_citation_sample_e15.json"
+  },
+  "selector_edited": false,
+  "snapshot_id": "ee633234abd0cf7d",
+  "snapshot_root": "06_eval/source_snapshots/e15/ee633234abd0cf7d",
+  "staged_files": [
+    {
+      "bytes": 198486,
+      "path": "01_portfolio/L2_ACTIVE_ORDER.md",
+      "role": "lineage",
+      "sha256": "6fc02326393c848af425134e90d273f21093f38d150970f9689fcf2a21723d86",
+      "status": "PRESENT"
+    },
+    {
+      "bytes": null,
+      "path": "00_governance/OWNER_CONCERNS_AS_RULES_2026-12-13.md",
+      "role": "lineage",
+      "sha256": null,
+      "status": "BLOCKED"
+    },
+    {
+      "bytes": 6576,
+      "path": "01_portfolio/OWNER_INSTRUCTION_REGISTER.md",
+      "role": "lineage",
+      "sha256": "038b215b168cfe319237b63a9ceeba660019fa25500e13d81a23831088fab32e",
+      "status": "PRESENT"
+    },
+    {
+      "bytes": 7602163,
+      "path": "raw.md",
+      "role": "lineage",
+      "sha256": "6936f339f06dda26814b4a16d5b9ef8eee0eb587eeed07c055df65d708d70def",
+      "status": "PRESENT"
+    },
+    {
+      "bytes": 6768,
+      "path": "scripts/execution_gate.py",
+      "role": "lineage",
+      "sha256": "6c41e3b41aec518961fb5257ac36df7e26adda1a85bf1c66e094aed20849b181",
+      "status": "PRESENT"
+    },
+    {
+      "bytes": 1404,
+      "path": "09_hack7_adaptation/SOUTH_HACK7_ACCEPTANCE_GATE.md",
+      "role": "lineage",
+      "sha256": "a24b1eefac8a688487311ce484580edd2f8841ccfdf6d25683d0e69a2b67f7fd",
+      "status": "PRESENT"
+    },
+    {
+      "bytes": 13734,
+      "path": "01_portfolio/portfolio_state.yaml",
+      "role": "lineage",
+      "sha256": "fec172b4e991dfe20c2f77703d6deceb360b1fae24f3371cf497222ed6183b7d",
+      "status": "PRESENT"
+    },
+    {
+      "bytes": null,
+      "path": "06_reports/2026-12-18_NIGHT_SEND_PACK.md",
+      "role": "lineage",
+      "sha256": null,
+      "status": "EXPECTED_ABSENT"
+    },
+    {
+      "bytes": 22146,
+      "path": "00_SOURCE_VAULT/00_INDEX.md",
+      "role": "relocation_index",
+      "sha256": "91af4b2abd79df6ceff9bd8734221aba4f497bcbfcc93292dae188d8b6312d08",
+      "status": "PRESENT"
+    },
+    {
+      "bytes": 2738,
+      "path": "06_eval/evidence_claims/claims.jsonl",
+      "role": "claims",
+      "sha256": "36928c409356a28c30d937dfa460e8bc5e4907ef9a1067e868862eb8c8ee50e1",
+      "status": "PRESENT"
+    },
+    {
+      "bytes": 16637,
+      "path": "01_portfolio/project_registry.yaml",
+      "role": "claim_evidence",
+      "sha256": "bfccab3618a38cb6cb3b07c80b603a571aec746ada27cb36567da843d0387936",
+      "status": "PRESENT"
+    },
+    {
+      "bytes": 1742,
+      "path": "06_reports/2026-12-18_MORNING_STATUS.md",
+      "role": "claim_evidence",
+      "sha256": "fc23fc2019e99b97231a5b11a403c93a5cd123bbf09051b67e4913aca87f48bc",
+      "status": "PRESENT"
+    },
+    {
+      "bytes": null,
+      "path": "05_returns/zee/L1_THEME_B_RAMP_HOLD_2026-12-17.md",
+      "role": "claim_evidence",
+      "sha256": null,
+      "status": "ABSENT"
+    },
+    {
+      "bytes": 1802,
+      "path": "06_reports/2026-12-17_NIGHT_SEND_PACK.md",
+      "role": "claim_evidence",
+      "sha256": "44d5767ae694fec855e27664f8960dce04dd07607fe3503863e881bee7335b1b",
+      "status": "PRESENT"
+    }
+  ],
+  "staged_hash_after_bundle": "match",
+  "staged_hash_after_citation": "match",
+  "staged_hash_before_producers": "match",
+  "staged_write_challenger": {
+    "PermissionError": 36498,
+    "other": 0,
+    "wrote": 0
+  },
+  "traceability_is_not_reproducibility": true
+}

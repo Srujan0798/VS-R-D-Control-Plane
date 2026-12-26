@@ -1,0 +1,27 @@
+{
+  "event_id": "2026-12-06_rr_017_verified_001",
+  "ts": "2026-12-07T09:01:00+05:30",
+  "type": "L1_RETURN_VERIFICATION",
+  "project": "rag_rl",
+  "packet_id": "RR-2026-12-06-017",
+  "executing_agent_id": "d85a9a6d-73c7-4da2-8702-cc2faf118911",
+  "agent_lifecycle_at_verification": "idle/closed (finished)",
+  "return_path": "05_returns/rag_rl/RR-2026-12-06-017_return.md",
+  "return_sha256": "588d678ce18c73defa053f3b8a0b21d814b1a9b65d33d0d9e498d7996586acfc",
+  "verdict": "PASS, no defects. Draft completion sidecar schema-exact and confined to the 12 UNKNOWN facts; canonical key untouched.",
+  "claims_confirmed": [
+    {"claim": "Return/CP sha 588d678c... identical (cmp clean); draft sidecar 46f207c1...; canonical RELIANCE key 147aacff... unchanged; freezes 9/12/54; EXPERIMENTS diff 28/0", "evidence": "L1 shasum + cmp + freeze greps + git numstat", "confidence": "high"},
+    {"claim": "Schema recursive key-sets identical canonical vs draft (no extra/missing fields anywhere)", "evidence": "L1 recursive keyset comparison: identical True, only-canonical [], only-draft []", "confidence": "high"},
+    {"count_no": "diff confined to facts: 34 leaf diffs, all under facts/{2025:10, 2024:12, 2023:12} — exactly the 12 UNKNOWN facts' changed fields (value/label/evidence/components), nothing else", "confidence": "high"},
+    {"claim": "Filled values match RR-016 traces exactly: 2025 assets 1950121 equity 1009626 (SOURCE), borrowings DERIVED 347530.00; 2024 assets 1755986 equity 925788 cash 97225 (SOURCE) borrowings DERIVED 324622.00; 2023 assets 1607431 equity 828881 cash 68664 (SOURCE) borrowings DERIVED 313966.00; 2025 cash UNKNOWN null pending with both readings annexed", "evidence": "L1 read draft facts directly — all 11 filled values/labels match RR-016 traced candidates; cash 2025 entry label UNKNOWN value None as required", "confidence": "high"},
+    {"claim": "DERIVED sums exact at Decimal 2dp (347530.00 = 236899+110631 components as traced; 2024/2023 component sums per draft entries)", "evidence": "return self-audit + values read from draft; RR-015 Decimal method precedented"}
+  ],
+  "defects_found_in_the_return": [],
+  "substantive_finding": "The draft completion is sign-off-ready evidence, not an applied change: 11 of 12 UNKNOWN facts now have page-traced SOURCE/DERIVED values with exact component arithmetic, schema-identical to canonical, touching nothing else. Sole residue: 2025 cash (garbled-row 106502 vs scores-page absence — correctly left UNKNOWN with both readings annexed) and the freeze-manifest inclusion question (RELIANCE sits outside the 12-file keys freeze; adoption must decide inclusion + re-freeze). Scoring the draft is the next measured step (RR-018) before any owner adoption packet.",
+  "risks_carried_forward": [
+    "Draft values inherit RR-016 trace fidelity (stored corpus cells); PDF-level re-verification was not in scope for either packet.",
+    "Adopting the draft without freeze-manifest inclusion would leave RELIANCE keys unprotected by the 12/12 discipline — flagged in return and RR-018 packet."
+  ],
+  "next_dispatch": "RR-2026-12-06-018 (draft-key scoring simulation over RELIANCE copies with canonical-key control; baseline-reproduction halt) — keep-working directive, fresh tinsel lead",
+  "confidence": "high"
+}

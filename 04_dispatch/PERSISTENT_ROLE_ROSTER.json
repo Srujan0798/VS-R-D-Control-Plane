@@ -1,0 +1,522 @@
+{
+  "schema": "vs_rdcp_persistent_role_roster_v1",
+  "generated_at": "2026-12-17T18:02:28.244986+05:30",
+  "authority": "17 DECEMBER 2026 — MASTER EXECUTION DIRECTIVE §2 & §3",
+  "reporting_chain": "Worker -> L0 -> L1 -> L2 -> Owner",
+  "counts": {
+    "l2": 1,
+    "l1_active_lanes": 4,
+    "l0_active_lanes": 4,
+    "workers_active_lanes": 16,
+    "total_active_hierarchy_roles": 25,
+    "l1_paused_or_held": 3
+  },
+  "roles": [
+    {
+      "role_id": "L2-CENTRAL-BOSS",
+      "level": "l2",
+      "lane": "control_plane",
+      "reports_to": "OWNER",
+      "active_session_id": "2a3aa31c-bfa3-4bac-8c7e-f7277890d696",
+      "watchdog_session_id": "639ccd53-7b8e-41cf-83e3-6bfa14a3a4ad",
+      "approved_route": "antigravity/gemini-pro-orchestrator-argon",
+      "fallback_route": "nvidia-nim/nvidia/minimaxai/minimax-m3.1-flash",
+      "task": "Portfolio orchestration, recovery, feature persistence, and consolidated owner reporting",
+      "input_refs": [
+        "raw.md",
+        "raw_refined.md",
+        "01_portfolio/CURRENT_LIVE_STATE.md"
+      ],
+      "output_path": "01_portfolio/CURRENT_LIVE_STATE.md",
+      "acceptance_criteria": [
+        "Gates G0-G10 verified",
+        "Strict L2<-L1 reporting enforced"
+      ],
+      "execution_state": "RUNNING"
+    },
+    {
+      "role_id": "L1-MEDICAL-BOSS",
+      "level": "l1",
+      "lane": "medical_dataset",
+      "reports_to": "L2-CENTRAL-BOSS",
+      "active_session_id": "d3952e8d-49d3-46e3-95b3-62466f16b3ef",
+      "historical_session_ids": [
+        "97ca5254-3dc7-45eb-91d6-a43e59536002",
+        "282772da-8e20-4dfb-9a1a-3551f28aea1b"
+      ],
+      "approved_route": "claude/claude-sonnet-5-5",
+      "task": "Lane 1 ownership: MED-RX-05 Track A OCR & Track B clean-paper ink removal + medical audio continuity",
+      "input_refs": [
+        "01_portfolio/MEDICAL_PRESCRIPTION_PROCESSING_PROTOCOL.md",
+        "raw_refined.md"
+      ],
+      "output_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_clean_redaction_2026-12-16/GOVERNANCE_DISPOSITION.md",
+      "acceptance_criteria": [
+        "Clean-lineage 5/5 mechanics",
+        "Owner visual/box/gold gate respected",
+        "Zero hosted PHI"
+      ],
+      "execution_state": "RUNNING"
+    },
+    {
+      "role_id": "L1-MEDIACELL-BOSS",
+      "level": "l1",
+      "lane": "mediacell",
+      "reports_to": "L2-CENTRAL-BOSS",
+      "active_session_id": "dab98cd7-9520-4a27-9942-e3e9ead2649c",
+      "held_mismapped_session_id": "2f09c361-4dd1-452d-9d66-b26508cecc5e",
+      "approved_route": "claude/claude-sonnet-5-5",
+      "task": "Lane 2 ownership: 117-company CSV/XLSX package, S26 drift closure, P1 rights verification",
+      "input_refs": [
+        "05_returns/mediacell/MC-2026-12-16-007_FINAL_RETURN_v3_CORRECTED.md",
+        "/Users/srujansai/Desktop/mediaCell/MEDIACELL_CONTACTS.csv"
+      ],
+      "output_path": "/Users/srujansai/Desktop/mediaCell/work/mc007/NEXT_ROUND_S26_REPIN_PLAN.json",
+      "acceptance_criteria": [
+        "18/18 pin integrity preserved",
+        "79/79 remediation staged",
+        "Zero external send"
+      ],
+      "execution_state": "IDLE_COMPLETED_VERIFIED",
+      "historical_session_ids": [
+        "28a3bd57-e998-4614-a84a-2e3426766c82"
+      ]
+    },
+    {
+      "role_id": "L1-ZEE-THEME-A-BOSS",
+      "level": "l1",
+      "lane": "zee_theme_a",
+      "reports_to": "L2-CENTRAL-BOSS",
+      "active_session_id": "b0eedd8d-c199-4880-b653-508e785852be",
+      "historical_session_ids": [
+        "2d6530a5-998c-4110-86ea-0398f0baa4cd"
+      ],
+      "approved_route": "claude/claude-sonnet-5-5",
+      "task": "Lane 3 ownership: Contract OCR attribute/value extraction with exact PDF page+bbox provenance",
+      "input_refs": [
+        "05_returns/zee/THEME_A_OLD_NEW_V2_SLOT_RECONCILIATION_2026-12-17.json"
+      ],
+      "output_path": "/Users/srujansai/Desktop/ZEE/outputs/theme_a_l0_2026-12-15/final_acceptance/NEXT_ROUND_12SLOT_ADJUDICATION_PACKET.json",
+      "acceptance_criteria": [
+        "OLD-v2/Direct v4 frozen intact",
+        "12-slot PDF adjudication prepared"
+      ],
+      "execution_state": "RUNNING"
+    },
+    {
+      "role_id": "L1-ZEE-THEME-B-BOSS",
+      "level": "l1",
+      "lane": "zee_theme_b",
+      "reports_to": "L2-CENTRAL-BOSS",
+      "active_session_id": "d73e9585-7b58-455f-a28b-8d029e7a03a9",
+      "approved_route": "opencode/nvidia/moonshotai/kimi-k3.1-pro",
+      "task": "Lane 4 ownership: Video Finder requirements, retrieval evaluation, and Theme A+B schema alignment",
+      "input_refs": [
+        "05_returns/zee/THEME_B_V5_FINAL_RELEASE_DECISION_2026-12-16.md",
+        "05_returns/zee/THEME_B_METRIC_CORRECTION_2026-12-15.json"
+      ],
+      "output_path": "/Users/srujansai/Desktop/ZEE/video_finder/next_stage/NEXT_ROUND_COMPATIBILITY_CONTRACT.json",
+      "acceptance_criteria": [
+        "Sealed V5 15/15 NO-GO preserved",
+        "Theme A+B compatibility contract drafted"
+      ],
+      "execution_state": "RUNNING",
+      "historical_session_ids": [
+        "86136f54-b8aa-4f2b-a4f7-1c1db6f41876"
+      ]
+    },
+    {
+      "role_id": "L0-MEDICAL-LEAD",
+      "level": "l0",
+      "lane": "medical_dataset",
+      "reports_to": "L1-MEDICAL-BOSS",
+      "active_session_id": "b988aedb-34de-44b6-a424-347d61ddfc1f",
+      "historical_session_ids": [
+        "8e6d6811-7c44-482d-80c6-2f9f66e41c44",
+        "43329fe5-ff6a-4c02-8597-19dbf9a24935",
+        "71d89cd1-4db2-47ae-abd9-92fe4850cdd1"
+      ],
+      "approved_route": "opencode/nvidia/moonshotai/kimi-k3.1-pro",
+      "task": "Decompose MED-RX-05 Track A/B next-round local OpenCV/Ollama tasks and inspect worker checkpoints",
+      "input_refs": [
+        "/Users/srujansai/Desktop/Med Dataset/work/rx_clean_redaction_2026-12-16/MECHANICAL_QA.json"
+      ],
+      "output_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_clean_redaction_2026-12-16/NEXT_ROUND_TEMPLATE_STRIP_PLAN.json",
+      "acceptance_criteria": [
+        "Local-only OpenCV/Ollama tasks",
+        "Worker checkpoints verified"
+      ],
+      "execution_state": "IDLE_WAITING_ON_CHILDREN"
+    },
+    {
+      "role_id": "L0-MEDIACELL-LEAD",
+      "level": "l0",
+      "lane": "mediacell",
+      "reports_to": "L1-MEDIACELL-BOSS",
+      "active_session_id": "7a17527a-f0dd-4d45-8a5c-40db4d77e18f",
+      "approved_route": "claude/claude-sonnet-5-5",
+      "task": "Decompose S26 drift remediation and P1 real-asset rights checks across 4 bounded workers",
+      "input_refs": [
+        "/Users/srujansai/Desktop/mediaCell/STATUS.md"
+      ],
+      "output_path": "/Users/srujansai/Desktop/mediaCell/work/mc007/NEXT_ROUND_S26_REPIN_PLAN.json",
+      "acceptance_criteria": [
+        "CRC/restore/re-pin workflow staged",
+        "Zero mutation of sealed SEND_TO_VINAY"
+      ],
+      "execution_state": "IDLE_COMPLETED_VERIFIED"
+    },
+    {
+      "role_id": "L0-ZEE-THEME-A-LEAD",
+      "level": "l0",
+      "lane": "zee_theme_a",
+      "reports_to": "L1-ZEE-THEME-A-BOSS",
+      "active_session_id": "c2dd7913-e699-4758-b431-68de8fd628ad",
+      "historical_session_ids": [
+        "b20c390e-2219-4364-9b46-1e09f3261ea7",
+        "af373e36-efe4-4082-97f9-012f828c4622"
+      ],
+      "approved_route": "claude/claude-sonnet-5-5",
+      "task": "Decompose 12-slot PDF bounding-box adjudication across W1-W4 without mutating frozen OLD-v2/v4",
+      "input_refs": [
+        "/Users/srujansai/Desktop/ZEE/contract_ocr/recovery_002/direct_text_recovery_results_v4.json"
+      ],
+      "output_path": "/Users/srujansai/Desktop/ZEE/outputs/theme_a_l0_2026-12-15/final_acceptance/NEXT_ROUND_12SLOT_ADJUDICATION_PACKET.json",
+      "acceptance_criteria": [
+        "12 changed slots indexed with PDF page+bbox",
+        "Frozen hashes preserved"
+      ],
+      "execution_state": "RUNNING"
+    },
+    {
+      "role_id": "L0-ZEE-THEME-B-LEAD",
+      "level": "l0",
+      "lane": "zee_theme_b",
+      "reports_to": "L1-ZEE-THEME-B-BOSS",
+      "active_session_id": "be3deaf9-3163-4038-a4a0-02de5aa00a60",
+      "historical_session_ids": [
+        "b877fd25-0622-4930-8389-fff64975eda6"
+      ],
+      "approved_route": "minimax-code/m:minimax:MiniMax-M3:v:",
+      "task": "Decompose Theme A+B schema alignment and evaluation contract without rerunning frozen V5 baseline",
+      "input_refs": [
+        "/Users/srujansai/Desktop/ZEE/video_finder/next_stage/release_integrity/L1_V5_BOUNDED_INDEPENDENT_VERDICT.json"
+      ],
+      "output_path": "/Users/srujansai/Desktop/ZEE/video_finder/next_stage/NEXT_ROUND_COMPATIBILITY_CONTRACT.json",
+      "acceptance_criteria": [
+        "Schema contract defined",
+        "0 frozen V5 model invocations"
+      ],
+      "execution_state": "IDLE_ASSIGNED"
+    },
+    {
+      "role_id": "MED-W1-SOURCE",
+      "level": "worker",
+      "lane": "medical_dataset",
+      "reports_to": "L0-MEDICAL-LEAD",
+      "active_session_id": "e2052e20-b24a-402f-a2f7-12a2a8966b85",
+      "approved_route": "local/python-deterministic",
+      "task": "Hash-verify 5 prescription originals, clean-lineage artifacts, and incident snapshot",
+      "input_refs": [
+        "/Users/srujansai/Desktop/Med Dataset/work/rx_clean_redaction_2026-12-16/ATTRIBUTION_AUDIT.json"
+      ],
+      "output_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_clean_redaction_2026-12-16/ATTRIBUTION_AUDIT.json",
+      "acceptance_criteria": [
+        "5/5 input_sha256 verified"
+      ],
+      "execution_state": "BLOCKED_PENDING_OWNER_GATE"
+    },
+    {
+      "role_id": "MED-W2-INK-EXEC",
+      "level": "worker",
+      "lane": "medical_dataset",
+      "reports_to": "L0-MEDICAL-LEAD",
+      "active_session_id": "8609934a-4267-40aa-a0fb-c0400b492c82",
+      "approved_route": "local/ollama/qwen2.5vl:7b",
+      "task": "Local-only Track A OCR (qwen2.5vl:7b) and Track B clean-paper ink removal",
+      "input_refs": [
+        "/Users/srujansai/Desktop/Med Dataset/work/rx_clean_redaction_2026-12-16/ocr/manifest.json"
+      ],
+      "output_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_clean_redaction_2026-12-16/candidates/images",
+      "acceptance_criteria": [
+        "Zero hosted PHI",
+        "Outside-mask pixel diff = 0"
+      ],
+      "execution_state": "BLOCKED_PENDING_OWNER_GATE"
+    },
+    {
+      "role_id": "MED-W3-VERIFIER",
+      "level": "worker",
+      "lane": "medical_dataset",
+      "reports_to": "L0-MEDICAL-LEAD",
+      "active_session_id": "1b7aa13f-9ce3-4b80-bad4-cb294903c0bf",
+      "approved_route": "opencode/zai-coding-plan/glm-5.3",
+      "task": "Independent mechanical/schema/Hack7 7/7 verification (metadata/hashes only, zero PHI)",
+      "input_refs": [
+        "/Users/srujansai/Desktop/Med Dataset/work/rx_clean_redaction_2026-12-16/MECHANICAL_QA.json"
+      ],
+      "output_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_theme/evidence/hack7_build_2026-12-16_rerun2_official/gate_run.json",
+      "acceptance_criteria": [
+        "MECHANICAL_QA 5/5 PASS",
+        "OCR_QA 5/5 PASS",
+        "Hack7 7/7 PASS"
+      ],
+      "execution_state": "COMPLETED_AT_GATE"
+    },
+    {
+      "role_id": "MED-W4-PACKAGE",
+      "level": "worker",
+      "lane": "medical_dataset",
+      "reports_to": "L0-MEDICAL-LEAD",
+      "active_session_id": "937667f7-cad8-4296-aea8-61c67137400b",
+      "approved_route": "local/python-deterministic",
+      "task": "Compact package hygiene and incident snapshot preservation",
+      "input_refs": [
+        "/Users/srujansai/Desktop/MEDICAL_REVIEW_FINAL/PROTOCOL_v5.1.md"
+      ],
+      "output_path": "/Users/srujansai/Desktop/MEDICAL_REVIEW_FINAL/MED_RX_05_COMPACT_PACKAGE.zip",
+      "acceptance_criteria": [
+        "<=20 files, 1 MD file, zip <6MB clean"
+      ],
+      "execution_state": "COMPLETED_AT_GATE"
+    },
+    {
+      "role_id": "MC-W1-SOURCE",
+      "level": "worker",
+      "lane": "mediacell",
+      "reports_to": "L0-MEDIACELL-LEAD",
+      "active_session_id": "a39de773-9da0-4b3b-9380-4b9609f37928",
+      "approved_route": "claude/claude-sonnet-5-5",
+      "task": "Verify 117-company 13-column CSV baseline and 196-row canonical deduplication",
+      "input_refs": [
+        "/Users/srujansai/Desktop/mediaCell/MEDIACELL_CONTACTS.csv"
+      ],
+      "output_path": "/Users/srujansai/Desktop/mediaCell/SEND_TO_VINAY/MEDIACELL_CONTACTS_CANONICAL_196.csv",
+      "acceptance_criteria": [
+        "165 active + 31 HOLD verified"
+      ],
+      "execution_state": "COMPLETED_AT_GATE"
+    },
+    {
+      "role_id": "MC-W2-REPAIR",
+      "level": "worker",
+      "lane": "mediacell",
+      "reports_to": "L0-MEDIACELL-LEAD",
+      "active_session_id": "8b198d4a-c753-498e-8a76-38c6b3be0254",
+      "approved_route": "claude/claude-sonnet-5-5",
+      "task": "Prepare S26 STATUS.md reference remediation and re-pin script",
+      "input_refs": [
+        "/Users/srujansai/Desktop/mediaCell/STATUS.md"
+      ],
+      "output_path": "/Users/srujansai/Desktop/mediaCell/work/mc007/NEXT_ROUND_S26_REPIN_PLAN.json",
+      "acceptance_criteria": [
+        "79/79 target remediation staged"
+      ],
+      "execution_state": "IDLE_AWAITING_NEXT_ROUND"
+    },
+    {
+      "role_id": "MC-W3-VERIFIER",
+      "level": "worker",
+      "lane": "mediacell",
+      "reports_to": "L0-MEDIACELL-LEAD",
+      "active_session_id": "dc67e6b9-8192-422f-88eb-e2aaa48041a1",
+      "approved_route": "opencode/zai-coding-plan/glm-5.3",
+      "task": "Independent QA verification (CRC 9/9, restore 8/8, MRR QA 8/8, --skip-emit battery)",
+      "input_refs": [
+        "/Users/srujansai/Desktop/VS R&D CP/05_returns/mediacell/MC-2026-12-16-007_FINAL_RETURN_v3_CORRECTED.md"
+      ],
+      "output_path": "/Users/srujansai/Desktop/VS R&D CP/05_returns/mediacell/MC-2026-12-16-007_VERIFY_RECEIPT.json",
+      "acceptance_criteria": [
+        "Independent verifier model != generator model"
+      ],
+      "execution_state": "COMPLETED_AT_GATE"
+    },
+    {
+      "role_id": "MC-W4-PACKAGE",
+      "level": "worker",
+      "lane": "mediacell",
+      "reports_to": "L0-MEDIACELL-LEAD",
+      "active_session_id": "b1e2f28b-f457-41c6-a6c5-b80cd68d9ef9",
+      "approved_route": "claude/claude-sonnet-5-5",
+      "task": "Packaging integrity, outreach.md, verification.md, and 18-member ZIP custody",
+      "input_refs": [
+        "/Users/srujansai/Desktop/mediaCell/MEDIACELL_OUTREACH.md",
+        "/Users/srujansai/Desktop/mediaCell/MEDIACELL_VERIFICATION.md"
+      ],
+      "output_path": "/Users/srujansai/Desktop/mediaCell/work/mc007/packaging/delivery_backup/MEDIACELL_DELIVERABLE_2026-12-16.zip",
+      "acceptance_criteria": [
+        "18/18 pin matches",
+        "No external send"
+      ],
+      "execution_state": "BLOCKED_PENDING_OWNER_GATE"
+    },
+    {
+      "role_id": "ZEE-A-W1-REPAIR",
+      "level": "worker",
+      "lane": "zee_theme_a",
+      "reports_to": "L0-ZEE-THEME-A-LEAD",
+      "active_session_id": "f128c472-bfc6-4aff-8e40-eeed5761561d",
+      "approved_route": "claude/claude-sonnet-5-5",
+      "task": "Scanned & Direct-v4 contract extraction consolidation with PDF page+bbox spans",
+      "input_refs": [
+        "/Users/srujansai/Desktop/ZEE/contract_ocr/recovery_002/direct_text_recovery_results_v4.json"
+      ],
+      "output_path": "/Users/srujansai/Desktop/ZEE/outputs/theme_a_l0_2026-12-15/final_acceptance/accuracy_metrics_current.json",
+      "acceptance_criteria": [
+        "131/131 provenance",
+        "0 false FOUND"
+      ],
+      "execution_state": "COMPLETED_AT_GATE"
+    },
+    {
+      "role_id": "ZEE-A-W2-ADJUDICATE",
+      "level": "worker",
+      "lane": "zee_theme_a",
+      "reports_to": "L0-ZEE-THEME-A-LEAD",
+      "active_session_id": "692f0423-7fe5-4c31-a253-a05bef06bf22",
+      "approved_route": "claude/claude-sonnet-5-5",
+      "task": "12-slot NEW-v2 vs OLD-v2 contract PDF visual crop adjudication",
+      "input_refs": [
+        "/Users/srujansai/Desktop/VS R&D CP/05_returns/zee/THEME_A_OLD_NEW_V2_SLOT_RECONCILIATION_2026-12-17.json"
+      ],
+      "output_path": "/Users/srujansai/Desktop/ZEE/outputs/theme_a_l0_2026-12-15/final_acceptance/NEXT_ROUND_12SLOT_ADJUDICATION_PACKET.json",
+      "acceptance_criteria": [
+        "12 changed slots checked against source PDFs"
+      ],
+      "execution_state": "IDLE_AWAITING_NEXT_ROUND"
+    },
+    {
+      "role_id": "ZEE-A-W3-VERIFIER",
+      "level": "worker",
+      "lane": "zee_theme_a",
+      "reports_to": "L0-ZEE-THEME-A-LEAD",
+      "active_session_id": "1ab982bf-487f-4ef9-9f5d-e4427c7db660",
+      "approved_route": "opencode/zai-coding-plan/glm-5.3",
+      "task": "Independent verification of 42/42 scanned subset & 168-slot metrics",
+      "input_refs": [
+        "/Users/srujansai/Desktop/ZEE/outputs/theme_a_l0_2026-12-15/final_acceptance/accuracy_metrics_current.json"
+      ],
+      "output_path": "/Users/srujansai/Desktop/VS R&D CP/05_returns/zee/THEME_A_L2_RECONCILIATION_2026-12-16.md",
+      "acceptance_criteria": [
+        "Independent verifier model != generator model"
+      ],
+      "execution_state": "COMPLETED_AT_GATE"
+    },
+    {
+      "role_id": "ZEE-A-W4-UI",
+      "level": "worker",
+      "lane": "zee_theme_a",
+      "reports_to": "L0-ZEE-THEME-A-LEAD",
+      "active_session_id": "49394f3e-eb9a-44dc-a68f-1da9b7ae8fdf",
+      "approved_route": "opencode/google/gemini-3.5-flash-lite",
+      "task": "Bounded Basic UI backend/frontend verification (UI expansion deferred until backend contract settled)",
+      "input_refs": [
+        "/Users/srujansai/Desktop/ZEE/contract_ocr/ui_verification/UI_VERIFICATION_REPORT.md"
+      ],
+      "output_path": "/Users/srujansai/Desktop/ZEE/contract_ocr/ui_verification/UI_VERIFICATION_REPORT.md",
+      "acceptance_criteria": [
+        "56/56 backend + 67/67 UI tests"
+      ],
+      "execution_state": "COMPLETED_AT_GATE"
+    },
+    {
+      "role_id": "ZEE-B-W1-INDEX",
+      "level": "worker",
+      "lane": "zee_theme_b",
+      "reports_to": "L0-ZEE-THEME-B-LEAD",
+      "active_session_id": "de956ffb-fa64-49db-bfcb-859cf480680f",
+      "approved_route": "opencode/zai-coding-plan/glm-5.3",
+      "task": "180-frame index + 3-transcript retrieval baseline & dataset provenance",
+      "input_refs": [
+        "/Users/srujansai/Desktop/VS R&D CP/05_returns/zee/THEME_B_RETURN_2026-12-14.md"
+      ],
+      "output_path": "/Users/srujansai/Desktop/VS R&D CP/05_returns/zee/THEME_B_METRIC_CORRECTION_2026-12-15.json",
+      "acceptance_criteria": [
+        "Hit@5=0.7857, MRR@5=0.6667 verified"
+      ],
+      "execution_state": "COMPLETED_AT_GATE"
+    },
+    {
+      "role_id": "ZEE-B-W2-SCHEMA",
+      "level": "worker",
+      "lane": "zee_theme_b",
+      "reports_to": "L0-ZEE-THEME-B-LEAD",
+      "active_session_id": "ea3e7f56-36c2-400e-b9fc-23ce296b2af4",
+      "approved_route": "opencode/minimax-coding-plan/MiniMax-M4",
+      "task": "Theme A + Theme B output schema compatibility & query contract specification",
+      "input_refs": [
+        "/Users/srujansai/Desktop/ZEE/video_finder/next_stage/NEXT_ROUND_COMPATIBILITY_CONTRACT.json"
+      ],
+      "output_path": "/Users/srujansai/Desktop/ZEE/video_finder/next_stage/NEXT_ROUND_COMPATIBILITY_CONTRACT.json",
+      "acceptance_criteria": [
+        "No rerun of sealed V5 method"
+      ],
+      "execution_state": "IDLE_AWAITING_NEXT_ROUND"
+    },
+    {
+      "role_id": "ZEE-B-W3-VERIFIER",
+      "level": "worker",
+      "lane": "zee_theme_b",
+      "reports_to": "L0-ZEE-THEME-B-LEAD",
+      "active_session_id": "d2e109fb-3254-4e6d-9cd2-84ce197d025e",
+      "approved_route": "opencode/google/gemini-3.5-flash-lite",
+      "task": "Independent V5 holdout integrity verification (15/15 PASS, NO-GO preserve baseline)",
+      "input_refs": [
+        "/Users/srujansai/Desktop/ZEE/video_finder/next_stage/release_integrity/L1_V5_BOUNDED_INDEPENDENT_VERDICT.json"
+      ],
+      "output_path": "/Users/srujansai/Desktop/VS R&D CP/05_returns/zee/THEME_B_V5_FINAL_RELEASE_DECISION_2026-12-16.md",
+      "acceptance_criteria": [
+        "15/15 arithmetic integrity",
+        "0 extra model invocations"
+      ],
+      "execution_state": "COMPLETED_AT_GATE"
+    },
+    {
+      "role_id": "ZEE-B-W4-HOSTING",
+      "level": "worker",
+      "lane": "zee_theme_b",
+      "reports_to": "L0-ZEE-THEME-B-LEAD",
+      "active_session_id": "be3deaf9-3163-4038-a4a0-02de5aa00a60",
+      "approved_route": "opencode/freellmapi/qwen3.8-27b",
+      "task": "VaultStack loopback hosting health & Nilesh compatibility check (no Nilesh process edits)",
+      "input_refs": [
+        "/Users/srujansai/Desktop/VS R&D CP/05_returns/zee/THEME_B_HOSTING_L1_ACCEPTANCE_2026-12-15.md"
+      ],
+      "output_path": "/Users/srujansai/Desktop/VS R&D CP/05_returns/zee/THEME_B_HOSTING_L1_ACCEPTANCE_2026-12-15.md",
+      "acceptance_criteria": [
+        "14/14 loopback ranks verified",
+        "Nilesh processes untouched"
+      ],
+      "execution_state": "COMPLETED_AT_GATE"
+    }
+  ],
+  "paused_or_held_roles": [
+    {
+      "role_id": "L1-RAGRL-BOSS",
+      "level": "l1",
+      "lane": "rag_rl",
+      "session_id": "60f50c5a-2852-491b-b0bd-9927e3912c6f",
+      "state": "PAUSED_BY_OWNER"
+    },
+    {
+      "role_id": "L1-VAULT-VISION-BOSS",
+      "level": "l1",
+      "lane": "vault_vision",
+      "session_id": "2b6a8ae2-6b8f-4172-ad55-b15beee9ebee",
+      "state": "PAUSED_BY_OWNER"
+    },
+    {
+      "role_id": "L1-P05-SECOND-BRAIN",
+      "level": "l1",
+      "lane": "p05_second_brain",
+      "session_id": "23f4e6c7-3188-4de9-ad2c-a84071f64a41",
+      "state": "HOLD"
+    }
+  ],
+  "rev3_live_reconciliation": {
+    "path": "04_dispatch/REV3_LIVE_EXECUTION_ROSTER_2026-12-17.json",
+    "recorded_at": "2026-12-17T18:02:28.244986+05:30",
+    "running_total": 8,
+    "target_met": false
+  }
+}

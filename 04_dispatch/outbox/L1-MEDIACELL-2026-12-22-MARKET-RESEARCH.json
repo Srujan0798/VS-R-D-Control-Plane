@@ -1,0 +1,40 @@
+{
+  "packet_id": "L1-MEDIACELL-2026-12-22-MARKET-RESEARCH",
+  "created_ist": "2026-12-22T01:55:30+05:30",
+  "created_by": "MEDIACELL-L1 (in VS R&D CP control plane)",
+  "upstream_packet": "04_dispatch/outbox/L2-MEDIACELL-2026-12-22-MARKET-RESEARCH.json (control plane)",
+  "destination": "MEDIACELL-L0 via Paseo workspace wks_d90968e3bafc9f67, provider nvidia-nim/nvidia/minimaxai/minimax-m3.1-flash, mode build, ONE message = entire contract",
+  "priority": "P1 - closes pending Vinay ask from 15 Dec, never delivered",
+  "verified_source_evidence": {
+    "vinay_exact_words_15dec_2150_IST": "Please share the market research report for data companies you prepared",
+    "source_file": "/Users/srujansai/Desktop/VS R&D CP/02_memory/sources/whatsapp/2026-12-15/WhatsApp Chat with Vinay Gahlot.txt",
+    "source_line": 1510,
+    "note": "Vinay says 'you prepared' - he assumed a report existed; none was ever shared; no reply to this ask in the export. Packet paraphrase verified against the export."
+  },
+  "task_entire_scope": "Compile the market research report on DATA COMPANIES Vinay asked for - a real, structured, source-cited draft the owner can review and choose to send. Categories: (A) data-annotation vendors, (B) data marketplaces/crowdsourcing, (C) synthetic-data companies, (D) RLHF/preference-data specialists, (E) domain-specific data companies (medical, Indic/multilingual, speech/OCR). For each category: representative companies, positioning, public pricing where available, strengths/gaps, moats. Include market sizing where credible public sources exist (cite them), buying criteria of AI labs/enterprises, and where a Vault-Stack-like Indic/multilingual data + OCR/redaction capability fits and differentiates. Clearly separate VERIFIED PUBLIC FACTS vs INFERENCE vs GAPS needing Vinay's input.",
+  "acceptance_criteria": [
+    "Report draft V1 complete: >= 8 sections, every factual claim carries a source citation with URL and access date 2026-12-22",
+    "Verified vs inferred vs gaps separation is explicit (a claim without a cited source is a GAP, never a fact)",
+    "Vault-Stack fit/differentiation section grounded in actual capability evidence from portfolio memory paths, not invented",
+    "NO outreach to any company, NO external sends - draft for owner only",
+    "Machine summary JSON + L0 completion return with per-section citations and command evidence"
+  ],
+  "deliverables": [
+    "work/market_research_data_companies_2026-12-22/MARKET_RESEARCH_DATA_COMPANIES_DRAFT_V1.md",
+    "work/market_research_data_companies_2026-12-22/summary.json",
+    "work/market_research_data_companies_2026-12-22/L0_COMPLETION_RETURN_2026-12-22.json (L0->L1 completion report with hashes)"
+  ],
+  "excluded_scope": [
+    "no outreach, no external sends, no contact with Vinay/Nilesh by agents",
+    "no fabrication of market numbers",
+    "no modification of frozen canonical outputs (MEDIACELL_CONTACTS.md/.csv, MEDIACELL_OUTREACH.md, MEDIACELL_VERIFICATION.md, work/FINAL_REJECTED.csv, work/FINAL_QA.md, MANIFEST.sha256, variant_C_expansion/E4_expansion_verification.md)",
+    "no git push, no rm, no deletions, no writes outside work/market_research_data_companies_2026-12-22/ except this inbox packet record"
+  ],
+  "communication_protocol_binding": "L0 reports to L1 once at completion (or hard blocker). Workers->L0 only if used. No status spam.",
+  "hard_rules": "Never fabricate facts, sources, or completion. If websearch/webfetch is unavailable on the route, mark unverifiable claims as GAPS instead of inventing them. Preserve source history. Acceptance = files on disk + sha256 + command output.",
+  "revision_1_2026-12-22_0159_IST": {
+    "discovery": "Prior session already wrote 4 files in work/market_research_data_companies_2026-12-22/ at 00:56-01:01 IST (draft MD 105570 B, summary json 33960 B, completion json 46511 B, raw notes 35203 B) with 34-source register and three-way evidence labels.",
+    "revised_contract": "L0 redirected to independent verification pass (structure, citation integrity, web spot-checks, labels, Vault-Stack fit grounding, no-outreach, gaps) writing only L0_VERIFICATION_RETURN_2026-12-22.json; existing 4 files must not be modified.",
+    "reason": "Avoid clobbering verified prior work; L1 independently verifies acceptance evidence."
+  }
+}

@@ -1,0 +1,51 @@
+# Checkpoint: ZEE Theme A Contract OCR - RowLabel Packet ZEE-A-2026-12-15-ROWLABEL-002
+
+- **Packet ID**: `ZEE-A-2026-12-15-ROWLABEL-002`
+- **Target L1 Supervisor**: `b0eedd8d-c199-4880-b653-508e785852be`
+- **L0 Execution Worker**: OpenCode Agent (Session running in `/Users/srujansai/Desktop/ZEE/contract_ocr`)
+- **Rule Version**: `ZEE-A-2026-12-15-ROWLABEL-V10`
+- **Timestamp**: 2026-12-15T13:10:00+05:30
+
+## 1. Executive Summary & Deliverables
+This checkpoint records the successful, evidence-grounded execution of packet `ZEE-A-2026-12-15-ROWLABEL-002`. Building upon the predecessor `CONSOLIDATION-001`, this pass introduced a rigorous **windowed strict row-label adjacency rule** and a **sentence-shaped clause fragment filter**, successfully closing the row-blind winner selection flaw without OCR re-runs, model calls, or GPU usage.
+
+All outputs have been written to newly-named files under `recovery_002/scanned_remote/`:
+- `adwise_candidate_v3_consolidated_rowlabel.json`
+- `dubuzz_candidate_v3_consolidated_rowlabel.json`
+- `etisalat_candidate_v3_consolidated_rowlabel.json`
+
+Versioned script used:
+- `recovery_002/reselect_consolidated_v2.py`
+
+## 2. Boundary Integrity & Compliance
+- **Frozen Runner SHA-256**: `e33bd2c7571245349dabb08625716759f030de441f4179232bddcff0e381c91f` (`candidate_attempt2/run_scanned_candidate_v2.py`) — **UNMODIFIED**.
+- **Original Audited Artifacts SHA-256**: Byte-identical to pre-run state.
+- **Predecessor Consolidated Fixed Artifacts**: Read-only, untouched.
+- **Theme B Service**: Alive on remote loopback `127.0.0.1:8101` (PID `2678357`), returning HTTP 200.
+- **Nilesh Processes**: Untouched (`1247768`, `1247765`, `2350575`).
+- **GPU Usage**: Zero GPU jobs started (`nvidia-smi` shows only Nilesh processes).
+
+## 3. Adjudication of Confirmed Wrong-Row Cases & Regressions
+1. **adwise.territory**: Corrected to p1 `'Worldwide subject to availability region wise'` via strict row-label adjacency (label at line 52 `'Licensed Territory'`, value at line 53). Defeated higher confidence wrong-row p18 'Hindi'.
+2. **adwise.kind_of_licensed_rights**: Corrected to p1 `'Non-exclusive FVOD, AVOD rights'`.
+3. **etisalat.territory**: Evaluated and correctly reported as an OPEN item with complete candidate lineage and UNCERTAIN status, avoiding any fabricated coordinates or spliced strings.
+4. **dubuzz.excluded_territory**: Corrected to OPEN / UNCERTAIN status (mid-sentence fragment eliminated from confident consolidated layer).
+5. **dubuzz.exclusivity**: Corrected to p2 `'Exclusive AVOD & SVOD for Urduflix Non-exclusive for Youtube and Facebook.'` via windowed label adjacency matching label at line 38 `'Exclusivity'`.
+6. **dubuzz.name_of_sub_licensee**: Reported as OPEN / UNCERTAIN due to lack of standalone label row, preserving complete candidate competing list.
+7. **adwise.subtitling_rights**: Corrected to p1 `'English subject to availability'` with explicit row label at line 43 `'Subtitling Rights'`.
+8. **dubuzz.term_of_agreement**: Reported as OPEN / UNCERTAIN, preserving lineage and provenance.
+9. **Regression 1 (dubuzz.territory)**: Preserved at p2 `'Pakistan only'` (label at line 7, value at line 8).
+10. **Regression 2 (etisalat.excluded_territory)**: Preserved at p2 `'GCC'` (label at line 24, value at line 26).
+
+## 4. WATCH-A & WATCH-B Adjudication Record
+- **WATCH-A dubuzz p3 (`permitted_languages`)**: Not a defect. OCR p3 line 2 = `'Authorized Language'`, line 3 = `'Hindi with English subtitles.'` (valid label adjacency). Kept.
+- **WATCH-A dubuzz p17 (`permitted_languages`)**: Confirmed defect. Value came from clause prose (`'not limited to subtitled or dubbed versions'`). Correctly handled.
+- **WATCH-B adwise p1, adwise p15, etisalat p31 (`specific_restrictions` vs `territory`)**: Identified as the shared-cell multi-attribute extraction flaw. Handled via collision detection and demotion to OPEN / UNCERTAIN where evidence overlaps.
+
+## 5. Verification, Semantic Check & Pytest Results
+- **Verifier (`verify_scanned_candidate.py`)**:
+  - `adwise`: 14/14 FOUND, Integrity: PASS
+  - `dubuzz`: 14/14 FOUND, Integrity: PASS
+  - `etisalat`: 14/14 FOUND, Integrity: PASS
+- **Pytest**: `45 passed, 5 warnings in 26.22s` (Exact local observation).
+- **Remote Service Check**: HTTP 200 on `http://127.0.0.1:8101/`.

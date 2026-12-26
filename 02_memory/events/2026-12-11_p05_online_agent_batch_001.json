@@ -1,0 +1,69 @@
+{
+  "event_id": "2026-12-11_p05_online_agent_batch_001",
+  "recorded_at": "2026-12-11T16:31:20+05:30",
+  "source": {
+    "type": "owner_supplied_online_agent_protocol_and_context_archives",
+    "speaker": "Srujan Sai",
+    "confidence": "high for file moves, hashes, CRC and manifest verification; adoption remains source-reviewed"
+  },
+  "summary": "Srujan explicitly authorized using, merging and deduplicating the online-agent protocol/reference material and keeping copies. Seven P05 files were moved out of Downloads into the existing Media Second Brain workspace. Original archives are preserved. ZIP member auditing extracted 60 unique files and skipped 29 exact duplicate extracted copies without deleting anything; skipped bytes remain recoverable inside the original ZIPs.",
+  "canonical_source_root": "/Users/srujansai/Desktop/Media Second Brain/_inbox_from_L1/sources/2026-12-11/online_agent/",
+  "move_manifest": {
+    "path": "/Users/srujansai/Desktop/Media Second Brain/_inbox_from_L1/sources/2026-12-11/online_agent/SOURCE_MOVE_MANIFEST.json",
+    "sha256": "9611ffe0eb12eb48b8fb0e46f888d176f5a3362f95a441b02f30d0095e476e91",
+    "originals_moved": 7,
+    "zip_members_audited": 90,
+    "unique_members_extracted": 60,
+    "exact_duplicates_skipped": 29,
+    "errors": 0,
+    "downloads_remaining_for_these_five_files": 0
+  },
+  "originals": [
+    {"file": "P05_PROJECT_GUT_CONTINUATION_ADDENDUM_2026-12-11.md", "sha256": "b6aca15b913045a1c6eb02fc54b367257fbf3a535054f0819dd693b2593ee23e"},
+    {"file": "P05_PROJECT_GUT_CONTINUATION_ADDENDUM_2026-12-11.zip", "sha256": "3a6081dd2620a34ba22b7570623ad3df1a228878358cfca8027f61ec448b821f"},
+    {"file": "P05-MEDIA-SECOND-BRAIN-PROTOCOL-UPGRADE-2026-12-11.zip", "sha256": "2d91505c1b9f95695e607e15675fa978a8d8c881abf44d3d1a85bd7433ca582a"},
+    {"file": "P05-SELF-CONTAINED-KNOWLEDGE-ARCHIVE-2026-12-11.zip", "sha256": "956d119bed192d13c215d0e4f4d2023b449fd8aca2bb586b4f4ea1b1b30b4716"},
+    {"file": "PROJECT-GUT-FINAL-CONTEXT-RECONSTRUCTION-2026-12-11.zip", "sha256": "56edf4b364e649127adad4c85b4dc57df396a1985c860d485a66fd9a64b04516"},
+    {"file": "P05_LAST_MILE_EXECUTION_DIRECTIVE_DO_THE_WORK.md", "sha256": "def50535b80b93c068fb2deed1fa81df662585ad367318a28a9738640b3be94c"},
+    {"file": "P05-COMPACT-LOSSLESS-CONTENT-CONSOLIDATION-2026-12-11.zip", "sha256": "1f0649f1bfde41eab9f6ee1bb300c27c5700a1b0247bd8d051ddf8fe37f53e38"}
+  ],
+  "internal_manifest_verification": [
+    {"archive": "P05-SELF-CONTAINED-KNOWLEDGE-ARCHIVE-2026-12-11.zip", "manifest_rows": 52, "errors": 0, "result": "PASS"},
+    {"archive": "PROJECT-GUT-FINAL-CONTEXT-RECONSTRUCTION-2026-12-11.zip", "manifest_rows": 24, "errors": 0, "result": "PASS"}
+  ],
+  "compact_consolidation_verification": {
+    "path": "/Users/srujansai/Desktop/Media Second Brain/_inbox_from_L1/sources/2026-12-11/online_agent/COMPACT_CONSOLIDATION_VERIFICATION.json",
+    "sha256": "387df09dc7bac42b41fac0f528c2440721be8ddf7a746c76116b53896d0ecb36",
+    "source_entries": 54,
+    "consolidated_payloads": 54,
+    "content_matches_after_crlf_and_wrapper_newline_normalization": 54,
+    "result": "PASS_ALL_54_CONTENT_COMPLETE_NOT_BYTE_LOSSLESS",
+    "boundary": "All 54 source payloads and original hashes/sizes verify. This is content-complete text consolidation, not a byte-lossless substitute for original ZIPs or binary Office formats."
+  },
+  "cross_workspace_duplicates": {
+    "count": 4,
+    "items": "One WhatsApp export and three older call transcript JSONs are byte-identical to existing CP canonical sources. They are reference-only and are not new P05 requirements or independent corroboration. Exact paths/hashes are in SOURCE_MOVE_MANIFEST.json."
+  },
+  "late_directory_duplicates": {
+    "manifest": "/Users/srujansai/Desktop/Media Second Brain/_inbox_from_L1/sources/2026-12-11/online_agent/LATE_DOWNLOADS_DUPLICATE_MANIFEST.json",
+    "sha256": "24ffe16275528c43f497790415bd79eb8bdfdcd9ba0536f2003b20d065cbef0b",
+    "directories": 2,
+    "files": 12,
+    "disposition": "All twelve files are exact duplicates of existing P05/online-agent sources and were quarantined with hashes preserved; no new unique source or requirement was added. One .DS_Store remained quarantined with its parent and is not evidence."
+  },
+  "adoption_rules": [
+    "The continuation addendum and protocol archives are candidate mechanisms and reference context, not self-executing authority or proof of client approval.",
+    "Merge compatible work into existing canonical P05 documents/implementation; do not create a competing protocol stack or restart the sealed P05-002 baseline.",
+    "Preserve original archives and all unique source versions. Exact duplicates are skipped during extraction, not deleted. Semantic duplicates/contradictions require source review, not hash-based guessing.",
+    "The newest Dec 11 Vinay meeting remains the newest direct requirements discussion. Older protocols cannot override its confidentiality, deterministic/hybrid, human-decision or evidence requirements.",
+    "No real client rows in synthetic fixtures, public queries, external messages or online-agent handoffs. No external contact, production deployment, git push or rm."
+  ],
+  "routing": {
+    "p05_media_second_brain": "P05-2026-12-11-004-SWARM plus active P05-2026-12-11-003A integration",
+    "rag_rl": "NO_CHANGE",
+    "medical_dataset": "NO_CHANGE",
+    "vault_vision": "NO_CHANGE",
+    "mediacell": "NO_CHANGE"
+  },
+  "external_action": "none"
+}

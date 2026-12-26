@@ -1,0 +1,42 @@
+{
+  "confirmed_at": "2026-12-14T14:52:03+05:30",
+  "lane": "P04 mediaCell",
+  "state": "STOPPED_OWNER_HOLD",
+  "stop_record": "05_returns/mediacell/STOP_2026-12-14.md",
+  "stop_record_sha256": "547065f4001d22d37141afb452a23edc3a4764a30b6de45d06b973b666091993",
+  "handoff": "05_returns/mediacell/VINAY_HANDOFF_2026-12-14.md",
+  "handoff_sha256": "b130bbc9c5a80cdfd624962d3aac0285f6a2047828bd9931a140ddbeabc08a56",
+  "handoff_local_cp_byte_identical": true,
+  "hourly_heartbeat": {
+    "id": "5fb9ba15",
+    "action": "DELETED",
+    "success": true
+  },
+  "six_hour_schedule": {
+    "id": "7c657da3",
+    "action": "PAUSED",
+    "status_verified": "paused",
+    "next_run_at": null
+  },
+  "l0": {
+    "agent_id": "c8d7bd2b-c254-4aa4-80c5-9ab3bc5ce288",
+    "runtime_state_verified": "idle",
+    "label_status": "STOPPED_OWNER_HOLD",
+    "hold_until": "2026-12-19"
+  },
+  "l1": {
+    "agent_id": "2f09c361-4dd1-452d-9d66-b26508cecc5e",
+    "label_status": "STOPPED_OWNER_HOLD",
+    "hold_until": "2026-12-19",
+    "note": "Current session remains open only to complete this stop report; no execution schedule remains"
+  },
+  "accepted_manifest": "6/6 OK",
+  "mc002_sealed_sha256": "5120f12d40c06e3c3e4cea27817cd1f4aa598a73a36461e7ca30ee7a2414c34e",
+  "agents_archived_retired_or_deleted": false,
+  "external_action": "NONE",
+  "resume_conditions": [
+    "Fresh explicit owner resume directive",
+    "Vinay self-search list received and ingested with provenance",
+    "Real rights-cleared local asset with all ten rights dimensions evidenced"
+  ]
+}

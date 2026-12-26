@@ -1,0 +1,48 @@
+{
+  "packet_id": "VV-2026-12-06-020",
+  "supersedes": null,
+  "source_event_id": "2026-12-06_vv_019_verified_001",
+  "created_at": "2026-12-06T22:52:00+05:30",
+  "target_project": "vault_vision",
+  "target_agent_id": "cbce7613-b652-4ea1-ade7-e993d37fb091",
+  "classification": "READONLY_CENSUS_DRAFT",
+  "priority": "LOW",
+  "summary": "Srujan directed 2026-12-06 ~20:45 IST: do not stop, keep leads working (route change if a model runs out). VV-020 advances VV-L08 (data and method links) by its exact backlog next step as far as local evidence allows: 'one line per link (X data, LlamaIndex agentic OCR, LightOn, Datalab/Surya) as a card or a row in harness/kb/radar.csv; LightOn and Surya already have partial coverage (R1_LICENCE_LINEAGE.md:91, card w5-card-surya). Needs: owner supplies the missing links; web read only. Blocked by: the ledger gives no URLs for the X and LlamaIndex items.' This packet censuses what link evidence already exists on disk for each named item (URLs, citations, licence notes), drafts radar rows/cards ONLY for items with disk-grounded links, and lists the rest as MISSING-LINK with the exact owner question — no web browsing, no invented URLs, radar.csv itself not edited.",
+  "source_evidence": {
+    "prior_packet": "VV-2026-12-06-019 (L1-verified PASS): VV-L15 curve complete to list end; no vocabulary decision taken",
+    "vv_l08_row": "BACKLOG VV-L08: data and method links; one line per link (X data, LlamaIndex agentic OCR, LightOn, Datalab/Surya) as card or radar.csv row; LightOn and Surya partial coverage (R1_LICENCE_LINEAGE.md:91, card w5-card-surya); needs owner-supplied missing links; web read only otherwise; blocked by ledger giving no URLs for X and LlamaIndex items",
+    "radar_target": "harness/kb/radar.csv (read-only in this packet; draft rows are sidecar proposals)",
+    "licence_context": "R1_LICENCE_LINEAGE.md:91 partial LightOn/Surya coverage per backlog — verify exact lines from disk"
+  },
+  "instructions": [
+    "Task 0 — Named WT block first (board rule). harness/PASTES.md (ACTIVE Phase 1 block) authorises only dispatched Hack7 workers running named WT blocks from harness/hack7/tasks/WT-*.md. Before any census, create harness/hack7/tasks/WT-VV-L08-RADAR-20261206.md with Status: ACTIVE, this packet id (VV-2026-12-06-020), scope, hard limits and closeout mirroring the VV-007-019 WT pattern (header Status updated to CLOSED at closeout, not only the Result section), then work only under that block. If you judge even this insufficient authority, decline again plainly and stop — do not touch radar.csv either way (read-only in this packet regardless).",
+    "Task 1 — Link census (read-only, no web). For each named item — X data, LlamaIndex agentic OCR, LightOn, Datalab, Surya — search the repo (docs/, harness/kb/, harness/hack7/research/, licence lineage files) for already-recorded URLs/citations: exact URL strings, file:line, and what claim each URL supports. Classify per item: GROUNDED (URL on disk), PARTIAL (mention without URL, or URL without claim context), MISSING (no URL on disk). Copy URLs byte-exactly from disk; never reconstruct or guess a URL from memory.",
+    "Task 2 — Draft radar rows (sidecar only). Under harness/hack7/analysis/VV-L08/ write draft radar rows for GROUNDED/PARTIAL items in radar.csv's exact schema (header copied from the live file), plus a MISSING-LINK list with one precise owner question per missing item (what link, for which claim). radar.csv itself is NOT edited. Existing w5-card-surya / LightOn partial coverage is summarised and cross-referenced, not duplicated as new claims.",
+    "Task 3 — Return to 05_returns/vault_vision/VV-2026-12-06-020_return.md in your workspace (state if CP copy needed L1 copying), with per-item classification table, quoted URLs with file:line, sha256 ledger (radar.csv before/after proof unchanged, draft rows, cited files), STATUS.log PASS lines, BACKLOG.md VV-L08 row appended. Close WT header + Result CLOSED."
+  ],
+  "acceptance_criteria": [
+    "WT-VV-L08-RADAR-20261206.md ACTIVE before census, header CLOSED at end; writes only harness/hack7/** + harness/STATUS.log + return; radar.csv byte-unchanged (sha before/after in return).",
+    "Per named item (X data, LlamaIndex agentic OCR, LightOn, Datalab, Surya): classification GROUNDED/PARTIAL/MISSING with byte-exact disk-quoted URLs + file:line or explicit not-found.",
+    "Draft radar rows in exact radar.csv schema for grounded/partial items only, as sidecar proposals; missing items appear only as MISSING-LINK owner questions — zero invented URLs.",
+    "hard_negatives_v1.json byte-unchanged (03c90b7d...); TOKENS_TO_ADD_CORPUS_V1.json byte-unchanged (8cea6d0b...); CV.PILOT/OCR_PAUSED untouched; VV-005-019 artefacts not rewritten; R-LEAK 78.9% + M2 Picker disclosures restated; no web access, training/inference/GPU/download/Sarvam call; no git push, deletion, or Vinay contact."
+  ],
+  "deadline": null,
+  "dependencies": [
+    "South repo disk artefacts only (docs/, harness/kb/radar.csv, licence lineage, research cards) — read-only",
+    "BACKLOG VV-L08 row text as scope authority",
+    "CPU/local, static search only (grep/read/hash)"
+  ],
+  "excluded_scope": [
+    "No web browsing or URL invention/guessing — disk evidence only; missing links stay missing until owner supplies them.",
+    "No radar.csv edit and no card publication; drafts are sidecar proposals for owner sign-off.",
+    "No licence re-determination beyond quoting recorded lineage entries.",
+    "No edits outside harness/hack7/**, harness/STATUS.log and the return path."
+  ],
+  "confidence": "medium",
+  "approval_required": false,
+  "delivery_status": "completed",
+  "acknowledged": true,
+  "l1_verification_event": "02_memory/events/2026-12-06_vv_020_verified_001.json",
+  "return_path": "05_returns/vault_vision/VV-2026-12-06-020_return.md (L1-copied byte-identical from South workspace)",
+  "return_sha256": "4f29d8bf3a21562795bb17ff798a579345d5e6e843f7cb691a35c02802137d06"
+}

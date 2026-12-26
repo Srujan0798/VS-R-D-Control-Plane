@@ -9,7 +9,7 @@
   "classification": "ASSIGNMENT",
   "summary": "THE MAIN UPDATE from the 29 Nov call. Scope: remove personally identifiable information (names, patient data) from the medical samples by blanking it, before any fine-tuning. The purpose is to prepare datasets for frontier-model companies. Fine-tuning has not started and was not assigned in this call, so G-TRAIN stays closed. The deliverable is de-identification.",
   "source_evidence": [
-    "Source: the 29 Nov 2026 call with Vinay (recorded after the resolved 28 Nov disagreement; a normal working call). The transcript has no speaker labels: attributions are inferred. Event: /Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/events/2026-11-29_call_vinay_001.json. Raw: /Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/sources/Vinay_Gahlot_07976828201__20261129153435.json (read-only).",
+    "Source: the 29 Nov 2026 call with Vinay (recorded after the resolved 28 Nov disagreement; a normal working call). The transcript has no speaker labels: attributions are inferred. Event: /Users/srujansai/Desktop/VS R&D CP/02_memory/events/2026-11-29_call_vinay_001.json. Raw: /Users/srujansai/Desktop/VS R&D CP/02_memory/sources/Vinay_Gahlot_07976828201__20261129153435.json (read-only).",
     "seg 016-038 (02:18-03:51): 'I'll share you one two samples', 'remove the personal identifiable information', 'making it completely blank'",
     "seg 066-071 (07:43-08:02): fine-tuning not started; PII removal comes first; 'That's it.'",
     "seg 072-080 (08:03-08:23): preparing datasets for frontier companies",
@@ -23,7 +23,7 @@
     "GATE, Srujan decides: G-DL for local offline ASR/VAD/diarization models. Locating PII in audio needs speech recognition; hosted ASR stays forbidden (G-PHI closed). Prepare the exact request: candidate, licence, size, offline yes/no, install command.",
     "GATE, Srujan decides: running de-identification on the real samples. Only after G-DL and a passing synthetic test.",
     "Record as open (do not assume): are the 4 raw files the samples Vinay meant; data-owner authority and delivery terms; whether a transcript is part of the deliverable; target format.",
-    "Return: write /Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/05_returns/medical_dataset/MD-2026-12-02-002_return.md (aggregates and hashes only), then message vs-r-d-cp-78. First reply now: ACK accepted or blocked."
+    "Return: write /Users/srujansai/Desktop/VS R&D CP/05_returns/medical_dataset/MD-2026-12-02-002_return.md (aggregates and hashes only), then message vs-r-d-cp-78. First reply now: ACK accepted or blocked."
   ],
   "acceptance_criteria": [
     "Step 1 controls applied, each with its verify command and output (MCP list = 0 under the Medical config).",

@@ -1,0 +1,49 @@
+{
+  "packet_id": "VV-2026-12-07-028",
+  "supersedes": null,
+  "source_event_id": "2026-12-07_call_vinay_003",
+  "created_at": "2026-12-07T13:25:00+05:30",
+  "target_project": "vault_vision",
+  "target_agent_id": "35adcf29-05bc-4c2c-9ca2-d971ebe1c69c",
+  "classification": "GPU_PILOT_PREP_AND_4_METHODS_PACKAGE",
+  "priority": "HIGH",
+  "summary": "7 Dec call (VV-L29) + Srujan clarification: Vinay already provided Vaultstack Linux GPU SSH access (srujan@100.105.243.101 over Tailscale via ~/.ssh/vinay_ocr_rsa; only local Tailscale login is pending on this Mac). Without executing SSH or GPU training until Tailscale connects: (1) build & CPU-verify `harness/hack7/pilot/prepare_pilot_manifests.py` wiring `profile_1000_slice.csv` + 400 South labelled pages into `pilot_train.py` for the 3 on-disk Apache-2.0 bases (`PaddleOCR-VL`, `LightOnOCR-2-1B`, `Qwen3-VL-2B-Instruct`); (2) write 1-command launcher `harness/pre_lv5/vaultstack/run_6h_pilot_now.sh` targeting `srujan@100.105.243.101` (`bash -n` verified); (3) write `harness/hack7/drafts/VV_READY_FOR_VINAY_2026-12-07.md` in plain owner voice (do NOT ask Vinay for GPU access we already hold!) and copy all ready Vault Vision Vinay files (`LABELING_SOP.md`, `LABELING_SAMPLES.zip`, `labelling_demo.mp4`, `VV_READY_FOR_VINAY_2026-12-07.md`) into `/Users/srujansai/Desktop/South/SEND_TO_VINAY/`.",
+  "source_evidence": {
+    "call_event": "02_memory/events/2026-12-07_call_vinay_003.json (C11-F6, C11-R3)",
+    "verified_assets": [
+      "Datasets/akshardrishti_official/ (217,393 pages, 29,414 docs, 27 GB)",
+      "harness/hack7/pilot/out/profile_1000_slice.csv + handcheck_sheet_300.csv",
+      "arc_level_1/labeled/{te,ta,kn,ml}/ (400 page JSONs)",
+      "harness/hack7/bakeoff/weights/{PaddlePaddle__PaddleOCR-VL,lightonai__LightOnOCR-2-1B,Qwen__Qwen3-VL-2B-Instruct}",
+      "harness/pre_lv5/train/pilot/pilot_train.py",
+      "harness/pre_lv5/vaultstack/pilot.sh"
+    ]
+  },
+  "instructions": [
+    "Step 0 — Confirm `docs/canon/10_M1/01_DESIGN.md` (`ba6d2bf2...`), `CV.PILOT.waiting` empty (`e3b0c442...`), and no live `OCR_PAUSED` file. Halt on drift.",
+    "Task 1 — Build and unit-test (CPU-only, zero weight loading, zero GPU/MPS) a clean adapter script `harness/hack7/pilot/prepare_pilot_manifests.py` + tests that converts `harness/hack7/pilot/out/profile_1000_slice.csv` and `arc_level_1/labeled/{te,ta,kn,ml}/*.json` (respecting 0 overlap with `test_set_300_candidates.csv`) into valid manifests consumable by `harness/pre_lv5/train/pilot/pilot_train.py` for the 3 on-disk Apache-2.0 bases (`PaddleOCR-VL`, `LightOnOCR-2-1B`, `Qwen3-VL-2B-Instruct`).",
+    "Task 2 — Write (and `bash -n` syntax-check only — DO NOT execute SSH or training!) a 1-command launcher `harness/pre_lv5/vaultstack/run_6h_pilot_now.sh` (updating/wrapping `pilot.sh` for the 3 on-disk bases, 6-hour cap, `--device cuda --dtype bf16`, ~40 GB sequential model staging).",
+    "Task 3 — Write `harness/hack7/drafts/VV_READY_FOR_VINAY_2026-12-07.md` containing: (a) 1-page plain-English summary of the 4 post-Bodhan methods (3 Apache-2.0 models incl. non-Chinese LightOnOCR-2-1B, 22-lang Indic tokenizer expansion, 15,268 matra/conjunct hard negatives, multi-engine selective re-read lifting simulated WRR 76.8%->85.4%), (b) updated 3-line CTO compute note (~40 GB free, 27 GB corpus + 1 model at a time, 6h pilot), and (c) exact manifest of the intern labelling kit (`LABELING_SOP.md`, `LABELING_SAMPLES.zip`, `labelling_demo.mp4`, `handcheck_sheet_300.csv`).",
+    "Task 4 — Write return to `05_returns/vault_vision/VV-2026-12-07-028_return.md` + byte-identical CP copy `/Users/srujansai/Desktop/VS R&D CP/05_returns/vault_vision/VV-2026-12-07-028_return.md` (`cmp` clean, shas quoted), append `STATUS` and `BACKLOG` rows counts-only."
+  ],
+  "acceptance_criteria": [
+    "Canon, CV.PILOT.waiting, LINEAGE.csv, and prior VV-005..027 artefacts verified unchanged.",
+    "Adapter script + unit tests PASS on CPU without loading weights or touching GPU/MPS; `run_6h_pilot_now.sh` passes `bash -n` and asserts 0 overlap with `test_set_300_candidates.csv`.",
+    "VV_READY_FOR_VINAY_2026-12-07.md written with zero internal harness jargon in its Vinay-facing section.",
+    "Return present at both paths `cmp` clean."
+  ],
+  "deadline": null,
+  "dependencies": [
+    "Does NOT require GPU/SSH yet; prepares everything so the 6-hour pilot launches in 1 command once Vinay confirms Vaultstack SSH."
+  ],
+  "excluded_scope": [
+    "No GPU/MPS training run, no SSH/rsync connection, no model weight loading, no downloads, no git push, no rm, no contact with Vinay.",
+    "No copying or disguising proprietary competitor processes (29 Nov guardrail)."
+  ],
+  "confidence": "high",
+  "approval_required": false,
+  "delivery_status": "delivered",
+  "acknowledged": false,
+  "dispatched_at": "2026-12-07T13:28:00+05:30",
+  "dispatch_endpoint": "opencode/opencode/subq-savant-1.4-free"
+}

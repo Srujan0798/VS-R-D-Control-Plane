@@ -1,0 +1,41 @@
+{
+  "schema": "l2_dispatch_packet_v2",
+  "packet_id": "L2-THEME-A-PRODUCT-2026-12-21-001",
+  "written_at": "2026-12-21T02:05:00+05:30",
+  "written_by": "VS-PORTFOLIO-ORCHESTRATOR (VS-L2-ORCHESTRATOR session)",
+  "owner_authority": "02_memory/sources/owner_directives/2026-12-21/owner_intent_v2_uploads/THEME_A_THEME_B_COMPLETE_ACCEPTANCE_AND_IMPLEMENTATION.md (sha256 cb3893436557af3e0589091fe299c3dc72f0568e7b2e82a4b7b74e6cc7eee8fb)",
+  "project": "zee_theme_a",
+  "destination": "Theme A implementation agent (Paseo, cwd /Users/srujansai/Desktop/ZEE)",
+  "priority": "P0 — today's owner focus",
+  "due_date": "none stated in source; today's delivery implied by the 21 Dec focus override",
+  "task": "Complete the Theme A product path end-to-end in /Users/srujansai/Desktop/ZEE/contract_ocr: upload -> PDF parsing/OCR -> typed extraction with exact source lineage -> JSON/CSV export -> functional frontend where a field click opens the exact PDF page and highlights the exact source region. Write new output directories; do not rewrite frozen bytes.",
+  "source_evidence": [
+    "Nilesh WhatsApp (02_memory/sources/whatsapp/2026-12-17/WhatsApp Chat with Nilesh_reupload_1831.txt): upload contract -> see extracted attributes and values; every value must point to the exact source PDF location, displayed on the right side; missing attributes get explicit states, never hallucinated values; accuracy and implemented functionality before UI polish.",
+    "Vinay WhatsApp 17-18 Dec (02_memory/sources/whatsapp/2026-12-18/vinay_reupload_2209/WhatsApp Chat with Vinay Gahlot.txt, ends 18 Dec 22:09): Vinay shared OpenContracts (17 Dec 23:09), ContextGem and LexNLP rows (18 Dec 01:13) and asked 'are you using them as well?'. These are benchmark candidates, not assumed fixes.",
+    "21 Dec owner directive (THEME_A_THEME_B_COMPLETE_ACCEPTANCE_AND_IMPLEMENTATION.md): required output representation, states FOUND/NOT_PRESENT/NOT_FOUND_IN_DOCUMENT/AMBIGUOUS/NEEDS_REVIEW, evidence-first UI, machine-readable export, audit trail, evaluation requirements.",
+    "20 Dec owner decisions (05_returns/control_plane/L2_OWNER_CONTINUE_ALL_SEVEN_2026-12-20.json): subLicensee = A_KEEP_FROZEN_FORM; saina_play = B_PAGE_BACKED_RECOMPOSITION; contextgem = INSTALLED_NOT_AUTHORIZED_EXTERNAL_LLM; lexnlp = isolated local probe only.",
+    "20 Dec Vinay call transcript (02_memory/sources/recordings/2026-12-20/vinay_20261220_2004_transcript.txt) — read it before finalizing stakeholder requirement mapping; do not attribute anything to the call that the transcript does not say."
+  ],
+  "acceptance_criteria": [
+    "1. Recover and document the exact agreed field schema from stakeholder sources (WhatsApp exports, call transcripts, theme_a outputs). Do not invent a 14-field schema if sources show a different list.",
+    "2. Working demo: at least one representative text PDF and one scanned contract run end-to-end; per-field output has key, human label, typed value, exact source quote, page number, bounding box or exact text span locator, confidence/uncertainty, and state from the five allowed states.",
+    "3. Frontend: field click scrolls to the exact PDF page and highlights the exact cited region; loading/error/empty states exist; UI functional-clean, no polish work.",
+    "4. Machine-readable export: JSON with document identity (filename, sha, pages, parser/OCR route, run id), schema, typed values, quotes, page, locator, confidence, state; CSV/table export; deterministic for same version/config.",
+    "5. Targeted tests pass for present, absent, ambiguous, malformed, multi-page, repeated/conflicting, scanned/image-only and OCR-error cases; results reproducible by command with run IDs.",
+    "6. Benchmark table: current system vs ContextGem (local, no external LLM), LexNLP (isolated local probe) on a common test set; typed-field correctness, source-span/page precision, missing-field handling, false extraction, schema validity, latency; adopt only if it improves values AND source evidence on the same corpus.",
+    "7. Install/run instructions for Vinay/Nilesh to start backend+frontend locally; audit trail files with hashes.",
+    "8. Return file at /Users/srujansai/Desktop/ZEE/outputs/l2_1423/theme_a_product/L1_RETURN_2026-12-21.json with per-criterion status and evidence paths."
+  ],
+  "dependencies": [
+    "Existing frozen Theme A evidence (frozen_evidence/, recovery_002/, accepted zips) is immutable input, not to be modified.",
+    "20 Dec call transcript completes transcription (in progress); steer with it when it lands."
+  ],
+  "excluded_scope": [
+    "No external LLM calls for extraction (ContextGem must run local-only; no API keys).",
+    "No rebuild of accepted Nilesh zips (hashes pinned in L2_ACTIVE_ORDER.md).",
+    "No edit to POST_FREEZE_12_ADJUDICATION.md.",
+    "No external send to Vinay, Nilesh, or Harshil.",
+    "No new UI polish beyond functional requirement."
+  ],
+  "confidence": "high — task and acceptance criteria are explicit in the owner's 21 Dec directive; field schema recovery depends on source quality (medium)"
+}

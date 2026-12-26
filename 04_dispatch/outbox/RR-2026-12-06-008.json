@@ -1,0 +1,51 @@
+{
+  "packet_id": "RR-2026-12-06-008",
+  "supersedes": null,
+  "source_event_id": "2026-12-06_rr_007_verified_001",
+  "created_at": "2026-12-06T20:48:00+05:30",
+  "target_project": "rag_rl",
+  "target_agent_id": "0a8f3679-8035-4a13-ab88-c1308e524436",
+  "classification": "DIAGNOSIS_CENSUS",
+  "priority": "MEDIUM",
+  "summary": "Srujan directed 2026-12-06 ~20:45 IST: do not stop, keep leads working (route change if a model runs out). RR-008 therefore queues the next backlog item that needs no owner-gated decision: a fact-level failure census for the three diagnosed-blocked rooms SBILIFE, COALINDIA and ULTRACEMCO (0 bound in every arm through RR-007, RR-L17 recorded them as diagnosed-blocked because binding them risks the zero-wrong gate). Read-only diagnosis over existing artefacts only: for each room and checklist fact, classify exactly which stage fails, with counts, and draft the minimal general-rule fix candidates as a pre-registration DRAFT for Srujan's approval. No engine edit in this packet; any fix remains a separate owner-approved packet.",
+  "source_evidence": {
+    "blocked_rooms": "SBILIFE, COALINDIA, ULTRACEMCO: 0 bound in arms A/B/C/D1/D2 (RR-004 pool ablation, RR-005 cost, RR-007 cheaper ranker, all L1-verified)",
+    "rr_l17_record": "harness/EXPERIMENTS.md RR-L17 row: COALINDIA/SBILIFE/ULTRACEMCO returned honestly as diagnosed-blocked (binding them risks the zero-wrong gate)",
+    "rr_l09_diagnosis_shape": "12-company benchmark recorded failure shapes at room level (no page classifies as consolidated balance sheet / no row caption matches vocabulary / noise-damaged text layer) — this packet produces the fact-level census for the three current rooms",
+    "frozen_reference": "engine v18 (9-file freeze), 19 rooms (13 benchmark + 6 development), frozen keys/scorer/corpora as RR-007 left them"
+  },
+  "instructions": [
+    "Skill block first, then read this packet, harness/EXPERIMENTS.md rows RR-L09/RR-L17, and the RR-007 return (05_returns/rag_rl/RR-2026-12-06-007_return.md).",
+    "Task 1 — Fact-level failure census (read-only). For SBILIFE, COALINDIA and ULTRACEMCO, for each of the 3 balance-sheet checklist facts (total_assets, total_equity, borrowings as keyed), determine from the existing frozen artefacts (room JSON outputs, corpus page classifications, vocabulary/caption matching, period/scope binding) exactly which stage fails: (a) no page classified as consolidated balance sheet in the room corpus; (b) statement page exists but row captions match no vocabulary entry; (c) caption matched but period columns unbound; (d) text-layer damage preventing reads; (e) other (name it). Report counts per room/fact/stage with the page unit_ids involved. Use only existing on-disk artefacts — no new engine run is required; if an existing artefact cannot answer a stage, say so rather than re-running the frozen engine.",
+    "Task 2 — Zero-wrong risk framing. For each failure class found, state what a fix would have to change (new page-classification signature, new caption vocabulary, join/separation rule) and why it might endanger the zero-wrong gate (which wrong binds it could now admit), using the room's own pages as evidence. No fix is implemented.",
+    "Task 3 — Draft pre-registration. Write experiment/PREREG.blocked-rooms-fix-DRAFT.2026-12-06.md: the minimal general rule change(s) per failure class, the rooms/facts they would affect beyond the three blocked rooms (blast radius over all 19 rooms), the registered bars (0 wrong on all 19 rooms; dev rooms unchanged; no correct RR-L17 binding lost, per-fact vs the frozen snapshot), and the exact verification protocol. Label it DRAFT clearly in the file: it takes effect only if Srujan approves it as a separate packet.",
+    "Task 4 — Return to experiment/RETURN.rr-2026-12-06-008.md + byte-identical CP copy 05_returns/rag_rl/RR-2026-12-06-008_return.md, with sha256 for every artefact read that matters and every file created, freeze checks before/after (no engine run expected; checks still required), the census table, and STATUS.log lines. Append one EXPERIMENTS.md row append-only summarising the census outcome (not the draft fix as adopted)."
+  ],
+  "acceptance_criteria": [
+    "Per room (SBILIFE/COALINDIA/ULTRACEMCO) and per fact, a named failing stage with counts and page unit_ids, derived from existing artefacts; any stage that cannot be determined from artefacts is stated plainly.",
+    "Zero-wrong risk per failure class stated with page-level evidence; no fix implemented, no vocabulary/engine/scorer/key/corpus edited.",
+    "Draft pre-registration file exists, labelled DRAFT, with blast radius over all 19 rooms and bars (0 wrong all rooms, dev unchanged, no RR-L17 correct binding lost).",
+    "Engine v18 freeze 9/9 OK and keys 12/12 OK before and after; registered pools/corpora untouched; EXPERIMENTS.md edit append-only if made.",
+    "No download, model pull/call, training, GPU/MPS, git push, deletion or Vinay contact; nothing in reports/ touched or sent."
+  ],
+  "deadline": null,
+  "dependencies": [
+    "Frozen engine v18 artefacts for the 19 rooms exactly as RR-007 left them (room JSONs, corpora, keys, scorer)",
+    "harness/EXPERIMENTS.md RR-L09 and RR-L17 rows for the recorded room-level diagnosis",
+    "CPU/local only; read-only over artefacts"
+  ],
+  "excluded_scope": [
+    "No engine, vocabulary, scorer, key or corpus edit; no fix implementation — diagnosis + draft pre-registration only.",
+    "No re-run of the frozen engine over rooms (existing outputs are the evidence base); no new freeze version.",
+    "No adoption decision on D1 (RR-007) is taken or assumed here; no ranker work.",
+    "No re-litigation beyond evidence: SBILIFE/COALINDIA/ULTRACEMCO facts are measured, not argued."
+  ],
+  "confidence": "high",
+  "approval_required": false,
+  "delivery_status": "completed",
+  "acknowledged": true,
+  "delivery_endpoint": "opencode/opencode/deepseek-v4.1-flash-free",
+  "l1_verification_event": "02_memory/events/2026-12-06_rr_008_verified_001.json",
+  "return_path": "05_returns/rag_rl/RR-2026-12-06-008_return.md",
+  "return_sha256": "cf8f7a9cc220ec90331ac52db1c3ef36d7cf7fec5c0dfb09a4362763cff54212"
+}

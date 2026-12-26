@@ -1,0 +1,50 @@
+{
+  "packet_id": "MD-2026-12-06-011",
+  "supersedes": null,
+  "source_event_id": "2026-12-06_md_010_verified_001",
+  "created_at": "2026-12-07T09:00:00+05:30",
+  "target_project": "medical_dataset",
+  "target_agent_id": "5513f49c-eeef-4dd5-ba8b-c4ba6046841e",
+  "classification": "REVIEW_BUNDLE_ASSEMBLY",
+  "priority": "MEDIUM",
+  "summary": "Srujan directed 2026-12-06 ~20:45 IST: do not stop, keep leads working (route change if a model runs out) and 2026-12-07 08:46 IST: 24-hour autonomous hourly revision cycles. MD-011 assembles the boss code-review evidence bundle that MD-005 §9.4 identifies as prerequisite to any W3.4 activation ('the real-sample run needs the boss's activation, the consent gate and the boss's code review of deid_pipeline.py'). Read-only assembly: an indexed bundle under work/reviews/md011_bundle/ pointing at (never copying sensitive content from) the exact artefacts a reviewer needs — final gate scripts with shas, MD-005 §4 diff disclosures verbatim pointers, clause-evidence map (each W3.3/W3.6a clause -> STATUS rows + artefacts + shas), deviation summary (attempt budget, metric correction, ff49 evidence gap, stray probe, duplicate-executor incident), and known-limits page (synthetic-only, AGE cap, FP precision open items MD-006/007). No code edits, no runs, no activation of anything.",
+  "source_evidence": {
+    "prior_packet": "MD-2026-12-06-010 (L1-verified PASS): replicate run identical gate fields, output isolation proven, l3_out untouched",
+    "review_triggers": "MD-005 return §9.4 (boss activation + consent gate + boss code review of deid_pipeline.py prerequisite to W3.4) and §7.4/§4 diff disclosures (blank.py plan, deid_pipeline mapping/QC/metric, test_l3.py metric+half_words clause, new test_blank_qc.py)",
+    "final_state_shas": "redact_text.py dea4fa66..., blank.py 96168d18..., deid_pipeline.py bff07285..., test_l3.py 8ea10e28..., _probe_w36a.py 335b821d... (all L1-verified through MD-010)",
+    "evidence_chain": "STATUS rows 15:03 (MD-004 baseline), 20:10 (blanking-fix, old detector), 22:13 (regate dea4), 22:17 (final confirm), 08:56 MD-010 replicate; returns MD-005 (033be397), MD-006 (c0047f66), MD-007 (b4f5c400), MD-008 (41746e2e), MD-009 (660b4d59), MD-010 (82989b65); snapshots candidate_4b06953d/ff49c9a7/dea4fa66"
+  },
+  "instructions": [
+    "Step 0 (state check): confirm all five gate-script shas match the MD-010 close ledger and REAL_RUN_OPEN absent; halt and report drift instead of bundling a moved state.",
+    "Task 1 — Bundle index (work/reviews/md011_bundle/INDEX.md): reviewer reading order — (1) MD-005 return §4 diff disclosures + §7 governance, (2) deid_pipeline.py final (sha) with the §4.2 anchor table reproduced as pointers (file:line ranges only, no transcript content), (3) blank.py final, (4) test_l3.py final + MD-004 baseline JSON pointer (sha 825a7764... per MD-005 §1.2) with the no-pre-edit-snapshot disclosure stated plainly on page 1 of the bundle, (5) _probe_w36a.py attribution entry addition pointer, (6) test_blank_qc.py new-file pointer. Each entry: path, sha256 (recomputed by you at bundle time), role in one line.",
+    "Task 2 — Clause-evidence map (bundle/EVIDENCE_MAP.md): every W3.3 gate clause (seven + extras detector_miss/half_words) and every W3.6a bar (nine sets) mapped to: measured value on final state, STATUS row timestamp, artefact path+sha, return section. Include replicate-confirmation column (MD-010 identical fields) and the metric-version caveat per clause (residual old-vs-new) verbatim from MD-005 §4.3 — do not soften it.",
+    "Task 3 — Deviation & limits page (bundle/DEVIATIONS_AND_LIMITS.md): attempt-budget exceedance (with zero-cost evidence pointers + restore path), ff49 gate-evidence gap, metric correction summary, stray _probe_l3cont.py (465f3159, left unrun), duplicate-executor incident pointer (L1 event 2026-12-06_md_005_duplicate_executor_001 in CP), open items (6 NAME_P FPs precision via MD-006/007, AGE cap 119 parity, matched=15/mismatch=1 recognition note, synthetic-only scope). Explicit closing line: bundle assembly does not activate W3.4; boss activation + consent gate + this review remain prerequisites.",
+    "Task 4 — Return to 05_returns/medical_dataset/MD-2026-12-06-011_return.md (CP) + in-checkout work/reviews/ copy byte-identical: bundle inventory with shas (index/map/deviations + every cited artefact sha recomputed), Step 0 result, STATUS row via harness/log_status.sh (counts only — bundle file names/hashes only, no code or transcript content in status line beyond counts).",
+    "Boundaries: READ-ONLY assembly — no gate-script/detector/corpus edit, no runs (no safe_run/lockf executions in this packet beyond shasum/grep reads), l2_holdout_v3 stat-only or untouched, W3.4 closed (REAL_RUN_OPEN absent verified), G-PHI closed (bundle contains paths/hashes/line refs/counts only — no transcript text, no patient names, no audio), no downloads/pip/GPU/training/rm/push/Vinay contact."
+  ],
+  "acceptance_criteria": [
+    "Step 0 recorded (five shas + REAL_RUN_OPEN absent) or drift halted/reported; bundle INDEX/MAP/DEVIATIONS pages exist under work/reviews/md011_bundle/ with every cited artefact sha recomputed at bundle time.",
+    "Clause-evidence map covers all seven W3.3 clauses + extras and all nine W3.6a sets with measured final values, STATUS timestamps, artefact paths+shas, and metric-version caveats verbatim from MD-005 §4.3.",
+    "Deviations page lists attempt-budget exceedance, ff49 evidence gap, metric correction, stray probe, duplicate incident — each with pointer (event/return section), zero softening; closing non-activation statement present.",
+    "All five gate scripts + snapshots byte-unchanged at close (sha ledger matches MD-010 close values); bundle copies no code/transcript content (paths/hashes/line-refs only); holdout_v3 untouched; counts-only STATUS row."
+  ],
+  "deadline": null,
+  "dependencies": [
+    "Final-state gate scripts + MD-005..010 returns/STATUS rows in CP + checkout (read-only)",
+    "MD-004 baseline JSON (test_l3 before-state pin, sha 825a7764... per MD-005 §1.2 — locate exact path from MD-005 return artefacts list)",
+    "No execution environment needed beyond shasum/grep/read; heavy lock NOT required (no runs in this packet)"
+  ],
+  "excluded_scope": [
+    "Assembly only: no code review performed by the lead, no approval inferred, no W3.4 activation step taken.",
+    "No copying of transcript/audio/code contents into the bundle beyond paths/hashes/line references.",
+    "No presumption on Srujan's pending MD-005 deviation decision (bundle presents both outcome paths).",
+    "No edits outside work/reviews/md011_bundle/, the return pair, and STATUS.log appends."
+  ],
+  "confidence": "medium",
+  "approval_required": false,
+  "delivery_status": "completed",
+  "acknowledged": true,
+  "l1_verification_event": "02_memory/events/2026-12-06_md_011_verified_001.json",
+  "return_path": "05_returns/medical_dataset/MD-2026-12-06-011_return.md",
+  "return_sha256": "f13f8e72300c185761c204983af5d70a3d65176a434d416faf6b4f3c0b7f7f1d"
+}

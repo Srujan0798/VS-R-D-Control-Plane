@@ -1,0 +1,51 @@
+{
+  "packet_id": "RR-2026-12-06-012",
+  "supersedes": null,
+  "source_event_id": "2026-12-06_rr_011_verified_001",
+  "created_at": "2026-12-06T22:20:00+05:30",
+  "target_project": "rag_rl",
+  "target_agent_id": "1d871fc1-72f9-425b-b60a-45d1ffb6fc6e",
+  "classification": "CANDIDATE_MEASUREMENT",
+  "priority": "MEDIUM",
+  "summary": "Srujan directed 2026-12-06 ~20:45 IST: do not stop, keep leads working (route change if a model runs out). RR-012 takes ULTRACEMCO — the third blocked room — from census to measured simulation: RR-008 placed it at stage (a) (0 consolidated_bs, 0 standalone_bs pages; consolidated/standalone twins print the same figures; total_equity has no exact captioned read, Net Worth off at the second decimal in 2 of 3 years). RR-008's registered DRAFT mechanisms (M1 scope inheritance for totals, M2 caption repair on balance-sheet pages) do not reach ULTRACEMCO because its pages never classify as balance-sheet pages at all. This packet preregisters key-blind statement-signature rule variants (detecting statement pages by twin-total/caption signatures independent of title classification), censuses their blast radius over all 19 rooms' corpus copies, and simulates bound/correct/wrong vs the frozen baseline through the frozen scorer resolve path. No engine/corpus edit; adoption needs a separate approved packet.",
+  "source_evidence": {
+    "prior_packet": "RR-2026-12-06-011 (L1-verified PASS): numeric-join variants V1/V2 null, V3 net-negative, all cells subsets of M4; baseline reproduction 41/136/0 method proven",
+    "census": "RR-008 ULTRACEMCO section: 1,915 pages, 0 consolidated_bs / 0 standalone_bs; assets/borrowings values on twin pages equal key at p3-class pages (assets 133,697.15 == key 2025) while total_equity Net Worth 73,893.36 vs key 73,892.8 (off 2nd decimal); borrowings components sum 23,030.99 vs key 23,031.03 on census page — signature detection must not blindly bind twin pages",
+    "draft_mechanisms": "experiment/PREREG.blocked-rooms-fix-DRAFT.2026-12-06.md M1 (scope inheritance, totals only) + M2 (caption repair on BS pages) — RR-012 variants must be distinct from both and say so",
+    "frozen_baseline": "ULTRACEMCO frozen scores bound 0 of 3 wrong 0 (L1-verified in RR-008); registered corpus ultracemco-pages.jsonl sha256 d7592ede92cbcb643aaf4891899ee56139594c5531ff2139227d6e1a7b940932 (RR-008/010 verified state)"
+  },
+  "instructions": [
+    "Skill block first, then read this packet, experiment/CENSUS.blocked-rooms.2026-12-06.md ULTRACEMCO section, RR-008 return Task 2 risk framing, and the DRAFT preregistration mechanisms M1/M2/M4 definitions.",
+    "Task 1 — Pre-register before simulating. Write experiment/PREREG.ultracemco-signature-v18.2026-12-06.md defining 2-3 key-blind signature variants from page/corpus shape alone (title-absent statement detection via twin-total signature, caption-set signature, or role-promotion conditions — your design within these bounds, stated exactly), each variant's blast-radius prediction, and the halt condition: baseline simulation must reproduce frozen 41/136/0 over 19 rooms before any variant runs. Variants must not consult key values, room identity lists hardcoded to ULTRACEMCO, or RR-008 M1/M2 mechanisms (name the distinction explicitly).",
+    "Task 2 — Census blast radius. Over all 19 rooms' corpus copies, count pages/cells each signature variant would promote/reclassify (per room), so false-promotion surface is measured before binding claims. ULTRACEMCO census pages from RR-008 are the positive-controls to report against (which census pages each variant promotes, which it misses).",
+    "Task 3 — Simulate. Through the frozen scorer resolve path over corpus copies with variant applied in simulation only: per room bound/correct/wrong vs frozen baseline, with every wrong bind verbatim (fact, value, key, page) and every lost correct binding named. Special attention required by evidence: twin-page borrowings sum (23,030.99 vs key 23,031.03 class of near-miss) and Net-Worth-as-equity reads — if a variant binds those, they must appear as measured wrongs/risks, not rounded into corrects. Any variant with wrong>0 is NOT MET for adoption evidence.",
+    "Task 4 — Return to experiment/RETURN.rr-2026-12-06-012.md + byte-identical CP copy 05_returns/rag_rl/RR-2026-12-06-012_return.md: prereg sha + mtime ordering proof (prereg before simulation outputs), census + simulation tables, recommendation labelled recommendation only, freeze checks 9/12/54 before/after, sha256 ledger, exact reproducing commands (/usr/local/bin/python3 where needed), one append-only EXPERIMENTS.md row, STATUS.log lines."
+  ],
+  "acceptance_criteria": [
+    "Preregistration written before any variant simulation, key-blind variant shapes + baseline-reproduction halt (41/136/0) declared; simulation outputs carry later mtimes.",
+    "Baseline reproduction exact (41/136/0 over 19 rooms) in artefacts before variant results presented.",
+    "Per-variant blast-radius census over all 19 rooms (pages/cells promoted) + ULTRACEMCO positive-control coverage vs RR-008 census pages.",
+    "Per-variant bound/correct/wrong vs baseline with every wrong/lost binding verbatim; wrong>0 variant reported NOT MET without rounding or post-hoc tuning (any tuned variant declared exploratory).",
+    "Engine v18 freeze 9/9, keys 12/12, pools 54/54 before/after; registered ultracemco corpus sha d7592ede... unchanged; no engine/scorer/vocab/key/registered-corpus edit; EXPERIMENTS.md append-only.",
+    "No model call/pull/download, training, GPU/MPS, git push, deletion or Vinay contact; reports/ untouched."
+  ],
+  "deadline": null,
+  "dependencies": [
+    "Registered 19-room corpora (copies only) + frozen scorer resolve path imports as RR-008/010/011",
+    "RR-008 census ULTRACEMCO section + DRAFT preregistration mechanisms M1/M2/M4 (distinctness baseline)",
+    "CPU/local simulation; /usr/local/bin/python3 where PyMuPDF-path imports require it"
+  ],
+  "excluded_scope": [
+    "No engine/scorer/vocabulary/key/registered-corpus edit; simulation over copies only.",
+    "No hardcoded ULTRACEMCO room-identity rules and no key-peeking variant design.",
+    "No adoption of RR-008 DRAFT mechanisms M1/M2 by implication; distinction stated in preregistration.",
+    "No SBILIFE scope decision work; no COALINDIA corpus work (RR-010 stands)."
+  ],
+  "confidence": "medium",
+  "approval_required": false,
+  "delivery_status": "completed",
+  "acknowledged": true,
+  "l1_verification_event": "02_memory/events/2026-12-06_rr_012_verified_001.json",
+  "return_path": "05_returns/rag_rl/RR-2026-12-06-012_return.md",
+  "return_sha256": "4acffa415f391771473e3ba41d873c5bd9d75e5cf36ec749054c40e44360f9b2"
+}

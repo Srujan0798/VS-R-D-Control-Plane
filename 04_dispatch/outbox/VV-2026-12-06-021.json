@@ -1,0 +1,50 @@
+{
+  "packet_id": "VV-2026-12-06-021",
+  "supersedes": null,
+  "source_event_id": "2026-12-06_vv_020_verified_001",
+  "created_at": "2026-12-06T23:05:00+05:30",
+  "target_project": "vault_vision",
+  "target_agent_id": "396ebd58-0d4d-4001-83f0-5020325c2c6b",
+  "classification": "READINESS_CENSUS_AND_SPEC",
+  "priority": "LOW",
+  "summary": "Srujan directed 2026-12-06 ~20:45 IST: do not stop, keep leads working (route change if a model runs out). VV-021 advances VV-L06 (deep-feature font alignment) by its exact backlog next step as far as local evidence allows: 'run product/m1/font_align.py on 20 Hindi smoke crops and record CER with and without it (alignment only, never an overwrite). Needs: local run (CPU). Blocked by: crops need a working layout run (VV-L05) or hand-cut crops; component is marked BLOCKED in docs/canon/10_M1/02_COMPONENTS.md:17.' This packet censuses what exists on disk today (font_align.py behaviour, Hindi smoke crops artefact presence, CER harness from BAKEOFF/calculate_cer), then drafts the run spec with every blocker as an explicit TBD — no run, no alignment applied to any artefact, OCR_PAUSED untouched.",
+  "source_evidence": {
+    "prior_packet": "VV-2026-12-06-020 (L1-verified PASS): VV-L08 radar census complete, all items grounded; radar.csv untouched",
+    "vv_l06_row": "BACKLOG VV-L06 (IN-PROGRESS): deep-feature font alignment. Next: run product/m1/font_align.py on 20 Hindi smoke crops and record CER with and without it (alignment only, never an overwrite). Needs: local run (CPU). Blocked by: crops need a working layout run (VV-L05) or hand-cut crops; component BLOCKED in docs/canon/10_M1/02_COMPONENTS.md:17",
+    "component_status": "docs/canon/10_M1/02_COMPONENTS.md:17 records font alignment BLOCKED (verify exact line/text from disk)",
+    "cer_harness": "Official calculate_cer (level2/models_bodhan/indic-ocr-bench/metrics.py:541-546, L1-verified in VV-015) via harness/pre_lv5/smoke/BAKEOFF.md usage"
+  },
+  "instructions": [
+    "Task 0 — Named WT block first (board rule). harness/PASTES.md (ACTIVE Phase 1 block) authorises only dispatched Hack7 workers running named WT blocks from harness/hack7/tasks/WT-*.md. Before any census, create harness/hack7/tasks/WT-VV-L06-SPEC-20261206.md with Status: ACTIVE, this packet id (VV-2026-12-06-021), scope, hard limits and closeout mirroring the VV-007-020 WT pattern (header Status updated to CLOSED at closeout, not only the Result section), then work only under that block. If you judge even this insufficient authority, decline again plainly and stop — do not touch product/ or crops either way (read-only in this packet regardless).",
+    "Task 1 — Component census (read-only). Verify product/m1/font_align.py from disk: exists, entry points, inputs/outputs (image crops? text? features?), determinism, and what 'alignment only, never an overwrite' means in its actual API (which fields/files it returns vs writes). Verify docs/canon/10_M1/02_COMPONENTS.md:17 BLOCKED text verbatim. If font_align.py does not exist or its interface cannot consume smoke crops, report that plainly — the spec then records the gap instead of drafting around it.",
+    "Task 2 — Crop census (read-only). Search disk for Hindi smoke crops usable by font_align.py: harness/pre_lv5/smoke/ artefacts, any crops/ directories with Hindi crops + ground truth, VV-L05 layout-crop outputs if any exist. Report per candidate source: path, crop count, Hindi count, ground-truth availability (file + hash), and whether 20 Hindi crops with GT are assemblable today without running layout (VV-L05 GPU path) or hand-cutting. No crops are created in this packet.",
+    "Task 3 — Spec draft (sidecar). Under harness/hack7/analysis/VV-L06/ write the run spec for owner approval: exact crop set (rule + ids from Task 2, or TBD if none assemblable), CER protocol (calculate_cer verbatim adoption, with/without alignment arms defined from font_align.py's actual API), alignment-only/no-overwrite rule restated as an operational constraint (originals read-only, aligned outputs to sidecar paths), CPU-only execution sketch, and decision reading rules with bars as owner-fill TBDs. Every blocker (layout GPU run, hand-cutting, owner bar approval) listed as numbered owner questions.",
+    "Task 4 — Return to 05_returns/vault_vision/VV-2026-12-06-021_return.md in your workspace (state if CP copy needed L1 copying), sha256 ledger (inputs cited + spec + WT), STATUS.log PASS lines, BACKLOG.md VV-L06 row appended (census+spec complete, run pending owner/crops). Close WT header + Result CLOSED (or BLOCKED with cause if Task 1/2 grounding fails — stated plainly either way)."
+  ],
+  "acceptance_criteria": [
+    "WT-VV-L06-SPEC-20261206.md ACTIVE before census, header CLOSED at end; writes only harness/hack7/** + harness/STATUS.log + return; product/, pre_lv5/, docs/canon read-only throughout (zero writes provable by find).",
+    "font_align.py interface verified from source (exists, entry points, inputs/outputs, determinism) and COMPONENTS.md:17 BLOCKED text quoted — or absence/gap reported plainly with no spec built on a guess.",
+    "Hindi smoke-crop census per source (path, count, GT availability, hash) with explicit assemblable-or-not verdict for a 20-crop Hindi set today.",
+    "Spec draft fixes crop rule + calculate_cer protocol + alignment-only constraint operationally; all blockers/bars are numbered owner TBDs; no run executed, no CER computed, no crop created or aligned.",
+    "hard_negatives_v1.json byte-unchanged (03c90b7d...); candidate file byte-unchanged (8cea6d0b...); CV.PILOT unsigned + OCR_PAUSED untouched; R-LEAK 78.9% + M2 Picker disclosures restated; no training/inference/GPU/MPS/download/Sarvam call; no git push, deletion, or Vinay contact."
+  ],
+  "deadline": null,
+  "dependencies": [
+    "product/m1/font_align.py + docs/canon/10_M1/02_COMPONENTS.md (read-only)",
+    "harness/pre_lv5/smoke/ artefacts + any crops/ directories on disk (read-only census)",
+    "calculate_cer definition (metrics.py:541-546, L1-verified in VV-015) as protocol reference"
+  ],
+  "excluded_scope": [
+    "Spec + census only: no font alignment run, no CER computation, no crop creation/cutting.",
+    "No VV-L05 layout run (GPU/Vaultstack path) and no hand-cutting crops in this packet.",
+    "No product/code edits of any kind; font_align.py read-only reference.",
+    "No edits outside harness/hack7/**, harness/STATUS.log and the return path."
+  ],
+  "confidence": "medium",
+  "approval_required": false,
+  "delivery_status": "completed",
+  "acknowledged": true,
+  "l1_verification_event": "02_memory/events/2026-12-06_vv_021_verified_001.json",
+  "return_path": "05_returns/vault_vision/VV-2026-12-06-021_return.md (L1-copied byte-identical from South workspace)",
+  "return_sha256": "a149d726ff1b9cfc9f7a602b4dc155fb91fb002f0641705ff22af25e9c92ffd3"
+}

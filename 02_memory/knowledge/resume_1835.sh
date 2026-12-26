@@ -1,5 +1,5 @@
 #!/bin/bash
-K="/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge"; cd "$K"
+K="/Users/srujansai/Desktop/VS R&D CP/02_memory/knowledge"; cd "$K"
 T=$(date -j -f '%Y-%m-%d %H:%M' '2026-12-03 18:35' +%s); N=$(date +%s); [ $T -gt $N ] && /bin/sleep $((T-N))
 echo "$(date '+%F %T') RESUME after provider caps" >> logs/LANES.txt
 G=zai-coding-plan/glm-5.4; X=minimax-coding-plan/MiniMax-M3.1-Flash

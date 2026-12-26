@@ -9,9 +9,9 @@
   "classification": "ASSIGNMENT",
   "summary": "Phase 2 read-only audit and hash snapshot of the new Med Dataset harness. The board stays STAND-BY: this is not the main update that decides the data work. That update follows from the latest call, which Srujan is about to supply.",
   "source_evidence": [
-    "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/08_prompts/FINAL_VS_RDCP_HANDOFF.md sections C, D (Phase 2, Phase 4), G",
-    "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/09_hack7_adaptation/HACK7_MASTER_SPEC.md section 7",
-    "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/09_hack7_adaptation/SOUTH_FIRST_HACK7_ROADMAP.md 'Phase 3'",
+    "/Users/srujansai/Desktop/VS R&D CP/08_prompts/FINAL_VS_RDCP_HANDOFF.md sections C, D (Phase 2, Phase 4), G",
+    "/Users/srujansai/Desktop/VS R&D CP/09_hack7_adaptation/HACK7_MASTER_SPEC.md section 7",
+    "/Users/srujansai/Desktop/VS R&D CP/09_hack7_adaptation/SOUTH_FIRST_HACK7_ROADMAP.md 'Phase 3'",
     "Med Dataset AGENTS.md and harness/BOSS_NOW.txt ruling 1: board STAND-BY until the main update from VS R&D CP lands",
     "L1 observation 2026-12-02 23:04 IST: not a git repository; harness set up 22:52 with board v0 STAND-BY and 4 DRAFT blocks"
   ],
@@ -23,7 +23,7 @@
     "Inventory the harness as it exists: AGENTS.md, harness/* (BOSS_NOW, PASTES, PREP_ANALYSIS, run_window.sh, preflight.sh, boss_tick.sh, windows.conf, w1, w2, opencode), .opencode/agents. Record the provider configuration as configured, not as assumed.",
     "Draft (do not apply) a data classification and threat model: data classes present by count and format only, where PHI can leak (worker LLM prompts, web research, logs, returns), and the gates G-PHI / G-DL as written.",
     "Observation only: for each of M1-M7, F8, F9 and the dual layer, name the existing component that covers it, or NONE. Flag the cross-workspace dependency on ~/Desktop/South/scripts/skill_catalog_guard.py.",
-    "Return: write /Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/05_returns/medical_dataset/MD-2026-12-02-001_return.md per 05_returns/RETURN_PROTOCOL.md, holding aggregate counts and hashes only: no transcript text, no audio excerpt, no patient-identifying detail. Then message vs-r-d-cp-78. First reply now: ACK accepted or blocked, plus your planned first step."
+    "Return: write /Users/srujansai/Desktop/VS R&D CP/05_returns/medical_dataset/MD-2026-12-02-001_return.md per 05_returns/RETURN_PROTOCOL.md, holding aggregate counts and hashes only: no transcript text, no audio excerpt, no patient-identifying detail. Then message vs-r-d-cp-78. First reply now: ACK accepted or blocked, plus your planned first step."
   ],
   "acceptance_criteria": [
     "RAW_SHA256SUMS check output in the return (expected 4/4 OK) and a sha256 manifest of all non-raw files.",

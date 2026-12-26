@@ -1,0 +1,635 @@
+{
+  "query": "bunny eating a carrot",
+  "top_k": 10,
+  "emotion_filter": null,
+  "run_id": "vaultstackai-8102-20261221T061351Z-3239419",
+  "version": "theme-b-hosting/1.1 (2026-12-21)",
+  "model_version": "all-MiniLM-L6-v2 + ViT-B-16-SigLIP2/webli | w3 route fusion",
+  "index_sha256": "d6b0aa45c75ad764acff36e2841cb19573c46d0e749c1a1b83dece7aae8a6313",
+  "route": {
+    "router_label": "HYBRID",
+    "fusion_route": "mixed",
+    "weights": {
+      "text": 0.35,
+      "visual": 0.35,
+      "transcript": 0.3
+    },
+    "weights_fingerprint": "bed557014ef8e3af7e2380a41ab88057e30ca89682396cde4cbf056882a689a1",
+    "weights_status": "authoritative_live",
+    "weights_source": "W3_FUSION preregistered ROUTE_CONFIGS",
+    "router_confidence": {
+      "confidence": 0.0,
+      "fallback": true,
+      "basis": "lexical_heuristic (uncalibrated)"
+    }
+  },
+  "fusion": {
+    "method": "route_weighted_minmax_sum",
+    "ranker": "w3_fusion_candidate.candidate_rank",
+    "rrf_k": 60,
+    "streams": [
+      "text",
+      "visual",
+      "transcript"
+    ]
+  },
+  "result_count": 10,
+  "results": [
+    {
+      "rank": 1,
+      "id": "big_buck_bunny:000059",
+      "row_type": "frame",
+      "video_id": "big_buck_bunny",
+      "title": "Big Buck Bunny",
+      "video_filename": "big_buck_bunny.mp4",
+      "query": "bunny eating a carrot",
+      "run_id": "vaultstackai-8102-20261221T061351Z-3239419",
+      "model_version": "all-MiniLM-L6-v2 + ViT-B-16-SigLIP2/webli | w3 route fusion",
+      "locator": {
+        "kind": "indexed_frame",
+        "interval_s": [
+          59.0,
+          60.0
+        ],
+        "frame_timestamp_s": 59.0,
+        "frame_sampling_interval_s": 1.0,
+        "precision": "one indexed frame every 1 s; this is the frame sampled at 59 s (no sub-second localisation)",
+        "basis": "frame image + caption similarity"
+      },
+      "start": 59.0,
+      "end": 60.0,
+      "caption": "A large white rabbit holding a red mushroom in a grassy field with trees and mountains in the background.",
+      "transcript": null,
+      "dominant_emotion": "disgust",
+      "emotions": {
+        "anger": 0.005430601053548496,
+        "disgust": 0.9609296289986821,
+        "fear": 0.02398793763904178,
+        "joy": 0.0009754017777975008,
+        "neutral": 0.0050297393296673465,
+        "sadness": 0.0022601860034727373,
+        "surprise": 0.0013865051977900557
+      },
+      "frame_url": "/api/frame/big_buck_bunny:000059.jpg",
+      "play_start": 57.0,
+      "play_end": 60.0,
+      "clip_url": "/api/video/big_buck_bunny.mp4#t=59",
+      "clip_available": true,
+      "scores": {
+        "fused": 0.668972,
+        "text": 0.426235,
+        "visual": 0.100789,
+        "transcript": null,
+        "norm": {
+          "text": 0.934421,
+          "visual": 0.976928,
+          "transcript": 0.0
+        }
+      },
+      "evidence": [
+        "text",
+        "visual"
+      ]
+    },
+    {
+      "rank": 2,
+      "id": "big_buck_bunny:000023",
+      "row_type": "frame",
+      "video_id": "big_buck_bunny",
+      "title": "Big Buck Bunny",
+      "video_filename": "big_buck_bunny.mp4",
+      "query": "bunny eating a carrot",
+      "run_id": "vaultstackai-8102-20261221T061351Z-3239419",
+      "model_version": "all-MiniLM-L6-v2 + ViT-B-16-SigLIP2/webli | w3 route fusion",
+      "locator": {
+        "kind": "indexed_frame",
+        "interval_s": [
+          23.0,
+          24.0
+        ],
+        "frame_timestamp_s": 23.0,
+        "frame_sampling_interval_s": 1.0,
+        "precision": "one indexed frame every 1 s; this is the frame sampled at 23 s (no sub-second localisation)",
+        "basis": "frame image + caption similarity"
+      },
+      "start": 23.0,
+      "end": 24.0,
+      "caption": "A cartoon rabbit is standing in a grassy field with a blue sky and trees in the background. The rabbit is holding a stick in its mouth and appears to be looking at something off-screen.",
+      "transcript": null,
+      "dominant_emotion": "disgust",
+      "emotions": {
+        "anger": 0.00843197258830556,
+        "disgust": 0.9283091043330004,
+        "fear": 0.008668567628055701,
+        "joy": 0.0014931568260563635,
+        "neutral": 0.04689182892910817,
+        "sadness": 0.0033686276068335664,
+        "surprise": 0.0028367420886402602
+      },
+      "frame_url": "/api/frame/big_buck_bunny:000023.jpg",
+      "play_start": 21.0,
+      "play_end": 27.0,
+      "clip_url": "/api/video/big_buck_bunny.mp4#t=23",
+      "clip_available": true,
+      "scores": {
+        "fused": 0.659582,
+        "text": 0.400403,
+        "visual": 0.102689,
+        "transcript": null,
+        "norm": {
+          "text": 0.894985,
+          "visual": 0.989536,
+          "transcript": 0.0
+        }
+      },
+      "evidence": [
+        "text",
+        "visual"
+      ]
+    },
+    {
+      "rank": 3,
+      "id": "big_buck_bunny:000022",
+      "row_type": "frame",
+      "video_id": "big_buck_bunny",
+      "title": "Big Buck Bunny",
+      "video_filename": "big_buck_bunny.mp4",
+      "query": "bunny eating a carrot",
+      "run_id": "vaultstackai-8102-20261221T061351Z-3239419",
+      "model_version": "all-MiniLM-L6-v2 + ViT-B-16-SigLIP2/webli | w3 route fusion",
+      "locator": {
+        "kind": "indexed_frame",
+        "interval_s": [
+          22.0,
+          23.0
+        ],
+        "frame_timestamp_s": 22.0,
+        "frame_sampling_interval_s": 1.0,
+        "precision": "one indexed frame every 1 s; this is the frame sampled at 22 s (no sub-second localisation)",
+        "basis": "frame image + caption similarity"
+      },
+      "start": 22.0,
+      "end": 23.0,
+      "caption": "A cartoon rabbit is standing on its hind legs in a grassy field with a tree and a stone wall in the background.",
+      "transcript": null,
+      "dominant_emotion": "disgust",
+      "emotions": {
+        "anger": 0.0077833560229262615,
+        "disgust": 0.9424012214808769,
+        "fear": 0.009819155776971811,
+        "joy": 0.002055963351982514,
+        "neutral": 0.03203338896985693,
+        "sadness": 0.003931559802348107,
+        "surprise": 0.0019753545950374953
+      },
+      "frame_url": "/api/frame/big_buck_bunny:000022.jpg",
+      "play_start": 20.0,
+      "play_end": 26.0,
+      "clip_url": "/api/video/big_buck_bunny.mp4#t=22",
+      "clip_available": true,
+      "scores": {
+        "fused": 0.656859,
+        "text": 0.388451,
+        "visual": 0.104266,
+        "transcript": null,
+        "norm": {
+          "text": 0.87674,
+          "visual": 1.0,
+          "transcript": 0.0
+        }
+      },
+      "evidence": [
+        "text",
+        "visual"
+      ]
+    },
+    {
+      "rank": 4,
+      "id": "big_buck_bunny:000015",
+      "row_type": "frame",
+      "video_id": "big_buck_bunny",
+      "title": "Big Buck Bunny",
+      "video_filename": "big_buck_bunny.mp4",
+      "query": "bunny eating a carrot",
+      "run_id": "vaultstackai-8102-20261221T061351Z-3239419",
+      "model_version": "all-MiniLM-L6-v2 + ViT-B-16-SigLIP2/webli | w3 route fusion",
+      "locator": {
+        "kind": "indexed_frame",
+        "interval_s": [
+          15.0,
+          16.0
+        ],
+        "frame_timestamp_s": 15.0,
+        "frame_sampling_interval_s": 1.0,
+        "precision": "one indexed frame every 1 s; this is the frame sampled at 15 s (no sub-second localisation)",
+        "basis": "frame image + caption similarity"
+      },
+      "start": 15.0,
+      "end": 16.0,
+      "caption": "A rabbit peeking out from a hole in the ground surrounded by green grass and rocks.",
+      "transcript": null,
+      "dominant_emotion": "disgust",
+      "emotions": {
+        "anger": 0.012705809398823055,
+        "disgust": 0.8217946272767096,
+        "fear": 0.1477135374698528,
+        "joy": 0.002983690449286838,
+        "neutral": 0.0045588424840873176,
+        "sadness": 0.004774856251200332,
+        "surprise": 0.00546863667004003
+      },
+      "frame_url": "/api/frame/big_buck_bunny:000015.jpg",
+      "play_start": 13.0,
+      "play_end": 19.0,
+      "clip_url": "/api/video/big_buck_bunny.mp4#t=15",
+      "clip_available": true,
+      "scores": {
+        "fused": 0.651179,
+        "text": 0.469192,
+        "visual": 0.083248,
+        "transcript": null,
+        "norm": {
+          "text": 1.0,
+          "visual": 0.860512,
+          "transcript": 0.0
+        }
+      },
+      "evidence": [
+        "text",
+        "visual"
+      ]
+    },
+    {
+      "rank": 5,
+      "id": "big_buck_bunny:000017",
+      "row_type": "frame",
+      "video_id": "big_buck_bunny",
+      "title": "Big Buck Bunny",
+      "video_filename": "big_buck_bunny.mp4",
+      "query": "bunny eating a carrot",
+      "run_id": "vaultstackai-8102-20261221T061351Z-3239419",
+      "model_version": "all-MiniLM-L6-v2 + ViT-B-16-SigLIP2/webli | w3 route fusion",
+      "locator": {
+        "kind": "indexed_frame",
+        "interval_s": [
+          17.0,
+          18.0
+        ],
+        "frame_timestamp_s": 17.0,
+        "frame_sampling_interval_s": 1.0,
+        "precision": "one indexed frame every 1 s; this is the frame sampled at 17 s (no sub-second localisation)",
+        "basis": "frame image + caption similarity"
+      },
+      "start": 17.0,
+      "end": 18.0,
+      "caption": "A rabbit peeking out from behind a bush, surrounded by green grass and rocks.",
+      "transcript": null,
+      "dominant_emotion": "disgust",
+      "emotions": {
+        "anger": 0.01910555068463481,
+        "disgust": 0.5687656635657784,
+        "fear": 0.3901703219558058,
+        "joy": 0.005287552934747496,
+        "neutral": 0.004519598743750104,
+        "sadness": 0.005357889212432434,
+        "surprise": 0.006793422902851
+      },
+      "frame_url": "/api/frame/big_buck_bunny:000017.jpg",
+      "play_start": 15.0,
+      "play_end": 21.0,
+      "clip_url": "/api/video/big_buck_bunny.mp4#t=17",
+      "clip_available": true,
+      "scores": {
+        "fused": 0.644273,
+        "text": 0.440974,
+        "visual": 0.086766,
+        "transcript": null,
+        "norm": {
+          "text": 0.956922,
+          "visual": 0.883859,
+          "transcript": 0.0
+        }
+      },
+      "evidence": [
+        "text",
+        "visual"
+      ]
+    },
+    {
+      "rank": 6,
+      "id": "big_buck_bunny:000055",
+      "row_type": "frame",
+      "video_id": "big_buck_bunny",
+      "title": "Big Buck Bunny",
+      "video_filename": "big_buck_bunny.mp4",
+      "query": "bunny eating a carrot",
+      "run_id": "vaultstackai-8102-20261221T061351Z-3239419",
+      "model_version": "all-MiniLM-L6-v2 + ViT-B-16-SigLIP2/webli | w3 route fusion",
+      "locator": {
+        "kind": "indexed_frame",
+        "interval_s": [
+          55.0,
+          56.0
+        ],
+        "frame_timestamp_s": 55.0,
+        "frame_sampling_interval_s": 1.0,
+        "precision": "one indexed frame every 1 s; this is the frame sampled at 55 s (no sub-second localisation)",
+        "basis": "frame image + caption similarity"
+      },
+      "start": 55.0,
+      "end": 56.0,
+      "caption": "A white animated rabbit is sitting on a grassy hill, surrounded by trees and flowers. The sky is clear with a few clouds, and the background features a mountain range.",
+      "transcript": null,
+      "dominant_emotion": "neutral",
+      "emotions": {
+        "anger": 0.01227660416614564,
+        "disgust": 0.08267802219495515,
+        "fear": 0.00930006733634688,
+        "joy": 0.05997080887590354,
+        "neutral": 0.8140573121613203,
+        "sadness": 0.0070453609347276265,
+        "surprise": 0.014671824330600904
+      },
+      "frame_url": "/api/frame/big_buck_bunny:000055.jpg",
+      "play_start": 53.0,
+      "play_end": 59.0,
+      "clip_url": "/api/video/big_buck_bunny.mp4#t=55",
+      "clip_available": true,
+      "scores": {
+        "fused": 0.634164,
+        "text": 0.369253,
+        "visual": 0.098911,
+        "transcript": null,
+        "norm": {
+          "text": 0.847433,
+          "visual": 0.964465,
+          "transcript": 0.0
+        }
+      },
+      "evidence": [
+        "text",
+        "visual"
+      ]
+    },
+    {
+      "rank": 7,
+      "id": "big_buck_bunny:000054",
+      "row_type": "frame",
+      "video_id": "big_buck_bunny",
+      "title": "Big Buck Bunny",
+      "video_filename": "big_buck_bunny.mp4",
+      "query": "bunny eating a carrot",
+      "run_id": "vaultstackai-8102-20261221T061351Z-3239419",
+      "model_version": "all-MiniLM-L6-v2 + ViT-B-16-SigLIP2/webli | w3 route fusion",
+      "locator": {
+        "kind": "indexed_frame",
+        "interval_s": [
+          54.0,
+          55.0
+        ],
+        "frame_timestamp_s": 54.0,
+        "frame_sampling_interval_s": 1.0,
+        "precision": "one indexed frame every 1 s; this is the frame sampled at 54 s (no sub-second localisation)",
+        "basis": "frame image + caption similarity"
+      },
+      "start": 54.0,
+      "end": 55.0,
+      "caption": "A white animated rabbit is sitting on a grassy hill, surrounded by trees and a clear blue sky with fluffy clouds. The rabbit is looking around and appears to be in a calm and peaceful environment.",
+      "transcript": null,
+      "dominant_emotion": "joy",
+      "emotions": {
+        "anger": 0.006121338817185263,
+        "disgust": 0.02493552121152399,
+        "fear": 0.0013197568491890342,
+        "joy": 0.6768283851085528,
+        "neutral": 0.2727812829491486,
+        "sadness": 0.014822002515825213,
+        "surprise": 0.0031917125485750627
+      },
+      "frame_url": "/api/frame/big_buck_bunny:000054.jpg",
+      "play_start": 52.0,
+      "play_end": 58.0,
+      "clip_url": "/api/video/big_buck_bunny.mp4#t=54",
+      "clip_available": true,
+      "scores": {
+        "fused": 0.627455,
+        "text": 0.345849,
+        "visual": 0.101406,
+        "transcript": null,
+        "norm": {
+          "text": 0.811704,
+          "visual": 0.981023,
+          "transcript": 0.0
+        }
+      },
+      "evidence": [
+        "text",
+        "visual"
+      ]
+    },
+    {
+      "rank": 8,
+      "id": "big_buck_bunny:000058",
+      "row_type": "frame",
+      "video_id": "big_buck_bunny",
+      "title": "Big Buck Bunny",
+      "video_filename": "big_buck_bunny.mp4",
+      "query": "bunny eating a carrot",
+      "run_id": "vaultstackai-8102-20261221T061351Z-3239419",
+      "model_version": "all-MiniLM-L6-v2 + ViT-B-16-SigLIP2/webli | w3 route fusion",
+      "locator": {
+        "kind": "indexed_frame",
+        "interval_s": [
+          58.0,
+          59.0
+        ],
+        "frame_timestamp_s": 58.0,
+        "frame_sampling_interval_s": 1.0,
+        "precision": "one indexed frame every 1 s; this is the frame sampled at 58 s (no sub-second localisation)",
+        "basis": "frame image + caption similarity"
+      },
+      "start": 58.0,
+      "end": 59.0,
+      "caption": "A large white rabbit holding a red apple in a grassy field with trees and mountains in the background.",
+      "transcript": null,
+      "dominant_emotion": "disgust",
+      "emotions": {
+        "anger": 0.014271113056037697,
+        "disgust": 0.9034531684434869,
+        "fear": 0.041790491734499294,
+        "joy": 0.008275428375780039,
+        "neutral": 0.02077851947634487,
+        "sadness": 0.0069957608098293236,
+        "surprise": 0.004435518104021877
+      },
+      "frame_url": "/api/frame/big_buck_bunny:000058.jpg",
+      "play_start": 56.0,
+      "play_end": 60.0,
+      "clip_url": "/api/video/big_buck_bunny.mp4#t=58",
+      "clip_available": true,
+      "scores": {
+        "fused": 0.622241,
+        "text": 0.378561,
+        "visual": 0.091638,
+        "transcript": null,
+        "norm": {
+          "text": 0.861642,
+          "visual": 0.91619,
+          "transcript": 0.0
+        }
+      },
+      "evidence": [
+        "text",
+        "visual"
+      ]
+    },
+    {
+      "rank": 9,
+      "id": "big_buck_bunny:000016",
+      "row_type": "frame",
+      "video_id": "big_buck_bunny",
+      "title": "Big Buck Bunny",
+      "video_filename": "big_buck_bunny.mp4",
+      "query": "bunny eating a carrot",
+      "run_id": "vaultstackai-8102-20261221T061351Z-3239419",
+      "model_version": "all-MiniLM-L6-v2 + ViT-B-16-SigLIP2/webli | w3 route fusion",
+      "locator": {
+        "kind": "indexed_frame",
+        "interval_s": [
+          16.0,
+          17.0
+        ],
+        "frame_timestamp_s": 16.0,
+        "frame_sampling_interval_s": 1.0,
+        "precision": "one indexed frame every 1 s; this is the frame sampled at 16 s (no sub-second localisation)",
+        "basis": "frame image + caption similarity"
+      },
+      "start": 16.0,
+      "end": 17.0,
+      "caption": "A close-up of a rabbit's face peeking out from behind a bush, surrounded by green grass and rocks.",
+      "transcript": null,
+      "dominant_emotion": "disgust",
+      "emotions": {
+        "anger": 0.014168589204371293,
+        "disgust": 0.8353766697832414,
+        "fear": 0.1253988876657695,
+        "joy": 0.00486801745064163,
+        "neutral": 0.006788824602724314,
+        "sadness": 0.00635622853168196,
+        "surprise": 0.007042782761569903
+      },
+      "frame_url": "/api/frame/big_buck_bunny:000016.jpg",
+      "play_start": 14.0,
+      "play_end": 20.0,
+      "clip_url": "/api/video/big_buck_bunny.mp4#t=16",
+      "clip_available": true,
+      "scores": {
+        "fused": 0.616571,
+        "text": 0.42254,
+        "visual": 0.079081,
+        "transcript": null,
+        "norm": {
+          "text": 0.92878,
+          "visual": 0.832851,
+          "transcript": 0.0
+        }
+      },
+      "evidence": [
+        "text",
+        "visual"
+      ]
+    },
+    {
+      "rank": 10,
+      "id": "big_buck_bunny:000025",
+      "row_type": "frame",
+      "video_id": "big_buck_bunny",
+      "title": "Big Buck Bunny",
+      "video_filename": "big_buck_bunny.mp4",
+      "query": "bunny eating a carrot",
+      "run_id": "vaultstackai-8102-20261221T061351Z-3239419",
+      "model_version": "all-MiniLM-L6-v2 + ViT-B-16-SigLIP2/webli | w3 route fusion",
+      "locator": {
+        "kind": "indexed_frame",
+        "interval_s": [
+          25.0,
+          26.0
+        ],
+        "frame_timestamp_s": 25.0,
+        "frame_sampling_interval_s": 1.0,
+        "precision": "one indexed frame every 1 s; this is the frame sampled at 25 s (no sub-second localisation)",
+        "basis": "frame image + caption similarity"
+      },
+      "start": 25.0,
+      "end": 26.0,
+      "caption": "A rabbit is standing in a grassy area with a large, green, tree-like structure behind it. The rabbit appears to be looking up and to the right, possibly at something or someone off-screen. The background includes a mix of greenery and a clear sky.",
+      "transcript": null,
+      "dominant_emotion": "neutral",
+      "emotions": {
+        "anger": 0.040284311262032316,
+        "disgust": 0.3069843781378878,
+        "fear": 0.029319336031274366,
+        "joy": 0.029357715836218493,
+        "neutral": 0.5399101607835548,
+        "sadness": 0.01434265511088272,
+        "surprise": 0.039801442838149494
+      },
+      "frame_url": "/api/frame/big_buck_bunny:000025.jpg",
+      "play_start": 23.0,
+      "play_end": 29.0,
+      "clip_url": "/api/video/big_buck_bunny.mp4#t=25",
+      "clip_available": true,
+      "scores": {
+        "fused": 0.6063,
+        "text": 0.376382,
+        "visual": 0.085276,
+        "transcript": null,
+        "norm": {
+          "text": 0.858316,
+          "visual": 0.87397,
+          "transcript": 0.0
+        }
+      },
+      "evidence": [
+        "text",
+        "visual"
+      ]
+    }
+  ],
+  "timing_ms": {
+    "text_encode": 43.21,
+    "visual_encode": 24.89,
+    "rank": 0.88,
+    "total": 69.42
+  },
+  "http_latency_ms": 69.42,
+  "retrieval": {
+    "run_id": "vaultstackai-8102-20261221T061351Z-3239419",
+    "app_version": "theme-b-hosting/1.1 (2026-12-21)",
+    "index_sha256": "d6b0aa45c75ad764acff36e2841cb19573c46d0e749c1a1b83dece7aae8a6313",
+    "index_matches_accepted": true,
+    "models": {
+      "text": {
+        "name": "all-MiniLM-L6-v2",
+        "kind": "local"
+      },
+      "visual": {
+        "name": "ViT-B-16-SigLIP2/webli",
+        "kind": "local",
+        "endpoint": null
+      }
+    },
+    "weights_sha256": {
+      "text": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db",
+      "visual": "d0a51069d2fa6c95b371b3bffd2a2c765c1815004798ee99f075290dbca73041",
+      "visual_verified_by": "this host"
+    },
+    "identity_status": "ready",
+    "accepted_weights_sha256": {
+      "text": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db",
+      "visual": "d0a51069d2fa6c95b371b3bffd2a2c765c1815004798ee99f075290dbca73041"
+    },
+    "fusion_method": "w3",
+    "frame_sampling_interval_s": 1.0
+  }
+}

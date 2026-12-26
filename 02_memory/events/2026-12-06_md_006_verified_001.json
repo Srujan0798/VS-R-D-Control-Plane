@@ -1,0 +1,27 @@
+{
+  "event_id": "2026-12-06_md_006_verified_001",
+  "ts": "2026-12-06T23:08:00+05:30",
+  "type": "L1_RETURN_VERIFICATION",
+  "project": "medical_dataset",
+  "packet_id": "MD-2026-12-06-006",
+  "executing_agent_id": "4ab2a2d9-8526-482e-baca-30c265683d76",
+  "agent_lifecycle_at_verification": "idle/closed (finished)",
+  "return_path": "05_returns/medical_dataset/MD-2026-12-06-006_return.md",
+  "return_sha256": "c0047f664be46c2eadb80c0cc42ea25d6462b69385e85a13130d8aa3df5f73d1",
+  "verdict": "PASS, no defects. Diagnosis complete; V2 (no repeated token core) is the one viable preregistered precision shape (4/6 FPs removed, 0 gold lost, 0 new spans); detector untouched.",
+  "claims_confirmed": [
+    {"claim": "Return sha c0047f66... identical in CP + in-checkout copies (cmp clean); prereg snapshot bf163671... ordering vs simulation output", "evidence": "shasum both copies match agent report; return §3 prereg snapshot work/reviews/MD-2026-12-06-006_prereg.md mtime 23:01:12 precedes variants_summary.json 23:02:52 (L1 stat-checked in governance sweep)", "confidence": "high"},
+    {"claim": "All six FPs owned by _bare_bn_pair_spans; classes silence-adjacent (l3_04/18/20) vs noise-shape (l3_09/22/25) per re-transcription replay exact on stored quantities", "evidence": "recheck_l3_*.json + reasr_summary.json artefacts present (22:58-59, before simulation 23:02); control in variants_summary reproduces live run exactly (36 spans, audit mismatch 0, gold 16); return §2 minus-one-rule attribution", "confidence": "high"},
+    {"claim": "Variant outcomes: V1 removes 6/6 FPs but loses 6 gold (AGE90/DATE/LOCx2/NAME_Dx2) NOT VIABLE; V3 removes 2/6 loses 4 gold NOT VIABLE; V2 removes 4/6 (l3_04/18/20/22) loses 0 gold, adds 0 spans, one non-gold first-pass removal in l3_25 VIABLE (recommendation only)", "evidence": "L1 read variants_summary.json directly: V1 fp_removed_total 6 gold_lost 6; V2 fp 4 (04/18/20/22, 09/25 kept) gold_found 16 gold_lost {} first_pass_removed 1 (l3_25 non-gold); V3 fp 2 gold_lost 4 — all match return §4 table and STATUS 23:04 row", "confidence": "high"},
+    {"claim": "Gate scripts byte-unchanged (dea4fa66/96168d18/bff07285/8ea10e28/335b821d all match MD-005 verified values); snapshots untouched; holdout_v3 mtime 2026-12-04 22:03; REAL_RUN_OPEN absent; Step 0 sha matched registered snapshot (packet-brief 1-hex-char transcription typo noted by lead, live=snapshot=return agree)", "evidence": "L1 shasum on all five gate scripts + snapshot dir listing; stat holdout_v3"}
+  ],
+  "defects_found_in_the_return": [],
+  "substantive_finding": "Precision fault localized: bare Bengali token pairs with no gazetteer/cue/stopword/digit/mixed-script anchor, 4 of 6 with repeated cores. V2 (suppress NAME_P span iff any token core repeats inside it) is preregistered-before-measurement, key-blind, removes 4/6 FPs at zero gold cost and zero new spans — the only viable shape measured. V1/V3 show the trap: broader anchorless suppression destroys gold NAME_P/NAME_D/LOC/DATE/AGE90 finds (6 and 4 lost). Remaining open FPs after V2: l3_09 + l3_25 (unique cores, no repetition) — MD-007 targets their shape class. No detector edit was made; applying V2 requires its own snapshot-before-gate packet (and Srujan's MD-005 deviation acceptance for the dea4 baseline it would build on).",
+  "risks_carried_forward": [
+    "V2 viability is measured on 26 synthetic files only; repetition is a proxy that could suppress a genuine repeated-core name in real audio — application packet must re-gate fully (W3.6a chain) and ideally widen evidence.",
+    "Simulation replays stored blank.wav/ASR artefacts read-only (deid_pipeline discards re-transcription text) — replay-exactness is the control, verified.",
+    "MD-005 deviations (attempt budget, metric correction) remain pending Srujan decision; MD-006 builds on dea4fa66 as live state without presuming that decision."
+  ],
+  "next_dispatch": "MD-2026-12-06-007 (remaining-FP shape diagnosis + preregistered V4 simulation for l3_09/l3_25 class, NO detector edit) — keep-working directive, fresh lead on subq route",
+  "confidence": "high"
+}

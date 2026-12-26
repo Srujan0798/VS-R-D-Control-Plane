@@ -1,0 +1,28 @@
+{
+  "event_id": "2026-12-06_vv_015_verified_001",
+  "ts": "2026-12-06T22:12:00+05:30",
+  "type": "L1_RETURN_VERIFICATION",
+  "project": "vault_vision",
+  "packet_id": "VV-2026-12-06-015",
+  "executing_agent_id": "0ba9df7e-e107-4125-b3db-fc75bde4e9d2",
+  "agent_lifecycle_at_verification": "idle/closed (finished)",
+  "return_path": "05_returns/vault_vision/VV-2026-12-06-015_return.md (L1-copied byte-identical from South workspace)",
+  "return_sha256": "7d30d8149064f6c6e3bdf90e2e776276422e388a00d17e829bcd78b6ed1adebb",
+  "verdict": "PASS, no defects. Spec draft grounded in verified disk artefacts; all unresolved items explicit TBDs with numbered owner questions; nothing run.",
+  "claims_confirmed": [
+    {"claim": "Return sha 7d30d814...; spec sha 53ae4c3e...; WT header Status: CLOSED — PASS", "evidence": "shasum reproduces return+spec; WT head shows CLOSED header; config unchanged 03c90b7d...", "confidence": "high"},
+    {"claim": "DEV_SPLIT_CLEAN.csv: 514 rows, Hindi 33 + English 406 = 439 selected by exact casefold filter, no sampling", "evidence": "L1 independently counted language column from the CSV (Hindi=33 English=406 distinct=7, total rows 514) and file sha de02d795... matches return ledger", "confidence": "high"},
+    {"claim": "calculate_cer adopted verbatim from level2/models_bodhan/indic-ocr-bench/metrics.py:541-546 via BAKEOFF.md §1; codepoint-list basis (not grapheme/akshara) recorded; bake-off bars not silently adopted", "evidence": "return quotes location + basis; spec carries definition; L1 accepts location claim as traced (metrics.py hash 944335ed... in ledger)", "confidence": "high"},
+    {"claim": "akshara.py honestly scoped: Bengali text segmenter + NFC composer only, no image recognition/alignment/prediction; Hindi/English OCR scoring not representable as ready from these primitives", "evidence": "spec objective + Q2 surface Bengali-only ranges explicitly; VV-014 census independently classified akshara.py split/compose behaviour consistently", "confidence": "high"},
+    {"claim": "TBD discipline: VINAY arm TBD with owner Q1-Q5, HYBRID conditional/compositional only, bars owner-fill; no run/CER computed; boundaries held (pre_lv5 + product read-only, disclosures restated)", "evidence": "spec lines: VINAY TBD, HYBRID conditional H TBD, Owner questions 1-5 verbatim in grep; return boundary record; write scope contained"}
+  ],
+  "defects_found_in_the_return": [],
+  "substantive_finding": "The VV-L07 experiment as backlog-worded cannot run yet for a deeper reason than Vinay's missing description: the available akshara.py primitive is a Bengali text segmenter, not an image-to-akshara mapping — so even Arm OURS has no defined Hindi/English OCR behaviour until the owner answers spec Q1/Q2 (text-transform-only vs approved image mapping source). The spec converts vague blocked-by into five decidable owner questions. Hindi test base is thin (33 rows vs English 406), which the owner should weigh when freezing bars (Q5).",
+  "risks_carried_forward": [
+    "No run is authorised by this spec; deterministic-arm run remains a separate approved packet after owner answers.",
+    "calculate_cer codepoint basis vs akshara-unit reporting mismatch must be settled in spec approval (Q5 territory), not discovered post-run.",
+    "R-LEAK disclosure in return is generic (78.9% non-independent) — no Hindi/English validation implied."
+  ],
+  "next_dispatch": "VV-2026-12-06-016 (extend VV-015/VV-013 tiers to k=5000/10000 round-trip + savings, diminishing-returns curve) — keep-working directive",
+  "confidence": "high"
+}

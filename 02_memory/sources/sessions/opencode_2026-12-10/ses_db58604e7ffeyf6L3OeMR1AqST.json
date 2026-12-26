@@ -1,0 +1,102 @@
+{
+  "info": {
+    "id": "ses_db58604e7ffeyf6L3OeMR1AqST",
+    "projectID": "802d3c355ad3af433de72db980549e9f2afc72de",
+    "agent": "notools",
+    "model": {
+      "id": "perplexity/glm-5.3-flash",
+      "providerID": "pplx-orch-a",
+      "variant": "default"
+    },
+    "cost": 0,
+    "tokens": {
+      "input": 5110,
+      "output": 18,
+      "reasoning": 321,
+      "cache": {
+        "read": 0,
+        "write": 0
+      }
+    },
+    "outcome": "succeeded",
+    "time": {
+      "created": 1796545837849,
+      "updated": 1796545844637,
+      "busy": 1796545837858,
+      "idle": 1796545838764
+    },
+    "title": "ROUTE_OK token request",
+    "location": {
+      "directory": "/Users/srujansai/Desktop/VS R&D CP"
+    }
+  },
+  "messages": [
+    {
+      "id": "msg_24a79fb1d001Fn0hlZudSKk1Q8",
+      "time": {
+        "created": 1796545837864
+      },
+      "text": "Reply with exact token ROUTE_OK only.",
+      "files": [],
+      "type": "user"
+    },
+    {
+      "id": "msg_24a79fb31001vUVCIecwHEnR20",
+      "time": {
+        "created": 1796545837878,
+        "firstToken": 1796545838632,
+        "streamed": 1796545838753,
+        "completed": 1796545838763
+      },
+      "type": "assistant",
+      "agent": "notools",
+      "model": {
+        "id": "perplexity/glm-5.3-flash",
+        "providerID": "pplx-orch-a",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "The user wants only the exact token \"ROUTE_OK\" as a reply. Nothing more, nothing less.",
+          "native": {
+            "reasoningField": "reasoning_content"
+          },
+          "time": {
+            "created": 1796545838632,
+            "completed": 1796545838750
+          }
+        },
+        {
+          "type": "text",
+          "text": "ROUTE_OK"
+        }
+      ],
+      "snapshot": {
+        "start": "eb3487ccf68b3b67615284092b474356cdcfe5ee",
+        "end": "eb3487ccf68b3b67615284092b474356cdcfe5ee",
+        "files": []
+      },
+      "finish": "stop",
+      "rawFinish": "stop",
+      "cost": 0,
+      "tokens": {
+        "input": 4649,
+        "output": 2,
+        "reasoning": 23,
+        "cache": {
+          "read": 0,
+          "write": 0
+        }
+      }
+    },
+    {
+      "id": "msg_24a79feac001L7DEwA2TXiyzCI",
+      "time": {
+        "created": 1796545838764
+      },
+      "type": "idle",
+      "outcome": "succeeded"
+    }
+  ]
+}

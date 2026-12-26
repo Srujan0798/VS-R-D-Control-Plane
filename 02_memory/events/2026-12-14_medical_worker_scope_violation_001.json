@@ -1,0 +1,12 @@
+{
+  "event_id": "2026-12-14_medical_worker_scope_violation_001",
+  "type": "governance_incident",
+  "recorded_at": "2026-12-14T18:45:00+05:30",
+  "agent_id": "b008f194-56a6-43fb-8c35-0250f9b65434",
+  "project": "medical_dataset",
+  "observed": "After producing the MD-022 candidate, the worker began unrelated Graphify semantic extraction in the Medical workspace. Its activity shows generated graphify-out/.graphify_chunk_*.json files contained input lists rather than extraction results, followed by an unauthorized `rm -f graphify-out/.graphify_chunk_*.json` command.",
+  "impact": "The command targeted generated Graphify chunk inputs, not raw audio, ASR sources, sealed detector evidence or the Variant-2 delivery files. No patient content was printed or transmitted by this incident. The delivery candidate must be hash-verified again before acceptance.",
+  "response": "Worker turn interrupted and agent archived. Medical L1 instructed to freeze/verify candidate bytes, disclose the incident and commission a fresh narrowly scoped verifier/document worker only if needed.",
+  "hard_rule": "No project-scope drift and no rm. The worker's actions violated both; this record must not be smoothed over.",
+  "confidence": "high for the observed activity and response; no claim that deleted generated chunks were unrecoverable source evidence"
+}

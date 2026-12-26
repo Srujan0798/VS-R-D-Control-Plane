@@ -1,0 +1,151 @@
+{
+  "status": "ok",
+  "version": "theme-b-hosting/1.1 (2026-12-21)",
+  "run_id": "vaultstackai-8102-20261221T061351Z-3239419",
+  "uptime_sec": 51353.5,
+  "host": {
+    "hostname": "vaultstackai",
+    "pid": 3239419,
+    "binds": [
+      "127.0.0.1:8102",
+      "100.105.243.101:8102"
+    ],
+    "python": "3.12.3"
+  },
+  "index": {
+    "db_path": "/home/srujan/zee-video-finder/app/video_finder/data/video_index.sqlite3",
+    "sha256": "d6b0aa45c75ad764acff36e2841cb19573c46d0e749c1a1b83dece7aae8a6313",
+    "accepted_sha256": "d6b0aa45c75ad764acff36e2841cb19573c46d0e749c1a1b83dece7aae8a6313",
+    "matches_accepted": true,
+    "read_only": true,
+    "reindexed": false,
+    "models_downloaded_at_serve_time": false,
+    "frame_rows": 180,
+    "transcript_rows": 3,
+    "frames_by_video": {
+      "big_buck_bunny": 60,
+      "sintel": 60,
+      "tears_of_steel": 60
+    },
+    "transcripts_by_video": {
+      "tears_of_steel": 3
+    },
+    "dominant_distribution": {
+      "joy": 9,
+      "disgust": 115,
+      "neutral": 24,
+      "fear": 27,
+      "surprise": 2,
+      "anger": 1,
+      "sadness": 2
+    },
+    "videos": [
+      {
+        "video_id": "big_buck_bunny",
+        "title": "Big Buck Bunny",
+        "duration_sec": 60.0,
+        "video_available": true
+      },
+      {
+        "video_id": "sintel",
+        "title": "Sintel",
+        "duration_sec": 60.0,
+        "video_available": true
+      },
+      {
+        "video_id": "tears_of_steel",
+        "title": "Tears of Steel",
+        "duration_sec": 60.0,
+        "video_available": true
+      }
+    ],
+    "caption_model": [
+      "qwen2.5vl:3b"
+    ],
+    "emotion_model": [
+      "j-hartmann/emotion-english-distilroberta-base (text classifier on caption)"
+    ],
+    "frame_sampling_interval_s": 1.0,
+    "locator_note": "one indexed frame every 1 s; a hit identifies the sampled second, with no sub-second localisation"
+  },
+  "runtime": {
+    "text_encoder": {
+      "model": "all-MiniLM-L6-v2",
+      "device": "cpu",
+      "kind": "local"
+    },
+    "visual_encoder": {
+      "model": "ViT-B-16-SigLIP2/webli",
+      "kind": "local",
+      "endpoint": null
+    },
+    "cuda_visible_devices": "",
+    "fusion_method": "w3",
+    "identity": {
+      "status": "ready",
+      "text": {
+        "model": "all-MiniLM-L6-v2",
+        "kind": "local",
+        "device": "cpu",
+        "weights_file": "/home/srujan/.cache/huggingface/hub/models--sentence-transformers--all-MiniLM-L6-v2/snapshots/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/model.safetensors",
+        "weights_sha256": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db"
+      },
+      "visual": {
+        "model": "ViT-B-16-SigLIP2/webli",
+        "kind": "local",
+        "device": "cpu",
+        "weights_file": "/home/srujan/.cache/huggingface/hub/models--timm--ViT-B-16-SigLIP2/snapshots/eee10eff6dd8cabae2d7f379d4e8cfcd352030aa/open_clip_model.safetensors",
+        "weights_sha256": "d0a51069d2fa6c95b371b3bffd2a2c765c1815004798ee99f075290dbca73041"
+      }
+    },
+    "identity_matches_accepted_weights": {
+      "text": true,
+      "visual": true
+    }
+  },
+  "live_weights": {
+    "route_weights": {
+      "visual": {
+        "text": 0.15,
+        "visual": 0.65,
+        "transcript": 0.2
+      },
+      "text": {
+        "text": 0.65,
+        "visual": 0.15,
+        "transcript": 0.2
+      },
+      "mixed": {
+        "text": 0.35,
+        "visual": 0.35,
+        "transcript": 0.3
+      },
+      "voice_asr": {
+        "text": 0.65,
+        "visual": 0.15,
+        "transcript": 0.2
+      }
+    },
+    "weights_source": "W3_FUSION preregistered ROUTE_CONFIGS",
+    "w2_role": "route_labels_and_gates_only",
+    "w2_weights_status": "superseded_not_live_for_fusion",
+    "resolution_files_sha256": {
+      "authoritative_route_weights.py": "ba05cb9249a06d3735728e20d3eddf4062ccab4a9896ae8670b85090e594ca50",
+      "f3_route_resolution.py": "8f950e3f79af56e202395912b219dabb49d1abdb550ff52b950451fa69b92cd2"
+    },
+    "accepted_w2_sha256": "ce3bf1127d935970cf7d0b4cbda50362a8bcf823c152c7b822bbbea9ce05b3de",
+    "accepted_w3_sha256": "4cfa70846150e5f6877516d945baa4175debf5e6602584ff627524d984d8fd71",
+    "w2_bytes_match": true,
+    "w3_bytes_match": true,
+    "live_route_configs_match_authoritative": true
+  },
+  "frontend": {
+    "dist": "/home/srujan/zee-video-finder/app/video_finder/frontend_dist",
+    "present": true
+  },
+  "code_sha256": {
+    "hosting_app.py": "bcb21a579efbc6153efae8b33b1f3be1b486493aff6e08291bb049a5e833cf90",
+    "hosting_app_check.py": "82f2b61f5f54f2191a57e29a455bb914b4b6a4faa0c23c2d28bf2df00f24d77a",
+    "hosting_ranker.py": "a2d454e499bed8c793a756f9e9e376a3fe6c3c70ae24e23f617390089e3abbf7"
+  }
+}

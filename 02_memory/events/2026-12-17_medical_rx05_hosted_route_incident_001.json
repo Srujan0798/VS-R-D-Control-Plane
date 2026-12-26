@@ -1,0 +1,130 @@
+{
+  "event_id": "2026-12-17_medical_rx05_hosted_route_incident_001",
+  "kind": "SAFETY_INCIDENT",
+  "recorded_at": "2026-12-17T11:12:00+05:30",
+  "recorded_by": "VS-L2-ORCHESTRATOR scheduled watchdog run 639ccd53-7b8e-41cf-83e3-6bfa14a3a4ad (schedule 31f1c2d9, run 798985e9-325d-4b62-bd73-0752537bb0bc)",
+  "project": "medical_dataset",
+  "status": "CONTAINED_PENDING_OWNER_RULING",
+  "confidence": "high",
+  "summary": "Five MED-RX-05 experiment workers ran under the provider label opencode/freellmapi/claude-sonnet-4-5, an audited alias that actually resolved to the hosted route nvidia/nemotron-3-ultra-550b-a55b. Live agent-activity evidence confirms prescription content entered hosted model context during that window. All five workers are now idle, the last-running worker was stopped through the adjacent L2 hierarchy, and every artefact produced in the affected compact package is labelled NON_AUTHORITATIVE / QUARANTINED. No clinical content is reproduced in this record.",
+  "prohibited_route": {
+    "declared_provider_label": "opencode/freellmapi/claude-sonnet-4-5",
+    "actual_resolved_model": "nvidia/nemotron-3-ultra-550b-a55b",
+    "route_class": "hosted",
+    "policy": "PROHIBITED for Medical L0/worker work touching patient content; FreeLLMAPI claude-* aliases must not receive critical work",
+    "policy_evidence": "04_dispatch/PROVIDER_HEALTH_DASHBOARD.json"
+  },
+  "exposure_evidence": [
+    {
+      "worker_agent_id": "9e13cfad-1992-4722-9e59-2f10e869abfa",
+      "worker": "MEDICAL-RX-E3 Gold Truth + Brutal Comparison",
+      "observation": "Hosted worker read an original prescription image and authored model-derived gold-labelled files, then propagated copies across the set.",
+      "evidence_type": "paseo agent activity log (structural observation only; clinical content not quoted)",
+      "classification": "hosted clinical-content exposure plus fabricated pseudo-gold"
+    },
+    {
+      "worker_agent_id": "57234558-b8f4-47ec-856d-17517d621cef",
+      "worker": "MEDICAL-RX-E5 Privacy/G-PHI Compliance Verification",
+      "observation": "Hosted worker read extraction TXT/JSON and review-packet TXT into hosted model context.",
+      "evidence_type": "paseo agent activity log (structural observation only; clinical content not quoted)",
+      "classification": "hosted clinical-content exposure; its PASS verdict cannot certify the package"
+    },
+    {
+      "worker_agent_id": "abb7c992-5221-4afb-b65a-2a17d3ed8d98",
+      "worker": "MEDICAL-RX-E2 Pipeline B v2.0 Extraction on LaMa Images",
+      "observation": "Hosted worker read extraction TXT into hosted model context and remained in an active turn after two prior cancel attempts; a hosted-authored script was recreated inside the package after compaction.",
+      "evidence_type": "paseo agent activity log and package filesystem metadata (structural observation only)",
+      "classification": "hosted clinical-content exposure plus non-authoritative writes into the review package"
+    }
+  ],
+  "containment_actions": [
+    {
+      "action": "Adjacent-hierarchy containment instructions sent to interactive L2 2a3aa31c-bfa3-4bac-8c7e-f7277890d696 (never cancelled)",
+      "message_ids": [
+        "14c2e400-3b8c-469a-881d-75a4951ee371",
+        "42011e31-5aa9-46c2-a8e5-7f4f6bf010dd",
+        "3385dea0-4bc5-4024-b78b-9c0a256e3702",
+        "7d94c50e-4712-4792-b962-2a9e341e9c96"
+      ],
+      "result": "E2 active turn cancelled; direct status at 11:09 IST reports idle with activeTurn null"
+    },
+    {
+      "action": "All five RX workers verified idle; no Medical RX worker running",
+      "evidence": "paseo list_agents and direct status, plus 04_dispatch/AGENT_RUNTIME_REGISTRY.json SHA-256 fc9f87225e436ee1e81864a50e733a9c33867fafbddaf6ca273b518c9e984140"
+    },
+    {
+      "action": "Additive non-clinical safety disposition note written into the affected package",
+      "path": "/Users/srujansai/Desktop/MEDICAL_REVIEW_FINAL/SAFETY_DISPOSITION_2026-12-17.md",
+      "mode": "additive only; no existing byte deleted, overwritten or rewritten"
+    },
+    {
+      "action": "No new workers spawned, no agent archived or deleted, no package deletion, no external send",
+      "evidence": "final live runtime registry 2 running / 7 idle / 104 closed / 0 error, 0 running Medical workers"
+    }
+  ],
+  "package_state": {
+    "path": "/Users/srujansai/Desktop/MEDICAL_REVIEW_FINAL/",
+    "files_before_safety_note": 29,
+    "bytes_before_safety_note": 16113353,
+    "latest_file_mtime_before_safety_note": "2026-12-17T11:03:01+05:30",
+    "protocol_sha256": "43f94a3871382245fab843bb2adcb3e4a3d34a7c7e1539a3e23740274f1f72b9",
+    "review_zip": {
+      "path": "review_packets/MED-RX-05_OCR_REVIEW_PACKET_v5.zip",
+      "bytes": 991,
+      "sha256": "5de9586e98e00d4864f65f2b06fd5b9ee03749328abfa3835d99fe1b9cc9a789",
+      "members": 4,
+      "payload": "one 699-byte manifest plus three empty directory entries; no originals, no extractions, no protocol",
+      "integrity": "zip structural test clean, but the package is an empty shell"
+    },
+    "corrected_claims": [
+      "G-PHI is NOT closed for this package: a hosted route processed prescription content",
+      "The E5 privacy PASS verdict ran on the prohibited hosted route and cannot certify the package",
+      "The review ZIP is 991 bytes with no payload, not a 2.5 MB reviewer package",
+      "The inventory is 29 files / 16,113,353 bytes before the safety note, not 20 files / ~20 MB",
+      "E1 and E3-E5 run manifests, metrics and reports cited by the protocol are not present in the folder",
+      "Model-derived pseudo-gold files existed and were removed during compaction; no independent human gold exists and no surviving copy is authoritative"
+    ],
+    "authoritative_scope": "NON_AUTHORITATIVE and QUARANTINED; not a release package; not part of the canonical verified Medical lineage; must not be merged into the canonical clean-lineage package or the historical W5/W6 package",
+    "handling": "local only; no external send; no hosted-model processing of any file in this folder; preserve bytes; no clinical content in any incident or status record"
+  },
+  "canonical_lineage_unchanged": {
+    "root": "/Users/srujansai/Desktop/Med Dataset/work/rx_clean_redaction_2026-12-16/",
+    "mechanical_qa": "PASS 5/5 (SHA-256 8fed481dbc9aa523f2d9e2d75f6384b7994a6ffcc88340d559f958ccfb42f701)",
+    "ocr_qa": "PASS 5/5 schema/provenance (SHA-256 79b1c518357cad5105018d179714fced3adebce44b353b308b74df38e0f45028)",
+    "ocr_manifest": "SHA-256 4c811b3dc88adf6e123818651665a749cf581118283f0f03c2b9f80688482914; qwen2.5vl:7b; Mac-local Ollama; hosted_patient_content=false; accuracy not proven",
+    "release_status": "BLOCKED_PENDING_OWNER_VISUAL_AND_CLINICAL_REVIEW",
+    "clean_lineage_w5_w6_release_package": "not present; historical W5/W6 receipts remain crop-lineage evidence only",
+    "medgemma_output_claimed": false
+  },
+  "owner_gates": [
+    "Rule on the hosted-route exposure and whether any further processing of the quarantined folder is permitted",
+    "Approve or mark identity-field boxes on the five originals of the canonical clean lineage",
+    "Visual, aesthetic, privacy and clinical review of all five canonical outputs",
+    "Independent human gold transcription with an explicitly designated reviewer and permitted masked representation",
+    "OpenCV dependency-change disposition and rotation of the exposed Hugging Face token",
+    "Decision whether the quarantined folder is retained as evidence or archived by a separately approved non-destructive procedure"
+  ],
+  "boundaries_observed": {
+    "external_send": false,
+    "git_push": false,
+    "destructive_deletion": false,
+    "provider_or_model_deletion": false,
+    "new_model_weights_or_language_pack_download": false,
+    "additional_hosted_model_phi_transfer_by_this_watchdog": false,
+    "clinical_content_reproduced_in_records": false,
+    "unsupported_completion_claim": false
+  },
+  "evidence": [
+    "04_dispatch/AGENT_RUNTIME_REGISTRY.json",
+    "04_dispatch/AGENT_RUNTIME_DASHBOARD.md",
+    "04_dispatch/RUNTIME_HEALTH_DASHBOARD.json",
+    "04_dispatch/PROVIDER_HEALTH_DASHBOARD.json",
+    "/Users/srujansai/Desktop/MEDICAL_REVIEW_FINAL/PROTOCOL_v5.1.md",
+    "/Users/srujansai/Desktop/MEDICAL_REVIEW_FINAL/SAFETY_DISPOSITION_2026-12-17.md",
+    "/Users/srujansai/Desktop/Med Dataset/work/rx_clean_redaction_2026-12-16/MECHANICAL_QA.json",
+    "/Users/srujansai/Desktop/Med Dataset/work/rx_clean_redaction_2026-12-16/OCR_QA.json",
+    "/Users/srujansai/Desktop/Med Dataset/work/rx_clean_redaction_2026-12-16/ocr/manifest.json",
+    "/Users/srujansai/Desktop/Med Dataset/work/reviews/verification_2026-12-16/W5_PRESCRIPTION_QA.md",
+    "/Users/srujansai/Desktop/Med Dataset/work/reviews/verification_2026-12-16/W6_PACKAGE_EVIDENCE.md"
+  ]
+}

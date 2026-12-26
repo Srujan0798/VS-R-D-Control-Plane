@@ -1,0 +1,21 @@
+{
+  "event_id": "2026-12-12_owner_l1_boss_handoff_001",
+  "recorded_at": "2026-12-12T00:15:00+05:30",
+  "source": {
+    "type": "owner_typed_l2_stop_and_l1_boss_handoff",
+    "speaker": "Srujan",
+    "confidence": "high"
+  },
+  "summary": "Srujan told L2 to stop doing P05 work, put five named L1 bosses beside L2, keep L0 and workers in the project workspaces, and give the P05 Grok boss the full protocol. Grok is enabled in the Paseo provider list.",
+  "names": {
+    "L2": {"id": "2a3aa31c-bfa3-4bac-8c7e-f7277890d696", "title": "VS-L2-ORCHESTRATOR"},
+    "P01_L1": {"id": "60f50c5a-2852-491b-b0bd-9927e3912c6f", "title": "VS-P01-L1-BOSS RAG-RL", "state": "PAUSED"},
+    "P02_L1": {"id": "828b2946-83bb-4bb3-8cfb-048273e9ee53", "title": "VS-P02-L1-BOSS Medical", "state": "PAUSED"},
+    "P03_L1": {"id": "2b6a8ae2-6b8f-4172-ad55-b15beee9ebee", "title": "VS-P03-L1-BOSS Vision", "state": "PAUSED"},
+    "P04_L1": {"id": "2f09c361-4dd1-452d-9d66-b26508cecc5e", "title": "VS-P04-L1-BOSS mediaCell", "state": "PAUSED"},
+    "P05_L1": {"id": "23f4e6c7-3188-4de9-ad2c-a84071f64a41", "title": "VS-P05-L1-BOSS 2ndBrain", "provider": "grok/grok-4.7", "state": "ACTIVE"},
+    "P05_L0": {"id": "82f91759-f919-447e-9d6f-bd1bcabfe6f3", "title": "P05-L0-LEAD A4", "detached_from_l2": true}
+  },
+  "handoff": "04_dispatch/outbox/P05-2026-12-12-L1-BOSS-HANDOFF.md",
+  "external_action": "none"
+}

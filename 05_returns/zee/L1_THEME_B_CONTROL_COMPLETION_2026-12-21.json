@@ -1,0 +1,103 @@
+{
+  "return_id": "L1_THEME_B_CONTROL_COMPLETION_2026-12-21",
+  "in_response_to": "04_dispatch/outbox/L2-THEME-B-2026-12-21-CONTROL.json",
+  "from": "THEME-B-L1 (control plane session)",
+  "date_utc": "2026-12-21T22:05:00Z",
+  "date_ist": "2026-12-22 03:35 IST",
+  "status": "COMPLETE",
+  "theme": "ZEE Theme B — Video RAG / Video Finder",
+  "demo_pack_path": "/Users/srujansai/Desktop/ZEE/outputs/l2_1423/theme_b_hosting/demo_pack_2026-12-21/",
+  "public_url": "https://5e34-2401-4900-88e1-8a8a-994e-4f1e-40c5-f34c.ngrok-free.app",
+  "hosting_evidence": {
+    "verified_by": "L1-B re-verification with curl, 2026-12-22 03:14:52 IST (independent of L2's ~02:50 verification)",
+    "url_http_status": 200,
+    "url_time_total_s": 0.434111,
+    "frontend_served": "Video Finder — natural-language scene search over an indexed video library (ZEE Theme B)",
+    "api_health_http_status": 200,
+    "api_health_summary": {
+      "status": "ok",
+      "version": "theme-b-hosting/1.1 (2026-12-21)",
+      "run_id": "vaultstackai-8102-20261221T061351Z-3239419",
+      "pc_pid": 3239419,
+      "pc_process": "/home/srujan/zee-video-venv/bin/python -u backend/hosting_app.py --host 127.0.0.1 --host 100.105.243.101 --port 8102 --frontend-dist /home/srujan/zee-video-finder/app/video_finder/frontend_dist",
+      "build_hosting_app_sha256": "bcb21a579efbc6153efae8b33b1f3be1b486493aff6e08291bb049a5e833cf90",
+      "index_sha256": "d6b0aa45c75ad764acff36e2841cb19573c46d0e749c1a1b83dece7aae8a6313",
+      "index_matches_accepted": true,
+      "corpus": {"videos": ["big_buck_bunny", "sintel", "tears_of_steel"], "frame_rows": 180, "transcript_rows": 3}
+    },
+    "ngrok": {
+      "tunnel_name": "command_line",
+      "tunnel_id": "5831edfe2d07d4f01ebfb92abaa5a3e1",
+      "local_addr": "http://127.0.0.1:18102",
+      "api": "http://127.0.0.1:4040/api/tunnels",
+      "pid": 93418,
+      "version": "3.39.16",
+      "connections_served": "308 conns / 575+ http requests at 03:15 IST"
+    },
+    "ssh_tunnel": {"local_port": "127.0.0.1:18102", "target": "127.0.0.1:8102 on srujan@100.105.243.101", "control_socket": "/tmp/zee-tunnel-18102.sock", "key": "~/.ssh/vinay_ocr_rsa"},
+    "theme_a_exposure_check": "PASS — only 127.0.0.1:18102 (video finder :8102) is tunneled/exposed; no Theme A port (8766 etc.) in any tunnel config"
+  },
+  "end_to_end_queries": {
+    "total_recorded": 10,
+    "fresh_l1_captured": [
+      {"file": "evidence/q1_rabbit.json", "query": "a rabbit in a sunny forest meadow", "http": 200, "server_ms": 38.54, "top1": "big_buck_bunny @57s fused=0.6956 (caption: white rabbit in grassy field)"},
+      {"file": "evidence/q2_dragon.json", "query": "a dragon flying through the sky", "http": 200, "server_ms": 166.34, "top1": "tears_of_steel @25s fused=0.6167 (floating object in sky — closest analog; no dragon in corpus)"},
+      {"file": "evidence/q3_robot.json", "query": "a robot with a weapon in a futuristic city", "http": 200, "server_ms": 170.45, "top1": "tears_of_steel @2s fused=0.6481; all top-5 = tears_of_steel (mechanical figure, futuristic weapon @48s/@49s)"},
+      {"file": "evidence/q4_fear.json", "query": "tense scary fight moment + emotion=fear", "http": 200, "server_ms": 57.86, "top1": "sintel @16s fused=0.6474; all 5 results sintel, all dominant_emotion=fear"},
+      {"file": "evidence/q5_nonsense.json", "query": "purple elephant eating pizza on the moon", "http": 200, "server_ms": 183.16, "top1": "big_buck_bunny @49s fused=0.5482 (nearest-neighbor analog, visibly lower scores — documented behavior)"}
+    ],
+    "prior_w1_captured_0158_ist": ["02_search_q1_sword_dragon.txt", "02_search_q2_sad_robot.txt", "02_search_q3_bunny_carrot.txt", "02_search_q4_robot_city.txt", "02_search_q5_dragon_battle.txt"],
+    "endpoint_shape": "GET/POST /api/search?q=<query>&top_k=<1..100>&emotion=<anger|disgust|fear|joy|neutral|sadness|surprise> — returns rank, video_id, title, locator{frame_timestamp_s,interval_s,precision}, caption/transcript evidence, emotions, scores.fused, frame_url, clip_url, timing_ms, route, fusion"
+  },
+  "acceptance_gates": [
+    {"gate": "Public HTTPS URL live and verified with actual HTTP 200 + a real test query returning ranked results", "status": "PASS", "evidence": "curl -w: ROOT 200 0.434s at 03:14:52 IST; q1_rabbit.json HTTP 200 with 5 ranked results (this file, hosting_evidence + end_to_end_queries)"},
+    {"gate": "Frontend reachable at the URL; tester can enter a query, see ranked results with timestamps, open/play a clip", "status": "PASS", "evidence": "Frontend HTML served at / (200, 'Video Finder — natural-language scene search…'); /api/frame/big_buck_bunny:000057.jpg → 200 image/jpeg 39255 bytes (evidence/frame_57s.jpg, real 640x360 JPEG); /api/video/big_buck_bunny.mp4 with Range → 206 video/mp4 (seekable playback); frontend_dist present per /api/health"},
+    {"gate": "Test query -> relevant segment -> timestamp -> repeatable, demonstrated with >= 3 recorded queries and outputs", "status": "PASS", "evidence": "10 recorded queries total; 5 fresh L1-captured JSONs (q1–q5) with full ranked results + timestamps + scores; 5 prior W1 captures at 01:58 IST over the same URL; repeatability shown by q1 top-5 all Big Buck Bunny rabbit frames and q3 all Tears of Steel"},
+    {"gate": "Health check + restart procedure documented; deployed build PID/build-id recorded with host evidence", "status": "PASS", "evidence": "demo_pack_2026-12-21/OPS_HEALTH_RESTART.md (health curl suite + ngrok/tunnel/PC-build restart commands, exact PC argv, log path); PID 3239419 + sha256s recorded from live /api/health and prior host-side sha256sum capture (04_pc_service_and_sha256.txt)"},
+    {"gate": "Demo pack for Vinay: URL, 5+ ready queries with expected behavior, demo script, known limits, feedback path — ZEE outputs tree + return file to 05_returns/zee/", "status": "PASS", "evidence": "5 pack files + evidence/ (11 fresh artifacts, hashes in file_hashes): README.md, TEST_QUERIES.md (6 query cases), DEMO_SCRIPT.md, OPS_HEALTH_RESTART.md, KNOWN_LIMITS_AND_FEEDBACK.md; this return file in 05_returns/zee/ + byte-identical ZEE copy"},
+    {"gate": "Baseline preserved — no unnecessary rewrite of the working deployed build", "status": "PASS", "evidence": "Zero writes to the deployed build or PC: this L1 executed only read/verify/demo-pack work; /api/health confirms build sha256 bcb21a57… unchanged and index read_only=true, matches_accepted=true"}
+  ],
+  "regression_context_inherited": {
+    "ranking": "ranking_regression_deployed_bcb21a57_vs_baseline.json — 14/14 top-50 identical (Mac + via tunnel)",
+    "latency": "latency_deployed_build_2026-12-21.json — server_total_ms p50=119.4 p95=194.5; wall_ms p50=358.6 p95=673.7",
+    "fresh_observation": "L1 fresh queries: server total 38.5–183.2 ms per query (consistent with p50/p95 envelope)"
+  },
+  "file_hashes": {
+    "demo_pack": {
+      "README.md": "db55ee81a49a289a7dc31a81e0b469415fb4a1677685f582a71ef2603e47aaea",
+      "TEST_QUERIES.md": "bc3f00219e2b30e3fe7e1c6ae9d0f84e9c39c755634df6ba1de788600b732f96",
+      "DEMO_SCRIPT.md": "3bacfd0cbfe946d3b3f69a067f5afd3c9496266bdfe0891aae329ed95c97fe95",
+      "OPS_HEALTH_RESTART.md": "e7f5133df6cdacec9a61512697f45da2589329ef74db1b23761aa364c5099c1b",
+      "KNOWN_LIMITS_AND_FEEDBACK.md": "a304ab8804ae78d23b7f080d664bbfa4503ee1e8795bbc1b05f44e071a1a394a"
+    },
+    "key_evidence": {
+      "q1_rabbit.json": "5ae1c83c326ab3baf0a8f8f2b4a97c6eaef20b435f3df3a775a6c150ba6277f2",
+      "q2_dragon.json": "269feb87e2060901d02a755d46d35bd5ca672fe28b3db559b304be288ec4360a",
+      "q3_robot.json": "0366b468013207b90f6095372ca870429c73f7d3d86f9fd804dc4c8aca2f1b3a",
+      "q4_fear.json": "78cf6d257ab2deaec2eca9d5cb906271f1e7094a88f8b3b108b79af1a24e4200",
+      "q5_nonsense.json": "9af0b1a8956144c4855181de84511e9b7d9301b221a5fc573fc4c627e1400178",
+      "frame_57s.jpg": "ce3f7a6c435a08b3a69081e8105a085599c136664cbd321161ff1e591adad0ff",
+      "err_missing_q.json": "362c4b6708392992d75c15f37b6a7c7c9fe9b7945c6ad36a5568500bbfd7eb4f",
+      "err_bad_emotion.json": "16c1c4cc5d0d0f32d0b4215a08e730fb5f26ea26efd6e8b0820e1fe387be6571",
+      "config.json": "8b71467550d9dbcf04c3c77a36145f358b454c90c1d8acb5ef3dd1b14a668460"
+    }
+  },
+  "known_gaps": [
+    "Public URL is a free-tier ngrok tunnel: URL changes on ngrok restart, one-time interstitial page, unauthenticated — acceptable for tonight's manual test, not production hosting (documented in KNOWN_LIMITS).",
+    "Timestamp precision is 1 s (indexed frame per second) — stated in every locator, not hidden.",
+    "Corpus is 3 demo films (60 s each) with 3 transcript segments; transcript stream under-exercised.",
+    "Nonsense queries return nearest analogs rather than an empty result state (score gap is the signal) — documented as a known limit, not a defect.",
+    "No accuracy claim made anywhere — only recorded query outputs and the inherited 14/14 regression identity."
+  ],
+  "next_actions_for_owner": [
+    "Owner sends the URL + demo pack link to Vinay (agents never contact Vinay — per standing order).",
+    "Optional: owner decision on authenticated/custom-domain hosting for a persistent URL.",
+    "Next iteration candidate: index a real corpus; empty-result threshold option; authenticated public endpoint."
+  ],
+  "hard_rules_compliance": {
+    "no_fabricated_results": true,
+    "baseline_preserved": true,
+    "theme_a_never_exposed": true,
+    "no_external_sends": true
+  }
+}

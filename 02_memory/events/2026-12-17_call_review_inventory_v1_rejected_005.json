@@ -1,0 +1,27 @@
+{
+  "event_id": "2026-12-17_call_review_inventory_v1_rejected_005",
+  "event_type": "SOURCE_REVIEW_REJECTED_WITH_CORRECTION_REQUIRED",
+  "recorded_at": "2026-12-17T17:25:00+05:30",
+  "rejected_artifacts": [
+    "/Users/srujansai/Desktop/VS R&D CP/06_reports/2026-12-17_CALL_REVIEW_AND_REVIEWER_INVENTORY.json",
+    "/Users/srujansai/Desktop/VS R&D CP/06_reports/2026-12-17_CALL_REVIEW_AND_REVIEWER_INVENTORY.md"
+  ],
+  "status": "REJECTED_NOT_CANONICAL",
+  "defects": [
+    "Latest-eight selection omitted substantive Dec 11, Dec 14 and Dec 16 calls while including older Dec 4/7/8/9 material",
+    "Multiple decisions, commitments and project routes were not grounded in the cited normalized events/transcripts",
+    "The 17 Dec Srujan-reported OCR figure was incorrectly presented as an independently confirmed global accuracy decision",
+    "Unrelated model source files and RAG-RL phase captures were treated as standalone reviewer reports",
+    "Aggregate placeholder hashes were used instead of exact file-level verification"
+  ],
+  "required_correction": "Produce V2 using the exact latest-eight normalized sources, real path/bytes/SHA-256 checks, event-key or transcript-segment citations for every material claim, and actual standalone review files including the Grok package",
+  "correction_dispatch": {
+    "agent": "35a15c91-fdbb-46aa-816c-5f1056ca7d68",
+    "message_id": "5d007d8f-7450-466b-9ecf-5b3430b3eec1",
+    "required_outputs": [
+      "/Users/srujansai/Desktop/VS R&D CP/06_reports/2026-12-17_CALL_REVIEW_AND_REVIEWER_INVENTORY_v2.json",
+      "/Users/srujansai/Desktop/VS R&D CP/06_reports/2026-12-17_CALL_REVIEW_AND_REVIEWER_INVENTORY_v2.md"
+    ]
+  },
+  "preservation": "Rejected V1 remains on disk as non-canonical evidence of the defect; no overwrite"
+}

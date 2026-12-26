@@ -1,0 +1,33 @@
+{
+  "schema": "l2_medical_audio_gap_fix_acceptance_v1",
+  "written_at": "2026-12-21T00:15:00+05:30",
+  "written_by": "VS-PORTFOLIO-ORCHESTRATOR",
+  "lane": "medical_audio",
+  "overall": "GAPS_FIXED_LANE_NOT_A_REAL_RUN",
+  "owner_authorization": "05_returns/control_plane/L2_OWNER_CONTINUE_ALL_SEVEN_2026-12-20.json",
+  "reproduced_by_l2": {
+    "command": "python3 tests/test_d02_gap_fix.py",
+    "cwd": "/Users/srujansai/Desktop/Med Dataset/work/l2_1423/medical_audio_d02",
+    "exit_code": 0,
+    "REAL_RUN_OPEN": "absent"
+  },
+  "files": {
+    "test_d02_gap_fix.py": {
+      "sha256": "2ac36cd3a4ca3aa4338bfd90a813f65306615c67b0cb8661d86165be9d4539bd",
+      "change": "expected overlap 400 corrected to 300; 1400-1100=300"
+    },
+    "D02_VALIDATION_REPORT_V3.md": {
+      "sha256": "793c35c45919a275e3fa71499b7669745a97da75f43e7c7e74837d9d38663da2",
+      "unchanged": true
+    },
+    "D02_VALIDATION_REPORT_V4_CORRECTION.md": {
+      "sha256": "b82836a1d1b7d02a4ce013fca99c6a993fa33e5ced2b5ecd7e5680f5d9666cb3"
+    }
+  },
+  "not_done": [
+    "harness/REAL_RUN_OPEN was not created",
+    "no real patient audio was read or blanked",
+    "no anonymization claim",
+    "ear-check remains a human listen"
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "packet_id": "MD-2026-12-06-009",
+  "supersedes": null,
+  "source_event_id": "2026-12-06_md_008_verified_001",
+  "created_at": "2026-12-06T23:30:00+05:30",
+  "target_project": "medical_dataset",
+  "target_agent_id": "9deff461-4db5-4764-be6a-2a2c88fe4c90",
+  "classification": "READONLY_CENSUS",
+  "priority": "LOW",
+  "summary": "Srujan directed 2026-12-06 ~20:45 IST: do not stop, keep leads working (route change if a model runs out). MD-009 censuses the AGE90 catch-all cap question MD-005 §9.2 left open: the leftover age rules (digit + word forms, inherited from 4b06953d parity) claim only values 90-119, so a spoken age of 120+ ('one hundred and twenty' / two hundred) is not claimed by the catch-all in either surface. Before any owner decision on the class definition ('ages over 89', no upper bound stated in DEID_DESIGN), measure how often 120+ age values actually occur adjacent to age cues in stored texts. Read-only counts over stored artefacts only (l2-family lines.jsonl sets from MD-008 census + L3 stored ASR texts), counts/codepoints only. No detector edit; raising the cap would be a separate snapshot-before-gate packet.",
+  "source_evidence": {
+    "prior_packet": "MD-2026-12-06-008 (L1-verified PASS): V2+V4a robust no-ops on all nine l2-family sets (2,387 stored lines), detector dea4fa66 unchanged",
+    "cap_fact": "MD-005 return §5.2: leftover word rule mirrors bare-digit rule window 90-119, priority 56; §9.2: catch-all stops at 119 in both surfaces by inherited parity; class definition is 'ages over 89' with no upper bound — whether 120+ should be claimed is an owner class-definition decision",
+    "stored_texts": "work/synth/l2*/lines.jsonl sets censused in MD-008 (340/340/340/340/127/340/340/600/120 lines) + L3 stored ASR artefacts in work/synth/l3_out/*/ + _probe/md006 re-transcription replays; holdout_v3 FORBIDDEN (never read)",
+    "detector_lexicon": "Existing Bengali number-word lexicon + age cue forms inside redact_text.py (read-only import for counting definitions; no literal added anywhere)"
+  },
+  "instructions": [
+    "Step 0 (state check): confirm live redact_text.py sha256 dea4fa66f1d21ff919f73507d71f235a2e44a71d214d85a5eee92a51d80e45e9 and snapshots intact; halt and report drift instead of counting on an unregistered state. Read MD-005 return §5.2 + §9.2 and MD-008 return census section first.",
+    "Task 1 — Preregister counting definitions before counting (snapshot file work/reviews/MD-2026-12-06-009_prereg.md, mtime+sha proof in return): define exactly (a) cue-adjacency: which existing detector cue forms count as age cues (cite redact_text.py lines), (b) value extraction: digit tokens and word-form numbers via the detector's existing lexicon values (read-only import), bands <90 / 90-119 / 120-199 / 200+, (c) per-set corpus scope (named stored files only). Definitions frozen before any count is produced.",
+    "Task 2 — Count. Over the declared stored texts only (l2-family lines.jsonl sets + L3 stored ASR texts; holdout_v3 never opened — stat only if needed to prove non-access): per set and band, count cue-adjacent age values (digit surface and word surface separately), plus total cue-adjacent numeric values as denominator context. Counts/codepoints/categories only — no transcript quotations, no patient text in logs or return. Any set whose stored texts cannot be enumerated exits as NOT COUNTABLE with evidence, never estimated.",
+    "Task 3 — Return to 05_returns/medical_dataset/MD-2026-12-06-009_return.md (CP) + in-checkout work/reviews/ copy byte-identical: Step 0 result, preregistration ordering proof, per-set band table (digit vs word surfaces), explicit statement of what the counts do/don't imply for the cap decision, sha256 ledger proving all five gate scripts byte-unchanged (dea4fa66/96168d18/bff07285/8ea10e28/335b821d), STATUS rows via harness/log_status.sh (counts only)."
+  ],
+  "acceptance_criteria": [
+    "Step 0 recorded (dea4fa66 + snapshots intact) or drift halted/reported; preregistration snapshot mtime+sha precedes all count outputs.",
+    "Per-set simulatable/countable census from stored artefacts only (paths/counts/hashes); holdout_v3 untouched (stat proof), nothing regenerated, no ASR re-run beyond stored-text replay if needed and disclosed.",
+    "Band counts (<90 / 90-119 / 120-199 / 200+) per surface (digit/word) per set from frozen definitions; zeros reported as measured zeros with denominators.",
+    "All five gate scripts byte-unchanged at close (shas match MD-008 verified ledger); W3.4 closed (REAL_RUN_OPEN absent); counts/codepoints only, zero transcript/patient text in any output; no downloads/pip/GPU/training/rm/push/Vinay contact."
+  ],
+  "deadline": null,
+  "dependencies": [
+    "Stored l2-family lines.jsonl sets + L3 stored ASR artefacts (read-only; MD-008 census as map)",
+    "Detector lexicon/cue forms imported read-only from live dea4fa66 (no edit path)",
+    "safe_run.sh + lockf etiquette if any stored-audio replay is needed; text-only counting preferred"
+  ],
+  "excluded_scope": [
+    "No detector edit and no cap change — census evidence for owner's class-definition decision only.",
+    "No corpus regeneration, no ASR re-transcription beyond stored artefacts, no holdout_v3 access in any form.",
+    "No presumption on Srujan's pending MD-005 deviation decision (dea4fa66 treated as live state, stated).",
+    "No new lexicon entries: counting uses only values already in the detector."
+  ],
+  "confidence": "medium",
+  "approval_required": false,
+  "delivery_status": "completed",
+  "acknowledged": true,
+  "l1_verification_event": "02_memory/events/2026-12-06_md_009_verified_001.json",
+  "return_path": "05_returns/medical_dataset/MD-2026-12-06-009_return.md",
+  "return_sha256": "660b4d594f8e601ebf4b79d6c134cdca236a8755b3097025264dfd2b69356ac0"
+}

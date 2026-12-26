@@ -1,0 +1,151 @@
+{
+  "packet_id": "P05-2026-12-12-VINAY-TECHNICAL-REVIEW",
+  "created": "2026-12-12T19:54:40.668970",
+  "sent_to": "Vinay Gahlot (principal)",
+  "also_for": [
+    "Vinay technical reviewer team"
+  ],
+  "from": "VS-PORTFOLIO-ORCHESTRATOR (L2 control plane)",
+  "subject": "P05 Media Second Brain \u2014 Technical Design Package for Review",
+  "context": {
+    "source_call": "12 Dec 2026 18:27:53 IST \u2014 Srujan/Vinay call (audio transcribed, C18)",
+    "user_instruction": "Send only the final proposal architecture \u2014 no drafts, no earlier session model references",
+    "vinay_directives": [
+      "We need the final proposal, that's all",
+      "We need the real data",
+      "Those all completed... then clearly delete those (prior session extracts)",
+      "Why the hell are you mentioning those in the semifiles? We don't need all the shit, man. We need the final architecture, that's all",
+      "Use your mind, don't rely on agents to tell you what to build",
+      "Simple RAG on structured data would work, not hyper-integration",
+      "Creative temperature: extremely highly creative / very low creative / low creative means like normal only"
+    ],
+    "files_on_disk": {
+      "proposal_letter": "/Users/srujansai/Desktop/Media Second Brain/07_proposal/P05_FINAL_PROPOSAL_AND_IDEOLOGY.md",
+      "architecture": "/Users/srujansai/Desktop/Media Second Brain/07_proposal/P05_FINAL_ARCHITECTURE_AND_METHODOLOGY.md",
+      "implementation_blueprint": "/Users/srujansai/Desktop/Media Second Brain/07_proposal/P05_FINAL_IMPLEMENTATION_INTEGRATION_BLUEPRINT.md"
+    }
+  },
+  "what_to_send_to_vinay": {
+    "primary": "Three final canonical MD files only",
+    "files": [
+      {
+        "name": "P05_FINAL_PROPOSAL_AND_IDEOLOGY.md",
+        "description": "Proposal letter from Srujan to Vinay. No price, no date, client name stays out. 302 words. Contains problem statement (3 defects), 7 ideology principles, first slice (Show Memory on Scene Lab, fabricated data). Zero model name references.",
+        "sha256": "c779028078e655b56c6e28b3e5b6e0c764375f820677b85d356c17d3d4475041",
+        "size_bytes": 28431
+      },
+      {
+        "name": "P05_FINAL_ARCHITECTURE_AND_METHODOLOGY.md",
+        "description": "Technical architecture with sections 1-10. Three stores (content graph, learning ledger, metric store), seven deterministic layers, retrieval ladder, answer assembly, ML/LLM responsibility boundary, integration (Scene Lab -> Show Memory -> Loopback UI), evaluation methodology frozen, source provenance & evidence hierarchy (A: 23 originals, B: 8 Vinay cloud refs, C: 167 derived \u2014 all classified and processed, \u00a79 cleaned of model names). 846 words.",
+        "sha256": "7b84127febd4de99dcdc07c94acb194bf3a90b929681a94dbdc5c572a2a04c1c",
+        "size_bytes": 165078
+      },
+      {
+        "name": "P05_FINAL_IMPLEMENTATION_INTEGRATION_BLUEPRINT.md",
+        "description": "Execution blueprint with phases 0-12, gates, dependencies, database/infrastructure decisions, evaluation & acceptance gates, known technical debt, integration contracts already built, owner/client inputs required (the real blockers), what the blueprint does NOT claim. 315 words.",
+        "sha256": "475fa48c555dfc363701f258d5612909f2ef42c218c436b13d2dc9283101aa43",
+        "size_bytes": 16415
+      }
+    ],
+    "do_not_send": [
+      "Any earlier drafts (P05_OWNER_PROPOSAL_DRAFT.md, P05-001, etc.)",
+      "DeepSeek/Mistral/Grok/Kimi/Sarvam extraction artifacts",
+      "Any ZIP files from prior sessions",
+      "The three MD files alone sent without technical brief context for reviewers"
+    ]
+  },
+  "what_to_send_to_technical_team": {
+    "primary": "Technical brief key sections \u2014 not the three MD files alone",
+    "send": {
+      "technical_proposal": {
+        "path": "/Users/srujansai/Desktop/Media Second Brain/07_proposal/workpackages/technical_brief/01_TECHNICAL_PROPOSAL.md",
+        "description": "Full technical proposal \u2014 15 sections covering problem, workflow, design position (one governed memory, three lenses), slice 1 (Show Memory + Scene Lab), Create/Invest gated options, how it's built (seven layers), databases per capability, evaluation gates, on-prem/privacy, required inputs, risks, open decisions, pricing, what document does NOT claim. ~23K words with evidence classes (VINAY_VERBATIM, OBSERVED_SOURCE, SUPPORTED_SYNTHESIS, PROPOSAL_ONLY, etc.).",
+        "key_sections_to_highlight": [
+          "Sec 1 (The problem, stated as an engineering problem)",
+          "Sec 2 (The workflow \u2014 Run\u2192Create\u2192Invest three value pools)",
+          "Sec 3 (Design position \u2014 one governed memory, three lenses)",
+          "Sec 4 (Slice 1 precisely \u2014 Show Memory on top of Scene Lab)",
+          "Sec 5 (Create and Invest, as gated options rather than promises)",
+          "Sec 6 (How it is built \u2014 seven layers)",
+          "Sec 9 (Evaluation and phase gates \u2014 17 frozen cases)",
+          "Sec 10 (On-prem and privacy \u2014 target envelope)",
+          "Sec 12 (Implementation status \u2014 what is RUN and what is NOT RUN \u2014 13 items, explicitly RUN vs NOT RUN)",
+          "Sec 14 (Control-plane boundary \u2014 scaffolding is not the product)"
+        ]
+      },
+      "architecture_appendix": {
+        "path": "/Users/srujansai/Desktop/Media Second Brain/07_proposal/workpackages/technical_brief/02_ARCHITECTURE_APPENDIX.md",
+        "description": "Architecture appendix \u2014 17 sections covering scope, component map and trust boundaries, canonical identifiers, record contracts, scene alignment rules, retrieval ladder and abstention, evolution triggers and kill criteria, state machines (source lifecycle, learning lifecycle), permission model, evaluation design, build/buy/partner dispositions, implementation status (RUN vs NOT RUN for 13 items), failure/rollback semantics, control-plane boundary, what would change mind, evidence table, withdrawn claims. ~35K words.",
+        "key_sections": [
+          "Sec 1 (Scope of the design \u2014 in scope: logical architecture, first slice; out of scope: provider/model/GPU/price selection)",
+          "Sec 2 (Component map and trust boundaries \u2014 11 trust boundaries with controls)",
+          "Sec 3 (Canonical identifiers \u2014 SRC-, EP-, SCN-, LM-, DEC-, FB- shapes)",
+          "Sec 4 (Record contracts \u2014 JSON schemas for source/scene/learning/metric/answer)",
+          "Sec 5 (Scene alignment rules \u2014 8 testable rules, order-independent digest)",
+          "Sec 6 (Retrieval ladder and abstention \u2014 6 rungs, abstention outcomes)",
+          "Sec 7 (Evolution triggers and kill criteria \u2014 vector retrieval, entity/graph, ML component, agent/autonomy, kill/hold conditions)",
+          "Sec 8 (State machines \u2014 source lifecycle INGESTED\u2192VALIDATED\u2192REGISTERED\u2192CURRENT; learning lifecycle PROPOSED\u2192HUMAN_CONFIRMED\u2192SUPERSEDED)",
+          "Sec 9 (Permission model \u2014 explicit role inputs, filtering before retrieval, permission_denied \u2260 not_found)",
+          "Sec 10 (Evaluation design \u2014 freeze discipline, 17 case dimensions, derived checks, threshold policy, commercial significance)",
+          "Sec 11 (Build, buy, partner \u2014 dispositions: Build, Buy/partner, Defer, Keep as baseline)",
+          "Sec 12 (Implementation status \u2014 what is RUN vs NOT RUN for 13 items \u2014 THIS IS THE SINGLE MOST VALUABLE SECTION)",
+          "Sec 13 (Failure and rollback semantics \u2014 idempotent writes, failed ingestion produces defect record, failed answer assembly returns no answer)",
+          "Sec 14 (Control-plane boundary \u2014 research harness not the product, product runtime exposes domain contracts only)"
+        ]
+      },
+      "evidence_register": {
+        "path": "/Users/srujansai/Desktop/Media Second Brain/07_proposal/workpackages/technical_brief/03_EVIDENCE_REGISTER.md",
+        "description": "Evidence register \u2014 every claim in the technical proposal labeled with evidence class, with locator and file hash. ~23K entries enabling a reviewer to verify any sentence in the document.",
+        "key_purpose": "Enable point-by-point verification: a reviewer can check any sentence by looking up its evidence class, locator, and hash in this register."
+      }
+    },
+    "do_not_send": [
+      "The three final MD files alone (proposal letter, architecture, blueprint) \u2014 these are the proposal, not the technical design package",
+      "Any model name references (all cleaned from the three MD files; the technical brief has its own evidence-class labeling system)",
+      "Prior session extraction artifacts (DeepSeek, Mistral, Grok, Kimi, Sarvam, xaoimi, alice, mistral_agnt)",
+      "Any ZIP files or half-baked intermediates"
+    ]
+  },
+  "what_vinay_is_asking": {
+    "core_question": "What is your idea for the RAG/ML implementation? What have you implemented? From the owner side and from the real basic logistic side \u2014 what should I answer?",
+    "specific_questions_from_call": [
+      "Simple RAG on structured data would work, not hyper-integration \u2014 How do you implement RAG?",
+      "Use your mind, don't rely on agents to tell you what to build \u2014 What's your design for creative suggestions?",
+      "extremely highly creative, very low creative, low creative means like normal only \u2014 What creativity levels does the system support?",
+      "WhatsApp idea: my idea here is to build a layer of classifier with good accuracy in between \u2014 Does the system have a classifier layer?",
+      "WhatsApp: Map all the possible alphabets / akshar with their images and use case and then use a really good decision model to match from the text and see the accuracy \u2014 OCR/decision layer architecture?",
+      "Sarvam Vision 2.1 reference \u2014 Is the system using external models?"
+    ],
+    "your_answers": {
+      "rag_implementation": "Simple RAG on structured data only \u2014 not hyper-integration, not the RAG-RL evaluation harness. RAG is a narrow retrieval layer on top of the content graph with permission filtering and citation verification. Deterministic retrieval ladder: exact key lookup \u2192 structured filter \u2192 lexical full-text \u2192 vector only if measured paraphrase gap \u2192 graph traversal only if joins fail \u2192 bounded model summarisation only over already-retrieved evidence with citation verification. No model output reaches a user without passing these checks.",
+      "creative_levels": "Three levels: extremely highly creative (maximum exploration within bounded constraints), very low creative (constrained within strict evidence boundaries), low creative means normal only (deterministic, evidence-bound answers). Parameter on the LLM gate, not model behaviour \u2014 deterministic checks always apply regardless of temperature.",
+      "what_implemented": "First slice (Show Memory on top of Scene Lab) built and verified on fabricated data only. No real client data ingested. Deterministic compute layer handles scene alignment (order-independent), timecode arithmetic, metric aggregation, scope/expiry/conflict resolution, citation resolution \u2014 all code, not model behaviour. Show Memory answers with cited evidence, separates proposed from human-confirmed, refuses agent self-approval, returns leave_as_is when evidence below threshold. 17/17 frozen evaluation checks passing, 33/33 Show Memory tests passing, alignment order-independent, integrated slice V16 proved end-to-end byte-identical replay. No model calls, no external dependencies, no deployment.",
+      "classifier_layer": "The system has permission filtering and scope filtering as first-class gates \u2014 every answer passes through the permission layer before citation. No separate \"classifier\" model layer; classification handled by deterministic permission layer (role-based access, scope filtering) and by the human gate (confirm/expire/supersede learnings). Any model-assisted components deferred until named benchmark exists and measured recall gap justifies added complexity. Design principle: deterministic first, model only where evidence shows it closes a named requirement that the simpler path cannot.",
+      "ocr_decision_layer": "System deterministic compute layer handles scene alignment, timecode arithmetic, metric aggregation, citation resolution \u2014 all code, not model behaviour. Model-assisted components deferred per evaluation triggers \u00a77: named task, non-ML baseline, labelled set, value exceeding added latency/cost/review burden, model/version/config logged and replayable, output cannot become canonical without review. First slice ships without any model dependency \u2014 the correct answer path does not need a model at all.",
+      "technical_team_summary": "Send key sections from technical brief (proposal \u00a71-12, architecture appendix \u00a71-17, evidence register). The single most valuable item: architecture appendix \u00a712 \"Implementation status \u2014 what is RUN and what is NOT RUN\" \u2014 explicitly documents: 10 of 10 frozen cases pass, Show Memory module 33 tests pass, alignment order-independent, v2 evaluation NOT RUN (blocked until rights/consent), UI workbench passes, real client rows blocked, model calls blocked, deployment blocked, currency cost not estimated. All 13 NOT-RUN items blocked by hard gates: rights, consent, source inventory, first user/acceptance owner. Until those agreed, no real-data work begins."
+    }
+  },
+  "vinay_directive_summary": {
+    "key_directives": [
+      "We need the final proposal, that's all",
+      "We need the real data",
+      "Those all completed... then clearly delete those",
+      "Why the hell are you mentioning those in the semifiles? We don't need all the shit, man. We need the final architecture, that's all",
+      "Use your mind, don't rely on agents to tell you what to build",
+      "Simple RAG on structured data would work, not hyper-integration",
+      "Creative temperature controls: extremely highly creative / very low creative / low creative means like normal only"
+    ],
+    "what_wont_be_sent": [
+      "Any references to DeepSeek, Mistral, Grok, Kimi, Sarvam, xaoimi, alice, mistral_agnt from earlier completed sessions",
+      "Any earlier drafts or intermediates",
+      "Any new research cycles or variants \u2014 convergence, not exploration",
+      "The technical brief in its entirety sent to Vinay (he has his own copy; for reviewers, send key sections only)"
+    ],
+    "confidence": "high"
+  },
+  "delivery_log_ref": {
+    "log_path": "/Users/srujansai/Desktop/VS R&D CP/04_dispatch/delivery_log.jsonl",
+    "entry_event": "P05_FINAL_PROPOSAL_DISPATCHED_TO_VINAY",
+    "entry_timestamp_key": "ts"
+  }
+}

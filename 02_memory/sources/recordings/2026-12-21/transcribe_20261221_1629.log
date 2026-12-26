@@ -1,0 +1,11 @@
+[init] faster-whisper large-v3 int8 cpu
+[2026-12-22 00:08:02.856] [ctranslate2] [thread 9237137] [warning] Tip: experimental MPS backend is available and often 2x+ faster than CPU on Apple Silicon (varies by workload and hardware). Try device="mps".
+[init] model ready
+/Users/srujansai/Desktop/Med Dataset/.venv-med/lib/python3.11/site-packages/faster_whisper/feature_extractor.py:224: RuntimeWarning: divide by zero encountered in matmul
+  mel_spec = self.mel_filters @ magnitudes
+/Users/srujansai/Desktop/Med Dataset/.venv-med/lib/python3.11/site-packages/faster_whisper/feature_extractor.py:224: RuntimeWarning: overflow encountered in matmul
+  mel_spec = self.mel_filters @ magnitudes
+/Users/srujansai/Desktop/Med Dataset/.venv-med/lib/python3.11/site-packages/faster_whisper/feature_extractor.py:224: RuntimeWarning: invalid value encountered in matmul
+  mel_spec = self.mel_filters @ magnitudes
+[done] vinay_20261221_1629_transcript.txt chars=4220 segments=160 113.6s
+[done] transcript written

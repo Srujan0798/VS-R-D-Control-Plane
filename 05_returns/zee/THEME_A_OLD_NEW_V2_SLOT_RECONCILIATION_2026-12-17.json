@@ -1,0 +1,182 @@
+{
+  "schema": "vs.rdcp.theme_a.old_new_v2_slot_reconciliation.v1",
+  "generated_at": "2026-12-17T00:11:33+05:30",
+  "state": "COUNT_RECONCILED_NARROWED_CLAIM_PRESERVED",
+  "purpose": "Resolve the exact OLD-v2 to NEW-v2 slot-count convention without rerunning the frozen Theme A method or making a new semantic acceptance claim.",
+  "inputs": {
+    "old_v2": {
+      "path": "/Users/srujansai/Desktop/ZEE/contract_ocr/backend/direct_text_recovery_results_v2_overlong_denial_intermediate.json",
+      "sha256": "7aa0e695a2c28fa656d326394691b41c5db2f0b72d511af59f70551754a1dda5"
+    },
+    "new_v2": {
+      "path": "/Users/srujansai/Desktop/ZEE/contract_ocr/backend/direct_text_recovery_results_v2.json",
+      "sha256": "49a97a90d80b2a450cac49be7b2f608582f7a40e74c46486770767d89638a19a"
+    }
+  },
+  "slot_definition": "One slot is one contract-by-attribute object in the attributes map. A slot is changed when its status or value differs. Contract-level code metadata is not an attribute slot.",
+  "comparison_methods": [
+    {
+      "method": "keyed_contract_attribute_comparison",
+      "basis": "Map contracts by contract name and attributes by attribute name; compare status and value.",
+      "changed_status_or_value_slots": 12,
+      "changed_value_slots": 12,
+      "changed_status_slots": 0
+    },
+    {
+      "method": "positional_traversal_cross_check",
+      "basis": "Traverse the two contract lists and each contract's ordered attribute lists positionally; independently compare complete attribute objects, values, and statuses.",
+      "complete_attribute_object_differences": 12,
+      "value_differences": 12,
+      "status_differences": 0,
+      "changed_key_sets_identical": true
+    }
+  ],
+  "counts": {
+    "contracts": 9,
+    "slots": 126,
+    "changed_slots_status_or_value": 12,
+    "changed_value_slots": 12,
+    "changed_status_slots": 0,
+    "complete_attribute_object_differences": 12,
+    "changed_leaf_fields": {
+      "value": 12,
+      "evidence_text": 12,
+      "bbox": 12
+    },
+    "contracts_with_changed_slots": 4,
+    "contract_level_code_metadata_changed_contracts": 9,
+    "contract_level_code_metadata_changed_fields": [
+      "extractor_direct_sha256"
+    ]
+  },
+  "changed_slots": [
+    {
+      "contract": "Alpha Pictures - Final.pdf",
+      "attribute": "specific_restrictions",
+      "old_status": "FOUND",
+      "new_status": "FOUND",
+      "old_value_sha256": "55a98d37bd58b266600cc14ca48262e56bf4b7634f23528a81ed82f4826d6582",
+      "new_value_sha256": "d695e0f1e9ec72aeb6a86505fa51453f15b00734a11da0308120cde696901dd6",
+      "changed_fields": ["bbox", "evidence_text", "value"]
+    },
+    {
+      "contract": "Executed Contract_Parimala & Co_Karuppu.pdf",
+      "attribute": "license_fees_payment_tranches",
+      "old_status": "FOUND",
+      "new_status": "FOUND",
+      "old_value_sha256": "bb22ab1c729c4cd6e2963e99f182f0bae2d93eccbd90ef5a6440e2ce3080c99e",
+      "new_value_sha256": "35798785dccfc857150b9e9221e2c6cbafcfbfe66ed35ffd4a891e0adbd6a720",
+      "changed_fields": ["bbox", "evidence_text", "value"]
+    },
+    {
+      "contract": "Executed Contract_Parimala & Co_Karuppu.pdf",
+      "attribute": "dubbing_rights",
+      "old_status": "FOUND",
+      "new_status": "FOUND",
+      "old_value_sha256": "a623ed0f4c386891b219cf1742a325a4ab37fafd9f17fb7955ff29078da796fa",
+      "new_value_sha256": "3c6364457c72601e391408d68b21bc0d1aa6b26371ef3404f415fd0a73258373",
+      "changed_fields": ["bbox", "evidence_text", "value"]
+    },
+    {
+      "contract": "Executed Contract_Parimala & Co_Karuppu.pdf",
+      "attribute": "subtitling_rights",
+      "old_status": "FOUND",
+      "new_status": "FOUND",
+      "old_value_sha256": "a623ed0f4c386891b219cf1742a325a4ab37fafd9f17fb7955ff29078da796fa",
+      "new_value_sha256": "3c6364457c72601e391408d68b21bc0d1aa6b26371ef3404f415fd0a73258373",
+      "changed_fields": ["bbox", "evidence_text", "value"]
+    },
+    {
+      "contract": "Executed Contract_Parimala & Co_Karuppu.pdf",
+      "attribute": "specific_restrictions",
+      "old_status": "FOUND",
+      "new_status": "FOUND",
+      "old_value_sha256": "38946dacbc81862e372a5869cae0735965a844df54b0bdcacde78faad848d0ea",
+      "new_value_sha256": "8335fcee40ffba6d8d91a0daf9fcbe78e308d8374264813e791d6ea2a5115fe9",
+      "changed_fields": ["bbox", "evidence_text", "value"]
+    },
+    {
+      "contract": "Executed Contract_Parimala & Co_Karuppu.pdf",
+      "attribute": "kind_of_licensed_rights",
+      "old_status": "FOUND",
+      "new_status": "FOUND",
+      "old_value_sha256": "774c968939b793e0522b9cdd72be2578cfdba8bb2bda6a48d109a77893ff9a1a",
+      "new_value_sha256": "5bdc73ae2872841883d52e96f9ad147b57261e29ea010c478773cc6f28d4f35d",
+      "changed_fields": ["bbox", "evidence_text", "value"]
+    },
+    {
+      "contract": "FWD Complete with Docusign FilmKaravan Master Sales Service  Agreement Draft - 29.10.2026.docx.pdf",
+      "attribute": "dubbing_rights",
+      "old_status": "FOUND",
+      "new_status": "FOUND",
+      "old_value_sha256": "44db05ac0cd20dc53330dbf07234fb0ba017e673776c356d0bb1bca6456b3cfa",
+      "new_value_sha256": "b2740ddbde35687e6a42395afed5eee9610ccccf5bd79ed622d91e791cf81440",
+      "changed_fields": ["bbox", "evidence_text", "value"]
+    },
+    {
+      "contract": "Mediacorp - Executed Contract_Housemates.pdf",
+      "attribute": "license_fees_payment_tranches",
+      "old_status": "FOUND",
+      "new_status": "FOUND",
+      "old_value_sha256": "bb22ab1c729c4cd6e2963e99f182f0bae2d93eccbd90ef5a6440e2ce3080c99e",
+      "new_value_sha256": "35798785dccfc857150b9e9221e2c6cbafcfbfe66ed35ffd4a891e0adbd6a720",
+      "changed_fields": ["bbox", "evidence_text", "value"]
+    },
+    {
+      "contract": "Mediacorp - Executed Contract_Housemates.pdf",
+      "attribute": "dubbing_rights",
+      "old_status": "FOUND",
+      "new_status": "FOUND",
+      "old_value_sha256": "a623ed0f4c386891b219cf1742a325a4ab37fafd9f17fb7955ff29078da796fa",
+      "new_value_sha256": "3c6364457c72601e391408d68b21bc0d1aa6b26371ef3404f415fd0a73258373",
+      "changed_fields": ["bbox", "evidence_text", "value"]
+    },
+    {
+      "contract": "Mediacorp - Executed Contract_Housemates.pdf",
+      "attribute": "subtitling_rights",
+      "old_status": "FOUND",
+      "new_status": "FOUND",
+      "old_value_sha256": "a623ed0f4c386891b219cf1742a325a4ab37fafd9f17fb7955ff29078da796fa",
+      "new_value_sha256": "3c6364457c72601e391408d68b21bc0d1aa6b26371ef3404f415fd0a73258373",
+      "changed_fields": ["bbox", "evidence_text", "value"]
+    },
+    {
+      "contract": "Mediacorp - Executed Contract_Housemates.pdf",
+      "attribute": "specific_restrictions",
+      "old_status": "FOUND",
+      "new_status": "FOUND",
+      "old_value_sha256": "38946dacbc81862e372a5869cae0735965a844df54b0bdcacde78faad848d0ea",
+      "new_value_sha256": "8335fcee40ffba6d8d91a0daf9fcbe78e308d8374264813e791d6ea2a5115fe9",
+      "changed_fields": ["bbox", "evidence_text", "value"]
+    },
+    {
+      "contract": "Mediacorp - Executed Contract_Housemates.pdf",
+      "attribute": "kind_of_licensed_rights",
+      "old_status": "FOUND",
+      "new_status": "FOUND",
+      "old_value_sha256": "c30fdbf6fd1c9fb2b8b4e26792f3d1dc46982d63e19e5cd97fbc3f740eea1453",
+      "new_value_sha256": "27fb8a5f809e2617a8e2804b0aebfa7b6222fc5c688b8f57efb98dc75134c1aa",
+      "changed_fields": ["bbox", "evidence_text", "value"]
+    }
+  ],
+  "contract_level_metadata_drift": {
+    "classification": "PROVENANCE_METADATA_NOT_ATTRIBUTE_SLOTS",
+    "old_extractor_direct_sha256": "62b1112521f2a457ede75f2e953998579f088df2f580f10ca3f3c05459120c56",
+    "new_extractor_direct_sha256": "bdc621e778d1e2edb83493355634e290e0a79fcb778705e573577c37373f49f0",
+    "old_code_map_sha256": "34e607c424413b71f4b94a585dac16745ae3e5d17d1b92f6e48e6cb6ad422c19",
+    "new_code_map_sha256": "0940781ad95f9505b7e7d14ed056903bb093aded87de6234c8faddde3341700b",
+    "contracts_affected": 9,
+    "counted_in_12_slots": false
+  },
+  "privacy": {
+    "raw_contract_values_included": false,
+    "value_evidence": "sha256 hashes only"
+  },
+  "method_boundary": {
+    "read_only_artifact_comparison": true,
+    "frozen_method_rerun": false,
+    "pdf_semantic_adjudication_performed": false,
+    "new_acceptance_claim": false
+  },
+  "acceptance_boundary": "The count is mechanically reconciled as 12 changed contract-by-attribute slots, all value changes with 0 status changes. These 12 NEW-v2 slots remain outside the OLD-lineage semantic acceptance chain. Independent semantic acceptance remains 42/42 on the OLD-lineage Scanned graded subset only."
+}

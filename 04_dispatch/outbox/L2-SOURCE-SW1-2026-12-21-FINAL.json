@@ -1,0 +1,44 @@
+{
+  "schema": "l2_dispatch_packet_v3_final",
+  "packet_id": "L2-SOURCE-SW1-2026-12-21-FINAL",
+  "written_at": "2026-12-21T14:06:32+05:30",
+  "written_by": "VS-PORTFOLIO-ORCHESTRATOR (VS-L2-ORCHESTRATOR)",
+  "owner_authority": "02_memory/sources/owner_directives/2026-12-21/theme_a_theme_b_final_protocols/ (ZIP sha256 c578aaee5ae4c14310b1da02190fc149f76ff388b5db5b3988350f89019831c1, 5/5 manifest verified)",
+  "role": "S-W1 (Shared Source Worker reporting directly to L2)",
+  "project": "zee_shared_sources",
+  "workspace_id": "wks_5ea7ef57c382815c",
+  "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+  "priority": "P0",
+  "task": "Produce the complete, hash-verified source coverage table and requirement-to-evidence ledger for ZEE Theme A and ZEE Theme B under the 2026-12-21 final protocol pack (Files 00-04). Do NOT implement project code.",
+  "read_only_roots": [
+    "/Users/srujansai/Desktop/VS R&D CP/02_memory/sources/",
+    "/Users/srujansai/Desktop/VS R&D CP/06_reports/",
+    "/Users/srujansai/Desktop/ZEE/",
+    "/Users/srujansai/Downloads/"
+  ],
+  "outputs": [
+    "/Users/srujansai/Desktop/VS R&D CP/06_reports/2026-12-21_FINAL_SOURCE_COVERAGE_AND_REQUIREMENT_LEDGER.md",
+    "/Users/srujansai/Desktop/VS R&D CP/05_returns/zee/SW1_SOURCE_RECONCILIATION_RETURN_2026-12-21.json",
+    "/Users/srujansai/Desktop/ZEE/outputs/l2_1423/SW1_SOURCE_RECONCILIATION_RETURN_2026-12-21.json"
+  ],
+  "required_checks": [
+    "1. Reconcile all 7 Team A/B audio recordings listed in File 04 §1.1 (14 Dec Vinay 114756, 14 Dec Nilesh 125211, 15 Dec Vinay 221425, 16 Dec Vinay 132842, 17 Dec Vinay 113553, 17 Dec Nilesh 175322, 20 Dec Vinay 200429). Compute exact bytes + SHA-256 for every audio file and its existing transcript/JSON. Explicitly verify 02_memory/sources/recordings/2026-12-20/Vinay Gahlot(00917976828201)_20261220200429.mp3 against ~/Downloads/Vinay Gahlot(00917976828201)_20261220200429.mp3 by SHA-256, verify vinay_20261220_2004_transcript.txt + vinay_20261220_2004_transcript_segments.json segment count and duration coverage (expected 110 segments / ~591.2s). Resolve duplicates by hash.",
+    "2. Scan configured recordings/Downloads/ZEE directories for any other post-14-Dec Team A/B audio recordings beyond the 7 listed; list exact paths or confirm zero additional recordings.",
+    "3. Reconcile Vinay and Nilesh WhatsApp exports (02_memory/sources/whatsapp/2026-12-17/ and 2026-12-18/ plus earlier ZEE-relevant lines). Check whether Nilesh's 14 Dec UI/locator message and 20 Dec 20:23 hosting message appear in any raw export or remain owner-attested via protocol text only; preserve exact provenance.",
+    "4. Verify provenance of Nilesh's 14-attribute List of attributes.docx referenced in outputs/l2_1423/theme_a_product/product/contract_extractor/schema.py header (check whether zip/docx exists on disk and record hash or exact missing path). Check for any Nilesh technical ZIP or post-14-Dec Theme A/B charts (do NOT open Med Dataset or IMG-20261215-WA0002..6.jpg images; classify strictly using metadata/06_reports/2026-12-18_DOWNLOADS_MAP.md!).",
+    "5. Include the required source coverage table (filename/date/sha256, project/theme, transcript/chat state, authoritative statements, timestamp/page/line, resulting requirement, owner, implemented/tested status) and classify every entry strictly using File 04 §5 tags: VINAY_VERBATIM, NILESH_VERBATIM, OWNER_DIRECTIVE, OBSERVED_ARTIFACT, MEASURED_RESULT, HISTORICAL_STATUS, INFERENCE, HYPOTHESIS, UNKNOWN.",
+    "6. Explicitly close/answer all 8 unknowns in File 04 §4 using live disk evidence (marking genuinely absent items UNKNOWN with exact missing paths). Never quote the spoken '90 percent' as measured accuracy. Record speaker attribution limitation on single-stream ASR calls."
+  ],
+  "excluded_scope": [
+    "No project code edits, no test execution on Theme A/B products, no spawning subagents.",
+    "NEVER open or transcribe medical prescription images (IMG-20261215-WA0002..6.jpg) or anything inside /Users/srujansai/Desktop/Med Dataset.",
+    "No external network calls, no Descript retries, no external sends, no rm, no git push.",
+    "Do not edit frozen Nilesh zips, raw sources, or prior protocol files."
+  ],
+  "acceptance_criteria": [
+    "All 3 output files exist, JSON is valid UTF-8, markdown includes full 7-call hash table + WhatsApp/docx/chart/ZIP reconciliation + 9-tag requirement matrix + 8 unknowns resolution.",
+    "Zero fabricated hashes/paths; zero patient PHI.",
+    "Copy of SW1_SOURCE_RECONCILIATION_RETURN_2026-12-21.json matches byte-identically between CP 05_returns/zee/ and ZEE outputs/l2_1423/."
+  ],
+  "confidence": "high"
+}

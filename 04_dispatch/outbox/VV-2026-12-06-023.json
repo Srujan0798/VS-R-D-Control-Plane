@@ -1,0 +1,51 @@
+{
+  "packet_id": "VV-2026-12-06-023",
+  "supersedes": null,
+  "source_event_id": "2026-12-06_vv_022_verified_001",
+  "created_at": "2026-12-06T23:28:00+05:30",
+  "target_project": "vault_vision",
+  "target_agent_id": "8dd70fde-29d7-4962-b7ce-15b673da6eed",
+  "classification": "READINESS_CENSUS_AND_SPEC",
+  "priority": "LOW",
+  "summary": "Srujan directed 2026-12-06 ~20:45 IST: do not stop, keep leads working (route change if a model runs out). VV-023 advances VV-L13 (slide rules, heading carries the message, real outputs one page each) by readiness census + application spec draft: BACKLOG VV-L13 says 'Next: apply to the next deck draft; pull three real sample outputs from harness/pre_lv5/call_2026-11-13/details/drafts/LABELING_SAMPLES/. Needs: owner (deck). Blocked by: VV-L12 (no deck on disk).' This packet verifies from disk what exists today (any deck artefacts anywhere in repo, the LABELING_SAMPLES artefact set, the slide-rules source text defining the rules), then drafts the application spec (per-slide checklist, real-output embedding rule, TBD owner questions on deck scope/audience). No deck is created or edited; no Vinay contact.",
+  "source_evidence": {
+    "prior_packet": "VV-2026-12-06-022 (L1-verified PASS): lineage draft extension complete from disk facts; no candidate chosen",
+    "vv_l13_row": "BACKLOG VV-L13 (OPEN): slide rules (heading carries the message; real outputs, one page each). Next: apply to the next deck draft; pull three real sample outputs from harness/pre_lv5/call_2026-11-13/details/drafts/LABELING_SAMPLES/. Needs: owner (deck). Blocked by: VV-L12 (no deck on disk)",
+    "samples_dir": "harness/pre_lv5/call_2026-11-13/details/drafts/LABELING_SAMPLES/ (verify exact contents/hashes from disk)",
+    "deck_search_space": "Repo-wide deck artefacts (*.pptx/*.odp/*.key, slide-export folders, docs/campaign decks) — census must report found/not-found per location class, not assume BACKLOG's 'no deck' still holds"
+  },
+  "instructions": [
+    "Task 0 — Named WT block first (board rule). harness/PASTES.md (ACTIVE Phase 1 block) authorises only dispatched Hack7 workers running named WT blocks from harness/hack7/tasks/WT-*.md. Before any census, create harness/hack7/tasks/WT-VV-L13-SPEC-20261206.md with Status: ACTIVE, this packet id (VV-2026-12-06-023), scope, hard limits and closeout mirroring the VV-007-022 WT pattern (header Status updated to CLOSED at closeout, not only the Result section), then work only under that block. If you judge even this insufficient authority, decline again plainly and stop — do not touch any deck/samples either way (read-only in this packet regardless). Scratch/outputs only under harness/hack7/** (no /tmp writes).",
+    "Task 1 — Deck census (read-only). Search the South workspace (excluding .git objects) for deck artefacts: *.pptx/*.odp/*.key files, slide-export directories, and docs referencing a current deck draft by path. Report per found artefact: path, size, sha256, mtime, slide count if cheaply countable without editing. If none found, report NOT FOUND per class searched with the exact find commands. Also locate the slide-rules source text defining the rules (heading-carries-message, real-outputs-one-page-each) — quote it with file:line; if the rules exist only as the BACKLOG paraphrase, say so plainly and draft the spec from that paraphrase flagged as such.",
+    "Task 2 — Sample outputs census (read-only). Inventory harness/pre_lv5/call_2026-11-13/details/drafts/LABELING_SAMPLES/: every file (path, size, sha256), which are usable as the three real sample outputs (image/page artefacts vs text-only), and any README/instructions inside that define selection. Hash-verify against any recorded hashes in repo docs if present. No file is copied, moved, rendered or edited.",
+    "Task 3 — Application spec draft (sidecar). Under harness/hack7/analysis/VV-L13/ write the spec for the NEXT deck draft: per-slide checklist derived from the located rules text (heading test, one-message-per-slide, real-output embedding rule with sample selection from Task 2), deck-scope TBDs as numbered owner questions (deck purpose/audience, which three samples, approval gate before any deck edit). If no deck artefact exists, the spec is explicitly conditional ('applies when owner supplies/approves deck scope') — invent no deck content, slide text, or Vinay-facing claims.",
+    "Task 4 — Return to 05_returns/vault_vision/VV-2026-12-06-023_return.md in your workspace (state if CP copy needed L1 copying), sha256 ledger (census artefacts + spec + inputs), STATUS.log PASS lines, BACKLOG.md VV-L13 row appended (readiness known, deck still owner-gated). Close WT header + Result CLOSED."
+  ],
+  "acceptance_criteria": [
+    "WT-VV-L13-SPEC-20261206.md ACTIVE before census, header CLOSED at end; writes only harness/hack7/** + harness/STATUS.log + return; deck/sample/docs artefacts read-only throughout.",
+    "Deck census complete per artefact class (found with path/size/sha256/mtime or explicit NOT FOUND with commands); slide-rules source quoted file:line or paraphrase-only status stated plainly.",
+    "LABELING_SAMPLES inventoried fully (paths/sizes/sha256) with usable-as-sample verdicts and rationale; no file copied/moved/rendered/edited.",
+    "Spec draft fixes checklist + embedding rule from located sources; deck scope/audience/approvals are numbered owner TBDs — zero invented slide content or Vinay-facing text.",
+    "hard_negatives_v1.json byte-unchanged (03c90b7d...); candidate file byte-unchanged (8cea6d0b...); CV.PILOT unsigned + OCR_PAUSED untouched; R-LEAK 78.9% + M2 Picker disclosures restated; no training/inference/GPU/download/web/Sarvam call; no git push, deletion, or Vinay contact."
+  ],
+  "deadline": null,
+  "dependencies": [
+    "South repo disk artefacts (deck search space, LABELING_SAMPLES dir, slide-rules source docs) read-only",
+    "BACKLOG VV-L13 row text as scope authority",
+    "CPU/local static census only (find/grep/read/hash); scratch only under harness/hack7/**"
+  ],
+  "excluded_scope": [
+    "No deck creation/edit and no slide content authored beyond the conditional spec/checklist.",
+    "No rendering/conversion of samples or decks; no file copies out of their source dirs.",
+    "No owner decisions taken (deck scope, audience, sample selection, approval gate all TBD).",
+    "No edits outside harness/hack7/**, harness/STATUS.log and the return path."
+  ],
+  "confidence": "medium",
+  "approval_required": false,
+  "delivery_status": "completed",
+  "acknowledged": true,
+  "delivery_endpoint": "opencode/opencode/tinsel-alpha-free",
+  "l1_verification_event": "02_memory/events/2026-12-06_vv_023_verified_001.json",
+  "return_path": "05_returns/vault_vision/VV-2026-12-06-023_return.md (L1-copied byte-identical from South workspace)",
+  "return_sha256": "4c26f7afb61d83337c98e0085bdd998b22cb22f1bb9eeb14cb4d59590f8a2775"
+}

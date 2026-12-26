@@ -1,0 +1,48 @@
+{
+  "always_on_skills": ["graphify", "catchup", "readchk", "nba", "factchk", "mandela", "ssotize", "laya-gate", "ecc:deep-research", "ecc:research-ops", "ecc:ecc-guide", "ecc:ecc-recipes", "ecc:market-research", "ecc:scientific-thinking-literature-review", "ecc:eval-harness", "ecc:benchmark-methodology", "ecc:verification-loop", "ecc:unified-memory", "ecc:terminal-ops", "ecc:living-docs-governance", "ecc:santa-method", "ecc:loop-design-check", "ecc:security-review", "ecc:product-lens", "ecc:cost-tracking", "superpowers:systematic-debugging", "superpowers:verification-before-completion", "superpowers:dispatching-parallel-agents", "workflow-authoring", "anthropic-skills:docs"],
+  "packet_id": "MD-2026-12-08-026",
+  "created_at": "2026-12-08T14:50:00+05:30",
+  "target_project": "medical_dataset",
+  "target_workspace_id": "wks_72b93b7cd9670028",
+  "classification": "TIMESTAMPED_REDACTION_METHOD_MAPPING_AND_OWNER_PLAN",
+  "priority": "HIGH",
+  "summary": "Map Vinay's 8 December timestamped transcript-to-audio redaction proposal onto the existing Medical pipeline and prepare a bounded quality/runtime/memory plan plus a short owner-review update. Metadata, existing aggregates and non-patient code inspection only. Medical remains NOT COMPLETE/NOT RELEASED; no audio processing or full-dataset authorization.",
+  "source_evidence": {
+    "call_event": "02_memory/events/2026-12-08_call_vinay_004.json",
+    "call_transcript": "02_memory/sources/transcripts/local_whisper/Vinay_Gahlot_00917976828201__20261208140339.json",
+    "request_pointers": "segments 41-109, especially 62-70 (method), 71-95 (efficiency), 102 (try this way)",
+    "current_return": "05_returns/medical_dataset/MD-2026-12-08-025_return.md",
+    "current_register": "/Users/srujansai/Desktop/Med Dataset/work/reviews/MEDICAL_CLEANED_DATASET_RELEASE_2026-12-07.md",
+    "final_gate": "150 lines, 206 gold spans, 288 predictions, 6 redacted leaks, FAIL",
+    "current_state": "four current staged samples only; human ear-check, corrected replacements and full-dataset consent open; nothing released by this packet"
+  },
+  "fanout_required": {
+    "lead": "One fresh VS-MEDICAL-DATA-LEAD coordinates exactly three bounded metadata/code-only workers and integrates one return. No patient content enters prompts or returns.",
+    "workers": [
+      {"id": "MD-A", "scope": "Map Vinay's proposed stages to existing pipeline code and register evidence with file/line citations. Identify what already exists, what is genuinely new, and the unresolved detection/quality gap. Do not open audio or patient transcripts."},
+      {"id": "MD-B", "scope": "Draft a gated quality-and-efficiency protocol: synthetic-only by default, per-stage runtime/peak memory/disk measures, quality gate before sequential/parallel scaling, and a short plain-language owner update. Planning only; no profiling run."},
+      {"id": "MD-C", "scope": "Independent evidence/privacy review: verify method mapping, current 6/206 gate and human/consent limitations, rejection of unsupported overlap metrics/anonymization claims, and absence of patient content in new artefacts."}
+    ]
+  },
+  "instructions": [
+    "Read the call event and current MD-025/register first. Preserve source and historical records; do not rewrite the canonical register in this packet.",
+    "Explicitly compare Vinay's stages (timestamped transcript -> personal-data span detection -> word/time mapping -> audio interval blanking) with the current implementation. Do not present an already-existing stage as a new invention or assume his proposed approach alone solves detection completeness.",
+    "Keep the undefined ASR-rendered 11-12/16-11 'overlap' statement separate from verified metrics. Never equate it with 6/206 detector leaks, zero residual on four samples, or the 21 kept-audio plus 9 blank-edge review flags.",
+    "Prepare a one-sample profiling design with per-stage wall time, peak memory and temporary/output disk, plus quality acceptance before any parallel scaling. Use synthetic/non-patient data by default. Any real-audio profiling requires a separate explicit Srujan authorization and existing privacy harness; this packet does not authorize it.",
+    "Write work/reviews/MD-2026-12-08-026_timestamped_redaction_plan.md and work/reviews/MD-2026-12-08-026_owner_update_draft.txt. The update should state the method understood, the one-sample measurement next step, and that quality/human/consent gates precede full-dataset scaling; no backend telemetry or anonymization claim.",
+    "Write project return and byte-identical CP copy /Users/srujansai/Desktop/VS R&D CP/05_returns/medical_dataset/MD-2026-12-08-026_return.md. No Vinay contact, ASR, listening, remediation, full-dataset run, release, git push, rm, downloads or training."
+  ],
+  "acceptance_criteria": [
+    "Method mapping cites current code/register evidence and distinguishes existing stages from genuinely new work",
+    "Plan measures quality, runtime, peak memory and disk before any scale/parallel decision and keeps real audio gated",
+    "Current NOT COMPLETE status, 6/206 independent gate failure and human/consent gates are preserved without metric conflation",
+    "Owner draft is short, accurate and send-ready but not sent; independent reviewer confirms no patient content or unsupported claims",
+    "Return copies cmp-clean and no audio/transcript/stats/gates changed"
+  ],
+  "excluded_scope": ["No patient audio/text access or content in prompts", "No ASR/transcription/listening/remediation/profiling of real audio", "No full-dataset run, release or anonymization claim", "No external message/upload, git push, rm, downloads or training", "No canonical register/gate/stats edits"],
+  "approval_required": false,
+  "real_audio_requires_separate_owner_authorization": true,
+  "delivery_status": "verified_with_open_findings",
+  "acknowledged": true,
+  "confidence": "high"
+}

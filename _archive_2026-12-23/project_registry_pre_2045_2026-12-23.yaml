@@ -1,0 +1,164 @@
+# Project registry — Vault Stack portfolio
+# Current-state projection. Updated 2026-12-23 20:20 IST by L2 (VS-PORTFOLIO-ORCHESTRATOR).
+# Authority: 00_governance/CURRENT_PROTOCOLS_2026-12-23/00A_OWNER_DIRECTIVE_AND_RESTART_DELTA_2026-12-23.md
+# and 01_portfolio/L2_ACTIVE_ORDER.md §0.
+# Provenance: previous registry (SHA-256 ac6ee21d2b9ba6478341a6ddac3a0a57f9bfe6d108f2dbbe3f1e537b917a54ba) archived at
+# _archive_2026-12-23/project_registry_pre_2026-12-23.yaml. Live agent ids verified with list_agents 2026-12-23 20:18 IST.
+# Rule: if a fact is not in 00_SOURCE_VAULT/00_INDEX.md with a source link, it is not canon.
+
+portfolio_name: Vault Stack
+control_plane: /Users/srujansai/Desktop/VS R&D CP
+updated_at: "2026-12-23T20:20:00+05:30"
+updated_by: VS-L2-ORCHESTRATOR (2a3aa31c-bfa3-4bac-8c7e-f7277890d696)
+authority:
+  protocol_pack: 00_governance/CURRENT_PROTOCOLS_2026-12-23/
+  active_order: 01_portfolio/L2_ACTIVE_ORDER.md
+  source_vault: 00_SOURCE_VAULT/00_INDEX.md
+
+roles:
+  L2:
+    session: VS-L2-ORCHESTRATOR
+    agent_id: 2a3aa31c-bfa3-4bac-8c7e-f7277890d696
+    duty: "owner mentor + ecosystem monitor; governance and vault; does not dispatch project workers or write project code"
+  L1: "one per active project, lives in control plane; owns outcome, acceptance, one complete version contract to L0"
+  L0: "one per active project in the project workspace; owns execution, worker swarm, integration, tests, deployment, packaging"
+  workers: "report to their L0 only"
+
+portfolio_state:
+  active_projects: [zee_theme_a, zee_theme_b, medical_dataset, mediacell, p05_media_second_brain]
+  held_projects: [rag_rl, vault_vision]
+  priority_order:
+    - "finish and close Medical Dataset + MediaCell cleanly"
+    - "drive Theme A and Theme B to complete, testable, stakeholder-ready product"
+    - "continue Media Second Brain (P05) under its own L1/L0 contract"
+    - "preserve held projects without losing context"
+
+projects:
+  - id: zee_theme_a
+    name: ZEE Theme A — Contract OCR
+    portfolio_parent: ZEE
+    status: active_complete_to_sellable
+    level_1_session: L1-A — Theme A Contract OCR
+    level_1_agent_id: 5a63a4ab-fc1d-41cc-91ae-963cd9aea4e3
+    level_0_session: L0-A — Theme A TA-V1.3 Completion
+    level_0_agent_id: bdf8fe12-4701-40c7-81c0-895361fe3acf
+    workspace_id: wks_b6bb33db51071719
+    workspace_path: /Users/srujansai/Desktop/ZEE
+    current_state: "TA-V1.3 CLOSED: 21/21 gates PASS, release tree 148/148 verified, tag ta-v1.3 @ 4f023be, public URL live, gated journey verified end-to-end."
+    honest_gap: "correctness vs human gold NOT MEASURED — no human gold set exists. V1.4 work targets this."
+    live_url_files:
+      - ZEE/outputs/l2_1423/theme_a_product/hosted/CURRENT_URL.txt
+    boundary: "no agent contacts Vinay/Nilesh/Harshil; owner sends. No git push. Never claim accuracy without gold."
+    scope:
+      - 14-attribute contract extraction with exact page + bounding-box provenance
+      - contract review workflow (owner-facing)
+    history:
+      - "L1-A earlier agent bd8ab14b-97e1-4e9b-a504-dd1f78297759 archived 2026-12-23 (quota-limited duplicate)"
+
+  - id: zee_theme_b
+    name: ZEE Theme B — Video RAG / Video Finder
+    portfolio_parent: ZEE
+    status: active_complete_to_sellable
+    level_1_session: L1-B — Theme B Video RAG
+    level_1_agent_id: 1e8cc17e-fe80-4391-850d-0336dc4969ae
+    level_0_session: null
+    workspace_id: wks_b6bb33db51071719
+    workspace_path: /Users/srujansai/Desktop/ZEE
+    current_state: "Production is TB-V1.2 on unchanged ngrok URL (verified 200 on /health and / 2026-12-23 20:05 IST). TB-V1.3 build + code audit complete locally (B01_B16 PASS on 5 audited items); PC cut-over pending L1-B decision; A5/A8 untouched-validation run pending on V1.3 server."
+    live_url_files:
+      - ZEE/outputs/l1b/tb_v1.2/CURRENT_URL.txt
+    boundary: "no agent contacts Vinay/Nilesh/Harshil; no git push; no paid-API/network violations; free ngrok URL rotates on restart — CURRENT_URL.txt is source of truth."
+    scope:
+      - video/audio retrieval with timestamped provenance
+      - visual + transcript hybrid indexing and evaluation
+    history:
+      - "Archived duplicate L0-B agents 0db47920 / 03484078 on 2026-12-23; archived earlier L1-B agent bde94b22-b2f5-435d-833c-d3e803c548f8."
+
+  - id: medical_dataset
+    name: Medical Dataset Intelligence (MED-RX-05)
+    status: active_closing
+    level_1_session: L1-MED — Medical Dataset (close)
+    level_1_agent_id: 23cd346f-2ca0-4a04-8c2c-93c911a4920b
+    level_0_session: "L0-MED pending creation by L1-MED"
+    level_0_agent_id: null
+    workspace_id: wks_72b93b7cd9670028
+    workspace_path: /Users/srujansai/Desktop/Med Dataset
+    current_state: "Closure pass in progress 2026-12-23. Inventory JSON written: _closure_2026-12-23/PROJECT_FILE_STRUCTURE_INVENTORY.json (1,995,805 bytes, 19:59:47 IST). Manifest + closure contract + L0-MED pending."
+    data_classification: sensitive-health-data
+    boundary: "G-PHI closed: no patient data leaves this Mac, none enters control plane. No hosted-agent PHI. Owner visual/clinical/human-gold review stays OPEN. Never claim release or privacy sufficiency. No rm — move aside only; never touch the 5 raw originals or _autonomy/incident_evidence_* snapshot."
+    known_open:
+      - "competing canonical designations rx_fullpage_masked_2026-12-16 vs rx_clean_redaction_2026-12-16 (both invalidated as privacy-sufficient by 20 Dec broken-detector finding) — OPEN"
+      - "OI-4: confirm scope/status of the five MED-RX-05 source images IMG-20261215-WA0002..WA0006"
+    scope:
+      - medical data preparation and de-identification
+      - data quality, validation, provenance
+    history:
+      - "Long-chat exception preserved untouched: 43329fe5-ff6a-4c02-8597-19dbf9a24935 (VS-MEDICAL-DATA-LEAD, idle since 2026-12-16)."
+      - "Archived duplicate L1-MED agents on 2026-12-23 (90f8a1d0, 9a67c333, etc.)."
+
+  - id: mediacell
+    name: MediaCell
+    portfolio_id: P04
+    status: active_closing
+    level_1_session: L1-MC — MediaCell (close)
+    level_1_agent_id: 1daba984-44dd-4cbe-b89b-6f67b44ecf0e
+    level_0_session: MediaCell L0-MC
+    level_0_agent_id: c1587e1c-343d-4f99-9a08-fce930838559
+    workspace_id: wks_d90968e3bafc9f67
+    workspace_path: /Users/srujansai/Desktop/mediaCell
+    current_state: "Closing 2026-12-23. L0-MC ground-truth audit: real 23 Dec deliverable exists at work/mc007/packaging/final_delivery/MEDIACELL_FINAL_DELIVERY_2026-12-23.xlsx (408,642 bytes, 12 sheets) + 12 numbered CSVs + verification/QA (76/76). L1-MC CLOSURE_CONTRACT.md (20:00) has synthetic placeholder hashes and non-existent folder layout — correction issued, rewrite required."
+    accepted_baseline: "MEDIACELL_CONTACTS_CANONICAL_196.csv — 196 rows = 165 active + 31 HOLD"
+    owner_pending:
+      - "send market research V1.1 to Vinay (owner only)"
+      - "review and answer S7 gaps V1–V8 (owner only)"
+    boundary: "do not merge with P05. No external outreach/send by agents. No rm — move aside only."
+    scope:
+      - media/music/audio dataset commercial routes
+      - buyer/data-partnership contact research
+      - final content consolidation and verification
+
+  - id: p05_media_second_brain
+    name: Media Second Brain (P05)
+    portfolio_id: P05
+    status: active_evolve
+    level_1_session: L1-SB — Media Second Brain (P05)
+    level_1_agent_id: e0aedde9-2195-485d-b43a-b8d10bd936c3
+    level_0_session: L0-SB (Media Second Brain Execution Lead)
+    level_0_agent_id: 937cd0ea-bcd2-4b03-aa99-ba8e843cbb71
+    workspace_id: wks_5409725ac8987ef6
+    workspace_path: /Users/srujansai/Desktop/Media Second Brain
+    current_state: "Active under its own L1/L0 contract 2026-12-23; L1 reviewing 26 transcript records and L0-SB building PROJECT_FILE_STRUCTURE_MANIFEST.md (stub created, completion in progress)."
+    boundary: "Different project from MediaCell (P04). Do not merge. Deliverable is proposal/framework + samples/PoC per client ask; not a client-facing live product without owner decision. No git push/external send."
+    scope:
+      - second-brain proposal and framework for a confidential media client's creative process
+      - plot/character/set/production retrieval with sources, multi-agent, emotion tags, institutional memory
+    note: "The pre-2026-12-23 registry conflated P05 with ZEE; they are separate roots and separate L1s. Corrected here."
+
+  - id: vault_vision
+    name: Vault Vision (South / Vajrastra)
+    aliases: [South, Vajrastra]
+    status: hold
+    level_1_session: null
+    level_1_agent_id: null
+    live_agent_id: null
+    workspace_path: /Users/srujansai/Desktop/South
+    boundary: "HOLD — preserve, no swarm. Canonical Hack7 source workspace; do not modify or lose original harness."
+    history:
+      - "Pre-2026-12-23 agents: L1 a484e6e9-e002-4a53-a65c-794619b0e6fc; L0 08362b8d-6be3-4d4c-addd-a65d22e6d703. Not live."
+
+  - id: rag_rl
+    name: RAG-RL
+    status: hold
+    level_1_session: null
+    level_1_agent_id: null
+    live_agent_id: null
+    workspace_path: /Users/srujansai/Desktop/RAGRL
+    boundary: "HOLD — preserve, no swarm."
+    history:
+      - "Pre-2026-12-23 agents: L1 75cc60f5-fe94-4c5d-95a2-a56bcba7066c; L0 5951029d-ee05-4bf2-ae8d-ee30ca367673. Not live."
+
+change_log:
+  - at: "2026-12-23T20:20:00+05:30"
+    by: VS-L2-ORCHESTRATOR
+    what: "Rebuilt registry from verified live state: 5 active projects each with own L1 (and L0 where created); 2 held; P05 split out from ZEE; live agent ids from list_agents 20:18 IST; archived previous bytes."
+    previous_sha256: ac6ee21d2b9ba6478341a6ddac3a0a57f9bfe6d108f2dbbe3f1e537b917a54ba

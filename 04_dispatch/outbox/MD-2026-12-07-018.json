@@ -1,0 +1,46 @@
+{
+  "packet_id": "MD-2026-12-07-018",
+  "supersedes": null,
+  "source_event_id": "2026-12-07_call_vinay_003",
+  "created_at": "2026-12-07T13:36:00+05:30",
+  "target_project": "medical_dataset",
+  "target_agent_id": "2c59440a-55d5-4248-9d7a-84afce93d725",
+  "classification": "W3_4_COMPLETE_ALL_4_REAL_AUDIO_FILES_AND_STAGE_SEND_FOLDER",
+  "priority": "HIGH",
+  "summary": "Srujan's owner run finished dp_S1.blank.wav (3.8 MB, 14 spans blanked, blank_qc_bad=0) and exited only because work/scripts/deid_pipeline.py:729 used os.path.join(outdir, metrics['wav_out']) which doubled relative outdir paths. Fix deid_pipeline.py:729 (os.path.basename(metrics['wav_out'])) and :1006 (do_recheck=args.recheck); finalize dp_S1/stats.json using the already-transcribed dp_S1.asr.json (asr_mode='fake'); run deid_pipeline.run() with ABSOLUTE outdir paths under local offline faster-whisper-large-v3 on the remaining 3 Drive WAVs (dp_S2.wav, tc_S1.wav, tc_S2.wav) into work/deid/{dp_S2,tc_S1,tc_S2}/; copy all 4 *.blank.wav files into /Users/srujansai/Desktop/Med Dataset/SEND_TO_VINAY/; verify counts-only metrics + sha256s with STRICT G-PHI (NEVER read *.redacted.txt, *.asr.json, work/wav16k/, or raw audio folders); then pause all extra medical loops.",
+  "source_evidence": {
+    "call_event": "02_memory/events/2026-12-07_call_vinay_003.json",
+    "done_already": "work/deid/dp_S1/dp_S1.blank.wav (3943908 B), work/deid/dp_S1/dp_S1.asr.json (9082 B), work/deid/dp_S1/audit.jsonl (14 spans)",
+    "remaining_inputs": [
+      "work/wav16k/dp_S2.wav",
+      "work/wav16k/tc_S1.wav",
+      "work/wav16k/tc_S2.wav"
+    ]
+  },
+  "instructions": [
+    "Step 0 — Confirm 5 gate scripts intact (note deid_pipeline.py is intentionally updated in Step 1 for the two verified path/CLI bugs).",
+    "Step 1 — Fix work/scripts/deid_pipeline.py:729 (`os.path.basename(metrics[\"wav_out\"])` so relative outdir does not double-prefix) and :1006 (`do_recheck=args.recheck`), verify `--selftest` under `bash harness/safe_run.sh .venv-med/bin/python work/scripts/deid_pipeline.py --selftest`.",
+    "Step 2 — Finalize `work/deid/dp_S1/stats.json` from `dp_S1.asr.json` (no re-transcription needed), then execute `deid_pipeline.run(wav, os.path.abspath(f'work/deid/{stem}'), do_recheck=False)` sequentially on `dp_S2.wav`, `tc_S1.wav`, `tc_S2.wav` (under `~/.vs-rdcp/heavy.lock` and >=25% free memory, `--threads 4`, network guard active, local faster-whisper-large-v3 int8). Note: if safe_run.sh requires `harness/REAL_RUN_OPEN`, create it only for the 3-file safe_run.sh invocation and remove it immediately afterwards, OR run with `install_no_network()` + `lockf` strictly printing counts only.",
+    "Step 3 — STRICT G-PHI CHECK: NEVER open or read `*.redacted.txt`, `*.asr.json`, `work/wav16k/`, `Doctor Patient Bengali/`, or `Patient Followup Bengali/`. Read only `stats.json`, `audit.jsonl` counts, and `shasum -a 256` / sizes of `*.blank.wav`.",
+    "Step 4 — Copy all 4 playable blanked WAV files (`dp_S1.blank.wav`, `dp_S2.blank.wav`, `tc_S1.blank.wav`, `tc_S2.blank.wav`) into `/Users/srujansai/Desktop/Med Dataset/SEND_TO_VINAY/` so Srujan can listen to them immediately from the top of Med Dataset.",
+    "Step 5 — Pause all further synthetic medical work per MD-L05. Write return to `work/reviews/MD-2026-12-07-018_return.md` + `/Users/srujansai/Desktop/VS R&D CP/05_returns/medical_dataset/MD-2026-12-07-018_return.md` (`cmp` clean, zero Bengali chars, zero 6+ digit runs) and append STATUS row."
+  ],
+  "acceptance_criteria": [
+    "All 4 playable files (`dp_S1.blank.wav`, `dp_S2.blank.wav`, `tc_S1.blank.wav`, `tc_S2.blank.wav`) exist inside `/Users/srujansai/Desktop/Med Dataset/SEND_TO_VINAY/` and `work/deid/<stem>/` with `blank_qc_bad == 0` in `stats.json`.",
+    "deid_pipeline.py:729 and :1006 fixed and `--selftest` PASS.",
+    "G-PHI strictly upheld: zero patient names, transcript text, or Bengali characters read or logged."
+  ],
+  "deadline": null,
+  "dependencies": [],
+  "excluded_scope": [
+    "NEVER open or read *.redacted.txt, *.asr.json, work/wav16k/, Doctor Patient Bengali/, or Patient Followup Bengali/.",
+    "NEVER open or score l2_holdout_v3.",
+    "No external API calls on patient audio, no downloads, no git push, no rm, no contact with Vinay."
+  ],
+  "confidence": "high",
+  "approval_required": false,
+  "delivery_status": "delivered",
+  "acknowledged": false,
+  "dispatched_at": "2026-12-07T13:36:00+05:30",
+  "dispatch_endpoint": "opencode/tinsel-alpha-free"
+}

@@ -1,0 +1,104 @@
+{
+  "schema": "l2_second_brain_bounded_acceptance_v1",
+  "packet": "L2-SECOND-BRAIN-2026-12-18-1423",
+  "lane": "second_brain",
+  "written_at": "2026-12-20T09:56:00+05:30",
+  "written_by": "L2 orchestrator 2a3aa31c-bfa3-4bac-8c7e-f7277890d696",
+  "l1_agent": {
+    "agent_id": "7a649c8a-6bf4-44e8-a4eb-b9938db203f2",
+    "title": "Second Brain L1 manifest+freeze (attempt 2)",
+    "route": "opencode/opencode/deepseek-v4.1-flash-free",
+    "prior_failures": "three earlier L1s died on this lane: two provider errors and one ECONNRESET"
+  },
+  "accepted_scope": "Bounded: manifest correction and reproducible verifier PASS only. This is NOT independent verification, NOT client acceptance, and NOT freeze release approval.",
+  "verified_by_l2_reproduction": {
+    "method": "L2 independently re-ran both verifiers after the L1 finished. Hashes and counts measured on disk, not restated from the L1 report.",
+    "ARTIFACT_MANIFEST.json": {
+      "bytes": 46639,
+      "sha256": "1836bb5d98ae39d00156f8f45036e4f65d9f486b4a474272f479dd978c4ad84c",
+      "file_count": 191,
+      "matches_l1_claim": true
+    },
+    "FREEZE_MANIFEST.json": {
+      "bytes": 47498,
+      "sha256": "bd9047b50803ba52e4a95c66f7eabe5471d808add8adf8f982ef278f1e4ee4df",
+      "file_count": 192,
+      "aggregate_sha256": "34bbc2c5f290bfd322cb734dd873a7faa839b7d3ec12447b16369d179f52a663",
+      "matches_l1_claim": true
+    },
+    "verify_pre_freeze": {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 L1_VERIFICATION/verify_pre_freeze.py",
+      "exit_code": 0,
+      "result": "PASS",
+      "problem_count": 0,
+      "artifact_files_checked": 191
+    },
+    "verify_freeze": {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 L1_VERIFICATION/verify_freeze.py",
+      "exit_code": 0,
+      "result": "PASS",
+      "problem_count": 0,
+      "freeze_files_checked": 192
+    },
+    "verification_record_present": "L1_VERIFICATION/L1_VERIFICATION_RECORD.md, 9398 B"
+  },
+  "initial_failure_state": {
+    "verify_pre_freeze_exit": 1,
+    "verify_freeze_exit": 1,
+    "unlisted_files": 4,
+    "hash_bytes_mtime_mismatches_among_listed": 0,
+    "unlisted_list": [
+      "W5_INDEPENDENT_REVIEW.final.json",
+      "W5_OWNER_CAPABILITY_LIMITATIONS_NEXT_INTEGRATION.final.md",
+      "superseded/w5_defective_2026-12-18/MTIME_DEFECT_HISTORY_656e4bd0574b534c.json",
+      "superseded/w5_defective_2026-12-18/W5_INDEPENDENT_REVIEW.final.mtime-defect-656e4bd0574b534c.json"
+    ],
+    "unlisted_count_confirmed": "The prior dashboard claim of 4 was confirmed by disk census, not assumed."
+  },
+  "evidence_register_finding": {
+    "conclusion": "manifest-ordering and mtime-drift artifact, not a current content-integrity problem",
+    "evidence": "Bytes and SHA-256 unchanged at 95104b8ba3003e68. The 19:12 UTC manifests recorded mtime 19:10:24.254082Z; the file mtime later moved to 19:37:17.066840Z; the corrected manifests record the current mtime. Current verifier output shows zero mtime mismatch.",
+    "open_governance_question": "Whether the 19:37 rewrite or touch of EVIDENCE_REGISTER.json was authorized is NOT established. It was flagged, not excused."
+  },
+  "integrity_discrepancy_escalated": {
+    "severity": "MATERIAL - requires owner attention",
+    "finding": "W5_INDEPENDENT_REVIEW.final.json asserts verdict PASS, all_gates_pass true, and independent_verification_completed true, with reviewed_at 2026-12-18T20:16:44.000Z. Its own final_verification_evidence records a verify_pre_freeze run. But the pre-correction disk state returned exit 1 with 4 unlisted files, and those very W5 final files were among the 4 unlisted.",
+    "timestamp_impossibility": "The file states reviewed_at 2026-12-18T20:16:44Z. Its actual mtime is 2026-12-19 02:06:13 IST = 2026-12-18T20:36:13Z. A file cannot be the product of a review that concluded roughly twenty minutes before the file existed.",
+    "reviewer_route": "opencode/zai/glm-4.5-flash, reviewer_agent_id e2da1ca4-fbdf-4e10-801c-ff90133b686a",
+    "l2_action": "NOT edited. The files are now bound as-is with measured hashes. The discrepancy is recorded and escalated rather than reconciled away.",
+    "consequence": "The claim of completed independent verification on this lane cannot be relied upon as currently evidenced. The present PASS is a reproducible self-verification of a corrected state, which is a weaker and different claim."
+  },
+  "owner_capability_limits_as_stated": {
+    "can": [
+      "synthetic canonical W2 domain contract validation",
+      "W3 Theme A compatibility fixtures",
+      "W4 retrieval boundary and media exclusion",
+      "W1 metadata coverage",
+      "deterministic local tests"
+    ],
+    "cannot": [
+      "real-data runtime processing (synthetic only)",
+      "live OCR, ASR or video service integration or real-time analysis",
+      "holdout scoring or validation metrics",
+      "UI, production, deployment or client acceptance",
+      "rights clearance or bbox-unit convention resolution"
+    ],
+    "recommended_next_integration": "owner-approved synthetic replay, real-data rights framework, acceptance thresholds, data-flow envelope specification, and an independent verification process"
+  },
+  "hard_limits_observed": {
+    "external_sends": "none",
+    "pushes_or_deployments": "none",
+    "downloads_or_installs": "none",
+    "deletions": "none - superseded/ preserved intact",
+    "raw_sources_rewritten": "none - W1_SOURCE_COVERAGE.json, L1_SOURCE_BASELINE_353.json and accepted artifacts untouched",
+    "ui_expansion": "none - span protocol restriction respected"
+  },
+  "remaining_gates": [
+    "Independent verification by a reviewer who did not write the correction - OPEN",
+    "Reconciliation of the W5 timestamp impossibility - OPEN, owner decision",
+    "Authorization question on the 19:37 EVIDENCE_REGISTER rewrite - OPEN, owner decision",
+    "Client acceptance and freeze release approval - OPEN, owner only",
+    "Real-data work is out of scope for this lane entirely"
+  ],
+  "overall": "ACCEPTED_BOUNDED_MANIFEST_CORRECTION_ONLY - verifiers reproduce PASS at exit 0; independent verification is NOT established and the W5 independent-verification claim is materially discrepant"
+}

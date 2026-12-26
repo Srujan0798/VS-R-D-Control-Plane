@@ -1,0 +1,79 @@
+{
+  "schema": "l2_monitoring_event_v1",
+  "timestamp_ist": "2026-12-23T21:02:00+05:30",
+  "actor": "VS-L2-ORCHESTRATOR",
+  "session": "2a3aa31c-bfa3-4bac-8c7e-f7277890d696",
+  "event": "SOURCE_VAULT_CONSOLIDATION_AND_LIVE_SWARM_CHECK",
+  "summary": {
+    "source_vault_build": {
+      "calls": {
+        "dir": "00_SOURCE_VAULT/calls",
+        "records": 26,
+        "verified": "both embedded blocks byte-exact substrings of 02_/03_ canon; per-record verbatim sha matches; 0 failures",
+        "index_sha256": "f4ed41a74688d4f1b84d8fc2e1ed14427fd53a57c839a0b24b42ea390991a875",
+        "manifest_sha256": "b8d9e2cd6e7d512a66dc38f3065d5f359af8a08c6876211e610fcb70569316eb",
+        "audio_on_disk": 24,
+        "transcript_on_disk": 25,
+        "record14_note": "9 Dec meeting transcript-only; manifest pointer not on disk; verified on-disk copy at 02_memory/sources/transcripts/provided/2026-12-09/sync_setup_evals_bank_transcript.md"
+      },
+      "chats": {
+        "dir": "00_SOURCE_VAULT/chats",
+        "threads": 5,
+        "verified": "primary block verbatim matches primary export for all 5 threads; per-thread file hashes match manifest; 0 failures",
+        "index_sha256": "97d18a0b9b42b7f4d2501fc13db6dd6b75fcada71645304170fcf9de2f42df0f",
+        "manifest_sha256": "a3e71f0a5eb04239f603c7fb041340d2c75cd1dfabde9bd2c14b2001a5049e5d",
+        "vinay_primary_msgs": 1297,
+        "vinay_coverage": "2026-09-08..2026-12-23 (through 14:31)",
+        "vinay_variant_only_preserved": 134,
+        "nilesh_primary_msgs": 163,
+        "nilesh_variant_only_preserved": 1,
+        "group_threads": ["general-group (26 msgs)", "medical-dataset-group (30 msgs)", "rag-rl-group (28 msgs)"]
+      },
+      "attachments_index_sha256": "1440e17864166cebdb13f2af7e11c3c9ffed3976af213e2fb1748bf29012ad61"
+    },
+    "moved_aside": [
+      {
+        "from": "raw_call_transcripts.md",
+        "to": "_archive_2026-12-23/source_variants_2026-12-23/raw_call_transcripts.md",
+        "sha256": "4d1ef16cba60be7e375af699a744fbad1b4dd3db5bccecd2ae0066d1644cf7ca",
+        "bytes": 367839,
+        "reason": "byte-identical duplicate of 00_SOURCE_VAULT/02_RAW_CALL_TRANSCRIPTS.md; root path now pointer stub"
+      },
+      {
+        "from": "raw_call_transcripts_refined.md",
+        "to": "_archive_2026-12-23/source_variants_2026-12-23/raw_call_transcripts_refined.md",
+        "sha256": "bf6c604e0c6b501be0cbdb2e96f0d24d42351e255a3ca580399913ddb21e8d64",
+        "bytes": 139181,
+        "reason": "byte-identical duplicate of 00_SOURCE_VAULT/03_RAW_REFINED_CALL_TRANSCRIPTS.md; root path now pointer stub"
+      }
+    ],
+    "index_updated": {
+      "path": "00_SOURCE_VAULT/00_INDEX.md",
+      "sha256": "0d8e481dd1b78d3775bccb0f930cdc94e188b27a7e004a9fb05c61c7c9c1f20d",
+      "bytes": 14091
+    },
+    "l2_active_order": {
+      "path": "01_portfolio/L2_ACTIVE_ORDER.md",
+      "sha256": "14811ac21127b468d9b127fc9982fc25fe0cc93301a6785a58bf30cc0fb6e632",
+      "bytes": 177919
+    },
+    "live_swarm_2100_ist": {
+      "theme_b_workers": [
+        {"name": "W-B17-AUDIT", "id_prefix": "831e1d1", "route": "opencode/deepseek-v4.1-flash-free", "task": "pb17 code & hash re-verification"},
+        {"name": "W-B18-EVAL", "id_prefix": "4303802", "route": "opencode/muse-ember-1.1-free", "task": "pb18 eval metric pack", "state": "idle (output written)"},
+        {"name": "W-B19-HLTH", "id_prefix": "dc623f6", "route": "opencode/subq-savant-1.4-free", "task": "pb19 service health"},
+        {"name": "W-B20-SEC", "id_prefix": "46024d3", "route": "opencode/flint-v1.1-free", "task": "pb20 security audit"},
+        {"name": "W-B21-RUN", "id_prefix": "6e4e314", "route": "opencode/mimo-v2.6-flash-free", "task": "pb21 operator guide"}
+      ],
+      "theme_b_outputs_seen": [
+        "ZEE/outputs/l1b/tb_v1.3/evidence/worker2_eval_metrics.md (31,626 B)",
+        "ZEE/outputs/l1b/tb_v1.3/evidence/worker3_service_health.md (17,239 B)",
+        "ZEE/outputs/l1b/tb_v1.3/evidence/worker5_operator_guide.md (35,687 B)"
+      ],
+      "theme_a": "5 workers verified; W-MAN integrated (14 MATCH / 7 MISMATCH / 4 UNVERIFIABLE); W-INV wrote 101 KB WORKSPACE_INVENTORY.json + CLEANUP_PLAN.md; W-LEAK scanning; TA-V1.4 still DRAFT/NOT ACTIVE; L1-A updated root manifest 20:58:19 (16,312 B, bba9c1c1...)",
+      "mediacell": "L0-MC reading/planning; 0 workers visible; closure docs stale at 21:00; manifest 1484/1484 OK; NOT accepted",
+      "medical": "L0-MED rewrote contract 20:57:48 with correct WAV hashes; inventory regenerated 20:58:34 (2,471,654 B); manifest still 20:27:59; 0 workers visible; NOT accepted",
+      "media_second_brain": "L0-SB planning 5 workers; 0 workers visible at 21:00; NOT accepted"
+    }
+  }
+}

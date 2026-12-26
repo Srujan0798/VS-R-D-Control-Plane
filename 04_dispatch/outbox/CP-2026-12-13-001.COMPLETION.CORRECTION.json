@@ -1,0 +1,27 @@
+{
+  "correction_to": "04_dispatch/outbox/CP-2026-12-13-001.COMPLETION.json",
+  "issued_by": "VS-P01-L1-BOSS RAG-RL (60f50c5a-2852-491b-b0bd-9927e3912c6f)",
+  "issued_at": "2026-12-13 (after the header staleness and distinctness review)",
+  "retracted_finding": {
+    "original_text_in_completion_record": "paseo_user_message_conflation: of 145 paseo rows scanned in this lane, 0 were owner text",
+    "status": "RETRACTED — false as a generalization",
+    "what_was_true": "The L0's own Part-B scan (40 rows: 6 archived-L0 lead rows, 15 earlier-worker rows, 22 harness probes) contained zero owner text — that is the whole scope of its finding.",
+    "what_was_false": "My generalisation that paseo-sourced rows hold no owner text. The verified reconstruction's paseo-origin owner_typed entries (e.g. O-0178/O-0179 'hi'/'hey', plus the long conversational entries) are genuine owner texts and were already inside the 402 extracted entries.",
+    "harm_prevented": "No file was damaged — the promoted draft draws from the verified reconstruction, which retains all paseo-origin owner entries. The false statement was in MY report to L2, not in any file.";
+    "rule_for_all_lanes": "paseo user_message rows require per-entry review. Do NOT blanket-exclude OR blanket-include them as owner text by default."
+  },
+  "corrected_distinctness_report": {
+    "promoted_entries": {"total_rows": 402, "unique_text_sha": 261, "distinct_text_sha_plus_timestamp_pairs": 322, "verified_by": "grep/sort/uniq over the promoted raw.md (same-row csv alignment; if any row lacks a clean timestamp the pair count shifts slightly upward or downward — the headline triple stands)"},
+    "reporting_rule_adopted": "Report '402 entries (occurrences)', then the distinct counts, and never quote 402 as the distinct-message count. Dedup key for cross-store double-capture must be (text_sha, timestamp) together; dedup on text_sha alone is forbidden because it would erase genuine repeated typings.",
+    "l2_cited_duplicate_stats_not_independently_verified_here": "the 108-duplicate-groups / 318-entries / 146-duplicate_of figures quoted by L2 from the evidence were not recomputed by this lane; duplicate resolution authority stays with the RAGRL evidence ledger."
+  },
+  "header_fixes_applied": [
+    "P01 promoted raw.md line 3: stale 'Draft, not promoted' + 'byte-unchanged' claim replaced by PROMOTED status with completion reference.",
+    "P01 promoted raw.md line 5: residue-ledger path updated from the draft name to the promoted file.",
+    "P01 promoted raw_refined.md line 3: same PROMOTED fix applied."
+  ],
+  "zanything_not_retracted": [
+    "The 42 quoted-old-lines exclusion with zero match versus the 402 owner entries — stands as verified.",
+    "The 'larger entries are genuine' check (O-0068 pasted transcript etc.) — agreed, size is not a contamination signal."
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "event": "l1med_route_quota_error_redispatch",
+  "recorded_ist": "2026-12-24 17:00 IST",
+  "recorded_by": "L2 2a3aa31c-bfa3-4bac-8c7e-f7277890d696",
+  "agent": "23cd346f-2ca0-4a04-8c2c-93c911a4920b (L1-MED)",
+  "error": {
+    "type": "provider_key_quota",
+    "code": 429,
+    "message": "6 keys are paused by provider free limits, and the first comes back in about 4 minutes.",
+    "observed_at_ist": "2026-12-24 16:12",
+    "agent_status": "error, activeTurn null, waitingOn 1"
+  },
+  "diagnosis": "Account/provider key exhaustion on freellmapi/claude-opus-4-5, not a project fault and not an agent logic failure. The close-out task is small and the session context is intact.",
+  "action": {
+    "reissued": "Bounded close-out packet: verify closure_return.md from disk, confirm Track 1 closed and MED-RX-05 owner-gated, write a 5-line note, stand down. Stop on BLOCKED, no retry loop.",
+    "messageId": "b2802830-5515-450f-a295-2b1dd37bd6d2",
+    "route_policy": "Same session first because the context is an asset. If it errors again before producing the note, create a fresh L1-MED on freellmapi/claude-sonnet-4-5 briefed with the closure return and this packet."
+  },
+  "fleet_at_time": {
+    "L0-MED 437ba90f": "running, waitingOn 2, turn started 15:34 IST",
+    "L0-B 27d2e12e": "running, 7 children",
+    "L0-A bdf8fe12": "running, 4 workers",
+    "L0-SB dbd6b849": "running, 0 children"
+  },
+  "hard_limits_upheld": [
+    "no external contact",
+    "no git push",
+    "no rm",
+    "no owner message",
+    "no worker dispatch by L2"
+  ],
+  "next": "Await L1-MED close-out. If it errors again, rotate to a fresh L1-MED on the sonnet route. L0-SB still must spawn 5 workers."
+}

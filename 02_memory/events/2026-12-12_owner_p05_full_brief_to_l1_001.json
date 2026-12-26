@@ -1,0 +1,42 @@
+{
+  "event_id": "2026-12-12_owner_p05_full_brief_to_l1_001",
+  "recorded_at": "2026-12-12T00:23:25+05:30",
+  "source": {
+    "type": "owner_instruction_this_session",
+    "owner": "Srujan",
+    "statement": "Read the recent owner inputs earliest-first from the first detailed project-5 input through the last setup instruction, compile the full project and the setup, send that to the P05 L1, and have L1 continue the next steps.",
+    "window_read": "Control-plane raw.md O-0514 through O-0568. First P05 owner line is O-0553 (2026-12-10 22:32 IST). O-0514 through O-0552 are other-project or control-plane inputs and were not routed as P05 requirements.",
+    "directive_files": [
+      "02_memory/sources/owner_directives/2026-12-11/P05_OFFICAL_PRIMARY_HELPER_VARIANTS_DIRECTIVE.txt",
+      "02_memory/sources/owner_directives/2026-12-11/P05_FINAL_CONSOLIDATION_OWNER_NARRATIVE.txt",
+      "02_memory/sources/owner_directives/2026-12-11/P05_FINAL_CONSOLIDATION_ADD_ON_PROTOCOL.md",
+      "02_memory/sources/owner_directives/2026-12-11/P05_PARALLEL_PER_FILE_MERGE_DIRECTIVE.txt",
+      "02_memory/sources/owner_directives/2026-12-11/P05_L0_MANAGER_HIERARCHY_AND_E2E_MONITORING.txt",
+      "02_memory/sources/owner_directives/2026-12-11/P05_L2_REPORT_ONLY_WHOLE_COMPLETION_DIRECTIVE.txt",
+      "02_memory/sources/owner_directives/2026-12-11/P05_L2_FIVE_PROJECT_L1_DIRECTIVE.txt"
+    ],
+    "call_events": [
+      "02_memory/events/2026-12-10_call_vinay_007.json",
+      "02_memory/events/2026-12-11_call_vinay_008.json"
+    ]
+  },
+  "packet": "04_dispatch/outbox/P05-2026-12-12-L1-FULL-PROJECT-BRIEF.md",
+  "prior_packet_still_binding": "04_dispatch/outbox/P05-2026-12-12-L1-BOSS-HANDOFF.md",
+  "recipient": {
+    "name": "VS-P05-L1-BOSS",
+    "agent_id": "23f4e6c7-3188-4de9-ad2c-a84071f64a41"
+  },
+  "routing": {
+    "p05": "FULL_BRIEF",
+    "p01": "NO_CHANGE",
+    "p02": "NO_CHANGE",
+    "p03": "NO_CHANGE",
+    "p04": "NO_CHANGE"
+  },
+  "delivery_status": "queued",
+  "message_id": "faf0ec09-067e-4ac6-9d43-4323453fb41b",
+  "active_turn_behavior": "interrupt",
+  "notify_on_finish": false,
+  "send_guidance": "Interrupting the running turn. A new turn starts with your message.",
+  "external_action": "none"
+}

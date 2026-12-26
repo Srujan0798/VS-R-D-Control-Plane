@@ -1,0 +1,95 @@
+{
+  "schema": "l2_dispatch_packet_v3_final",
+  "packet_id": "L2-THEME-B-2026-12-21-FINAL",
+  "supersedes": "L2-THEME-B-2026-12-21-003 (superseded by owner upload THEME_A_THEME_B_FINAL_PROTOCOLS_2026-12-21.zip; prior 003 agents archived cleanly)",
+  "written_at": "2026-12-21T14:06:32+05:30",
+  "written_by": "VS-PORTFOLIO-ORCHESTRATOR (VS-L2-ORCHESTRATOR)",
+  "owner_authority": "/Users/srujansai/Desktop/ZEE/_inbox_from_L2/2026-12-21_final_protocols/ (5/5 manifest verified, ZIP sha256 c578aaee5ae4c14310b1da02190fc149f76ff388b5db5b3988350f89019831c1)",
+  "project": "zee_theme_b",
+  "workspace_id": "wks_b6bb33db51071719",
+  "cwd": "/Users/srujansai/Desktop/ZEE",
+  "lane_root": "/Users/srujansai/Desktop/ZEE/outputs/l2_1423/theme_b_hosting",
+  "priority": "P0 CRITICAL PATH — Vinay demos Theme B tonight (21 Dec 2026 evening) and cannot be contacted today",
+  "inherited_verified_state": {
+    "vaultstack_pc_live": "host vaultstackai (srujan@100.105.243.101, SSH key ~/.ssh/vinay_ocr_rsa), PID 3239419, run_id vaultstackai-8102-20261221T061351Z-3239419, binds 127.0.0.1:8102 + 100.105.243.101:8102, version theme-b-hosting/1.1 (2026-12-21), hosting_app.py sha256 bcb21a579efbc6153efae8b33b1f3be1b486493aff6e08291bb049a5e833cf90, hosting_ranker.py sha256 a2d454e499bed8c793a756f9e9e376a3fe6c3c70ae24e23f617390089e3abbf7, frontend.present=true (GET / HTTP 200 text/html), index sha256 d6b0aa45c75ad764acff36e2841cb19573c46d0e749c1a1b83dece7aae8a6313 (180 frames, 3 transcripts, 3 public Creative Commons Blender short films: big_buck_bunny, sintel, tears_of_steel).",
+    "mac_keeper_tunnel_live": "http://127.0.0.1:18102 -> PC 127.0.0.1:8102 (keeper PID 69831, ssh PID 92303, socket /tmp/zee-tunnel-18102.sock).",
+    "mac_local_fallback_live": "http://127.0.0.1:8102 (PID 10105, same deployed build bcb21a57..., remote visual encoder via 18102).",
+    "do_not_restart_unless_unhealthy": "DO NOT stop or restart PC PID 3239419 or Mac PID 10105 unless healthcheck.sh fails.",
+    "ranking_regression_already_passed": "evidence/wave3/ranking_regression_deployed_bcb21a57_vs_baseline.json — 14/14 top-50 identical on BOTH mac_local_8102 and pc_via_tunnel_18102 against baseline_rankings_before.json (all_identical=true, 0 mismatches).",
+    "wave3_latency_file_exists": "evidence/wave3/latency_deployed_build_2026-12-21.json (3902 B, written 14:02 IST by archived 003 agent) and scripts/latency_probe.py — inspect and verify before deciding whether to reuse or re-run.",
+    "eval_scripts_ready": "eval/eval_theme_b_live.py (40013 B) and eval/make_worker_summary.py (6778 B). No eval output JSON yet (no eval process currently running).",
+    "ngrok_available_on_mac": "ngrok v3.18.4 with valid config at /Users/srujansai/Library/Application Support/ngrok/ngrok.yml (never print authtokens!). Srujan explicitly authorized full laptop access to get Vinay a working live demo URL tonight.",
+    "frozen_baseline_do_not_modify": "baseline/BASELINE_PIN.json, baseline/snapshot_sha256.txt, evidence/baseline_rankings_before.json, NILESH_SHARE_2026-12-17.zip (a8f7675f…), sealed V5 (15/15 NO-GO), video_finder/NEXT_HYPOTHESIS.txt (BLOCKED)."
+  },
+  "mandated_hierarchy": {
+    "structure": "L1-B -> L0-B -> 6 specialist workers (B-W1..B-W6), all real parent-linked Paseo agents in workspace wks_b6bb33db51071719 with settings.modeId='full-access' and detached=false, subscribe=true.",
+    "l0_provider": "antigravity/gemini-helium (thinkingOptionId='high')",
+    "worker_providers": {
+      "B-W1": "antigravity/gemini-4-hydrogen (thinkingOptionId='medium')",
+      "B-W2": "antigravity/gemini-4-hydrogen (thinkingOptionId='medium')",
+      "B-W3": "antigravity/gemini-helium (thinkingOptionId='medium')",
+      "B-W4": "antigravity/gemini-helium (thinkingOptionId='medium')",
+      "B-W5": "antigravity/gemini-4-carbon (thinkingOptionId='medium')",
+      "B-W6": "antigravity/claude-sonnet-5-5 (thinkingOptionId='medium') — INDEPENDENT cross-model deployment, access-path & security QA; fallback ONLY if errored: opencode/opencode/deepseek-v4.1-flash-free (modeId='build')"
+    },
+    "forbidden_providers": "DO NOT use opencode/zai-coding-plan/*, minimax-code/*, minimax-coding-plan/*, codex/*, direct claude/*, copilot/*, opencode/freellmapi/*, or opencode/nvidia/z-ai/glm-5.3-flash.",
+    "failover_pool": "If an antigravity worker fails or hits quota, respawn that role from checkpoint on antigravity/gemini-helium -> opencode/opencode/deepseek-v4.1-flash-free -> opencode/opencode/subq-savant-1.4-free."
+  },
+  "workers_disjoint_ownership": [
+    {
+      "id": "B-W1",
+      "lane": "Stakeholder requirements, workflow review & baseline preservation",
+      "owns": ["docs/B_W1_STAKEHOLDER_REQUIREMENTS_AND_WORKFLOW.md", "evidence/wave4/b_w1_requirements.json"],
+      "deliverable": "Source-to-requirement matrix from Vinay/Nilesh calls & messages (verbatim vs inference; Nilesh 20 Dec 20:23 PC+frontend hosting ask, Vinay 21 Dec evening demo + speed ask, 'working good' = status not metric), File 01 §12 real-world workflow/differentiator review, and fresh hash verification of baseline/BASELINE_PIN.json & snapshot_sha256.txt & sealed V5 untouched."
+    },
+    {
+      "id": "B-W2",
+      "lane": "Media ingestion, index health, deploy_package completion & robustness",
+      "owns": ["deploy_package/README.md", "deploy_package/requirements.txt", "deploy_package/DATA_MANIFEST.json", "evidence/wave4/b_w2_index_and_robustness.json"],
+      "deliverable": "Complete deploy_package/ (README with exact start/stop/status/tunnel/deploy steps, pinned requirements.txt matching PC Python 3.12 / Mac Python 3.14, DATA_MANIFEST.json with video_index.sqlite3 sha256 d6b0aa45... + exact path/symlink instructions + checksums of the 3 CC films; do NOT duplicate multi-GB video files). Run read-only index integrity & corpus robustness checks (180 frames, 3 transcripts, read-only SQLite guard, missing-metadata/duplicate-clip/gibberish/empty-query behavior)."
+    },
+    {
+      "id": "B-W3",
+      "lane": "Live retrieval evaluation & controlled modality/weight ablation",
+      "owns": ["eval/", "evidence/wave4/b_w3_retrieval_and_ablation.json"],
+      "deliverable": "Verify eval/eval_theme_b_live.py and eval/make_worker_summary.py, run live retrieval evaluation + controlled ablations (w3 fusion vs text-only vs visual-only vs transcript-only vs w2 weights on the labelled query set; report Top-1, Hit@5, MRR@5, emotion filter, probes, per-modality breakdown). Do NOT rerun sealed V5 or launch blocked video_finder/NEXT_HYPOTHESIS.txt."
+    },
+    {
+      "id": "B-W4",
+      "lane": "Segment/timestamp localization accuracy & latency verification",
+      "owns": ["evidence/wave4/b_w4_localization_and_latency.json"],
+      "deliverable": "1) Verify evidence/wave3/latency_deployed_build_2026-12-21.json (or re-run scripts/latency_probe.py against a quiet service — coordinate so B-W3 HTTP burst doesn't overlap!) reporting warm p50/p95/max end-to-end wall latency + timing_ms breakdown (text_encode, visual_encode, rank) for BOTH pc_via_tunnel_18102 and mac_local_8102. 2) Measure segment/timestamp localization accuracy SEPARATELY from video-level ranking (IoU, hit-within-tolerance +/-1s/+/-3s/+/-5s, exact 1.0s sampled frame boundary behavior, repeated-scene & multi-moment failure cases; disclose honestly why 1.0 video Hit@5 does not hide timestamp limits per File 03 §B4)."
+    },
+    {
+      "id": "B-W5",
+      "lane": "Playwright E2E on PC-via-tunnel 18102 & demo playbook + local fallback",
+      "owns": ["evidence/browser_e2e/pc_via_tunnel_18102/", "docs/DEMO_TEST_SCRIPT_AND_FALLBACK.md"],
+      "deliverable": "Run scripts/browser_e2e.playwright.js (checking playback/currentTime advance as well) directly against http://127.0.0.1:18102/ (the actual VaultStack PC frontend + backend!). Save all screenshots + browser_e2e_report.json (idle, loading, results, clip open/play, HTTP 400 error, empty state, backend-unreachable, emotion filter, gibberish). Write 5-query demo playbook for Vinay and clearly labelled verified Mac local fallback (http://127.0.0.1:8102/)."
+    },
+    {
+      "id": "B-W6",
+      "lane": "Independent cross-model deployment, live remote demo URL (ngrok + LAN), recovery runbook & OWASP-2026 security QA",
+      "owns": ["docs/TESTER_ACCESS_AND_RECOVERY_RUNBOOK.md", "evidence/wave4/b_w6_deployment_security_and_access_qa.json", "evidence/wave4/ngrok_status.json", "evidence/wave4/lan_bridge_status.json"],
+      "deliverable": "Runs AFTER B-W1..B-W5 finish. 1) Expose VaultStack PC build via Mac keeper tunnel: test `ngrok http --basic-auth=... 18102` first (generate a strong random password, save ONLY in a local 0600 note if supported, NEVER print authtoken!); if ngrok tier rejects --basic-auth, launch `ngrok http 18102 --log=/tmp/zee_ngrok_18102.log --log-format=json` (safe strictly because the index contains only the 3 public Creative Commons Blender films and API is read-only with no uploads/shell!). Wait for `http://127.0.0.1:4040/api/tunnels`, capture live `https://...` URL + ngrok PID, and TEST `GET /`, `GET /api/health` (confirm hostname=vaultstackai, pid=3239419, matches_accepted=true), `POST /api/search`, and HTTP 206/200 video byte-range playback over that external HTTPS URL! Note: do NOT print ngrok authtoken anywhere; note standard ngrok interstitial behavior if free tier shows one. 2) Start/verify `lan_bridge.sh start 8103 8102` (non-conflicting port 8103) for same-Wi-Fi testing. 3) Run OWASP-2026 security tests (prompt-injection query string, path traversal on /media/.. and /api/.., oversized query, malformed JSON, method/CORS boundary, secret-leak grep across deploy_package/ & docs/). 4) Write TESTER_ACCESS_AND_RECOVERY_RUNBOOK.md with exact external URL, manual click-by-click steps, exact 1-line PC firewall command (`sudo ufw allow in on tailscale0 to any port 8102 proto tcp`), and exact restart/recovery commands for PC app, SSH keeper, LAN bridge, and ngrok. 5) Issue honest independent gate verdict for File 03 §B1-B6 (explicitly distinguishing PC execution + Mac-keeper/ngrok ingress from direct PC public ingress!)."
+    }
+  ],
+  "required_returns": [
+    "/Users/srujansai/Desktop/ZEE/outputs/l2_1423/theme_b_hosting/L1_RETURN_2026-12-21.json",
+    "/Users/srujansai/Desktop/VS R&D CP/05_returns/zee/L1_THEME_B_FINAL_RETURN_2026-12-21.md"
+  ],
+  "execution_order_and_wave_rules": [
+    "L1-B spawns L0-B immediately and verifies parent-agent-id via get_agent_status.",
+    "L0-B spawns B-W1, B-W2, B-W4 (wait: run B-W4 latency check FIRST or serialize latency vs B-W3 HTTP burst — e.g. spawn B-W1, B-W2, B-W4, B-W5 first, wait for B-W4 latency check if re-running, then run B-W3 so eval HTTP traffic doesn't skew latency; OR verify existing wave3 latency file immediately and run B-W1, B-W2, B-W3, B-W5 in parallel alongside B-W4 offline timestamp localization math!). Then wave 2: spawn B-W6 independent QA & live ngrok/LAN access path.",
+    "Do NOT overwrite or delete baseline/, evidence/wave2/, evidence/wave3/, or sealed V5.",
+    "Every worker writes its output early and updates incrementally."
+  ],
+  "excluded_scope": [
+    "Do NOT modify PC firewall/ufw/iptables/tailnet ACLs (needs sudo / admin).",
+    "Do NOT print ngrok authtoken, SSH keys, or passwords in any artifact/log.",
+    "Do NOT expose Theme A (port 8766) on ngrok — ngrok exposes ONLY 18102 (public-CC Video Finder on VaultStack PC).",
+    "Do NOT rerun sealed V5 or launch video_finder/NEXT_HYPOTHESIS.txt.",
+    "Do NOT touch outputs/l2_1423/theme_a_product/, Medical RX-05, Second Brain, or frozen Nilesh zips.",
+    "No external sends to Vinay/Nilesh/Harshil. No rm, no git push."
+  ],
+  "confidence": "high"
+}

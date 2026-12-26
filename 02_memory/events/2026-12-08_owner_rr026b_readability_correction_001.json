@@ -1,0 +1,16 @@
+{
+  "event_id": "2026-12-08_owner_rr026b_readability_correction_001",
+  "recorded_at": "2026-12-08T15:50:00+05:30",
+  "kind": "OWNER_READABILITY_CORRECTION",
+  "speaker": "Srujan Sai",
+  "confidence": "high",
+  "observation": "RR-026A is source-safe but JSON-heavy and confusing even to the owner; it is not a suitable Vinay-facing delivery.",
+  "instruction": "HOLD RR-026A as technical internal variant. Build a new package containing only polished Word and Excel files, led by a plain-English START HERE document and readable evaluation/coverage workbooks. No JSON, code, logs, Markdown, CSV/TXT, source PDFs or backend jargon.",
+  "preserved_constraints": [
+    "zero Vinay-supplied source documents",
+    "22/260 production and 42/260 unadopted sidecar",
+    "no new experiments or source mutation",
+    "Srujan alone reviews, uploads and sends"
+  ],
+  "routing": "RR-2026-12-08-026B"
+}

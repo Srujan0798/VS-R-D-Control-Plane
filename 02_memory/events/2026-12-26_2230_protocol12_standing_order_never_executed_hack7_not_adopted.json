@@ -1,0 +1,24 @@
+{
+ "event_id": "2026-12-26_2230_protocol12_standing_order_never_executed_hack7_not_adopted",
+ "recorded_at": "2026-12-26T22:23:22+05:30",
+ "recorder": "VS-L2-ORCHESTRATOR (L2)",
+ "kind": "GOVERNANCE_FINDING",
+ "finding": "Protocol 12 (25 Dec 2026, 'OWNER ULTIMATE EXECUTION OVERRIDE \u2014 L2/L1/L0/HACK7/SOURCE-TO-MARKET') is a binding operational amendment whose core instructions have not been executed.",
+ "not_executed": [
+  "\u00a71.6 Source-to-Intent Graph (source ID \u2192 wording \u2192 intent \u2192 stakeholder \u2192 lane \u2192 requirement \u2192 artifact \u2192 test \u2192 commercial outcome \u2192 next action) \u2014 no such artifact exists in the control plane",
+  "\u00a72 L2 parallel corpus review with 10\u201320 non-overlapping read-only reviewers \u2014 not previously run; started 26 Dec 22:2x IST (A01, A04, A06, A09 launched; A11, A16, A17, A18 queued behind the 4-child concurrency limit)",
+  "\u00a73 each of the five L1s independently reading the shared corpus \u2014 not happening; four of five L1 sessions are closed",
+  "\u00a74 project-local Hack7-compatible harness per L0 \u2014 not established for ZEE Theme A or Theme B"
+ ],
+ "hack7_adoption_state_evidence": {
+  "source": "04_dispatch/outbox/HACK7-2026-12-15-ALL-PROJECTS-ADOPTION.json (created 2026-12-15T17:15:00+05:30)",
+  "zee_theme_a": "NOT_ADOPTED",
+  "zee_theme_b": "NOT_ADOPTED",
+  "mediacell": "NOT_ADOPTED at packet time; an isolated development-time adapter was later accepted (05_returns/mediacell/HACK7-2026-12-15_L1_ACCEPTANCE.md)",
+  "vault_vision": "CANONICAL_SOURCE (held lane)",
+  "rag_rl": "PAUSED (held lane)",
+  "medical_dataset": "earlier core 0.1.0 adapter exists; any revalidation must preserve G-PHI"
+ },
+ "preservation_fix": "Original 25 Dec protocol ZIP now preserved in the vault, hash-identical to the Downloads original (sha256 59534dbf\u2026), unzip test clean, 5 members.",
+ "external_action": "none"
+}

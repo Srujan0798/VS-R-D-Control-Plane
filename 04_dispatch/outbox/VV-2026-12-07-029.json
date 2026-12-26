@@ -1,0 +1,45 @@
+{
+  "always_on_skills": ["graphify", "catchup", "readchk", "nba", "factchk", "mandela", "ssotize", "laya-gate", "ecc:deep-research", "ecc:research-ops", "ecc:ecc-guide", "ecc:ecc-recipes", "ecc:market-research", "ecc:scientific-thinking-literature-review", "ecc:eval-harness", "ecc:benchmark-methodology", "ecc:pytorch-patterns", "ecc:mle-workflow", "ecc:verification-loop", "ecc:unified-memory", "ecc:terminal-ops", "ecc:council-multi-model", "ecc:living-docs-governance", "ecc:santa-method", "ecc:loop-design-check", "ecc:security-review", "ecc:product-lens", "ecc:operator-approval-loop", "ecc:cost-tracking", "superpowers:systematic-debugging", "superpowers:verification-before-completion", "superpowers:dispatching-parallel-agents", "workflow-authoring", "anthropic-skills:docs"],
+  "packet_id": "VV-2026-12-07-029",
+  "supersedes": null,
+  "builds_on": ["VV-2026-12-07-028"],
+  "source_event_id": "2026-12-07_owner_master_directive_001",
+  "created_at": "2026-12-07T14:40:00+05:30",
+  "target_project": "vault_vision",
+  "target_agent_id": "35adcf29-05bc-4c2c-9ca2-d971ebe1c69c",
+  "classification": "OWNER_APPROVED_GPU_PREFLIGHT_AND_CAPPED_PILOT_EXECUTION",
+  "priority": "HIGH",
+  "summary": "Owner directive explicitly authorizes CV.PILOT execution after the existing project gate and fresh preflight: verify Tailscale/SSH/GPU/storage/environment, then start the existing 360-minute sequential PaddleOCR-VL + Qwen3-VL-2B pilot only if all checks pass. No downloads, no new model adapter work, no killing other processes, no claim of training without live evidence.",
+  "source_evidence": {
+    "owner_directive": "00_governance/MASTER_OWNERSHIP_DIRECTIVE_2026-12-07.md sections 4.2, 8.3 and 9: verify access and resume actual model development/fine-tuning through authorized execution",
+    "owner_followup": "Srujan: 'i am ok and giving u all access so run and complete all dont wait or lag late for me' (2026-12-07). This is approval for the bounded CV.PILOT below, not for bypassing technical/privacy gates.",
+    "prepared_return": "05_returns/vault_vision/VV-2026-12-07-028_return.md",
+    "runnable_bases": "paddle and qwen3vl only; LightOnOCR is on disk but not consumable by pilot_train.py and is excluded",
+    "current_local_blocker": "Tailscale was logged out at 14:20 IST; reauthentication was initiated at 14:26 IST and the owner was given the browser login link"
+  },
+  "instructions": [
+    "Step 0 — Confirm the VV-028 protected artefacts and manifests remain intact, rerun the 13/13 CPU adapter tests and bash -n on the launcher, verify 0 train/test overlap from the existing adapter report, and confirm no live OCR_PAUSED. Do not load model weights locally.",
+    "Task 1 — Check tailscale status. If still logged out, record BLOCKED_ON_OWNER_TAILSCALE_LOGIN and continue local audits only. When authenticated, use the existing configured key without printing/reading it to run READ-ONLY SSH preflight against srujan@100.105.243.101: identity, hostname, nvidia-smi, df -Pk ~, free, presence of ~/akd/venv, required paddle/qwen3vl weight markers, PP-DocLayoutV3 and qwen3vl peft import. Do not inspect vinay's home or any unrelated path; do not signal any process.",
+    "Task 2 — Produce a concise model/dataset/training readiness register inside South at harness/hack7/drafts/VV_MODEL_AND_PILOT_READINESS_2026-12-07.md: exact selected variants, existing baseline/benchmark evidence, manifest counts, held-out split, runnable versus blocked models, current checkpoint/weight-saving behaviour, remote preflight numbers and exact limitations. Resolve Sarvam naming from existing source records rather than phonetic guesses.",
+    "Task 3 — CV.PILOT OWNER APPROVAL: only after Tasks 1-2 prove all preflight requirements, create harness/pre_lv5/program/state/approved_CV.PILOT containing this packet ID, UTC/IST timestamp and scope 'paddle+qwen3vl; 360 minutes total; sequential; no downloads; no process killing'. Run the existing launcher bash harness/pre_lv5/vaultstack/run_6h_pilot_now.sh through the project's normal bounded/background execution mechanism. If any requirement fails, do not create the marker and do not run training. Never bypass the marker check or modify the launcher to weaken it.",
+    "Task 4 — If the run starts, capture the actual remote run command, start timestamp, log/result paths and initial live status; return IN_PROGRESS, not PASS. Let the existing 360-minute capped process continue under the project lead's normal monitoring. If it finishes within the turn, verify results JSON and before/after held-out CER/WER plus failure cases; otherwise give the exact monitoring path and next check. If it cannot start, return BLOCKED with the precise failing preflight and no training claim.",
+    "Task 5 — Write 05_returns/vault_vision/VV-2026-12-07-029_return.md plus byte-identical CP copy /Users/srujansai/Desktop/VS R&D CP/05_returns/vault_vision/VV-2026-12-07-029_return.md (cmp clean), and append STATUS/BACKLOG. Include VERIFIED / IN_PROGRESS / PROPOSED / BLOCKED separately."
+  ],
+  "acceptance_criteria": [
+    "Fresh Tailscale/SSH/GPU/storage/environment evidence exists, or the exact login/dependency blocker is reported without claiming access.",
+    "Readiness register distinguishes Paddle and Qwen3-VL runnable from LightOnOCR blocked and records the existing evaluation/checkpoint limitations.",
+    "The approval marker is created only after every preflight passes; the real run uses the unmodified existing launcher with a 360-minute total cap and no downloads/process killing.",
+    "A started run is evidenced by real remote command/log/initial status and labelled IN_PROGRESS until result files are independently verified.",
+    "Return copies are cmp-clean; no credentials or unrelated remote data appear in the return."
+  ],
+  "deadline": null,
+  "dependencies": ["Owner completes the opened Tailscale browser login if still logged out", "Existing remote weights and dependencies must pass fresh preflight"],
+  "excluded_scope": ["No LightOnOCR adapter build or run", "No downloads or package installs", "No killing/signalling processes", "No new long harness rebuild", "No git push, rm or contact with Vinay", "No invented accuracy/checkpoint/evaluation result"],
+  "confidence": "high",
+  "approval_required": false,
+  "delivery_status": "delivered",
+  "acknowledged": false,
+  "dispatched_at": "2026-12-07T14:41:00+05:30",
+  "dispatch_endpoint": "opencode/subq-savant-1.4-free",
+  "dispatch_message_id": "329f9224-f3d2-4769-86b4-f98bbff7794c"
+}

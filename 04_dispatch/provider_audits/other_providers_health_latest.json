@@ -1,0 +1,71 @@
+{
+  "tested_at": "2026-12-16T04:21:03.125940+00:00",
+  "bounded_concurrency": 2,
+  "results": [
+    {
+      "provider": "nvidia-account1",
+      "model": "minimaxai/minimax-m3.1-flash",
+      "status": "RATE_LIMITED",
+      "http": 429,
+      "latency_s": 0.15,
+      "retry_after": null,
+      "error": "{\"status\":429,\"title\":\"Too Many Requests\"}"
+    },
+    {
+      "provider": "zai",
+      "model": "glm-4.5-flash",
+      "status": "HEALTHY",
+      "http": 200,
+      "latency_s": 3.83,
+      "returned_model": "glm-4.5-flash"
+    },
+    {
+      "provider": "zai-coding-plan",
+      "model": "glm-5.3",
+      "status": "HEALTHY",
+      "http": 200,
+      "latency_s": 1.97,
+      "returned_model": "glm-5.3"
+    },
+    {
+      "provider": "minimax-coding-plan",
+      "model": "MiniMax-M4",
+      "status": "HEALTHY",
+      "http": 200,
+      "latency_s": 1.39,
+      "returned_model": "MiniMax-M4"
+    },
+    {
+      "provider": "google / google-ai-studio",
+      "model": "gemini-3.5-flash-lite",
+      "status": "HEALTHY",
+      "http": 200,
+      "latency_s": 2.07,
+      "returned_model": "gemini-3.5-flash-lite"
+    },
+    {
+      "provider": "groq",
+      "model": null,
+      "status": "TEMPORARILY_UNAVAILABLE",
+      "error": "HTTPError: HTTP Error 403: Forbidden"
+    },
+    {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "status": "HEALTHY",
+      "http": 200,
+      "latency_s": 1.37,
+      "returned_model": "nvidia/nemotron-3-ultra-550b-a55b:free"
+    },
+    {
+      "provider": "opencode-zen",
+      "model": "subq-savant-1.4-free",
+      "status": "TEMPORARILY_UNAVAILABLE",
+      "http": 403,
+      "latency_s": 0.12,
+      "retry_after": null,
+      "error": "error code: 1010\n",
+      "classification_note": "Cloudflare 1010 edge denial; not sufficient evidence of credential expiry"
+    }
+  ]
+}

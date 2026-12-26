@@ -1,0 +1,51 @@
+{
+  "packet_id": "MD-2026-12-09-033",
+  "created_at": "2026-12-09T15:35:00+05:30",
+  "target_project": "medical_dataset",
+  "target_agent_id": "pending_fresh_md033_lead",
+  "target_workspace_id": "wks_72b93b7cd9670028",
+  "classification": "SYNTHETIC_AUDIO_MAPPING_SCALING_AND_RESOURCE_PROFILE",
+  "priority": "HIGH",
+  "summary": "Extend the independently passed MD-032 synthetic transcript-span/audio-interval demonstration into a preregistered deterministic scaling/resource benchmark. Compare sequential and bounded parallel blanking over generated non-patient fixtures, measure wall/CPU/peak RSS/output bytes, and require bit-identical audio and all MD-032 QC invariants. No patient content, ASR, listening or production adoption.",
+  "source_evidence": {
+    "md032_return": "/Users/srujansai/Desktop/VS R&D CP/05_returns/medical_dataset/MD-2026-12-09-032_return.md",
+    "md032_return_sha256": "137be331efcb422d7353cae5ee49131fc3262e799712a6cc8438944e6e5abc3e",
+    "md032_result": "10/10 spans mapped, zero unmapped/half words/blank-QC failures, deterministic output and sample integrity on a 6.5-second synthetic fixture",
+    "vinay_8_dec_method_hypothesis": "profile quality and per-stage runtime/memory before choosing sequential, parallel or hybrid scaling",
+    "privacy_boundary": "generated non-patient text/timestamps and synthetic tone/noise only; live detector dea4fa66 unchanged; MD-031 09b8806a experimental only"
+  },
+  "fanout_required": {
+    "lead": "Fresh MD-033 lead coordinates exactly four bounded roles and never opens patient/holdout evidence.",
+    "workers": [
+      {"id": "MD-A", "scope": "Preregister generated fixture durations, span density, worker counts, output invariants, resource commands and stop conditions. Verify MD-032/protected hashes and synthetic-only provenance."},
+      {"id": "MD-B", "scope": "Implement and run the smallest sequential versus bounded-parallel benchmark on generated non-patient audio/timestamps. Preserve MD-032 semantics and make outputs bit-identical across worker counts."},
+      {"id": "MD-C", "scope": "Fresh independent provider/context; rerun arithmetic, negative controls, output integrity, determinism and resource measurements. Reject any patient path, unverifiable speedup or hidden quality regression."},
+      {"id": "MD-D", "scope": "Product verdict: state whether sequential, parallel or hybrid is justified at the tested synthetic sizes, with cost limits and exact real-data/privacy gates still open. No release/commercial claim."}
+    ]
+  },
+  "instructions": [
+    "Read MD-032 and preserve its return and fixtures. Do not rebuild or replace the MD-032 demo; create separate private/work MD-033 artefacts only.",
+    "Use generated non-patient Latin/Bengali text, manually authored timestamps and synthetic tone/noise at 16 kHz mono PCM16. No human voice, patient path, real ASR, listening, remediation or full-dataset profiling.",
+    "Preregister fixture sizes and worker counts before results. Keep the benchmark bounded and local; require the same mapped spans, merged regions, zeroing/fading, sample count/rate, outside-region equality and negative controls as MD-032.",
+    "Measure wall time, CPU time, authoritative peak RSS with /usr/bin/time -l and output bytes for each arm. Parallel and sequential outputs must be bit-identical; report overhead and ties honestly rather than forcing a speedup.",
+    "Live work/scripts/redact_text.py remains dea4fa66; MD-031 remains an unadopted experimental sidecar. Do not edit production pipelines, registers, gates, stats or delivery files.",
+    "Write one integrated MD-2026-12-09-033_return.md plus byte-identical CP copy, append harness/STATUS.log, and provide next method/product steps. No external messages/downloads/training/git push/rm."
+  ],
+  "acceptance_criteria": [
+    "Preregistered synthetic sizes/arms and four distinct role outputs",
+    "Bit-identical sequential/parallel output and every MD-032 correctness/negative-control invariant independently reproduced",
+    "Wall/CPU/peak-RSS/output-byte measurements disclosed for every arm, including parallel overhead",
+    "No patient content or real-audio generalization, adoption, anonymization, release or commercial claim",
+    "cmp-clean return copies and live/protected evidence unchanged"
+  ],
+  "excluded_scope": [
+    "No real patient audio/text or derived patient outputs",
+    "No ASR/listening/remediation/full-dataset run or real-audio profiling",
+    "No production detector/pipeline adoption or external delivery",
+    "No downloads/training/external messages/git push/rm"
+  ],
+  "external_release_requires_owner": true,
+  "delivery_status": "pending",
+  "acknowledged": false,
+  "confidence": "high"
+}

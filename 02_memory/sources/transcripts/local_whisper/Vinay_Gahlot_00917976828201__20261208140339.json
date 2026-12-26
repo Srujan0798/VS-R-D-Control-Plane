@@ -1,0 +1,764 @@
+{
+  "source_file": "Vinay Gahlot(00917976828201)_20261208140339.mp3",
+  "source_path": "/Users/srujansai/Desktop/VS R&D CP/02_memory/sources/recordings/2026-12-08/Vinay Gahlot(00917976828201)_20261208140339.mp3",
+  "source_sha256": "30834bc9511dd8b282b1b1a49e3f4df813b596b74e95b609824208f8ed831fd4",
+  "container_duration_seconds": 358.632,
+  "model": "mlx-community/whisper-large-v3-turbo",
+  "engine": "mlx-whisper (local with HF_HUB_OFFLINE=1 and TRANSFORMERS_OFFLINE=1; cached model only)",
+  "language_detected": "en",
+  "transcribed_at": "2026-12-08T14:35:54.842426+05:30",
+  "note": "Machine transcript. No reliable speaker labels. Mixed English/Hindi/Telugu speech may be mis-rendered; speaker attribution and quotations require audio verification.",
+  "text": " Hello Vinay. Hey hi Sujan, how are you man? Fine man. Man, you mentioned that you will be sharing that sample data sets of the companies on which you are running that RAG RL. Can you share those files, like the test data sets which you have prepared? You were mentioning that you were testing them on like 19-20. Please share that. Please share in sometime. We are also doing some other experiments in parallel. So, we will manage all of those things. Some also like good approaches we are seeing. So yeah, we will mix man all of them. Okay, I can help out. Yeah. Please share that. And how everything else is going? Everything is good now. My laptop is fine. I am working. Huh? I am working. I have also made this medical data sets the second part. I mean the second part. Okay. I mean the second like first ones I have sent you know, 4 audio calls. Yeah, yeah. So you mentioned there were some issues in that. Yeah, then we are having 16-11 times of overlapping. Like that it is not clear. I think you know Bengali, I know what is that language? No man. Yeah, I know this is Bengali but I don't know Bengali. I don't know Bengali. Okay. Okay. Like you know. No, no, I don't know. I don't know only Teligo. So it has tested and it has only up to 11 to 12 overlapping. So it's not ready. So what do you call overlapping? I mean like you said to remove that personal data. Personally. Yeah. Like there are many more points where the personal data is there but almost we have decreased it to 11-12 overlapping we are having. So like what you still not got like what is the how do you define the overlapping? It is still we are not able to remove it but but the personal data is open overlapping between the removed audio like between the removed audio. Okay. Got it. It is still overlapping. Okay. So why do you like find out like so was the AI model not able to identify like what's the exact personal data? Like personal data is not something like if it is a numerical and also bits we can remove numerical but it is something like. Name or something? It is not we can't define very clearly and exactly if it is a personal data or not because if it is something like more voice and more frequency we can remove noise to see if we have a call how noise cancellations removes because of the frequency. So how you are approaching it? So my approach would be how I would approach this is I would have this script first for the script and with the timestamps. Yeah. So like nearby timestamps. So and then I'll create a pipeline where like these so first from the script I'll identify which call things I need to remove from the audio and then I'll map it on the timeline. So when these words are exactly being spoken in the timeline then from that particular timestamps I'll remove all of that. Okay. Like if you see when I like this is something basic I mean not basic it is something like it will call like something direct approach. Like if you go like this it will take more memory more time and more space. Yeah. It will take time that's why but it will be so good. No. It will be good but the main thing we need to solve is the time efficiency and the memory because this model what we call that is a brute force if you see brute force I think you know brute force approach it will go it will get the output but it will take maximum. Yeah. Time maximum. It will take everything maximum but output will come but it will be good for 10 minutes to 5 minutes cost but if you go long and more complex it will get a struggle that is why. No I understand your point but what we can do so we need to then parallelize time. Let's say we have like 5 audios yeah. So we need to. I got it. I got it. So divide and do parallel way. Yeah. Like one like do one time properly then see like how much memory and all are doing then we can like maybe there might be some steps sequential or some parallel so we can make them parallel and sequential combination of both based on which step is taking more time and then how we can like scale it and make it much more efficient. Okay. So the quality would be much more better. The approach which I suggested. I should have I think spoken it to you on the day one only. I thought you might be doing it like that only. Okay. So yeah try this way. Okay. So because we have already done some video analysis on this type of way. They are mentioning now. So it works good and it helps identify all type of information from the video and so like video is like image plus audio. Yeah. Audio so it will definitely work. What about the RL? RL you need the data what I have used for training. Yeah. You mentioned that you have like sample data. I'm having evaluation. Yeah. So just share a folder and drive. Okay. Yeah. Okay. Cool man. Yeah. Thank you. Yeah. Thank you.",
+  "segments": [
+    {
+      "id": 0,
+      "start": 0.0,
+      "end": 1.0,
+      "text": " Hello Vinay."
+    },
+    {
+      "id": 1,
+      "start": 1.0,
+      "end": 4.0,
+      "text": " Hey hi Sujan, how are you man?"
+    },
+    {
+      "id": 2,
+      "start": 4.0,
+      "end": 5.0,
+      "text": " Fine man."
+    },
+    {
+      "id": 3,
+      "start": 5.0,
+      "end": 13.0,
+      "text": " Man, you mentioned that you will be sharing that sample data sets of the companies on"
+    },
+    {
+      "id": 4,
+      "start": 13.0,
+      "end": 17.0,
+      "text": " which you are running that RAG RL."
+    },
+    {
+      "id": 5,
+      "start": 17.0,
+      "end": 24.0,
+      "text": " Can you share those files, like the test data sets which you have prepared?"
+    },
+    {
+      "id": 6,
+      "start": 24.0,
+      "end": 28.0,
+      "text": " You were mentioning that you were testing them on like 19-20."
+    },
+    {
+      "id": 7,
+      "start": 28.0,
+      "end": 31.0,
+      "text": " Please share that."
+    },
+    {
+      "id": 8,
+      "start": 31.0,
+      "end": 34.0,
+      "text": " Please share in sometime."
+    },
+    {
+      "id": 9,
+      "start": 34.0,
+      "end": 39.0,
+      "text": " We are also doing some other experiments in parallel."
+    },
+    {
+      "id": 10,
+      "start": 39.0,
+      "end": 44.0,
+      "text": " So, we will manage all of those things."
+    },
+    {
+      "id": 11,
+      "start": 44.0,
+      "end": 47.0,
+      "text": " Some also like good approaches we are seeing."
+    },
+    {
+      "id": 12,
+      "start": 47.0,
+      "end": 50.0,
+      "text": " So yeah, we will mix man all of them."
+    },
+    {
+      "id": 13,
+      "start": 50.0,
+      "end": 51.0,
+      "text": " Okay, I can help out."
+    },
+    {
+      "id": 14,
+      "start": 51.0,
+      "end": 52.0,
+      "text": " Yeah."
+    },
+    {
+      "id": 15,
+      "start": 52.0,
+      "end": 54.0,
+      "text": " Please share that."
+    },
+    {
+      "id": 16,
+      "start": 54.0,
+      "end": 57.0,
+      "text": " And how everything else is going?"
+    },
+    {
+      "id": 17,
+      "start": 57.0,
+      "end": 58.0,
+      "text": " Everything is good now."
+    },
+    {
+      "id": 18,
+      "start": 58.0,
+      "end": 59.0,
+      "text": " My laptop is fine."
+    },
+    {
+      "id": 19,
+      "start": 59.0,
+      "end": 60.0,
+      "text": " I am working."
+    },
+    {
+      "id": 20,
+      "start": 60.0,
+      "end": 61.0,
+      "text": " Huh?"
+    },
+    {
+      "id": 21,
+      "start": 61.0,
+      "end": 62.0,
+      "text": " I am working."
+    },
+    {
+      "id": 22,
+      "start": 62.0,
+      "end": 65.0,
+      "text": " I have also made this medical data sets the second part."
+    },
+    {
+      "id": 23,
+      "start": 65.0,
+      "end": 66.0,
+      "text": " I mean the second part."
+    },
+    {
+      "id": 24,
+      "start": 66.0,
+      "end": 67.0,
+      "text": " Okay."
+    },
+    {
+      "id": 25,
+      "start": 67.0,
+      "end": 71.0,
+      "text": " I mean the second like first ones I have sent you know, 4 audio calls."
+    },
+    {
+      "id": 26,
+      "start": 71.0,
+      "end": 72.0,
+      "text": " Yeah, yeah."
+    },
+    {
+      "id": 27,
+      "start": 72.0,
+      "end": 75.0,
+      "text": " So you mentioned there were some issues in that."
+    },
+    {
+      "id": 28,
+      "start": 75.0,
+      "end": 78.0,
+      "text": " Yeah, then we are having 16-11 times of overlapping."
+    },
+    {
+      "id": 29,
+      "start": 78.0,
+      "end": 80.0,
+      "text": " Like that it is not clear."
+    },
+    {
+      "id": 30,
+      "start": 80.0,
+      "end": 82.0,
+      "text": " I think you know Bengali, I know what is that language?"
+    },
+    {
+      "id": 31,
+      "start": 82.0,
+      "end": 83.0,
+      "text": " No man."
+    },
+    {
+      "id": 32,
+      "start": 83.0,
+      "end": 87.0,
+      "text": " Yeah, I know this is Bengali but I don't know Bengali."
+    },
+    {
+      "id": 33,
+      "start": 87.0,
+      "end": 88.0,
+      "text": " I don't know Bengali."
+    },
+    {
+      "id": 34,
+      "start": 88.0,
+      "end": 89.0,
+      "text": " Okay."
+    },
+    {
+      "id": 35,
+      "start": 89.0,
+      "end": 90.0,
+      "text": " Okay."
+    },
+    {
+      "id": 36,
+      "start": 90.0,
+      "end": 91.0,
+      "text": " Like you know."
+    },
+    {
+      "id": 37,
+      "start": 91.0,
+      "end": 92.0,
+      "text": " No, no, I don't know."
+    },
+    {
+      "id": 38,
+      "start": 92.0,
+      "end": 93.0,
+      "text": " I don't know only Teligo."
+    },
+    {
+      "id": 39,
+      "start": 93.0,
+      "end": 98.0,
+      "text": " So it has tested and it has only up to 11 to 12 overlapping."
+    },
+    {
+      "id": 40,
+      "start": 98.0,
+      "end": 100.0,
+      "text": " So it's not ready."
+    },
+    {
+      "id": 41,
+      "start": 100.0,
+      "end": 102.0,
+      "text": " So what do you call overlapping?"
+    },
+    {
+      "id": 42,
+      "start": 102.0,
+      "end": 107.0,
+      "text": " I mean like you said to remove that personal data."
+    },
+    {
+      "id": 43,
+      "start": 107.0,
+      "end": 108.0,
+      "text": " Personally."
+    },
+    {
+      "id": 44,
+      "start": 108.0,
+      "end": 109.0,
+      "text": " Yeah."
+    },
+    {
+      "id": 45,
+      "start": 109.0,
+      "end": 115.0,
+      "text": " Like there are many more points where the personal data is there but almost we have decreased"
+    },
+    {
+      "id": 46,
+      "start": 115.0,
+      "end": 118.0,
+      "text": " it to 11-12 overlapping we are having."
+    },
+    {
+      "id": 47,
+      "start": 118.0,
+      "end": 124.0,
+      "text": " So like what you still not got like what is the how do you define the overlapping?"
+    },
+    {
+      "id": 48,
+      "start": 124.0,
+      "end": 131.0,
+      "text": " It is still we are not able to remove it but but the personal data is open overlapping between"
+    },
+    {
+      "id": 49,
+      "start": 131.0,
+      "end": 134.0,
+      "text": " the removed audio like between the removed audio."
+    },
+    {
+      "id": 50,
+      "start": 134.0,
+      "end": 135.0,
+      "text": " Okay."
+    },
+    {
+      "id": 51,
+      "start": 135.0,
+      "end": 136.0,
+      "text": " Got it."
+    },
+    {
+      "id": 52,
+      "start": 136.0,
+      "end": 137.0,
+      "text": " It is still overlapping."
+    },
+    {
+      "id": 53,
+      "start": 137.0,
+      "end": 138.0,
+      "text": " Okay."
+    },
+    {
+      "id": 54,
+      "start": 138.0,
+      "end": 144.0,
+      "text": " So why do you like find out like so was the AI model not able to identify like what's the"
+    },
+    {
+      "id": 55,
+      "start": 144.0,
+      "end": 145.0,
+      "text": " exact personal data?"
+    },
+    {
+      "id": 56,
+      "start": 145.0,
+      "end": 152.0,
+      "text": " Like personal data is not something like if it is a numerical and also bits we can remove"
+    },
+    {
+      "id": 57,
+      "start": 152.0,
+      "end": 155.0,
+      "text": " numerical but it is something like."
+    },
+    {
+      "id": 58,
+      "start": 155.0,
+      "end": 156.0,
+      "text": " Name or something?"
+    },
+    {
+      "id": 59,
+      "start": 156.0,
+      "end": 162.0,
+      "text": " It is not we can't define very clearly and exactly if it is a personal data or not because"
+    },
+    {
+      "id": 60,
+      "start": 162.0,
+      "end": 167.0,
+      "text": " if it is something like more voice and more frequency we can remove noise to see if we"
+    },
+    {
+      "id": 61,
+      "start": 167.0,
+      "end": 170.0,
+      "text": " have a call how noise cancellations removes because of the frequency."
+    },
+    {
+      "id": 62,
+      "start": 170.0,
+      "end": 172.0,
+      "text": " So how you are approaching it?"
+    },
+    {
+      "id": 63,
+      "start": 172.0,
+      "end": 178.0,
+      "text": " So my approach would be how I would approach this is I would have this script first for the"
+    },
+    {
+      "id": 64,
+      "start": 178.0,
+      "end": 182.0,
+      "text": " script and with the timestamps."
+    },
+    {
+      "id": 65,
+      "start": 182.0,
+      "end": 183.0,
+      "text": " Yeah."
+    },
+    {
+      "id": 66,
+      "start": 183.0,
+      "end": 184.0,
+      "text": " So like nearby timestamps."
+    },
+    {
+      "id": 67,
+      "start": 184.0,
+      "end": 193.0,
+      "text": " So and then I'll create a pipeline where like these so first from the script I'll identify"
+    },
+    {
+      "id": 68,
+      "start": 193.0,
+      "end": 199.0,
+      "text": " which call things I need to remove from the audio and then I'll map it on the timeline."
+    },
+    {
+      "id": 69,
+      "start": 199.0,
+      "end": 206.0,
+      "text": " So when these words are exactly being spoken in the timeline then from that particular timestamps"
+    },
+    {
+      "id": 70,
+      "start": 206.0,
+      "end": 207.0,
+      "text": " I'll remove all of that."
+    },
+    {
+      "id": 71,
+      "start": 207.0,
+      "end": 208.0,
+      "text": " Okay."
+    },
+    {
+      "id": 72,
+      "start": 208.0,
+      "end": 214.0,
+      "text": " Like if you see when I like this is something basic I mean not basic it is something like"
+    },
+    {
+      "id": 73,
+      "start": 214.0,
+      "end": 220.0,
+      "text": " it will call like something direct approach."
+    },
+    {
+      "id": 74,
+      "start": 220.0,
+      "end": 225.0,
+      "text": " Like if you go like this it will take more memory more time and more space."
+    },
+    {
+      "id": 75,
+      "start": 225.0,
+      "end": 226.0,
+      "text": " Yeah."
+    },
+    {
+      "id": 76,
+      "start": 226.0,
+      "end": 228.0,
+      "text": " It will take time that's why but it will be so good."
+    },
+    {
+      "id": 77,
+      "start": 228.0,
+      "end": 229.0,
+      "text": " No."
+    },
+    {
+      "id": 78,
+      "start": 229.0,
+      "end": 232.0,
+      "text": " It will be good but the main thing we need to solve is the time efficiency and the memory"
+    },
+    {
+      "id": 79,
+      "start": 232.0,
+      "end": 240.0,
+      "text": " because this model what we call that is a brute force if you see brute force I think"
+    },
+    {
+      "id": 80,
+      "start": 240.0,
+      "end": 245.0,
+      "text": " you know brute force approach it will go it will get the output but it will take maximum."
+    },
+    {
+      "id": 81,
+      "start": 245.0,
+      "end": 246.0,
+      "text": " Yeah."
+    },
+    {
+      "id": 82,
+      "start": 246.0,
+      "end": 247.0,
+      "text": " Time maximum."
+    },
+    {
+      "id": 83,
+      "start": 247.0,
+      "end": 252.0,
+      "text": " It will take everything maximum but output will come but it will be good for 10 minutes"
+    },
+    {
+      "id": 84,
+      "start": 252.0,
+      "end": 258.0,
+      "text": " to 5 minutes cost but if you go long and more complex it will get a struggle that is why."
+    },
+    {
+      "id": 85,
+      "start": 258.0,
+      "end": 263.0,
+      "text": " No I understand your point but what we can do so we need to then parallelize time."
+    },
+    {
+      "id": 86,
+      "start": 263.0,
+      "end": 266.0,
+      "text": " Let's say we have like 5 audios yeah."
+    },
+    {
+      "id": 87,
+      "start": 266.0,
+      "end": 267.0,
+      "text": " So we need to."
+    },
+    {
+      "id": 88,
+      "start": 267.0,
+      "end": 268.0,
+      "text": " I got it."
+    },
+    {
+      "id": 89,
+      "start": 268.0,
+      "end": 269.0,
+      "text": " I got it."
+    },
+    {
+      "id": 90,
+      "start": 269.0,
+      "end": 271.0,
+      "text": " So divide and do parallel way."
+    },
+    {
+      "id": 91,
+      "start": 271.0,
+      "end": 272.0,
+      "text": " Yeah."
+    },
+    {
+      "id": 92,
+      "start": 272.0,
+      "end": 276.0,
+      "text": " Like one like do one time properly then see like how much memory and all are doing then"
+    },
+    {
+      "id": 93,
+      "start": 276.0,
+      "end": 282.0,
+      "text": " we can like maybe there might be some steps sequential or some parallel so we can make"
+    },
+    {
+      "id": 94,
+      "start": 282.0,
+      "end": 288.0,
+      "text": " them parallel and sequential combination of both based on which step is taking more time"
+    },
+    {
+      "id": 95,
+      "start": 288.0,
+      "end": 292.0,
+      "text": " and then how we can like scale it and make it much more efficient."
+    },
+    {
+      "id": 96,
+      "start": 292.0,
+      "end": 293.0,
+      "text": " Okay."
+    },
+    {
+      "id": 97,
+      "start": 293.0,
+      "end": 294.0,
+      "text": " So the quality would be much more better."
+    },
+    {
+      "id": 98,
+      "start": 294.0,
+      "end": 295.0,
+      "text": " The approach which I suggested."
+    },
+    {
+      "id": 99,
+      "start": 295.0,
+      "end": 300.0,
+      "text": " I should have I think spoken it to you on the day one only."
+    },
+    {
+      "id": 100,
+      "start": 300.0,
+      "end": 304.0,
+      "text": " I thought you might be doing it like that only."
+    },
+    {
+      "id": 101,
+      "start": 304.0,
+      "end": 305.0,
+      "text": " Okay."
+    },
+    {
+      "id": 102,
+      "start": 305.0,
+      "end": 308.0,
+      "text": " So yeah try this way."
+    },
+    {
+      "id": 103,
+      "start": 308.0,
+      "end": 309.0,
+      "text": " Okay."
+    },
+    {
+      "id": 104,
+      "start": 309.0,
+      "end": 315.0,
+      "text": " So because we have already done some video analysis on this type of way."
+    },
+    {
+      "id": 105,
+      "start": 315.0,
+      "end": 317.0,
+      "text": " They are mentioning now."
+    },
+    {
+      "id": 106,
+      "start": 317.0,
+      "end": 326.0,
+      "text": " So it works good and it helps identify all type of information from the video and so like"
+    },
+    {
+      "id": 107,
+      "start": 326.0,
+      "end": 328.0,
+      "text": " video is like image plus audio."
+    },
+    {
+      "id": 108,
+      "start": 328.0,
+      "end": 329.0,
+      "text": " Yeah."
+    },
+    {
+      "id": 109,
+      "start": 329.0,
+      "end": 331.0,
+      "text": " Audio so it will definitely work."
+    },
+    {
+      "id": 110,
+      "start": 331.0,
+      "end": 332.0,
+      "text": " What about the RL?"
+    },
+    {
+      "id": 111,
+      "start": 332.0,
+      "end": 338.0,
+      "text": " RL you need the data what I have used for training."
+    },
+    {
+      "id": 112,
+      "start": 338.0,
+      "end": 339.0,
+      "text": " Yeah."
+    },
+    {
+      "id": 113,
+      "start": 339.0,
+      "end": 342.0,
+      "text": " You mentioned that you have like sample data."
+    },
+    {
+      "id": 114,
+      "start": 342.0,
+      "end": 343.0,
+      "text": " I'm having evaluation."
+    },
+    {
+      "id": 115,
+      "start": 343.0,
+      "end": 344.0,
+      "text": " Yeah."
+    },
+    {
+      "id": 116,
+      "start": 344.0,
+      "end": 349.0,
+      "text": " So just share a folder and drive."
+    },
+    {
+      "id": 117,
+      "start": 349.0,
+      "end": 350.0,
+      "text": " Okay."
+    },
+    {
+      "id": 118,
+      "start": 350.0,
+      "end": 351.0,
+      "text": " Yeah."
+    },
+    {
+      "id": 119,
+      "start": 351.0,
+      "end": 352.0,
+      "text": " Okay."
+    },
+    {
+      "id": 120,
+      "start": 352.0,
+      "end": 353.0,
+      "text": " Cool man."
+    },
+    {
+      "id": 121,
+      "start": 353.0,
+      "end": 354.0,
+      "text": " Yeah."
+    },
+    {
+      "id": 122,
+      "start": 354.0,
+      "end": 355.0,
+      "text": " Thank you."
+    },
+    {
+      "id": 123,
+      "start": 355.0,
+      "end": 356.0,
+      "text": " Yeah."
+    },
+    {
+      "id": 124,
+      "start": 356.0,
+      "end": 357.0,
+      "text": " Thank you."
+    }
+  ]
+}

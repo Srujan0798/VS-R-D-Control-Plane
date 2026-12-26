@@ -1,0 +1,52 @@
+{
+  "packet_id": "RR-2026-12-09-029",
+  "created_at": "2026-12-09T11:15:44+05:30",
+  "target_project": "rag_rl",
+  "target_agent_id": "8fa140ad-2a58-4333-9463-e0fe52075de6",
+  "target_workspace_id": "wks_fc22703d75b68f93",
+  "classification": "LEAVE_ONE_COMPANY_OUT_RETRIEVAL_POLICY_EVALUATION",
+  "priority": "HIGH",
+  "summary": "After RR-028's independently accepted internal-only EXP3 demonstration, evaluate whether the frozen v2 policy generalizes across companies using nested leave-one-company-out folds over the existing registered pool outcomes. Compare against A_full and B_bm25_20 static baselines with every fold, paired result and limitation. This is a harder internal evaluation, not untouched external evidence or a production/commercial claim.",
+  "source_evidence": {
+    "rr028_return": "05_returns/rag_rl/RR-2026-12-08-028_return.md",
+    "rr028_return_sha256": "4d97cb1b9bc86204757585f615eec43010ce1b98168b4998a7818f39d44dcb27",
+    "rr028_verdict": "v2 is valid only as a bounded internal method demonstration; v1 rejected; external company-disjoint gate remains open; production 22/260 and sidecar 42/260 unchanged",
+    "frozen_policy": "private/tmp/rr028/exp3_pool_arms_v2.py with gamma=0.10, K=4, seed=2100 and pool-arm aggregate reward bound>0, wrong==0, known_bound>0",
+    "frozen_result_sha256": "37d8a8667aebb5ad7cbf5719ee8106d72c3ed060784f85bbbb4db62c675aa1d3",
+    "swarm_protocol": "01_portfolio/CONTINUOUS_AGENT_SWARM_PROTOCOL.md"
+  },
+  "fanout_required": {
+    "lead": "The RR-028 lead coordinates exactly four bounded roles with separate evidence/intent, method execution, independent review and product/commercial scopes.",
+    "workers": [
+      {"id": "RR-A", "scope": "History/evidence/preregistration: verify RR-028 and frozen v2, define every leave-one-company-out fold, static baselines, metrics, exclusions and stop conditions before viewing nested results. Preserve v1/v2 evidence and the external gate."},
+      {"id": "RR-B", "scope": "Main method execution: implement the nested leave-one-company-out evaluator using the frozen v2 EXP3 formula and existing pool outcomes only. No new companies, corpus writes, model calls or production edits."},
+      {"id": "RR-C", "scope": "Independent reality check: fresh provider/context; independently verify fold exclusion, formula tests, baseline computations, deterministic rerun and every regression. Reject leakage, self-certification and external claims."},
+      {"id": "RR-D", "scope": "Product/commercial execution: map only independently validated generalization to the RR-027 pilot; otherwise record NO ADOPTION and the exact remaining external evidence gate without a new package."}
+    ]
+  },
+  "instructions": [
+    "Read RR-028 and preserve its return and rejected v1 unchanged. Preregister the nested design, baselines A_full and B_bm25_20, all 18 folds, fixed seed/gamma/reward and stop conditions before viewing nested results.",
+    "For each of the 18 stored rooms, train a fresh EXP3 policy on the other 17 rooms using the frozen v2 formula and evaluate it on the held-out room's existing recorded arm outcomes. No held-out room may influence weights, probabilities, seed choice, reward rules, thresholds or arm selection for that fold.",
+    "Report per-fold learned-policy expected success and the static A_full/B_bm25_20 outcomes, paired win/loss/tie counts and all regressions. Small-n descriptive results only; no significance or commercial generalization claim.",
+    "Use only existing registered pool data. No new companies, new source acquisition, downloads, model training, new corpus, production edits or delivery variants. Keep production 22/260 and 42/260 unadopted sidecar.",
+    "Independent C must reproduce all 18 folds and formula/fold-exclusion tests on a separate provider/context, identify any leakage or off-by-one issue and confirm whether the result is internal-only. If the policy does not generalize, record NO ADOPTION rather than tuning after results.",
+    "D must provide the next commercial step from sealed RR-027 and the exact owner gate for genuinely new companies with keys frozen before tuning. Write one integrated return plus byte-identical CP copy RR-2026-12-09-029_return.md with next method and commercial steps. No external messages, git push or rm."
+  ],
+  "acceptance_criteria": [
+    "All 18 leave-one-company-out folds are preregistered and actually executed with frozen v2 EXP3 mechanics",
+    "No held-out room influences its fold's policy, and independent review reproduces the exclusion/formula/determinism checks",
+    "Static A_full and B_bm25_20 comparisons, paired outcomes and every regression are disclosed without small-n overclaiming",
+    "No production adoption or commercial claim; external untouched-company gate remains explicitly open",
+    "Four roles, independent review and cmp-clean return copies; next method and commercial steps are explicit"
+  ],
+  "excluded_scope": [
+    "No new companies, downloads or new source acquisition",
+    "No model training, production edits or delivery variants",
+    "No company-disjoint/external-validation/RL improvement/commercial claim",
+    "No external messages, git push or rm"
+  ],
+  "external_release_requires_owner": true,
+  "delivery_status": "pending",
+  "acknowledged": false,
+  "confidence": "high"
+}

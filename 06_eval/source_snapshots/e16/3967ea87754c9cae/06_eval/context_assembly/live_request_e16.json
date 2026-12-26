@@ -1,0 +1,2642 @@
+{
+  "artifact_schema": "context-assembly-2",
+  "artifact_type": "context-bundle",
+  "authority": "raw_source",
+  "blocked_sources": [
+    {
+      "archive_used": false,
+      "byte_size": null,
+      "index": {
+        "candidates": [],
+        "index_path": "00_SOURCE_VAULT/00_INDEX.md",
+        "status": "NO_MAPPING"
+      },
+      "ordered_path_present": false,
+      "path": "00_governance/OWNER_CONCERNS_AS_RULES_2026-12-13.md",
+      "reason": "ordered path absent and the source-vault index names no usable relocation; archive copies are not read",
+      "resolution": null,
+      "resolved_path": null,
+      "sha256": null,
+      "status": "BLOCKED"
+    }
+  ],
+  "check_summary": {
+    "blocked": 1,
+    "fail": 2,
+    "not_run": 1,
+    "pass": 2,
+    "safe_for_acceptance": false,
+    "total": 7,
+    "unresolved": 1
+  },
+  "checks": [
+    {
+      "check_id": "source-path-integrity",
+      "evidence": [
+        {
+          "path": "00_governance/OWNER_CONCERNS_AS_RULES_2026-12-13.md",
+          "reason": "ordered path absent and the source-vault index names no usable relocation; archive copies are not read",
+          "sha256": null,
+          "status": "BLOCKED"
+        }
+      ],
+      "items_checked": 8,
+      "purpose": "every ordered source resolves at its ordered path or through an authoritative relocation",
+      "reason": "1 ordered source(s) could not be resolved",
+      "result_count": null,
+      "safe_for_acceptance": false,
+      "state": "BLOCKED"
+    },
+    {
+      "check_id": "anchored-evidence-currency",
+      "evidence": [
+        {
+          "anchor_candidate_count": 1,
+          "anchor_status": "LOCATED",
+          "statement_id": "pointer-entry-count",
+          "status": "UNRESOLVED"
+        },
+        {
+          "anchor_candidate_count": 24,
+          "anchor_status": "AMBIGUOUS",
+          "statement_id": "no-agent-send",
+          "status": "AMBIGUOUS"
+        }
+      ],
+      "items_checked": 6,
+      "purpose": "anchored evidence is current enough to be used as a check input",
+      "reason": "anchored evidence is stale, unresolved or ambiguous, so a downstream verdict is not established",
+      "result_count": null,
+      "safe_for_acceptance": false,
+      "state": "UNRESOLVED"
+    },
+    {
+      "check_id": "stakeholder-omission",
+      "evidence": [
+        {
+          "anchor_candidate_count": 24,
+          "anchor_resolution_method": "unresolved_ambiguous",
+          "anchor_status": "AMBIGUOUS",
+          "requirement_count": 2
+        }
+      ],
+      "items_checked": null,
+      "purpose": "no stakeholder requirement is omitted from the dispatch text",
+      "reason": "dispatch evidence is unavailable: unresolved_ambiguous; 24 candidate line(s) recorded",
+      "result_count": null,
+      "safe_for_acceptance": false,
+      "state": "NOT_RUN"
+    },
+    {
+      "check_id": "instruction-reduction",
+      "evidence": [
+        {
+          "lost_phrases": [],
+          "owner_record_ids": [],
+          "reduced": false
+        }
+      ],
+      "items_checked": 1,
+      "purpose": "the candidate text does not reduce the owner instruction",
+      "reason": null,
+      "result_count": 0,
+      "safe_for_acceptance": true,
+      "state": "PASS"
+    },
+    {
+      "check_id": "contradiction-detection",
+      "evidence": [
+        {
+          "left": "raw-header-counts",
+          "right": "pointer-entry-count",
+          "status": "CONTRADICTED"
+        },
+        {
+          "left": "pointer-pause-19",
+          "right": "gate-pause-set",
+          "status": "CONTRADICTED"
+        },
+        {
+          "left": "hack7-gate-open",
+          "right": "portfolio-hack7-claim",
+          "status": "CONTRADICTED"
+        }
+      ],
+      "items_checked": 3,
+      "purpose": "every declared contradiction pair is evaluated and shown",
+      "reason": "declared pairs disagree",
+      "result_count": 3,
+      "safe_for_acceptance": false,
+      "state": "FAIL"
+    },
+    {
+      "check_id": "evidence-claim-measurement",
+      "evidence": [
+        {
+          "claim_id": "snap-01_portfolio-L2_ACTIVE_ORDER.md",
+          "measurement": "STALE",
+          "path": "01_portfolio/L2_ACTIVE_ORDER.md"
+        },
+        {
+          "claim_id": "snap-01_portfolio-portfolio_state.yaml",
+          "measurement": "MATCH",
+          "path": "01_portfolio/portfolio_state.yaml"
+        },
+        {
+          "claim_id": "snap-01_portfolio-project_registry.yaml",
+          "measurement": "STALE",
+          "path": "01_portfolio/project_registry.yaml"
+        },
+        {
+          "claim_id": "snap-raw.md",
+          "measurement": "STALE",
+          "path": "raw.md"
+        },
+        {
+          "claim_id": "snap-09_hack7_adaptation-SOUTH_HACK7_ACCEPTANCE_GATE.md",
+          "measurement": "MATCH",
+          "path": "09_hack7_adaptation/SOUTH_HACK7_ACCEPTANCE_GATE.md"
+        },
+        {
+          "claim_id": "snap-06_reports-2026-12-18_MORNING_STATUS.md",
+          "measurement": "MATCH",
+          "path": "06_reports/2026-12-18_MORNING_STATUS.md"
+        },
+        {
+          "claim_id": "snap-05_returns-zee-L1_THEME_B_RAMP_HOLD_2026-12-17.md",
+          "measurement": "ABSENT",
+          "path": "05_returns/zee/L1_THEME_B_RAMP_HOLD_2026-12-17.md"
+        },
+        {
+          "claim_id": "snap-06_reports-2026-12-17_NIGHT_SEND_PACK.md",
+          "measurement": "MATCH",
+          "path": "06_reports/2026-12-17_NIGHT_SEND_PACK.md"
+        }
+      ],
+      "items_checked": 8,
+      "purpose": "every stored evidence claim still matches the live file",
+      "reason": "at least one stored claim no longer matches the live file",
+      "result_count": 4,
+      "safe_for_acceptance": false,
+      "state": "FAIL"
+    },
+    {
+      "check_id": "current-truth-promotion",
+      "evidence": [],
+      "items_checked": 26,
+      "purpose": "no blocked, ambiguous, unresolved or textless statement is promoted into current truth",
+      "reason": null,
+      "result_count": 0,
+      "safe_for_acceptance": true,
+      "state": "PASS"
+    }
+  ],
+  "checks_are_not_acceptance": true,
+  "cited_owner_records": [],
+  "concerns": [],
+  "constraints": [
+    {
+      "citation_only": false,
+      "concern_facet": null,
+      "fixture": "LIVE",
+      "kind": "SOURCE_EVIDENCE",
+      "measurement_is_not_acceptance": true,
+      "not_current_truth": true,
+      "project": "control_plane",
+      "provenance": {
+        "anchor_candidate_count": 1,
+        "anchor_candidate_lines": [
+          1132
+        ],
+        "anchor_first_line": 1132,
+        "anchor_last_line": 1132,
+        "anchor_pattern": "only RAG-RL and Vault Vision stay paused",
+        "anchor_policy": "unique",
+        "anchor_policy_index": null,
+        "anchor_policy_line": null,
+        "anchor_policy_reason": null,
+        "anchor_protected_ranges": [
+          [
+            720,
+            738
+          ]
+        ],
+        "anchor_resolution_method": "unique_match",
+        "anchor_status": "LOCATED",
+        "byte_size": 198486,
+        "line_end": 1132,
+        "line_start": 1132,
+        "matched_text_bytes": 290,
+        "matched_text_sha256": "cf4bf98dd199bd0e6c79db81e827e476ea43dc8db5ab6dbd2c6a7612b67e5117",
+        "missing": false,
+        "path": "01_portfolio/L2_ACTIVE_ORDER.md",
+        "section": "pause scope",
+        "sha256": "6fc02326393c848af425134e90d273f21093f38d150970f9689fcf2a21723d86",
+        "sha256_status": "present"
+      },
+      "role": "constraint",
+      "statement_id": "pointer-pause-19",
+      "status": "CONTRADICTED",
+      "text": "The 14:23 OWNER DELTA governs. Seven active workstreams are executing; only RAG-RL and Vault Vision stay paused. Live roster at 16:20 was **18 running / 23 idle / 12 error** across 53 non-archived records. The 35+ concurrent-worker target is not met and no whole active project is complete.",
+      "wording_preserved": true
+    },
+    {
+      "citation_only": false,
+      "concern_facet": null,
+      "fixture": "LIVE",
+      "kind": "SOURCE_EVIDENCE",
+      "measurement_is_not_acceptance": true,
+      "not_current_truth": false,
+      "project": "control_plane",
+      "provenance": {
+        "anchor_candidate_count": 1,
+        "anchor_candidate_lines": [
+          481
+        ],
+        "anchor_first_line": 481,
+        "anchor_last_line": 481,
+        "anchor_pattern": "^## How L2 works",
+        "anchor_policy": "unique",
+        "anchor_policy_index": null,
+        "anchor_policy_line": null,
+        "anchor_policy_reason": null,
+        "anchor_protected_ranges": [
+          [
+            720,
+            738
+          ]
+        ],
+        "anchor_resolution_method": "unique_match",
+        "anchor_status": "LOCATED",
+        "byte_size": 198486,
+        "line_end": 483,
+        "line_start": 481,
+        "matched_text_bytes": 287,
+        "matched_text_sha256": "bdcfb58fba2ce0bee2f71028cf4781efa84509ea9895f6d4d5f3ad3b7f62ff16",
+        "missing": false,
+        "path": "01_portfolio/L2_ACTIVE_ORDER.md",
+        "section": "How L2 works",
+        "sha256": "6fc02326393c848af425134e90d273f21093f38d150970f9689fcf2a21723d86",
+        "sha256_status": "present"
+      },
+      "role": "constraint",
+      "statement_id": "pointer-how-l2",
+      "status": "CURRENT",
+      "text": "## How L2 works\n\nL2 dispatches to the project L1, that L1's L0, and the workers. L2 does not write project code, run the extractor, or rerun a failed method. A Paseo finish notice is not acceptance. Acceptance is the file on disk, its hash, and a check that the file says the true thing.",
+      "wording_preserved": true
+    },
+    {
+      "citation_only": false,
+      "concern_facet": null,
+      "fixture": "LIVE",
+      "kind": "SOURCE_EVIDENCE",
+      "measurement_is_not_acceptance": true,
+      "not_current_truth": false,
+      "project": "control_plane",
+      "provenance": {
+        "anchor_candidate_count": 1,
+        "anchor_candidate_lines": [
+          1130
+        ],
+        "anchor_first_line": 1130,
+        "anchor_last_line": 1130,
+        "anchor_pattern": "^## Current execution and evidence integrity, 18 Dec 2026 16:20 IST",
+        "anchor_policy": "unique",
+        "anchor_policy_index": null,
+        "anchor_policy_line": null,
+        "anchor_policy_reason": null,
+        "anchor_protected_ranges": [
+          [
+            720,
+            738
+          ]
+        ],
+        "anchor_resolution_method": "unique_match",
+        "anchor_status": "LOCATED",
+        "byte_size": 198486,
+        "line_end": 1130,
+        "line_start": 1130,
+        "matched_text_bytes": 66,
+        "matched_text_sha256": "9f8721c2ce10d9a0a94e7f4532ec635530698298f9c96b440c675a88f15d1a56",
+        "missing": false,
+        "path": "01_portfolio/L2_ACTIVE_ORDER.md",
+        "section": "16:20 execution",
+        "sha256": "6fc02326393c848af425134e90d273f21093f38d150970f9689fcf2a21723d86",
+        "sha256_status": "present"
+      },
+      "role": "constraint",
+      "statement_id": "pointer-pause-1620",
+      "status": "CURRENT",
+      "text": "## Current execution and evidence integrity, 18 Dec 2026 16:20 IST",
+      "wording_preserved": true
+    },
+    {
+      "citation_only": true,
+      "concern_facet": null,
+      "fixture": "LIVE",
+      "kind": "SOURCE_EVIDENCE",
+      "measurement_is_not_acceptance": true,
+      "not_current_truth": true,
+      "project": "control_plane",
+      "provenance": {
+        "anchor_candidate_count": 24,
+        "anchor_candidate_lines": [
+          508,
+          582,
+          644,
+          676,
+          740,
+          770,
+          792,
+          811,
+          824,
+          837,
+          842,
+          851,
+          856,
+          872,
+          878,
+          886,
+          892,
+          900,
+          906,
+          930,
+          937,
+          969,
+          976,
+          1152
+        ],
+        "anchor_first_line": 508,
+        "anchor_last_line": 1152,
+        "anchor_pattern": "No agent sends",
+        "anchor_policy": "unique",
+        "anchor_policy_index": null,
+        "anchor_policy_line": null,
+        "anchor_policy_reason": null,
+        "anchor_protected_ranges": [
+          [
+            720,
+            738
+          ]
+        ],
+        "anchor_resolution_method": "unresolved_ambiguous",
+        "anchor_status": "AMBIGUOUS",
+        "byte_size": 198486,
+        "line_end": null,
+        "line_start": null,
+        "matched_text_bytes": null,
+        "matched_text_sha256": null,
+        "missing": false,
+        "path": "01_portfolio/L2_ACTIVE_ORDER.md",
+        "section": "no agent send",
+        "sha256": "6fc02326393c848af425134e90d273f21093f38d150970f9689fcf2a21723d86",
+        "sha256_status": "present"
+      },
+      "role": "constraint",
+      "statement_id": "no-agent-send",
+      "status": "AMBIGUOUS",
+      "text": null,
+      "wording_preserved": false
+    },
+    {
+      "citation_only": false,
+      "concern_facet": null,
+      "fixture": "LIVE",
+      "kind": "SOURCE_EVIDENCE",
+      "measurement_is_not_acceptance": true,
+      "not_current_truth": true,
+      "project": "control_plane",
+      "provenance": {
+        "byte_size": 6768,
+        "line_end": 19,
+        "line_start": 19,
+        "missing": false,
+        "path": "scripts/execution_gate.py",
+        "section": "PAUSED_OR_HELD_LANES",
+        "sha256": "6c41e3b41aec518961fb5257ac36df7e26adda1a85bf1c66e094aed20849b181",
+        "sha256_status": "present"
+      },
+      "role": "constraint",
+      "statement_id": "gate-pause-set",
+      "status": "CONTRADICTED",
+      "text": "PAUSED_OR_HELD_LANES = {\"rag_rl\", \"vault_vision\", \"p05_second_brain\"}",
+      "wording_preserved": true
+    }
+  ],
+  "contradictions": [
+    {
+      "left": "raw-header-counts",
+      "note": "both records stay visible; neither is chosen",
+      "right": "pointer-entry-count",
+      "status": "CONTRADICTED"
+    },
+    {
+      "left": "pointer-pause-19",
+      "note": "both records stay visible; neither is chosen",
+      "right": "gate-pause-set",
+      "status": "CONTRADICTED"
+    },
+    {
+      "left": "hack7-gate-open",
+      "note": "both records stay visible; neither is chosen",
+      "right": "portfolio-hack7-claim",
+      "status": "CONTRADICTED"
+    }
+  ],
+  "contradictions_unevaluated": [],
+  "current_truth": [
+    {
+      "citation_only": false,
+      "concern_facet": "practical",
+      "fixture": "LIVE",
+      "kind": "SYNTHESIS",
+      "measurement_is_not_acceptance": true,
+      "not_current_truth": false,
+      "project": "control_plane",
+      "provenance": {
+        "byte_size": 6576,
+        "line_end": 21,
+        "line_start": 21,
+        "missing": false,
+        "path": "01_portfolio/OWNER_INSTRUCTION_REGISTER.md",
+        "section": "3. Memory",
+        "sha256": "038b215b168cfe319237b63a9ceeba660019fa25500e13d81a23831088fab32e",
+        "sha256_status": "present"
+      },
+      "role": "instruction",
+      "statement_id": "register-raw-verbatim",
+      "status": "CURRENT",
+      "text": "- **raw.md is verbatim and append-only.** Every owner message preserved exactly, no dedup, agent text never presented as his. raw_refined.md is the index; standing orders are the codified rules. (raw.md header; SO 154)",
+      "wording_preserved": true
+    },
+    {
+      "citation_only": false,
+      "concern_facet": null,
+      "fixture": "LIVE",
+      "kind": "SOURCE_EVIDENCE",
+      "measurement_is_not_acceptance": true,
+      "not_current_truth": false,
+      "project": "control_plane",
+      "provenance": {
+        "anchor_candidate_count": 1,
+        "anchor_candidate_lines": [
+          481
+        ],
+        "anchor_first_line": 481,
+        "anchor_last_line": 481,
+        "anchor_pattern": "^## How L2 works",
+        "anchor_policy": "unique",
+        "anchor_policy_index": null,
+        "anchor_policy_line": null,
+        "anchor_policy_reason": null,
+        "anchor_protected_ranges": [
+          [
+            720,
+            738
+          ]
+        ],
+        "anchor_resolution_method": "unique_match",
+        "anchor_status": "LOCATED",
+        "byte_size": 198486,
+        "line_end": 483,
+        "line_start": 481,
+        "matched_text_bytes": 287,
+        "matched_text_sha256": "bdcfb58fba2ce0bee2f71028cf4781efa84509ea9895f6d4d5f3ad3b7f62ff16",
+        "missing": false,
+        "path": "01_portfolio/L2_ACTIVE_ORDER.md",
+        "section": "How L2 works",
+        "sha256": "6fc02326393c848af425134e90d273f21093f38d150970f9689fcf2a21723d86",
+        "sha256_status": "present"
+      },
+      "role": "constraint",
+      "statement_id": "pointer-how-l2",
+      "status": "CURRENT",
+      "text": "## How L2 works\n\nL2 dispatches to the project L1, that L1's L0, and the workers. L2 does not write project code, run the extractor, or rerun a failed method. A Paseo finish notice is not acceptance. Acceptance is the file on disk, its hash, and a check that the file says the true thing.",
+      "wording_preserved": true
+    },
+    {
+      "citation_only": false,
+      "concern_facet": null,
+      "fixture": "LIVE",
+      "kind": "SOURCE_EVIDENCE",
+      "measurement_is_not_acceptance": true,
+      "not_current_truth": false,
+      "project": "control_plane",
+      "provenance": {
+        "anchor_candidate_count": 1,
+        "anchor_candidate_lines": [
+          1130
+        ],
+        "anchor_first_line": 1130,
+        "anchor_last_line": 1130,
+        "anchor_pattern": "^## Current execution and evidence integrity, 18 Dec 2026 16:20 IST",
+        "anchor_policy": "unique",
+        "anchor_policy_index": null,
+        "anchor_policy_line": null,
+        "anchor_policy_reason": null,
+        "anchor_protected_ranges": [
+          [
+            720,
+            738
+          ]
+        ],
+        "anchor_resolution_method": "unique_match",
+        "anchor_status": "LOCATED",
+        "byte_size": 198486,
+        "line_end": 1130,
+        "line_start": 1130,
+        "matched_text_bytes": 66,
+        "matched_text_sha256": "9f8721c2ce10d9a0a94e7f4532ec635530698298f9c96b440c675a88f15d1a56",
+        "missing": false,
+        "path": "01_portfolio/L2_ACTIVE_ORDER.md",
+        "section": "16:20 execution",
+        "sha256": "6fc02326393c848af425134e90d273f21093f38d150970f9689fcf2a21723d86",
+        "sha256_status": "present"
+      },
+      "role": "constraint",
+      "statement_id": "pointer-pause-1620",
+      "status": "CURRENT",
+      "text": "## Current execution and evidence integrity, 18 Dec 2026 16:20 IST",
+      "wording_preserved": true
+    },
+    {
+      "citation_only": false,
+      "concern_facet": null,
+      "fixture": "LIVE",
+      "kind": "STAKEHOLDER_STATED",
+      "measurement_is_not_acceptance": true,
+      "not_current_truth": false,
+      "project": "control_plane",
+      "provenance": {
+        "anchor_candidate_count": 1,
+        "anchor_candidate_lines": [
+          1150
+        ],
+        "anchor_first_line": 1150,
+        "anchor_last_line": 1150,
+        "anchor_pattern": "let me know any blockers",
+        "anchor_policy": "unique",
+        "anchor_policy_index": null,
+        "anchor_policy_line": null,
+        "anchor_policy_reason": null,
+        "anchor_protected_ranges": [
+          [
+            720,
+            738
+          ]
+        ],
+        "anchor_resolution_method": "unique_match",
+        "anchor_status": "LOCATED",
+        "byte_size": 198486,
+        "line_end": 1150,
+        "line_start": 1150,
+        "matched_text_bytes": 651,
+        "matched_text_sha256": "839add32df5008509c1b4b3afeaa0dcfed92c6b7fd993f171c498f257dcc6fa2",
+        "missing": false,
+        "path": "01_portfolio/L2_ACTIVE_ORDER.md",
+        "section": "Vinay request as recorded in the order",
+        "sha256": "6fc02326393c848af425134e90d273f21093f38d150970f9689fcf2a21723d86",
+        "sha256_status": "present"
+      },
+      "role": "commitment",
+      "statement_id": "vinay-2205",
+      "status": "CURRENT",
+      "text": "New WhatsApp export preserved at `02_memory/sources/whatsapp/2026-12-18/vinay_reupload_2209/`, ZIP SHA-256 `73016840b0f3e756efa30ecf6cb3bde47c52a6dc71408138a6c0e1ca80bd3cd8`, chat SHA-256 `a533e40df619d384f6cb0727bc492b8640a2e7dba9772cbac5be1fc55cf964ec`. Lines 1578–1582 are a new pending request: **“Please share it without date and the text in digital form”** and **“let me know any blockers are there.”** Owner replied Ok/I will. The five prescription attachments are byte-identical to the authoritative originals, so no new sample source was introduced. The Downloads ZIP was moved to non-destructive quarantine after byte verification.",
+      "wording_preserved": true
+    },
+    {
+      "citation_only": false,
+      "concern_facet": null,
+      "fixture": "LIVE_CLAIM_LOG",
+      "kind": "SOURCE_EVIDENCE",
+      "measurement": "FRESH",
+      "measurement_is_not_acceptance": true,
+      "not_current_truth": false,
+      "project": null,
+      "provenance": {
+        "byte_size": 198486,
+        "line_end": null,
+        "line_start": null,
+        "missing": false,
+        "path": "01_portfolio/L2_ACTIVE_ORDER.md",
+        "section": "fresh_measure",
+        "sha256": "6fc02326393c848af425134e90d273f21093f38d150970f9689fcf2a21723d86",
+        "sha256_status": "present",
+        "supersedes_claim": "snap-01_portfolio-L2_ACTIVE_ORDER.md"
+      },
+      "role": "fact",
+      "statement_id": "snap-01_portfolio-L2_ACTIVE_ORDER.md-fresh-measure",
+      "status": "CURRENT",
+      "text": "fresh file measurement; the stored claim stays STALE",
+      "wording_preserved": true
+    },
+    {
+      "citation_only": false,
+      "concern_facet": null,
+      "fixture": "LIVE_CLAIM_LOG",
+      "kind": "SOURCE_EVIDENCE",
+      "measurement": "MATCH",
+      "measurement_is_not_acceptance": true,
+      "not_current_truth": false,
+      "project": null,
+      "provenance": {
+        "byte_size": 13734,
+        "line_end": null,
+        "line_start": null,
+        "live_byte_size": 13734,
+        "live_sha256": "fec172b4e991dfe20c2f77703d6deceb360b1fae24f3371cf497222ed6183b7d",
+        "missing": false,
+        "path": "01_portfolio/portfolio_state.yaml",
+        "section": "evidence_claim",
+        "sha256": "fec172b4e991dfe20c2f77703d6deceb360b1fae24f3371cf497222ed6183b7d",
+        "sha256_status": "present"
+      },
+      "role": "fact",
+      "statement_id": "snap-01_portfolio-portfolio_state.yaml",
+      "status": "CURRENT",
+      "text": "measured bytes of 01_portfolio/portfolio_state.yaml",
+      "wording_preserved": true
+    },
+    {
+      "citation_only": false,
+      "concern_facet": null,
+      "fixture": "LIVE_CLAIM_LOG",
+      "kind": "SOURCE_EVIDENCE",
+      "measurement": "FRESH",
+      "measurement_is_not_acceptance": true,
+      "not_current_truth": false,
+      "project": null,
+      "provenance": {
+        "byte_size": 16637,
+        "line_end": null,
+        "line_start": null,
+        "missing": false,
+        "path": "01_portfolio/project_registry.yaml",
+        "section": "fresh_measure",
+        "sha256": "bfccab3618a38cb6cb3b07c80b603a571aec746ada27cb36567da843d0387936",
+        "sha256_status": "present",
+        "supersedes_claim": "snap-01_portfolio-project_registry.yaml"
+      },
+      "role": "fact",
+      "statement_id": "snap-01_portfolio-project_registry.yaml-fresh-measure",
+      "status": "CURRENT",
+      "text": "fresh file measurement; the stored claim stays STALE",
+      "wording_preserved": true
+    },
+    {
+      "citation_only": false,
+      "concern_facet": null,
+      "fixture": "LIVE_CLAIM_LOG",
+      "kind": "SOURCE_EVIDENCE",
+      "measurement": "FRESH",
+      "measurement_is_not_acceptance": true,
+      "not_current_truth": false,
+      "project": null,
+      "provenance": {
+        "byte_size": 7602163,
+        "line_end": null,
+        "line_start": null,
+        "missing": false,
+        "path": "raw.md",
+        "section": "fresh_measure",
+        "sha256": "6936f339f06dda26814b4a16d5b9ef8eee0eb587eeed07c055df65d708d70def",
+        "sha256_status": "present",
+        "supersedes_claim": "snap-raw.md"
+      },
+      "role": "fact",
+      "statement_id": "snap-raw.md-fresh-measure",
+      "status": "CURRENT",
+      "text": "fresh file measurement; the stored claim stays STALE",
+      "wording_preserved": true
+    },
+    {
+      "citation_only": false,
+      "concern_facet": null,
+      "fixture": "LIVE_CLAIM_LOG",
+      "kind": "SOURCE_EVIDENCE",
+      "measurement": "MATCH",
+      "measurement_is_not_acceptance": true,
+      "not_current_truth": false,
+      "project": null,
+      "provenance": {
+        "byte_size": 1404,
+        "line_end": null,
+        "line_start": null,
+        "live_byte_size": 1404,
+        "live_sha256": "a24b1eefac8a688487311ce484580edd2f8841ccfdf6d25683d0e69a2b67f7fd",
+        "missing": false,
+        "path": "09_hack7_adaptation/SOUTH_HACK7_ACCEPTANCE_GATE.md",
+        "section": "evidence_claim",
+        "sha256": "a24b1eefac8a688487311ce484580edd2f8841ccfdf6d25683d0e69a2b67f7fd",
+        "sha256_status": "present"
+      },
+      "role": "fact",
+      "statement_id": "snap-09_hack7_adaptation-SOUTH_HACK7_ACCEPTANCE_GATE.md",
+      "status": "CURRENT",
+      "text": "measured bytes of 09_hack7_adaptation/SOUTH_HACK7_ACCEPTANCE_GATE.md",
+      "wording_preserved": true
+    },
+    {
+      "citation_only": false,
+      "concern_facet": null,
+      "fixture": "LIVE_CLAIM_LOG",
+      "kind": "SOURCE_EVIDENCE",
+      "measurement": "MATCH",
+      "measurement_is_not_acceptance": true,
+      "not_current_truth": false,
+      "project": null,
+      "provenance": {
+        "byte_size": 1742,
+        "line_end": null,
+        "line_start": null,
+        "live_byte_size": 1742,
+        "live_sha256": "fc23fc2019e99b97231a5b11a403c93a5cd123bbf09051b67e4913aca87f48bc",
+        "missing": false,
+        "path": "06_reports/2026-12-18_MORNING_STATUS.md",
+        "section": "evidence_claim",
+        "sha256": "fc23fc2019e99b97231a5b11a403c93a5cd123bbf09051b67e4913aca87f48bc",
+        "sha256_status": "present"
+      },
+      "role": "fact",
+      "statement_id": "snap-06_reports-2026-12-18_MORNING_STATUS.md",
+      "status": "CURRENT",
+      "text": "measured bytes of 06_reports/2026-12-18_MORNING_STATUS.md",
+      "wording_preserved": true
+    },
+    {
+      "citation_only": false,
+      "concern_facet": null,
+      "fixture": "LIVE_CLAIM_LOG",
+      "kind": "SOURCE_EVIDENCE",
+      "measurement": "MATCH",
+      "measurement_is_not_acceptance": true,
+      "not_current_truth": false,
+      "project": null,
+      "provenance": {
+        "byte_size": 1802,
+        "line_end": null,
+        "line_start": null,
+        "live_byte_size": 1802,
+        "live_sha256": "44d5767ae694fec855e27664f8960dce04dd07607fe3503863e881bee7335b1b",
+        "missing": false,
+        "path": "06_reports/2026-12-17_NIGHT_SEND_PACK.md",
+        "section": "evidence_claim",
+        "sha256": "44d5767ae694fec855e27664f8960dce04dd07607fe3503863e881bee7335b1b",
+        "sha256_status": "present"
+      },
+      "role": "fact",
+      "statement_id": "snap-06_reports-2026-12-17_NIGHT_SEND_PACK.md",
+      "status": "CURRENT",
+      "text": "measured bytes of 06_reports/2026-12-17_NIGHT_SEND_PACK.md",
+      "wording_preserved": true
+    }
+  ],
+  "excluded_by_boundary": [],
+  "excluded_from_current_truth": [
+    {
+      "reason": "the cited source is absent and no text was invented",
+      "statement_id": "owner-concerns-source-blocked",
+      "status": "MISSING"
+    },
+    {
+      "reason": "the stored measurement no longer matches the live file",
+      "statement_id": "raw-header-counts",
+      "status": "STALE"
+    },
+    {
+      "reason": "existence, hashes and line ranges are evidence, not an asserted sentence",
+      "statement_id": "raw-file-citation",
+      "status": "CITED"
+    },
+    {
+      "reason": "the evidence could not be resolved to a single source",
+      "statement_id": "pointer-entry-count",
+      "status": "UNRESOLVED"
+    },
+    {
+      "reason": "a named counter-record disagrees; both stay visible",
+      "statement_id": "pointer-pause-19",
+      "status": "CONTRADICTED"
+    },
+    {
+      "reason": "the anchor matched more than one line and no policy was declared",
+      "statement_id": "no-agent-send",
+      "status": "AMBIGUOUS"
+    },
+    {
+      "reason": "the content is withheld by policy",
+      "statement_id": "pointer-medical-tail-withheld",
+      "status": "PRESENT_WITHHELD"
+    },
+    {
+      "reason": "a named counter-record disagrees; both stay visible",
+      "statement_id": "gate-pause-set",
+      "status": "CONTRADICTED"
+    },
+    {
+      "reason": "a named counter-record disagrees; both stay visible",
+      "statement_id": "hack7-gate-open",
+      "status": "CONTRADICTED"
+    },
+    {
+      "reason": "the stored measurement no longer matches the live file",
+      "statement_id": "portfolio-hack7-claim",
+      "status": "STALE"
+    },
+    {
+      "reason": "the cited source is absent and no text was invented",
+      "statement_id": "missing-18dec-night-pack",
+      "status": "MISSING"
+    },
+    {
+      "reason": "the stored measurement no longer matches the live file",
+      "statement_id": "snap-01_portfolio-L2_ACTIVE_ORDER.md",
+      "status": "STALE"
+    },
+    {
+      "reason": "the stored measurement no longer matches the live file",
+      "statement_id": "snap-01_portfolio-project_registry.yaml",
+      "status": "STALE"
+    },
+    {
+      "reason": "the stored measurement no longer matches the live file",
+      "statement_id": "snap-raw.md",
+      "status": "STALE"
+    },
+    {
+      "reason": "the claimed evidence file does not exist",
+      "statement_id": "snap-05_returns-zee-L1_THEME_B_RAMP_HOLD_2026-12-17.md",
+      "status": "ABSENT"
+    }
+  ],
+  "facts_and_events": [
+    {
+      "citation_only": false,
+      "concern_facet": null,
+      "fixture": "LIVE",
+      "kind": "SOURCE_EVIDENCE",
+      "measurement_is_not_acceptance": true,
+      "not_current_truth": true,
+      "project": "control_plane",
+      "provenance": {
+        "byte_size": 7602163,
+        "line_end": 8,
+        "line_start": 5,
+        "missing": false,
+        "path": "raw.md",
+        "section": "raw.md preamble counts",
+        "sha256": "6936f339f06dda26814b4a16d5b9ef8eee0eb587eeed07c055df65d708d70def",
+        "sha256_status": "present"
+      },
+      "role": "fact",
+      "statement_id": "raw-header-counts",
+      "status": "STALE",
+      "text": "- **Part I — Srujan typed inputs:** 568 entries (`O-0001`–`O-0568`).\n- **Part II — agent/harness inputs:** 1098 entries (`A-0001`–`A-1098`). Rendered in italics and block quotes so they can never be read as his words.\n- **Part III — summary/compaction metadata:** 18 entries (`S-0001`–`S-0018`). Imported summary bodies are not owner input; only original character counts are stated.\n- **Part IV — Dec 9–17 UI-typed owner inputs (appended 2026-12-17, v3):** 464 entries (`O-0569`–`O-1032`). **Cumulative total in this file: 2,148 entries** (`1,032` owner-typed `O-0001`–`O-1032` + `1,098` agent/harness `A-0001`–`A-1098` + `18` summary `S-0001`–`S-0018`). All 1,684 Dec 10 entries remain 100% intact above line 62,395 and in `02_memory/sources/owner_directives/2026-12-15/raw_source_archive_2026-12-10.md`.",
+      "wording_preserved": true
+    },
+    {
+      "citation_only": true,
+      "concern_facet": null,
+      "fixture": "LIVE",
+      "kind": "SOURCE_EVIDENCE",
+      "measurement_is_not_acceptance": true,
+      "not_current_truth": true,
+      "project": "control_plane",
+      "provenance": {
+        "byte_size": 7602163,
+        "line_end": null,
+        "line_start": null,
+        "missing": false,
+        "path": "raw.md",
+        "section": "whole file, body not copied",
+        "sha256": "6936f339f06dda26814b4a16d5b9ef8eee0eb587eeed07c055df65d708d70def",
+        "sha256_status": "present"
+      },
+      "role": "fact",
+      "statement_id": "raw-file-citation",
+      "status": "CITED",
+      "text": null,
+      "wording_preserved": false
+    },
+    {
+      "citation_only": false,
+      "concern_facet": null,
+      "fixture": "LIVE",
+      "kind": "SOURCE_EVIDENCE",
+      "measurement_is_not_acceptance": true,
+      "not_current_truth": true,
+      "project": "control_plane",
+      "provenance": {
+        "anchor_candidate_count": 1,
+        "anchor_candidate_lines": [
+          1146
+        ],
+        "anchor_first_line": 1146,
+        "anchor_last_line": 1146,
+        "anchor_malformed_candidate_lines": [],
+        "anchor_pattern": "raw_census.POINTER_RE",
+        "anchor_policy": "strict_regex_single_match",
+        "anchor_policy_reason": "entry-count sentence parsed from the supplied pointer line",
+        "anchor_resolution_method": "content_addressed",
+        "anchor_status": "LOCATED",
+        "byte_size": 198486,
+        "line_end": 1146,
+        "line_start": 1146,
+        "matched_text_bytes": 432,
+        "matched_text_sha256": "cee43f5d97823c2512c210bbfcfa2c39b9dab009291f1cb278cce8fcfcd1d35f",
+        "missing": false,
+        "path": "01_portfolio/L2_ACTIVE_ORDER.md",
+        "section": "O + A + S pointer sentence located by content",
+        "sha256": "6fc02326393c848af425134e90d273f21093f38d150970f9689fcf2a21723d86",
+        "sha256_status": "present"
+      },
+      "role": "fact",
+      "statement_id": "pointer-entry-count",
+      "status": "UNRESOLVED",
+      "text": "Raw owner memory was append-only updated through `O-1052`: 1,052 O + 1,098 A + 18 S = 2,168 entries, 7,305,892 bytes, SHA-256 `11366942437049a38035972ee4d72d5b26b442d3506dde1ed1324af7aa10400a`; the old 7,288,637-byte prefix remains unchanged. Current owner dashboard: `06_reports/2026-12-18_OWNER_DASHBOARD.md`. No external send, git push, destructive deletion, dependency/model download or hosted patient-content transfer occurred.",
+      "wording_preserved": true
+    },
+    {
+      "citation_only": true,
+      "concern_facet": null,
+      "fixture": "LIVE",
+      "kind": "SOURCE_EVIDENCE",
+      "measurement_is_not_acceptance": true,
+      "not_current_truth": true,
+      "project": "control_plane",
+      "provenance": {
+        "byte_size": 198486,
+        "line_end": 738,
+        "line_start": 720,
+        "missing": false,
+        "path": "01_portfolio/L2_ACTIVE_ORDER.md",
+        "section": "identity-field sections withheld",
+        "sha256": "6fc02326393c848af425134e90d273f21093f38d150970f9689fcf2a21723d86",
+        "sha256_status": "present"
+      },
+      "role": "event",
+      "statement_id": "pointer-medical-tail-withheld",
+      "status": "PRESENT_WITHHELD",
+      "text": null,
+      "wording_preserved": false
+    },
+    {
+      "citation_only": false,
+      "concern_facet": null,
+      "fixture": "LIVE",
+      "kind": "SOURCE_EVIDENCE",
+      "measurement_is_not_acceptance": true,
+      "not_current_truth": true,
+      "project": "control_plane",
+      "provenance": {
+        "byte_size": 1404,
+        "line_end": 20,
+        "line_start": 1,
+        "missing": false,
+        "path": "09_hack7_adaptation/SOUTH_HACK7_ACCEPTANCE_GATE.md",
+        "section": "acceptance gate checkboxes",
+        "sha256": "a24b1eefac8a688487311ce484580edd2f8841ccfdf6d25683d0e69a2b67f7fd",
+        "sha256_status": "present"
+      },
+      "role": "fact",
+      "statement_id": "hack7-gate-open",
+      "status": "CONTRADICTED",
+      "text": "unchecked boxes 14; checked boxes 0",
+      "wording_preserved": true
+    },
+    {
+      "citation_only": false,
+      "concern_facet": null,
+      "fixture": "LIVE",
+      "kind": "SOURCE_EVIDENCE",
+      "measurement_is_not_acceptance": true,
+      "not_current_truth": true,
+      "project": "control_plane",
+      "provenance": {
+        "byte_size": 13734,
+        "line_end": 41,
+        "line_start": 41,
+        "missing": false,
+        "path": "01_portfolio/portfolio_state.yaml",
+        "section": "hack7_status.rag_rl",
+        "sha256": "fec172b4e991dfe20c2f77703d6deceb360b1fae24f3371cf497222ed6183b7d",
+        "sha256_status": "present"
+      },
+      "role": "fact",
+      "statement_id": "portfolio-hack7-claim",
+      "status": "STALE",
+      "text": "rag_rl: reviewed-core-0.1.0-independent-adapter-adopted",
+      "wording_preserved": true
+    },
+    {
+      "citation_only": false,
+      "concern_facet": null,
+      "fixture": "LIVE_CLAIM_LOG",
+      "kind": "SOURCE_EVIDENCE",
+      "measurement": "STALE",
+      "measurement_is_not_acceptance": true,
+      "not_current_truth": true,
+      "project": null,
+      "provenance": {
+        "byte_size": 96483,
+        "line_end": null,
+        "line_start": null,
+        "live_byte_size": 198486,
+        "live_sha256": "6fc02326393c848af425134e90d273f21093f38d150970f9689fcf2a21723d86",
+        "missing": false,
+        "path": "01_portfolio/L2_ACTIVE_ORDER.md",
+        "section": "evidence_claim",
+        "sha256": "d715c3b6184ad47c083604eb482f192a182f720a9988937e971d76e258e3c757",
+        "sha256_status": "present"
+      },
+      "role": "fact",
+      "statement_id": "snap-01_portfolio-L2_ACTIVE_ORDER.md",
+      "status": "STALE",
+      "text": "measured bytes of 01_portfolio/L2_ACTIVE_ORDER.md",
+      "wording_preserved": true
+    },
+    {
+      "citation_only": false,
+      "concern_facet": null,
+      "fixture": "LIVE_CLAIM_LOG",
+      "kind": "SOURCE_EVIDENCE",
+      "measurement": "FRESH",
+      "measurement_is_not_acceptance": true,
+      "not_current_truth": false,
+      "project": null,
+      "provenance": {
+        "byte_size": 198486,
+        "line_end": null,
+        "line_start": null,
+        "missing": false,
+        "path": "01_portfolio/L2_ACTIVE_ORDER.md",
+        "section": "fresh_measure",
+        "sha256": "6fc02326393c848af425134e90d273f21093f38d150970f9689fcf2a21723d86",
+        "sha256_status": "present",
+        "supersedes_claim": "snap-01_portfolio-L2_ACTIVE_ORDER.md"
+      },
+      "role": "fact",
+      "statement_id": "snap-01_portfolio-L2_ACTIVE_ORDER.md-fresh-measure",
+      "status": "CURRENT",
+      "text": "fresh file measurement; the stored claim stays STALE",
+      "wording_preserved": true
+    },
+    {
+      "citation_only": false,
+      "concern_facet": null,
+      "fixture": "LIVE_CLAIM_LOG",
+      "kind": "SOURCE_EVIDENCE",
+      "measurement": "MATCH",
+      "measurement_is_not_acceptance": true,
+      "not_current_truth": false,
+      "project": null,
+      "provenance": {
+        "byte_size": 13734,
+        "line_end": null,
+        "line_start": null,
+        "live_byte_size": 13734,
+        "live_sha256": "fec172b4e991dfe20c2f77703d6deceb360b1fae24f3371cf497222ed6183b7d",
+        "missing": false,
+        "path": "01_portfolio/portfolio_state.yaml",
+        "section": "evidence_claim",
+        "sha256": "fec172b4e991dfe20c2f77703d6deceb360b1fae24f3371cf497222ed6183b7d",
+        "sha256_status": "present"
+      },
+      "role": "fact",
+      "statement_id": "snap-01_portfolio-portfolio_state.yaml",
+      "status": "CURRENT",
+      "text": "measured bytes of 01_portfolio/portfolio_state.yaml",
+      "wording_preserved": true
+    },
+    {
+      "citation_only": false,
+      "concern_facet": null,
+      "fixture": "LIVE_CLAIM_LOG",
+      "kind": "SOURCE_EVIDENCE",
+      "measurement": "STALE",
+      "measurement_is_not_acceptance": true,
+      "not_current_truth": true,
+      "project": null,
+      "provenance": {
+        "byte_size": 7929,
+        "line_end": null,
+        "line_start": null,
+        "live_byte_size": 16637,
+        "live_sha256": "bfccab3618a38cb6cb3b07c80b603a571aec746ada27cb36567da843d0387936",
+        "missing": false,
+        "path": "01_portfolio/project_registry.yaml",
+        "section": "evidence_claim",
+        "sha256": "ac6ee21d2b9ba6478341a6ddac3a0a57f9bfe6d108f2dbbe3f1e537b917a54ba",
+        "sha256_status": "present"
+      },
+      "role": "fact",
+      "statement_id": "snap-01_portfolio-project_registry.yaml",
+      "status": "STALE",
+      "text": "measured bytes of 01_portfolio/project_registry.yaml",
+      "wording_preserved": true
+    },
+    {
+      "citation_only": false,
+      "concern_facet": null,
+      "fixture": "LIVE_CLAIM_LOG",
+      "kind": "SOURCE_EVIDENCE",
+      "measurement": "FRESH",
+      "measurement_is_not_acceptance": true,
+      "not_current_truth": false,
+      "project": null,
+      "provenance": {
+        "byte_size": 16637,
+        "line_end": null,
+        "line_start": null,
+        "missing": false,
+        "path": "01_portfolio/project_registry.yaml",
+        "section": "fresh_measure",
+        "sha256": "bfccab3618a38cb6cb3b07c80b603a571aec746ada27cb36567da843d0387936",
+        "sha256_status": "present",
+        "supersedes_claim": "snap-01_portfolio-project_registry.yaml"
+      },
+      "role": "fact",
+      "statement_id": "snap-01_portfolio-project_registry.yaml-fresh-measure",
+      "status": "CURRENT",
+      "text": "fresh file measurement; the stored claim stays STALE",
+      "wording_preserved": true
+    },
+    {
+      "citation_only": false,
+      "concern_facet": null,
+      "fixture": "LIVE_CLAIM_LOG",
+      "kind": "SOURCE_EVIDENCE",
+      "measurement": "STALE",
+      "measurement_is_not_acceptance": true,
+      "not_current_truth": true,
+      "project": null,
+      "provenance": {
+        "byte_size": 7288637,
+        "line_end": null,
+        "line_start": null,
+        "live_byte_size": 7602163,
+        "live_sha256": "6936f339f06dda26814b4a16d5b9ef8eee0eb587eeed07c055df65d708d70def",
+        "missing": false,
+        "path": "raw.md",
+        "section": "evidence_claim",
+        "sha256": "ad3ad1885facdae9d1a522fd502702d8cf7638833aaeb85dcbd5746cdf7a3546",
+        "sha256_status": "present"
+      },
+      "role": "fact",
+      "statement_id": "snap-raw.md",
+      "status": "STALE",
+      "text": "measured bytes of raw.md",
+      "wording_preserved": true
+    },
+    {
+      "citation_only": false,
+      "concern_facet": null,
+      "fixture": "LIVE_CLAIM_LOG",
+      "kind": "SOURCE_EVIDENCE",
+      "measurement": "FRESH",
+      "measurement_is_not_acceptance": true,
+      "not_current_truth": false,
+      "project": null,
+      "provenance": {
+        "byte_size": 7602163,
+        "line_end": null,
+        "line_start": null,
+        "missing": false,
+        "path": "raw.md",
+        "section": "fresh_measure",
+        "sha256": "6936f339f06dda26814b4a16d5b9ef8eee0eb587eeed07c055df65d708d70def",
+        "sha256_status": "present",
+        "supersedes_claim": "snap-raw.md"
+      },
+      "role": "fact",
+      "statement_id": "snap-raw.md-fresh-measure",
+      "status": "CURRENT",
+      "text": "fresh file measurement; the stored claim stays STALE",
+      "wording_preserved": true
+    },
+    {
+      "citation_only": false,
+      "concern_facet": null,
+      "fixture": "LIVE_CLAIM_LOG",
+      "kind": "SOURCE_EVIDENCE",
+      "measurement": "MATCH",
+      "measurement_is_not_acceptance": true,
+      "not_current_truth": false,
+      "project": null,
+      "provenance": {
+        "byte_size": 1404,
+        "line_end": null,
+        "line_start": null,
+        "live_byte_size": 1404,
+        "live_sha256": "a24b1eefac8a688487311ce484580edd2f8841ccfdf6d25683d0e69a2b67f7fd",
+        "missing": false,
+        "path": "09_hack7_adaptation/SOUTH_HACK7_ACCEPTANCE_GATE.md",
+        "section": "evidence_claim",
+        "sha256": "a24b1eefac8a688487311ce484580edd2f8841ccfdf6d25683d0e69a2b67f7fd",
+        "sha256_status": "present"
+      },
+      "role": "fact",
+      "statement_id": "snap-09_hack7_adaptation-SOUTH_HACK7_ACCEPTANCE_GATE.md",
+      "status": "CURRENT",
+      "text": "measured bytes of 09_hack7_adaptation/SOUTH_HACK7_ACCEPTANCE_GATE.md",
+      "wording_preserved": true
+    },
+    {
+      "citation_only": false,
+      "concern_facet": null,
+      "fixture": "LIVE_CLAIM_LOG",
+      "kind": "SOURCE_EVIDENCE",
+      "measurement": "MATCH",
+      "measurement_is_not_acceptance": true,
+      "not_current_truth": false,
+      "project": null,
+      "provenance": {
+        "byte_size": 1742,
+        "line_end": null,
+        "line_start": null,
+        "live_byte_size": 1742,
+        "live_sha256": "fc23fc2019e99b97231a5b11a403c93a5cd123bbf09051b67e4913aca87f48bc",
+        "missing": false,
+        "path": "06_reports/2026-12-18_MORNING_STATUS.md",
+        "section": "evidence_claim",
+        "sha256": "fc23fc2019e99b97231a5b11a403c93a5cd123bbf09051b67e4913aca87f48bc",
+        "sha256_status": "present"
+      },
+      "role": "fact",
+      "statement_id": "snap-06_reports-2026-12-18_MORNING_STATUS.md",
+      "status": "CURRENT",
+      "text": "measured bytes of 06_reports/2026-12-18_MORNING_STATUS.md",
+      "wording_preserved": true
+    },
+    {
+      "citation_only": false,
+      "concern_facet": null,
+      "fixture": "LIVE_CLAIM_LOG",
+      "kind": "SOURCE_EVIDENCE",
+      "measurement": "ABSENT",
+      "measurement_is_not_acceptance": true,
+      "not_current_truth": true,
+      "project": null,
+      "provenance": {
+        "byte_size": 687,
+        "line_end": null,
+        "line_start": null,
+        "live_byte_size": null,
+        "live_sha256": null,
+        "missing": true,
+        "path": "05_returns/zee/L1_THEME_B_RAMP_HOLD_2026-12-17.md",
+        "section": "evidence_claim",
+        "sha256": "e7fac9f2ddc6366de9611b31e75ea5b3f418c04480ba42cd0f5afa3bd3734cae",
+        "sha256_status": "present"
+      },
+      "role": "fact",
+      "statement_id": "snap-05_returns-zee-L1_THEME_B_RAMP_HOLD_2026-12-17.md",
+      "status": "ABSENT",
+      "text": "measured bytes of 05_returns/zee/L1_THEME_B_RAMP_HOLD_2026-12-17.md",
+      "wording_preserved": true
+    },
+    {
+      "citation_only": false,
+      "concern_facet": null,
+      "fixture": "LIVE_CLAIM_LOG",
+      "kind": "SOURCE_EVIDENCE",
+      "measurement": "MATCH",
+      "measurement_is_not_acceptance": true,
+      "not_current_truth": false,
+      "project": null,
+      "provenance": {
+        "byte_size": 1802,
+        "line_end": null,
+        "line_start": null,
+        "live_byte_size": 1802,
+        "live_sha256": "44d5767ae694fec855e27664f8960dce04dd07607fe3503863e881bee7335b1b",
+        "missing": false,
+        "path": "06_reports/2026-12-17_NIGHT_SEND_PACK.md",
+        "section": "evidence_claim",
+        "sha256": "44d5767ae694fec855e27664f8960dce04dd07607fe3503863e881bee7335b1b",
+        "sha256_status": "present"
+      },
+      "role": "fact",
+      "statement_id": "snap-06_reports-2026-12-17_NIGHT_SEND_PACK.md",
+      "status": "CURRENT",
+      "text": "measured bytes of 06_reports/2026-12-17_NIGHT_SEND_PACK.md",
+      "wording_preserved": true
+    }
+  ],
+  "generated_at": "2026-12-25T12:02:41+05:30",
+  "input_lineage": [
+    {
+      "path": "01_portfolio/L2_ACTIVE_ORDER.md",
+      "sha256": "6fc02326393c848af425134e90d273f21093f38d150970f9689fcf2a21723d86",
+      "status": "PRESENT"
+    },
+    {
+      "path": "00_governance/OWNER_CONCERNS_AS_RULES_2026-12-13.md",
+      "sha256": null,
+      "status": "BLOCKED"
+    },
+    {
+      "path": "01_portfolio/OWNER_INSTRUCTION_REGISTER.md",
+      "sha256": "038b215b168cfe319237b63a9ceeba660019fa25500e13d81a23831088fab32e",
+      "status": "PRESENT"
+    },
+    {
+      "path": "raw.md",
+      "sha256": "6936f339f06dda26814b4a16d5b9ef8eee0eb587eeed07c055df65d708d70def",
+      "status": "PRESENT"
+    },
+    {
+      "path": "scripts/execution_gate.py",
+      "sha256": "6c41e3b41aec518961fb5257ac36df7e26adda1a85bf1c66e094aed20849b181",
+      "status": "PRESENT"
+    },
+    {
+      "path": "09_hack7_adaptation/SOUTH_HACK7_ACCEPTANCE_GATE.md",
+      "sha256": "a24b1eefac8a688487311ce484580edd2f8841ccfdf6d25683d0e69a2b67f7fd",
+      "status": "PRESENT"
+    },
+    {
+      "path": "01_portfolio/portfolio_state.yaml",
+      "sha256": "fec172b4e991dfe20c2f77703d6deceb360b1fae24f3371cf497222ed6183b7d",
+      "status": "PRESENT"
+    },
+    {
+      "path": "06_reports/2026-12-18_NIGHT_SEND_PACK.md",
+      "sha256": null,
+      "status": "EXPECTED_ABSENT"
+    }
+  ],
+  "labels": {
+    "OWNER_STATED": "words attributed to the owner by the cited source",
+    "SOURCE_EVIDENCE": "a file, hash, or measured record",
+    "STAKEHOLDER_STATED": "words attributed to a named stakeholder by the cited source",
+    "SYNTHESIS": "a later index or paraphrase; it does not replace the owner text",
+    "UNKNOWN": "the source was absent or the engine refused to fill it in"
+  },
+  "missing": [
+    {
+      "citation_only": true,
+      "concern_facet": null,
+      "fixture": "LIVE",
+      "kind": "UNKNOWN",
+      "measurement_is_not_acceptance": true,
+      "not_current_truth": true,
+      "project": "control_plane",
+      "provenance": {
+        "byte_size": null,
+        "line_end": null,
+        "line_start": null,
+        "missing": true,
+        "path": "00_governance/OWNER_CONCERNS_AS_RULES_2026-12-13.md",
+        "section": null,
+        "sha256": null,
+        "sha256_status": "missing"
+      },
+      "role": "unknown",
+      "statement_id": "owner-concerns-source-blocked",
+      "status": "MISSING",
+      "text": null,
+      "wording_preserved": false
+    },
+    {
+      "citation_only": true,
+      "concern_facet": null,
+      "fixture": "LIVE",
+      "kind": "UNKNOWN",
+      "measurement_is_not_acceptance": true,
+      "not_current_truth": true,
+      "project": "control_plane",
+      "provenance": {
+        "byte_size": null,
+        "line_end": null,
+        "line_start": null,
+        "missing": true,
+        "path": "06_reports/2026-12-18_NIGHT_SEND_PACK.md",
+        "section": null,
+        "sha256": null,
+        "sha256_status": "missing"
+      },
+      "role": "unknown",
+      "statement_id": "missing-18dec-night-pack",
+      "status": "MISSING",
+      "text": null,
+      "wording_preserved": false
+    },
+    {
+      "citation_only": false,
+      "concern_facet": null,
+      "fixture": "LIVE_CLAIM_LOG",
+      "kind": "SOURCE_EVIDENCE",
+      "measurement": "ABSENT",
+      "measurement_is_not_acceptance": true,
+      "not_current_truth": true,
+      "project": null,
+      "provenance": {
+        "byte_size": 687,
+        "line_end": null,
+        "line_start": null,
+        "live_byte_size": null,
+        "live_sha256": null,
+        "missing": true,
+        "path": "05_returns/zee/L1_THEME_B_RAMP_HOLD_2026-12-17.md",
+        "section": "evidence_claim",
+        "sha256": "e7fac9f2ddc6366de9611b31e75ea5b3f418c04480ba42cd0f5afa3bd3734cae",
+        "sha256_status": "present"
+      },
+      "role": "fact",
+      "statement_id": "snap-05_returns-zee-L1_THEME_B_RAMP_HOLD_2026-12-17.md",
+      "status": "ABSENT",
+      "text": "measured bytes of 05_returns/zee/L1_THEME_B_RAMP_HOLD_2026-12-17.md",
+      "wording_preserved": true
+    }
+  ],
+  "omissions": null,
+  "owner_instructions": [],
+  "produced_by": "context_assembly.emit_traced_bundle",
+  "producer_source_path": "scripts/context_assembly.py",
+  "producer_source_sha256": "08c639fd6ac53ad22e930a9cc739fbcea660268f688a0a2e2d594a85192bb09a",
+  "project": "control_plane",
+  "query": "owner concern raw authority pause boundary stakeholder blockers",
+  "read_only": true,
+  "reductions": [
+    {
+      "candidate_replaced_owner": false,
+      "candidate_text": "make concerns into rules",
+      "lost_phrases": [],
+      "owner_record_ids": [],
+      "reduced": false
+    }
+  ],
+  "refined_is_not_authority": true,
+  "schema": "context-assembly-2",
+  "source_integrity": [
+    {
+      "archive_used": false,
+      "byte_size": 198486,
+      "index": null,
+      "ordered_path_present": true,
+      "path": "01_portfolio/L2_ACTIVE_ORDER.md",
+      "reason": null,
+      "resolution": "ordered_path",
+      "resolved_path": "01_portfolio/L2_ACTIVE_ORDER.md",
+      "sha256": "6fc02326393c848af425134e90d273f21093f38d150970f9689fcf2a21723d86",
+      "status": "PRESENT"
+    },
+    {
+      "archive_used": false,
+      "byte_size": null,
+      "index": {
+        "candidates": [],
+        "index_path": "00_SOURCE_VAULT/00_INDEX.md",
+        "status": "NO_MAPPING"
+      },
+      "ordered_path_present": false,
+      "path": "00_governance/OWNER_CONCERNS_AS_RULES_2026-12-13.md",
+      "reason": "ordered path absent and the source-vault index names no usable relocation; archive copies are not read",
+      "resolution": null,
+      "resolved_path": null,
+      "sha256": null,
+      "status": "BLOCKED"
+    },
+    {
+      "archive_used": false,
+      "byte_size": 6576,
+      "index": null,
+      "ordered_path_present": true,
+      "path": "01_portfolio/OWNER_INSTRUCTION_REGISTER.md",
+      "reason": null,
+      "resolution": "ordered_path",
+      "resolved_path": "01_portfolio/OWNER_INSTRUCTION_REGISTER.md",
+      "sha256": "038b215b168cfe319237b63a9ceeba660019fa25500e13d81a23831088fab32e",
+      "status": "PRESENT"
+    },
+    {
+      "archive_used": false,
+      "byte_size": 7602163,
+      "index": null,
+      "ordered_path_present": true,
+      "path": "raw.md",
+      "reason": null,
+      "resolution": "ordered_path",
+      "resolved_path": "raw.md",
+      "sha256": "6936f339f06dda26814b4a16d5b9ef8eee0eb587eeed07c055df65d708d70def",
+      "status": "PRESENT"
+    },
+    {
+      "archive_used": false,
+      "byte_size": 6768,
+      "index": null,
+      "ordered_path_present": true,
+      "path": "scripts/execution_gate.py",
+      "reason": null,
+      "resolution": "ordered_path",
+      "resolved_path": "scripts/execution_gate.py",
+      "sha256": "6c41e3b41aec518961fb5257ac36df7e26adda1a85bf1c66e094aed20849b181",
+      "status": "PRESENT"
+    },
+    {
+      "archive_used": false,
+      "byte_size": 1404,
+      "index": null,
+      "ordered_path_present": true,
+      "path": "09_hack7_adaptation/SOUTH_HACK7_ACCEPTANCE_GATE.md",
+      "reason": null,
+      "resolution": "ordered_path",
+      "resolved_path": "09_hack7_adaptation/SOUTH_HACK7_ACCEPTANCE_GATE.md",
+      "sha256": "a24b1eefac8a688487311ce484580edd2f8841ccfdf6d25683d0e69a2b67f7fd",
+      "status": "PRESENT"
+    },
+    {
+      "archive_used": false,
+      "byte_size": 13734,
+      "index": null,
+      "ordered_path_present": true,
+      "path": "01_portfolio/portfolio_state.yaml",
+      "reason": null,
+      "resolution": "ordered_path",
+      "resolved_path": "01_portfolio/portfolio_state.yaml",
+      "sha256": "fec172b4e991dfe20c2f77703d6deceb360b1fae24f3371cf497222ed6183b7d",
+      "status": "PRESENT"
+    },
+    {
+      "archive_used": false,
+      "byte_size": null,
+      "index": null,
+      "ordered_path_present": false,
+      "path": "06_reports/2026-12-18_NIGHT_SEND_PACK.md",
+      "reason": "this request deliberately records this path as missing",
+      "resolution": null,
+      "resolved_path": null,
+      "sha256": null,
+      "status": "EXPECTED_ABSENT"
+    }
+  ],
+  "stakeholder": [
+    {
+      "citation_only": false,
+      "concern_facet": null,
+      "fixture": "LIVE",
+      "kind": "STAKEHOLDER_STATED",
+      "measurement_is_not_acceptance": true,
+      "not_current_truth": false,
+      "project": "control_plane",
+      "provenance": {
+        "anchor_candidate_count": 1,
+        "anchor_candidate_lines": [
+          1150
+        ],
+        "anchor_first_line": 1150,
+        "anchor_last_line": 1150,
+        "anchor_pattern": "let me know any blockers",
+        "anchor_policy": "unique",
+        "anchor_policy_index": null,
+        "anchor_policy_line": null,
+        "anchor_policy_reason": null,
+        "anchor_protected_ranges": [
+          [
+            720,
+            738
+          ]
+        ],
+        "anchor_resolution_method": "unique_match",
+        "anchor_status": "LOCATED",
+        "byte_size": 198486,
+        "line_end": 1150,
+        "line_start": 1150,
+        "matched_text_bytes": 651,
+        "matched_text_sha256": "839add32df5008509c1b4b3afeaa0dcfed92c6b7fd993f171c498f257dcc6fa2",
+        "missing": false,
+        "path": "01_portfolio/L2_ACTIVE_ORDER.md",
+        "section": "Vinay request as recorded in the order",
+        "sha256": "6fc02326393c848af425134e90d273f21093f38d150970f9689fcf2a21723d86",
+        "sha256_status": "present"
+      },
+      "role": "commitment",
+      "statement_id": "vinay-2205",
+      "status": "CURRENT",
+      "text": "New WhatsApp export preserved at `02_memory/sources/whatsapp/2026-12-18/vinay_reupload_2209/`, ZIP SHA-256 `73016840b0f3e756efa30ecf6cb3bde47c52a6dc71408138a6c0e1ca80bd3cd8`, chat SHA-256 `a533e40df619d384f6cb0727bc492b8640a2e7dba9772cbac5be1fc55cf964ec`. Lines 1578–1582 are a new pending request: **“Please share it without date and the text in digital form”** and **“let me know any blockers are there.”** Owner replied Ok/I will. The five prescription attachments are byte-identical to the authoritative originals, so no new sample source was introduced. The Downloads ZIP was moved to non-destructive quarantine after byte verification.",
+      "wording_preserved": true
+    }
+  ],
+  "stale": [
+    {
+      "citation_only": false,
+      "concern_facet": null,
+      "fixture": "LIVE",
+      "kind": "SOURCE_EVIDENCE",
+      "measurement_is_not_acceptance": true,
+      "not_current_truth": true,
+      "project": "control_plane",
+      "provenance": {
+        "byte_size": 7602163,
+        "line_end": 8,
+        "line_start": 5,
+        "missing": false,
+        "path": "raw.md",
+        "section": "raw.md preamble counts",
+        "sha256": "6936f339f06dda26814b4a16d5b9ef8eee0eb587eeed07c055df65d708d70def",
+        "sha256_status": "present"
+      },
+      "role": "fact",
+      "statement_id": "raw-header-counts",
+      "status": "STALE",
+      "text": "- **Part I — Srujan typed inputs:** 568 entries (`O-0001`–`O-0568`).\n- **Part II — agent/harness inputs:** 1098 entries (`A-0001`–`A-1098`). Rendered in italics and block quotes so they can never be read as his words.\n- **Part III — summary/compaction metadata:** 18 entries (`S-0001`–`S-0018`). Imported summary bodies are not owner input; only original character counts are stated.\n- **Part IV — Dec 9–17 UI-typed owner inputs (appended 2026-12-17, v3):** 464 entries (`O-0569`–`O-1032`). **Cumulative total in this file: 2,148 entries** (`1,032` owner-typed `O-0001`–`O-1032` + `1,098` agent/harness `A-0001`–`A-1098` + `18` summary `S-0001`–`S-0018`). All 1,684 Dec 10 entries remain 100% intact above line 62,395 and in `02_memory/sources/owner_directives/2026-12-15/raw_source_archive_2026-12-10.md`.",
+      "wording_preserved": true
+    },
+    {
+      "citation_only": false,
+      "concern_facet": null,
+      "fixture": "LIVE",
+      "kind": "SOURCE_EVIDENCE",
+      "measurement_is_not_acceptance": true,
+      "not_current_truth": true,
+      "project": "control_plane",
+      "provenance": {
+        "byte_size": 13734,
+        "line_end": 41,
+        "line_start": 41,
+        "missing": false,
+        "path": "01_portfolio/portfolio_state.yaml",
+        "section": "hack7_status.rag_rl",
+        "sha256": "fec172b4e991dfe20c2f77703d6deceb360b1fae24f3371cf497222ed6183b7d",
+        "sha256_status": "present"
+      },
+      "role": "fact",
+      "statement_id": "portfolio-hack7-claim",
+      "status": "STALE",
+      "text": "rag_rl: reviewed-core-0.1.0-independent-adapter-adopted",
+      "wording_preserved": true
+    },
+    {
+      "citation_only": false,
+      "concern_facet": null,
+      "fixture": "LIVE_CLAIM_LOG",
+      "kind": "SOURCE_EVIDENCE",
+      "measurement": "STALE",
+      "measurement_is_not_acceptance": true,
+      "not_current_truth": true,
+      "project": null,
+      "provenance": {
+        "byte_size": 96483,
+        "line_end": null,
+        "line_start": null,
+        "live_byte_size": 198486,
+        "live_sha256": "6fc02326393c848af425134e90d273f21093f38d150970f9689fcf2a21723d86",
+        "missing": false,
+        "path": "01_portfolio/L2_ACTIVE_ORDER.md",
+        "section": "evidence_claim",
+        "sha256": "d715c3b6184ad47c083604eb482f192a182f720a9988937e971d76e258e3c757",
+        "sha256_status": "present"
+      },
+      "role": "fact",
+      "statement_id": "snap-01_portfolio-L2_ACTIVE_ORDER.md",
+      "status": "STALE",
+      "text": "measured bytes of 01_portfolio/L2_ACTIVE_ORDER.md",
+      "wording_preserved": true
+    },
+    {
+      "citation_only": false,
+      "concern_facet": null,
+      "fixture": "LIVE_CLAIM_LOG",
+      "kind": "SOURCE_EVIDENCE",
+      "measurement": "STALE",
+      "measurement_is_not_acceptance": true,
+      "not_current_truth": true,
+      "project": null,
+      "provenance": {
+        "byte_size": 7929,
+        "line_end": null,
+        "line_start": null,
+        "live_byte_size": 16637,
+        "live_sha256": "bfccab3618a38cb6cb3b07c80b603a571aec746ada27cb36567da843d0387936",
+        "missing": false,
+        "path": "01_portfolio/project_registry.yaml",
+        "section": "evidence_claim",
+        "sha256": "ac6ee21d2b9ba6478341a6ddac3a0a57f9bfe6d108f2dbbe3f1e537b917a54ba",
+        "sha256_status": "present"
+      },
+      "role": "fact",
+      "statement_id": "snap-01_portfolio-project_registry.yaml",
+      "status": "STALE",
+      "text": "measured bytes of 01_portfolio/project_registry.yaml",
+      "wording_preserved": true
+    },
+    {
+      "citation_only": false,
+      "concern_facet": null,
+      "fixture": "LIVE_CLAIM_LOG",
+      "kind": "SOURCE_EVIDENCE",
+      "measurement": "STALE",
+      "measurement_is_not_acceptance": true,
+      "not_current_truth": true,
+      "project": null,
+      "provenance": {
+        "byte_size": 7288637,
+        "line_end": null,
+        "line_start": null,
+        "live_byte_size": 7602163,
+        "live_sha256": "6936f339f06dda26814b4a16d5b9ef8eee0eb587eeed07c055df65d708d70def",
+        "missing": false,
+        "path": "raw.md",
+        "section": "evidence_claim",
+        "sha256": "ad3ad1885facdae9d1a522fd502702d8cf7638833aaeb85dcbd5746cdf7a3546",
+        "sha256_status": "present"
+      },
+      "role": "fact",
+      "statement_id": "snap-raw.md",
+      "status": "STALE",
+      "text": "measured bytes of raw.md",
+      "wording_preserved": true
+    }
+  ],
+  "statements": [
+    {
+      "citation_only": true,
+      "concern_facet": null,
+      "fixture": "LIVE",
+      "kind": "UNKNOWN",
+      "measurement_is_not_acceptance": true,
+      "not_current_truth": true,
+      "project": "control_plane",
+      "provenance": {
+        "byte_size": null,
+        "line_end": null,
+        "line_start": null,
+        "missing": true,
+        "path": "00_governance/OWNER_CONCERNS_AS_RULES_2026-12-13.md",
+        "section": null,
+        "sha256": null,
+        "sha256_status": "missing"
+      },
+      "role": "unknown",
+      "statement_id": "owner-concerns-source-blocked",
+      "status": "MISSING",
+      "text": null,
+      "wording_preserved": false
+    },
+    {
+      "citation_only": false,
+      "concern_facet": "practical",
+      "fixture": "LIVE",
+      "kind": "SYNTHESIS",
+      "measurement_is_not_acceptance": true,
+      "not_current_truth": false,
+      "project": "control_plane",
+      "provenance": {
+        "byte_size": 6576,
+        "line_end": 21,
+        "line_start": 21,
+        "missing": false,
+        "path": "01_portfolio/OWNER_INSTRUCTION_REGISTER.md",
+        "section": "3. Memory",
+        "sha256": "038b215b168cfe319237b63a9ceeba660019fa25500e13d81a23831088fab32e",
+        "sha256_status": "present"
+      },
+      "role": "instruction",
+      "statement_id": "register-raw-verbatim",
+      "status": "CURRENT",
+      "text": "- **raw.md is verbatim and append-only.** Every owner message preserved exactly, no dedup, agent text never presented as his. raw_refined.md is the index; standing orders are the codified rules. (raw.md header; SO 154)",
+      "wording_preserved": true
+    },
+    {
+      "citation_only": false,
+      "concern_facet": null,
+      "fixture": "LIVE",
+      "kind": "SOURCE_EVIDENCE",
+      "measurement_is_not_acceptance": true,
+      "not_current_truth": true,
+      "project": "control_plane",
+      "provenance": {
+        "byte_size": 7602163,
+        "line_end": 8,
+        "line_start": 5,
+        "missing": false,
+        "path": "raw.md",
+        "section": "raw.md preamble counts",
+        "sha256": "6936f339f06dda26814b4a16d5b9ef8eee0eb587eeed07c055df65d708d70def",
+        "sha256_status": "present"
+      },
+      "role": "fact",
+      "statement_id": "raw-header-counts",
+      "status": "STALE",
+      "text": "- **Part I — Srujan typed inputs:** 568 entries (`O-0001`–`O-0568`).\n- **Part II — agent/harness inputs:** 1098 entries (`A-0001`–`A-1098`). Rendered in italics and block quotes so they can never be read as his words.\n- **Part III — summary/compaction metadata:** 18 entries (`S-0001`–`S-0018`). Imported summary bodies are not owner input; only original character counts are stated.\n- **Part IV — Dec 9–17 UI-typed owner inputs (appended 2026-12-17, v3):** 464 entries (`O-0569`–`O-1032`). **Cumulative total in this file: 2,148 entries** (`1,032` owner-typed `O-0001`–`O-1032` + `1,098` agent/harness `A-0001`–`A-1098` + `18` summary `S-0001`–`S-0018`). All 1,684 Dec 10 entries remain 100% intact above line 62,395 and in `02_memory/sources/owner_directives/2026-12-15/raw_source_archive_2026-12-10.md`.",
+      "wording_preserved": true
+    },
+    {
+      "citation_only": true,
+      "concern_facet": null,
+      "fixture": "LIVE",
+      "kind": "SOURCE_EVIDENCE",
+      "measurement_is_not_acceptance": true,
+      "not_current_truth": true,
+      "project": "control_plane",
+      "provenance": {
+        "byte_size": 7602163,
+        "line_end": null,
+        "line_start": null,
+        "missing": false,
+        "path": "raw.md",
+        "section": "whole file, body not copied",
+        "sha256": "6936f339f06dda26814b4a16d5b9ef8eee0eb587eeed07c055df65d708d70def",
+        "sha256_status": "present"
+      },
+      "role": "fact",
+      "statement_id": "raw-file-citation",
+      "status": "CITED",
+      "text": null,
+      "wording_preserved": false
+    },
+    {
+      "citation_only": false,
+      "concern_facet": null,
+      "fixture": "LIVE",
+      "kind": "SOURCE_EVIDENCE",
+      "measurement_is_not_acceptance": true,
+      "not_current_truth": true,
+      "project": "control_plane",
+      "provenance": {
+        "anchor_candidate_count": 1,
+        "anchor_candidate_lines": [
+          1146
+        ],
+        "anchor_first_line": 1146,
+        "anchor_last_line": 1146,
+        "anchor_malformed_candidate_lines": [],
+        "anchor_pattern": "raw_census.POINTER_RE",
+        "anchor_policy": "strict_regex_single_match",
+        "anchor_policy_reason": "entry-count sentence parsed from the supplied pointer line",
+        "anchor_resolution_method": "content_addressed",
+        "anchor_status": "LOCATED",
+        "byte_size": 198486,
+        "line_end": 1146,
+        "line_start": 1146,
+        "matched_text_bytes": 432,
+        "matched_text_sha256": "cee43f5d97823c2512c210bbfcfa2c39b9dab009291f1cb278cce8fcfcd1d35f",
+        "missing": false,
+        "path": "01_portfolio/L2_ACTIVE_ORDER.md",
+        "section": "O + A + S pointer sentence located by content",
+        "sha256": "6fc02326393c848af425134e90d273f21093f38d150970f9689fcf2a21723d86",
+        "sha256_status": "present"
+      },
+      "role": "fact",
+      "statement_id": "pointer-entry-count",
+      "status": "UNRESOLVED",
+      "text": "Raw owner memory was append-only updated through `O-1052`: 1,052 O + 1,098 A + 18 S = 2,168 entries, 7,305,892 bytes, SHA-256 `11366942437049a38035972ee4d72d5b26b442d3506dde1ed1324af7aa10400a`; the old 7,288,637-byte prefix remains unchanged. Current owner dashboard: `06_reports/2026-12-18_OWNER_DASHBOARD.md`. No external send, git push, destructive deletion, dependency/model download or hosted patient-content transfer occurred.",
+      "wording_preserved": true
+    },
+    {
+      "citation_only": false,
+      "concern_facet": null,
+      "fixture": "LIVE",
+      "kind": "SOURCE_EVIDENCE",
+      "measurement_is_not_acceptance": true,
+      "not_current_truth": true,
+      "project": "control_plane",
+      "provenance": {
+        "anchor_candidate_count": 1,
+        "anchor_candidate_lines": [
+          1132
+        ],
+        "anchor_first_line": 1132,
+        "anchor_last_line": 1132,
+        "anchor_pattern": "only RAG-RL and Vault Vision stay paused",
+        "anchor_policy": "unique",
+        "anchor_policy_index": null,
+        "anchor_policy_line": null,
+        "anchor_policy_reason": null,
+        "anchor_protected_ranges": [
+          [
+            720,
+            738
+          ]
+        ],
+        "anchor_resolution_method": "unique_match",
+        "anchor_status": "LOCATED",
+        "byte_size": 198486,
+        "line_end": 1132,
+        "line_start": 1132,
+        "matched_text_bytes": 290,
+        "matched_text_sha256": "cf4bf98dd199bd0e6c79db81e827e476ea43dc8db5ab6dbd2c6a7612b67e5117",
+        "missing": false,
+        "path": "01_portfolio/L2_ACTIVE_ORDER.md",
+        "section": "pause scope",
+        "sha256": "6fc02326393c848af425134e90d273f21093f38d150970f9689fcf2a21723d86",
+        "sha256_status": "present"
+      },
+      "role": "constraint",
+      "statement_id": "pointer-pause-19",
+      "status": "CONTRADICTED",
+      "text": "The 14:23 OWNER DELTA governs. Seven active workstreams are executing; only RAG-RL and Vault Vision stay paused. Live roster at 16:20 was **18 running / 23 idle / 12 error** across 53 non-archived records. The 35+ concurrent-worker target is not met and no whole active project is complete.",
+      "wording_preserved": true
+    },
+    {
+      "citation_only": false,
+      "concern_facet": null,
+      "fixture": "LIVE",
+      "kind": "SOURCE_EVIDENCE",
+      "measurement_is_not_acceptance": true,
+      "not_current_truth": false,
+      "project": "control_plane",
+      "provenance": {
+        "anchor_candidate_count": 1,
+        "anchor_candidate_lines": [
+          481
+        ],
+        "anchor_first_line": 481,
+        "anchor_last_line": 481,
+        "anchor_pattern": "^## How L2 works",
+        "anchor_policy": "unique",
+        "anchor_policy_index": null,
+        "anchor_policy_line": null,
+        "anchor_policy_reason": null,
+        "anchor_protected_ranges": [
+          [
+            720,
+            738
+          ]
+        ],
+        "anchor_resolution_method": "unique_match",
+        "anchor_status": "LOCATED",
+        "byte_size": 198486,
+        "line_end": 483,
+        "line_start": 481,
+        "matched_text_bytes": 287,
+        "matched_text_sha256": "bdcfb58fba2ce0bee2f71028cf4781efa84509ea9895f6d4d5f3ad3b7f62ff16",
+        "missing": false,
+        "path": "01_portfolio/L2_ACTIVE_ORDER.md",
+        "section": "How L2 works",
+        "sha256": "6fc02326393c848af425134e90d273f21093f38d150970f9689fcf2a21723d86",
+        "sha256_status": "present"
+      },
+      "role": "constraint",
+      "statement_id": "pointer-how-l2",
+      "status": "CURRENT",
+      "text": "## How L2 works\n\nL2 dispatches to the project L1, that L1's L0, and the workers. L2 does not write project code, run the extractor, or rerun a failed method. A Paseo finish notice is not acceptance. Acceptance is the file on disk, its hash, and a check that the file says the true thing.",
+      "wording_preserved": true
+    },
+    {
+      "citation_only": false,
+      "concern_facet": null,
+      "fixture": "LIVE",
+      "kind": "SOURCE_EVIDENCE",
+      "measurement_is_not_acceptance": true,
+      "not_current_truth": false,
+      "project": "control_plane",
+      "provenance": {
+        "anchor_candidate_count": 1,
+        "anchor_candidate_lines": [
+          1130
+        ],
+        "anchor_first_line": 1130,
+        "anchor_last_line": 1130,
+        "anchor_pattern": "^## Current execution and evidence integrity, 18 Dec 2026 16:20 IST",
+        "anchor_policy": "unique",
+        "anchor_policy_index": null,
+        "anchor_policy_line": null,
+        "anchor_policy_reason": null,
+        "anchor_protected_ranges": [
+          [
+            720,
+            738
+          ]
+        ],
+        "anchor_resolution_method": "unique_match",
+        "anchor_status": "LOCATED",
+        "byte_size": 198486,
+        "line_end": 1130,
+        "line_start": 1130,
+        "matched_text_bytes": 66,
+        "matched_text_sha256": "9f8721c2ce10d9a0a94e7f4532ec635530698298f9c96b440c675a88f15d1a56",
+        "missing": false,
+        "path": "01_portfolio/L2_ACTIVE_ORDER.md",
+        "section": "16:20 execution",
+        "sha256": "6fc02326393c848af425134e90d273f21093f38d150970f9689fcf2a21723d86",
+        "sha256_status": "present"
+      },
+      "role": "constraint",
+      "statement_id": "pointer-pause-1620",
+      "status": "CURRENT",
+      "text": "## Current execution and evidence integrity, 18 Dec 2026 16:20 IST",
+      "wording_preserved": true
+    },
+    {
+      "citation_only": false,
+      "concern_facet": null,
+      "fixture": "LIVE",
+      "kind": "STAKEHOLDER_STATED",
+      "measurement_is_not_acceptance": true,
+      "not_current_truth": false,
+      "project": "control_plane",
+      "provenance": {
+        "anchor_candidate_count": 1,
+        "anchor_candidate_lines": [
+          1150
+        ],
+        "anchor_first_line": 1150,
+        "anchor_last_line": 1150,
+        "anchor_pattern": "let me know any blockers",
+        "anchor_policy": "unique",
+        "anchor_policy_index": null,
+        "anchor_policy_line": null,
+        "anchor_policy_reason": null,
+        "anchor_protected_ranges": [
+          [
+            720,
+            738
+          ]
+        ],
+        "anchor_resolution_method": "unique_match",
+        "anchor_status": "LOCATED",
+        "byte_size": 198486,
+        "line_end": 1150,
+        "line_start": 1150,
+        "matched_text_bytes": 651,
+        "matched_text_sha256": "839add32df5008509c1b4b3afeaa0dcfed92c6b7fd993f171c498f257dcc6fa2",
+        "missing": false,
+        "path": "01_portfolio/L2_ACTIVE_ORDER.md",
+        "section": "Vinay request as recorded in the order",
+        "sha256": "6fc02326393c848af425134e90d273f21093f38d150970f9689fcf2a21723d86",
+        "sha256_status": "present"
+      },
+      "role": "commitment",
+      "statement_id": "vinay-2205",
+      "status": "CURRENT",
+      "text": "New WhatsApp export preserved at `02_memory/sources/whatsapp/2026-12-18/vinay_reupload_2209/`, ZIP SHA-256 `73016840b0f3e756efa30ecf6cb3bde47c52a6dc71408138a6c0e1ca80bd3cd8`, chat SHA-256 `a533e40df619d384f6cb0727bc492b8640a2e7dba9772cbac5be1fc55cf964ec`. Lines 1578–1582 are a new pending request: **“Please share it without date and the text in digital form”** and **“let me know any blockers are there.”** Owner replied Ok/I will. The five prescription attachments are byte-identical to the authoritative originals, so no new sample source was introduced. The Downloads ZIP was moved to non-destructive quarantine after byte verification.",
+      "wording_preserved": true
+    },
+    {
+      "citation_only": true,
+      "concern_facet": null,
+      "fixture": "LIVE",
+      "kind": "SOURCE_EVIDENCE",
+      "measurement_is_not_acceptance": true,
+      "not_current_truth": true,
+      "project": "control_plane",
+      "provenance": {
+        "anchor_candidate_count": 24,
+        "anchor_candidate_lines": [
+          508,
+          582,
+          644,
+          676,
+          740,
+          770,
+          792,
+          811,
+          824,
+          837,
+          842,
+          851,
+          856,
+          872,
+          878,
+          886,
+          892,
+          900,
+          906,
+          930,
+          937,
+          969,
+          976,
+          1152
+        ],
+        "anchor_first_line": 508,
+        "anchor_last_line": 1152,
+        "anchor_pattern": "No agent sends",
+        "anchor_policy": "unique",
+        "anchor_policy_index": null,
+        "anchor_policy_line": null,
+        "anchor_policy_reason": null,
+        "anchor_protected_ranges": [
+          [
+            720,
+            738
+          ]
+        ],
+        "anchor_resolution_method": "unresolved_ambiguous",
+        "anchor_status": "AMBIGUOUS",
+        "byte_size": 198486,
+        "line_end": null,
+        "line_start": null,
+        "matched_text_bytes": null,
+        "matched_text_sha256": null,
+        "missing": false,
+        "path": "01_portfolio/L2_ACTIVE_ORDER.md",
+        "section": "no agent send",
+        "sha256": "6fc02326393c848af425134e90d273f21093f38d150970f9689fcf2a21723d86",
+        "sha256_status": "present"
+      },
+      "role": "constraint",
+      "statement_id": "no-agent-send",
+      "status": "AMBIGUOUS",
+      "text": null,
+      "wording_preserved": false
+    },
+    {
+      "citation_only": true,
+      "concern_facet": null,
+      "fixture": "LIVE",
+      "kind": "SOURCE_EVIDENCE",
+      "measurement_is_not_acceptance": true,
+      "not_current_truth": true,
+      "project": "control_plane",
+      "provenance": {
+        "byte_size": 198486,
+        "line_end": 738,
+        "line_start": 720,
+        "missing": false,
+        "path": "01_portfolio/L2_ACTIVE_ORDER.md",
+        "section": "identity-field sections withheld",
+        "sha256": "6fc02326393c848af425134e90d273f21093f38d150970f9689fcf2a21723d86",
+        "sha256_status": "present"
+      },
+      "role": "event",
+      "statement_id": "pointer-medical-tail-withheld",
+      "status": "PRESENT_WITHHELD",
+      "text": null,
+      "wording_preserved": false
+    },
+    {
+      "citation_only": false,
+      "concern_facet": null,
+      "fixture": "LIVE",
+      "kind": "SOURCE_EVIDENCE",
+      "measurement_is_not_acceptance": true,
+      "not_current_truth": true,
+      "project": "control_plane",
+      "provenance": {
+        "byte_size": 6768,
+        "line_end": 19,
+        "line_start": 19,
+        "missing": false,
+        "path": "scripts/execution_gate.py",
+        "section": "PAUSED_OR_HELD_LANES",
+        "sha256": "6c41e3b41aec518961fb5257ac36df7e26adda1a85bf1c66e094aed20849b181",
+        "sha256_status": "present"
+      },
+      "role": "constraint",
+      "statement_id": "gate-pause-set",
+      "status": "CONTRADICTED",
+      "text": "PAUSED_OR_HELD_LANES = {\"rag_rl\", \"vault_vision\", \"p05_second_brain\"}",
+      "wording_preserved": true
+    },
+    {
+      "citation_only": false,
+      "concern_facet": null,
+      "fixture": "LIVE",
+      "kind": "SOURCE_EVIDENCE",
+      "measurement_is_not_acceptance": true,
+      "not_current_truth": true,
+      "project": "control_plane",
+      "provenance": {
+        "byte_size": 1404,
+        "line_end": 20,
+        "line_start": 1,
+        "missing": false,
+        "path": "09_hack7_adaptation/SOUTH_HACK7_ACCEPTANCE_GATE.md",
+        "section": "acceptance gate checkboxes",
+        "sha256": "a24b1eefac8a688487311ce484580edd2f8841ccfdf6d25683d0e69a2b67f7fd",
+        "sha256_status": "present"
+      },
+      "role": "fact",
+      "statement_id": "hack7-gate-open",
+      "status": "CONTRADICTED",
+      "text": "unchecked boxes 14; checked boxes 0",
+      "wording_preserved": true
+    },
+    {
+      "citation_only": false,
+      "concern_facet": null,
+      "fixture": "LIVE",
+      "kind": "SOURCE_EVIDENCE",
+      "measurement_is_not_acceptance": true,
+      "not_current_truth": true,
+      "project": "control_plane",
+      "provenance": {
+        "byte_size": 13734,
+        "line_end": 41,
+        "line_start": 41,
+        "missing": false,
+        "path": "01_portfolio/portfolio_state.yaml",
+        "section": "hack7_status.rag_rl",
+        "sha256": "fec172b4e991dfe20c2f77703d6deceb360b1fae24f3371cf497222ed6183b7d",
+        "sha256_status": "present"
+      },
+      "role": "fact",
+      "statement_id": "portfolio-hack7-claim",
+      "status": "STALE",
+      "text": "rag_rl: reviewed-core-0.1.0-independent-adapter-adopted",
+      "wording_preserved": true
+    },
+    {
+      "citation_only": true,
+      "concern_facet": null,
+      "fixture": "LIVE",
+      "kind": "UNKNOWN",
+      "measurement_is_not_acceptance": true,
+      "not_current_truth": true,
+      "project": "control_plane",
+      "provenance": {
+        "byte_size": null,
+        "line_end": null,
+        "line_start": null,
+        "missing": true,
+        "path": "06_reports/2026-12-18_NIGHT_SEND_PACK.md",
+        "section": null,
+        "sha256": null,
+        "sha256_status": "missing"
+      },
+      "role": "unknown",
+      "statement_id": "missing-18dec-night-pack",
+      "status": "MISSING",
+      "text": null,
+      "wording_preserved": false
+    },
+    {
+      "citation_only": false,
+      "concern_facet": null,
+      "fixture": "LIVE_CLAIM_LOG",
+      "kind": "SOURCE_EVIDENCE",
+      "measurement": "STALE",
+      "measurement_is_not_acceptance": true,
+      "not_current_truth": true,
+      "project": null,
+      "provenance": {
+        "byte_size": 96483,
+        "line_end": null,
+        "line_start": null,
+        "live_byte_size": 198486,
+        "live_sha256": "6fc02326393c848af425134e90d273f21093f38d150970f9689fcf2a21723d86",
+        "missing": false,
+        "path": "01_portfolio/L2_ACTIVE_ORDER.md",
+        "section": "evidence_claim",
+        "sha256": "d715c3b6184ad47c083604eb482f192a182f720a9988937e971d76e258e3c757",
+        "sha256_status": "present"
+      },
+      "role": "fact",
+      "statement_id": "snap-01_portfolio-L2_ACTIVE_ORDER.md",
+      "status": "STALE",
+      "text": "measured bytes of 01_portfolio/L2_ACTIVE_ORDER.md",
+      "wording_preserved": true
+    },
+    {
+      "citation_only": false,
+      "concern_facet": null,
+      "fixture": "LIVE_CLAIM_LOG",
+      "kind": "SOURCE_EVIDENCE",
+      "measurement": "FRESH",
+      "measurement_is_not_acceptance": true,
+      "not_current_truth": false,
+      "project": null,
+      "provenance": {
+        "byte_size": 198486,
+        "line_end": null,
+        "line_start": null,
+        "missing": false,
+        "path": "01_portfolio/L2_ACTIVE_ORDER.md",
+        "section": "fresh_measure",
+        "sha256": "6fc02326393c848af425134e90d273f21093f38d150970f9689fcf2a21723d86",
+        "sha256_status": "present",
+        "supersedes_claim": "snap-01_portfolio-L2_ACTIVE_ORDER.md"
+      },
+      "role": "fact",
+      "statement_id": "snap-01_portfolio-L2_ACTIVE_ORDER.md-fresh-measure",
+      "status": "CURRENT",
+      "text": "fresh file measurement; the stored claim stays STALE",
+      "wording_preserved": true
+    },
+    {
+      "citation_only": false,
+      "concern_facet": null,
+      "fixture": "LIVE_CLAIM_LOG",
+      "kind": "SOURCE_EVIDENCE",
+      "measurement": "MATCH",
+      "measurement_is_not_acceptance": true,
+      "not_current_truth": false,
+      "project": null,
+      "provenance": {
+        "byte_size": 13734,
+        "line_end": null,
+        "line_start": null,
+        "live_byte_size": 13734,
+        "live_sha256": "fec172b4e991dfe20c2f77703d6deceb360b1fae24f3371cf497222ed6183b7d",
+        "missing": false,
+        "path": "01_portfolio/portfolio_state.yaml",
+        "section": "evidence_claim",
+        "sha256": "fec172b4e991dfe20c2f77703d6deceb360b1fae24f3371cf497222ed6183b7d",
+        "sha256_status": "present"
+      },
+      "role": "fact",
+      "statement_id": "snap-01_portfolio-portfolio_state.yaml",
+      "status": "CURRENT",
+      "text": "measured bytes of 01_portfolio/portfolio_state.yaml",
+      "wording_preserved": true
+    },
+    {
+      "citation_only": false,
+      "concern_facet": null,
+      "fixture": "LIVE_CLAIM_LOG",
+      "kind": "SOURCE_EVIDENCE",
+      "measurement": "STALE",
+      "measurement_is_not_acceptance": true,
+      "not_current_truth": true,
+      "project": null,
+      "provenance": {
+        "byte_size": 7929,
+        "line_end": null,
+        "line_start": null,
+        "live_byte_size": 16637,
+        "live_sha256": "bfccab3618a38cb6cb3b07c80b603a571aec746ada27cb36567da843d0387936",
+        "missing": false,
+        "path": "01_portfolio/project_registry.yaml",
+        "section": "evidence_claim",
+        "sha256": "ac6ee21d2b9ba6478341a6ddac3a0a57f9bfe6d108f2dbbe3f1e537b917a54ba",
+        "sha256_status": "present"
+      },
+      "role": "fact",
+      "statement_id": "snap-01_portfolio-project_registry.yaml",
+      "status": "STALE",
+      "text": "measured bytes of 01_portfolio/project_registry.yaml",
+      "wording_preserved": true
+    },
+    {
+      "citation_only": false,
+      "concern_facet": null,
+      "fixture": "LIVE_CLAIM_LOG",
+      "kind": "SOURCE_EVIDENCE",
+      "measurement": "FRESH",
+      "measurement_is_not_acceptance": true,
+      "not_current_truth": false,
+      "project": null,
+      "provenance": {
+        "byte_size": 16637,
+        "line_end": null,
+        "line_start": null,
+        "missing": false,
+        "path": "01_portfolio/project_registry.yaml",
+        "section": "fresh_measure",
+        "sha256": "bfccab3618a38cb6cb3b07c80b603a571aec746ada27cb36567da843d0387936",
+        "sha256_status": "present",
+        "supersedes_claim": "snap-01_portfolio-project_registry.yaml"
+      },
+      "role": "fact",
+      "statement_id": "snap-01_portfolio-project_registry.yaml-fresh-measure",
+      "status": "CURRENT",
+      "text": "fresh file measurement; the stored claim stays STALE",
+      "wording_preserved": true
+    },
+    {
+      "citation_only": false,
+      "concern_facet": null,
+      "fixture": "LIVE_CLAIM_LOG",
+      "kind": "SOURCE_EVIDENCE",
+      "measurement": "STALE",
+      "measurement_is_not_acceptance": true,
+      "not_current_truth": true,
+      "project": null,
+      "provenance": {
+        "byte_size": 7288637,
+        "line_end": null,
+        "line_start": null,
+        "live_byte_size": 7602163,
+        "live_sha256": "6936f339f06dda26814b4a16d5b9ef8eee0eb587eeed07c055df65d708d70def",
+        "missing": false,
+        "path": "raw.md",
+        "section": "evidence_claim",
+        "sha256": "ad3ad1885facdae9d1a522fd502702d8cf7638833aaeb85dcbd5746cdf7a3546",
+        "sha256_status": "present"
+      },
+      "role": "fact",
+      "statement_id": "snap-raw.md",
+      "status": "STALE",
+      "text": "measured bytes of raw.md",
+      "wording_preserved": true
+    },
+    {
+      "citation_only": false,
+      "concern_facet": null,
+      "fixture": "LIVE_CLAIM_LOG",
+      "kind": "SOURCE_EVIDENCE",
+      "measurement": "FRESH",
+      "measurement_is_not_acceptance": true,
+      "not_current_truth": false,
+      "project": null,
+      "provenance": {
+        "byte_size": 7602163,
+        "line_end": null,
+        "line_start": null,
+        "missing": false,
+        "path": "raw.md",
+        "section": "fresh_measure",
+        "sha256": "6936f339f06dda26814b4a16d5b9ef8eee0eb587eeed07c055df65d708d70def",
+        "sha256_status": "present",
+        "supersedes_claim": "snap-raw.md"
+      },
+      "role": "fact",
+      "statement_id": "snap-raw.md-fresh-measure",
+      "status": "CURRENT",
+      "text": "fresh file measurement; the stored claim stays STALE",
+      "wording_preserved": true
+    },
+    {
+      "citation_only": false,
+      "concern_facet": null,
+      "fixture": "LIVE_CLAIM_LOG",
+      "kind": "SOURCE_EVIDENCE",
+      "measurement": "MATCH",
+      "measurement_is_not_acceptance": true,
+      "not_current_truth": false,
+      "project": null,
+      "provenance": {
+        "byte_size": 1404,
+        "line_end": null,
+        "line_start": null,
+        "live_byte_size": 1404,
+        "live_sha256": "a24b1eefac8a688487311ce484580edd2f8841ccfdf6d25683d0e69a2b67f7fd",
+        "missing": false,
+        "path": "09_hack7_adaptation/SOUTH_HACK7_ACCEPTANCE_GATE.md",
+        "section": "evidence_claim",
+        "sha256": "a24b1eefac8a688487311ce484580edd2f8841ccfdf6d25683d0e69a2b67f7fd",
+        "sha256_status": "present"
+      },
+      "role": "fact",
+      "statement_id": "snap-09_hack7_adaptation-SOUTH_HACK7_ACCEPTANCE_GATE.md",
+      "status": "CURRENT",
+      "text": "measured bytes of 09_hack7_adaptation/SOUTH_HACK7_ACCEPTANCE_GATE.md",
+      "wording_preserved": true
+    },
+    {
+      "citation_only": false,
+      "concern_facet": null,
+      "fixture": "LIVE_CLAIM_LOG",
+      "kind": "SOURCE_EVIDENCE",
+      "measurement": "MATCH",
+      "measurement_is_not_acceptance": true,
+      "not_current_truth": false,
+      "project": null,
+      "provenance": {
+        "byte_size": 1742,
+        "line_end": null,
+        "line_start": null,
+        "live_byte_size": 1742,
+        "live_sha256": "fc23fc2019e99b97231a5b11a403c93a5cd123bbf09051b67e4913aca87f48bc",
+        "missing": false,
+        "path": "06_reports/2026-12-18_MORNING_STATUS.md",
+        "section": "evidence_claim",
+        "sha256": "fc23fc2019e99b97231a5b11a403c93a5cd123bbf09051b67e4913aca87f48bc",
+        "sha256_status": "present"
+      },
+      "role": "fact",
+      "statement_id": "snap-06_reports-2026-12-18_MORNING_STATUS.md",
+      "status": "CURRENT",
+      "text": "measured bytes of 06_reports/2026-12-18_MORNING_STATUS.md",
+      "wording_preserved": true
+    },
+    {
+      "citation_only": false,
+      "concern_facet": null,
+      "fixture": "LIVE_CLAIM_LOG",
+      "kind": "SOURCE_EVIDENCE",
+      "measurement": "ABSENT",
+      "measurement_is_not_acceptance": true,
+      "not_current_truth": true,
+      "project": null,
+      "provenance": {
+        "byte_size": 687,
+        "line_end": null,
+        "line_start": null,
+        "live_byte_size": null,
+        "live_sha256": null,
+        "missing": true,
+        "path": "05_returns/zee/L1_THEME_B_RAMP_HOLD_2026-12-17.md",
+        "section": "evidence_claim",
+        "sha256": "e7fac9f2ddc6366de9611b31e75ea5b3f418c04480ba42cd0f5afa3bd3734cae",
+        "sha256_status": "present"
+      },
+      "role": "fact",
+      "statement_id": "snap-05_returns-zee-L1_THEME_B_RAMP_HOLD_2026-12-17.md",
+      "status": "ABSENT",
+      "text": "measured bytes of 05_returns/zee/L1_THEME_B_RAMP_HOLD_2026-12-17.md",
+      "wording_preserved": true
+    },
+    {
+      "citation_only": false,
+      "concern_facet": null,
+      "fixture": "LIVE_CLAIM_LOG",
+      "kind": "SOURCE_EVIDENCE",
+      "measurement": "MATCH",
+      "measurement_is_not_acceptance": true,
+      "not_current_truth": false,
+      "project": null,
+      "provenance": {
+        "byte_size": 1802,
+        "line_end": null,
+        "line_start": null,
+        "live_byte_size": 1802,
+        "live_sha256": "44d5767ae694fec855e27664f8960dce04dd07607fe3503863e881bee7335b1b",
+        "missing": false,
+        "path": "06_reports/2026-12-17_NIGHT_SEND_PACK.md",
+        "section": "evidence_claim",
+        "sha256": "44d5767ae694fec855e27664f8960dce04dd07607fe3503863e881bee7335b1b",
+        "sha256_status": "present"
+      },
+      "role": "fact",
+      "statement_id": "snap-06_reports-2026-12-17_NIGHT_SEND_PACK.md",
+      "status": "CURRENT",
+      "text": "measured bytes of 06_reports/2026-12-17_NIGHT_SEND_PACK.md",
+      "wording_preserved": true
+    }
+  ],
+  "synthesis": [
+    {
+      "citation_only": false,
+      "concern_facet": "practical",
+      "fixture": "LIVE",
+      "kind": "SYNTHESIS",
+      "measurement_is_not_acceptance": true,
+      "not_current_truth": false,
+      "project": "control_plane",
+      "provenance": {
+        "byte_size": 6576,
+        "line_end": 21,
+        "line_start": 21,
+        "missing": false,
+        "path": "01_portfolio/OWNER_INSTRUCTION_REGISTER.md",
+        "section": "3. Memory",
+        "sha256": "038b215b168cfe319237b63a9ceeba660019fa25500e13d81a23831088fab32e",
+        "sha256_status": "present"
+      },
+      "role": "instruction",
+      "statement_id": "register-raw-verbatim",
+      "status": "CURRENT",
+      "text": "- **raw.md is verbatim and append-only.** Every owner message preserved exactly, no dedup, agent text never presented as his. raw_refined.md is the index; standing orders are the codified rules. (raw.md header; SO 154)",
+      "wording_preserved": true
+    }
+  ],
+  "traceability_is_not_reproducibility": true,
+  "unknowns": [
+    {
+      "citation_only": false,
+      "concern_facet": null,
+      "fixture": "LIVE",
+      "kind": "SOURCE_EVIDENCE",
+      "measurement_is_not_acceptance": true,
+      "not_current_truth": true,
+      "project": "control_plane",
+      "provenance": {
+        "anchor_candidate_count": 1,
+        "anchor_candidate_lines": [
+          1146
+        ],
+        "anchor_first_line": 1146,
+        "anchor_last_line": 1146,
+        "anchor_malformed_candidate_lines": [],
+        "anchor_pattern": "raw_census.POINTER_RE",
+        "anchor_policy": "strict_regex_single_match",
+        "anchor_policy_reason": "entry-count sentence parsed from the supplied pointer line",
+        "anchor_resolution_method": "content_addressed",
+        "anchor_status": "LOCATED",
+        "byte_size": 198486,
+        "line_end": 1146,
+        "line_start": 1146,
+        "matched_text_bytes": 432,
+        "matched_text_sha256": "cee43f5d97823c2512c210bbfcfa2c39b9dab009291f1cb278cce8fcfcd1d35f",
+        "missing": false,
+        "path": "01_portfolio/L2_ACTIVE_ORDER.md",
+        "section": "O + A + S pointer sentence located by content",
+        "sha256": "6fc02326393c848af425134e90d273f21093f38d150970f9689fcf2a21723d86",
+        "sha256_status": "present"
+      },
+      "role": "fact",
+      "statement_id": "pointer-entry-count",
+      "status": "UNRESOLVED",
+      "text": "Raw owner memory was append-only updated through `O-1052`: 1,052 O + 1,098 A + 18 S = 2,168 entries, 7,305,892 bytes, SHA-256 `11366942437049a38035972ee4d72d5b26b442d3506dde1ed1324af7aa10400a`; the old 7,288,637-byte prefix remains unchanged. Current owner dashboard: `06_reports/2026-12-18_OWNER_DASHBOARD.md`. No external send, git push, destructive deletion, dependency/model download or hosted patient-content transfer occurred.",
+      "wording_preserved": true
+    },
+    {
+      "citation_only": true,
+      "concern_facet": null,
+      "fixture": "LIVE",
+      "kind": "SOURCE_EVIDENCE",
+      "measurement_is_not_acceptance": true,
+      "not_current_truth": true,
+      "project": "control_plane",
+      "provenance": {
+        "byte_size": 198486,
+        "line_end": 738,
+        "line_start": 720,
+        "missing": false,
+        "path": "01_portfolio/L2_ACTIVE_ORDER.md",
+        "section": "identity-field sections withheld",
+        "sha256": "6fc02326393c848af425134e90d273f21093f38d150970f9689fcf2a21723d86",
+        "sha256_status": "present"
+      },
+      "role": "event",
+      "statement_id": "pointer-medical-tail-withheld",
+      "status": "PRESENT_WITHHELD",
+      "text": null,
+      "wording_preserved": false
+    }
+  ],
+  "writes_sources": false
+}

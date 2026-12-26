@@ -1,0 +1,35 @@
+{
+  "schema": "l2_monitoring_event_v1",
+  "timestamp_ist": "2026-12-23T10:18:00+05:30",
+  "actor": "VS-L2-ORCHESTRATOR",
+  "session": "2a3aa31c-bfa3-4bac-8c7e-f7277890d696",
+  "event": "L0_A_TA_V1_3_COMPLETION_REPORT_DELIVERED",
+  "project": "zee_theme_a",
+  "lane": "TA-V1.3",
+  "source_agent": "5771d583-2299-4bbf-8cba-2e682bc7f390",
+  "target_agent": "22f03236-dc60-4269-a877-dd2bc65332b6",
+  "gate_verdict": {
+    "total": 21,
+    "pass": 21,
+    "fail": 0,
+    "all_pass": true
+  },
+  "live_public_url": "https://afe7-2401-4900-8ff9-3e83-91f7-a223-fe0f-6d7a.ngrok-free.app",
+  "deployment": {
+    "host": "vaultstackai (100.105.243.101)",
+    "release_path": "/home/srujan/zee-theme-a/app/releases/ta-v1.3/",
+    "systemd": "zee-theme-a.service + zee-theme-a-ngrok.service (enabled, active, Linger=yes)",
+    "ngrok": "shared agent with TB-V1.2 (zee_theme_b 8102, zee_theme_a 8766)",
+    "cron_watchdog": "@reboot + * * * * *",
+    "access_key": "mode 0600, fingerprint 586481c13c20, zero leaks verified"
+  },
+  "theme_b_non_disturbance": "verified untouched (URL unchanged, PID 1504895 unchanged, health 200)",
+  "key_gates": {
+    "G12_git_hygiene": "PASS (tag ta-v1.3, clean, 0 real-contract hits)",
+    "G18_store_hygiene": "PASS (5 synthetic seeds only)",
+    "G19_reachability": "PASS (72/72 curl checks)",
+    "G20_hosted_e2e": "PASS (9/9 Chrome steps, 0 key leaks)",
+    "G21_recovery": "PASS (app 5.6s, ngrok 5.3s, cold 2.0s, runbook 9/9)"
+  },
+  "boundaries": "no external sends, no git push, no deletions, no hosted PHI"
+}

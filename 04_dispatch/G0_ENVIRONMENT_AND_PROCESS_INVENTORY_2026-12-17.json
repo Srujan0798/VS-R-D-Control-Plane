@@ -1,0 +1,154 @@
+{
+  "schema": "vs_rdcp_g0_environment_and_process_inventory_v1",
+  "generated_at": "2026-12-17T05:53:35.565681+00:00",
+  "repository_root": "/Users/srujansai/Desktop/VS R&D CP",
+  "git_head": "84a8f8719e3b1f29c4e2560334b7e80e5ebb07b3",
+  "hack7": {
+    "canonical_source_root": "/Users/srujansai/Desktop/South/harness/hack7",
+    "latest_core_tarball": "/Users/srujansai/Desktop/South/harness/hack7/dist/hack7-core-0.1.2.tar.gz",
+    "latest_core_tarball_sha256": "d12825a7fa95f3b49e66f1fc66019a7c226a1f448cef93af1e2968937bf87e5e",
+    "adapter_locations": [
+      "/Users/srujansai/Desktop/Med Dataset/work/hack7_adapter",
+      "/Users/srujansai/Desktop/Med Dataset/work/rx_theme/hack7",
+      "/Users/srujansai/Desktop/ZEE/contract_ocr/hack7_adoption",
+      "/Users/srujansai/Desktop/ZEE/video_finder/hack7",
+      "/Users/srujansai/Desktop/RAGRL",
+      "/Users/srujansai/Desktop/mediaCell/work"
+    ]
+  },
+  "runtime_health_snapshot": {
+    "checked_at": "2026-12-17T05:50:39.741635+00:00",
+    "platform": "Darwin",
+    "supervisor": "Paseo daemon owned OpenCode runtime; no competing launchd service",
+    "owned_mode": {
+      "configured": {
+        "opencode": true,
+        "nvidia-nim": true
+      },
+      "processes": [
+        "19538 17748 Wed Dec 16 20:40:03 2026     opencode serve --hostname 127.0.0.1 --port 0",
+        "20099 17748 Wed Dec 16 20:40:03 2026     opencode serve --hostname 127.0.0.1 --port 0"
+      ],
+      "listening_ports": [
+        65213,
+        65219
+      ],
+      "readiness": "30s startup bound + authenticated server.info in Paseo V2Runtime.start",
+      "recovery": "failed generation is evicted; next acquire starts a fresh dynamic-port server from checkpoint"
+    },
+    "legacy_49374": {
+      "processes": [
+        "41984 15426 Wed Dec 16 08:08:19 2026     /opt/homebrew/Cellar/opencode-v2/2.5.1/bin/opencode serve --service"
+      ],
+      "listener": true,
+      "new_dispatch_allowed": false,
+      "disposition": "drain older sessions; do not kill underneath active work"
+    },
+    "agents": {
+      "running_total": 2,
+      "opencode_running": 0,
+      "independent_nvidia_nim_l2_running": true,
+      "persistent_nvidia_nim_l2_running": false
+    },
+    "runtime_state": "HEALTHY",
+    "consecutive_unhealthy": 0,
+    "circuit_breaker": {
+      "state": "CLOSED",
+      "threshold": 3,
+      "opencode_new_dispatch_allowed": true,
+      "action": "after bounded failures, preserve checkpoints and route eligible work to independent providers; never mark all agents failed"
+    }
+  },
+  "provider_health_summary": {
+    "source": "/Users/srujansai/Desktop/VS R&D CP/04_dispatch/PROVIDER_HEALTH_DASHBOARD.json",
+    "sha256": "b6a44d44119052040db2aa824c44152f8975f8e15f845988371a9e605dac4afb",
+    "provider_cli_table": [
+      "PROVIDER       LABEL                                STATUS        ENABLED     DEFAULT MODE                                                  MODES                                                         ",
+      "claude         Claude                               available     Enabled     auto                                                          Plan Mode, Always Ask, Accept File Edits, Auto mode, Bypass   ",
+      "codex          Codex                                available     Enabled     auto-review                                                   Default Permissions, Auto-review, Full Access                 ",
+      "copilot        Copilot                              available     Enabled     https://agentclientprotocol.com/protocol/session-modes#agent  Agent, Plan, Allow All                                        ",
+      "opencode       OpenCode                             available     Enabled     default                                                       Build, Plan, local, minus1rc-uni, notools                     ",
+      "pi             Pi                                   unavailable   Disabled    default                                                                                                                     ",
+      "omp            Oh My Pi                             unavailable   Disabled    full                                                                                                                        ",
+      "antigravity    Antigravity                          available     Enabled     full-access                                                   Default, Accept edits, Auto, Plan, Full access                ",
+      "hermes         Hermes                               error         Enabled     default                                                                                                                     ",
+      "muse           Muse Code                            unavailable   Disabled    default                                                                                                                     ",
+      "glm-acp-agent  GLM Agent                            available     Enabled     default                                                       Ask for permission, Auto-approve edits, Bypass all permissions",
+      "minimax-code   MiniMax Code                         available     Enabled     default                                                       Default, Plan                                                 ",
+      "grok           Grok                                 available     Enabled     default                                                                                                                     ",
+      "nvidia-nim     NVIDIA NIM (Orc Acc 2 - L2/L1 Only)  available     Enabled     default                                                       Build, Plan                                                   "
+    ]
+  },
+  "paseo_schedules_table": [
+    "ID          NAME                                 CADENCE                            TARGET                                                    STATUS        NEXT RUN                ",
+    "1e237328    L2-4hr-Portfolio-Check               cron:0 */4 * * * (Asia/Kolkata)    new-agent:opencode/zai/glm-4.5-flash                      paused                                ",
+    "35c91398    L1-RAGRL-6hr-Report                  cron:0 */6 * * * (Asia/Kolkata)    new-agent:opencode/pplx-orch-a/perplexity/glm-5.3-flash   paused                                ",
+    "be4eaccb    L1-Medical-6hr-Report                cron:0 */6 * * * (Asia/Kolkata)    new-agent:opencode/zai/glm-4.5-flash                      paused                                ",
+    "c62a666b    L1-VaultVision-6hr-Report            cron:0 */6 * * * (Asia/Kolkata)    new-agent:opencode/opencode/subq-savant-1.4-free          paused                                ",
+    "7c657da3    L1-mediaCell-6hr-Report              cron:0 */6 * * * (Asia/Kolkata)    new-agent:opencode/nvidia/z-ai/glm-5.3-flash              paused                                ",
+    "13e3c5ae    L2-Source-Monitor-WhatsApp           cron:0 * * * * (Asia/Kolkata)      new-agent:opencode/zai/glm-4.5-flash                      paused                                ",
+    "acd53327    L2-Source-Monitor-Official           cron:0 * * * * (Asia/Kolkata)      new-agent:opencode/zai/glm-4.5-flash                      paused                                ",
+    "f2e548af    L2-Portfolio-State-Refresh           cron:*/30 * * * * (Asia/Kolkata)   new-agent:opencode/zai/glm-4.5-flash                      paused                                ",
+    "b5580233    L2-Hourly-Raw-Reread-And-SelfEvolve  cron:20 * * * * (Asia/Kolkata)     new-agent:opencode                                        paused                                ",
+    "e46b6880    VS-CP-HOURLY-RAW-UPDATE              cron:0 * * * * (Asia/Kolkata)      new-agent:opencode/zai/glm-4.5-flash                      paused                                ",
+    "69da1f4a    ZEE-L1-AUTONOMOUS-BOSS               cron:0,30 * * * * (Asia/Kolkata)   new-agent:minimax-code/m:minimax:MiniMax-M3:v:            paused                                ",
+    "4a43af62    MEDIACELL-L1-AUTONOMOUS-BOSS         cron:10,40 * * * * (Asia/Kolkata)  new-agent:minimax-code/m:minimax:MiniMax-M3:v:            paused                                ",
+    "77a0871b    MEDICAL-L1-AUTONOMOUS-BOSS           cron:20,50 * * * * (Asia/Kolkata)  new-agent:minimax-code/m:minimax:MiniMax-M3:v:            paused                                ",
+    "31f1c2d9    L2-AUTO-EVOLVE                       cron:*/45 * * * * (Asia/Kolkata)   new-agent:nvidia-nim/nvidia/minimaxai/minimax-m3.1-flash  active        2026-12-17T06:15:00.000Z"
+  ],
+  "governance_and_memory_hashes": {
+    "AGENTS.md": {
+      "bytes": 9311,
+      "sha256": "d937ab9f092b43bfee12c43d663fb471dd6cc9084f48d746a9bccce82011980c"
+    },
+    "00_governance/STANDING_ORDERS.md": {
+      "bytes": 95832,
+      "sha256": "15900e157775ae86154c32d776e580b2d281d99fab8e98b4968a3cb155b160d2"
+    },
+    "00_governance/OWNER_CONCERNS_AS_RULES_2026-12-13.md": {
+      "bytes": 20423,
+      "sha256": "d7781be7269d5cee286eadce796c4feb9f02d1c7a32a4c9b752da6364d94f5d0"
+    },
+    "00_governance/V8_PROVIDER_RESILIENCE_EXECUTION_CONTINUITY_AGENT_HYGIENE.md": {
+      "bytes": 26957,
+      "sha256": "8ee99515082e27a42521da1d849106147f08db7d59303f03c5c64d72fccf159b"
+    },
+    "00_governance/VIGILANTE_V_VS_RDCP_FOUNDATIONAL_PROTOCOL.md": {
+      "bytes": 59406,
+      "sha256": "5ca8c626dcd02e9a6b456e34893f3b70dcbb27f417a58b4f3e3a2d2735b01cf5"
+    },
+    "01_portfolio/CONTINUOUS_AGENT_SWARM_PROTOCOL.md": {
+      "bytes": 10492,
+      "sha256": "186b03fe82d18805b39782cc1050f984d9d20be0b76837ae2de917509b4fcb07"
+    },
+    "01_portfolio/CURRENT_LIVE_STATE.md": {
+      "bytes": 213658,
+      "sha256": "70a63a716b0369c4af28b99c2aa6a6f28698ffe6ea7e47e8b04cc8b3008c48a7"
+    },
+    "01_portfolio/project_registry.yaml": {
+      "bytes": 7929,
+      "sha256": "ac6ee21d2b9ba6478341a6ddac3a0a57f9bfe6d108f2dbbe3f1e537b917a54ba"
+    },
+    "04_dispatch/RUNTIME_HEALTH_DASHBOARD.json": {
+      "bytes": 1518,
+      "sha256": "3146c779bb170b5293ff55e1ed944603e0710f277477120598cbf2ea1443a80f"
+    },
+    "04_dispatch/PROVIDER_HEALTH_DASHBOARD.json": {
+      "bytes": 7514,
+      "sha256": "b6a44d44119052040db2aa824c44152f8975f8e15f845988371a9e605dac4afb"
+    },
+    "04_dispatch/AGENT_RUNTIME_REGISTRY.json": {
+      "bytes": 129518,
+      "sha256": "9f82e1ae5cd3912fd8ecd3648f4a6adc76cd6f2336fec24d670a531b14c7e953"
+    },
+    "raw.md": {
+      "bytes": 7182841,
+      "sha256": "a064ec49f24b0d34e2b20add568f21adc12023fb8c683c08a5409b68842dea22"
+    },
+    "raw_refined.md": {
+      "bytes": 311140,
+      "sha256": "3b2b2c4476e564a4d21d8469528076bb6f2dcd422f2a15646f52bb21376d4ebf"
+    }
+  },
+  "refreshed_at": "2026-12-17T05:56:40.198020+00:00"
+}

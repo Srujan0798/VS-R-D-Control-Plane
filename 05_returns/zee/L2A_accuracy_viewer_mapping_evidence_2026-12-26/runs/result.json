@@ -1,0 +1,2538 @@
+{
+ "document": {
+  "config_hash": "b983dfdf0090df1c",
+  "engine_version": "ta-engine-1.1.0",
+  "field_schema_version": "zee.theme_a.field_schema.v1",
+  "filename": "Dubuzz Event - REV_Executed (2).pdf",
+  "pages": 22,
+  "parser": {
+   "ocr": {
+    "engine": "tesseract",
+    "tesseract_cmd": "tesseract",
+    "version": "5.5.5"
+   },
+   "ocr_dpi": 150,
+   "pymupdf_version": "1.28.2",
+   "text_layer_min_chars": 100,
+   "unreadable_pages": [
+    22
+   ]
+  },
+  "routes": {
+   "ocr_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22
+   ],
+   "page_classification": "ocr",
+   "text_layer_pages": [],
+   "unreadable_pages": [
+    22
+   ]
+  },
+  "run_id": "TA-40AC3922F4B97148",
+  "sha256": "0109d5f5f01f3c62a0751ea25f134f654e9586fe5df22d1ba47cf877561653db"
+ },
+ "field_schema": {
+  "field_count": 14,
+  "fields": [
+   {
+    "applicable_rule": null,
+    "id": 1,
+    "key": "term_of_agreement",
+    "label": "Term of the Agreement",
+    "label_stakeholder_verbatim": "Term of the Agreement",
+    "labels_searched": [
+     "Term",
+     "Term of the Agreement",
+     "Term of Agreement",
+     "License Period",
+     "Term/Period",
+     "License Term",
+     "Term of License",
+     "Agreement Term",
+     "Duration",
+     "Validity Period",
+     "Period of License"
+    ],
+    "typed_kind": "term",
+    "value_type": "object"
+   },
+   {
+    "applicable_rule": null,
+    "id": 2,
+    "key": "territory",
+    "label": "Territory",
+    "label_stakeholder_verbatim": "Territory",
+    "labels_searched": [
+     "Territory",
+     "Licensed Territory",
+     "Licensing Territory",
+     "Territory of License"
+    ],
+    "typed_kind": "text",
+    "value_type": "string"
+   },
+   {
+    "applicable_rule": null,
+    "id": 3,
+    "key": "excluded_territory",
+    "label": "Excluded Territory",
+    "label_stakeholder_verbatim": "excluded territory",
+    "labels_searched": [
+     "Excluded Territory",
+     "Excluded Territories",
+     "Territory Excluded",
+     "Exception Territory"
+    ],
+    "typed_kind": "text",
+    "value_type": "string"
+   },
+   {
+    "applicable_rule": null,
+    "id": 4,
+    "key": "permitted_languages",
+    "label": "Permitted Languages",
+    "label_stakeholder_verbatim": "Permitted Languages",
+    "labels_searched": [
+     "Permitted Languages",
+     "Authorized Languages",
+     "Authorised Languages",
+     "Licensed Languages"
+    ],
+    "typed_kind": "languages",
+    "value_type": "object"
+   },
+   {
+    "applicable_rule": null,
+    "id": 5,
+    "key": "license_fees_payment_tranches",
+    "label": "License Fees and Payment Tranches",
+    "label_stakeholder_verbatim": "License Fees and Payment Tranches",
+    "labels_searched": [
+     "License Fees",
+     "License Fee / Royalty",
+     "Royalty",
+     "Payment Terms",
+     "Payment Schedule"
+    ],
+    "typed_kind": "fees",
+    "value_type": "object"
+   },
+   {
+    "applicable_rule": null,
+    "id": 6,
+    "key": "dubbing_rights",
+    "label": "Dubbing Rights",
+    "label_stakeholder_verbatim": "Dubbing Rights",
+    "labels_searched": [
+     "Dubbing Rights",
+     "Dubbing",
+     "Right to Dub",
+     "Dubbing/Subtitling"
+    ],
+    "typed_kind": "grant",
+    "value_type": "enum"
+   },
+   {
+    "applicable_rule": null,
+    "id": 7,
+    "key": "subtitling_rights",
+    "label": "Sub-titling Rights",
+    "label_stakeholder_verbatim": "Sub-titling Rights",
+    "labels_searched": [
+     "Sub-titling Rights",
+     "Subtitling Rights",
+     "Subtitle Rights",
+     "Right to Subtitle",
+     "Dubbing/Subtitling"
+    ],
+    "typed_kind": "grant",
+    "value_type": "enum"
+   },
+   {
+    "applicable_rule": null,
+    "id": 8,
+    "key": "exclusivity",
+    "label": "Exclusivity",
+    "label_stakeholder_verbatim": "Exclusivity",
+    "labels_searched": [
+     "Exclusivity",
+     "Exclusive/Non-Exclusive",
+     "Nature of Exclusivity"
+    ],
+    "typed_kind": "exclusivity",
+    "value_type": "enum"
+   },
+   {
+    "applicable_rule": null,
+    "id": 9,
+    "key": "holdback",
+    "label": "Holdback",
+    "label_stakeholder_verbatim": "Holback",
+    "labels_searched": [
+     "Holdback",
+     "Holdback Period",
+     "Hold back",
+     "Hold-back"
+    ],
+    "typed_kind": "holdback",
+    "value_type": "object"
+   },
+   {
+    "applicable_rule": null,
+    "id": 10,
+    "key": "excluded_rights",
+    "label": "Excluded Rights",
+    "label_stakeholder_verbatim": "Excluded Rights",
+    "labels_searched": [
+     "Excluded Rights",
+     "Rights Excluded",
+     "Exclusions"
+    ],
+    "typed_kind": "excluded_rights",
+    "value_type": "object"
+   },
+   {
+    "applicable_rule": null,
+    "id": 11,
+    "key": "specific_restrictions",
+    "label": "Specific Restrictions",
+    "label_stakeholder_verbatim": "Specific Restrictions",
+    "labels_searched": [
+     "Specific Restrictions",
+     "Special Terms",
+     "Additional Terms",
+     "Restrictions"
+    ],
+    "typed_kind": "text",
+    "value_type": "string"
+   },
+   {
+    "applicable_rule": null,
+    "id": 12,
+    "key": "kind_of_licensed_rights",
+    "label": "Kind of Licensed Rights",
+    "label_stakeholder_verbatim": "Kind of Licensed Rights",
+    "labels_searched": [
+     "Kind of Licensed Rights",
+     "Licensed Rights",
+     "Type of Rights",
+     "Rights Granted"
+    ],
+    "typed_kind": "rights",
+    "value_type": "object"
+   },
+   {
+    "applicable_rule": "no_sublicense_language",
+    "id": 13,
+    "key": "name_of_sub_licensee",
+    "label": "Name of the Sub-Licensee",
+    "label_stakeholder_verbatim": "Name of the Sub-Licensee",
+    "labels_searched": [
+     "Sub-Licensee",
+     "Sublicensee",
+     "Sub Licensee"
+    ],
+    "typed_kind": "text",
+    "value_type": "string"
+   },
+   {
+    "applicable_rule": "not_a_youtube_deal",
+    "id": 14,
+    "key": "yt_channels",
+    "label": "Name and link of YT Channels (in case of YT deals)",
+    "label_stakeholder_verbatim": "Name and link of YT Channels incase of YT deals",
+    "labels_searched": [
+     "YT Channels",
+     "YouTube Channels"
+    ],
+    "typed_kind": "yt_channels",
+    "value_type": "list"
+   }
+  ],
+  "schema_version": "zee.theme_a.field_schema.v1",
+  "state_definitions": {
+   "AMBIGUOUS": "Two or more equal-strength statements give different values. All candidates are listed with their evidence; no value is chosen.",
+   "FOUND": "A value was located in the document, its exact quote was verified against the retained page text, its locator is valid, its typed value parsed, and no equal-strength conflicting statement exists.",
+   "NEEDS_REVIEW": "Something relevant was found but cannot be trusted without a human: low confidence, a typed value that did not parse, a malformed or truncated value, low OCR quality, a referenced annexure that is not in the document, a weaker conflicting statement, or unreadable pages. The candidate text is kept under ``candidate``; ``value`` stays null.",
+   "NOT_FOUND_IN_DOCUMENT": "The attribute may apply, but a search of every page (all pages readable) found no matching label or statement. This is a search result, not proof of legal absence.",
+   "NOT_PRESENT": "The attribute is not applicable to this document by an explicit applicability rule backed by a whole-document search (for example YouTube channels in a document that never mentions YouTube). No value exists to extract."
+  },
+  "states": [
+   "FOUND",
+   "NOT_PRESENT",
+   "NOT_FOUND_IN_DOCUMENT",
+   "AMBIGUOUS",
+   "NEEDS_REVIEW"
+  ]
+ },
+ "fields": [
+  {
+   "alternates": [],
+   "candidates": [],
+   "confidence": null,
+   "confidence_components": {},
+   "conflict_flag": false,
+   "evidence": [],
+   "extraction_version": "ta-engine-1.1.0",
+   "id": 1,
+   "key": "term_of_agreement",
+   "label": "Term of the Agreement",
+   "label_stakeholder_verbatim": "Term of the Agreement",
+   "locator": null,
+   "method": null,
+   "notes": [],
+   "ocr_score": null,
+   "page": null,
+   "quote": null,
+   "raw_value": null,
+   "reason": "UNREADABLE_PAGES",
+   "route": null,
+   "search_evidence": {
+    "label_hits": [],
+    "labels_searched": [
+     "Term",
+     "Term of the Agreement",
+     "Term of Agreement",
+     "License Period",
+     "Term/Period",
+     "License Term",
+     "Term of License",
+     "Agreement Term",
+     "Duration",
+     "Validity Period",
+     "Period of License"
+    ],
+    "pages_searched": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21
+    ],
+    "unreadable_pages": [
+     22
+    ]
+   },
+   "state": "NEEDS_REVIEW",
+   "state_definition": "Something relevant was found but cannot be trusted without a human: low confidence, a typed value that did not parse, a malformed or truncated value, low OCR quality, a referenced annexure that is not in the document, a weaker conflicting statement, or unreadable pages. The candidate text is kept under ``candidate``; ``value`` stays null.",
+   "tier": null,
+   "typed_kind": "term",
+   "value": null,
+   "value_locator": null,
+   "value_type": "object"
+  },
+  {
+   "alternates": [],
+   "candidates": [],
+   "confidence": 0.778,
+   "confidence_components": {
+    "base_tier": "definition",
+    "in_annexure": false,
+    "ocr_score": 0.94,
+    "route": "ocr",
+    "tier_confidence": 0.8,
+    "weaker_conflict_penalty": 1.0
+   },
+   "conflict_flag": false,
+   "evidence": [
+    {
+     "label_text": "",
+     "label_variant": "definition",
+     "locator": {
+      "bbox": [
+       143.04,
+       680.16,
+       504.96,
+       714.72
+      ],
+      "char_end": 3295,
+      "char_start": 3132,
+      "coordinate_space": "pdf_points_top_left_unrotated_cropbox_anchored",
+      "kind": "bbox+text_span",
+      "page": 6,
+      "rects": [
+       [
+        143.04,
+        680.16,
+        504.96,
+        689.76
+       ],
+       [
+        143.04,
+        693.6,
+        504.96,
+        703.2
+       ],
+       [
+        143.04,
+        707.52,
+        171.36,
+        714.72
+       ]
+      ],
+      "unit": "pt"
+     },
+     "ocr_score": 0.94,
+     "page": 6,
+     "quote": "“Licensed Territory” shall mean the geographical area for which licensed rights are\nlicensed under this Agreement and more specifi etailed in the Commercial\nTerms.",
+     "role": "primary",
+     "route": "ocr",
+     "value_locator": {
+      "bbox": [
+       143.04,
+       680.16,
+       504.96,
+       714.72
+      ],
+      "char_end": 3295,
+      "char_start": 3132,
+      "coordinate_space": "pdf_points_top_left_unrotated_cropbox_anchored",
+      "kind": "bbox+text_span",
+      "page": 6,
+      "rects": [
+       [
+        143.04,
+        680.16,
+        504.96,
+        689.76
+       ],
+       [
+        143.04,
+        693.6,
+        504.96,
+        703.2
+       ],
+       [
+        143.04,
+        707.52,
+        171.36,
+        714.72
+       ]
+      ],
+      "unit": "pt"
+     },
+     "value_text": "“Licensed Territory” shall mean the geographical area for which licensed rights are\nlicensed under this Agreement and more specifi etailed in the Commercial\nTerms."
+    }
+   ],
+   "extraction_version": "ta-engine-1.1.0",
+   "id": 2,
+   "key": "territory",
+   "label": "Territory",
+   "label_stakeholder_verbatim": "Territory",
+   "locator": {
+    "bbox": [
+     143.04,
+     680.16,
+     504.96,
+     714.72
+    ],
+    "char_end": 3295,
+    "char_start": 3132,
+    "coordinate_space": "pdf_points_top_left_unrotated_cropbox_anchored",
+    "kind": "bbox+text_span",
+    "page": 6,
+    "rects": [
+     [
+      143.04,
+      680.16,
+      504.96,
+      689.76
+     ],
+     [
+      143.04,
+      693.6,
+      504.96,
+      703.2
+     ],
+     [
+      143.04,
+      707.52,
+      171.36,
+      714.72
+     ]
+    ],
+    "unit": "pt"
+   },
+   "method": "sentence_pattern:definition/ocr:tesseract",
+   "notes": [],
+   "ocr_score": 0.94,
+   "page": 6,
+   "quote": "“Licensed Territory” shall mean the geographical area for which licensed rights are\nlicensed under this Agreement and more specifi etailed in the Commercial\nTerms.",
+   "raw_value": "“Licensed Territory” shall mean the geographical area for which licensed rights are licensed under this Agreement and more specifi etailed in the Commercial Terms.",
+   "reason": null,
+   "route": "ocr:tesseract",
+   "search_evidence": {
+    "label_hits": [],
+    "labels_searched": [
+     "Territory",
+     "Licensed Territory",
+     "Licensing Territory",
+     "Territory of License"
+    ],
+    "pages_searched": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21
+    ],
+    "unreadable_pages": [
+     22
+    ]
+   },
+   "state": "FOUND",
+   "state_definition": "A value was located in the document, its exact quote was verified against the retained page text, its locator is valid, its typed value parsed, and no equal-strength conflicting statement exists.",
+   "tier": "definition",
+   "typed_kind": "text",
+   "value": {
+    "raw": "“Licensed Territory” shall mean the geographical area for which licensed rights are licensed under this Agreement and more specifi etailed in the Commercial Terms."
+   },
+   "value_locator": {
+    "bbox": [
+     143.04,
+     680.16,
+     504.96,
+     714.72
+    ],
+    "char_end": 3295,
+    "char_start": 3132,
+    "coordinate_space": "pdf_points_top_left_unrotated_cropbox_anchored",
+    "kind": "bbox+text_span",
+    "page": 6,
+    "rects": [
+     [
+      143.04,
+      680.16,
+      504.96,
+      689.76
+     ],
+     [
+      143.04,
+      693.6,
+      504.96,
+      703.2
+     ],
+     [
+      143.04,
+      707.52,
+      171.36,
+      714.72
+     ]
+    ],
+    "unit": "pt"
+   },
+   "value_type": "string"
+  },
+  {
+   "alternates": [],
+   "candidates": [],
+   "confidence": null,
+   "confidence_components": {},
+   "conflict_flag": false,
+   "evidence": [],
+   "extraction_version": "ta-engine-1.1.0",
+   "id": 3,
+   "key": "excluded_territory",
+   "label": "Excluded Territory",
+   "label_stakeholder_verbatim": "excluded territory",
+   "locator": null,
+   "method": null,
+   "notes": [],
+   "ocr_score": null,
+   "page": null,
+   "quote": null,
+   "raw_value": null,
+   "reason": "UNREADABLE_PAGES",
+   "route": null,
+   "search_evidence": {
+    "label_hits": [],
+    "labels_searched": [
+     "Excluded Territory",
+     "Excluded Territories",
+     "Territory Excluded",
+     "Exception Territory"
+    ],
+    "pages_searched": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21
+    ],
+    "unreadable_pages": [
+     22
+    ]
+   },
+   "state": "NEEDS_REVIEW",
+   "state_definition": "Something relevant was found but cannot be trusted without a human: low confidence, a typed value that did not parse, a malformed or truncated value, low OCR quality, a referenced annexure that is not in the document, a weaker conflicting statement, or unreadable pages. The candidate text is kept under ``candidate``; ``value`` stays null.",
+   "tier": null,
+   "typed_kind": "text",
+   "value": null,
+   "value_locator": null,
+   "value_type": "string"
+  },
+  {
+   "alternates": [],
+   "candidates": [],
+   "confidence": null,
+   "confidence_components": {},
+   "conflict_flag": false,
+   "evidence": [],
+   "extraction_version": "ta-engine-1.1.0",
+   "id": 4,
+   "key": "permitted_languages",
+   "label": "Permitted Languages",
+   "label_stakeholder_verbatim": "Permitted Languages",
+   "locator": null,
+   "method": null,
+   "notes": [],
+   "ocr_score": null,
+   "page": null,
+   "quote": null,
+   "raw_value": null,
+   "reason": "UNREADABLE_PAGES",
+   "route": null,
+   "search_evidence": {
+    "label_hits": [],
+    "labels_searched": [
+     "Permitted Languages",
+     "Authorized Languages",
+     "Authorised Languages",
+     "Licensed Languages"
+    ],
+    "pages_searched": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21
+    ],
+    "unreadable_pages": [
+     22
+    ]
+   },
+   "state": "NEEDS_REVIEW",
+   "state_definition": "Something relevant was found but cannot be trusted without a human: low confidence, a typed value that did not parse, a malformed or truncated value, low OCR quality, a referenced annexure that is not in the document, a weaker conflicting statement, or unreadable pages. The candidate text is kept under ``candidate``; ``value`` stays null.",
+   "tier": null,
+   "typed_kind": "languages",
+   "value": null,
+   "value_locator": null,
+   "value_type": "object"
+  },
+  {
+   "alternates": [],
+   "candidates": [],
+   "confidence": null,
+   "confidence_components": {},
+   "conflict_flag": false,
+   "evidence": [],
+   "extraction_version": "ta-engine-1.1.0",
+   "id": 5,
+   "key": "license_fees_payment_tranches",
+   "label": "License Fees and Payment Tranches",
+   "label_stakeholder_verbatim": "License Fees and Payment Tranches",
+   "locator": null,
+   "method": null,
+   "notes": [],
+   "ocr_score": null,
+   "page": null,
+   "quote": null,
+   "raw_value": null,
+   "reason": "UNREADABLE_PAGES",
+   "route": null,
+   "search_evidence": {
+    "label_hits": [],
+    "labels_searched": [
+     "License Fees",
+     "License Fee / Royalty",
+     "Royalty",
+     "Payment Terms",
+     "Payment Schedule"
+    ],
+    "pages_searched": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21
+    ],
+    "unreadable_pages": [
+     22
+    ]
+   },
+   "state": "NEEDS_REVIEW",
+   "state_definition": "Something relevant was found but cannot be trusted without a human: low confidence, a typed value that did not parse, a malformed or truncated value, low OCR quality, a referenced annexure that is not in the document, a weaker conflicting statement, or unreadable pages. The candidate text is kept under ``candidate``; ``value`` stays null.",
+   "tier": null,
+   "typed_kind": "fees",
+   "value": null,
+   "value_locator": null,
+   "value_type": "object"
+  },
+  {
+   "alternates": [],
+   "candidates": [],
+   "confidence": 0.901,
+   "confidence_components": {
+    "base_tier": "denial",
+    "in_annexure": false,
+    "ocr_score": 0.9532,
+    "route": "ocr",
+    "tier_confidence": 0.92,
+    "weaker_conflict_penalty": 1.0
+   },
+   "conflict_flag": false,
+   "evidence": [
+    {
+     "label_text": "",
+     "label_variant": "denial",
+     "locator": {
+      "bbox": [
+       114.72,
+       535.2,
+       505.44,
+       569.76
+      ],
+      "char_end": 2261,
+      "char_start": 2087,
+      "coordinate_space": "pdf_points_top_left_unrotated_cropbox_anchored",
+      "kind": "bbox+text_span",
+      "page": 8,
+      "rects": [
+       [
+        114.72,
+        535.2,
+        505.44,
+        544.8
+       ],
+       [
+        143.52,
+        548.64,
+        504.96,
+        558.72
+       ],
+       [
+        143.04,
+        562.08,
+        225.12,
+        569.76
+       ]
+      ],
+      "unit": "pt"
+     },
+     "ocr_score": 0.9532,
+     "page": 8,
+     "quote": "2.2 The Licensee shall not have any right to dub or sub-title the Licensed\nMovie(s)/Licensed Program(s) in any language except as provided and agreed in the\nCommercial Terms.",
+     "role": "primary",
+     "route": "ocr",
+     "value_locator": {
+      "bbox": [
+       143.04,
+       535.68,
+       505.44,
+       569.76
+      ],
+      "char_end": 2261,
+      "char_start": 2104,
+      "coordinate_space": "pdf_points_top_left_unrotated_cropbox_anchored",
+      "kind": "bbox+text_span",
+      "page": 8,
+      "rects": [
+       [
+        212.16,
+        535.68,
+        505.44,
+        544.8
+       ],
+       [
+        143.52,
+        548.64,
+        504.96,
+        558.72
+       ],
+       [
+        143.04,
+        562.08,
+        225.12,
+        569.76
+       ]
+      ],
+      "unit": "pt"
+     },
+     "value_text": "shall not have any right to dub or sub-title the Licensed\nMovie(s)/Licensed Program(s) in any language except as provided and agreed in the\nCommercial Terms."
+    }
+   ],
+   "extraction_version": "ta-engine-1.1.0",
+   "id": 6,
+   "key": "dubbing_rights",
+   "label": "Dubbing Rights",
+   "label_stakeholder_verbatim": "Dubbing Rights",
+   "locator": {
+    "bbox": [
+     114.72,
+     535.2,
+     505.44,
+     569.76
+    ],
+    "char_end": 2261,
+    "char_start": 2087,
+    "coordinate_space": "pdf_points_top_left_unrotated_cropbox_anchored",
+    "kind": "bbox+text_span",
+    "page": 8,
+    "rects": [
+     [
+      114.72,
+      535.2,
+      505.44,
+      544.8
+     ],
+     [
+      143.52,
+      548.64,
+      504.96,
+      558.72
+     ],
+     [
+      143.04,
+      562.08,
+      225.12,
+      569.76
+     ]
+    ],
+    "unit": "pt"
+   },
+   "method": "sentence_pattern:denial/ocr:tesseract",
+   "notes": [],
+   "ocr_score": 0.9532,
+   "page": 8,
+   "quote": "2.2 The Licensee shall not have any right to dub or sub-title the Licensed\nMovie(s)/Licensed Program(s) in any language except as provided and agreed in the\nCommercial Terms.",
+   "raw_value": "shall not have any right to dub or sub-title the Licensed Movie(s)/Licensed Program(s) in any language except as provided and agreed in the Commercial Terms.",
+   "reason": null,
+   "route": "ocr:tesseract",
+   "search_evidence": {
+    "label_hits": [],
+    "labels_searched": [
+     "Dubbing Rights",
+     "Dubbing",
+     "Right to Dub",
+     "Dubbing/Subtitling"
+    ],
+    "pages_searched": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21
+    ],
+    "unreadable_pages": [
+     22
+    ]
+   },
+   "state": "FOUND",
+   "state_definition": "A value was located in the document, its exact quote was verified against the retained page text, its locator is valid, its typed value parsed, and no equal-strength conflicting statement exists.",
+   "tier": "denial",
+   "typed_kind": "grant",
+   "value": {
+    "conditions": [
+     "in any language"
+    ],
+    "status": "NOT_GRANTED_BY_DEFAULT"
+   },
+   "value_locator": {
+    "bbox": [
+     143.04,
+     535.68,
+     505.44,
+     569.76
+    ],
+    "char_end": 2261,
+    "char_start": 2104,
+    "coordinate_space": "pdf_points_top_left_unrotated_cropbox_anchored",
+    "kind": "bbox+text_span",
+    "page": 8,
+    "rects": [
+     [
+      212.16,
+      535.68,
+      505.44,
+      544.8
+     ],
+     [
+      143.52,
+      548.64,
+      504.96,
+      558.72
+     ],
+     [
+      143.04,
+      562.08,
+      225.12,
+      569.76
+     ]
+    ],
+    "unit": "pt"
+   },
+   "value_type": "enum"
+  },
+  {
+   "alternates": [],
+   "candidates": [
+    {
+     "confidence": 0.846,
+     "locator": {
+      "bbox": [
+       107.52,
+       591.84,
+       362.88,
+       607.2
+      ],
+      "char_end": 1020,
+      "char_start": 974,
+      "coordinate_space": "pdf_points_top_left_unrotated_cropbox_anchored",
+      "kind": "bbox+text_span",
+      "page": 1,
+      "rects": [
+       [
+        107.52,
+        597.6,
+        177.6,
+        607.2
+       ],
+       [
+        249.12,
+        591.84,
+        362.88,
+        601.92
+       ]
+      ],
+      "unit": "pt"
+     },
+     "method": "table_cell/ocr:tesseract",
+     "notes": [],
+     "page": 1,
+     "quote": "Subtitling Rights\nEnglish (at Licensee's cost)",
+     "raw_value": "English (at Licensee's cost)",
+     "route": "ocr:tesseract",
+     "tier": "table_cell",
+     "value": {
+      "conditions": [
+       "at licensee's cost"
+      ],
+      "status": "UNSPECIFIED"
+     },
+     "value_locator": {
+      "bbox": [
+       249.12,
+       591.84,
+       362.88,
+       601.92
+      ],
+      "char_end": 1020,
+      "char_start": 992,
+      "coordinate_space": "pdf_points_top_left_unrotated_cropbox_anchored",
+      "kind": "bbox+text_span",
+      "page": 1,
+      "rects": [
+       [
+        249.12,
+        591.84,
+        362.88,
+        601.92
+       ]
+      ],
+      "unit": "pt"
+     }
+    }
+   ],
+   "confidence": 0.846,
+   "confidence_components": {
+    "base_tier": "table_cell",
+    "in_annexure": false,
+    "ocr_score": 0.7575,
+    "route": "ocr",
+    "tier_confidence": 0.95,
+    "weaker_conflict_penalty": 1.0
+   },
+   "conflict_flag": false,
+   "evidence": [
+    {
+     "label_text": "Subtitling Rights",
+     "label_variant": "^\\s*(?:s(?:ub-?\\s?|ub)?\\s?t(?:itl|itil|til)i?n?g?\\s+r(?:ight|ights|igths)|s(?:ub-?\\s?|ub)?\\s?t(?:itl|itil|til)i?n?g?|sub-?\\s?titles?\\s+r(?:ight|ights|igths)|right\\s+to\\s+sub-?\\s?title|rights?\\s+to\\s+sub-?\\s?titl\\w*|d(?:ubb|ub|bb)ing\\s*/\\s*s(?:ub-?\\s?|ub)?\\s?t(?:itl|itil|til)i?n?g?|d(?:ubb|ub|bb)ing\\s+(?:and|&)\\s*s(?:ub-?\\s?|ub)?\\s?t(?:itl|itil|til)i?n?g?|sub-?\\s?titling\\s+(?:permission|facility|option))(?:\\s*\\(\\s*(?:s|es|ies|if any|if applicable|yes/no|yes \\| no)\\s*\\)|\\s*/\\s*(?:s|ies)|,\\s*(?:if any|if applicable))?\\s*$",
+     "locator": {
+      "bbox": [
+       107.52,
+       591.84,
+       362.88,
+       607.2
+      ],
+      "char_end": 1020,
+      "char_start": 974,
+      "coordinate_space": "pdf_points_top_left_unrotated_cropbox_anchored",
+      "kind": "bbox+text_span",
+      "page": 1,
+      "rects": [
+       [
+        107.52,
+        597.6,
+        177.6,
+        607.2
+       ],
+       [
+        249.12,
+        591.84,
+        362.88,
+        601.92
+       ]
+      ],
+      "unit": "pt"
+     },
+     "ocr_score": 0.7575,
+     "page": 1,
+     "quote": "Subtitling Rights\nEnglish (at Licensee's cost)",
+     "role": "primary",
+     "route": "ocr",
+     "value_locator": {
+      "bbox": [
+       249.12,
+       591.84,
+       362.88,
+       601.92
+      ],
+      "char_end": 1020,
+      "char_start": 992,
+      "coordinate_space": "pdf_points_top_left_unrotated_cropbox_anchored",
+      "kind": "bbox+text_span",
+      "page": 1,
+      "rects": [
+       [
+        249.12,
+        591.84,
+        362.88,
+        601.92
+       ]
+      ],
+      "unit": "pt"
+     },
+     "value_text": "English (at Licensee's cost)"
+    }
+   ],
+   "extraction_version": "ta-engine-1.1.0",
+   "id": 7,
+   "key": "subtitling_rights",
+   "label": "Sub-titling Rights",
+   "label_stakeholder_verbatim": "Sub-titling Rights",
+   "locator": {
+    "bbox": [
+     107.52,
+     591.84,
+     362.88,
+     607.2
+    ],
+    "char_end": 1020,
+    "char_start": 974,
+    "coordinate_space": "pdf_points_top_left_unrotated_cropbox_anchored",
+    "kind": "bbox+text_span",
+    "page": 1,
+    "rects": [
+     [
+      107.52,
+      597.6,
+      177.6,
+      607.2
+     ],
+     [
+      249.12,
+      591.84,
+      362.88,
+      601.92
+     ]
+    ],
+    "unit": "pt"
+   },
+   "method": "label_row:table_cell/ocr:tesseract",
+   "notes": [
+    "withheld pending review; see candidates[0]"
+   ],
+   "ocr_score": 0.7575,
+   "page": 1,
+   "quote": "Subtitling Rights\nEnglish (at Licensee's cost)",
+   "raw_value": null,
+   "reason": "TYPED_PARSE_FAILED",
+   "route": "ocr:tesseract",
+   "search_evidence": {
+    "label_hits": [
+     {
+      "label": "Subtitling Rights",
+      "page": 1,
+      "variant": "^\\s*(?:s(?:ub-?\\s?|ub)?\\s?t(?:itl|itil|til)i?n?g?\\s+r(?:ight|ights|igths)|s(?:ub-?\\s?|ub)?\\s?t(?:itl|itil|til)i?n?g?|sub-?\\s?titles?\\s+r(?:ight|ights|igths)|right\\s+to\\s+sub-?\\s?title|rights?\\s+to\\s+sub-?\\s?titl\\w*|d(?:ubb|ub|bb)ing\\s*/\\s*s(?:ub-?\\s?|ub)?\\s?t(?:itl|itil|til)i?n?g?|d(?:ubb|ub|bb)ing\\s+(?:and|&)\\s*s(?:ub-?\\s?|ub)?\\s?t(?:itl|itil|til)i?n?g?|sub-?\\s?titling\\s+(?:permission|facility|option))(?:\\s*\\(\\s*(?:s|es|ies|if any|if applicable|yes/no|yes \\| no)\\s*\\)|\\s*/\\s*(?:s|ies)|,\\s*(?:if any|if applicable))?\\s*$"
+     }
+    ],
+    "labels_searched": [
+     "Sub-titling Rights",
+     "Subtitling Rights",
+     "Subtitle Rights",
+     "Right to Subtitle",
+     "Dubbing/Subtitling"
+    ],
+    "pages_searched": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21
+    ],
+    "unreadable_pages": [
+     22
+    ]
+   },
+   "state": "NEEDS_REVIEW",
+   "state_definition": "Something relevant was found but cannot be trusted without a human: low confidence, a typed value that did not parse, a malformed or truncated value, low OCR quality, a referenced annexure that is not in the document, a weaker conflicting statement, or unreadable pages. The candidate text is kept under ``candidate``; ``value`` stays null.",
+   "tier": "table_cell",
+   "typed_kind": "grant",
+   "value": null,
+   "value_locator": {
+    "bbox": [
+     249.12,
+     591.84,
+     362.88,
+     601.92
+    ],
+    "char_end": 1020,
+    "char_start": 992,
+    "coordinate_space": "pdf_points_top_left_unrotated_cropbox_anchored",
+    "kind": "bbox+text_span",
+    "page": 1,
+    "rects": [
+     [
+      249.12,
+      591.84,
+      362.88,
+      601.92
+     ]
+    ],
+    "unit": "pt"
+   },
+   "value_type": "enum"
+  },
+  {
+   "alternates": [],
+   "candidates": [],
+   "confidence": null,
+   "confidence_components": {},
+   "conflict_flag": false,
+   "evidence": [],
+   "extraction_version": "ta-engine-1.1.0",
+   "id": 8,
+   "key": "exclusivity",
+   "label": "Exclusivity",
+   "label_stakeholder_verbatim": "Exclusivity",
+   "locator": null,
+   "method": null,
+   "notes": [],
+   "ocr_score": null,
+   "page": null,
+   "quote": null,
+   "raw_value": null,
+   "reason": "UNREADABLE_PAGES",
+   "route": null,
+   "search_evidence": {
+    "label_hits": [],
+    "labels_searched": [
+     "Exclusivity",
+     "Exclusive/Non-Exclusive",
+     "Nature of Exclusivity"
+    ],
+    "pages_searched": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21
+    ],
+    "unreadable_pages": [
+     22
+    ]
+   },
+   "state": "NEEDS_REVIEW",
+   "state_definition": "Something relevant was found but cannot be trusted without a human: low confidence, a typed value that did not parse, a malformed or truncated value, low OCR quality, a referenced annexure that is not in the document, a weaker conflicting statement, or unreadable pages. The candidate text is kept under ``candidate``; ``value`` stays null.",
+   "tier": null,
+   "typed_kind": "exclusivity",
+   "value": null,
+   "value_locator": null,
+   "value_type": "enum"
+  },
+  {
+   "alternates": [],
+   "candidates": [],
+   "confidence": null,
+   "confidence_components": {},
+   "conflict_flag": false,
+   "evidence": [],
+   "extraction_version": "ta-engine-1.1.0",
+   "id": 9,
+   "key": "holdback",
+   "label": "Holdback",
+   "label_stakeholder_verbatim": "Holback",
+   "locator": null,
+   "method": null,
+   "notes": [],
+   "ocr_score": null,
+   "page": null,
+   "quote": null,
+   "raw_value": null,
+   "reason": "UNREADABLE_PAGES",
+   "route": null,
+   "search_evidence": {
+    "label_hits": [],
+    "labels_searched": [
+     "Holdback",
+     "Holdback Period",
+     "Hold back",
+     "Hold-back"
+    ],
+    "pages_searched": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21
+    ],
+    "unreadable_pages": [
+     22
+    ]
+   },
+   "state": "NEEDS_REVIEW",
+   "state_definition": "Something relevant was found but cannot be trusted without a human: low confidence, a typed value that did not parse, a malformed or truncated value, low OCR quality, a referenced annexure that is not in the document, a weaker conflicting statement, or unreadable pages. The candidate text is kept under ``candidate``; ``value`` stays null.",
+   "tier": null,
+   "typed_kind": "holdback",
+   "value": null,
+   "value_locator": null,
+   "value_type": "object"
+  },
+  {
+   "alternates": [],
+   "candidates": [],
+   "confidence": 0.883,
+   "confidence_components": {
+    "base_tier": "reserved_rights",
+    "in_annexure": false,
+    "ocr_score": 0.9571,
+    "route": "ocr",
+    "tier_confidence": 0.9,
+    "weaker_conflict_penalty": 1.0
+   },
+   "conflict_flag": false,
+   "evidence": [
+    {
+     "label_text": "",
+     "label_variant": "reserved_rights",
+     "locator": {
+      "bbox": [
+       113.28,
+       112.32,
+       505.44,
+       149.28
+      ],
+      "char_end": 232,
+      "char_start": 0,
+      "coordinate_space": "pdf_points_top_left_unrotated_cropbox_anchored",
+      "kind": "bbox+text_span",
+      "page": 19,
+      "rects": [
+       [
+        113.28,
+        112.32,
+        505.44,
+        121.92
+       ],
+       [
+        141.6,
+        125.76,
+        505.44,
+        134.88
+       ],
+       [
+        141.6,
+        139.2,
+        363.36,
+        149.28
+       ]
+      ],
+      "unit": "pt"
+     },
+     "ocr_score": 0.9571,
+     "page": 19,
+     "quote": "15.1 Reservation of Rights: All rights not specifically and expressly granted to the Licensee\nby this Agreement or otherwise created, devised, invented or made available after the\ndate of this Agreement are reserved by the Licensor.",
+     "role": "primary",
+     "route": "ocr",
+     "value_locator": {
+      "bbox": [
+       141.6,
+       112.32,
+       505.44,
+       149.28
+      ],
+      "char_end": 232,
+      "char_start": 5,
+      "coordinate_space": "pdf_points_top_left_unrotated_cropbox_anchored",
+      "kind": "bbox+text_span",
+      "page": 19,
+      "rects": [
+       [
+        141.6,
+        112.32,
+        505.44,
+        121.92
+       ],
+       [
+        141.6,
+        125.76,
+        505.44,
+        134.88
+       ],
+       [
+        141.6,
+        139.2,
+        363.36,
+        149.28
+       ]
+      ],
+      "unit": "pt"
+     },
+     "value_text": "Reservation of Rights: All rights not specifically and expressly granted to the Licensee\nby this Agreement or otherwise created, devised, invented or made available after the\ndate of this Agreement are reserved by the Licensor."
+    },
+    {
+     "label_text": "",
+     "label_variant": "reserved_rights",
+     "locator": {
+      "bbox": [
+       144.48,
+       354.72,
+       508.8,
+       377.28
+      ],
+      "char_end": 1418,
+      "char_start": 1286,
+      "coordinate_space": "pdf_points_top_left_unrotated_cropbox_anchored",
+      "kind": "bbox+text_span",
+      "page": 9,
+      "rects": [
+       [
+        144.48,
+        354.72,
+        508.8,
+        364.32
+       ],
+       [
+        144.48,
+        368.16,
+        335.04,
+        377.28
+       ]
+      ],
+      "unit": "pt"
+     },
+     "ocr_score": 0.9483,
+     "page": 9,
+     "quote": "The rights not expressly granted under the Agreement by the Licensor to the Licensee\nshall be reserved by the Licensor at all times.",
+     "role": "repeat",
+     "route": "ocr",
+     "value_locator": {
+      "bbox": [
+       144.48,
+       354.72,
+       508.8,
+       377.28
+      ],
+      "char_end": 1418,
+      "char_start": 1286,
+      "coordinate_space": "pdf_points_top_left_unrotated_cropbox_anchored",
+      "kind": "bbox+text_span",
+      "page": 9,
+      "rects": [
+       [
+        144.48,
+        354.72,
+        508.8,
+        364.32
+       ],
+       [
+        144.48,
+        368.16,
+        335.04,
+        377.28
+       ]
+      ],
+      "unit": "pt"
+     },
+     "value_text": "The rights not expressly granted under the Agreement by the Licensor to the Licensee\nshall be reserved by the Licensor at all times."
+    }
+   ],
+   "extraction_version": "ta-engine-1.1.0",
+   "id": 10,
+   "key": "excluded_rights",
+   "label": "Excluded Rights",
+   "label_stakeholder_verbatim": "Excluded Rights",
+   "locator": {
+    "bbox": [
+     113.28,
+     112.32,
+     505.44,
+     149.28
+    ],
+    "char_end": 232,
+    "char_start": 0,
+    "coordinate_space": "pdf_points_top_left_unrotated_cropbox_anchored",
+    "kind": "bbox+text_span",
+    "page": 19,
+    "rects": [
+     [
+      113.28,
+      112.32,
+      505.44,
+      121.92
+     ],
+     [
+      141.6,
+      125.76,
+      505.44,
+      134.88
+     ],
+     [
+      141.6,
+      139.2,
+      363.36,
+      149.28
+     ]
+    ],
+    "unit": "pt"
+   },
+   "method": "sentence_pattern:reserved_rights/ocr:tesseract",
+   "notes": [],
+   "ocr_score": 0.9571,
+   "page": 19,
+   "quote": "15.1 Reservation of Rights: All rights not specifically and expressly granted to the Licensee\nby this Agreement or otherwise created, devised, invented or made available after the\ndate of this Agreement are reserved by the Licensor.",
+   "raw_value": "Reservation of Rights: All rights not specifically and expressly granted to the Licensee by this Agreement or otherwise created, devised, invented or made available after the date of this Agreement are reserved by the Licensor.",
+   "reason": null,
+   "route": "ocr:tesseract",
+   "search_evidence": {
+    "label_hits": [],
+    "labels_searched": [
+     "Excluded Rights",
+     "Rights Excluded",
+     "Exclusions"
+    ],
+    "pages_searched": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21
+    ],
+    "unreadable_pages": [
+     22
+    ]
+   },
+   "state": "FOUND",
+   "state_definition": "A value was located in the document, its exact quote was verified against the retained page text, its locator is valid, its typed value parsed, and no equal-strength conflicting statement exists.",
+   "tier": "reserved_rights",
+   "typed_kind": "excluded_rights",
+   "value": {
+    "clause_type": "RESERVATION_OF_RIGHTS"
+   },
+   "value_locator": {
+    "bbox": [
+     141.6,
+     112.32,
+     505.44,
+     149.28
+    ],
+    "char_end": 232,
+    "char_start": 5,
+    "coordinate_space": "pdf_points_top_left_unrotated_cropbox_anchored",
+    "kind": "bbox+text_span",
+    "page": 19,
+    "rects": [
+     [
+      141.6,
+      112.32,
+      505.44,
+      121.92
+     ],
+     [
+      141.6,
+      125.76,
+      505.44,
+      134.88
+     ],
+     [
+      141.6,
+      139.2,
+      363.36,
+      149.28
+     ]
+    ],
+    "unit": "pt"
+   },
+   "value_type": "object"
+  },
+  {
+   "alternates": [],
+   "candidates": [],
+   "confidence": null,
+   "confidence_components": {},
+   "conflict_flag": false,
+   "evidence": [],
+   "extraction_version": "ta-engine-1.1.0",
+   "id": 11,
+   "key": "specific_restrictions",
+   "label": "Specific Restrictions",
+   "label_stakeholder_verbatim": "Specific Restrictions",
+   "locator": null,
+   "method": null,
+   "notes": [],
+   "ocr_score": null,
+   "page": null,
+   "quote": null,
+   "raw_value": null,
+   "reason": "UNREADABLE_PAGES",
+   "route": null,
+   "search_evidence": {
+    "label_hits": [],
+    "labels_searched": [
+     "Specific Restrictions",
+     "Special Terms",
+     "Additional Terms",
+     "Restrictions"
+    ],
+    "pages_searched": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21
+    ],
+    "unreadable_pages": [
+     22
+    ]
+   },
+   "state": "NEEDS_REVIEW",
+   "state_definition": "Something relevant was found but cannot be trusted without a human: low confidence, a typed value that did not parse, a malformed or truncated value, low OCR quality, a referenced annexure that is not in the document, a weaker conflicting statement, or unreadable pages. The candidate text is kept under ``candidate``; ``value`` stays null.",
+   "tier": null,
+   "typed_kind": "text",
+   "value": null,
+   "value_locator": null,
+   "value_type": "string"
+  },
+  {
+   "alternates": [],
+   "candidates": [],
+   "confidence": 0.784,
+   "confidence_components": {
+    "base_tier": "grant_clause",
+    "in_annexure": false,
+    "ocr_score": 0.9563,
+    "route": "ocr",
+    "tier_confidence": 0.8,
+    "weaker_conflict_penalty": 1.0
+   },
+   "conflict_flag": false,
+   "evidence": [
+    {
+     "label_text": "",
+     "label_variant": "grant_clause",
+     "locator": {
+      "bbox": [
+       114.24,
+       481.44,
+       504.96,
+       516.0
+      ],
+      "char_end": 2086,
+      "char_start": 1857,
+      "coordinate_space": "pdf_points_top_left_unrotated_cropbox_anchored",
+      "kind": "bbox+text_span",
+      "page": 8,
+      "rects": [
+       [
+        114.24,
+        481.44,
+        504.96,
+        491.04
+       ],
+       [
+        142.08,
+        494.88,
+        504.96,
+        504.48
+       ],
+       [
+        142.56,
+        508.32,
+        385.92,
+        516.0
+       ]
+      ],
+      "unit": "pt"
+     },
+     "ocr_score": 0.9563,
+     "page": 8,
+     "quote": "2.1 The Licensor hereby grants to the Licensee the Licensed Rights for the Territory, in the\nAuthorized Language during the Licensed Term for the permitted number of Runs in\nthe form and manner as set out in the Commercial Terms.",
+     "role": "primary",
+     "route": "ocr",
+     "value_locator": {
+      "bbox": [
+       142.08,
+       481.44,
+       504.96,
+       516.0
+      ],
+      "char_end": 2086,
+      "char_start": 1865,
+      "coordinate_space": "pdf_points_top_left_unrotated_cropbox_anchored",
+      "kind": "bbox+text_span",
+      "page": 8,
+      "rects": [
+       [
+        160.8,
+        481.44,
+        504.96,
+        491.04
+       ],
+       [
+        142.08,
+        494.88,
+        504.96,
+        504.48
+       ],
+       [
+        142.56,
+        508.32,
+        385.92,
+        516.0
+       ]
+      ],
+      "unit": "pt"
+     },
+     "value_text": "Licensor hereby grants to the Licensee the Licensed Rights for the Territory, in the\nAuthorized Language during the Licensed Term for the permitted number of Runs in\nthe form and manner as set out in the Commercial Terms."
+    }
+   ],
+   "extraction_version": "ta-engine-1.1.0",
+   "id": 12,
+   "key": "kind_of_licensed_rights",
+   "label": "Kind of Licensed Rights",
+   "label_stakeholder_verbatim": "Kind of Licensed Rights",
+   "locator": {
+    "bbox": [
+     114.24,
+     481.44,
+     504.96,
+     516.0
+    ],
+    "char_end": 2086,
+    "char_start": 1857,
+    "coordinate_space": "pdf_points_top_left_unrotated_cropbox_anchored",
+    "kind": "bbox+text_span",
+    "page": 8,
+    "rects": [
+     [
+      114.24,
+      481.44,
+      504.96,
+      491.04
+     ],
+     [
+      142.08,
+      494.88,
+      504.96,
+      504.48
+     ],
+     [
+      142.56,
+      508.32,
+      385.92,
+      516.0
+     ]
+    ],
+    "unit": "pt"
+   },
+   "method": "sentence_pattern:grant_clause/ocr:tesseract",
+   "notes": [],
+   "ocr_score": 0.9563,
+   "page": 8,
+   "quote": "2.1 The Licensor hereby grants to the Licensee the Licensed Rights for the Territory, in the\nAuthorized Language during the Licensed Term for the permitted number of Runs in\nthe form and manner as set out in the Commercial Terms.",
+   "raw_value": "Licensor hereby grants to the Licensee the Licensed Rights for the Territory, in the Authorized Language during the Licensed Term for the permitted number of Runs in the form and manner as set out in the Commercial Terms.",
+   "reason": null,
+   "route": "ocr:tesseract",
+   "search_evidence": {
+    "label_hits": [],
+    "labels_searched": [
+     "Kind of Licensed Rights",
+     "Licensed Rights",
+     "Type of Rights",
+     "Rights Granted"
+    ],
+    "pages_searched": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21
+    ],
+    "unreadable_pages": [
+     22
+    ]
+   },
+   "state": "FOUND",
+   "state_definition": "A value was located in the document, its exact quote was verified against the retained page text, its locator is valid, its typed value parsed, and no equal-strength conflicting statement exists.",
+   "tier": "grant_clause",
+   "typed_kind": "rights",
+   "value": {
+    "items": [
+     "Licensor hereby grants to the Licensee the Licensed Rights for the Territory",
+     "in the Authorized Language during the Licensed Term for the permitted number of Runs in the form",
+     "manner as set out in the Commercial Terms"
+    ],
+    "raw": "Licensor hereby grants to the Licensee the Licensed Rights for the Territory, in the Authorized Language during the Licensed Term for the permitted number of Runs in the form and manner as set out in the Commercial Terms."
+   },
+   "value_locator": {
+    "bbox": [
+     142.08,
+     481.44,
+     504.96,
+     516.0
+    ],
+    "char_end": 2086,
+    "char_start": 1865,
+    "coordinate_space": "pdf_points_top_left_unrotated_cropbox_anchored",
+    "kind": "bbox+text_span",
+    "page": 8,
+    "rects": [
+     [
+      160.8,
+      481.44,
+      504.96,
+      491.04
+     ],
+     [
+      142.08,
+      494.88,
+      504.96,
+      504.48
+     ],
+     [
+      142.56,
+      508.32,
+      385.92,
+      516.0
+     ]
+    ],
+    "unit": "pt"
+   },
+   "value_type": "object"
+  },
+  {
+   "alternates": [],
+   "candidates": [],
+   "confidence": null,
+   "confidence_components": {},
+   "conflict_flag": false,
+   "evidence": [],
+   "extraction_version": "ta-engine-1.1.0",
+   "id": 13,
+   "key": "name_of_sub_licensee",
+   "label": "Name of the Sub-Licensee",
+   "label_stakeholder_verbatim": "Name of the Sub-Licensee",
+   "locator": null,
+   "method": null,
+   "notes": [],
+   "ocr_score": null,
+   "page": null,
+   "quote": null,
+   "raw_value": null,
+   "reason": "UNREADABLE_PAGES",
+   "route": null,
+   "search_evidence": {
+    "label_hits": [],
+    "labels_searched": [
+     "Sub-Licensee",
+     "Sublicensee",
+     "Sub Licensee"
+    ],
+    "pages_searched": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21
+    ],
+    "unreadable_pages": [
+     22
+    ]
+   },
+   "state": "NEEDS_REVIEW",
+   "state_definition": "Something relevant was found but cannot be trusted without a human: low confidence, a typed value that did not parse, a malformed or truncated value, low OCR quality, a referenced annexure that is not in the document, a weaker conflicting statement, or unreadable pages. The candidate text is kept under ``candidate``; ``value`` stays null.",
+   "tier": null,
+   "typed_kind": "text",
+   "value": null,
+   "value_locator": null,
+   "value_type": "string"
+  },
+  {
+   "alternates": [],
+   "candidates": [
+    {
+     "confidence": 0.751,
+     "locator": {
+      "bbox": [
+       95.52,
+       285.6,
+       490.56,
+       402.72
+      ],
+      "char_end": 794,
+      "char_start": 465,
+      "coordinate_space": "pdf_points_top_left_unrotated_cropbox_anchored",
+      "kind": "bbox+text_span",
+      "page": 2,
+      "rects": [
+       [
+        241.92,
+        285.6,
+        490.56,
+        292.32
+       ],
+       [
+        236.16,
+        293.28,
+        482.4,
+        303.36
+       ],
+       [
+        236.16,
+        304.32,
+        273.12,
+        312.96
+       ],
+       [
+        242.4,
+        326.4,
+        299.04,
+        332.64
+       ],
+       [
+        242.4,
+        335.52,
+        472.8,
+        342.24
+       ],
+       [
+        242.4,
+        363.84,
+        283.2,
+        370.08
+       ],
+       [
+        242.4,
+        373.44,
+        472.8,
+        381.12
+       ],
+       [
+        95.52,
+        387.84,
+        477.6,
+        402.72
+       ]
+      ],
+      "unit": "pt"
+     },
+     "method": "url_rows/ocr:tesseract",
+     "notes": [],
+     "page": 2,
+     "quote": "shttps://www.youtube.com/channel/UCISKXHUIORWyJWR3A4ZdPYA\n| Emaxty * httos:/Avww.youtube.com/channel/UC33nfPpzhDFClprN-\n| pvwvww\nFor Web Series:\nhitps:/jwww.youtube.com/channe/UCbxaYZR-7jU_FzZ4Sjipe5Q\nFor Movies:\nhttps//www youtube.com/channel/UCO_jtaScUrySoexeTiJUvGq\n| | https://www.youtube.com/channel/UC33nfPpzhDFClorN-roVVWw",
+     "raw_value": "shttps://www.youtube.com/channel/UCISKXHUIORWyJWR3A4ZdPYA | Emaxty * httos:/Avww.youtube.com/channel/UC33nfPpzhDFClprN- hitps:/jwww.youtube.com/channe/UCbxaYZR-7jU_FzZ4Sjipe5Q https//www youtube.com/channel/UCO_jtaScUrySoexeTiJUvGq | | https://www.youtube.com/channel/UC33nfPpzhDFClorN-roVVWw",
+     "route": "ocr:tesseract",
+     "tier": "url_rows",
+     "value": {
+      "channels": [
+       {
+        "name": "s",
+        "url": "https://www.youtube.com/channel/UCISKXHUIORWyJWR3A4ZdPYA"
+       },
+       {
+        "name": "| Emaxty * | Emaxty * httos:/Avww",
+        "url": "youtube.com/channel/UC33nfPpzhDFClprN-"
+       },
+       {
+        "name": "hitps:/j",
+        "url": "www.youtube.com/channe/UCbxaYZR-7jU_FzZ4Sjipe5Q"
+       },
+       {
+        "name": "https//www https//www",
+        "url": "youtube.com/channel/UCO_jtaScUrySoexeTiJUvGq"
+       },
+       {
+        "name": "| | | |",
+        "url": "https://www.youtube.com/channel/UC33nfPpzhDFClorN-roVVWw"
+       }
+      ],
+      "raw": "shttps://www.youtube.com/channel/UCISKXHUIORWyJWR3A4ZdPYA | Emaxty * httos:/Avww.youtube.com/channel/UC33nfPpzhDFClprN- hitps:/jwww.youtube.com/channe/UCbxaYZR-7jU_FzZ4Sjipe5Q https//www youtube.com/channel/UCO_jtaScUrySoexeTiJUvGq | | https://www.youtube.com/channel/UC33nfPpzhDFClorN-roVVWw",
+      "urls": [
+       "https://www.youtube.com/channel/UCISKXHUIORWyJWR3A4ZdPYA",
+       "youtube.com/channel/UC33nfPpzhDFClprN-",
+       "www.youtube.com/channe/UCbxaYZR-7jU_FzZ4Sjipe5Q",
+       "youtube.com/channel/UCO_jtaScUrySoexeTiJUvGq",
+       "https://www.youtube.com/channel/UC33nfPpzhDFClorN-roVVWw"
+      ]
+     },
+     "value_locator": {
+      "bbox": [
+       95.52,
+       285.6,
+       490.56,
+       402.72
+      ],
+      "char_end": 794,
+      "char_start": 465,
+      "coordinate_space": "pdf_points_top_left_unrotated_cropbox_anchored",
+      "kind": "bbox+text_span",
+      "page": 2,
+      "rects": [
+       [
+        241.92,
+        285.6,
+        490.56,
+        292.32
+       ],
+       [
+        236.16,
+        293.28,
+        482.4,
+        303.36
+       ],
+       [
+        236.16,
+        304.32,
+        273.12,
+        312.96
+       ],
+       [
+        242.4,
+        326.4,
+        299.04,
+        332.64
+       ],
+       [
+        242.4,
+        335.52,
+        472.8,
+        342.24
+       ],
+       [
+        242.4,
+        363.84,
+        283.2,
+        370.08
+       ],
+       [
+        242.4,
+        373.44,
+        472.8,
+        381.12
+       ],
+       [
+        95.52,
+        387.84,
+        477.6,
+        402.72
+       ]
+      ],
+      "unit": "pt"
+     }
+    }
+   ],
+   "confidence": 0.751,
+   "confidence_components": {
+    "base_tier": "url_rows",
+    "in_annexure": false,
+    "ocr_score": 0.5356,
+    "route": "ocr",
+    "tier_confidence": 0.95,
+    "weaker_conflict_penalty": 1.0
+   },
+   "conflict_flag": false,
+   "evidence": [
+    {
+     "label_text": "",
+     "label_variant": "youtube_url_row",
+     "locator": {
+      "bbox": [
+       95.52,
+       285.6,
+       490.56,
+       402.72
+      ],
+      "char_end": 794,
+      "char_start": 465,
+      "coordinate_space": "pdf_points_top_left_unrotated_cropbox_anchored",
+      "kind": "bbox+text_span",
+      "page": 2,
+      "rects": [
+       [
+        241.92,
+        285.6,
+        490.56,
+        292.32
+       ],
+       [
+        236.16,
+        293.28,
+        482.4,
+        303.36
+       ],
+       [
+        236.16,
+        304.32,
+        273.12,
+        312.96
+       ],
+       [
+        242.4,
+        326.4,
+        299.04,
+        332.64
+       ],
+       [
+        242.4,
+        335.52,
+        472.8,
+        342.24
+       ],
+       [
+        242.4,
+        363.84,
+        283.2,
+        370.08
+       ],
+       [
+        242.4,
+        373.44,
+        472.8,
+        381.12
+       ],
+       [
+        95.52,
+        387.84,
+        477.6,
+        402.72
+       ]
+      ],
+      "unit": "pt"
+     },
+     "ocr_score": 0.5356,
+     "page": 2,
+     "quote": "shttps://www.youtube.com/channel/UCISKXHUIORWyJWR3A4ZdPYA\n| Emaxty * httos:/Avww.youtube.com/channel/UC33nfPpzhDFClprN-\n| pvwvww\nFor Web Series:\nhitps:/jwww.youtube.com/channe/UCbxaYZR-7jU_FzZ4Sjipe5Q\nFor Movies:\nhttps//www youtube.com/channel/UCO_jtaScUrySoexeTiJUvGq\n| | https://www.youtube.com/channel/UC33nfPpzhDFClorN-roVVWw",
+     "role": "primary",
+     "route": "ocr",
+     "value_locator": {
+      "bbox": [
+       95.52,
+       285.6,
+       490.56,
+       402.72
+      ],
+      "char_end": 794,
+      "char_start": 465,
+      "coordinate_space": "pdf_points_top_left_unrotated_cropbox_anchored",
+      "kind": "bbox+text_span",
+      "page": 2,
+      "rects": [
+       [
+        241.92,
+        285.6,
+        490.56,
+        292.32
+       ],
+       [
+        236.16,
+        293.28,
+        482.4,
+        303.36
+       ],
+       [
+        236.16,
+        304.32,
+        273.12,
+        312.96
+       ],
+       [
+        242.4,
+        326.4,
+        299.04,
+        332.64
+       ],
+       [
+        242.4,
+        335.52,
+        472.8,
+        342.24
+       ],
+       [
+        242.4,
+        363.84,
+        283.2,
+        370.08
+       ],
+       [
+        242.4,
+        373.44,
+        472.8,
+        381.12
+       ],
+       [
+        95.52,
+        387.84,
+        477.6,
+        402.72
+       ]
+      ],
+      "unit": "pt"
+     },
+     "value_text": "shttps://www.youtube.com/channel/UCISKXHUIORWyJWR3A4ZdPYA\n| Emaxty * httos:/Avww.youtube.com/channel/UC33nfPpzhDFClprN-\nhitps:/jwww.youtube.com/channe/UCbxaYZR-7jU_FzZ4Sjipe5Q\nhttps//www youtube.com/channel/UCO_jtaScUrySoexeTiJUvGq\n| | https://www.youtube.com/channel/UC33nfPpzhDFClorN-roVVWw"
+    }
+   ],
+   "extraction_version": "ta-engine-1.1.0",
+   "id": 14,
+   "key": "yt_channels",
+   "label": "Name and link of YT Channels (in case of YT deals)",
+   "label_stakeholder_verbatim": "Name and link of YT Channels incase of YT deals",
+   "locator": {
+    "bbox": [
+     95.52,
+     285.6,
+     490.56,
+     402.72
+    ],
+    "char_end": 794,
+    "char_start": 465,
+    "coordinate_space": "pdf_points_top_left_unrotated_cropbox_anchored",
+    "kind": "bbox+text_span",
+    "page": 2,
+    "rects": [
+     [
+      241.92,
+      285.6,
+      490.56,
+      292.32
+     ],
+     [
+      236.16,
+      293.28,
+      482.4,
+      303.36
+     ],
+     [
+      236.16,
+      304.32,
+      273.12,
+      312.96
+     ],
+     [
+      242.4,
+      326.4,
+      299.04,
+      332.64
+     ],
+     [
+      242.4,
+      335.52,
+      472.8,
+      342.24
+     ],
+     [
+      242.4,
+      363.84,
+      283.2,
+      370.08
+     ],
+     [
+      242.4,
+      373.44,
+      472.8,
+      381.12
+     ],
+     [
+      95.52,
+      387.84,
+      477.6,
+      402.72
+     ]
+    ],
+    "unit": "pt"
+   },
+   "method": "url_rows/ocr:tesseract",
+   "notes": [
+    "withheld pending review; see candidates[0]"
+   ],
+   "ocr_score": 0.5356,
+   "page": 2,
+   "quote": "shttps://www.youtube.com/channel/UCISKXHUIORWyJWR3A4ZdPYA\n| Emaxty * httos:/Avww.youtube.com/channel/UC33nfPpzhDFClprN-\n| pvwvww\nFor Web Series:\nhitps:/jwww.youtube.com/channe/UCbxaYZR-7jU_FzZ4Sjipe5Q\nFor Movies:\nhttps//www youtube.com/channel/UCO_jtaScUrySoexeTiJUvGq\n| | https://www.youtube.com/channel/UC33nfPpzhDFClorN-roVVWw",
+   "raw_value": null,
+   "reason": "LOW_OCR_CONFIDENCE",
+   "route": "ocr:tesseract",
+   "search_evidence": {
+    "label_hits": [],
+    "labels_searched": [
+     "YT Channels",
+     "YouTube Channels"
+    ],
+    "pages_searched": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21
+    ],
+    "unreadable_pages": [
+     22
+    ]
+   },
+   "state": "NEEDS_REVIEW",
+   "state_definition": "Something relevant was found but cannot be trusted without a human: low confidence, a typed value that did not parse, a malformed or truncated value, low OCR quality, a referenced annexure that is not in the document, a weaker conflicting statement, or unreadable pages. The candidate text is kept under ``candidate``; ``value`` stays null.",
+   "tier": "url_rows",
+   "typed_kind": "yt_channels",
+   "value": null,
+   "value_locator": {
+    "bbox": [
+     95.52,
+     285.6,
+     490.56,
+     402.72
+    ],
+    "char_end": 794,
+    "char_start": 465,
+    "coordinate_space": "pdf_points_top_left_unrotated_cropbox_anchored",
+    "kind": "bbox+text_span",
+    "page": 2,
+    "rects": [
+     [
+      241.92,
+      285.6,
+      490.56,
+      292.32
+     ],
+     [
+      236.16,
+      293.28,
+      482.4,
+      303.36
+     ],
+     [
+      236.16,
+      304.32,
+      273.12,
+      312.96
+     ],
+     [
+      242.4,
+      326.4,
+      299.04,
+      332.64
+     ],
+     [
+      242.4,
+      335.52,
+      472.8,
+      342.24
+     ],
+     [
+      242.4,
+      363.84,
+      283.2,
+      370.08
+     ],
+     [
+      242.4,
+      373.44,
+      472.8,
+      381.12
+     ],
+     [
+      95.52,
+      387.84,
+      477.6,
+      402.72
+     ]
+    ],
+    "unit": "pt"
+   },
+   "value_type": "list"
+  }
+ ],
+ "schema": "zee.theme_a.extraction_result.v1",
+ "summary": {
+  "field_count": 14,
+  "fields_with_verified_quote": 6,
+  "state_counts": {
+   "AMBIGUOUS": 0,
+   "FOUND": 4,
+   "NEEDS_REVIEW": 10,
+   "NOT_FOUND_IN_DOCUMENT": 0,
+   "NOT_PRESENT": 0
+  },
+  "unreadable_pages": [
+   22
+  ]
+ },
+ "validation": {
+  "checks": 87,
+  "failures": [],
+  "ok": true,
+  "withheld": []
+ }
+}

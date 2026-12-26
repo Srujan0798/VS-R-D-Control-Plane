@@ -1,0 +1,58 @@
+{
+  "event_id": "2026-12-15_owner_counterparty_voice_001",
+  "recorded_at": "2026-12-15T03:20:00+05:30",
+  "recording_date": "2026-12-15",
+  "kind": "owner_directive_event",
+  "source": {
+    "filename": "L2 session owner messages 15 Dec (HACK7/Nilesh status directive + counterparty voice correction)",
+    "sha256": "b009d96c8083a349b52cd328b2883b49fdc843991c8b1c883dd2c96d5e3d6b99",
+    "format": "owner typed messages in L2 session; hack7 directive preserved verbatim in raw.md LIVE OWNER INPUT sections"
+  },
+  "summary": "Owner correction on counterparty communication after a jargon-leaking draft reply: (1) 'Hack7' is internal-only vocabulary \u2014 Vinay and Nilesh have never heard it and cannot understand it in a message; replies must be written as Srujan in his own voice, owner-to-CEO for Vinay and engineer-to-engineer for Nilesh, not as generic AI-bot output. (2) L2 must demonstrably read the actual Vinay/Nilesh chats and call transcripts and understand who they are, their history and how to reply to each. (3) Overproduction correction: no speculative draft for a person who has not messaged (a pre-drafted Vinay reply was produced without any pending Vinay message and was deleted). Codified as STANDING_ORDERS 161.",
+  "items": [
+    {
+      "id": "CV01-D01",
+      "class": "DECISION",
+      "speaker": "Srujan (owner)",
+      "statement": "Internal codenames (Hack7, L1/L0, agents, V4, control plane) never appear in any reply meant for Vinay or Nilesh; drafts are written in Srujan's own chat voice matching each counterpart's style.",
+      "evidence": {
+        "source": "L2 session 2026-12-15",
+        "pointer": "owner messages 'hack 7 is mine ... if we reply hack in the message how the hell will he understand'",
+        "short_quote": "hack 7 is mine i if we reply hack in the message how the hell will he understand man"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "CV02-D02",
+      "class": "DECISION",
+      "speaker": "Srujan (owner)",
+      "statement": "Drafts are produced only when that person has an actual pending incoming message; never pre-drafted speculatively.",
+      "evidence": {
+        "source": "L2 session 2026-12-15",
+        "pointer": "owner message 'who the hell said u to give the reply to vinay ... he hasn't yet messaged today'",
+        "short_quote": "who the hell said u to give the reply to vinay ... he hant yet messga etodya"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "CV03-R03",
+      "class": "REQUEST",
+      "speaker": "Srujan (owner)",
+      "statement": "L2 must read the actual Vinay and Nilesh calls, chats and recordings, keep them transcribed and in memory, and understand the relationships and how to contact/reply each of them.",
+      "evidence": {
+        "source": "L2 session 2026-12-15",
+        "pointer": "owner messages 'have u cleayr rea dchek cna dudnerstan hwo they are whoa they rare what ll thier histort'",
+        "short_quote": "have u cleayr rea dchek cna dudnerstan hwo they are whoa they rare what ll thier histort and whta to chata nd how to contat howto rpely them"
+      },
+      "confidence": "high"
+    }
+  ],
+  "routing": {
+    "portfolio": "communication governance",
+    "zee_theme_a": "NO_CHANGE",
+    "zee_theme_b": "NO_CHANGE",
+    "medical_dataset": "NO_CHANGE",
+    "mediacell": "NO_CHANGE"
+  },
+  "external_action": "none"
+}

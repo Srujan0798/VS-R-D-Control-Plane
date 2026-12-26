@@ -1,0 +1,43 @@
+{
+  "packet_id": "MD-2026-12-14-023",
+  "created_at": "2026-12-14T20:15:00+05:30",
+  "target_project": "medical_dataset",
+  "target_l1_agent_id": "828b2946-83bb-4bb3-8cfb-048273e9ee53",
+  "supersedes": "MD-2026-12-14-022 final BLOCKED_PENDING_RESOLUTION disposition",
+  "source_event_id": "2026-12-14_owner_final_output_consolidation_medical_zee_001",
+  "classification": "REQUIRED_DETECTOR_BASELINE_RESTORATION_FINAL_RECHECK_AND_COMPLETE_PROJECT_AUDIT",
+  "priority": "CRITICAL",
+  "summary": "The Variant-2 candidate has four stable WAVs, DOCX and manifest with staged residual=0, but the live detector drifted from required dea4fa66 to c98a1089. The owner's protocol requires actual completion and a complete audit, not an abandoned blocked delivery. Restore the known required baseline, rerun the staged-byte gate, and audit every requested dataset/variant before any pause.",
+  "source_evidence": {
+    "return": "05_returns/medical_dataset/MEDICAL_AUDIO_VARIANT2_RETURN_2026-12-14.md",
+    "required_detector_sha_prefix": "dea4fa66",
+    "drifted_detector_sha256": "c98a1089aa0c65fe031469fd7a640402d057c628c77db3cb92d19642148b1414",
+    "candidate": "SEND_TO_VINAY_VARIANT2 with four stable WAVs, corrected dp_S2 sha 2e6994b9, DOCX and manifest",
+    "static_l2_verification": "05_returns/medical_dataset/L2_MEDICAL_VARIANT2_STATIC_VERIFICATION_2026-12-14.json"
+  },
+  "instructions": [
+    "L1 assigns a narrow L0/local execution task; no Graphify or unrelated work. Hosted agents receive only code, paths, counts and hashes, never patient audio/transcripts/ASR text.",
+    "Locate the preserved required dea4fa66 detector snapshot from the existing medical snapshot/evidence stores. Verify its full hash before use. Preserve current drifted c98a1089 as a separate evidence copy; do not delete or silently overwrite history.",
+    "Restore the required detector file to the live path solely to remove the unauthorized unlogged drift; this is baseline restoration, not detector tuning or adoption of a new candidate. Verify the restored full SHA-256 and record it.",
+    "Run the existing detector selftests/regression gates without opening or tuning on holdouts. Then rerun the L1 staged-byte residual wrapper against the exact four current SEND_TO_VINAY_VARIANT2 WAVs using the restored baseline. Do not use the stock wrapper path that reads the old rejected work/deid/dp_S2.",
+    "If restored-baseline staged residuals are all zero and other gates pass, update the return/manifest/DOCX only as needed to reflect the verified baseline and actual command output. If any residual is nonzero, preserve the candidate and issue a precise local correction/recheck result; do not send or claim ready.",
+    "Correct prior STATUS only by append: MD-022 was blocked on drift; MD-023 records restoration hash, commands and final result. No false PASS or absolute anonymization/privacy claim.",
+    "In parallel using aggregate existing evidence only, audit every originally requested Medical dataset/variant: original requirement, existing output, missing work/records, validation, exact path and status. Variant 2 alone cannot close the project. If another requirement is incomplete, create a precise local packet and complete it before the hold; otherwise cite complete evidence for each.",
+    "L1 independently verifies final bytes and the complete-project audit before marking READY_FOR_SRUJAN_REVIEW. Human ear-check and Srujan-only external delivery remain mandatory."
+  ],
+  "acceptance_criteria": [
+    "Live detector restored and independently verified at the required dea4fa66 full hash, drifted file preserved separately",
+    "All four final staged WAVs reproduce zero audible residuals under the restored baseline with no stock-path substitution",
+    "WAV hashes/durations, DOCX, manifest and return agree with actual final recheck output; REAL_RUN_OPEN absent",
+    "Complete-project audit covers every requested dataset/variant and any remaining work is completed or explicitly evidenced as outside the original request",
+    "Independent L1 acceptance before READY_FOR_SRUJAN_REVIEW; no agent send or anonymization claim"
+  ],
+  "excluded_scope": [
+    "No detector improvement/tuning, holdout edits, raw-source processing, Graphify, hosted patient content, downloads, external contact, deletion or human ear-check claim"
+  ],
+  "approval_required": false,
+  "approval_basis": "Owner's 14 Dec protocol explicitly requires actual completed Medical deliverables and every variant audited before pause",
+  "delivery_status": "pending",
+  "acknowledged": false,
+  "confidence": "high for the measured mismatch and required restoration path"
+}

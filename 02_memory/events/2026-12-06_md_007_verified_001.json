@@ -1,0 +1,28 @@
+{
+  "event_id": "2026-12-06_md_007_verified_001",
+  "ts": "2026-12-06T23:26:00+05:30",
+  "type": "L1_RETURN_VERIFICATION",
+  "project": "medical_dataset",
+  "packet_id": "MD-2026-12-06-007",
+  "executing_agent_id": "a7fc9728-6729-4125-8449-6e8f3bbf56e0",
+  "agent_lifecycle_at_verification": "idle/closed (finished)",
+  "return_path": "05_returns/medical_dataset/MD-2026-12-06-007_return.md",
+  "return_sha256": "b4f5c400da86ae0530ba34ee4e9c5e66017f5c82b60985d3365ad6ef6c987cb3",
+  "verdict": "PASS, no defects. V2+V4a combined removes 6/6 FPs at zero gold cost in preregistered simulation; detector untouched.",
+  "claims_confirmed": [
+    {"claim": "Return sha b4f5c400... identical CP + in-checkout copies (cmp clean)", "evidence": "L1 shasum + cmp both copies", "confidence": "high"},
+    {"claim": "Preregistration ordering: prereg snapshot 23:01:12 (sha bf163671...) precedes simulation output variants_summary.json 23:02:52; diagnosis artefacts (recheck_*.json 22:58-59) precede preregistration as packet design requires (diagnose -> preregister -> simulate)", "evidence": "L1 stat on prereg + variants_summary mtimes; return §3 snapshot proof", "confidence": "high"},
+    {"claim": "Simulation totals exact: control reproduces MD-006 (36 spans, gold 16/16, FP 6); V4a alone 2/2 remaining-FP removed gold lost 0 viable; V4b 1/2 gold 0 viable; V4c 2/2 but gold lost 1 (NAME_D) NOT VIABLE; V2+V4a 6/6 gold lost 0 new spans 0 VIABLE; V2+V4b 5/6 gold 0 viable; V2+V4c gold lost 1 NOT VIABLE", "evidence": "L1 read variants_summary.json directly — every fp_removed/gold_lost/viable field matches return §4 table and agent summary; first-pass prediction misses (V4a 3 vs 4 predicted, V4b 1 vs 2, V4c gold 1 vs 2 predicted) disclosed in return §4 and consistent with first_pass_removed counts", "confidence": "high"},
+    {"claim": "Diagnosis grounded: remaining two FPs are anchorless unique-core bare pairs immediately followed by numeral runs (2 and 3 tokens), audible-outside subset (640/960 ms); gold NAME_P spans 0/4 numeral-next; core lengths alone do not separate", "evidence": "return §2/§3 tables from stored-artefact replay (recheck_*.json present 22:58-59 before preregistration, as packet sequences diagnose->preregister->simulate)", "confidence": "high"},
+    {"claim": "Gate scripts byte-unchanged (dea4fa66/96168d18/bff07285/8ea10e28/335b821d match MD-005/006 verified values); snapshots untouched; holdout_v3 mtime 2026-12-04 22:03; REAL_RUN_OPEN absent; Step 0 sha matched registered snapshot (packet-brief 1-char hash transcription typo correctly resolved against live=snapshot=return)", "evidence": "L1 shasum all five scripts + snapshot dir; stat holdout_v3; ls REAL_RUN_OPEN"}
+  ],
+  "defects_found_in_the_return": [],
+  "substantive_finding": "The precision fault now has a measured candidate fix shape: V2 (no repeated token core) + V4a (anchorless unique-core span immediately followed by a numeral run) together remove all six NAME_P FPs (l3_04/09/18/20/22/25) with zero gold loss and zero new spans on the 26-file replay — both preregistered before simulation, both key-blind. V4c (stopword-next) is the cautionary twin: same FP removal but loses 1 gold NAME_D, correctly NOT VIABLE. Recommendation recorded only: applying V2+V4a needs its own snapshot-before-gate detector packet conditioned on Srujan's pending MD-005 deviation decision (dea4 baseline accept/reverse) — neither presumed here. Robustness beyond the 26 synthetic files is the next evidence leg (MD-008).",
+  "risks_carried_forward": [
+    "Viability is measured on the same 26 synthetic files the FPs came from — shape rules were preregistered blind to outcomes per-file predictions, but generalisation to real ASR noise is unmeasured (W3.4 remains closed regardless).",
+    "V4a's numeral-neighbour trigger could in principle suppress a genuine name followed by an age/quantity numeral in real speech — MD-008 robustness over l2-family stored texts is designed to probe exactly that class.",
+    "MD-005 deviations (attempt budget, metric correction) still await Srujan's decision; MD-007 builds on dea4fa66 as live state without presuming it."
+  ],
+  "next_dispatch": "MD-2026-12-06-008 (V2+V4a robustness simulation over stored l2-family texts, NO detector edit) — keep-working directive, fresh lead on subq route",
+  "confidence": "high"
+}

@@ -1,0 +1,26 @@
+{
+  "event": "L2_MEDICAL_CELL_N4_SCRUB_ACCEPTANCE",
+  "accepted_at": "2026-12-19T01:06:51.011612+05:30",
+  "candidate": "/Users/srujansai/Desktop/Med Dataset/work/l2_1423/medical_cell_n4_scrub/L1_RETURN.json",
+  "acceptance_state": "N4 SCRUB COMPLETE \u2014 prior ACCEPTED_WITH_DEFECTS unchanged",
+  "independent_reproduction": {
+    "manifest_command": "shasum -a 256 -c L1_MANIFEST.txt",
+    "entries_ok": 13,
+    "errors": 0,
+    "redacted_payload_zero_hit_scan": []
+  },
+  "handoff_map": {
+    "owner_facing": "redacted/W4_QA_REISSUE_REDACTED.json",
+    "lane_internal": "redacted/scratch/* (NON-OWNER-FACING)",
+    "restricted_history": "history/restricted/* (do not circulate)"
+  },
+  "owner_gates": [
+    "human ear-check",
+    "visual/privacy/clinical review",
+    "independent human gold",
+    "external delivery/release blocked",
+    "G-TRAIN closed",
+    "G-PHI closed"
+  ],
+  "next_dispatch": "None required until owner decision lands; accepted lanes remain untouched."
+}

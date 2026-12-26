@@ -1,0 +1,34 @@
+{
+  "event_id": "2026-12-16_owner_v8_provider_resilience_001",
+  "kind": "OWNER_DIRECTIVE",
+  "recorded_at": "2026-12-16T10:20:00+05:30",
+  "confidence": "high",
+  "source": {
+    "speaker": "Srujan",
+    "channel": "persistent VS-L2-ORCHESTRATOR owner message",
+    "canonical_file": "00_governance/V8_PROVIDER_RESILIENCE_EXECUTION_CONTINUITY_AGENT_HYGIENE.md",
+    "sha256": "8ee99515082e27a42521da1d849106147f08db7d59303f03c5c64d72fccf159b",
+    "title": "V8 — Provider Resilience, Execution Continuity & Agent Hygiene"
+  },
+  "explicit_decisions": [
+    "Apply V8 operationally; do not merely store or acknowledge it.",
+    "Eliminate the fixed-port OpenCode single point of failure and establish independent execution/provider routes.",
+    "Use isolated NVIDIA account 2 only for L2 and selected L1 roles; preserve account 1.",
+    "Recover through the existing L2/L1/L0 hierarchy from checkpoints, not blanket restarts.",
+    "Preserve completed reusable agents, paused future projects and temporarily quota-limited providers.",
+    "Quarantine confirmed disposable duplicates/trials under a manifest; no name/color/age-only cleanup.",
+    "Use healthy FreeLLMAPI/PPLX/free routes, actual quota/reset evidence and bounded probes.",
+    "Complete the five-image Medical subtask locally without creating a new project or sending externally."
+  ],
+  "execution_evidence": {
+    "runtime": "04_dispatch/RUNTIME_HEALTH_DASHBOARD.json and 04_dispatch/OPENCODE_INCIDENT_AND_CORRECTIVE_ACTION_2026-12-16.md",
+    "providers": "04_dispatch/PROVIDER_HEALTH_DASHBOARD.json and 04_dispatch/provider_audits/",
+    "hygiene": "04_dispatch/AGENT_HYGIENE_MANIFEST_2026-12-16.json",
+    "schedule": "31f1c2d9 uses nvidia-nim/nvidia/minimaxai/minimax-m3.1-flash with archiveOnFinish=true",
+    "reset_checks": ["d194791b", "7e8d8ef3"],
+    "theme_a": "05_returns/zee/THEME_A_L2_RECONCILIATION_2026-12-16.md",
+    "theme_b": "05_returns/zee/THEME_B_V5_FINAL_RELEASE_DECISION_2026-12-16.md and 05_returns/zee/THEME_B_V5_L2_VERDICT_2026-12-16.md",
+    "medical": "05_returns/medical_dataset/MEDICAL_PRESCRIPTION_L2_ACCEPTANCE_2026-12-16.md"
+  },
+  "privacy_and_authority": "No patient text/images emitted to hosted L2 context; no external send; no permanent project-directory deletion; no git push; no unsupported clinical or production claim."
+}

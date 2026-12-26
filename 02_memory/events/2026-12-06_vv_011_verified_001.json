@@ -1,0 +1,30 @@
+{
+  "event_id": "2026-12-06_vv_011_verified_001",
+  "ts": "2026-12-06T21:28:00+05:30",
+  "type": "L1_RETURN_VERIFICATION",
+  "project": "vault_vision",
+  "packet_id": "VV-2026-12-06-011",
+  "executing_agent_id": "1b29392c-4f46-4f28-8819-fd946e40a131",
+  "agent_lifecycle_at_verification": "idle/closed (finished)",
+  "return_path": "05_returns/vault_vision/VV-2026-12-06-011_return.md (L1-copied byte-identical from South workspace)",
+  "return_sha256": "18eabb1491eb253b3abd942353a2686c3137790c4a4f9fdbe9c57d8fab06a402",
+  "verdict": "PASS with one low defect. Clean candidate built as labelled sidecar; source disposition surprise (no Urdu/Malayalam/Odia rows) independently confirmed.",
+  "claims_confirmed": [
+    {"claim": "Return sha 18eabb14...; WT file 32312efe...; candidate+manifest+dispositions hashes as returned", "evidence": "shasum -a 256 reproduces return/WT/candidate (e1f0c60c...)/manifest (4cfac46a...)/row_dispositions (249af64f...)", "confidence": "high"},
+    {"claim": "Canonical source EXAM_PROPOSAL.csv: 2,569 rows, sha e1f0c60c677a5ebc8eb04f1a15b1c070ef30a89c0d7e43cb53e75fc034d7d4d6; languages Bengali 91 / English 1633 / Hindi 334 / Konkani 24 / Maithili 131 / Marathi 101 / Punjabi 23 / Sanskrit 120 / Sindhi 5 / Tamil 107; zero Urdu/Malayalam/Odia rows", "evidence": "L1 counted language column directly from the CSV (2,569 rows) — exact match with return; source sha matches EXAM_PROPOSAL.sha256 per return and L1 shasum", "confidence": "high"},
+    {"claim": "Candidate sidecar byte-identical to source (sha e1f0c60c... both), labelled PROPOSAL_NOT_APPROVED; score-as-is rows (Punjabi 23/Hindi 334/Bengali 91) identical by construction", "evidence": "shasum of sidecar CSV equals source sha; STATUS 21:25 line concurs (Urdu=0 Malayalam_dropped=0)", "confidence": "high"},
+    {"claim": "Canonical EXAM_PROPOSAL_CLEAN.csv NOT created or modified by this packet", "evidence": "harness/pre_lv5/data/EXAM_PROPOSAL_CLEAN.csv mtime 2026-11-13 09:03 (pre-existing, weeks before packet), sha 7fceeb46... matches return's stated retained hash; source EXAM_PROPOSAL.csv mtime 2026-11-12 unchanged", "confidence": "high"},
+    {"claim": "Boundaries held", "evidence": "hard_negatives_v1.json unchanged 03c90b7d...; R-LEAK/M2 disclosures restated; no freeze/re-score/metric/inference/transcription occurred per return + STATUS; WT Result section line 24 'Status: CLOSED — PASS'", "confidence": "high"}
+  ],
+  "defects_found_in_the_return": [
+    {"severity": "low", "defect": "WT header inconsistency: WT-VV-L26-CLEAN-CANDIDATE-20261206.md line 3 still reads 'Status: ACTIVE' while its Result section (line 24) records 'Status: CLOSED — PASS'. Prior WT blocks (VV-008/009/010) updated the header itself. A board reader scanning headers could misread the block as open. Substance (closure recorded, STATUS PASS logged) is intact.", "confidence": "high"}
+  ],
+  "substantive_finding": "Two facts for Srujan's freeze decision: (1) the canonical EXAM_PROPOSAL has no Urdu, Malayalam or Odia rows at all, so the L26 re-extract/drop dispositions are vacuous on the current source and the clean candidate equals the source byte-for-byte; (2) a stale EXAM_PROPOSAL_CLEAN.csv from 13 Nov already sits at the canonical freeze path with different content (693,187 bytes, sha 7fceeb46..., vs source 840,319 bytes e1f0c60c...). Freezing must explicitly supersede/replace that stale file — it must not be mistaken for the L26 clean candidate. Whether the absence of Urdu/Malayalam/Odia from EXAM_PROPOSAL itself is intended is an owner question this packet surfaces, not resolves.",
+  "risks_carried_forward": [
+    "Stale November CLEAN file at the freeze path is a confusion hazard for any future freeze/sign-off act.",
+    "R-LEAK 78.9% inherited; no scores exist for the candidate (by packet design).",
+    "VV-L23 UNROUTED items remain open (30-row check, dhash eyeballs, writer-id)."
+  ],
+  "next_dispatch": "VV-2026-12-06-012 (VV-L27 missing-assets census + options, WT-VV-L27-CENSUS-20261206 first) — keep-working directive",
+  "confidence": "high"
+}

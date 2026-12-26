@@ -1,0 +1,297 @@
+{
+  "artifact_schema": "raw-oid-citation-sample-2",
+  "artifact_type": "citation-sample",
+  "body_included": false,
+  "check_summary": {
+    "blocked": 1,
+    "fail": 2,
+    "not_run": 1,
+    "pass": 2,
+    "safe_for_acceptance": false,
+    "total": 7,
+    "unresolved": 1
+  },
+  "checks": [
+    {
+      "check_id": "source-path-integrity",
+      "evidence": [
+        {
+          "path": "00_governance/OWNER_CONCERNS_AS_RULES_2026-12-13.md",
+          "reason": "ordered path absent and the source-vault index names no usable relocation; archive copies are not read",
+          "sha256": null,
+          "status": "BLOCKED"
+        }
+      ],
+      "items_checked": 8,
+      "purpose": "every ordered source resolves at its ordered path or through an authoritative relocation",
+      "reason": "1 ordered source(s) could not be resolved",
+      "result_count": null,
+      "safe_for_acceptance": false,
+      "state": "BLOCKED"
+    },
+    {
+      "check_id": "anchored-evidence-currency",
+      "evidence": [
+        {
+          "anchor_candidate_count": 1,
+          "anchor_status": "LOCATED",
+          "statement_id": "pointer-entry-count",
+          "status": "UNRESOLVED"
+        },
+        {
+          "anchor_candidate_count": 24,
+          "anchor_status": "AMBIGUOUS",
+          "statement_id": "no-agent-send",
+          "status": "AMBIGUOUS"
+        }
+      ],
+      "items_checked": 6,
+      "purpose": "anchored evidence is current enough to be used as a check input",
+      "reason": "anchored evidence is stale, unresolved or ambiguous, so a downstream verdict is not established",
+      "result_count": null,
+      "safe_for_acceptance": false,
+      "state": "UNRESOLVED"
+    },
+    {
+      "check_id": "stakeholder-omission",
+      "evidence": [
+        {
+          "anchor_candidate_count": 24,
+          "anchor_resolution_method": "unresolved_ambiguous",
+          "anchor_status": "AMBIGUOUS",
+          "requirement_count": 2
+        }
+      ],
+      "items_checked": null,
+      "purpose": "no stakeholder requirement is omitted from the dispatch text",
+      "reason": "dispatch evidence is unavailable: unresolved_ambiguous; 24 candidate line(s) recorded",
+      "result_count": null,
+      "safe_for_acceptance": false,
+      "state": "NOT_RUN"
+    },
+    {
+      "check_id": "instruction-reduction",
+      "evidence": [
+        {
+          "lost_phrases": [],
+          "owner_record_ids": [],
+          "reduced": false
+        }
+      ],
+      "items_checked": 1,
+      "purpose": "the candidate text does not reduce the owner instruction",
+      "reason": null,
+      "result_count": 0,
+      "safe_for_acceptance": true,
+      "state": "PASS"
+    },
+    {
+      "check_id": "contradiction-detection",
+      "evidence": [
+        {
+          "left": "raw-header-counts",
+          "right": "pointer-entry-count",
+          "status": "CONTRADICTED"
+        },
+        {
+          "left": "pointer-pause-19",
+          "right": "gate-pause-set",
+          "status": "CONTRADICTED"
+        },
+        {
+          "left": "hack7-gate-open",
+          "right": "portfolio-hack7-claim",
+          "status": "CONTRADICTED"
+        }
+      ],
+      "items_checked": 3,
+      "purpose": "every declared contradiction pair is evaluated and shown",
+      "reason": "declared pairs disagree",
+      "result_count": 3,
+      "safe_for_acceptance": false,
+      "state": "FAIL"
+    },
+    {
+      "check_id": "evidence-claim-measurement",
+      "evidence": [
+        {
+          "claim_id": "snap-01_portfolio-L2_ACTIVE_ORDER.md",
+          "measurement": "STALE",
+          "path": "01_portfolio/L2_ACTIVE_ORDER.md"
+        },
+        {
+          "claim_id": "snap-01_portfolio-portfolio_state.yaml",
+          "measurement": "MATCH",
+          "path": "01_portfolio/portfolio_state.yaml"
+        },
+        {
+          "claim_id": "snap-01_portfolio-project_registry.yaml",
+          "measurement": "STALE",
+          "path": "01_portfolio/project_registry.yaml"
+        },
+        {
+          "claim_id": "snap-raw.md",
+          "measurement": "STALE",
+          "path": "raw.md"
+        },
+        {
+          "claim_id": "snap-09_hack7_adaptation-SOUTH_HACK7_ACCEPTANCE_GATE.md",
+          "measurement": "MATCH",
+          "path": "09_hack7_adaptation/SOUTH_HACK7_ACCEPTANCE_GATE.md"
+        },
+        {
+          "claim_id": "snap-06_reports-2026-12-18_MORNING_STATUS.md",
+          "measurement": "MATCH",
+          "path": "06_reports/2026-12-18_MORNING_STATUS.md"
+        },
+        {
+          "claim_id": "snap-05_returns-zee-L1_THEME_B_RAMP_HOLD_2026-12-17.md",
+          "measurement": "ABSENT",
+          "path": "05_returns/zee/L1_THEME_B_RAMP_HOLD_2026-12-17.md"
+        },
+        {
+          "claim_id": "snap-06_reports-2026-12-17_NIGHT_SEND_PACK.md",
+          "measurement": "MATCH",
+          "path": "06_reports/2026-12-17_NIGHT_SEND_PACK.md"
+        }
+      ],
+      "items_checked": 8,
+      "purpose": "every stored evidence claim still matches the live file",
+      "reason": "at least one stored claim no longer matches the live file",
+      "result_count": 4,
+      "safe_for_acceptance": false,
+      "state": "FAIL"
+    },
+    {
+      "check_id": "current-truth-promotion",
+      "evidence": [],
+      "items_checked": 26,
+      "purpose": "no blocked, ambiguous, unresolved or textless statement is promoted into current truth",
+      "reason": null,
+      "result_count": 0,
+      "safe_for_acceptance": true,
+      "state": "PASS"
+    }
+  ],
+  "checks_are_not_acceptance": true,
+  "cited_owner_records": [],
+  "current_truth_ids": [
+    "register-raw-verbatim",
+    "pointer-how-l2",
+    "pointer-pause-1620",
+    "vinay-2205",
+    "snap-01_portfolio-L2_ACTIVE_ORDER.md-fresh-measure",
+    "snap-01_portfolio-portfolio_state.yaml",
+    "snap-01_portfolio-project_registry.yaml-fresh-measure",
+    "snap-raw.md-fresh-measure",
+    "snap-09_hack7_adaptation-SOUTH_HACK7_ACCEPTANCE_GATE.md",
+    "snap-06_reports-2026-12-18_MORNING_STATUS.md",
+    "snap-06_reports-2026-12-17_NIGHT_SEND_PACK.md"
+  ],
+  "excluded_from_current_truth": [
+    {
+      "reason": "the cited source is absent and no text was invented",
+      "statement_id": "owner-concerns-source-blocked",
+      "status": "MISSING"
+    },
+    {
+      "reason": "the stored measurement no longer matches the live file",
+      "statement_id": "raw-header-counts",
+      "status": "STALE"
+    },
+    {
+      "reason": "existence, hashes and line ranges are evidence, not an asserted sentence",
+      "statement_id": "raw-file-citation",
+      "status": "CITED"
+    },
+    {
+      "reason": "the evidence could not be resolved to a single source",
+      "statement_id": "pointer-entry-count",
+      "status": "UNRESOLVED"
+    },
+    {
+      "reason": "a named counter-record disagrees; both stay visible",
+      "statement_id": "pointer-pause-19",
+      "status": "CONTRADICTED"
+    },
+    {
+      "reason": "the anchor matched more than one line and no policy was declared",
+      "statement_id": "no-agent-send",
+      "status": "AMBIGUOUS"
+    },
+    {
+      "reason": "the content is withheld by policy",
+      "statement_id": "pointer-medical-tail-withheld",
+      "status": "PRESENT_WITHHELD"
+    },
+    {
+      "reason": "a named counter-record disagrees; both stay visible",
+      "statement_id": "gate-pause-set",
+      "status": "CONTRADICTED"
+    },
+    {
+      "reason": "a named counter-record disagrees; both stay visible",
+      "statement_id": "hack7-gate-open",
+      "status": "CONTRADICTED"
+    },
+    {
+      "reason": "the stored measurement no longer matches the live file",
+      "statement_id": "portfolio-hack7-claim",
+      "status": "STALE"
+    },
+    {
+      "reason": "the cited source is absent and no text was invented",
+      "statement_id": "missing-18dec-night-pack",
+      "status": "MISSING"
+    },
+    {
+      "reason": "the stored measurement no longer matches the live file",
+      "statement_id": "snap-01_portfolio-L2_ACTIVE_ORDER.md",
+      "status": "STALE"
+    },
+    {
+      "reason": "the stored measurement no longer matches the live file",
+      "statement_id": "snap-01_portfolio-project_registry.yaml",
+      "status": "STALE"
+    },
+    {
+      "reason": "the stored measurement no longer matches the live file",
+      "statement_id": "snap-raw.md",
+      "status": "STALE"
+    },
+    {
+      "reason": "the claimed evidence file does not exist",
+      "statement_id": "snap-05_returns-zee-L1_THEME_B_RAMP_HOLD_2026-12-17.md",
+      "status": "ABSENT"
+    }
+  ],
+  "fixture": "LIVE",
+  "generated_at": "2026-12-25T10:05:32+05:30",
+  "input_lineage": [
+    {
+      "path": "06_eval/context_assembly/live_request_e13.json",
+      "schema": "context-assembly-2",
+      "sha256": "5ab1efc9c197d1ad10af87edee034a415eac7776090a52737a5efa528edadeda"
+    }
+  ],
+  "measurement_is_not_acceptance": true,
+  "omissions": null,
+  "produced_by": "raw_census.build_traced_citation_from_bundle_file",
+  "producer_source_path": "scripts/raw_census.py",
+  "producer_source_sha256": "35e59501ed756a3e1550708f6c30674aa8387538ae9830beebc8ce65c11c6e28",
+  "reductions": [
+    {
+      "candidate_replaced_owner": false,
+      "candidate_text": "make concerns into rules",
+      "lost_phrases": [],
+      "owner_record_ids": [],
+      "reduced": false
+    }
+  ],
+  "safe_for_acceptance": false,
+  "schema": "raw-oid-citation-sample-2",
+  "source_bundle_path": "06_eval/context_assembly/live_request_e13.json",
+  "source_bundle_schema": "context-assembly-2",
+  "source_bundle_sha256": "5ab1efc9c197d1ad10af87edee034a415eac7776090a52737a5efa528edadeda",
+  "traceability_is_not_reproducibility": true
+}

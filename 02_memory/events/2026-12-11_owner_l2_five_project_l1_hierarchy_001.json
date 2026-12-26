@@ -1,0 +1,24 @@
+{
+  "event_id": "2026-12-11_owner_l2_five_project_l1_hierarchy_001",
+  "recorded_at": "2026-12-11T22:33:44+05:30",
+  "source": {
+    "type": "owner_typed_l2_and_five_project_l1_hierarchy_directive",
+    "raw_text": "02_memory/sources/owner_directives/2026-12-11/P05_L2_FIVE_PROJECT_L1_DIRECTIVE.txt"
+  },
+  "summary": "Srujan makes the main orchestrator L2 and requires five visible project-specific L1 lead agents. Each L1 connects to its project's L0 manager. Only P05's L1 executes current work; the other four remain open/paused with explicit identities and resume instructions. The P05 L1 connects to A4 as L0 and reports verified progress to L2.",
+  "project_l1_agents": {
+    "rag_rl": {"agent_id":"75cc60f5-fe94-4c5d-95a2-a56bcba7066c","state":"OPEN_PAUSED_NO_WORK","l0":"5951029d-ee05-4bf2-ae8d-ee30ca367673"},
+    "medical_dataset": {"agent_id":"39bb2593-12d2-46fa-bae6-7f3152f73f1d","state":"OPEN_PAUSED_NO_WORK","l0":"986a5ce0-609d-426e-8421-71d2d52c79af"},
+    "vault_vision": {"agent_id":"a484e6e9-e002-4a53-a65c-794619b0e6fc","state":"OPEN_PAUSED_NO_WORK","l0":"08362b8d-6be3-4d4c-addd-a65d22e6d703"},
+    "mediacell": {"agent_id":"02ef1c29-9cf2-4235-a46e-3e9ec3e22a12","state":"OPEN_PAUSED_NO_WORK","l0":"e2dae389-308e-4583-84c1-9f2f8f6aa109"},
+    "p05_media_second_brain": {"agent_id":"91e3c52b-8fd5-48de-97a2-4a141ab73ffb","state":"ACTIVE_ONLY_PROJECT","l0":"82f91759-f919-447e-9d6f-bd1bcabfe6f3"}
+  },
+  "rules": [
+    "Main VS-PORTFOLIO-ORCHESTRATOR is L2; project-specific L1 leads report to it",
+    "Only P05 L1 executes; other L1/L0 leads remain open but stopped until explicit resume",
+    "P05 L1 supervises A4 as L0; A4 manages all L-1 workers and canonical integration",
+    "Other L1 agents received project identity, boundaries and exact resume behavior to avoid confusion",
+    "No external send, permanent deletion, new research or competing proposals"
+  ],
+  "external_action": "none"
+}

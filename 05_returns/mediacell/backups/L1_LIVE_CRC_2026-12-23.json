@@ -1,0 +1,55 @@
+{
+  "schema": "mc7pack.zip_crc.v3",
+  "tool": "mc7pack_zip_crc.py",
+  "zip": "/Users/srujansai/Desktop/VS R&D CP/05_returns/mediacell/backups/MEDIACELL_DELIVERABLE_2026-12-17.zip",
+  "checks": [
+    {
+      "id": "C1",
+      "pass": true,
+      "detail": "ZIP opened, 18 central-directory entries"
+    },
+    {
+      "id": "C2",
+      "pass": true,
+      "detail": "testzip() clean"
+    },
+    {
+      "id": "C3",
+      "pass": true,
+      "detail": "all member CRC-32 values match recomputed values"
+    },
+    {
+      "id": "C4",
+      "pass": true,
+      "detail": "all member sizes match bytes read"
+    },
+    {
+      "id": "C5",
+      "pass": true,
+      "detail": "18 flat, safe, unique file members"
+    },
+    {
+      "id": "C7",
+      "pass": true,
+      "detail": "member count 18 == expected 18"
+    },
+    {
+      "id": "C9",
+      "pass": true,
+      "detail": "v3 header verified (entry_count + body_sha256); 18 entries"
+    },
+    {
+      "id": "C6",
+      "pass": true,
+      "detail": "member set == manifest set (18 files)"
+    },
+    {
+      "id": "C8",
+      "pass": true,
+      "detail": "every member SHA-256 + size matches the manifest (18 files)"
+    }
+  ],
+  "passed": 9,
+  "failed": 0,
+  "overall": "PASS"
+}

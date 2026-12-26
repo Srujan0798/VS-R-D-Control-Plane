@@ -1,0 +1,36 @@
+{
+  "tested_at": "2026-12-16T03:37:27Z",
+  "provider": "nvidia-nim",
+  "account": "acc2",
+  "results": [
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "TEMPORARILY_UNAVAILABLE",
+      "http": 503,
+      "latency_s": 15.26,
+      "error": "{\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15001, limit=15000)\",\"type\":\"Overloaded\",\"code\":503,\"details\":{\"policy_class\":\"default\",\"limit_kind\":\"max_wait_ms\",\"current\":15001,\"limit\":15000}}"
+    },
+    {
+      "model": "z-ai/glm-5.3-flash",
+      "status": "TEMPORARILY_UNAVAILABLE",
+      "latency_s": 45.09,
+      "error": "TimeoutError: The read operation timed out"
+    },
+    {
+      "model": "minimaxai/minimax-m3.1-flash",
+      "status": "HEALTHY",
+      "http": 200,
+      "latency_s": 0.63,
+      "returned_model": "minimaxai/minimax-m3.1-flash",
+      "has_content": true
+    },
+    {
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "HEALTHY",
+      "http": 200,
+      "latency_s": 0.5,
+      "returned_model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "has_content": true
+    }
+  ]
+}

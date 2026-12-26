@@ -1,0 +1,126 @@
+{
+  "schema": "l2_rx_w3_comparison_acceptance_v1",
+  "packet": "L2-RX-W3-COMPLETION-2026-12-20",
+  "lane": "medical_rx",
+  "written_at": "2026-12-20T10:33:00+05:30",
+  "written_by": "L2 orchestrator 2a3aa31c-bfa3-4bac-8c7e-f7277890d696",
+  "l1_agent": {
+    "agent_id": "be6b24df-ff3b-4050-ab2f-5946c980291c",
+    "route": "opencode/zai-coding-plan/glm-5.4",
+    "prior_failures": "six agents burned on this comparison before this one: two comparison retries, one OCR track, and three provider transport or quota deaths"
+  },
+  "overall": "ACCEPTED - comparison completed, verdict NO_VARIANT_QUALIFIES, root cause established",
+  "verdict": "NO_VARIANT_QUALIFIES",
+  "selected_candidate": null,
+  "verified_by_l2_reproduction": {
+    "deliverables": {
+      "W3_COMPREHENSIVE_RANKING.json": {
+        "bytes": 105564,
+        "sha256": "70db1b4b28e0a7a1493697c5064d957cc501aac326ceaea8b467386a077c1412",
+        "matches_claim": true
+      },
+      "W3_COMPARISON_COMPLETION_REPORT.md": {
+        "bytes": 32656,
+        "sha256": "6380da11c2ba4f3cd33e892e3e79484fdef022cd7214f29b18ac96b4fa3e1189",
+        "matches_claim": true
+      }
+    },
+    "decision_block": {
+      "l2_read": "selected_candidate: None, verdict: NO_VARIANT_QUALIFIES, basis: No variant passes both G1 (PII) and G2 (readability)",
+      "variant_count_in_ranking": 11,
+      "matches_claim": true
+    },
+    "ranking_rule_verified": {
+      "G1_pii_gate": "identity_hits_strong == 0 on ALL 5 pages, each page MEASURED, detector validated on known-residue control. An unmeasured or blank page is NOT a pass.",
+      "G2_readability_gate": "5/5 clean stop under fixed protocol AND chars >= 500 on every page",
+      "order": "G1 desc, G2 desc, visual_avg_weighted desc. PII is a gate, never a weight.",
+      "l2_verdict": "The gate-not-weight requirement in the dispatch packet was honoured exactly."
+    },
+    "supporting_artifacts_present": {
+      "diag_mask_geometry.json": 7415,
+      "diag_mask_geometry.py": 6304,
+      "diag_candidates_full.json": 7368,
+      "pii_scan_9field.json": 635045
+    },
+    "g_phi_verified": {
+      "model": "qwen2.5vl:7b",
+      "base_url": "http://127.0.0.1:11434",
+      "l2_verdict": "Mac-local loopback confirmed in the recorded protocol. No hosted model contact."
+    }
+  },
+  "correction_to_l2_earlier_statement": {
+    "severity": "MATERIAL - L2 stated something misleading to the owner",
+    "what_l2_said": "Visual scoring is genuinely complete for all 11 variants, errors=[], with V2 leading at avg_weighted 50.18.",
+    "what_is_actually_true": "visual_scores.json is intact and complete as a file, but it graded every variant against the V4 boxes, while the variants' actual masks overlap those boxes at IoU 0.002 to 0.28. Its ordering is NOT evidence of redaction quality.",
+    "l2_measured_iou_evidence": {
+      "V2": [0.2, 0.005, 0.006, 0.279, 0.139],
+      "V3": [0.003, 0.002, 0.002, 0.002, 0.002],
+      "V4": [0.0, 0.0, 0.0, 0.0, 0.0],
+      "IMAGES_ATTEMPT2": [0.023, 0.023, 0.017, 0.02, 0.014],
+      "BLENDED_WHITE": [0.038, 0.045, 0.064, 0.12, 0.035],
+      "V1_INPAINT_NS_REF_MATCH_GAN_TEXTURE_DEEP_INPAINT_NATURAL_REMOVAL": "null - IoU not measured for these variants"
+    },
+    "consequence": "The visual leaderboard L2 reported was never a redaction-quality ranking. L2 presented it as meaningful evidence and it is not. The completeness claim was accurate; the interpretive framing was not.",
+    "note": "L2 had already hedged that a visual lead could not override a PII hit. That hedge was correct but insufficient - the ordering itself carries no signal."
+  },
+  "root_cause_established": {
+    "finding": "The identity ink lies OUTSIDE the detected boxes. Therefore no inpainting applied to those boxes can ever remove it.",
+    "T2_evidence": "Hard-filling the confirmed boxes on the ORIGINAL and OCRing still returns id.alias, id.entry and id.name as present, plus age, gender, mrn, name and phone carrying real values. Measured on RX-01, RX-03 and RX-05.",
+    "detector_defect": "Both VLM detectors in use emit a schematic lattice - x in [10,100] with exact 20-unit y-steps - rather than ink localisation.",
+    "re_selection_cannot_rescue": "The most aggressive existing candidate dil6_rad9 is 0/5 pages clean, so re-selecting parameters from the existing sweep cannot fix this.",
+    "l2_verdict": "This is a structural failure of the detection step, not a tuning failure of the inpainting step. It invalidates the entire 11-variant approach at its foundation."
+  },
+  "per_variant_result": {
+    "all_eleven_fail_G1": true,
+    "strong_identity_hits": {
+      "V2": 42, "IMAGES_ATTEMPT2": 44, "DEEP_INPAINT": 54, "INPAINT_NS": 42,
+      "BLENDED_WHITE": 14, "NATURAL_REMOVAL": 30, "V1": 56, "V4": 56,
+      "REF_MATCH": 43, "GAN_TEXTURE": 10, "V3": "unmeasured - 5x TOO_SHORT documented flaw"
+    },
+    "closest_variant": "BLENDED_WHITE - the only variant that removed the name on every measured page, but it still leaks alias and entry on 3 pages.",
+    "reference_value_provenance": "Benchmark values come from a visual read of the ORIGINAL JPGs, so a match is not circular - a model cannot invent a specific 9-digit entry number."
+  },
+  "ocr_coverage": {
+    "total_pages": 55,
+    "reused_from_prior_run": 39,
+    "reuse_condition": "only after verifying input-hash == current PNG",
+    "run_fresh_this_session": 11,
+    "unmeasured": "V3 5 pages, GAN_TEXTURE 3 pages, BLENDED_WHITE 1 page",
+    "l2_note": "Reusing prior OCR only under a hash-equality precondition is the correct control. The prior dead agents' work was not trusted blindly."
+  },
+  "instrument_validation": {
+    "synthetic_control": "fires all 9 fields and correctly ignores placeholders",
+    "known_residue_control": "fires 56 hits with name, age, gender, mrn and address validated",
+    "hosted_output_leak_audit": "0 occurrences of any reference identity value across 27 files",
+    "gaps_disclosed": "dob and ssn have no real-OCR control; truncated partials are measured for PII but are not valid transcripts"
+  },
+  "disclosures_carried_forward": [
+    "V2 page-level VLM scorer insensitivity - identical 1/5/0 on 64 of 64 combos",
+    "V2 residue-probe control validation failed on 4 of 5 pages - INSTRUMENT_NOT_VALIDATED",
+    "RX-05 VISIT_DATE genuinely absent - 3 independent instruments incl. L1 V4 sha16 f0a8e8cea1076f05",
+    "worker-context-slip note from the V2 producer",
+    "W3_VARIANT_COMPARISON.json superseded 3-variant file",
+    "V3 systematic unreadability - single [unclear] marker, 9 chars, 5 eval tokens",
+    "status is MEASUREMENT_NOT_ACCEPTANCE"
+  ],
+  "next_step_recommendation": {
+    "for_RX_W2_attempt_3": "Replace the detector, then gate any new box set with T2 (hard-fill, OCR, zero benchmark values on 5/5) BEFORE inpainting. That is the gate every prior check lacked. diag_mask_geometry.py already implements it.",
+    "additional": "RX-02 needs a documented per-page fallback - it loops to the num_ctx cap on 4 variants.",
+    "l2_verdict": "This is the correct next step and it is a detector-replacement project, not a parameter sweep. Further sweeping of the existing 11 variants is wasted effort."
+  },
+  "hard_limits_observed": {
+    "g_phi": "Mac-local loopback 127.0.0.1:11434 only, asserted before every call",
+    "external_sends": "none",
+    "deletions": "none",
+    "superseded_preserved": "superseded_partial_2026-12-19_163713/ untouched",
+    "pre_existing_artifacts": "all re-hashed intact",
+    "frozen_artifacts_edited": "none"
+  },
+  "remaining_gates": [
+    "Owner visual and clinical review - OPEN",
+    "Independent audit - OPEN",
+    "Detector replacement and T2-gated box set - NOT STARTED, this is now the critical path for the whole lane",
+    "RX-W2 attempt 3 - BLOCKED, cannot proceed without a new detector",
+    "This is a measurement, not acceptance"
+  ]
+}

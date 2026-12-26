@@ -1,0 +1,50 @@
+{
+  "event": "l2_keepalive_tick_stale_ids_and_dispatch",
+  "recorded_ist": "2026-12-24 16:45 IST",
+  "recorded_by": "L2 2a3aa31c-bfa3-4bac-8c7e-f7277890d696",
+  "trigger": "Schedule notification 'L2 ecosystem keep-alive v4' id 68927b64, run 5b327e6e",
+  "schedule_check": {
+    "list_schedules": "schedules_count=0, schedules=[]",
+    "inspect_68927b64": "Schedule not found",
+    "inspect_929b3275": "Schedule not found",
+    "interpretation": "The tick is arriving but the Paseo schedule API exposes no schedule and neither the stale v4 id nor the live v6 id resolves. The firing mechanism is outside this API. Do not create a third heartbeat on this evidence alone."
+  },
+  "stale_ids_in_tick": [
+    "L1-A 5a63a4ab — archived and route-dead; live is 0bb2c9ae",
+    "L0-SB 937cd0ea — closed 04:16; live is dbd6b849",
+    "L0-B 9e872623 — superseded; live is 27d2e12e"
+  ],
+  "action_taken": {
+    "stale_ids_ignored": true,
+    "current_probes": {
+      "L1-A 0bb2c9ae": "idle, waitingOn 1, last update 09:53:48Z",
+      "L1-MED 23cd346f": "idle, waitingOn 1, last update 09:52:50Z",
+      "L0-B 27d2e12e": "running, waitingOn 7 (children spawned)",
+      "L0-SB dbd6b849": "running, 0 children, turn 2 started 15:29 IST"
+    },
+    "messages_queued": [
+      {"lane": "L1-A 0bb2c9ae", "messageId": "1dab22de-c50d-41d3-b43d-76f63971e03a", "section": "L1-A owner gate note"},
+      {"lane": "L1-MED 23cd346f", "messageId": "e2a731c9-ca12-408f-ae2f-7a6856f06cf9", "section": "L1-MED close-out"}
+    ],
+    "note": "Both earlier 16:05 dispatches to these two lanes did not produce a turn (status timestamps predate them). They were re-sent with the 1605 packet named explicitly and the 01:20 order marked superseded."
+  },
+  "fleet_counts": {
+    "l1": 5,
+    "l0": 5,
+    "l2": 1,
+    "long_chat_exceptions": 2,
+    "workers_under_l0_b": "7 waitingOn",
+    "workers_under_l0_a": 4,
+    "workers_under_l0_med": 4,
+    "workers_under_l0_sb": 0,
+    "workers_under_l0_mc": 0
+  },
+  "hard_limits_upheld": [
+    "no external contact",
+    "no git push",
+    "no rm",
+    "no owner message",
+    "no worker dispatch by L2"
+  ],
+  "next": "Watch for L1-A and L1-MED returns. L0-SB must spawn 5 workers; L0-B must keep its 7 working. Do not rebuild the heartbeat until the firing mechanism is identified."
+}

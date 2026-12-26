@@ -1,0 +1,45 @@
+{
+  "packet_id": "VV-2026-12-06-025",
+  "supersedes": null,
+  "source_event_id": "2026-12-06_vv_024_verified_001",
+  "created_at": "2026-12-06T23:42:00+05:30",
+  "target_project": "vault_vision",
+  "target_agent_id": "034edeb7-c7ac-416e-9aaf-2ad8fbe8e0e9",
+  "classification": "READINESS_CENSUS",
+  "priority": "LOW",
+  "summary": "Srujan directed 2026-12-06 ~20:45 IST: do not stop, keep leads working (route change if a model runs out). VV-025 censuses the VV-L01/VV-L18 labelling send-package readiness on disk: BACKLOG VV-L01 next step is handing over harness/pre_lv5/data/LABEL_QUEUE.csv (4,331 rows) split per language once the SOP is sent, blocked by the send of SOP, samples and recording (VV-L18 item 5) and Vinay hiring; VV-L18 items 4/5 name the artefacts (labelling SOP, samples, recording, DISK_NOTE.md after reading CHECK_BEFORE_SEND.md). This packet inventories exactly what exists today (SOP file, queue CSV with per-language counts, samples zip/dir, recording file, check-before-send note — paths, sizes, sha256), drafts a send-checklist sidecar for owner sign-off, and sends nothing anywhere. No artefact is created, modified, zipped (re-zipping counts as creation — inventory only), or transmitted.",
+  "source_evidence": {
+    "prior_packet": "VV-2026-12-06-024 (L1-verified PASS): FINAL deck audited read-only vs L13 rules; heading PASS 3/13, no source paths anywhere, deck byte-unchanged",
+    "vv_l01_row": "BACKLOG VV-L01 (IN-PROGRESS): label the existing dataset. Next: after the SOP is sent, hand over harness/pre_lv5/data/LABEL_QUEUE.csv (4,331 rows) split per language. Needs: owner. Blocked by: the send of SOP, samples and recording (VV-L18 item 5) and Vinay hiring",
+    "vv_l18_items": "BACKLOG VV-L19/VV-L18: DISK_NOTE.md send after reading CHECK_BEFORE_SEND.md under harness/pre_lv5/call_2026-11-13/details/drafts/ (exact paths to verify from disk); item 4/5 artefacts (LABELING_SOP.md, LABELING_SAMPLES.zip, LABELING_RECORDING/labelling_demo.mp4 per VV-L19 dependency text)",
+    "queue_file": "harness/pre_lv5/data/LABEL_QUEUE.csv (4,331 rows claimed — recount from disk, per-language breakdown from its language column)"
+  },
+  "instructions": [
+    "Task 0 — Named WT block first (board rule). harness/PASTES.md (ACTIVE Phase 1 block) authorises only dispatched Hack7 workers running named WT blocks from harness/hack7/tasks/WT-*.md. Before any census, create harness/hack7/tasks/WT-VV-L01-READY-20261206.md with Status: ACTIVE, this packet id (VV-2026-12-06-025), scope, hard limits and closeout mirroring the VV-007-024 WT pattern (header Status updated to CLOSED at closeout, not only the Result section), then work only under that block. If you judge even this insufficient authority, decline again plainly and stop — do not touch package artefacts either way (read-only in this packet regardless). Scratch only under harness/hack7/** (no /tmp writes).",
+    "Task 1 — Artefact census (read-only). For each package component (locate exact paths from disk; the backlog paths are claims to verify, not facts): LABELING_SOP (file, size, sha256, title/first-heading line), LABEL_QUEUE.csv (row count excluding header, per-language counts from its language column, sha256), LABELING_SAMPLES (zip file OR directory — inventory contents with per-file sha256; do NOT create a zip if only a directory exists, report that state), LABELING_RECORDING (mp4 existence/size/sha256 or NOT FOUND), CHECK_BEFORE_SEND.md (path, sha256, and its checklist items quoted), DISK_NOTE.md (path, sha256). Report PRESENT/ABSENT per component with evidence; missing components are findings, not failures to hide.",
+    "Task 2 — Send-checklist sidecar. Under harness/hack7/analysis/VV-L01/ write the owner send-checklist: per component ready/not-ready with the exact file to send, prerequisites still open (Vinay hiring per VV-L01, owner review of SOP text), and the per-language queue split summarised (counts only — the queue file itself is not split, copied or edited in this packet; splitting is a post-send-send step for a future approved packet). Label the sidecar PROPOSAL only in the sense that sending remains owner's act — the census itself is measurement.",
+    "Task 3 — Return to 05_returns/vault_vision/VV-2026-12-06-025_return.md in your workspace (state if CP copy needed L1 copying), sha256 ledger (census inputs + checklist + WT), STATUS.log PASS lines, BACKLOG.md VV-L01 row appended (readiness known; sends still owner-gated). Close WT header + Result CLOSED."
+  ],
+  "acceptance_criteria": [
+    "WT-VV-L01-READY-20261206.md ACTIVE before census, header CLOSED at end; writes only harness/hack7/** + harness/STATUS.log + return; package artefacts (SOP/queue/samples/recording/notes) read-only throughout (shas before/after in return).",
+    "Per component (SOP, LABEL_QUEUE, samples, recording, CHECK_BEFORE_SEND, DISK_NOTE): PRESENT with path/size/sha256 (+ queue per-language counts recounted) or ABSENT with search evidence; directory-vs-zip state of samples reported exactly as found.",
+    "Send-checklist sidecar lists ready/not-ready per component and open prerequisites (hiring, owner review) — nothing sent/transmitted anywhere, queue not split/copied/edited.",
+    "hard_negatives_v1.json byte-unchanged (03c90b7d...); candidate file byte-unchanged (8cea6d0b...); CV.PILOT unsigned + OCR_PAUSED untouched; VV-005-024 artefacts not rewritten; R-LEAK 78.9% + M2 Picker disclosures restated; no training/inference/GPU/download/web/Sarvam call; no git push, deletion, or Vinay contact."
+  ],
+  "deadline": null,
+  "dependencies": [
+    "harness/pre_lv5/ artefact tree on disk (call_2026-11-13/details/drafts/, data/LABEL_QUEUE.csv) read-only",
+    "BACKLOG VV-L01 + VV-L18/VV-L19 rows as scope authority (verify paths from disk, not from backlog text)",
+    "CPU/local static census only (find/read/hash); scratch under harness/hack7/** only"
+  ],
+  "excluded_scope": [
+    "No sending/transmission of anything to anyone; no zip creation; no queue splitting.",
+    "No SOP/queue/sample/recording edits — inventory and checklist only.",
+    "No hiring or Vinay-facing action of any kind; owner send remains owner's act.",
+    "No edits outside harness/hack7/**, harness/STATUS.log and the return path."
+  ],
+  "confidence": "medium",
+  "approval_required": false,
+  "delivery_status": "delivered",
+  "acknowledged": false
+}

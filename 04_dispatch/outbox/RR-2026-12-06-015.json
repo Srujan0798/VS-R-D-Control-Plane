@@ -1,0 +1,51 @@
+{
+  "packet_id": "RR-2026-12-06-015",
+  "supersedes": null,
+  "source_event_id": "2026-12-06_rr_014_verified_001",
+  "created_at": "2026-12-06T23:40:00+05:30",
+  "target_project": "rag_rl",
+  "target_agent_id": "4695993b-cb5b-4b6f-9e97-2835c3573032",
+  "classification": "READONLY_AUDIT",
+  "priority": "MEDIUM",
+  "summary": "Srujan directed 2026-12-06 ~20:45 IST: do not stop, keep leads working (route change if a model runs out). RR-015 audits every frozen key's internal arithmetic after RR-013 proved one DERIVED total does not equal its own stated components (ULTRACEMCO 2025 borrowings: components 15780.77+7250.22=23030.99 but key states 23031.03, verified by L1 directly from the key file). Census scope: every fact entry across the canonical frozen key set carrying label DERIVED with components — recompute component sums at exact 2dp (Decimal arithmetic, no float tolerance) and report every mismatch verbatim (room, period, fact, stated value, computed sum, delta). Also count SOURCE-labelled facts and any DERIVED entries whose arithmetic string/components are missing or unparseable. Read-only over key files; no key edit (corrections are owner-approved separate packets with re-freeze).",
+  "source_evidence": {
+    "prior_packet": "RR-2026-12-06-014 (L1-verified PASS): SBILIFE scope variants measured, all NOT MET on paisa wrongs; keyless scope absence proven",
+    "key_error_precedent": "RR-2026-12-06-013 (L1-verified): ULTRACEMCO 2025 total_borrowings key value 23031.03 DERIVED from components summing 23030.99 — key arithmetic error isolated to that entry (2024/2023 correct)",
+    "canonical_keys": "Keys freeze manifest private/boss/keys-freeze-2026-12-03.sha256 (12 files, L1-verified 12/12 repeatedly) defines the canonical set — census exactly those files (experiment/keys/*.json as listed); if additional key copies exist (e.g. issuers-20261203/keys/) they are out of scope unless freeze manifest includes them — state the set explicitly",
+    "key_structure_precedent": "ULTRACEMCO key facts shape: value/label DERIVED/arithmetic/components{borrowings_non_current, borrowings_current with SOURCE values} (read directly by L1 from experiment/keys/ULTRACEMCO.json); other rooms may use different component shapes — census must handle per-file structure as-is and report unparseable shapes plainly"
+  },
+  "instructions": [
+    "Skill block first, then read this packet and RR-013 return (key-error finding + trace method) and one or two key files to learn the per-room structure variants before writing the method snapshot.",
+    "Task 1 — Method snapshot BEFORE counting. Write work/reviews-independent snapshot under private/tmp/rr015/method.md (mtime+sha proof in return): canonical key file list (from keys-freeze manifest, with shas), Decimal exact-2dp summation rule, which entries count as DERIVED-auditable (label DERIVED + components present), handling of missing/unparseable components or arithmetic strings, and the output table schema (room, period, fact, stated, computed, delta, label, components). Freeze this before producing any count.",
+    "Task 2 — Census. For every canonical key file: enumerate every fact entry; classify DERIVED-with-components / DERIVED-without-components / SOURCE / other-label; for DERIVED-with-components recompute the component sum in Decimal and compare to stated value at exact 2dp equality. Report: totals per room (entries audited by class), every mismatch verbatim (room/period/fact/stated/computed/delta/components), every unparseable/ambiguous entry with reason. No tolerance: delta != 0.00 is a mismatch, however small.",
+    "Task 3 — Cross-checks. (a) Recompute ULTRACEMCO 2025 borrowings as the known-positive control (must reproduce stated 23031.03 vs computed 23030.99 delta +0.04) before presenting other rooms. (b) For any mismatch found, state whether the components themselves are SOURCE-labelled with page evidence in the key (so correction direction is recompute-total vs investigate-component) — classification only, no correction made. (c) Count DERIVED entries whose arithmetic string itself states a sum inconsistent with its own components (string-vs-components) separately from stated-vs-computed mismatches where distinguishable.",
+    "Task 4 — Return to experiment/RETURN.rr-2026-12-06-015.md + byte-identical CP copy 05_returns/rag_rl/RR-2026-12-06-015_return.md: method snapshot proof (mtime/sha before census outputs), full mismatch table, per-room summary counts, sha256 ledger (all key files unchanged before/after), freeze checks 9/12/54, exact reproducing commands, one append-only EXPERIMENTS.md row, STATUS.log lines. Recommendation labelled recommendation only (which mismatches warrant owner key-correction packets)."
+  ],
+  "acceptance_criteria": [
+    "Method snapshot written before counting (mtime+sha in return vs census output mtimes); canonical key set = keys-freeze manifest files exactly, shas recorded before/after unchanged.",
+    "Positive control reproduces: ULTRACEMCO 2025 borrowings mismatch delta +0.04 stated-vs-computed, components 15780.77+7250.22.",
+    "Every DERIVED-with-components entry across canonical keys recomputed at exact Decimal 2dp; mismatches verbatim (room/period/fact/stated/computed/delta); unparseable entries counted with reasons; SOURCE/other entries classified counted, not silently skipped.",
+    "No key/engine/scorer/vocab/corpus edit (keys freeze 12/12 re-verified at close); EXPERIMENTS.md append-only; no model call/pull/download/training/GPU/push/deletion/Vinay contact; reports/ untouched.",
+    "Route-death contingency: if endpoint errors mid-packet, leave artefacts + STATUS line stating state and stop — L1 re-routes continuation."
+  ],
+  "deadline": null,
+  "dependencies": [
+    "Canonical frozen keys per private/boss/keys-freeze-2026-12-03.sha256 (read-only)",
+    "RR-013 trace method as template (Decimal exact arithmetic; ULTRACEMCO known-positive control)",
+    "CPU/local JSON reads only; no engine run required"
+  ],
+  "excluded_scope": [
+    "Read-only audit: no key correction, no re-freeze, no tolerance introduction (exact 2dp only).",
+    "No component-value verification against PDFs (internal key consistency only — stated-vs-components).",
+    "No mechanism/binding simulation; mismatches are reported for owner key-correction decisions.",
+    "No edits outside private/tmp/rr015/, experiment/RETURN.rr-2026-12-06-015.md, harness/EXPERIMENTS.md append and STATUS.log."
+  ],
+  "confidence": "medium",
+  "approval_required": false,
+  "delivery_status": "completed",
+  "acknowledged": true,
+  "delivery_endpoint": "opencode/opencode/tinsel-alpha-free",
+  "l1_verification_event": "02_memory/events/2026-12-06_rr_015_verified_001.json",
+  "return_path": "05_returns/rag_rl/RR-2026-12-06-015_return.md",
+  "return_sha256": "9401993b4b7a21cb6df9c575e6353372cb9ebfb62cb5b827ff71e53641fd6903"
+}

@@ -1,0 +1,42 @@
+{
+  "packet_id": "VV-2026-12-13-042",
+  "source_event_id": "2026-12-13_owner_pin_vision_resume_002",
+  "created_at": "2026-12-13T11:05:00+05:30",
+  "target_project": "vault_vision",
+  "target_agent_id": "cfa69c15-b94d-43d9-b1a0-817dafc2987b",
+  "classification": "AFTER_EVAL_DEADLINE_PATCH_AND_PREFLIGHT_SCRIPT_CPU_ONLY",
+  "priority": "HIGH",
+  "summary": "Close the last open technical gap from VV-041 (F1: pilot_train.py after-eval is unbounded) with a tested patch proposal, implement the runbook's read-only preflight as a fail-closed script, and consolidate the final proposal bundle. No harness modification, no GPU, no process signals, no cleanup.",
+  "source_evidence": {
+    "vv041_return": "05_returns/vault_vision/VV-2026-12-13-041_return.md sha256 6e506431dbc59be5a39674a68bf865feea71d566fadcd0068dd541281d827c47",
+    "vv041_artifacts": "05_returns/vault_vision/workers/VV-041_run/ (adversarial_review.md F1, extended patch, runbook, owner brief)",
+    "sealed_return": "05_returns/vault_vision/VV-2026-12-11-039_return.md sha256 80a0462bd20e1786e0c4db2e2eadd0e9404d56591cc7bf9edf4451cfc2a5a6d2"
+  },
+  "instructions": [
+    "Re-verify VV-039 sealed hashes (South and CP) read-only.",
+    "Design a minimal patch proposal against pilot_train.py (recorded sha/hash, not applied in place) that bounds the after-eval phase by the same total deadline: check the deadline in the after-eval loop and stop cleanly with a recorded reason, preserving whatever partial eval records exist. Include the exact file:line anchors (after-eval around pilot_train.py:936-944) and a test that simulates the deadline without loading any model or touching the GPU.",
+    "Implement the runbook's read-only preflight as preflight_vv_rerun.sh: fail-closed checks (NVML/torch probe state, disk headroom, manifest presence, approved marker content, patch applicability, sealed hashes). It must never start a run, never write outside its own log, never ssh-write, and must exit non-zero on any failed gate.",
+    "Consolidate the final proposal bundle: ordered apply instructions for all patches (wall-clock guard, results path, fail-fast, after-eval deadline), expected before/after hashes, test commands, and a one-page summary. Keep it proposal-only; nothing is applied.",
+    "Place artifacts under 05_returns/vault_vision/workers/VV-042_run/ and return to South 05_returns/vault_vision/VV-2026-12-13-042_return.md plus a byte-identical CP copy."
+  ],
+  "acceptance_criteria": [
+    "VV-039 hashes verified unchanged in both locations.",
+    "After-eval deadline patch is minimal, anchored to exact lines, applies cleanly to the recorded hash, and its test passes without model load.",
+    "Preflight script is read-only, fail-closed, shellcheck-clean or explicitly noted, and tested against a deliberate failed gate.",
+    "Final bundle has ordered apply instructions and exact expected hashes.",
+    "No harness file modified in place, no GPU/training/inference, no process signal, no cleanup, no personal-source ingestion, no external contact."
+  ],
+  "excluded_scope": [
+    "No GPU/MPS/training/inference/model load",
+    "No process kill/signal/restart",
+    "No cleanup or deletion",
+    "No personal-source ingestion",
+    "No external contact, git push or rm",
+    "No sealed-return or in-place harness modification"
+  ],
+  "hard_gates": ["No process kill", "No new training without owner approval", "VV-039 stays frozen", "Cleanup pending owner approval"],
+  "delivery_status": "ready_for_dispatch",
+  "acknowledged": false,
+  "confidence": "high for local evidence",
+  "return_path": "05_returns/vault_vision/VV-2026-12-13-042_return.md"
+}

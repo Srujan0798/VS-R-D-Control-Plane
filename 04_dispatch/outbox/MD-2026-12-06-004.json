@@ -1,0 +1,66 @@
+{
+  "packet_id": "MD-2026-12-06-004",
+  "supersedes": "MD-2026-12-06-003",
+  "source_event_id": "2026-12-06_all_three_active_reroute_001",
+  "created_at": "2026-12-06T14:07:00+05:30",
+  "target_project": "medical_dataset",
+  "target_agent_id": "cb4f34de-7214-4eb2-841a-e3b5edff7b80",
+  "classification": "BOUNDED_NARROWING_AND_SYNTH_PIPELINE_CHAIN",
+  "priority": "HIGH",
+  "summary": "Complete W3.6a by coordinating class-level structural pure-FP narrowing across pure-FP-emitting rules (not limited to the guarded residual-OTHER rule, which class_census_r19 proved owns only 1 of the 3 OTHER FPs), clean up two leftover _meas_det_*.py scratch files in work/scripts/, and immediately upon W3.6a dev_gate PASS proceed to deid_pipeline.py --allow-net hardening and synthetic W3.3 test_l3.py verification. Keep W3.4 real-sample execution strictly CLOSED.",
+  "source_evidence": {
+    "source_event": "02_memory/events/2026-12-06_all_three_active_reroute_001.json",
+    "prior_packet": "04_dispatch/outbox/MD-2026-12-06-003.json",
+    "class_census_path": "02_memory/sources/medical_snapshots/class_census_r19.txt",
+    "class_census_sha256": "f6e7c6b8072cff2e0f34666932a0fb085820680eec01a99747fe1e32fb96a7b0",
+    "census_findings": {
+      "holdout_v2_base": "leaks=0, pred=140 (ceiling 135), pure_fp=9",
+      "other_fps": "3 total: L5 L9 owned by latin_disease_class; L2 L3 and L2 L12 owned by _other_spans (preceded by gold spans, pure-English lines)",
+      "non_other_fps": "6 total: 3 NAME_P (L7 from latin_in_bengali_context_spans; b13 b5 from bare_bn_pair; b4 b5 from name), 1 DATE (L8 from date), 1 FAC (L2 L3 from fac), plus one MIX L7 latin_in_bengali_context FP",
+      "mid_edit_disk_state": "work/scripts/redact_text.py sha256 fc48f5e6bfdbbb9ab5cbd8aa3fd5578e3d781c550570400426227c25ea90795f has line_all_caps computed at lines 1544-1552 before session close, not yet wired into line 1572"
+    },
+    "snapshots": {
+      "pre_attempt_d9d7e99f": "02_memory/sources/medical_snapshots/redact_text.pre_attempt_d9d7e99f.py (sha256 d9d7e99f05c2d78a7f89b745d913715d76192d7ec4656ebc78ac21cbce844e5f)",
+      "restore_de2285bc": "02_memory/sources/medical_snapshots/redact_text.restore_de2285bc.py (sha256 de2285bc447cadad7ae496484e04bcb6ab3caee3e5db0670f220fc225f6242df)"
+    },
+    "w3_4_hardening_finding": "harness/PASTES.md (W3.4) & work/scripts/deid_pipeline.py:584,886 — --allow-net disables socket guard and must be refused unless --selftest is also passed, with tests proving both refusal and loud network-call failure."
+  },
+  "instructions": [
+    "Skill block first, then read this packet and 02_memory/sources/medical_snapshots/class_census_r19.txt. Remember: scripts print counts only, never transcript text, patient names or audio.",
+    "Step 1 (Hygiene): Move leftover temporary measurement copies work/scripts/_meas_det_no_guard.py and work/scripts/_meas_det_with_guard.py out to /tmp/vs_guard_measure/ (use mv, NEVER rm). Confirm snapshot backups remain untouched.",
+    "Step 2 (W3.6a Class-Level Structural Narrowing, max 2 registered attempts): Snapshot pre-edit state if not already cleanly snapped to d9d7e99f. On work/scripts/redact_text.py, register your structural candidate before running gates. You are authorized to apply class-level structural conditions across pure-FP-emitting rules — specifically wiring line_all_caps in the _latin_disease_class_spans residual branch (around lines 1544-1580) AND narrowing _other_spans / pure-FP rules structurally (e.g., short pure-English honorific/code fragments immediately adjacent to or following an already-detected span, or pure-structural boundary conditions) — STRICTLY WITHOUT fitted surface token lists, generator edits, test_l2.py edits, or corpus edits.",
+    "Step 3 (W3.6a Verification Gate): Run in order: (a) python3 work/scripts/redact_text.py --selftest; (b) bash harness/safe_run.sh python3 work/scripts/_probe_w36a.py work/synth/l2_holdout_v2 (confirm negative_probe samples=10 failures=0 RESULT=OK and full attribution sweep completes with zero exceptions); (c) bash harness/probes/dev_gate.sh. Verify holdout_v2 has leaks=0 AND pred <= 135, core six sets remain zero-leak with PHONE/ID/CONTACT recall >= 0.98, l2_v5 <= 7, and l2_v6 <= 1.",
+    "If attempt 1 fails recall/leak/ceiling bars, restore exact d9d7e99f from /Users/srujansai/Desktop/VS R&D CP/02_memory/sources/medical_snapshots/redact_text.pre_attempt_d9d7e99f.py before registering attempt 2. If attempt 2 also fails, restore d9d7e99f, verify its sha256, log BLOCKED in harness/STATUS.log, write the return with full metrics + attribution, and stop.",
+    "Step 4 (Immediate Continuation ONLY IF W3.6a Gate PASSES): (a) Harden work/scripts/deid_pipeline.py so --allow-net is REFUSED unless --selftest is also passed, and add/run a unit test proving both --allow-net refusal without --selftest and loud failure when any network call is attempted inside safe_run; (b) Run W3.3 synthetic-speech end-to-end test: bash harness/safe_run.sh .venv-med/bin/python work/scripts/test_l3.py under /usr/bin/lockf -k ~/.vs-rdcp/heavy.lock with free memory >= 25% (synthetic WAVs in work/synth/l3/ only; NEVER touch real audio or W3.4).",
+    "Step 5 (Reporting): Append dated counts-only summary rows to harness/STATUS.log and write /Users/srujansai/Desktop/VS R&D CP/05_returns/medical_dataset/MD-2026-12-06-004_return.md with exact sha256s, all dev_gate per-set numbers (leaks, preds, recalls), --allow-net hardening test output, and W3.3 test_l3.py result."
+  ],
+  "acceptance_criteria": [
+    "work/scripts/_meas_det_*.py moved out of repo cleanly without rm.",
+    "W3.6a: holdout_v2 leaks == 0 AND pred_spans <= 135; l2, selfcheck, stress, l2_v2, l2_v3, l2_v4 leaks == 0 and PHONE/ID/CONTACT recall >= 0.98; l2_v5 <= 7 and l2_v6 <= 1; selftest, negative probe, and attribution sweep pass without exceptions; zero literal fitted token lists.",
+    "If W3.6a fails after max 2 attempts: exact d9d7e99f05c2d78a7f89b745d913715d76192d7ec4656ebc78ac21cbce844e5f restored and verified by sha256.",
+    "If W3.6a passes: deid_pipeline.py --allow-net refusal without --selftest and loud network-attempt failure test both PASS; W3.3 test_l3.py runs under heavy.lock and reports exact RESULT=PASS (or measured honest numbers).",
+    "W3.4 real-sample run remains CLOSED; virgin holdout_v3 untouched; zero transcript/patient text printed."
+  ],
+  "deadline": null,
+  "dependencies": [
+    "Pre-attempt snapshot d9d7e99f05c2d78a7f89b745d913715d76192d7ec4656ebc78ac21cbce844e5f",
+    ".venv-med/bin/python and work/models/faster-whisper-large-v3 (already local on disk)",
+    "~/.vs-rdcp/heavy.lock for W3.3 test_l3.py"
+  ],
+  "excluded_scope": [
+    "NEVER open or score work/synth/l2_holdout_v3/.",
+    "NEVER touch real patient recordings or activate W3.4 (REAL_RUN_OPEN stays unset).",
+    "No generator edits (make_synth_l2.py, gen_*.py), no test_l2.py edits, no existing-corpus edits, no downloads, no git push, no Vinay contact, no rm."
+  ],
+  "confidence": "high",
+  "approval_required": false,
+  "delivery_status": "completed",
+  "acknowledged": true,
+  "return_path": "05_returns/medical_dataset/MD-2026-12-06-004_return.md",
+  "return_sha256": "02737e2af011c84027828d1588d435ac35301dec083ab77339ab0426c042af74",
+  "verification_event_id": "2026-12-06_md_004_verified_001",
+  "l1_verified": true,
+  "l1_verified_at": "2026-12-06T17:00:00+05:30",
+  "l1_verification_note": "W3.6a PASS (attempt 1 of 2, holdout_v2 leaks 0 pred 135 at the ceiling, zero margin), --allow-net hardening PASS, W3.3 measured RESULT=FAIL with blanking-side fault classes. On-disk claims reproduced read-only. Four return defects recorded in the verification event, none affecting data.",
+  "successor_packet": "MD-2026-12-06-005"
+}

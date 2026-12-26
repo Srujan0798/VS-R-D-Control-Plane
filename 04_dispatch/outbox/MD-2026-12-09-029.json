@@ -1,0 +1,57 @@
+{
+  "packet_id": "MD-2026-12-09-029",
+  "created_at": "2026-12-09T01:02:54+05:30",
+  "target_project": "medical_dataset",
+  "target_agent_id": "310bb0b0-c098-48f2-a8c5-242caa2454ce",
+  "target_workspace_id": "wks_72b93b7cd9670028",
+  "classification": "PROPER_NOUN_CLASSIFICATION_AND_DATE_FIELD_MECHANISM_EVOLUTION",
+  "priority": "HIGH",
+  "summary": "Continue from MD-028's independently verified but unadopted LAIU sidecar. Attack the remaining bottleneck classes with a third disjoint synthetic fixture family: cue-anchored Latin proper-noun classification for NAME_P/LOC/FAC, a date-field unit with partial-date grammar, and only a tightly bounded keyword-less identifier gate item if preregistered. Preserve the live baseline and compare against both it and the MD-028 sidecar without adopting either.",
+  "source_evidence": {
+    "md028_return": "05_returns/medical_dataset/MD-2026-12-08-028_return.md",
+    "md028_return_sha256": "c1f4342ec660e6d1e5c3c77607f408dff4e30cbb8e87630580cc3d6fcee49f08",
+    "md028_independent_result": "LAIU candidate c044d5f2 reduced md028_test 18 to 11 and md027_test 14 to 7 with zero regressions across 12 sets; NOT ADOPTED because 11 leaks remain and md028_test ID recall is 0.9091 below 0.98",
+    "live_baseline_sha256": "dea4fa66f1d21ff919f73507d71f235a2e44a71d214d85a5eee92a51d80e45e9",
+    "md028_sidecar_sha256": "c044d5f2afdcdc9659eab9a53f8c98932783c4b821c606e0567c63676cbf37ac",
+    "remaining_md028_test_classes": "DATE 4, NAME_P 3, LOC 2, FAC 1, AGE90 1; ID recall 0.9091 with one false negative; NAME_P has 39 false positives and precision 0.1702",
+    "md028_product_review": "work/reviews/MD-2026-12-08-028_MD-D_product_review_return.md",
+    "swarm_protocol": "01_portfolio/CONTINUOUS_AGENT_SWARM_PROTOCOL.md"
+  },
+  "fanout_required": {
+    "lead": "The existing MD-028 lead integrates exactly four bounded roles and does not restart the project or open patient evidence.",
+    "workers": [
+      {"id": "MD-A", "scope": "Evidence/files/access: verify MD-028 hashes, the 12 current synthetic sets, live baseline and MD-028 sidecar identity, protected evidence and residual classes. Establish the new fixture disjointness contract before implementation; no patient content or moves/deletes."},
+      {"id": "MD-B", "scope": "Intent and method execution: reconstruct the exact-name/date detection intent, create new disjoint md029_dev/md029_test fixtures, preregister N1 cue-anchored proper-noun classification and N2 date-field grammar before candidate code. N3 keyword-less identifier handling is optional and only a bounded gate item with explicit false-positive controls."},
+      {"id": "MD-C", "scope": "Independent reality check: independently reproduce live baseline, MD-028 sidecar and MD-029 candidate on untouched synthetic evidence, verify preregistration/fixture ordering, disjointness, overfit controls, every regression and the no-adoption verdict unless all gates pass."},
+      {"id": "MD-D", "scope": "Product/next-level review: decide measured improvement versus precise blocker/NO ADOPTION, verify that recall is not bought with increased NAME_P over-redaction, and define the next highest-value method or human-owned release gate without commercial claims."}
+    ]
+  },
+  "instructions": [
+    "Read MD-028 and the swarm protocol. Keep work/scripts/redact_text.py unchanged at dea4fa66 throughout; the MD-028 candidate c044d5f2 and every MD-029 candidate are sidecars only.",
+    "Create md029_dev and md029_test as a third synthetic fixture family before candidate code. They must be disjoint from each other and all 12 current corpora under the documented identity/token checks, with all 10 categories, hard negatives and no holdout or patient reads.",
+    "Preregister N1, N2, metrics, negative controls, fixture hashes, comparisons and stop conditions before candidate implementation. N1 must use field/cue classes to distinguish person, place and facility and must report both misses and false positives; shape alone or corpus-value copying is not a valid mechanism. N2 must handle partial Bengali/Latin date values with boundaries and range checks without swallowing adjacent identifiers or phones.",
+    "Evaluate three arms where applicable: live baseline dea4fa66, MD-028 sidecar c044d5f2, and the new MD-029 sidecar. Preserve MD-028's measured LAIU gains and disclose every changed metric rather than comparing only against the weaker live baseline.",
+    "Run the regression sweep over 14 sets after md029 creation: the 12 current sets plus md029_dev and md029_test. Report all regressions and pre-existing failures separately.",
+    "Adoption requires zero leaks on untouched md029_test, ID recall at least 0.98 there, zero new control failures or regressions across the sweep, and no increase in NAME_P false positives relative to the MD-028 sidecar. Otherwise record NOT ADOPTED with exact residual classes. No threshold or rule may be tuned after viewing md029_test results.",
+    "Restore/confirm the live baseline after measurement, preserve candidates only as sidecars with hashes, and write one integrated return plus byte-identical CP copy MD-2026-12-09-029_return.md. No real patient audio/text, ASR, listening, remediation, full-dataset run, release, external message, download, training, git push or rm."
+  ],
+  "acceptance_criteria": [
+    "Four roles produce distinct evidence/intent/review/execution outputs and address the actual residual bottleneck classes",
+    "New md029 fixtures are synthetic, disjoint, hashed and fixed before candidate evaluation",
+    "N1/N2 mechanisms and any N3 gate item are preregistered before implementation and independently checked for leakage/overfit",
+    "Live baseline, MD-028 sidecar and MD-029 candidate are compared with all regressions and false-positive effects disclosed",
+    "No adoption unless every stated gate passes; live detector and protected evidence remain unchanged",
+    "Independent review and integrated return copies are cmp-clean with the next precise method or human gate explicit"
+  ],
+  "excluded_scope": [
+    "No real patient audio/text or derived patient content",
+    "No ASR/listening/remediation/full-dataset run or real-audio profiling",
+    "No release/anonymization/commercial-readiness/generalization claim",
+    "No canonical register/gate/stats/delivery edits",
+    "No external messages/downloads/training/git push/rm"
+  ],
+  "external_release_requires_owner": true,
+  "delivery_status": "pending",
+  "acknowledged": false,
+  "confidence": "high"
+}

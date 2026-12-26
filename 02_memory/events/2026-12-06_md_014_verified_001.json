@@ -1,0 +1,27 @@
+{
+  "event_id": "2026-12-06_md_014_verified_001",
+  "ts": "2026-12-07T09:18:00+05:30",
+  "type": "L1_RETURN_VERIFICATION",
+  "project": "medical_dataset",
+  "packet_id": "MD-2026-12-06-014",
+  "executing_agent_id": "8d30724d-7480-4af0-931c-4e5c0d9c9e7e",
+  "agent_lifecycle_at_verification": "idle/closed (finished)",
+  "return_path": "05_returns/medical_dataset/MD-2026-12-06-014_return.md",
+  "return_sha256": "de5170b9fa9284d10bac05ae7ca128a9ce82542ff2b0d8a1b9473f70b6562e1a",
+  "verdict": "PASS, no defects. Corpus inventory complete with per-set gold-availability verdicts; read-only throughout.",
+  "claims_confirmed": [
+    {"claim": "Return de5170b9... identical CP + in-checkout copies (cmp clean); STATUS 09:15 row present with entries=43 ready=11 agg=21 notusable=10 container=1 files_excl_sealed=1434 bytes=153341015 lines9=2887", "evidence": "L1 shasum + cmp; STATUS row read directly", "confidence": "high"},
+    {"claim": "Per-set inventory from disk enumeration: manifest-level shas per set (lines.jsonl l2 af552eb9..., selfcheck c46295f3..., stress 855b0bbb..., l2_v2 94ea8231..., l2_v3 789cb16a... (127 lines, 1 empty), l2_v4 a07f84a9... (60 empty), l2_v5 d6ec64f0... (40 empty), l2_v6 1fc12391... (600 lines, 27 empty), holdout_v2 48d8897c... = W4.3 frozen sha)", "evidence": "return §3 table read by L1; spot values consistent with MD-008 census lines (2887 total l2-family lines9) and MD-005 dev-gate pred table", "confidence": "high"},
+    {"claim": "Discrepancy flagged honestly: l2_v6 board text says 590 lines, disk + MD-008 census agree on 600 with sha 1fc12391...; l1 set (12 wav+json pairs, spans/category keys 12/12, no gold/segments keys) classified VALIDATION-READY* with container-shape asterisk, not upgraded on filename alone", "evidence": "return rows for l2_v6/l1 read directly; MD-008 lines9=2887 total already L1-verified (600 included)", "confidence": "high"},
+    {"claim": "Boundaries held: five gate scripts byte-unchanged (L1 shasum dea4fa66/96168d18/bff07285/8ea10e28/335b821d); holdout_v3 stat-only (mtime 2026-12-04 22:03 unchanged); REAL_RUN_OPEN absent; no runs executed (wc/shasum/grep-census only per return method)", "evidence": "L1 shasum + stat + ls"}
+  ],
+  "defects_found_in_the_return": [],
+  "substantive_finding": "Validation-ready stored gold now mapped precisely: all nine l2-family sets carry per-record spans keys (2,887 lines total; holdout_v2 sha equals the W4.3 frozen sha 48d8897c, role = development set, final verdict set remains sealed l2_holdout_v3), plus l1 per-recording JSONs with spans/category in 12/12 files (different container shape — future packet must verify span fields before use). 11 VALIDATION-READY entries, 21 aggregate-only, 10 not-usable, 1 container across 43 entries / 1,434 files / 153MB. This is the menu a future V2+V4a application packet validates against — span-level evidence exists well beyond the 26-file L3 set, so application need not rest on L3 alone.",
+  "risks_carried_forward": [
+    "l2_v6 590-vs-600 board discrepancy unresolved by design (flagged, not fixed — board text is outside packet scope).",
+    "l1 container-shape asterisk: span-field semantics unverified beyond key presence — future packet must verify fields before use.",
+    "holdout_v3 remains sealed regardless of inventory completeness elsewhere."
+  ],
+  "next_dispatch": "MD-2026-12-06-015 (l2_v5/l2_v6 leaked-gold diagnosis from stored artefacts, read-only replay; no detector edit) — keep-working directive, fresh tinsel lead",
+  "confidence": "high"
+}

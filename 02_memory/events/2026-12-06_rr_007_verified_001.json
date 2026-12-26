@@ -1,0 +1,32 @@
+{
+  "event_id": "2026-12-06_rr_007_verified_001",
+  "ts": "2026-12-06T17:53:00+05:30",
+  "type": "L1_RETURN_VERIFICATION",
+  "project": "rag_rl",
+  "packet_id": "RR-2026-12-06-007",
+  "executing_agent_id": "4eb8bbd3-f7bc-4400-b0a6-accd1d5c2ea5",
+  "agent_lifecycle_at_verification": "idle (finished)",
+  "return_path": "05_returns/rag_rl/RR-2026-12-06-007_return.md",
+  "return_sha256": "891d0c203e17a778c7365e7dc9e261b07696d51977e5061de9e6f0c1337a71d3",
+  "verdict": "PASS. Pre-registered cheaper-ranker measurement is internally consistent and honestly reported: D1 (inverted-index BM25-20) meets all three bars; D2 (binary-idf) fails the coverage bar and is reported as NOT MET without rounding up.",
+  "claims_confirmed": [
+    {"claim": "Return sha 891d0c20... identical in both copies; prereg 91a9c337...; runner aa5c4fda...; EXPERIMENTS ba320b31...", "evidence": "shasum -a 256 reproduces every hash in the agent report and return table", "confidence": "high"},
+    {"claim": "Pre-registration written before any timing run", "evidence": "mtimes: PREREG 17:45:33 < runner 17:46:52 < results JSON 17:47:42 < return 17:50:53", "confidence": "high"},
+    {"claim": "D1 total 3.261s vs R 5.326s same-run (bar 6.506s); ranking 2.895s -> 0.825s; tokenization unchanged 0.58s; ranges non-overlapping (D1 3.202-3.332 vs R 5.269-5.438)", "evidence": "results JSON totals match return table exactly (medians to full precision); L1 did not re-run the timing runner in place because that would overwrite the hashed artefacts — timing acceptance rests on the recorded JSON plus pool/coverage recomputation below", "confidence": "high"},
+    {"claim": "D1 coverage identical to BM25-20: 37 bound, 132/136 known-key, 0 wrong, 14 passing, NTPC FAIL in both", "evidence": "JSON pool_identity: D1_equals_R true in all 18 rooms; coverage_mismatches_vs_registered_B empty; totals bound 37 / known 132 / wrong 0 / passing 14 for both R and D1", "confidence": "high"},
+    {"claim": "D2 coverage NOT MET: 36 bound, 126 known-key, 0 wrong; NTPC recovered to PASS, MARUTI lost to FAIL", "evidence": "JSON totals D2 bound 36 / known 126 / wrong 0 / passing 14; per-room table in return consistent (NTPC 2b, MARUTI 0b under D2)", "confidence": "high"},
+    {"claim": "Freezes and registered artefacts intact; append-only registry", "evidence": "engine freeze 9/9 OK and keys 12/12 OK re-run by L1; certify_v2.py 0cb7ed3c... unchanged; retrieval_pool_v18.json 1f53c43a... unchanged; registered pools.sha256 (7f6506b4...) verifies 54/54; cheaper_ranker_pools.sha256 (528f9761...) verifies 54/54 from private/experiment/n2/; EXPERIMENTS diff 18 insertions / 0 deletions; before-copy sha 3d72bbe3... equals RR-006 verified value (chain consistent)", "confidence": "high"},
+    {"claim": "Machine-state reference gap disclosed", "evidence": "same-run R (5.326s) vs RR-005 registered B (6.506s) gap reported plainly in return with cause (machine state, coverage/pool reproduction exact); bars judged against the registered 6.506s per packet, D1 below both references with non-overlapping ranges and lower median in all 18 rooms", "confidence": "high"}
+  ],
+  "defects_found_in_the_return": [
+    {"severity": "low", "defect": "Reproducing command for the cheaper-ranker pool manifest is stated from the project root (`shasum -a 256 -c private/experiment/n2/cheaper_ranker_pools.sha256`), but the manifest's paths are relative to private/experiment/n2/ (e.g. cheaper_ranker_pools/D1_.../*.jsonl), so verification from the root finds 0 OK. From private/experiment/n2/ it verifies 54/54 OK. The registered pools.sha256 does verify from the root. Fix would be a cd-prefix in the command block.", "confidence": "high"}
+  ],
+  "substantive_finding": "D1 (same BM25 scoring over an inverted index) halves the retrieval-pool wall clock at identical coverage: 3.261s vs the registered 6.506s bar (5.326s same-run reference), ranking 2.895s -> 0.825s (-71.5%), tokenization unchanged. The RR-005 named lever is measured and works. D2 (binary-idf) is faster but trades coverage (36/126), swapping NTPC PASS for MARUTI FAIL. D1's remaining time is index build/tokenization (0.583s) + downstream (0.603s); the lead's note that the cheap-ranker lever is largely exhausted at this design is consistent with the split. Adoption is Srujan's decision; the return recommends nothing as adopted, correctly.",
+  "risks_carried_forward": [
+    "Timing is machine-state sensitive: same-run R measured 5.326s vs RR-005's 6.506s for identical work. D1 beats both references with non-overlapping ranges, but absolute savings claims must cite the reference used.",
+    "NTPC still FAILS under D1/BM25-20 (pool loses it vs full scan) — the pool trade-off from RR-004/005 is unchanged; D1 only makes the pool cheaper, it does not recover NTPC.",
+    "SBILIFE, COALINDIA, ULTRACEMCO remain diagnosed-blocked (0 bound in every arm here, consistent with RR-L17)."
+  ],
+  "next_dispatch": "none — RR NO_CHANGE pending Srujan's D1 adoption decision (and direction on the three diagnosed-blocked rooms). Lead 4eb8bbd3 idle finished, reusable.",
+  "confidence": "high"
+}

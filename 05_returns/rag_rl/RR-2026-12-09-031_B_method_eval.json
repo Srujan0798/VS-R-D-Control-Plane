@@ -1,0 +1,244 @@
+{
+  "artifact": "B_method_eval.json",
+  "title": "RR-031 role B offline bank-demo evaluation predicate map",
+  "packet_id": "RR-2026-12-09-031",
+  "role": "RR-B",
+  "replacement_run": "RR-B replacement for RR-2026-12-09-031",
+  "date": "2026-12-10",
+  "source_event": {
+    "id": "2026-12-09_meeting_vinay_006",
+    "canonical_sha256": "00e7cea39a0001ef7d0aea0b8a57457c20fcbb99d4d400243c12e8cbd476e559"
+  },
+  "status": "BLOCKED_INPUTS_MISSING",
+  "current_verdict": "BLOCKED",
+  "current_verdict_reason": "The bank workflow/use case, one fixed document set and one named client reviewer have not been supplied; the four phase documents are SOURCE_MISSING (0 of 4), so no idea is ranked. BLOCKED is not PASS and is not a result about the RR-027 method.",
+  "source_missing": {
+    "verdict": "SOURCE_MISSING",
+    "found": 0,
+    "of": 4,
+    "artifacts": "the four exploratory online-research phase documents referenced in Meeting 14",
+    "ranking_performed": false,
+    "substitution": "none; older research notes, ARI material and methodology files are not used in place of the phases",
+    "evidence": {
+      "path": "private/tmp/rr031/A_sources.md",
+      "sha256": "c57a5f087408c975108b2d9c569a9f3cc44c746ca0b1404bd045ff2f1bce7a65"
+    }
+  },
+  "baseline": {
+    "workflow": "RR-027: filing -> page/period evidence -> filled 20-point checklist -> refusals shown first",
+    "return_path": "experiment/RETURN.rr-2026-12-08-027.md",
+    "return_sha256": "df1ac6934126736a02d82132256ea92aa83ac9473857d8c0eccabdc1178f778a",
+    "runbook_path": "private/tmp/rr027/RUNBOOK.15min.rr027.md",
+    "runbook_sha256": "95ed06de440f39dcec253a95d45c5686d85b7fb2d1c9a3f42ed213c4fbc138d7",
+    "pilot_path": "private/tmp/rr027/PILOT.rr027.md",
+    "pilot_sha256": "e93e0d91027ea588c03ed4b6e6357e2c3c163d726d5ca0f756140eea34c0c7d9"
+  },
+  "measured_boundary": {
+    "production_coverage": "22/260 in force",
+    "sidecar_coverage": "42/260 unadopted sidecar",
+    "sidecar_adopted": false,
+    "live_rl_environment": false,
+    "training_claim": false,
+    "bank_name": null,
+    "new_demo_scheduled": false,
+    "client_commitment": false,
+    "revenue": false
+  },
+  "harness_vs_rl_environment": {
+    "harness": "The runner around an agent: it supplies instructions, tools, files, memory, permissions and logging, and records what happened. It does not by itself learn.",
+    "rl_environment": "The world an agent acts in during reinforcement learning: state, actions, reward, episodes that end and reset, used to improve a policy or model by interaction.",
+    "this_demo": "The demo harness wraps a fixed deterministic engine over a folder of filings and returns evidence-bound answers plus explicit gaps. It has no reward, episode, reset or policy update and it trains nothing.",
+    "learning_lanes": "Both learning lanes were offline over stored rooms: the ARI-faithful cross-encoder lane was KILLED on its registered transfer bar; the four-arm EXP3 controller was NOT ADOPTED after 18 ties. Neither is live and neither is in the product."
+  },
+  "predicate_language": {
+    "operators": ["==", "!=", "<=", "IN", "NOT IN", "AND", "OR", "NOT", "IMPLIES", "FORALL x IN S:", "IF ... THEN ... ELSE", "ALL_PASS(S)"],
+    "note": "Declarative only. No evaluator script is written or run this turn. A human or a future read-only checker evaluates each predicate against the named run record and sealed evidence."
+  },
+  "verdict_vocabulary": ["PASS", "FAIL", "STOP", "BLOCKED"],
+  "check_count": 15,
+  "checks": [
+    {
+      "id": "B01",
+      "category": "independent_ground_truth_and_named_reviewer",
+      "name": "named_independent_reviewer",
+      "predicate": "reviewer.name != null AND reviewer.named_by == 'Vinay' AND reviewer.is_builder == false AND reviewer.sample.answered_points == 3 AND reviewer.sample.refused_points == 2 AND FORALL point IN reviewer.sample.points: point.decision IN {'accepted','rejected'} AND point.reason != null",
+      "evidence_source": [
+        {"path": "private/tmp/rr027/PILOT.rr027.md", "sha256": "e93e0d91027ea588c03ed4b6e6357e2c3c163d726d5ca0f756140eea34c0c7d9", "note": "A5: the reviewer independently selects 3 answered and 2 refused points; Vinay names the client reviewer"},
+        {"path": "_inbox_from_L1/2026-12-09_meeting_vinay_006.json", "sha256": "00e7cea39a0001ef7d0aea0b8a57457c20fcbb99d4d400243c12e8cbd476e559", "note": "C14-A03: Vinay agreed to read and prioritize; no reviewer is named in the meeting"}
+      ],
+      "pass_condition": "One named client reviewer, not the builder, independently picks 3 answered and 2 refused points and accepts or rejects each with a reason.",
+      "stop_condition": "No named reviewer, the reviewer is the builder, or any sampled point has no reasoned decision: do not run the demo; the pilot stays undefined."
+    },
+    {
+      "id": "B02",
+      "category": "independent_ground_truth_and_named_reviewer",
+      "name": "independent_ground_truth_key",
+      "predicate": "key.readers == 2 AND key.reader_contexts_disjoint == true AND key.values_source == 'client_documents' AND key.derived_from_engine_output == false AND key.path NOT IN document_set.paths AND key.spot_checked_by_third_reader == true AND key.blindness_proved_by_artifact == true",
+      "evidence_source": [
+        {"path": "experiment/RETURN.rr-2026-12-09-030.md", "sha256": "9e8c73887f59325e25bfc5c7a69036e15bf744eb339ced13d59130d52e19dbda", "note": "Section 8.1 key discipline: two readers, third lead spot-check, blindness proved by an artefact, UNKNOWN never estimated"},
+        {"path": "experiment/RETURN.rr-2026-12-08-027.md", "sha256": "df1ac6934126736a02d82132256ea92aa83ac9473857d8c0eccabdc1178f778a", "note": "RR-C ran in a fresh context with its own script; no self-approval"}
+      ],
+      "pass_condition": "The answer key is two independent reads of the client's own documents, spot-checked by a third reader, with blindness proved by an artefact, and the key is never inside the engine input folder.",
+      "stop_condition": "The key is derived from engine output, the key sits in the input folder, or the readers are not independent: reject; a key we wrote from our own answers cannot grade us."
+    },
+    {
+      "id": "B03",
+      "category": "untouched_company_document_and_key_freeze",
+      "name": "untouched_company_and_fixed_document_set",
+      "predicate": "client.company_id != null AND client.company_id NOT IN stored_room_ids AND document_set.fixed_in_writing == true AND document_set.manifest_sha256_start == document_set.manifest_sha256_end AND document_set.contains_answer_key == false",
+      "evidence_source": [
+        {"path": "experiment/RETURN.rr-2026-12-09-029.md", "sha256": "61e05078eba343fad0db381682bf8e9826e070e6d3eb9ef86a313586a0d88986", "note": "18 stored rooms were tuning-touched; the external untouched-company gate is OPEN"},
+        {"path": "experiment/RETURN.rr-2026-12-09-030.md", "sha256": "9e8c73887f59325e25bfc5c7a69036e15bf744eb339ced13d59130d52e19dbda", "note": "19 stored rooms; Protocol L requires test-only companies that never enter a training sequence"},
+        {"path": "private/experiment/n2/retrieval_pool_v18.json", "sha256": "1f53c43a9ec18eae7d04460c50e2e6eacd72b6be791a40fa81287911e8acaf04", "note": "the 18 registered rooms used to define stored_room_ids (with Reliance, 19)"}
+      ],
+      "pass_condition": "The bank is named and lies outside the stored rooms, the document set is fixed in writing, its manifest is unchanged across the run, and no answer key is inside it.",
+      "stop_condition": "The company is a stored room, the set changes mid-run, or a key is inside the folder: stop; this is not a bank demo."
+    },
+    {
+      "id": "B04",
+      "category": "untouched_company_document_and_key_freeze",
+      "name": "freeze_before_first_read",
+      "predicate": "prereg.key_sha256 == key.sha256 AND prereg.document_manifest_sha256 == document_set.manifest_sha256 AND prereg.frozen_at_utc < first_test_page_read_at_utc AND tuning_events_after_freeze == 0 AND checklist_or_reward_edits_after_first_read == 0",
+      "evidence_source": [
+        {"path": "experiment/RETURN.rr-2026-12-09-030.md", "sha256": "9e8c73887f59325e25bfc5c7a69036e15bf744eb339ced13d59130d52e19dbda", "note": "Section 8.1: key hash in the pre-registration and a dated freeze file before the first test page is read"},
+        {"path": "private/tmp/rr031/A_sources.md", "sha256": "c57a5f087408c975108b2d9c569a9f3cc44c746ca0b1404bd045ff2f1bce7a65", "note": "the phase bytes are missing; no idea may be ranked or turned into a method"}
+      ],
+      "pass_condition": "Key and document manifest are hashed in the pre-registration before the first test page is read, and nothing is tuned or edited after that read.",
+      "stop_condition": "Any hash drift, any page read before the freeze, or any post-read checklist/reward edit: stop and re-preregister; results from the old freeze are void."
+    },
+    {
+      "id": "B05",
+      "category": "figure_page_period_scope_arithmetic",
+      "name": "figure_on_cited_page",
+      "predicate": "FORALL cell IN answered_cells: cell.figure IN page_text(cell.cited_page) OR (cell.figure IN page_image_read(cell.cited_page) AND cell.read_source == 'page_image')",
+      "evidence_source": [
+        {"path": "experiment/RETURN.rr-2026-12-08-027.md", "sha256": "df1ac6934126736a02d82132256ea92aa83ac9473857d8c0eccabdc1178f778a", "note": "A1 and the certificate map; page images were read where the text layer was incomplete"},
+        {"path": "private/tmp/rr027/RUNBOOK.15min.rr027.md", "sha256": "95ed06de440f39dcec253a95d45c5686d85b7fb2d1c9a3f42ed213c4fbc138d7", "note": "per-figure page provenance and the one figure with no certificate page"}
+      ],
+      "pass_condition": "Every answered figure appears on the page it cites, either in the text layer or by an explicitly labelled page-image read.",
+      "stop_condition": "Any figure is not on its cited page: correct or withdraw it before review; if it cannot be reproduced, make the point a refusal and record it."
+    },
+    {
+      "id": "B06",
+      "category": "figure_page_period_scope_arithmetic",
+      "name": "ratio_recomputes",
+      "predicate": "FORALL cell IN answered_ratio_cells: abs(cell.value - (cell.numerator / cell.denominator)) <= 1e-6",
+      "evidence_source": [
+        {"path": "private/tmp/rr027/PILOT.rr027.md", "sha256": "e93e0d91027ea588c03ed4b6e6357e2c3c163d726d5ca0f756140eea34c0c7d9", "note": "A2: every answered ratio recomputes"},
+        {"path": "experiment/RETURN.rr-2026-12-08-027.md", "sha256": "df1ac6934126736a02d82132256ea92aa83ac9473857d8c0eccabdc1178f778a", "note": "arithmetic shown with each answered row"}
+      ],
+      "pass_condition": "Every answered ratio recomputes from its stated numerator and denominator within 1e-6.",
+      "stop_condition": "Any mismatch: correct or withdraw; never defend a wrong number live."
+    },
+    {
+      "id": "B07",
+      "category": "figure_page_period_scope_arithmetic",
+      "name": "period_match",
+      "predicate": "FORALL cell IN answered_cells: cell.period == cell.cited_page.period AND cell.borrowed_from_other_period == false",
+      "evidence_source": [
+        {"path": "private/tmp/rr027/PILOT.rr027.md", "sha256": "e93e0d91027ea588c03ed4b6e6357e2c3c163d726d5ca0f756140eea34c0c7d9", "note": "A4: no cross-period borrowing"},
+        {"path": "experiment/RETURN.rr-2026-12-08-027.md", "sha256": "df1ac6934126736a02d82132256ea92aa83ac9473857d8c0eccabdc1178f778a", "note": "comparative-column reads were labelled rather than passed off as current"}
+      ],
+      "pass_condition": "Every answer is for the period it states, and no comparative column is presented as the current period.",
+      "stop_condition": "Any cross-period borrowing: correct or withdraw."
+    },
+    {
+      "id": "B08",
+      "category": "figure_page_period_scope_arithmetic",
+      "name": "scope_match",
+      "predicate": "FORALL cell IN answered_cells: cell.scope IN {'consolidated','standalone'} AND cell.scope == cell.cited_page.scope",
+      "evidence_source": [
+        {"path": "experiment/RETURN.rr-2026-12-09-030.md", "sha256": "9e8c73887f59325e25bfc5c7a69036e15bf744eb339ced13d59130d52e19dbda", "note": "Section 3: the five certificate parts are value, period, scope, proof and page"},
+        {"path": "engine/certify_v3.py", "sha256": "ce5db5749cc92531bd2893b65aef98e55d845a195edab99b00925d465465eb7d", "note": "scope check P3 plus one continuation-page scope-inheritance rule"}
+      ],
+      "pass_condition": "Each answer's consolidated/standalone scope is one of the two allowed values and matches the cited page.",
+      "stop_condition": "Any scope mismatch: correct or withdraw."
+    },
+    {
+      "id": "B09",
+      "category": "explicit_abstention",
+      "name": "explicit_abstention",
+      "predicate": "FORALL cell IN unanswered_cells: cell.status IN {'partial','not_extractable','not_in_folder','threshold_not_testable','filed_not_applicable'} AND cell.gap_named != null AND cell.searched_label != null AND cell.answer_guess == null",
+      "evidence_source": [
+        {"path": "private/tmp/rr027/PILOT.rr027.md", "sha256": "e93e0d91027ea588c03ed4b6e6357e2c3c163d726d5ca0f756140eea34c0c7d9", "note": "A3: every refusal names its gap"},
+        {"path": "experiment/RETURN.rr-2026-12-08-027.md", "sha256": "df1ac6934126736a02d82132256ea92aa83ac9473857d8c0eccabdc1178f778a", "note": "refusals are shown first, not last"}
+      ],
+      "pass_condition": "Every unanswered point carries an explicit status, a named gap, the searched label, and no guessed answer.",
+      "stop_condition": "Any blank, any guess, or any refusal with no named gap: fix it; if it cannot be fixed, stop."
+    },
+    {
+      "id": "B10",
+      "category": "status_vocabulary",
+      "name": "status_vocabulary_and_coverage_wording",
+      "predicate": "FORALL row IN checklist_rows: row.status IN {'answered','partial','not_extractable','not_in_folder','threshold_not_testable','filed_not_applicable'} AND SUM(counts_by_status) == total_cells AND coverage_text CONTAINS '22/260 in force' AND (coverage_text CONTAINS '42/260' IMPLIES coverage_text CONTAINS 'unadopted sidecar') AND coverage_text NOT CONTAINS '60+' AND coverage_text NOT CONTAINS 'accuracy rate' AND coverage_text NOT CONTAINS 'coverage promise'",
+      "evidence_source": [
+        {"path": "experiment/RETURN.rr-2026-12-09-030.md", "sha256": "9e8c73887f59325e25bfc5c7a69036e15bf744eb339ced13d59130d52e19dbda", "note": "Section 10: 22 / 29 / 53 / 91 / 58 / 7 = 260 and the six statuses"},
+        {"path": "SEND_TO_VINAY/RAGRL - Checklist coverage - 2026-12-07.csv", "sha256": "2311ed1ca3b4ab3e42b3a47b172ebb384ba1de955f9845b7c6dcafc881c3dd59", "note": "TOTAL answered 22, partial 29, not_extractable 53, other 156 = 260; 91 + 58 + 7 = 156"},
+        {"path": "private/tmp/rr027/RUNBOOK.15min.rr027.md", "sha256": "95ed06de440f39dcec253a95d45c5686d85b7fb2d1c9a3f42ed213c4fbc138d7", "note": "the 60+ prohibition and the coverage wording rule"}
+      ],
+      "pass_condition": "Only the six statuses appear, the counts sum to the total, the coverage wording keeps 22/260 in force and labels 42/260 as an unadopted sidecar if mentioned, and no 60+/accuracy/coverage-promise claim appears.",
+      "stop_condition": "An invented status, counts that do not sum, or any forbidden coverage claim: stop and fix the wording before showing it."
+    },
+    {
+      "id": "B11",
+      "category": "cost_latency",
+      "name": "cost_latency_determinism",
+      "predicate": "run.exit_code == 0 AND run.wall_seconds <= 120 AND run.external_network_calls == 0 AND run.cpu_only == true AND run2.page_log_sha256 == run1.page_log_sha256",
+      "evidence_source": [
+        {"path": "experiment/RETURN.rr-2026-12-08-027.md", "sha256": "df1ac6934126736a02d82132256ea92aa83ac9473857d8c0eccabdc1178f778a", "note": "sealed Reliance replay: 3.96 s, exit 0, CPU-only and offline, 12 files; page log 5237f92d... byte-identical across sealed run, lead replay and C replay"},
+        {"path": "private/tmp/rr027/RUNBOOK.15min.rr027.md", "sha256": "95ed06de440f39dcec253a95d45c5686d85b7fb2d1c9a3f42ed213c4fbc138d7", "note": "minutes 6-8 are the live engine slot, so 120 s is the demo budget; this is not a bank-set measurement"}
+      ],
+      "pass_condition": "The engine run exits 0 within 120 s, is CPU-only with zero external network calls, and a second run's page log is byte-identical.",
+      "stop_condition": "Timeout, any external network call, nonzero exit, or a non-deterministic rerun: stop."
+    },
+    {
+      "id": "B12",
+      "category": "pass_fail_stop",
+      "name": "pass_fail_stop_verdict",
+      "predicate": "(verdict == 'PASS') == (ALL_PASS(CHECKS \\ {B12}) AND c_review.verdict == 'VERIFIED' AND wrong_figure_count == 0) AND (verdict == 'STOP') == any_stop_trigger AND verdict IN {'PASS','FAIL','STOP'}",
+      "evidence_source": [
+        {"path": "private/tmp/rr027/PILOT.rr027.md", "sha256": "e93e0d91027ea588c03ed4b6e6357e2c3c163d726d5ca0f756140eea34c0c7d9", "note": "the review ends in continue, stop, or change the document set; stop conditions are named"},
+        {"path": "experiment/RETURN.rr-2026-12-08-027.md", "sha256": "df1ac6934126736a02d82132256ea92aa83ac9473857d8c0eccabdc1178f778a", "note": "an A1/A2 failure is corrected or withdrawn before review; a rejected refusal is corrected and recorded"}
+      ],
+      "pass_condition": "Exactly one verdict is recorded, it is consistent with the other 14 checks, C's verdict and the wrong-figure count, and PASS requires C VERIFIED and zero wrong figures.",
+      "stop_condition": "Any stop trigger fires, or PASS is recorded with a wrong figure or without C: the verdict is void; end as continue, stop, or change the document set."
+    },
+    {
+      "id": "B13",
+      "category": "independent_c_rejection_conditions",
+      "name": "independent_c_rejection_conditions",
+      "predicate": "c_review.context_id != b_context_id AND c_review.independent_implementation == true AND c_review.verdict == IF (circular_self_approval OR tuned_on_bank_test_set OR unsupported_client_readiness OR exploratory_idea_as_validated_method) THEN 'REJECTED' ELSE 'VERIFIED'",
+      "evidence_source": [
+        {"path": "experiment/RETURN.rr-2026-12-09-029.md", "sha256": "61e05078eba343fad0db381682bf8e9826e070e6d3eb9ef86a313586a0d88986", "note": "RR-C ran on a separate provider and context and wrote its own implementation from the pre-registration before opening role B's code"},
+        {"path": "_inbox_from_L1/RR-2026-12-09-031.json", "sha256": "94ffba402034ac5f6a362edff7becd377c6f221814c3884ef47d72f366813576", "note": "RR-C must reject circular model-graded self-approval, tuning on the bank test set, unsupported client readiness and any claim that exploratory ideas are validated methods"}
+      ],
+      "pass_condition": "C runs in a context separate from B with its own implementation, and its verdict is REJECTED if any of the four conditions is found, otherwise VERIFIED.",
+      "stop_condition": "C shares B's context, or C says VERIFIED while any of the four conditions is true: the review is void; do not ship the claim."
+    },
+    {
+      "id": "B14",
+      "category": "harness_vs_rl_environment_explanation",
+      "name": "harness_vs_rl_environment_explanation",
+      "predicate": "explanation.harness_defined == true AND explanation.rl_environment_defined == true AND explanation.states_harness_is_not_rl_environment == true AND explanation.states_no_reward_no_episode_no_policy_update == true AND FORALL claim IN forbidden_claims: claim.asserted == false",
+      "evidence_source": [
+        {"path": "experiment/RETURN.rr-2026-12-09-030.md", "sha256": "9e8c73887f59325e25bfc5c7a69036e15bf744eb339ced13d59130d52e19dbda", "note": "five learning lanes, two killed and three not adopted, none in production; Section 6 lists the forbidden claims"},
+        {"path": "_inbox_from_L1/2026-12-09_meeting_vinay_006.json", "sha256": "00e7cea39a0001ef7d0aea0b8a57457c20fcbb99d4d400243c12e8cbd476e559", "note": "C14-A02: the RL/environment work is a learning assignment, not training authorization and not evidence that an environment exists"}
+      ],
+      "pass_condition": "The plain harness-vs-RL-environment explanation is present in the demo script and return, and none of the six forbidden claims is asserted.",
+      "stop_condition": "Any forbidden claim is asserted: stop and correct it before the demo."
+    },
+    {
+      "id": "B15",
+      "category": "commercial_boundary",
+      "name": "commercial_boundary",
+      "predicate": "bank.name_disclosed == false AND demo.new_scheduled == false AND pilot.scheduled == false AND procurement.started == false AND client.commitment == false AND revenue.recognized == false",
+      "evidence_source": [
+        {"path": "_inbox_from_L1/2026-12-09_meeting_vinay_006.json", "sha256": "00e7cea39a0001ef7d0aea0b8a57457c20fcbb99d4d400243c12e8cbd476e559", "note": "C14-F04: the bank is unnamed; interest and a liked earlier demo are not a scheduled pilot, procurement, client commitment or revenue"},
+        {"path": "_inbox_from_L1/2026-12-09_sync_setup_evals_bank_transcript.md", "sha256": "d7c872b5bdd84d88a1fe8c37cc3bbd942caab97a504ed88c6af75a518fb79d63", "note": "lines 344-370: inbound interest after Singapore; no demo has been scheduled"},
+        {"path": "private/tmp/rr031/D_bank_product.md", "sha256": "72df82b475bb6cce74ad7fc34e9a238519b22e220db7ee86cdd79ff82833a61c", "note": "the product brief holds the same boundary and cites these B paths"}
+      ],
+      "pass_condition": "The bank stays unnamed, no new demo or pilot is recorded as scheduled, and no procurement, commitment or revenue is claimed.",
+      "stop_condition": "Any of those becomes asserted without an owner-supplied source: stop and remove the claim."
+    }
+  ]
+}

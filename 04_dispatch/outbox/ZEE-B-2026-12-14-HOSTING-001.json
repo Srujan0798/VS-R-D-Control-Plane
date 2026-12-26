@@ -1,0 +1,20 @@
+{
+  "packet_id": "ZEE-B-2026-12-14-HOSTING-001",
+  "created_at": "2026-12-14T23:45:00+05:30",
+  "target_project": "zee_theme_b_video_finder",
+  "target_l1": "b0eedd8d-c199-4880-b653-508e785852be",
+  "source_request": "Nilesh WhatsApp 2026-12-14 23:23-23:25: host the Video Finder on VaultStack and tell him the port so he can run test cases.",
+  "owner_authorization": "Srujan sent the hosting commitment and explicitly ordered overnight continuation. This is a bounded localhost/tunnel demo, not a public production deployment.",
+  "accepted_baseline": "05_returns/zee/THEME_B_RETURN_2026-12-14.md; 180 frames, 180 text vectors, 3 transcripts; independent verdict_final.json all_pass=true",
+  "required_execution": [
+    "Assign one hosting L0/worker; do not disturb the completed index or reopen the accepted demo for cosmetic experiments.",
+    "Inspect the existing Video Finder backend/frontend and remote artifacts. Reuse existing dependencies and the accepted index read-only. If only a CLI exists, add the smallest usable Python API/simple test interface needed for Nilesh; no final UI work.",
+    "Host on VaultStack bound to 127.0.0.1 on a verified free port, preferably 8101 if available; never bind 0.0.0.0 and do not use Nilesh's 8100. No public tunnel, system service change, process kill or credential disclosure.",
+    "Use the precomputed index and CPU-only query path. Do not load caption/VLM models or start GPU work for hosting. Theme A owns any GPU stage.",
+    "Run the service as a detached, logged process with a recorded PID and reproducible launch command. Keep it alive for Nilesh after the agent turn ends.",
+    "Verify health and real search requests, including visual/dialogue and emotion-filter cases. Reproduce index counts and compare representative results against the accepted CLI/index. Record HTTP status, response schema and measured latency; do not claim the demo metrics changed.",
+    "Independently curl the bound port from a second check and confirm the exact SSH local-forward command works. Return the port, PID, log path, launch command, test outputs and any limitations to L1. No agent messages Nilesh; Srujan sends the final port."
+  ],
+  "acceptance": "A second process can issue real localhost HTTP searches against the unchanged accepted index, service remains running, results and counts agree with baseline, and exact tunnel instructions are evidence-backed.",
+  "excluded_scope": "No new model download, no reindexing, no GPU captioning, no final React/UI polish, no external send, no touching Nilesh/shared processes, no deletion or git push."
+}

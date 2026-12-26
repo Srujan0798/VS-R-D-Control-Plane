@@ -1,0 +1,37 @@
+{
+  "packet_id": "RR-2026-12-08-026A",
+  "amends": "RR-2026-12-08-026",
+  "created_at": "2026-12-08T15:02:00+05:30",
+  "target_project": "rag_rl",
+  "target_agent_id": "487361cf-7dd0-4998-af2a-f5803b55a27f",
+  "target_workspace_id": "wks_fc22703d75b68f93",
+  "classification": "OWNER_SCOPE_CORRECTION_DERIVED_WORK_ONLY",
+  "priority": "IMMEDIATE",
+  "summary": "Srujan explicitly corrected the Drive scope: DO NOT SEND BACK ANY FILES VINAY SUPPLIED. Vinay wants what we produced and how we used his data for RAG-RL. Exclude all source documents, source corpora and source-room mirrors, especially 02_Board_Meetings, 03_Financial_Results and 04_Company_Updates. Package only our derived evaluation/work products, outputs, results and explanation.",
+  "source_evidence": {
+    "owner_instruction": "Srujan, 8 December 2026 immediate correction: the three named folders came from Vinay and must not be sent back; send what we have done and what we used the data for.",
+    "prior_packet": "RR-2026-12-08-026",
+    "prior_call_event": "02_memory/events/2026-12-08_call_vinay_004.json"
+  },
+  "mandatory_actions": [
+    "Stop the prior source-input/corpus inclusion selection immediately. No Vinay-provided file is approved for the upload folder, even if the earlier packet called it an input or sample dataset.",
+    "Exclude every original/source PDF, document, spreadsheet, corpus directory, source room, raw page image/text export and byte-identical source copy. Explicitly reject 02_Board_Meetings, 03_Financial_Results and 04_Company_Updates and all their contents.",
+    "Rebuild the candidate only from our generated artefacts: derived evaluation questions/checklists/answer keys we created, filled workbooks, coverage CSV, client evidence pack, method/evidence explanation, demo outputs and current results. Any item whose generated provenance is uncertain is HELD/UNRESOLVED, not included.",
+    "If RR-B already staged source files, preserve evidence but move the entire incorrect staging variant into a dated reversible quarantine with before/after hashes; never delete and never leave it labelled upload-ready. Build a new clean folder with a distinct name such as RAGRL_OUR_WORK_AND_EVALUATION_2026-12-08.",
+    "README must explain in plain language what Vinay supplied, what we used it for, what we generated, current limitations, and that no supplied source documents are included. Production remains 22/260; 42/260 remains unadopted sidecar; no new RL training claim.",
+    "Independent reviewer must compare every staged file hash against the complete Vinay-source inventory hashes and require ZERO source-hash matches; reject forbidden directory names, source-document extensions/copies, symlinks to source data and raw source text/image mirrors. Verify the final ZIP listing and CRC.",
+    "Return the exact safe folder/ZIP path, counts, size, hash, zero-source-match proof and byte-identical CP return RR-2026-12-08-026A_return.md. Srujan alone uploads and sends."
+  ],
+  "acceptance_criteria": [
+    "ZERO Vinay-supplied source files or source-room/corpus mirrors in the final folder/ZIP",
+    "ZERO staged hashes matching the complete Vinay-source inventory and zero source symlinks",
+    "Only verified generated evaluation/work products/results plus clear README are included",
+    "Any earlier incorrect staging is reversibly quarantined and cannot be mistaken for the clean upload folder",
+    "Independent review and return prove the exclusion and preserve 22/260 versus 42/260 wording"
+  ],
+  "hard_limits": ["No source-file inclusion", "No upload/send", "No deletion/rm", "No new experiments/downloads/training", "No git push", "No 42/260 adoption"],
+  "external_release_requires_owner": true,
+  "delivery_status": "owner_sent_technical_version_reported_2026-12-08T16:06:15+05:30",
+  "acknowledged": true,
+  "confidence": "high"
+}

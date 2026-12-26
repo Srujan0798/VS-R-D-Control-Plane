@@ -1,0 +1,27 @@
+{
+  "event_id": "2026-12-06_md_008_verified_001",
+  "ts": "2026-12-06T23:30:00+05:30",
+  "type": "L1_RETURN_VERIFICATION",
+  "project": "medical_dataset",
+  "packet_id": "MD-2026-12-06-008",
+  "executing_agent_id": "6fcf481c-b1a8-486e-87b2-c580fc25a84a",
+  "agent_lifecycle_at_verification": "idle/closed (finished)",
+  "return_path": "05_returns/medical_dataset/MD-2026-12-06-008_return.md",
+  "return_sha256": "41746e2e11ffaeecb789c275673a76c6a48b62672f6cb3f958e08d249fe9dd10",
+  "verdict": "PASS, no defects. V2+V4a robustness holds trivially-but-honestly: exact no-ops on all nine l2-family sets with controls reproducing the dev-gate table.",
+  "claims_confirmed": [
+    {"claim": "Return sha 41746e2e... identical CP + in-checkout copies (cmp clean); prereg snapshot 4b5721d1... mtime 23:27:09 precedes sim_summary 23:28:24", "evidence": "L1 shasum + cmp + stat ordering", "confidence": "high"},
+    {"claim": "Control reproduces MD-005 dev-gate table on all 9 simulatable sets (pred 557/552/549/587/176/449/429/756/135; leaks 0x6/7/1/0), no set excluded", "evidence": "STATUS 23:29 row values match MD-005 §5.4 table field-for-field (L1 compared); sim_summary.json pred_before/pred_after + leaks_before per set read directly (l2 557/0, l2_v2 587/0, l2_v3 176/0, l2_v4 449/0, l2_v5 429/7 FAC1/LOC3/NAME_P3, l2_v6 756/1 LOC1, holdout_v2 135/0 shown)", "confidence": "high"},
+    {"claim": "V2, V4a, V2+V4a are exact no-ops on every set: 0 spans removed/added, gold lost 0, leak_delta 0 (trigger census: no NAME_P span in any set has repeated core or anchorless-unique+numeral shape)", "evidence": "sim_summary.json configs read by L1: removed_by_cat {} and pred_after==pred_before on all shown sets; STATUS row concurs (V2=noop V4a=noop V2+V4a=noop all_sets_viable=9/9)", "confidence": "high"},
+    {"claim": "Sampled-set census: all nine sets simulatable from stored lines.jsonl (340/340/340/340/127/340/340/600/120 lines), nothing regenerated, no ASR needed", "evidence": "return census table + sim_summary sets present for all nine; transcription guard replay reproduced MD-007 exactly per return (V2=4/4 V4a=2/2 combined 6/6 RESULT=OK) before l2-family variants ran", "confidence": "high"},
+    {"claim": "Boundaries held: five gate scripts byte-unchanged (L1 shasum matches MD-007 ledger), snapshots untouched, holdout_v3 stat-only (mtime Dec 4), REAL_RUN_OPEN absent, MD-005 deviation decision explicitly not presumed", "evidence": "L1 shasum redact/blank/deid/test_l3/_probe_w36a == dea4fa66/96168d18/bff07285/8ea10e28/335b821d; stat holdout_v3"}
+  ],
+  "defects_found_in_the_return": [],
+  "substantive_finding": "Robustness is established in the strong sense available: the V2+V4a suppression shapes simply never fire on 2,387 stored l2-family lines (no repeated-core NAME_P spans, no anchorless-unique+numeral NAME_P spans), so gold-loss risk on those corpora is measured zero — not merely unobserved in the 26-file L3 set. Combined with MD-007 (6/6 L3 FPs removed, gold 16/16 kept), the precision configuration has clean evidence on both corpora families available locally. Remaining evidence gap is real-world ASR (W3.4 closed): shapes were tuned/validated on synthetic stored texts, preregistered blind per round. Application still needs its own snapshot-before-gate packet + Srujan's MD-005 deviation decision.",
+  "risks_carried_forward": [
+    "No-op robustness cuts both ways: shapes so narrow they never fire on l2 sets might also miss real-world FP variants — application packet should re-verify on L3 final artefacts post-edit (full chain).",
+    "MD-005 deviations still pending Srujan decision; MD-008 builds on dea4fa66 without presuming it (stated in return)."
+  ],
+  "next_dispatch": "MD-2026-12-06-009 (AGE-cap census: 120+ age values in stored texts, counts only) — keep-working directive, fresh lead on subq route",
+  "confidence": "high"
+}

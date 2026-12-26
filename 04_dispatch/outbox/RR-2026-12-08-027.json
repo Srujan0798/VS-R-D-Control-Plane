@@ -1,0 +1,43 @@
+{
+  "packet_id": "RR-2026-12-08-027",
+  "created_at": "2026-12-08T17:20:00+05:30",
+  "target_project": "rag_rl",
+  "target_workspace_id": "wks_fc22703d75b68f93",
+  "classification": "CLIENT_PILOT_DEMO_READINESS_AND_WORKING_SESSION",
+  "priority": "HIGH",
+  "summary": "Commercialization next step, explicitly requested by Srujan: prove one client workflow live from original filing to evidence-backed checklist and prepare one bounded pilot working session. Do not create another evidence/package variant. Replay the existing local demo, prepare a concise runbook and pilot definition, and preserve exact current claims.",
+  "source_evidence": {
+    "commercial_direction": "01_portfolio/COMMERCIALIZATION_NEXT_2026-12-08.md",
+    "current_demo_return": "05_returns/rag_rl/RR-2026-12-07-022_return.md",
+    "current_pack_sha256": "b3a0eb065382a8c4e5bdeb52031bd40ceef0e024ff015ac72b9e971c469c97f4",
+    "current_state": "production 22/260; 42/260 unadopted sidecar; original-PDF upload initiated by owner"
+  },
+  "fanout_required": {
+    "lead": "Existing RR-026B lead finishes that seal first. Only then accept RR-027; one lead at a time and no additional delivery variants.",
+    "workers": [
+      {"id": "RR-A", "scope": "Local CPU-only replay of the existing Reliance demo from the original source folder; compare outputs with sealed demo evidence and record exact reproducible command/results."},
+      {"id": "RR-B", "scope": "Write a 15-minute live client-pilot runbook and bounded pilot definition using existing outputs. No new package, pricing, client choice or external commitment."},
+      {"id": "RR-C", "scope": "Independent commercial/evidence review: reproduce the replay, verify every displayed number/status, check the runbook is usable live and contains no inflated coverage/training/commercial claim."}
+    ]
+  },
+  "instructions": [
+    "Do not start until RR-026B is independently reviewed, sealed and CP-copied. Reuse the existing canonical demo and reports structure; no new delivery folder or alternative evidence pack.",
+    "Replay only the existing local Reliance demonstration on CPU. No downloads, new experiments, RL/training, source changes or external messages.",
+    "Runbook must show original filing -> exact page/period -> engine result -> filled checklist, including partial/not-readable/not-present outcomes and current limitations. It must be practical for Srujan to present live, not backend telemetry.",
+    "Pilot definition: Vinay chooses target client/use case; one document set; 20-point output; evidence acceptance checks; named client reviewer and review meeting. Do not invent client, pricing, deadlines, revenue or adoption.",
+    "Production stays 22/260; 42/260 remains unadopted sidecar; no RL training/60+ claim. Keep the owner working-session message aligned with CP draft.",
+    "Write a concise internal runbook and pilot definition plus byte-identical CP return RR-2026-12-08-027_return.md. Do not create or modify any source-data package."
+  ],
+  "acceptance_criteria": [
+    "Existing demo replay reproduces sealed results or any difference is explicitly BLOCKED/UNRESOLVED",
+    "Srujan can execute the 15-minute live runbook from original PDF to evidence-backed checklist without agent interpretation",
+    "Pilot has one client-selection step, bounded input/output, evidence acceptance, client reviewer and review meeting",
+    "Independent review confirms no inflated claims and exact 22/260 versus 42/260 status",
+    "No new delivery variant, external send, source mutation, downloads or training"
+  ],
+  "excluded_scope": ["No new report/evidence package variants", "No external messages or client commitments", "No pricing/revenue/deadline invention", "No new experiments/training/downloads", "No source-data repackaging, git push or rm"],
+  "external_release_requires_owner": true,
+  "delivery_status": "queued_after_rr026b_verified",
+  "acknowledged": false,
+  "confidence": "high"
+}

@@ -1,0 +1,51 @@
+{
+  "packet_id": "RR-2026-12-06-013",
+  "supersedes": null,
+  "source_event_id": "2026-12-06_rr_012_verified_001",
+  "created_at": "2026-12-06T22:58:00+05:30",
+  "target_project": "rag_rl",
+  "target_agent_id": "4072108c-7dca-4d7c-aff9-8837012b8c0d",
+  "classification": "READONLY_TRACE",
+  "priority": "MEDIUM",
+  "summary": "Srujan directed 2026-12-06 ~20:45 IST: do not stop, keep leads working (route change if a model runs out). RR-013 traces the single near-miss that defeated RR-012's best variant: ULTRACEMCO 2025 total_borrowings — page components 15,780.77 + 7,250.22 = 23,030.99 vs frozen key 23,031.03 (off by 0.04), bound wrong under V1/V2. Read-only arithmetic trace over stored corpus copies + the frozen key: does any on-page line or key-blind combination of on-page numeric cells sum exactly to the key (to 2dp) for 2025, and does the same pattern hold for 2024/2023 borrowings? Also trace why V3's resolver refused (two disagreeing own-current consolidated reads 15,780.77 vs 13,859.72 per RR-012). No engine/corpus/key edit; no binding simulation beyond arithmetic trace + resolver-behaviour explanation from existing artefacts. Outcome decides whether a future mechanism packet is even warranted.",
+  "source_evidence": {
+    "prior_packet": "RR-2026-12-06-012 (L1-verified PASS): V1 41/144/1 wrong (ULTRACEMCO 2025 borrowings 23,030.99 vs key 23,031.03 verbatim in simulate.json); V3 avoids that wrong only via resolver refusal between disagreeing reads (15,780.77 vs 13,859.72)",
+    "census_pages": "RR-008 ULTRACEMCO census: borrowings components on twin pages; RR-012 census.json ultracemco_controls (consolidated 2025 p3 unit 20250428_ULTRACEMCO_28042025150129_Results280425--767f15f4f616::p3, standalone 2025 p16)",
+    "key": "experiment/keys/ULTRACEMCO.json (frozen; sha256 43fe3f77a6d61b0074b18490a8631b2b26e760c6308279abd66a0a8166223afd per RR-008/010 L1-verified) — read-only, including any borrowings component breakdown the key records",
+    "corpus": "Registered ULTRACEMCO corpus ultracemco-pages.jsonl sha256 d7592ede92cbcb643aaf4891899ee56139594c5531ff2139227d6e1a7b940932 (unchanged through RR-012, L1-verified); RR-010 candidate_ocr corpus for COALINDIA is NOT in scope here"
+  },
+  "instructions": [
+    "Skill block first, then read this packet, RR-012 return (variant table + decisive-finding section), RR-008 census ULTRACEMCO section, and the ULTRACEMCO key file structure.",
+    "Task 1 — Key decomposition (read-only). From experiment/keys/ULTRACEMCO.json, state exactly what the frozen key records for total_borrowings per period (2025/2024/2023): single total value only, or component breakdown (non-current/current/other lines)? Quote the key fields verbatim (values + page references if the key carries them). This determines what else on the page could legitimately compose the total.",
+    "Task 2 — Arithmetic trace (declared search space, stated in return BEFORE results). Over the ULTRACEMCO corpus copy cells of the census twin pages (consolidated + standalone, all three periods): search pairs and triples of numeric cell values on the same page (same period statement) that sum exactly to the period's borrowings key (2dp equality), plus the specific non-current + current pair sum. Report per period: combinations found (values + page + row labels), or explicit NOT FOUND within the declared search space. Search space must be declared in the return with counts of cells examined; no open-ended fishing beyond pairs/triples on same page.",
+    "Task 3 — Resolver-refusal trace. From RR-012 artefacts (simulate.json V3 bindings/wrong lists + census promotions), explain mechanically why V3 refused: which two reads disagreed, on which pages/periods, and which resolver rule (cite engine/scorer code file:line read-only) refuses to choose. Confirm whether the 13,859.72 read traces to a specific page cell (standalone twin current borrowings?) — value+page only, from stored artefacts.",
+    "Task 4 — Return to experiment/RETURN.rr-2026-12-06-013.md + byte-identical CP copy 05_returns/rag_rl/RR-2026-12-06-013_return.md: key decomposition table, search-space declaration + found/not-found per period, resolver explanation with code citations, sha256 ledger (key/corpus unchanged proofs, trace script), freeze checks 9/12/54 before/after (no engine run expected), EXPERIMENTS.md one append-only row, STATUS.log lines. Recommendation labelled recommendation only (mechanism warranted or not, and why)."
+  ],
+  "acceptance_criteria": [
+    "Key decomposition quoted verbatim per period (total-only vs components) with key sha256 unchanged proof.",
+    "Declared search space (pairs/triples same-page, exact 2dp) executed and reported per period: combinations found with values/pages/rows, or explicit NOT FOUND — no tolerance fudging (0.04-class near misses reported as near misses, never as matches).",
+    "V3 resolver refusal explained mechanically with code file:line + the two disagreeing reads traced to page cells.",
+    "Registered corpus/key/engine/scorer byte-unchanged (shas before/after; freezes 9/12/54); EXPERIMENTS.md append-only; no simulation binding claimed beyond arithmetic trace.",
+    "No model call/pull/download, training, GPU/MPS, git push, deletion or Vinay contact; reports/ untouched."
+  ],
+  "deadline": null,
+  "dependencies": [
+    "Registered ULTRACEMCO corpus copy (read-only) + frozen key experiment/keys/ULTRACEMCO.json (read-only)",
+    "RR-012 artefacts private/tmp/rr012/simulate.json + census.json (read-only inputs)",
+    "CPU/local arithmetic over stored cells; no engine run required"
+  ],
+  "excluded_scope": [
+    "No tolerance change and no bar renegotiation: 23,030.99 vs 23,031.03 is a measured NOT-EQUAL unless a traced combination sums exactly.",
+    "No engine/scorer/corpus/key edit; no new binding simulation beyond arithmetic trace.",
+    "No SBILIFE/COALINDIA/LT mechanism work in this packet (LT scope lesson from RR-012 stands as context only).",
+    "No adoption recommendation as decision."
+  ],
+  "confidence": "medium",
+  "approval_required": false,
+  "delivery_status": "completed",
+  "acknowledged": true,
+  "delivery_endpoint": "opencode/opencode/tinsel-alpha-free",
+  "l1_verification_event": "02_memory/events/2026-12-06_rr_013_verified_001.json",
+  "return_path": "05_returns/rag_rl/RR-2026-12-06-013_return.md",
+  "return_sha256": "3f748770721cc9efd7b3f2699cf37e4a9f6472558871a43237f838fc25625fce"
+}

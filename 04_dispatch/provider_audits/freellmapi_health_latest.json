@@ -1,0 +1,170 @@
+{
+  "tested_at": "2026-12-16T03:57:54.876010+00:00",
+  "provider": "freellmapi",
+  "live_catalog_count": 295,
+  "configured_count": 27,
+  "bounded_concurrency": 2,
+  "results": [
+    {
+      "model": "auto",
+      "status": "HEALTHY",
+      "http": 200,
+      "latency_s": 1.16,
+      "returned_model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "identifier_match": true,
+      "alias_dynamic": true
+    },
+    {
+      "model": "fusion",
+      "status": "HEALTHY",
+      "http": 200,
+      "latency_s": 20.91,
+      "returned_model": "fusion",
+      "identifier_match": true
+    },
+    {
+      "model": "claude-opus-4-5",
+      "status": "CONFIGURATION_ERROR",
+      "http": 200,
+      "latency_s": 18.02,
+      "returned_model": "stepfun-ai/step-5-preview",
+      "identifier_match": false,
+      "reason": "configured Claude alias returned a different model family"
+    },
+    {
+      "model": "claude-sonnet-4-5",
+      "status": "CONFIGURATION_ERROR",
+      "http": 200,
+      "latency_s": 0.87,
+      "returned_model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "identifier_match": false,
+      "reason": "configured Claude alias returned a different model family"
+    },
+    {
+      "model": "claude-haiku-4-5",
+      "status": "CONFIGURATION_ERROR",
+      "http": 200,
+      "latency_s": 0.59,
+      "returned_model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "identifier_match": false,
+      "reason": "configured Claude alias returned a different model family"
+    },
+    {
+      "model": "glm-5.3-flash",
+      "status": "TEMPORARILY_UNAVAILABLE",
+      "latency_s": 30.0,
+      "error": "TimeoutError: timed out"
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "status": "TEMPORARILY_UNAVAILABLE",
+      "http": 502,
+      "latency_s": 4.95,
+      "retry_after": null,
+      "error": "{\"error\":{\"message\":\"All 1 routed attempt(s) failed with upstream provider errors (upstream_error \u00d71). This is a provider-side failure, not a problem with your request. Retry or check provider status. Attempt trail: google/gemini-3.8-flash key1: upstream_error. Last error: Google API error 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try aga"
+    },
+    {
+      "model": "gemini-3.6-flash",
+      "status": "RATE_LIMITED",
+      "http": 429,
+      "latency_s": 0.0,
+      "retry_after": "66",
+      "error": "{\"error\":{\"message\":\"5 keys are paused by provider free limits, and the first comes back in about 1 minute. Add keys from more providers in Keys.\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"retryAtMs\":1797393515309,\"pausedKeyCount\":5,\"allReturnSameMinute\":false,\"cause\":\"cooldown\"},\"execution_id\":\"52ff7a01-d7b3-4999-8e09-e07cfabd1f36\"}"
+    },
+    {
+      "model": "qwen3.8-27b",
+      "status": "NOT_TESTED",
+      "reason": "bounded stop after route rate limit"
+    },
+    {
+      "model": "gemini-3.5-flash",
+      "status": "NOT_TESTED",
+      "reason": "bounded stop after route rate limit"
+    },
+    {
+      "model": "glm-4.7-flash",
+      "status": "NOT_TESTED",
+      "reason": "bounded stop after route rate limit"
+    },
+    {
+      "model": "glyph-cluster",
+      "status": "NOT_TESTED",
+      "reason": "bounded stop after route rate limit"
+    },
+    {
+      "model": "minimax-m3.1-flash",
+      "status": "NOT_TESTED",
+      "reason": "bounded stop after route rate limit"
+    },
+    {
+      "model": "mistralaimistral-large-4-1t-a52b",
+      "status": "NOT_TESTED",
+      "reason": "bounded stop after route rate limit"
+    },
+    {
+      "model": "nemotron-3.5-lightning",
+      "status": "NOT_TESTED",
+      "reason": "bounded stop after route rate limit"
+    },
+    {
+      "model": "step-5-preview",
+      "status": "NOT_TESTED",
+      "reason": "bounded stop after route rate limit"
+    },
+    {
+      "model": "nemotron-3-ultra-550b",
+      "status": "NOT_TESTED",
+      "reason": "bounded stop after route rate limit"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "status": "NOT_TESTED",
+      "reason": "bounded stop after route rate limit"
+    },
+    {
+      "model": "qwen3.6-27b",
+      "status": "NOT_TESTED",
+      "reason": "bounded stop after route rate limit"
+    },
+    {
+      "model": "qwen3.5-397b",
+      "status": "NOT_TESTED",
+      "reason": "bounded stop after route rate limit"
+    },
+    {
+      "model": "kilo-auto",
+      "status": "NOT_TESTED",
+      "reason": "bounded stop after route rate limit"
+    },
+    {
+      "model": "qwen3.5-9b",
+      "status": "NOT_TESTED",
+      "reason": "bounded stop after route rate limit"
+    },
+    {
+      "model": "free-router",
+      "status": "NOT_TESTED",
+      "reason": "bounded stop after route rate limit"
+    },
+    {
+      "model": "nemotron-3-super-120b",
+      "status": "NOT_TESTED",
+      "reason": "bounded stop after route rate limit"
+    },
+    {
+      "model": "glm-4.5-flash",
+      "status": "NOT_TESTED",
+      "reason": "bounded stop after route rate limit"
+    },
+    {
+      "model": "llama-3.3-70b",
+      "status": "NOT_TESTED",
+      "reason": "bounded stop after route rate limit"
+    },
+    {
+      "model": "mistral-small-3.2-24b",
+      "status": "NOT_TESTED",
+      "reason": "bounded stop after route rate limit"
+    }
+  ]
+}

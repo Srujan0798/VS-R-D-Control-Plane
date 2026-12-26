@@ -1,0 +1,53 @@
+{
+  "packet_id": "VV-2026-12-06-009",
+  "supersedes": null,
+  "source_event_id": "2026-12-06_vv_008_verified_001",
+  "created_at": "2026-12-06T20:48:00+05:30",
+  "target_project": "vault_vision",
+  "target_agent_id": "2c175f1f-0f19-4bb9-8ae5-2cb1e682aa42",
+  "classification": "L1_RECOMMENDED_PREPARATION_PROPOSAL",
+  "priority": "MEDIUM",
+  "summary": "Srujan directed 2026-12-06 ~20:45 IST: do not stop, keep leads working (route change if a model runs out). VV-009 is the next CPU-only preparation step that needs no owner-gated decision: assemble the VV-L22(c) exam-freeze READINESS proposal — the exact freeze candidate manifest for the 300-row document-disjoint test set (hashes, disjointness evidence, the disclosed 2,393 cross-document text matches), the 22-language per-row Sarvam scoreboard shell, and the extended reliability/catastrophic-failure metric definitions — as a PROPOSAL_NOT_APPROVED sidecar for Srujan's sign-off. No freeze is claimed or taken; any actual freeze remains his decision. VV-L23's signed gate numbers (independent_writers_validation_word_accuracy >= 85%, gpu_hours <= 6) are context, not invoked as met.",
+  "source_evidence": {
+    "source_return": "05_returns/vault_vision/VV-2026-12-06-008_return.md",
+    "l1_verification_event": "02_memory/events/2026-12-06_vv_008_verified_001.json",
+    "vv_l22c_need": "BACKLOG VV-L22(c): track 22-language per-row Sarvam scoreboard + extended reliability/catastrophic-failure metrics once exam is frozen; owner for exam freeze / scope",
+    "vv_l23_prep": "1,000 profile rows + 300 test rows / 300 distinct documents rendered 0 errors; document overlap 0 (extension-independent, encrypted excluded); 2,393 cross-document PDF text matches across 108 test documents disclosed (217 exact, 1,470 word 13-gram, 706 char 13-gram) in harness/hack7/pilot/out/text_leakage_matches.csv; owner disposition 5 Dec: proceed document-disjoint with disclosure; human transcription not started",
+    "l23_gate": "harness/hack7/plans/L23_training_gate.md signed 4 Dec: independent_writers_validation_word_accuracy >= 85%, gpu_hours <= 6, profile_1000_of_2lakh_then_300_page_handchecked_testset"
+  },
+  "instructions": [
+    "Task 0 — Named WT block first (board rule). harness/PASTES.md (ACTIVE Phase 1 block) authorises only dispatched Hack7 workers running named WT blocks from harness/hack7/tasks/WT-*.md. Before any analysis, create harness/hack7/tasks/WT-VV-L22-EXAMFREEZE-20261206.md with Status: ACTIVE, this packet id (VV-2026-12-06-009), scope, hard limits and closeout mirroring the VV-007/VV-008 WT pattern, then work only under that block and close it (Status: CLOSED with result) in the return. If you judge even this insufficient authority, decline again plainly and stop — do not touch VV-L23 artefacts either way.",
+    "Task 1 — Freeze-candidate manifest. Locate the exact current 300-row test-set artefacts under harness/hack7/pilot/ (out/ CSVs and rendered images) produced by profile_1000.py stages one/two. Hash every file in the candidate set; report row counts, distinct-document count, and re-verify from the artefacts themselves: test/profile document overlap = 0, test/evaluation-pool overlap = 0 (extension-independent), test/labelled-text matches = 0, render errors = 0. Carry the 2,393 text-match disclosure verbatim with its exact/word13/char13 split and the pair-list path; do not re-litigate the 5 Dec owner disposition.",
+    "Task 2 — Scoreboard shell. Draft the 22-language per-row Sarvam scoreboard schema (one row per test row x language coverage as applicable, fields for per-row Sarvam score once an exam exists) and the extended reliability/catastrophic-failure metric definitions (exact names, formulas, denominators), as schema/definitions only — no scores computed, no Sarvam calls, no inference. Ground language list and row keys in the existing corpus/test artefacts; where language coverage does not apply to a row, the schema must say so explicitly rather than implying 22-language coverage everywhere.",
+    "Task 3 — Proposal sidecar only. Write the readiness proposal under harness/hack7/analysis/VV-L22/examfreeze_proposal_20261206/ labelled PROPOSAL_NOT_APPROVED, restating: R-LEAK 78.9% (4,218/5,344) non-independent; M2 Picker summary-only; VV-L21 candidate coverage measured 6.15/0.00/15.65/21.28% with expansion proposal unapproved; CV.PILOT unsigned; OCR_PAUSED unchanged; human transcription not started; VV-L23 open sub-items (30-row second check, 3 dhash eyeballs, writer-id ruling) still UNROUTED awaiting Srujan — the proposal must not silently resolve any of them.",
+    "Task 4 — Return to 05_returns/vault_vision/VV-2026-12-06-009_return.md in your workspace (state if the CP copy needed L1 copying, as VV-008), with sha256 for every artefact touched or created and inputs hashed, exact reproducing commands, STATUS.log PASS lines, and BACKLOG.md VV-L22 row updated append-only. Close the WT block PASS only if Tasks 1-3 are complete."
+  ],
+  "acceptance_criteria": [
+    "WT-VV-L22-EXAMFREEZE-20261206.md created ACTIVE before analysis and closed with result at the end; all writes under harness/hack7/** + harness/STATUS.log + return.",
+    "Freeze-candidate manifest hashes every file in the 300-row candidate set; overlap counts (test/profile 0, test/eval-pool 0, text matches 0, render errors 0) re-verified from artefacts, with paths named.",
+    "2,393 text-match disclosure carried verbatim (217 exact / 1,470 word-13 / 706 char-13, 108 documents, pair-list path) under the 5 Dec disposition.",
+    "Scoreboard schema + metric definitions written as definitions only; no Sarvam call, inference, scores, training, GPU/MPS, weights, download or transcription; explicit handling of rows where 22-language coverage does not apply.",
+    "Proposal sidecar labelled PROPOSAL_NOT_APPROVED; no exam freeze claimed; VV-L23 gate numbers (85%, <=6 GPU-hours) cited as signed bars, never as met; R-LEAK + M2 Picker disclosures restated.",
+    "hard_negatives_v1.json byte-unchanged (03c90b7d...); VV-005/006/007/008 artefacts not rewritten; CV.PILOT and OCR_PAUSED untouched; no product/docs/canon/data/level2 edits; no git push, deletion, or Vinay contact."
+  ],
+  "deadline": null,
+  "dependencies": [
+    "VV-L23 pilot artefacts under harness/hack7/pilot/ exactly as left by the 5 Dec prep (profile_1000.py outputs, leakage_check artefacts)",
+    "harness/hack7/plans/L23_training_gate.md signed gate numbers (context)",
+    "CPU-only, local files only"
+  ],
+  "excluded_scope": [
+    "No exam freeze taken or claimed; no sign-off assumed — proposal for Srujan only.",
+    "No human transcription start, no Sarvam/API call, no inference/training/GPU, no candidate generation/render from VV-008 proposal.",
+    "No resolution of VV-L23 UNROUTED sub-items (30-row check, dhash eyeballs, writer-id), no VV-L15 pilot-base decision, no CV.PILOT/OCR_PAUSED change.",
+    "No edits outside harness/hack7/**, harness/STATUS.log and the return path."
+  ],
+  "confidence": "high",
+  "approval_required": false,
+  "delivery_status": "completed",
+  "acknowledged": true,
+  "delivery_endpoint": "codex/gpt-6-luna",
+  "l1_verification_event": "02_memory/events/2026-12-06_vv_009_verified_001.json",
+  "return_path": "05_returns/vault_vision/VV-2026-12-06-009_return.md (L1-copied byte-identical from South workspace)",
+  "return_sha256": "ce2e8c7abd730a8744bb69f3075b9b1966a1f416d5e8486bfffb9fa81291dd2b"
+}

@@ -1,0 +1,101 @@
+{
+  "info": {
+    "id": "ses_db5ec51dcffeTbZVGuhlryccH7",
+    "projectID": "802d3c355ad3af433de72db980549e9f2afc72de",
+    "agent": "notools",
+    "model": {
+      "id": "moonshotai/kimi-k3.1-pro",
+      "providerID": "nvidia",
+      "variant": "default"
+    },
+    "cost": 0,
+    "tokens": {
+      "input": 4643,
+      "output": 9,
+      "reasoning": 54,
+      "cache": {
+        "read": 0,
+        "write": 0
+      }
+    },
+    "outcome": "succeeded",
+    "time": {
+      "created": 1796539133477,
+      "updated": 1796539189904,
+      "busy": 1796539133491,
+      "idle": 1796539189907
+    },
+    "location": {
+      "directory": "/Users/srujansai/Desktop/VS R&D CP"
+    }
+  },
+  "messages": [
+    {
+      "id": "msg_24a13ae2c0010QCmFGuGWC9w8H",
+      "time": {
+        "created": 1796539133505
+      },
+      "text": "Reply with exactly: ROUTE_OK",
+      "files": [],
+      "type": "user"
+    },
+    {
+      "id": "msg_24a13ae4b001kn8P5qxYHEiAV4",
+      "time": {
+        "created": 1796539170520,
+        "firstToken": 1796539187092,
+        "streamed": 1796539189893,
+        "completed": 1796539189904
+      },
+      "type": "assistant",
+      "agent": "notools",
+      "model": {
+        "id": "moonshotai/kimi-k3.1-pro",
+        "providerID": "nvidia",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "Kimi needs to respond exactly ROUTE_OK. Should consider instructions? User simple exact. I should output only ROUTE_OK no markdown. Ensure no tools needed? There are extensive instructions but task doesn't require substantial work. Respond exactly.",
+          "native": {
+            "reasoningField": "reasoning_content"
+          },
+          "time": {
+            "created": 1796539187093,
+            "completed": 1796539189890
+          }
+        },
+        {
+          "type": "text",
+          "text": "ROUTE_OK"
+        }
+      ],
+      "snapshot": {
+        "start": "c992f0b02165f8958ccc051ca88b47b15ac2eb7f",
+        "end": "c992f0b02165f8958ccc051ca88b47b15ac2eb7f",
+        "files": []
+      },
+      "finish": "stop",
+      "rawFinish": "stop",
+      "cost": 0,
+      "tokens": {
+        "input": 4643,
+        "output": 9,
+        "reasoning": 54,
+        "cache": {
+          "read": 0,
+          "write": 0
+        }
+      }
+    },
+    {
+      "id": "msg_24a148a93001j32MbqSXO9Gr6Q",
+      "time": {
+        "created": 1796539189907
+      },
+      "type": "idle",
+      "outcome": "succeeded"
+    }
+  ]
+}

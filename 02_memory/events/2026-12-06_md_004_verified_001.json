@@ -1,0 +1,89 @@
+{
+  "event_id": "2026-12-06_md_004_verified_001",
+  "ts": "2026-12-06T17:00:00+05:30",
+  "type": "L1_RETURN_VERIFICATION",
+  "project": "medical_dataset",
+  "packet_id": "MD-2026-12-06-004",
+  "executing_agent_id": "cb4f34de-7214-4eb2-841a-e3b5edff7b80",
+  "agent_lifecycle_at_verification": "closed (finished)",
+  "return_path": "05_returns/medical_dataset/MD-2026-12-06-004_return.md",
+  "return_sha256": "02737e2af011c84027828d1588d435ac35301dec083ab77339ab0426c042af74",
+  "verifier": "VS-PORTFOLIO-ORCHESTRATOR (L1), read-only",
+  "verification_method": "Independent read-only checks of on-disk state against the return's claims. No project code was written, no experiment was run, no gate was re-executed by L1.",
+  "claims_confirmed": [
+    {
+      "claim": "Registered candidate sha256 4b06953db055b769c6d13e8cd66d93452b626af3e51eaa1086f738486d912e1c",
+      "evidence": "shasum -a 256 work/scripts/redact_text.py reproduces exactly; 02_memory/sources/medical_snapshots/redact_text.candidate_4b06953d.py carries the same hash",
+      "confidence": "high"
+    },
+    {
+      "claim": "Three pre-existing snapshots untouched",
+      "evidence": "redact_text.pre_attempt_d9d7e99f.py and redact_text.candidate_d9d7e99f.py both d9d7e99f05c2d78a7f89b745d913715d76192d7ec4656ebc78ac21cbce844e5f; redact_text.restore_de2285bc.py de2285bc447cadad7ae496484e04bcb6ab3caee3e5db0670f220fc225f6242df; mtimes 12:11 and 12:18 unchanged",
+      "confidence": "high"
+    },
+    {
+      "claim": "No _meas_det artifacts remain in the repo and no rm was used",
+      "evidence": "find . -name '_meas_det*' -not -path './.git/*' returns nothing; /tmp/vs_guard_measure/ holds _meas_det_no_guard.py, _meas_det_with_guard.py, det_no_guard.py, det_with_guard.py, test_l2.py, _check_matcher.py, _check_matcher2.py and a __pycache__/",
+      "confidence": "high"
+    },
+    {
+      "claim": "W3.4 real-sample run stays CLOSED",
+      "evidence": "harness/REAL_RUN_OPEN absent",
+      "confidence": "high"
+    },
+    {
+      "claim": "Virgin holdout_v3 untouched",
+      "evidence": "work/synth/l2_holdout_v3 mtime still 2026-12-04 22:03, the freeze moment",
+      "confidence": "high"
+    },
+    {
+      "claim": "--allow-net hardening artefacts at the stated hashes",
+      "evidence": "work/scripts/deid_pipeline.py e570e98da219a517dcb46bd539d7dfb113238ee62bfbbaee3b7533c8c971bcf0; work/scripts/test_net_guard.py fc2a668bf24db0539703140cc5f8b3d0bc15abcbce0d37262cdb3ad0e2ec794d",
+      "confidence": "high"
+    },
+    {
+      "claim": "Three STATUS.log rows appended with counts only",
+      "evidence": "harness/STATUS.log tail shows the 15:03 hygiene row, the 15:03 W3.6a gate row and the 15:19 W3.3 row, all counts-only",
+      "confidence": "high"
+    }
+  ],
+  "measured_results_accepted_as_reported": {
+    "w3_6a": "PASS on registered attempt 1 of 2. holdout_v2 leaks 0, pred 135 against a ceiling of 135, pure_fp 4. Core six sets zero-leak with PHONE/ID/CONTACT recall 1.0000. l2_v5 = 7 and l2_v6 = 1, both on their allowances.",
+    "allow_net_hardening": "PASS. refuse_rc=2, refuse_msg=1, run_refused=1, socket_blocked=1, RESULT=OK.",
+    "w3_3": "RESULT=FAIL, reported honestly. gold_recognised 16 of 16 clears the >= 15 bar for the first time. Failing clauses: blanked 14 vs detector_found 15; residual_hits 7 (all NAME_P, all res_in_blank, res_outside 0); partial_survivors 1 (DATE); blank_qc_bad 15 of 26; det_miss_by_cat AGE90 1.",
+    "note": "L1 did not re-run dev_gate.sh or test_l3.py. The heavy W3.3 run needs the machine-wide lock and 852 s of wall time; the numbers are accepted as the lead's own measurements, consistent with the STATUS.log rows."
+  },
+  "defects_found_in_the_return": [
+    {
+      "defect": "Stale agent id in the return header",
+      "detail": "The return names lead agent 43329fe5-ff6a-4c02-8597-19dbf9a24935. The agent that actually executed the packet was cb4f34de-7214-4eb2-841a-e3b5edff7b80, recreated at 15:30 on the same packet. The delivery log records the recreation.",
+      "severity": "low",
+      "action": "Recorded here. No canonical commitment or ownership is affected."
+    },
+    {
+      "defect": "Internal contradiction about the registered candidate",
+      "detail": "Section 0 states the candidate 4b06953d is 'byte-identical to the pre-edit state, so it doubles as the attempt-1 restore point'. That contradicts section 2, which reports a 73-line four-hunk diff against the pre-edit d9d7e99f, and section 1, which lists d9d7e99f as the restore target. The candidate is byte-identical to the live work/scripts/redact_text.py, which is what section 9 states correctly.",
+      "severity": "medium",
+      "action": "Flagged for the lead. A reader who took section 0 literally could restore the post-edit file while believing it was the pre-edit state. The on-disk snapshots are correct, so no data is at risk."
+    },
+    {
+      "defect": "Ambiguous snapshot path in the reproduce section",
+      "detail": "Section 9 runs from /Users/srujansai/Desktop/Med Dataset but names 02_memory/sources/medical_snapshots/, which resolves only under /Users/srujansai/Desktop/VS R&D CP. The registration itself is correct and present in the control plane.",
+      "severity": "low",
+      "action": "Flagged for the lead."
+    },
+    {
+      "defect": "Section 8 disclosure numbering out of order",
+      "detail": "Items are numbered 1, 2, 3, 4, 8, 9, 6, 7.",
+      "severity": "cosmetic",
+      "action": "Noted only."
+    }
+  ],
+  "risks_carried_forward": [
+    "ZERO MARGIN: holdout_v2 pred is exactly 135, the ceiling. Any future detector change that adds one prediction on that set breaks the W3.6a bar. The 4 surviving pure FPs each sit in a leak-bearing rule and were deliberately left.",
+    "W3.3 remains FAIL. The residual faults are blanking-side, not recognition-side, so the path to B15 (real-file de-identification) is still blocked.",
+    "Session drift carried forward from MD-002: work/scripts/make_synth_l2.py was rewritten and work/synth/l2_v3 and l2_v6 were regenerated; work/ is untracked with no backup. Every number above is measured against the regenerated corpora."
+  ],
+  "next_dispatch": "MD-2026-12-06-005 (W3.3 blanking-side fix pass)",
+  "confidence": "high"
+}

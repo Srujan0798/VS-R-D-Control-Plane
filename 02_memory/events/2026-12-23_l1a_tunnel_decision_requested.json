@@ -1,0 +1,36 @@
+{
+  "schema": "l2_monitoring_event_v1",
+  "timestamp_ist": "2026-12-23T01:04:00+05:30",
+  "actor": "VS-L2-ORCHESTRATOR",
+  "session": "2a3aa31c-bfa3-4bac-8c7e-f7277890d696",
+  "event": "L1_A_TUNNEL_DECISION_REQUESTED_TA_V1_3",
+  "project": "zee_theme_a",
+  "lane": "TA-V1.3",
+  "target_l1": "abacd93a-7d77-4b77-a078-7bd0a78957ae",
+  "target_l0": "09bc311b-b5b6-4953-b85b-b17efc30010f",
+  "l0_status": "paused at W6 Step 7 (public tunnel blocker), loopback service verified at http://127.0.0.1:8766",
+  "gate_state": {
+    "pass": [
+      "G1-G11",
+      "G13-G18"
+    ],
+    "fail": [
+      "G12 (tag held pending tunnel)"
+    ],
+    "not_tested": [
+      "G19",
+      "G20",
+      "G21"
+    ]
+  },
+  "blocker": "ngrok agent migrated to VaultStack PC with TB-V1.2 at 00:41 IST; no ngrok on Mac; second free-tier agent risks ERR_NGROK_108 evicting Theme B live session (https://ddf9-...ngrok-free.app)",
+  "contract_ref": "L1A-L0-TA-V1.3-VERSION-CONTRACT-2026-12-22.md \u00a75 W6, \u00a77, \u00a712",
+  "decision_options": [
+    "Authorize TA-V1.3 on VaultStack PC alongside TB-V1.2 (new systemd units, shared ngrok agent, port 8766) \u2014 RECOMMENDED",
+    "Separate ngrok authtoken/plan for Theme A local agent \u2014 requires owner credential action",
+    "Alternate tunnel (cloudflared/Tailscale Funnel) \u2014 requires owner infra decision"
+  ],
+  "l1_a_decision_requests_sent": 2,
+  "quota_limited": true,
+  "boundaries": "no external send, no git push, L0-A waiting on L1-A decision"
+}

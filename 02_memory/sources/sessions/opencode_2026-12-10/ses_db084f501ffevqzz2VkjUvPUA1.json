@@ -1,0 +1,101 @@
+{
+  "info": {
+    "id": "ses_db084f501ffevqzz2VkjUvPUA1",
+    "projectID": "802d3c355ad3af433de72db980549e9f2afc72de",
+    "agent": "notools",
+    "model": {
+      "id": "mimo-v2.6-flash-free",
+      "providerID": "opencode",
+      "variant": "default"
+    },
+    "cost": 0,
+    "tokens": {
+      "input": 4628,
+      "output": 32,
+      "reasoning": 0,
+      "cache": {
+        "read": 0,
+        "write": 0
+      }
+    },
+    "outcome": "succeeded",
+    "time": {
+      "created": 1796629793536,
+      "updated": 1796629797180,
+      "busy": 1796629793562,
+      "idle": 1796629797184
+    },
+    "location": {
+      "directory": "/Users/srujansai/Desktop/VS R&D CP"
+    }
+  },
+  "messages": [
+    {
+      "id": "msg_24f7b0b0f0017Km8FzGjqoz6Ln",
+      "time": {
+        "created": 1796629793572
+      },
+      "text": "Reply with exact string ROUTE_OK",
+      "files": [],
+      "type": "user"
+    },
+    {
+      "id": "msg_24f7b0b2a001BN8IgaTkJHl7mW",
+      "time": {
+        "created": 1796629793583,
+        "firstToken": 1796629796499,
+        "streamed": 1796629797162,
+        "completed": 1796629797180
+      },
+      "type": "assistant",
+      "agent": "notools",
+      "model": {
+        "id": "mimo-v2.6-flash-free",
+        "providerID": "opencode",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "The user says \"Reply with exact string ROUTE_OK\". This seems like a test/message. I should reply with the exact string.",
+          "native": {
+            "reasoningField": "reasoning_content"
+          },
+          "time": {
+            "created": 1796629796499,
+            "completed": 1796629797159
+          }
+        },
+        {
+          "type": "text",
+          "text": "ROUTE_OK"
+        }
+      ],
+      "snapshot": {
+        "start": "99d8727806e9ca1acb8e524ab77135d6c9bc8692",
+        "end": "99d8727806e9ca1acb8e524ab77135d6c9bc8692",
+        "files": []
+      },
+      "finish": "stop",
+      "rawFinish": "stop",
+      "cost": 0,
+      "tokens": {
+        "input": 4628,
+        "output": 32,
+        "reasoning": 0,
+        "cache": {
+          "read": 0,
+          "write": 0
+        }
+      }
+    },
+    {
+      "id": "msg_24f7b1940001TSTOvgL3OXuMi5",
+      "time": {
+        "created": 1796629797184
+      },
+      "type": "idle",
+      "outcome": "succeeded"
+    }
+  ]
+}

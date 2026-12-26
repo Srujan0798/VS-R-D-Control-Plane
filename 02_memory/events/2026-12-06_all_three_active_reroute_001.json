@@ -1,0 +1,49 @@
+{
+  "event_id": "2026-12-06_all_three_active_reroute_001",
+  "recorded_at": "2026-12-06T14:06:00+05:30",
+  "recorder": "VS-PORTFOLIO-ORCHESTRATOR (L1)",
+  "kind": "OWNER_DIRECTIVE+PROVIDER_REPROBE+PORTFOLIO_DISPATCH",
+  "confidence": "high",
+  "facts": [
+    {
+      "fact": "Owner directive at 2026-12-06T13:59:49+05:30: L1 must directly switch/manage models across all working OpenCode/Codex routes, get all three project leads actively running immediately, monitor them continuously, and change models/restart automatically whenever a lead fails or stops.",
+      "source": "USER_REQUEST 2026-12-06T13:59:49+05:30",
+      "classification": "DECISION"
+    },
+    {
+      "fact": "Live OpenCode route probes at 14:00 IST passed (ROUTE_OK) for: pplx-orch-a/perplexity/glm-5.3-flash, nvidia/minimaxai/minimax-m3.1-flash, opencode/subq-savant-1.4-free, opencode/deepseek-v4.1-flash-free, and opencode/mimo-v2.6-flash-free. Failed: nvidia/moonshotai/kimi-k3.1-pro (Model unavailable), zai-coding-plan/glm-5.4 and zai-coding-plan/glm-5.3-flash (Weekly/Monthly Limit Exhausted until 2026-12-06 20:52:38), minimax-coding-plan/MiniMax-M4 (plan limit 2056). Codex gpt-6-luna (full-access, service_tier=default, plan_mode=false) is available and idle on South.",
+      "source": "Direct opencode run --agent notools probes (task-31) and Paseo list_models/get_agent_status at 13:59-14:00 IST",
+      "classification": "FACT"
+    },
+    {
+      "fact": "Medical Dataset lead 43329fe5-ff6a-4c02-8597-19dbf9a24935 closed at 9.3M tokens during MD-2026-12-06-003 after recording class_census_r19.txt (sha256 f6e7c6b8...) and starting redact_text.py edit (sha256 fc48f5e6bfdbbb9ab5cbd8aa3fd5578e3d781c550570400426227c25ea90795f, adding line_all_caps computation at lines 1544-1552 without yet wiring it into the residual branch). class_census_r19.txt proved that only 1 of the 3 OTHER pure FPs (L5 L9) is owned by _latin_disease_class_spans, whereas L2 L3 and L2 L12 are owned by _other_spans alongside 6 non-OTHER pure FPs (3 NAME_P, 1 DATE, 1 FAC, plus 1 OTHER from _latin_disease_class_spans totaling 9 pure FPs).",
+      "source": "02_memory/sources/medical_snapshots/class_census_r19.txt; diff against redact_text.pre_attempt_d9d7e99f.py",
+      "classification": "FACT"
+    },
+    {
+      "fact": "An earlier interrupted L1 turn left two temporary measurement copies (_meas_det_no_guard.py, _meas_det_with_guard.py) inside /Users/srujansai/Desktop/Med Dataset/work/scripts/. MD-2026-12-06-004 instructs VS-MEDICAL-DATA-LEAD to move those scratch files out to /tmp/vs_guard_measure/ (never rm).",
+      "source": "Med Dataset work/scripts directory listing at 13:59 IST",
+      "classification": "FACT"
+    },
+    {
+      "fact": "RAG-RL engine v18 (10/13 benchmark PASS, 6/6 dev PASS, 0 wrong, 81/144 known-key bindings) and South repo product/ files show clean status relative to last verified returns; neither lead currently holds an active running turn (RAG-RL idle after kimi-k3.1-pro error, South idle after VV-L28 return).",
+      "source": "Paseo get_agent_status; RAGRL/South git status checks at 14:02 IST",
+      "classification": "FACT"
+    }
+  ],
+  "decisions": [
+    "Issue MD-2026-12-06-004 superseding MD-2026-12-06-003: authorize coordinated class-level structural pure-FP narrowing across pure-FP owner rules (up to 2 registered attempts, reverting to d9d7e99f... on failure), followed immediately upon dev_gate PASS by deid_pipeline.py --allow-net hardening and synthetic W3.3 test_l3.py verification (keeping W3.4 real recordings strictly CLOSED).",
+    "Issue RR-2026-12-06-003 to RAG-RL (delivered workspace-local under _inbox_from_L1/): build/evaluate RR-L11 Figure Certifier v2 (sidecar engine/certify_v2.py, leaving frozen v18 9/9 untouched) and refresh local tracker + dated Vinay 2026-12-06 drafts to verified v18 + T3 numbers.",
+    "Issue VV-2026-12-06-004 to Vault Vision / South: execute CPU-only VV-L21 confusion-matrix + hard-negative extraction over the existing 5,344 prediction JSONs and inspect local tokenizer JSONs of the 3 Apache-2.0 bake-off weights on disk for VV-L15/VV-L21 base reconciliation (zero GPU/MPS, zero downloads, no CV.PILOT sign-off).",
+    "Keep the three leads on distinct live-probed endpoints (RAG-RL on pplx-orch-a/perplexity/glm-5.3-flash, Medical on nvidia/minimaxai/minimax-m3.1-flash with opencode/subq-savant-1.4-free fallback, South on codex/gpt-6-luna with OpenCode fallback) and update the Paseo heartbeat to monitor all three continuously."
+  ],
+  "requests": [
+    "Srujan: keep all 3 leads running continuously across working OpenCode/Codex endpoints, monitor them, and switch models/restart automatically if any stops or errors."
+  ],
+  "inferences": [],
+  "ambiguities": [],
+  "actions": [
+    "Updated STANDING_ORDERS.md (Section O) and RAG-RL LEDGER_STATUS.md.",
+    "Preparing and dispatching MD-2026-12-06-004, RR-2026-12-06-003 (+ workspace-local copy), and VV-2026-12-06-004."
+  ]
+}

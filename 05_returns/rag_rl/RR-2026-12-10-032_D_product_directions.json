@@ -1,0 +1,1113 @@
+{
+ "packet_id": "RR-2026-12-10-032",
+ "generated_by": "role D",
+ "verdict": "THREE_DIRECTIONS",
+ "verdict_reason": "Directions 001, 002 and 008 are selected for prioritization on our criteria (census traceability, closeness to the period-bound document-in/checklist-out engine, a fixed evaluation set we could construct, and an owner-named reviewer path). All three are method-BLOCKED in B's independent evaluation pending the same three owner inputs, and none is approved. No generated score or grade was used as a reason.",
+ "census_input": {
+  "path": "private/tmp/rr032/A_census.json",
+  "sha256": "3e1bec1369bdf328a841500eebf81b94fadbc06e770991a42293e2318b70404a",
+  "candidate_count_measured": 100,
+  "candidate_count_source": "A_census.json candidate_count_measured; A_census.md line 36",
+  "md_path": "private/tmp/rr032/A_census.md",
+  "md_sha256": "361befab8ac315d02b2d89cd2473297562726b64c3a5a9724c3b28e7ce8bd62c"
+ },
+ "method_input": {
+  "path": "private/tmp/rr032/B_method_eval.json",
+  "sha256": "a4819dd52028b6396a61d07dceaff4ef93475af2eeab1372217b003824a1dabe",
+  "verdict": "BLOCKED",
+  "working_set_ids": [
+   "001",
+   "002",
+   "006",
+   "008",
+   "011",
+   "014",
+   "040",
+   "042",
+   "049",
+   "056",
+   "069",
+   "070"
+  ],
+  "md_path": "private/tmp/rr032/B_method_eval.md",
+  "md_sha256": "f0bd910a82553eff37451c063cb8a2e338e737cc0a0e824f5705502b79bb813e"
+ },
+ "generated_scores_not_used": {
+  "statement": "No Phase IV score, ARI level or confidence grade was used as a selection reason. A generated 87 did not make 008 a direction; a generated 73 did not exclude 070.",
+  "rows_considered": {
+   "001": {
+    "score": 86,
+    "ari": 5,
+    "confidence": "A"
+   },
+   "002": {
+    "score": 79,
+    "ari": 4,
+    "confidence": "A"
+   },
+   "006": {
+    "score": 83,
+    "ari": 5,
+    "confidence": "B"
+   },
+   "008": {
+    "score": 87,
+    "ari": 5,
+    "confidence": "A"
+   },
+   "011": {
+    "score": 84,
+    "ari": 5,
+    "confidence": "A"
+   },
+   "014": {
+    "score": 80,
+    "ari": 4,
+    "confidence": "A"
+   },
+   "040": {
+    "score": 81,
+    "ari": 4,
+    "confidence": "B"
+   },
+   "042": {
+    "score": 84,
+    "ari": 5,
+    "confidence": "A"
+   },
+   "049": {
+    "score": 79,
+    "ari": 4,
+    "confidence": "B"
+   },
+   "056": {
+    "score": 86,
+    "ari": 5,
+    "confidence": "A"
+   },
+   "069": {
+    "score": 78,
+    "ari": 4,
+    "confidence": "B"
+   },
+   "070": {
+    "score": 73,
+    "ari": 4,
+    "confidence": "B"
+   }
+  }
+ },
+ "directions": [
+  {
+   "direction_id": "D1",
+   "census_ids": [
+    "001"
+   ],
+   "canonical_id": "001",
+   "title": "QoE Add-Back & EBITDA Normalization Precedent Engine",
+   "family": "A",
+   "primary_buyer": "Mid-Market PE & TAS Partners",
+   "census_traceability": {
+    "candidate_ids": [
+     "001"
+    ],
+    "phase": 4,
+    "session": 16,
+    "capture_file": "_inbox_from_L1/sources/phases/phase_4_gemini_capture.json",
+    "capture_sha256": "a6b0e53212dc7e9dab7c85df5ff2a5fd6226431c25833360cada25e1dcb592d0",
+    "census_line_pointers": {
+     "start": 238,
+     "end": 243,
+     "label": "P4 S16 L238-243"
+    },
+    "census_md_pointer": "A_census.md line 90",
+    "census_json_pointer": "A_census.json candidates[id=001]",
+    "duplicate_decision": "near_duplicate",
+    "duplicate_reason": "near-duplicate of 014: shares both rank add-back evidence over VDR financials with a reasoning judge of defensibility; differs: 001 is buy-side QoE on historical workbooks; 014 is sell-side pre-LOI stress-testing against adversarial buyer personas; different buyer side and economic trigger",
+    "canonical_id": "001",
+    "duplicate_group": null,
+    "merged_away": false,
+    "b_method_pointers": {
+     "title_cell": 238,
+     "mechanism_cell": [
+      238
+     ],
+     "score_cell": 238,
+     "red_team_cell": [
+      240,
+      241,
+      242,
+      243
+     ],
+     "file": "B_method_eval.json"
+    },
+    "b_verdict": "BLOCKED"
+   },
+   "buyer_and_workflow": {
+    "buyer": "Mid-Market PE & TAS Partners (census row family/primary-buyer text; a buyer segment, not a client)",
+    "workflow": "buy-side quality-of-earnings diligence on a target's financials: test each proposed add-back against GL, payroll and board evidence, accept genuinely non-recurring items, reject masked run-rate costs, and carry the evidence for each decision"
+   },
+   "census_mechanism_generated": {
+    "evidence_class": "GENERATED_UNVERIFIED",
+    "corpus": "VDR GLs, board decks, payroll, historical QoE workbooks (10K–80K files).",
+    "judge": "Frontier reasoning model grading whether expenses are genuinely non-recurring vs. masked run-rate costs.",
+    "signal": "Pairwise Bradley–Terry RankNet over defensible vs. rejectable add-back evidence.",
+    "updated_component": "Cross-encoder LoRA.",
+    "scope": "Deal-scoped + anonymized firm-level sector LoRA.",
+    "phase_ii_integrations": "RLM (dense GL slicing), ColModernVBERT (scanned receipts), CapConf, Multi-LoRA"
+   },
+   "fixed_evaluation_set": {
+    "documents_or_folder": "one untouched company's exchange-filing folder plus one checklist CSV",
+    "how_many": {
+     "held_folder_shape": "12 files = 11 PDFs + 1 checklist CSV (the only folder of this shape we hold)",
+     "baseline_checklist_rows": 20,
+     "direction_specific_rows": "not fixed; pre-registered on top of the 20 baseline rows"
+    },
+    "held_reference_folder": "private/diligence-sample/sample due diligence data",
+    "held_reference_is_the_eval_set": false,
+    "freeze_method": "hash every file into a manifest; record manifest sha256 and key sha256 in a pre-registration file before the first page read; no tuning or checklist edit after that read",
+    "independent_ground_truth_source": "two independent reads of the client's own documents in disjoint reader contexts, spot-checked by a third reader; key outside the input folder; never derived from engine output (B02)",
+    "owner_inputs_missing": [
+     {
+      "input": "the named client reviewer",
+      "owner": "Vinay",
+      "status": "missing"
+     },
+     {
+      "input": "the untouched company and the fixed document set agreed in writing with an unchanged manifest",
+      "owner": "Vinay",
+      "status": "missing"
+     },
+     {
+      "input": "the freeze-before-first-read record",
+      "owner": "owner + role B/C",
+      "status": "missing"
+     }
+    ],
+    "also_missing": "the bank's business workflow or use case (B_method_eval.json owner_inputs_missing)",
+    "key_exists": false,
+    "readers_appointed": "none"
+   },
+   "named_reviewer_requirement": {
+    "structural_requirement": "one named client reviewer who is not the builder, independently picking three answered and two refused points and accepting or rejecting each with a reason",
+    "reviewer_named_today": false,
+    "who_must_name": "Vinay (B01)",
+    "path_without_new_client": "the owner names the reviewer; whether an existing relationship can supply one is not known to us today and we claim neither",
+    "names_used_here": []
+   },
+   "smallest_honest_demonstration": {
+    "showable_today": "bounded offline run over material we hold: the deterministic engine over the 12-file demo folder with the 20-row checklist, per cell figure/page/period/scope/arithmetic or an explicit refusal with a named gap",
+    "is_this_the_direction": false,
+    "what_it_shows": "the shared document-in/checklist-out substrate and abstention discipline",
+    "what_it_does_not_show": "the direction's workflow judgment and its judge/signal/updated component",
+    "why_the_direction_cannot_be_shown_yet": "we hold none of its corpus: VDR GLs, board decks, payroll, historical QoE workbooks (10K–80K files).",
+    "must_not_be_read_across": true,
+    "sealed_baseline_pointer": "B_method_eval.md line 424 (citing sealed RR-027/031 evidence)"
+   },
+   "commercial_value": {
+    "claim": "buy-side diligence teams must defend each add-back against a counterparty, so an auditable add-back record (figure, page, period, scope, arithmetic, or a refusal) would reduce re-work and challenge risk",
+    "evidence_class": "GENERATED_UNVERIFIED",
+    "what_supports_it": "generated Phase IV buyer/workflow text only; no primary market evidence held",
+    "external_citations": [
+     {
+      "string": "Compound",
+      "kind": "vendor",
+      "evidence_class": "UNVERIFIED_EXTERNAL",
+      "pointer": "P4 S16 L240-243; A_census.md §10"
+     },
+     {
+      "string": "Hebbia",
+      "kind": "vendor",
+      "evidence_class": "UNVERIFIED_EXTERNAL",
+      "pointer": "P4 S16 L240-243; A_census.md §10"
+     }
+    ],
+    "numbers_not_used": "no price, revenue, ACV or market size is held; the Phase IV score, ARI level and confidence grade are generated and not used",
+    "not_a_number_we_hold": true
+   },
+   "unresolved_gates": [
+    {
+     "id": "G1",
+     "gate": "named client reviewer who is not the builder",
+     "status": "missing",
+     "owner": "Vinay",
+     "source": "B01; B_method_eval.json owner_inputs_missing"
+    },
+    {
+     "id": "G2",
+     "gate": "untouched company and one fixed document set agreed in writing with an unchanged manifest",
+     "status": "missing",
+     "owner": "Vinay",
+     "source": "B03; B_method_eval.json owner_inputs_missing"
+    },
+    {
+     "id": "G3",
+     "gate": "freeze-before-first-read record: key sha256 and manifest sha256 in pre-registration before the first page read, no post-read edits",
+     "status": "missing",
+     "owner": "owner + role B/C",
+     "source": "B04"
+    },
+    {
+     "id": "G4",
+     "gate": "the bank's business workflow or use case",
+     "status": "not supplied",
+     "owner": "Vinay",
+     "source": "B_method_eval.json owner_inputs_missing; not ours to invent"
+    },
+    {
+     "id": "G5",
+     "gate": "direction corpus: VDR GLs, board decks, payroll, historical QoE workbooks (10K–80K files).",
+     "status": "not held",
+     "owner": "Srujan / Vinay",
+     "source": "A_census.json candidates[id=001].mechanism.corpus (generated)"
+    },
+    {
+     "id": "G6",
+     "gate": "candidate judge/signal/updated component does not exist; training is not allowed in this packet and no weights are public",
+     "status": "not built",
+     "owner": "Srujan (spend decision)",
+     "source": "A_census.json candidates[id=001].mechanism (generated); LEAD.mental_model.md §10"
+    },
+    {
+     "id": "G7",
+     "gate": "external citation(s) unverified: Compound (vendor); Hebbia (vendor)",
+     "status": "unverified",
+     "owner": "Vinay (or drop them)",
+     "source": "A_census.md §10; capture pointers in source_pointers"
+    },
+    {
+     "id": "G8",
+     "gate": "independent approval of this selection",
+     "status": "not run",
+     "owner": "role C / lead",
+     "source": "LEAD.mental_model.md §3 (C after A, B and D stop)"
+    }
+   ],
+   "gates": [
+    {
+     "id": "G1",
+     "gate": "named client reviewer who is not the builder",
+     "status": "missing",
+     "owner": "Vinay",
+     "source": "B01; B_method_eval.json owner_inputs_missing"
+    },
+    {
+     "id": "G2",
+     "gate": "untouched company and one fixed document set agreed in writing with an unchanged manifest",
+     "status": "missing",
+     "owner": "Vinay",
+     "source": "B03; B_method_eval.json owner_inputs_missing"
+    },
+    {
+     "id": "G3",
+     "gate": "freeze-before-first-read record: key sha256 and manifest sha256 in pre-registration before the first page read, no post-read edits",
+     "status": "missing",
+     "owner": "owner + role B/C",
+     "source": "B04"
+    },
+    {
+     "id": "G4",
+     "gate": "the bank's business workflow or use case",
+     "status": "not supplied",
+     "owner": "Vinay",
+     "source": "B_method_eval.json owner_inputs_missing; not ours to invent"
+    },
+    {
+     "id": "G5",
+     "gate": "direction corpus: VDR GLs, board decks, payroll, historical QoE workbooks (10K–80K files).",
+     "status": "not held",
+     "owner": "Srujan / Vinay",
+     "source": "A_census.json candidates[id=001].mechanism.corpus (generated)"
+    },
+    {
+     "id": "G6",
+     "gate": "candidate judge/signal/updated component does not exist; training is not allowed in this packet and no weights are public",
+     "status": "not built",
+     "owner": "Srujan (spend decision)",
+     "source": "A_census.json candidates[id=001].mechanism (generated); LEAD.mental_model.md §10"
+    },
+    {
+     "id": "G7",
+     "gate": "external citation(s) unverified: Compound (vendor); Hebbia (vendor)",
+     "status": "unverified",
+     "owner": "Vinay (or drop them)",
+     "source": "A_census.md §10; capture pointers in source_pointers"
+    },
+    {
+     "id": "G8",
+     "gate": "independent approval of this selection",
+     "status": "not run",
+     "owner": "role C / lead",
+     "source": "LEAD.mental_model.md §3 (C after A, B and D stop)"
+    }
+   ],
+   "evidence_class": "GENERATED_UNVERIFIED",
+   "source_pointers": [
+    "A_census.json candidates[id=001] (phase 4, session 16, _inbox_from_L1/sources/phases/phase_4_gemini_capture.json L238-243)",
+    "A_census.md line 90 (census table row)",
+    "B_method_eval.json working_set[id=001].line_pointers; evaluation_map[id=001].verdict=BLOCKED",
+    "BRIEF.md line 9 (period-bound diligence evidence engine)",
+    "LEAD.verifications.md §3 (22/260 in force; 42/260 unadopted sidecar; 12-file demo folder)"
+   ],
+   "next_method_eval_step": "Owner supplies G1-G4; then B re-scopes its existing B01-B15 map for this id to the fixed set and C reviews in a separate context with its own implementation. No training, model call or download.",
+   "next_commercial_step": "Owner decides whether to prioritize this direction. If yes: name the reviewer and fix one document set in writing. If no: record it as not pursued. No outreach, demo, price or client commitment."
+  },
+  {
+   "direction_id": "D2",
+   "census_ids": [
+    "002"
+   ],
+   "canonical_id": "002",
+   "title": "Multi-Entity Proof-of-Cash & Ledger Discrepancy Hunter",
+   "family": "A",
+   "primary_buyer": "Buy-Side TAS & Mid-Tier/Big-4 FDD",
+   "census_traceability": {
+    "candidate_ids": [
+     "002"
+    ],
+    "phase": 4,
+    "session": 16,
+    "capture_file": "_inbox_from_L1/sources/phases/phase_4_gemini_capture.json",
+    "capture_sha256": "a6b0e53212dc7e9dab7c85df5ff2a5fd6226431c25833360cada25e1dcb592d0",
+    "census_line_pointers": {
+     "start": 246,
+     "end": 251,
+     "label": "P4 S16 L246-251"
+    },
+    "census_md_pointer": "A_census.md line 91",
+    "census_json_pointer": "A_census.json candidates[id=002]",
+    "duplicate_decision": "unique",
+    "duplicate_reason": "no other row shares all four axes (buyer, workflow, corpus topology, judge signal)",
+    "canonical_id": "002",
+    "duplicate_group": null,
+    "merged_away": false,
+    "b_method_pointers": {
+     "title_cell": 246,
+     "mechanism_cell": [
+      248,
+      249
+     ],
+     "score_cell": 251,
+     "red_team_cell": [
+      251
+     ],
+     "file": "B_method_eval.json"
+    },
+    "b_verdict": "BLOCKED"
+   },
+   "buyer_and_workflow": {
+    "buyer": "Buy-Side TAS & Mid-Tier/Big-4 FDD (census row family/primary-buyer text; a buyer segment, not a client)",
+    "workflow": "multi-entity proof of cash and ledger discrepancy investigation for buy-side financial due diligence: tie bank statements to trial balances and intercompany memos across entities and periods, identify cash-to-accrual leakage and round-tripping cues, and record each discrepancy with page, period, scope and arithmetic, or refuse when a statement is missing"
+   },
+   "census_mechanism_generated": {
+    "evidence_class": "GENERATED_UNVERIFIED",
+    "corpus": "Multi-entity bank statements, trial balances, intercompany memos, ERP exports.",
+    "judge": "Reasoning model identifying oblique cash-to-accrual leakage and round-tripping cues.",
+    "signal": "Contrastive RankNet on matched vs. spurious reconciliation memos.",
+    "updated_component": "Hybrid dense+cross-encoder adapter.",
+    "scope": "Deal-scoped (multi-entity adds 30–50% to QoE fees\n).",
+    "phase_ii_integrations": "RLM (Python cash-tie verification), ColModernVBERT (bank PDFs), Q-REACT"
+   },
+   "fixed_evaluation_set": {
+    "documents_or_folder": "one untouched company's exchange-filing folder plus one checklist CSV",
+    "how_many": {
+     "held_folder_shape": "12 files = 11 PDFs + 1 checklist CSV (the only folder of this shape we hold)",
+     "baseline_checklist_rows": 20,
+     "direction_specific_rows": "not fixed; pre-registered on top of the 20 baseline rows"
+    },
+    "held_reference_folder": "private/diligence-sample/sample due diligence data",
+    "held_reference_is_the_eval_set": false,
+    "freeze_method": "hash every file into a manifest; record manifest sha256 and key sha256 in a pre-registration file before the first page read; no tuning or checklist edit after that read",
+    "independent_ground_truth_source": "two independent reads of the client's own documents in disjoint reader contexts, spot-checked by a third reader; key outside the input folder; never derived from engine output (B02)",
+    "owner_inputs_missing": [
+     {
+      "input": "the named client reviewer",
+      "owner": "Vinay",
+      "status": "missing"
+     },
+     {
+      "input": "the untouched company and the fixed document set agreed in writing with an unchanged manifest",
+      "owner": "Vinay",
+      "status": "missing"
+     },
+     {
+      "input": "the freeze-before-first-read record",
+      "owner": "owner + role B/C",
+      "status": "missing"
+     }
+    ],
+    "also_missing": "the bank's business workflow or use case (B_method_eval.json owner_inputs_missing)",
+    "key_exists": false,
+    "readers_appointed": "none"
+   },
+   "named_reviewer_requirement": {
+    "structural_requirement": "one named client reviewer who is not the builder, independently picking three answered and two refused points and accepting or rejecting each with a reason",
+    "reviewer_named_today": false,
+    "who_must_name": "Vinay (B01)",
+    "path_without_new_client": "the owner names the reviewer; whether an existing relationship can supply one is not known to us today and we claim neither",
+    "names_used_here": []
+   },
+   "smallest_honest_demonstration": {
+    "showable_today": "bounded offline run over material we hold: the deterministic engine over the 12-file demo folder with the 20-row checklist, per cell figure/page/period/scope/arithmetic or an explicit refusal with a named gap",
+    "is_this_the_direction": false,
+    "what_it_shows": "the shared document-in/checklist-out substrate and abstention discipline",
+    "what_it_does_not_show": "the direction's workflow judgment and its judge/signal/updated component",
+    "why_the_direction_cannot_be_shown_yet": "we hold none of its corpus: Multi-entity bank statements, trial balances, intercompany memos, ERP exports.",
+    "must_not_be_read_across": true,
+    "sealed_baseline_pointer": "B_method_eval.md line 475 (citing sealed RR-027/031 evidence)"
+   },
+   "commercial_value": {
+    "claim": "proof of cash is arithmetic-heavy and error-prone across entities and periods, so an engine that ties every figure to a page and a period, shows the arithmetic, and refuses with a named gap when a statement is missing would reduce reconciliation re-work for FDD teams",
+    "evidence_class": "GENERATED_UNVERIFIED",
+    "what_supports_it": "generated Phase IV buyer/workflow text only; no primary market evidence held",
+    "external_citations": [
+     {
+      "string": "multi-entity adds 30-50% to QoE fees",
+      "kind": "cost claim",
+      "evidence_class": "UNVERIFIED_EXTERNAL",
+      "pointer": "P4 S16 L248-249; A_census.md §10 records percent \"50%\""
+     }
+    ],
+    "numbers_not_used": "no price, revenue, ACV or market size is held; the Phase IV score, ARI level and confidence grade are generated and not used",
+    "not_a_number_we_hold": true
+   },
+   "unresolved_gates": [
+    {
+     "id": "G1",
+     "gate": "named client reviewer who is not the builder",
+     "status": "missing",
+     "owner": "Vinay",
+     "source": "B01; B_method_eval.json owner_inputs_missing"
+    },
+    {
+     "id": "G2",
+     "gate": "untouched company and one fixed document set agreed in writing with an unchanged manifest",
+     "status": "missing",
+     "owner": "Vinay",
+     "source": "B03; B_method_eval.json owner_inputs_missing"
+    },
+    {
+     "id": "G3",
+     "gate": "freeze-before-first-read record: key sha256 and manifest sha256 in pre-registration before the first page read, no post-read edits",
+     "status": "missing",
+     "owner": "owner + role B/C",
+     "source": "B04"
+    },
+    {
+     "id": "G4",
+     "gate": "the bank's business workflow or use case",
+     "status": "not supplied",
+     "owner": "Vinay",
+     "source": "B_method_eval.json owner_inputs_missing; not ours to invent"
+    },
+    {
+     "id": "G5",
+     "gate": "direction corpus: Multi-entity bank statements, trial balances, intercompany memos, ERP exports.",
+     "status": "not held",
+     "owner": "Srujan / Vinay",
+     "source": "A_census.json candidates[id=002].mechanism.corpus (generated)"
+    },
+    {
+     "id": "G6",
+     "gate": "candidate judge/signal/updated component does not exist; training is not allowed in this packet and no weights are public",
+     "status": "not built",
+     "owner": "Srujan (spend decision)",
+     "source": "A_census.json candidates[id=002].mechanism (generated); LEAD.mental_model.md §10"
+    },
+    {
+     "id": "G7",
+     "gate": "external citation(s) unverified: 30-50% QoE-fee claim (A records \"50%\")",
+     "status": "unverified",
+     "owner": "Vinay (or drop them)",
+     "source": "A_census.md §10; capture pointers in source_pointers"
+    },
+    {
+     "id": "G8",
+     "gate": "independent approval of this selection",
+     "status": "not run",
+     "owner": "role C / lead",
+     "source": "LEAD.mental_model.md §3 (C after A, B and D stop)"
+    }
+   ],
+   "gates": [
+    {
+     "id": "G1",
+     "gate": "named client reviewer who is not the builder",
+     "status": "missing",
+     "owner": "Vinay",
+     "source": "B01; B_method_eval.json owner_inputs_missing"
+    },
+    {
+     "id": "G2",
+     "gate": "untouched company and one fixed document set agreed in writing with an unchanged manifest",
+     "status": "missing",
+     "owner": "Vinay",
+     "source": "B03; B_method_eval.json owner_inputs_missing"
+    },
+    {
+     "id": "G3",
+     "gate": "freeze-before-first-read record: key sha256 and manifest sha256 in pre-registration before the first page read, no post-read edits",
+     "status": "missing",
+     "owner": "owner + role B/C",
+     "source": "B04"
+    },
+    {
+     "id": "G4",
+     "gate": "the bank's business workflow or use case",
+     "status": "not supplied",
+     "owner": "Vinay",
+     "source": "B_method_eval.json owner_inputs_missing; not ours to invent"
+    },
+    {
+     "id": "G5",
+     "gate": "direction corpus: Multi-entity bank statements, trial balances, intercompany memos, ERP exports.",
+     "status": "not held",
+     "owner": "Srujan / Vinay",
+     "source": "A_census.json candidates[id=002].mechanism.corpus (generated)"
+    },
+    {
+     "id": "G6",
+     "gate": "candidate judge/signal/updated component does not exist; training is not allowed in this packet and no weights are public",
+     "status": "not built",
+     "owner": "Srujan (spend decision)",
+     "source": "A_census.json candidates[id=002].mechanism (generated); LEAD.mental_model.md §10"
+    },
+    {
+     "id": "G7",
+     "gate": "external citation(s) unverified: 30-50% QoE-fee claim (A records \"50%\")",
+     "status": "unverified",
+     "owner": "Vinay (or drop them)",
+     "source": "A_census.md §10; capture pointers in source_pointers"
+    },
+    {
+     "id": "G8",
+     "gate": "independent approval of this selection",
+     "status": "not run",
+     "owner": "role C / lead",
+     "source": "LEAD.mental_model.md §3 (C after A, B and D stop)"
+    }
+   ],
+   "evidence_class": "GENERATED_UNVERIFIED",
+   "source_pointers": [
+    "A_census.json candidates[id=002] (phase 4, session 16, _inbox_from_L1/sources/phases/phase_4_gemini_capture.json L246-251)",
+    "A_census.md line 91 (census table row)",
+    "B_method_eval.json working_set[id=002].line_pointers; evaluation_map[id=002].verdict=BLOCKED",
+    "BRIEF.md line 9 (period-bound diligence evidence engine)",
+    "LEAD.verifications.md §3 (22/260 in force; 42/260 unadopted sidecar; 12-file demo folder)"
+   ],
+   "next_method_eval_step": "Owner supplies G1-G4; then B re-scopes its existing B01-B15 map for this id to the fixed set and C reviews in a separate context with its own implementation. No training, model call or download.",
+   "next_commercial_step": "Owner decides whether to prioritize this direction. If yes: name the reviewer and fix one document set in writing. If no: record it as not pursued. No outreach, demo, price or client commitment."
+  },
+  {
+   "direction_id": "D3",
+   "census_ids": [
+    "008"
+   ],
+   "canonical_id": "008",
+   "title": "Leveraged-Credit EBITDA Basket & Covenant-Leakage Index",
+   "family": "A",
+   "primary_buyer": "Private Credit & Direct Lenders",
+   "census_traceability": {
+    "candidate_ids": [
+     "008"
+    ],
+    "phase": 4,
+    "session": 16,
+    "capture_file": "_inbox_from_L1/sources/phases/phase_4_gemini_capture.json",
+    "capture_sha256": "a6b0e53212dc7e9dab7c85df5ff2a5fd6226431c25833360cada25e1dcb592d0",
+    "census_line_pointers": {
+     "start": 292,
+     "end": 295,
+     "label": "P4 S16 L292-295"
+    },
+    "census_md_pointer": "A_census.md line 97",
+    "census_json_pointer": "A_census.json candidates[id=008]",
+    "duplicate_decision": "unique",
+    "duplicate_reason": "no other row shares all four axes (buyer, workflow, corpus topology, judge signal)",
+    "canonical_id": "008",
+    "duplicate_group": null,
+    "merged_away": false,
+    "b_method_pointers": {
+     "title_cell": 292,
+     "mechanism_cell": [
+      292
+     ],
+     "score_cell": 292,
+     "red_team_cell": [
+      294,
+      295
+     ],
+     "file": "B_method_eval.json"
+    },
+    "b_verdict": "BLOCKED"
+   },
+   "buyer_and_workflow": {
+    "buyer": "Private Credit & Direct Lenders (census row family/primary-buyer text; a buyer segment, not a client)",
+    "workflow": "credit-agreement covenant review across a fund portfolio: compute EBITDA baskets, check unrestricted-subsidiary and collateral-leakage permissions, reconcile amendments, and record each figure and definition with page, period, scope and arithmetic, or refuse when an agreement or amendment is missing"
+   },
+   "census_mechanism_generated": {
+    "evidence_class": "GENERATED_UNVERIFIED",
+    "corpus": "Credit agreements, indentures, intercreditor agreements, amendments, lender decks (500–5,000 docs).",
+    "judge": "Reasoning model ranking subtle unrestricted-subsidiary, collateral-leakage, and synergy-cap interactions.",
+    "signal": "Listwise RankNet on interacting definitional clauses.",
+    "updated_component": "Late-interaction + cross-encoder adapter.",
+    "scope": "Tenant-scoped across credit fund portfolio.",
+    "phase_ii_integrations": "WARP, RLM, CapConf, GroupDPO"
+   },
+   "fixed_evaluation_set": {
+    "documents_or_folder": "one untouched company's exchange-filing folder plus one checklist CSV",
+    "how_many": {
+     "held_folder_shape": "12 files = 11 PDFs + 1 checklist CSV (the only folder of this shape we hold)",
+     "baseline_checklist_rows": 20,
+     "direction_specific_rows": "not fixed; pre-registered on top of the 20 baseline rows"
+    },
+    "held_reference_folder": "private/diligence-sample/sample due diligence data",
+    "held_reference_is_the_eval_set": false,
+    "freeze_method": "hash every file into a manifest; record manifest sha256 and key sha256 in a pre-registration file before the first page read; no tuning or checklist edit after that read",
+    "independent_ground_truth_source": "two independent reads of the client's own documents in disjoint reader contexts, spot-checked by a third reader; key outside the input folder; never derived from engine output (B02)",
+    "owner_inputs_missing": [
+     {
+      "input": "the named client reviewer",
+      "owner": "Vinay",
+      "status": "missing"
+     },
+     {
+      "input": "the untouched company and the fixed document set agreed in writing with an unchanged manifest",
+      "owner": "Vinay",
+      "status": "missing"
+     },
+     {
+      "input": "the freeze-before-first-read record",
+      "owner": "owner + role B/C",
+      "status": "missing"
+     }
+    ],
+    "also_missing": "the bank's business workflow or use case (B_method_eval.json owner_inputs_missing)",
+    "key_exists": false,
+    "readers_appointed": "none"
+   },
+   "named_reviewer_requirement": {
+    "structural_requirement": "one named client reviewer who is not the builder, independently picking three answered and two refused points and accepting or rejecting each with a reason",
+    "reviewer_named_today": false,
+    "who_must_name": "Vinay (B01)",
+    "path_without_new_client": "the owner names the reviewer; whether an existing relationship can supply one is not known to us today and we claim neither",
+    "names_used_here": []
+   },
+   "smallest_honest_demonstration": {
+    "showable_today": "bounded offline run over material we hold: the deterministic engine over the 12-file demo folder with the 20-row checklist, per cell figure/page/period/scope/arithmetic or an explicit refusal with a named gap",
+    "is_this_the_direction": false,
+    "what_it_shows": "the shared document-in/checklist-out substrate and abstention discipline",
+    "what_it_does_not_show": "the direction's workflow judgment and its judge/signal/updated component",
+    "why_the_direction_cannot_be_shown_yet": "we hold none of its corpus: Credit agreements, indentures, intercreditor agreements, amendments, lender decks (500–5,000 docs).",
+    "must_not_be_read_across": true,
+    "sealed_baseline_pointer": "B_method_eval.md line 577 (citing sealed RR-027/031 evidence)"
+   },
+   "commercial_value": {
+    "claim": "covenant review is period-bound and clause-cross-referenced, so a checklist that shows each basket computation with its page, period, scope and arithmetic, and refuses when an amendment is missing, would reduce review re-work for private-credit teams",
+    "evidence_class": "GENERATED_UNVERIFIED",
+    "what_supports_it": "generated Phase IV buyer/workflow text only; no primary market evidence held",
+    "external_citations": [
+     {
+      "string": "Hebbia",
+      "kind": "vendor",
+      "evidence_class": "UNVERIFIED_EXTERNAL",
+      "pointer": "P4 S16 L294-295; A_census.md §10"
+     },
+     {
+      "string": "OHA reported",
+      "kind": "claim",
+      "evidence_class": "UNVERIFIED_EXTERNAL",
+      "pointer": "P4 S16 L294-295; A_census.md §10"
+     },
+     {
+      "string": "75%",
+      "kind": "percent",
+      "evidence_class": "UNVERIFIED_EXTERNAL",
+      "pointer": "P4 S16 L294-295; A_census.md §10"
+     }
+    ],
+    "numbers_not_used": "no price, revenue, ACV or market size is held; the Phase IV score, ARI level and confidence grade are generated and not used",
+    "not_a_number_we_hold": true
+   },
+   "unresolved_gates": [
+    {
+     "id": "G1",
+     "gate": "named client reviewer who is not the builder",
+     "status": "missing",
+     "owner": "Vinay",
+     "source": "B01; B_method_eval.json owner_inputs_missing"
+    },
+    {
+     "id": "G2",
+     "gate": "untouched company and one fixed document set agreed in writing with an unchanged manifest",
+     "status": "missing",
+     "owner": "Vinay",
+     "source": "B03; B_method_eval.json owner_inputs_missing"
+    },
+    {
+     "id": "G3",
+     "gate": "freeze-before-first-read record: key sha256 and manifest sha256 in pre-registration before the first page read, no post-read edits",
+     "status": "missing",
+     "owner": "owner + role B/C",
+     "source": "B04"
+    },
+    {
+     "id": "G4",
+     "gate": "the bank's business workflow or use case",
+     "status": "not supplied",
+     "owner": "Vinay",
+     "source": "B_method_eval.json owner_inputs_missing; not ours to invent"
+    },
+    {
+     "id": "G5",
+     "gate": "direction corpus: Credit agreements, indentures, intercreditor agreements, amendments, lender decks (500–5,000 docs).",
+     "status": "not held",
+     "owner": "Srujan / Vinay",
+     "source": "A_census.json candidates[id=008].mechanism.corpus (generated)"
+    },
+    {
+     "id": "G6",
+     "gate": "candidate judge/signal/updated component does not exist; training is not allowed in this packet and no weights are public",
+     "status": "not built",
+     "owner": "Srujan (spend decision)",
+     "source": "A_census.json candidates[id=008].mechanism (generated); LEAD.mental_model.md §10"
+    },
+    {
+     "id": "G7",
+     "gate": "external citation(s) unverified: Hebbia (vendor); OHA reported 6x ROI; 75% faster credit-agreement reviews",
+     "status": "unverified",
+     "owner": "Vinay (or drop them)",
+     "source": "A_census.md §10; capture pointers in source_pointers"
+    },
+    {
+     "id": "G8",
+     "gate": "independent approval of this selection",
+     "status": "not run",
+     "owner": "role C / lead",
+     "source": "LEAD.mental_model.md §3 (C after A, B and D stop)"
+    }
+   ],
+   "gates": [
+    {
+     "id": "G1",
+     "gate": "named client reviewer who is not the builder",
+     "status": "missing",
+     "owner": "Vinay",
+     "source": "B01; B_method_eval.json owner_inputs_missing"
+    },
+    {
+     "id": "G2",
+     "gate": "untouched company and one fixed document set agreed in writing with an unchanged manifest",
+     "status": "missing",
+     "owner": "Vinay",
+     "source": "B03; B_method_eval.json owner_inputs_missing"
+    },
+    {
+     "id": "G3",
+     "gate": "freeze-before-first-read record: key sha256 and manifest sha256 in pre-registration before the first page read, no post-read edits",
+     "status": "missing",
+     "owner": "owner + role B/C",
+     "source": "B04"
+    },
+    {
+     "id": "G4",
+     "gate": "the bank's business workflow or use case",
+     "status": "not supplied",
+     "owner": "Vinay",
+     "source": "B_method_eval.json owner_inputs_missing; not ours to invent"
+    },
+    {
+     "id": "G5",
+     "gate": "direction corpus: Credit agreements, indentures, intercreditor agreements, amendments, lender decks (500–5,000 docs).",
+     "status": "not held",
+     "owner": "Srujan / Vinay",
+     "source": "A_census.json candidates[id=008].mechanism.corpus (generated)"
+    },
+    {
+     "id": "G6",
+     "gate": "candidate judge/signal/updated component does not exist; training is not allowed in this packet and no weights are public",
+     "status": "not built",
+     "owner": "Srujan (spend decision)",
+     "source": "A_census.json candidates[id=008].mechanism (generated); LEAD.mental_model.md §10"
+    },
+    {
+     "id": "G7",
+     "gate": "external citation(s) unverified: Hebbia (vendor); OHA reported 6x ROI; 75% faster credit-agreement reviews",
+     "status": "unverified",
+     "owner": "Vinay (or drop them)",
+     "source": "A_census.md §10; capture pointers in source_pointers"
+    },
+    {
+     "id": "G8",
+     "gate": "independent approval of this selection",
+     "status": "not run",
+     "owner": "role C / lead",
+     "source": "LEAD.mental_model.md §3 (C after A, B and D stop)"
+    }
+   ],
+   "evidence_class": "GENERATED_UNVERIFIED",
+   "source_pointers": [
+    "A_census.json candidates[id=008] (phase 4, session 16, _inbox_from_L1/sources/phases/phase_4_gemini_capture.json L292-295)",
+    "A_census.md line 97 (census table row)",
+    "B_method_eval.json working_set[id=008].line_pointers; evaluation_map[id=008].verdict=BLOCKED",
+    "BRIEF.md line 9 (period-bound diligence evidence engine)",
+    "LEAD.verifications.md §3 (22/260 in force; 42/260 unadopted sidecar; 12-file demo folder)"
+   ],
+   "next_method_eval_step": "Owner supplies G1-G4; then B re-scopes its existing B01-B15 map for this id to the fixed set and C reviews in a separate context with its own implementation. No training, model call or download.",
+   "next_commercial_step": "Owner decides whether to prioritize this direction. If yes: name the reviewer and fix one document set in writing. If no: record it as not pursued. No outreach, demo, price or client commitment."
+  }
+ ],
+ "rejected_candidates": [
+  {
+   "id": "006",
+   "family": "A",
+   "reason": "related-party register depends on fuzzy entity inference across vendor masters and registries we do not hold; the deterministic engine can match labels but cannot infer undisclosed affiliation, and training is not allowed in this packet",
+   "disposition": "rejected"
+  },
+  {
+   "id": "011",
+   "family": "A",
+   "reason": "corpus is expert calls and market claims, not a document folder we hold; no fixed filing set to evaluate against",
+   "disposition": "rejected"
+  },
+  {
+   "id": "014",
+   "family": "A",
+   "reason": "role A marks it a near-duplicate of 001, canonical 001 (A_census.md line 199); selecting both would double-count one workflow",
+   "disposition": "rejected"
+  },
+  {
+   "id": "040",
+   "family": "E",
+   "reason": "role A marks it a near-duplicate of 041, canonical 040; bank-statement cash arithmetic overlaps 002 and its corpus is not held",
+   "disposition": "rejected"
+  },
+  {
+   "id": "042",
+   "family": "E",
+   "reason": "strong checklist shape but an entirely new domain (UCP 600 / ISBP) and corpus (LC presentations), with no held material and no reviewer path",
+   "disposition": "rejected"
+  },
+  {
+   "id": "049",
+   "family": "E",
+   "reason": "corpus is questionnaires, SOC 2 reports, pen-test PDFs and scan logs, not filings; no held material",
+   "disposition": "rejected"
+  },
+  {
+   "id": "056",
+   "family": "D",
+   "reason": "needs bank-internal alert packets in a VPC and a bank-scoped trained cross-encoder; training is not allowed in this packet. Family D, not G",
+   "disposition": "rejected"
+  },
+  {
+   "id": "069",
+   "family": "G",
+   "reason": "case notes and chargeback evidence, not filings; needs institution case data we do not hold. Family G",
+   "disposition": "rejected"
+  },
+  {
+   "id": "070",
+   "family": "G",
+   "reason": "email threads and WHOIS logs, not filings; needs enterprise data we do not hold. Family G",
+   "disposition": "rejected"
+  },
+  {
+   "id": "032",
+   "family": "C",
+   "reason": "close to the engine in shape, but outside B's working set, so it has no method map in this packet, and its corpus is not held; deferred, not rejected on merit",
+   "disposition": "deferred"
+  },
+  {
+   "id": "038",
+   "family": "C",
+   "reason": "no method map in this packet and corpus not held; deferred",
+   "disposition": "deferred"
+  },
+  {
+   "id": "094",
+   "family": "J",
+   "reason": "filings-like, but no method map in this packet and its buyer sits outside the working scope; deferred",
+   "disposition": "deferred"
+  }
+ ],
+ "not_individually_considered": {
+  "count": 85,
+  "reason": "screened by census metadata (family, buyer, corpus topology) but outside B's working set, so no method map exists for them in this packet; none was so clearly closer to the engine that selecting it unevaluated would be justified. All 100 remain in the census; none is dropped."
+ },
+ "commercial_boundary": {
+  "bank": {
+   "named": false,
+   "inbound_interest": "owner statement only",
+   "source": "Meeting-14 transcript line 345",
+   "is_client": false,
+   "is_pipeline": false,
+   "is_commitment": false
+  },
+  "demo": {
+   "scheduled": false,
+   "source": "Meeting-14 transcript line 348"
+  },
+  "pilot_scheduled": false,
+  "procurement_started": false,
+  "client_commitment": false,
+  "revenue_claimed": false,
+  "price_or_acv_claimed": false,
+  "schedule_claimed": false,
+  "production_coverage": "22/260 in force",
+  "sidecar_coverage": "42/260 unadopted sidecar",
+  "coverage_source": "SEND_TO_VINAY/RAGRL - Checklist coverage - 2026-12-07.csv TOTAL row 22,29,53,156 = 260; sidecar per sealed RR-027/RR-029 and LEAD.verifications.md §3",
+  "fit": "period-bound diligence evidence engine: a folder of exchange filings in, a checklist out (BRIEF.md line 9)",
+  "new_company_acquisition": "out of scope for this packet; no selected direction needs one",
+  "selected_directions_corpora_are_not_exchange_filings": true
+ },
+ "never_say_checklist": [
+  {
+   "category": "ARI paper replication",
+   "result": "absent"
+  },
+  {
+   "category": "live weight update",
+   "result": "absent"
+  },
+  {
+   "category": "coverage beyond the measured figures",
+   "result": "absent"
+  },
+  {
+   "category": "perfect accuracy",
+   "result": "absent"
+  },
+  {
+   "category": "commercial RL model",
+   "result": "absent"
+  },
+  {
+   "category": "out-of-distribution generalization",
+   "result": "absent"
+  },
+  {
+   "category": "catalogue count as validated",
+   "result": "absent"
+  },
+  {
+   "category": "catalogue verification state",
+   "result": "absent"
+  },
+  {
+   "category": "Phase V state",
+   "result": "absent"
+  },
+  {
+   "category": "portfolio finalization",
+   "result": "absent"
+  },
+  {
+   "category": "candidate as an existing method or a decided direction",
+   "result": "absent - selections are labelled prioritization, not decision or approval"
+  },
+  {
+   "category": "commercial claims (bank, client, price, revenue, ACV, schedule, readiness)",
+   "result": "absent"
+  },
+  {
+   "category": "other coverage figures",
+   "result": "absent"
+  },
+  {
+   "category": "other candidate counts",
+   "result": "absent"
+  },
+  {
+   "category": "generated score as evidence",
+   "result": "absent"
+  }
+ ],
+ "checks": [
+  {
+   "check": "lead frame read first",
+   "result": "PASS",
+   "evidence": "LEAD.mental_model.md read before any other input; no divergence from this role's instructions found; family labels taken from A"
+  },
+  {
+   "check": "census hashes",
+   "result": "PASS",
+   "evidence": "A_census.json 3e1bec1369bdf328a841500eebf81b94fadbc06e770991a42293e2318b70404a; A_census.md 361befab8ac315d02b2d89cd2473297562726b64c3a5a9724c3b28e7ce8bd62c"
+  },
+  {
+   "check": "census measured count",
+   "result": "PASS",
+   "evidence": "A_census.json candidate_count_measured = 100; A_census.md line 36"
+  },
+  {
+   "check": "selected ids present in census",
+   "result": "PASS",
+   "evidence": "001, 002, 008 all in A_census.json candidates"
+  },
+  {
+   "check": "duplicate discipline",
+   "result": "PASS",
+   "evidence": "001 is near_duplicate of 014 with canonical_id 001 and no duplicate_group (not merged); 002 and 008 are unique"
+  },
+  {
+   "check": "line pointers resolve",
+   "result": "PASS",
+   "evidence": "phase_4 text lines 238-243, 246-251 and 292-295 printed and matched to the candidate titles"
+  },
+  {
+   "check": "method map covers selection",
+   "result": "PASS",
+   "evidence": "001, 002, 008 are in B_method_eval.json working_set and evaluation_map; each verdict is BLOCKED"
+  },
+  {
+   "check": "held checklist rows",
+   "result": "PASS",
+   "evidence": "20 rows counted from the held checklist CSV with csv.reader"
+  },
+  {
+   "check": "held demo folder shape",
+   "result": "PASS",
+   "evidence": "12 files = 11 PDFs + 1 CSV by direct listing; LEAD.baseline.log lines 46-48"
+  },
+  {
+   "check": "coverage figures",
+   "result": "PASS",
+   "evidence": "only 22/260 in force and 42/260 unadopted sidecar stated; coverage CSV TOTAL row 22,29,53,156 = 260"
+  },
+  {
+   "check": "generated scores not used",
+   "result": "PASS",
+   "evidence": "all 12 working-set scores, ARI levels and confidence grades recorded and none used as a selection reason"
+  },
+  {
+   "check": "no network or download",
+   "result": "PASS",
+   "evidence": "no network command was run; no external URL was fetched"
+  },
+  {
+   "check": "write scope",
+   "result": "PASS",
+   "evidence": "only private/tmp/rr032/D_product_directions.md and D_product_directions.json written by this role"
+  },
+  {
+   "check": "JSON validity",
+   "result": "PASS",
+   "evidence": "json.load round-trip on the final file"
+  },
+  {
+   "check": "never-say scan",
+   "result": "PASS",
+   "evidence": "grep scan over both final D files; see role-D report"
+  }
+ ],
+ "notes": [
+  "No ranking was made before the census; A_census.json (verdict CENSUS_COMPLETE) was read first.",
+  "All three selected ids are in B's working set; B's per-candidate verdict is BLOCKED for the same three owner inputs, so this selection is a prioritization, not an approval.",
+  "001 is A's canonical id for the 001/014 near-duplicate pair; 014 is not selected.",
+  "Family labels follow A's measured assignment: 001, 002 and 008 are Family A; 056 is Family D and 069 is Family G, not one family.",
+  "Generated Phase IV scores, ARI levels and confidence grades are recorded but not used.",
+  "No external URL was fetched; external citation strings are recorded as UNVERIFIED_EXTERNAL gates.",
+  "No reviewer is named; no bank is named; no demo is scheduled.",
+  "Only the two role-D files were written."
+ ]
+}

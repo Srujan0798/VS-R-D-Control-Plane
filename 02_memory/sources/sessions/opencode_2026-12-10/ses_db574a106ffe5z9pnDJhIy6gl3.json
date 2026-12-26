@@ -1,0 +1,91 @@
+{
+  "info": {
+    "id": "ses_db574a106ffe5z9pnDJhIy6gl3",
+    "projectID": "802d3c355ad3af433de72db980549e9f2afc72de",
+    "agent": "notools",
+    "model": {
+      "id": "deepseek-v4.1-flash-free",
+      "providerID": "opencode",
+      "variant": "default"
+    },
+    "cost": 0,
+    "tokens": {
+      "input": 4737,
+      "output": 12,
+      "reasoning": 75,
+      "cache": {
+        "read": 640,
+        "write": 0
+      }
+    },
+    "outcome": "succeeded",
+    "time": {
+      "created": 1796546977530,
+      "updated": 1796546980065,
+      "busy": 1796546977537,
+      "idle": 1796546979233
+    },
+    "title": "ROUTE_OK reply check",
+    "location": {
+      "directory": "/Users/srujansai/Desktop/VS R&D CP"
+    }
+  },
+  "messages": [
+    {
+      "id": "msg_24a8b5efe001zCVZMTw49AApRS",
+      "time": {
+        "created": 1796546977541
+      },
+      "text": "Reply ROUTE_OK only.",
+      "files": [],
+      "type": "user"
+    },
+    {
+      "id": "msg_24a8b5f0d001clzAyX9gteEfMH",
+      "time": {
+        "created": 1796546977552,
+        "firstToken": 1796546979218,
+        "streamed": 1796546979221,
+        "completed": 1796546979231
+      },
+      "type": "assistant",
+      "agent": "notools",
+      "model": {
+        "id": "deepseek-v4.1-flash-free",
+        "providerID": "opencode",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "ROUTE_OK"
+        }
+      ],
+      "snapshot": {
+        "start": "7aa0ace91d6c995045ab303792f9e37ba64bd0c9",
+        "end": "7aa0ace91d6c995045ab303792f9e37ba64bd0c9",
+        "files": []
+      },
+      "finish": "stop",
+      "rawFinish": "stop",
+      "cost": 0,
+      "tokens": {
+        "input": 4649,
+        "output": 5,
+        "reasoning": 0,
+        "cache": {
+          "read": 256,
+          "write": 0
+        }
+      }
+    },
+    {
+      "id": "msg_24a8b65a1001g0yu1BghHj9E0Z",
+      "time": {
+        "created": 1796546979233
+      },
+      "type": "idle",
+      "outcome": "succeeded"
+    }
+  ]
+}

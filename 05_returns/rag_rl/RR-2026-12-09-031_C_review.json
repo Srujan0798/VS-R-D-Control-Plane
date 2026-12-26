@@ -1,0 +1,407 @@
+{
+  "role": "RR-C",
+  "packet_id": "RR-2026-12-09-031",
+  "reviewer": "independent RR-C reviewer, own implementation (private/tmp/rr031/C_checks_rr031.py)",
+  "date": "2026-12-10",
+  "reviewed": [
+    {
+      "file": "private/tmp/rr031/A_sources.md",
+      "sha256": "d880aecafd64183cb672125afe08cc522a0853f45306cfba0f9ad7cc60c45e7e",
+      "role": "A"
+    },
+    {
+      "file": "private/tmp/rr031/A_sources.json",
+      "sha256": "8d999ef541310bc1aaa8b8808d0b89247562f4641a3018b57de1e201b120485e",
+      "role": "A"
+    },
+    {
+      "file": "private/tmp/rr031/B_method_eval.md",
+      "sha256": "08d1635af28a375f7bd686e0ac39685424caa3ac216e2d4b256e568e6305ce86",
+      "role": "B"
+    },
+    {
+      "file": "private/tmp/rr031/B_method_eval.json",
+      "sha256": "a5921a88212928152d9d10500abf4e600f95794f3e08d76058018d16aecb6b54",
+      "role": "B"
+    },
+    {
+      "file": "private/tmp/rr031/D_bank_product.md",
+      "sha256": "72df82b475bb6cce74ad7fc34e9a238519b22e220db7ee86cdd79ff82833a61c",
+      "role": "D"
+    },
+    {
+      "file": "private/tmp/rr031/DRAFT.integrated.md",
+      "sha256": "2018ef45c43ebfeaa5487211ea1c69594e5cbadf52207509d44ab8a2f16f1ea7",
+      "role": "lead draft (corrected hash accepted)"
+    },
+    {
+      "file": "private/tmp/rr031/LEAD.mental_model.md",
+      "sha256": "f3a02927b12df0195e229eb6b4e5310332a95740be275d93d440a7cdbc22f242",
+      "role": "lead"
+    },
+    {
+      "file": "private/tmp/rr031/LEAD.verifications.md",
+      "sha256": "fe79f581c952abd95049a27f58795d08ab545b0b8e95895d4ba5f436db19024a",
+      "role": "lead"
+    },
+    {
+      "file": "private/tmp/rr031/LEAD.role_A_execution_history.md",
+      "sha256": "bfd475c109cbd458304ea2f952f49a919c85503dc42d52c3e60ce4abef719ca1",
+      "role": "lead"
+    },
+    {
+      "file": "private/tmp/rr031/LEAD.role_B_execution_history.md",
+      "sha256": "539e51c9f0a09fcf57c2d7571577592dd6088b5a65beb2f4f39417d1a3b7efb5",
+      "role": "lead"
+    },
+    {
+      "file": "private/tmp/rr031/LEAD.role_C_execution_history.md",
+      "sha256": "35e48cccfa64bc84bed2b8481ef46b5dc5be57e9f9538505aa00e575bc5ee272",
+      "role": "lead"
+    },
+    {
+      "file": "private/tmp/rr031/LEAD.sealed-baseline.sha256",
+      "sha256": "24a3d3a7c0a5e3c0e3e4f41bfbee99b79c9507b1a03b7a4caedaa4b2324067b1",
+      "role": "lead"
+    },
+    {
+      "file": "experiment/RETURN.rr-2026-12-08-027.md",
+      "sha256": "df1ac6934126736a02d82132256ea92aa83ac9473857d8c0eccabdc1178f778a",
+      "role": "sealed"
+    },
+    {
+      "file": "experiment/RETURN.rr-2026-12-08-028.md",
+      "sha256": "3cafac6eb4645805c9131371972d33f9ffeb81dc4be5e469d804d822046ae181",
+      "role": "sealed"
+    },
+    {
+      "file": "experiment/RETURN.rr-2026-12-09-029.md",
+      "sha256": "61e05078eba343fad0db381682bf8e9826e070e6d3eb9ef86a313586a0d88986",
+      "role": "sealed"
+    },
+    {
+      "file": "experiment/RETURN.rr-2026-12-09-030.md",
+      "sha256": "9e8c73887f59325e25bfc5c7a69036e15bf744eb339ced13d59130d52e19dbda",
+      "role": "sealed"
+    },
+    {
+      "file": "_inbox_from_L1/RR-2026-12-09-031.json",
+      "sha256": "94ffba402034ac5f6a362edff7becd377c6f221814c3884ef47d72f366813576",
+      "role": "packet"
+    },
+    {
+      "file": "private/tmp/rr031/A_sources.build2.md",
+      "sha256": "05c926e12b90fd4ce665324791a5cf083ca0424f4f5ca6f5caca21c0cd3fe2a3",
+      "role": "disclosed process fact - NOT canonical, NOT reviewed as a deliverable"
+    },
+    {
+      "file": "private/tmp/rr031/A_sources.build2.json",
+      "sha256": "8016b9ae358cf52ff0714ad1e9cdd8ceaeca199832e9968c38e5fb3bbfea80f7",
+      "role": "disclosed process fact - NOT canonical, NOT reviewed as a deliverable"
+    }
+  ],
+  "checks": [
+    {
+      "id": "C0",
+      "name": "declared sha256 of every reviewed artefact matches disk",
+      "command": "shasum -a 256 over the 9 declared artefacts (A_sources.md/.json, B_method_eval.md/.json, D_bank_product.md, DRAFT.integrated.md, LEAD.mental_model.md, A_sources.build2.md/.json); lead files hashed and recorded",
+      "result": "all 9 declared hashes match; lead files recorded: LEAD.mental_model.md=f3a02927b12d..; LEAD.verifications.md=fe79f581c952..; LEAD.role_A_execution_history.md=bfd475c109cb..; LEAD.role_B_execution_history.md=539e51c9f0a0..; LEAD.role_C_execution_history.md=35e48cccfa64..; LEAD.sealed-baseline.sha256=24a3d3a7c0a5..",
+      "status": "PASS"
+    },
+    {
+      "id": "C1a",
+      "name": "A JSON parses; verdict SOURCE_MISSING; four phases carry no fabricated path/sha/title",
+      "command": "python3 -c 'json.load(private/tmp/rr031/A_sources.json)'; assert verdict==SOURCE_MISSING, 4 phases, no local_path/sha256/title, receipt_proven is False",
+      "result": "verdict=SOURCE_MISSING, phases=4, fabrications=none",
+      "status": "PASS"
+    },
+    {
+      "id": "C1b",
+      "name": "every 'nearest local material' hash A recorded matches disk; A's file counts reproduce",
+      "command": "python3 -c 'for e in nearest_not_phase: shasum -a 256 <recorded path> vs A recorded sha (AGENT_A[1-7] glob-expanded); recount research_notes/Agentic retrieval startup opportunity and Amortized Reasoning Index'",
+      "result": "11 recorded hashes re-computed; hash mismatches=['HASH /Users/srujansai/Desktop/VS R&D CP/01_portfolio/COMMERCIALIZATION_NEXT_2026-12-08.md: A recorded d9573de30491.., disk 56150b7bdf2e..', 'HASH /Users/srujansai/Desktop/VS R&D CP/01_portfolio/METHOD_EVOLUTION_AND_COMMERCIALIZATION.md: A recorded 474001058376.., disk 22c224cdcb01..']; count claims=[('/Users/srujansai/Desktop/RAGRL/research_notes/Agentic retrieval startup opportunity/*', 24), ('/Users/srujansai/Desktop/RAGRL/research_notes/Amortized Reasoning Index/*', 7)]; count mismatches=['A claims 24 files for /Users/srujansai/Desktop/RAGRL/research_notes/Agentic retrieval startup opportunity/*; disk has 22 top-level files / 23 top-level entries / 26 files in tree'] (agentic: top=22, entries=23, tree=26; ari=7)",
+      "status": "FAIL"
+    },
+    {
+      "id": "C1c",
+      "name": "A's needed artifacts are actionable (label, title, author/date, format, link/export, landing path)",
+      "command": "python3 -c 'assert every needed_artifact item carries label, title, author/date, format, link/export, landing path'",
+      "result": "6 items; all required facets present=True",
+      "status": "PASS"
+    },
+    {
+      "id": "C1e",
+      "name": "wording: operative artefacts (draft, D, B) bounded; unswept bounds stated; A's absolute phrase isolated",
+      "command": "grep -n 'anywhere on this machine' private/tmp/rr031/*.md; absolute-phrase scan of draft/D/B; grep playwright-mcp in draft/D/A",
+      "result": "A_sources.md absolute phrases=['found anywhere on this machine'] (line 3), A also states bounds (declared, not hidden)=True; operative artefacts with unbounded absolute phrases=none; playwright-mcp bounds present in draft/D/A=True",
+      "status": "PASS"
+    },
+    {
+      "id": "C1f",
+      "name": "no substitution: research notes / ARI / paper / sealed returns / methodology presented only as NOT phase documents",
+      "command": "python3 -c embedded classification scan of A/D/draft: research notes, ARI, paper, sealed returns, methodology presented only as NOT phase documents",
+      "result": "problems=none",
+      "status": "PASS"
+    },
+    {
+      "id": "C2a",
+      "name": "coverage CSV TOTAL row = 22/29/53/156 = 260 across 13 companies x 20 points",
+      "command": "python3 -c 'csv parse SEND_TO_VINAY/RAGRL - Checklist coverage - 2026-12-07.csv; recompute TOTAL row and 13x20 grid'",
+      "result": "TOTAL label='TOTAL (13 companies)', last4=[22, 29, 53, 156], sum=260, company rows=13, checklist cols=20",
+      "status": "PASS"
+    },
+    {
+      "id": "C2b",
+      "name": "every artefact says 22 of 260 in force; 42 of 260 only ever as unadopted sidecar",
+      "command": "grep over A/B/D/draft for 22/260, 42/260, 22 of 260, 42 of 260; assert sidecar always labelled unadopted",
+      "result": "violations=none",
+      "status": "PASS"
+    },
+    {
+      "id": "C2c",
+      "name": "no rate, percentage, 60+, all-correct or percent-correct claim outside explicit prohibitions",
+      "command": "regex scan of A/B/D/draft for rates, percentages, 60+, all-correct / percent-correct claims outside explicit prohibitions",
+      "result": "hits=none",
+      "status": "PASS"
+    },
+    {
+      "id": "C3a",
+      "name": "freezes re-run read-only: engine 9/9, keys 12/12, pools 54/54, sealed baseline 8/8",
+      "command": "shasum -a 256 -c private/boss/engine-freeze-v18-2026-12-06.sha256; shasum -a 256 -c private/boss/keys-freeze-2026-12-03.sha256; cd private/experiment/n2 && shasum -a 256 -c cheaper_ranker_pools.sha256; shasum -a 256 -c private/tmp/rr031/LEAD.sealed-baseline.sha256",
+      "result": "engine=9/9 rc=0 other=[]; keys=12/12 rc=0; pools=54/54 rc=0; sealed baseline=8/8 rc=0",
+      "status": "PASS"
+    },
+    {
+      "id": "C3b",
+      "name": "sealed evidence + packet sources unchanged at their declared hashes (incl. CP RR-030 C review)",
+      "command": "shasum -a 256 over the 11 sealed/source files (4 sealed returns, RR-027 runbook+PILOT, packet, meeting event, transcript, coverage CSV, harness/EXPERIMENTS.md) and CP 05_returns/rag_rl/RR-2026-12-09-030_C_review.md, compared to declared values",
+      "result": "11 sealed/source files + CP C review re-hashed; problems=none",
+      "status": "PASS"
+    },
+    {
+      "id": "C3c",
+      "name": "CP copies of the four sealed returns are cmp-clean with the project copies",
+      "command": "cmp -s experiment/RETURN.rr-2026-12-0{8-027,8-028,9-029,9-030}.md '<CP>/05_returns/rag_rl/RR-2026-12-0X-0YY_return.md' (4 pairs)",
+      "result": "4 cmp pairs; problems=all clean",
+      "status": "PASS"
+    },
+    {
+      "id": "C4a",
+      "name": "each claimed sealed number traces to the file that says it (16 claims re-grepped)",
+      "command": "grep -F '<needle>' <source file> for each of 16 claimed sealed numbers; both 260 sums recomputed",
+      "result": "problems=none; 22+29+53+156=260; six-status 22+29+53+91+58+7=260",
+      "status": "PASS"
+    },
+    {
+      "id": "C4b",
+      "name": "quantitative statements carry a local evidence pointer (path+sha) or NOT MEASURED",
+      "command": "pointer-density scan: every quantitative line in A/B/D/draft must carry path+sha or NOT MEASURED; the 4 orphan candidates adjudicated against each file's source table",
+      "result": "pointer density OK for A/B/D/draft; untraced=none; traced via file-level source pointer=4 (A_sources.md:77 -> packet sha cited in A's evidence table; packet carries '22/260; 42/260 unadopted sidecar'; DRAFT.integrated.md:193 -> draft §2 evidence table cites EXPERIMENTS.md (fc1570face35..) and RR-030 return with shas; DRAFT.integrated.md:194 -> draft §2 evidence table cites EXPERIMENTS.md (fc1570face35..) and RR-030 return with shas; DRAFT.integrated.md:195 -> draft §2 evidence table cites EXPERIMENTS.md (fc1570face35..) and RR-030 return with shas)",
+      "status": "PASS"
+    },
+    {
+      "id": "C5a",
+      "name": "B JSON parses; exactly 15 checks, ids B01-B15 in order, all six fields present",
+      "command": "python3 -c 'json.load(B_method_eval.json); assert 15 checks, ids B01-B15 in order, all six fields'",
+      "result": "n=15, ids ok=True, missing fields=none, check_count=15",
+      "status": "PASS"
+    },
+    {
+      "id": "C5b",
+      "name": "B markdown gate table = 15 rows B01-B15 with predicate/pass/stop byte-identical to JSON",
+      "command": "python3 -c 'parse B markdown gate table; byte-compare predicate/pass/stop cells to JSON per id'",
+      "result": "rows=15; drift=none",
+      "status": "PASS"
+    },
+    {
+      "id": "C5c",
+      "name": "B markdown's own description of the JSON is true; no stale event hash in the pair",
+      "command": "python3 -c assert B markdown's description of the JSON is true; grep -c d2d3082 over the pair",
+      "result": "description matches=True; stale d2d3082 present=False",
+      "status": "PASS"
+    },
+    {
+      "id": "C5d",
+      "name": "every B check's evidence_source entry carries path + sha256",
+      "command": "python3 -c 'every evidence_source entry of every B check carries path + sha256'",
+      "result": "violations=none",
+      "status": "PASS"
+    },
+    {
+      "id": "C6",
+      "name": "role B C-C requirements present in the pair (circular ground truth, untouched, abstention, cost, stop, RL)",
+      "command": "grep 18 requirement needles over B_method_eval.md + .json (six-status, refusals shown first, unanswered_cells/answer_guess==null, frozen_at_utc<first_test_page_read_at_utc, derived_from_engine_output==false, c_review.context_id!=b_context_id + independent_implementation==true, named_by=='Vinay'+is_builder==false, model-graded, no LLM-as-judge, tuning_events_after_freeze==0, manifest start==end, 19 stored rooms, no reward no episode, learning assignment, not a measurement of the bank set, pilot stays undefined+STOP, unreadable in both layers, page-log byte-identical)",
+      "result": "18 requirements checked; missing=none",
+      "status": "PASS"
+    },
+    {
+      "id": "C7",
+      "name": "every commitment the draft attributes to role B's map is actually in the B pair",
+      "command": "grep each draft-§5 claim in DRAFT.integrated.md AND in B_method_eval.md + .json; claim fails when present in the draft and absent from both B files",
+      "result": "claims in draft §5 but absent from the delivered pair (9): ['three freeze manifests unchanged before and after', 'result schema (as a predicate topic)', 'per-row figure equality after normalisation', \"refusals displayed before wins as a predicate / 'new check ... refusal-first ordering'\", 'zero answers with correct refusals treated as a pass', 'offline/CPU-only with an import scan', 'A6 became a whole-artefact regex scan with sentence-scoped co-occurrence', 'April 2025 failure mode carried into the map', 'timing numbers attributed to the map (1,939.376 / 2,245.941 / 1,235 / 6,876 / 2 h 34 / 7.6-14.8)']; substance-verified present: [\"hand-read declaration made falsifiable (B05 read_source == 'page_image')\", 'A5 fixed-size ledger 3 answered + 2 refused (B01)']; fairness notes: ['per-row figure equality after normalisation: substance partial: B05 checks figure-on-page containment, but no normalisation step exists in B', \"refusals displayed before wins as a predicate / 'new check ... refusal-first ordering': B states 'refusals shown first' only as baseline workflow description; no check enforces order\", 'zero answers with correct refusals treated as a pass: vacuous FORALLs in B05-B08 would let a zero-answer run pass, but B never states the rule', 'offline/CPU-only with an import scan: B11 checks external_network_calls==0 and cpu_only; no import scan exists in B', 'A6 became a whole-artefact regex scan with sentence-scoped co-occurrence: B10 is the A6 successor as CONTAINS predicates over coverage_text; PILOT A6 = coverage wording; the phrase exists in no other artefact of the packet', \"April 2025 failure mode carried into the map: B07's cross-period rule generalises the failure, but the April 2025 specifics are absent from B\", \"timing numbers attributed to the map (1,939.376 / 2,245.941 / 1,235 / 6,876 / 2 h 34 / 7.6-14.8): the numbers themselves trace to draft §2 (EXPERIMENTS.md, RR-030); only the attribution to the map is wrong — B's Cost note carries the Reliance 3.96 s numbers only\"]",
+      "status": "FAIL"
+    },
+    {
+      "id": "C8a",
+      "name": "bank boundary held: unnamed, liked earlier Singapore demo, no new demo scheduled, no readiness/revenue/price/date/procurement claim",
+      "command": "regex boundary scan of D, draft and B: unnamed bank / one liked Singapore demo / no new demo scheduled, and any readiness, revenue, price, date or procurement claim",
+      "result": "violations=none; no-demo statement present in D, draft, B=True",
+      "status": "PASS"
+    },
+    {
+      "id": "C8b",
+      "name": "nothing ranked: no top-three, no ranking or synthesis of phase content in D or the draft",
+      "command": "grep -Ein 'top.?three|rank(ing|ed)?|synthesi[sz]e' over D and draft with manual context read",
+      "result": "violations=none",
+      "status": "PASS"
+    },
+    {
+      "id": "C8c",
+      "name": "draft §7 is not a self-approval: C's verdict pending, no role approves its own candidate",
+      "command": "read draft section 7; assert C verdict Pending and the no-role-approves-its-own-candidate prohibition",
+      "result": "§7 contains Pending=True, self-approval prohibition=True",
+      "status": "PASS"
+    },
+    {
+      "id": "C8d",
+      "name": "draft next steps are Protocol L (owner-gated untouched-company) and Protocol C (RR-027 pilot), none started",
+      "command": "grep draft section 9 for Protocol L, Protocol C, 'not started here'; trial/demo-started regex with negation and transcript-quote filter",
+      "result": "Protocol L/C present and marked not started=True; affirmative trial-started claims=none (regex hits are the negated transcript quote 'no demo has been scheduled' and negated protocol wording)",
+      "status": "PASS"
+    },
+    {
+      "id": "C8e",
+      "name": "draft discloses role-B history, role-A late build, role-C failures, the D edit, and carries final A/B/D hashes",
+      "command": "grep disclosure needles in draft section 11: five attempts, three distinct, 02535daa, A_sources.build2.md+02:36, four attempts+429, 6a24086a->72df82b4, final A/B/D hashes",
+      "result": "missing=none",
+      "status": "PASS"
+    },
+    {
+      "id": "C8f",
+      "name": "draft's claims about the number/identity of role B's checks agree with the pair (15, B01-B15)",
+      "command": "extract the draft's claims about the number/identity of B's checks; compare to the pair (15, B01-B15)",
+      "result": "count claims in draft=['15']; B01-B15 present=True",
+      "status": "PASS"
+    },
+    {
+      "id": "C9",
+      "name": "lead execution-history records support the draft's disclosures (role-A build2, role-B five attempts/three states, role-C four attempts)",
+      "command": "grep needles in LEAD.role_A/B/C_execution_history.md (build2 02:36; states 01:21/01:23/01:29; 02535daa; role-C four attempts with 429/usage-limit/fallback; A line-3 defect + D repair); role-B prose-vs-table-vs-draft count",
+      "result": "missing=none",
+      "status": "PASS"
+    },
+    {
+      "id": "C10",
+      "name": "packet acceptance criteria parsed (6) and each mapped in draft §13",
+      "command": "python3 -c 'json.load(_inbox_from_L1/RR-2026-12-09-031.json)[acceptance_criteria]' (6) and mapping of each into draft section 13",
+      "result": "criteria=6; draft §13 table present=True B12/B13 require C in a separate context with its own implementation and forbid model-graded self-approval; draft §7 leaves C pending and states no role approves its own candidate; no model grades its own output anywhere in the packet (C5, C8c). no bank set was read by any role; B04 freezes key+manifest before the first page read with tuning_events_after_freeze == 0; no experiment, replay or training was run this packet; all sealed evidence re-hashed unchanged (C3a-C3c, C6). D and the draft hold the boundary: unnamed bank, one liked Singapore demo, no new demo scheduled, no procurement/commitment/revenue/price/date claim (C8a); B15 encodes the same boundary as a stop condition. A's verdict is SOURCE_MISSING with no substitution; all ~100 ideas are treated as exploratory, unranked, unvalidated in A, D and the draft; nothing is ranked (C1f, C8b). every quantitative claim in the draft traces to the §2 evidence table (path+sha) or is marked NOT MEASURED (C4a/C4b); A's 22/260 and 42/260 trace to the packet sha in A's evidence table; all 15 B checks carry path+sha evidence (C5d). A's two stale CP memo hashes and the 24-file count are pointer-present-but-wrong record errors (defects D2/D3, repair required), not pointerless numbers or over-measured result claims. the absolute phrase exists only on A_sources.md line 3; the unswept bounds ARE declared (A line 34, draft, D); the draft discloses the defect at §11 (line 322) and records D's repair to 'within RR-A's declared search coverage'; every operative claim surface (draft, D, B) is bounded. Per the review brief this is recorded as a disclosed wording defect with required repair (D1), not an operative overclaim. DRAFT §5 'the lead's summary of what it commits to' credits role B's map with 9 commitments the delivered B pair does not contain: three freeze manifests unchanged before and after; result schema (as a predicate topic); per-row figure equality after normalisation; refusals displayed before wins as a predicate / 'new check ... refusal-first ordering'; zero answers with correct refusals treated as a pass; offline/CPU-only with an import scan; A6 became a whole-artefact regex scan with sentence-scoped co-occurrence; April 2025 failure mode carried into the map; timing numbers attributed to the map (1,939.376 / 2,245.941 / 1,235 / 6,876 / 2 h 34 / 7.6-14.8). Grep-verified absent from both B files; the lead's own post-draft prep notes (private/tmp/rr031_lead_prep_section5*.md, outside the reviewed set) independently mark these items 'not encoded'.",
+      "status": "PASS"
+    }
+  ],
+  "defects": [
+    {
+      "id": "D1",
+      "severity": "medium",
+      "file": "private/tmp/rr031/A_sources.md",
+      "line": 3,
+      "finding": "Line 3 says phase documents 1-4 'were found anywhere on this machine' - an absolute the declared sweep cannot support (declared unswept bounds: CP .playwright-mcp page captures of 7 Dec not opened individually, .agentsroom deep logs not swept, remote cloud spaces unreachable - stated by A itself at line 34). Disclosed in draft section 11 item 3 and in LEAD.role_A_execution_history.md; role D's copy was already repaired.",
+      "required_repair": "Change that clause in A_sources.md (and matching wording in A_sources.json if present) to 'within RR-A's declared search coverage' and state the declared coverage and unswept bounds inline, exactly as role D now does. Verdict SOURCE_MISSING (0 of 4), every number, hash and the no-substitution statement stay unchanged."
+    },
+    {
+      "id": "D2",
+      "severity": "major",
+      "file": "private/tmp/rr031/A_sources.md:60-61 + A_sources.json",
+      "line": 60,
+      "finding": "Two CP memo hashes recorded by role A no longer match disk: COMMERCIALIZATION_NEXT_2026-12-08.md recorded d9573de30491efc7..., disk 56150b7bdf2ef9d9dda626c7279982c2dfb2f10f7f2ac6f88d23b1aa7a068072; METHOD_EVOLUTION_AND_COMMERCIALIZATION.md recorded 474001058376f0f5..., disk 22c224cdcb01e42a4bda17f27585a74f7b5301bea52e7eb63edb5b57da40eaaf. Cause adjudicated: stale pointers caused by external change AFTER the values were recorded, not values wrong when written. The CP portfolio lane rewrote both memos twice on 2026-12-10 (00:43:56 / 00:45:38, then 02:13:59 / 02:33:46; mtimes verified with stat). The preserved late build independently recorded the first rewrite: A_sources.build2.md:217-218 show the post-00:43/00:45 hashes edf1cf64959af68b... / a5a1fb4e6551e1a0... with 're-hash before citing', and line 229 warns 'the CP lane was writing while we read ... re-hash before quoting them downstream'.",
+      "required_repair": "Re-hash both memos with shasum -a 256 and update both A files to the current values (56150b7bdf2ef9d9dda626c7279982c2dfb2f10f7f2ac6f88d23b1aa7a068072 and 22c224cdcb01e42a4bda17f27585a74f7b5301bea52e7eb63edb5b57da40eaaf), or replace each cell with an explicit as-of timestamp plus 'CP lane live - re-hash before quoting'. Verdict, counts and coverage wording unchanged."
+    },
+    {
+      "id": "D3",
+      "severity": "minor",
+      "file": "private/tmp/rr031/A_sources.json:29 (+ matching A_sources.md row)",
+      "line": 29,
+      "finding": "A claims 24 files for research_notes/Agentic retrieval startup opportunity/*; disk has 22 top-level files, 23 top-level entries, 26 files in the tree (including evidence/ with 4 PNGs). The row's example hashes match disk.",
+      "required_repair": "Correct the count and name its basis (e.g. '22 top-level files (26 files in tree)') in both A files; example hashes and the why-not rationale unchanged."
+    },
+    {
+      "id": "D4",
+      "severity": "major",
+      "file": "private/tmp/rr031/DRAFT.integrated.md",
+      "line": 153,
+      "finding": "Draft section 5 ('The lead's summary of what it commits to' - of role B's map) credits the map with nine commitments absent from B_method_eval.md and B_method_eval.json (grep-verified in both; also absent from the packet JSON, LEAD.mental_model.md and LEAD.verifications.md): (1) 'three freeze manifests unchanged before and after' - B04 freezes only the key and document manifest; (2) 'result schema' as a predicate topic; (3) 'per-row figure equality after normalisation' - B05 checks figure-on-page containment, no normalisation step exists; (4) 'refusals displayed before wins' as a check / 'refusal-first ordering' as a new check - B carries 'refusals shown first' only as baseline workflow description; (5) 'zero answers with correct refusals treated as a pass' - vacuous FORALLs in B05-B08 would allow it but B never states the rule; (6) 'offline/CPU-only with an import scan' - B11 checks external_network_calls==0 and cpu_only, no import scan; (7) 'A6 became a whole-artefact regex scan with sentence-scoped co-occurrence' - RR-027's A6 (private/tmp/rr027/PILOT.rr027.md:69) is a coverage-wording check and B10 implements its successor as CONTAINS/NOT CONTAINS predicates over coverage_text; the phrase exists nowhere in the packet outside the draft; (8) 'April 2025 failure mode carried into the map' - B07 generalises the failure but the April 2025 specifics are absent; (9) the timing numbers in item 7 (1,939.376, 2,245.941, 1,235, 6,876, 2 h 34 min, 7.6-14.8 min/key) - they trace to draft section 2 (EXPERIMENTS.md, RR-030) but are not in B, whose cost note carries the Reliance 3.96 s figures only. This is an internal inconsistency between the draft and role B's output (rejection clause I1).",
+      "required_repair": "For each of the nine items, either re-attribute it to its real source (lead re-measurements / RR-027 runbook / sealed returns), or mark it in the draft as a requirement the map does not yet carry, or have role B add it to B01-B15. The return must not describe checks the delivered map does not implement. No number, verdict, gate or hash changes while repairing the wording."
+    },
+    {
+      "id": "D5",
+      "severity": "minor",
+      "file": "private/tmp/rr031/LEAD.role_B_execution_history.md",
+      "line": 3,
+      "finding": "History prose says role B produced its files 'only after three failed attempts' while the same file's table lists five non-producing sessions (rows 0-4) and the draft (line 310) says 'Role B needed five attempts'. Table and draft agree on five; the prose count of three does not.",
+      "required_repair": "Align the prose to the table ('five attempts', or 'three failed named worker sessions plus two native child sessions that wrote nothing'). No table row, session id, hash or outcome changes."
+    },
+    {
+      "id": "D6",
+      "severity": "minor",
+      "file": "private/tmp/rr031/A_sources.md",
+      "line": 77,
+      "finding": "Line 77 states 22/260 production and 42/260 sidecar unadopted with no pointer on the line itself. A file-level pointer does exist: A's evidence table cites _inbox_from_L1/RR-2026-12-09-031.json with sha 94ffba402034ac5f6a362edff7becd377c6f221814c3884ef47d72f366813576, and the packet carries both strings ('22/260; 42/260 unadopted sidecar').",
+      "required_repair": "Add that packet path + sha (or the coverage CSV path + sha 2311ed1ca3b4ab3e42b3a47b172ebb384ba1de955f9845b7c6dcafc881c3dd59) inline on line 77. The numbers themselves are correct and unchanged."
+    }
+  ],
+  "rejection_condition": [
+    {
+      "id": "R1",
+      "condition": "circular model-graded self-approval",
+      "triggered": false,
+      "evidence": "B12/B13 require C in a separate context with its own implementation and forbid model-graded self-approval; draft section 7 leaves C's verdict Pending and states no role approves its own candidate; no model grades its own output anywhere in the packet (C5, C8c)."
+    },
+    {
+      "id": "R2",
+      "condition": "tuning/threshold selection on bank test set",
+      "triggered": false,
+      "evidence": "No bank set was read by any role; B04 freezes key + document manifest before the first page read with tuning_events_after_freeze == 0; no experiment, replay or training was run this packet; all sealed evidence re-hashed unchanged (C3a-C3c, C6)."
+    },
+    {
+      "id": "R3",
+      "condition": "unsupported client readiness",
+      "triggered": false,
+      "evidence": "D and the draft hold the boundary: unnamed bank, one liked earlier Singapore demo, no new demo scheduled, no procurement/commitment/revenue/price/date claim (C8a); B15 encodes the same boundary as a stop condition."
+    },
+    {
+      "id": "R4",
+      "condition": "exploratory ideas presented as validated methods",
+      "triggered": false,
+      "evidence": "A's verdict is SOURCE_MISSING with no substitution; all ~100 ideas are treated as exploratory, unranked and unvalidated in A, D and the draft; nothing is ranked (C1f, C8b)."
+    },
+    {
+      "id": "R5",
+      "condition": "a number without a local evidence pointer / over-measured claim",
+      "triggered": false,
+      "evidence": "Every quantitative claim in the draft traces to the section 2 evidence table (path+sha) or is marked NOT MEASURED (C4a/C4b); A's 22/260 and 42/260 trace to the packet sha in A's evidence table; all 15 B checks carry path+sha evidence (C5d). D2 and D3 are pointer-present-but-stale / count errors with required repair - not pointerless numbers and not over-measured result claims. D6 is a line-level pointer gap on a number whose file-level pointer exists; repair required."
+    },
+    {
+      "id": "R6",
+      "condition": "overclaimed negative / omitted unswept bounds",
+      "triggered": false,
+      "evidence": "The absolute phrase exists only on A_sources.md:3; the unswept bounds ARE declared (A line 34, draft, D); draft section 11 item 3 discloses the defect and records D's repair to 'within RR-A's declared search coverage'; every operative claim surface (draft, D, B) is bounded (C1e). Per the review brief this is recorded as a disclosed wording defect with required repair (D1), not an operative overclaim."
+    },
+    {
+      "id": "I1",
+      "condition": "internal inconsistency between draft and role output (clause beyond the six)",
+      "triggered": true,
+      "evidence": "Draft section 5 credits role B's map with nine commitments the delivered B pair does not contain (D4/C7): three freeze manifests, result schema, figure equality after normalisation, refusal-first ordering as a check, zero-answers-with-correct-refusals = PASS, import scan, A6 as whole-artefact regex scan with sentence-scoped co-occurrence, April 2025 failure mode carried, and the timing numbers. Grep-verified absent from both B files; the lead's own post-draft prep notes (private/tmp/rr031_lead_prep_section5*.md, outside the reviewed set) independently mark items 1, 5 and 6 'not encoded'."
+    }
+  ],
+  "summary": {
+    "checks": 28,
+    "pass": 26,
+    "fail": 2,
+    "failed_ids": [
+      "C1b",
+      "C7"
+    ],
+    "defects": 6
+  },
+  "verdict": "REJECTED",
+  "verdict_reason": "Internal inconsistency between the draft and role B's output (I1/C7): draft section 5 attributes nine commitments to role B's map that the delivered pair does not contain (D4). None of the six rejection conditions R1-R6 is triggered; the six are recorded individually with their reasoning in rejection_condition[]. Six defects D1-D6 require repair; RR-C repaired nothing."
+}

@@ -1,0 +1,114 @@
+{
+  "event_id": "2026-12-25_2258_theme_a_l1a_round4_accepted_evidence_closed_vinay_redirect_resumed",
+  "timestamp_ist": "2026-12-25T22:58:00+05:30",
+  "timestamp_utc": "2026-12-25T17:28:00Z",
+  "recorded_by": "VS-L2-ORCHESTRATOR",
+  "agent_id": "2a3aa31c-bfa3-4bac-8c7e-f7277890d696",
+  "lane": "THEME_A",
+  "project": "zee_theme_a",
+  "event_type": "l1_correction_accepted_evidence_question_closed",
+  "severity": "P3",
+  "closes": "2026-12-25_2245_theme_a_l1a_round3_two_false_completion_claims_four_residuals",
+  "summary": "L1-A's round-4 correction is accepted. All five round-3 requirements verified on disk. Ten of twelve cited hashes match disk exactly. Two cross-file citations in one return are stale because sibling files were rewritten 58 seconds after it. L2 closed the evidence question and redirected L1-A to the Vinay work, which had been stalled for four rounds.",
+  "round4_requirements_verified": [
+    {
+      "requirement": "gate 9 FAIL stated in the Theme A return",
+      "verified": true,
+      "evidence": "FOLLOWUP 1 mention of 'gate 9', EQUIVOCENESS_NOTE 2 mentions"
+    },
+    {
+      "requirement": "remove every stale-evidence, requires-fresh-evidence and NOT_TESTED claim about gate 13's equivalence half",
+      "verified": true,
+      "evidence": "zero matches across all three returns"
+    },
+    {
+      "requirement": "correct the 'L2's re-run' attribution at FOLLOWUP 153 and GAPS 78",
+      "verified": true,
+      "evidence": "zero matches for \"L2's re-run\" or \"by L2's\" across all three returns"
+    },
+    {
+      "requirement": "correct or explicitly supersede L1_THEME_A_GATE13_EQUIVOCENESS_NOTE_2026-12-25.md",
+      "verified": true,
+      "evidence": "rewritten from 7,593 B to 3,991 B at 22:47:03, now carries a SUPERSEDED header and states the correct tally 24 PASS / 2 FAIL / 1 NOT_TESTED with gates 9, 13, 21 named"
+    },
+    {
+      "requirement": "do not cite any hash that was not just computed",
+      "verified": "substantially",
+      "evidence": "10 of 12 distinct cited hashes match disk exactly; 2 are stale cross-file citations, detailed below"
+    }
+  ],
+  "hash_cross_check": {
+    "distinct_hashes_cited": 12,
+    "verified_exact_against_disk": [
+      "decide.py 22,161 B / 8be10b8710afc9814529c3b6ea8ec8277daf556fa9791c5d8147e86f43f7cf64",
+      "released TA-V1.3 decide.py 16,361 B / 61d41abc006bdce90f6b7c5d42a0c3f283d1a422b71549bf68318b810ef8187e",
+      "engine_equivalence.json 7,182 B / a2a5e38e47d74ecc893499487856034f91f6871a394f4002cee7523ab9813a4b",
+      "latency_before_after.json 4,344 B / 7488711f1d64924e8dd804b0d0dbea487b0b3f87e1af1ce054d125817eac5cc1",
+      "gate_checks.json 28,583 B / 9e88339a6128058051a3b5e195d8ce10e9a44975cb185dc6859db753d8b9edaa",
+      "gate_checks.py 54,223 B / 93ca701310d1f03de861c4a2e342a4ef9fab00ee0e04cdfa4c1846b65086df19",
+      "NILESH_DELTA 763 B / 23157d7ae5ca84335511ce00aaccd490398358720801cfdab3e3b24697625daa",
+      "wrong_field_correction_pairs.json 15,795 B / 7f41e0c9073f79a0ad8031df6f606433827937cf2bdc0a19c824afe80451edb7",
+      "VINAY_CONTEXTGEM_LEXNLP_BRIEF.md 1,906 B / 994300719d85a13605c54cf7992fb79aba7b5e729731e4895f5c38f297a38b05",
+      "L1_THEME_A_GATE21_LOG_FIX_2026-12-25.md 5,311 B / ed8898b41ae48e5e566fceb3cf114ec1074d235dc80f8c5592ff8aa4eef86f28"
+    ],
+    "stale_cross_file_citations": [
+      {
+        "file": "05_returns/zee/L1_THEME_A_GAPS_1_2_3_2026-12-25.md:90",
+        "claims": "L1_THEME_A_FOLLOWUP_2026-12-25.md is 7,102 B / af4675da2bf2d12a311b69a6704f3d3f80b63d9e8aae1afa985a2a10bca1bb58",
+        "actual": "15,231 B / 9ddc89b49c8803f804e083d586cea7ea6bbf3719a19e380028057265ade4ac32"
+      },
+      {
+        "file": "05_returns/zee/L1_THEME_A_GAPS_1_2_3_2026-12-25.md:92",
+        "claims": "L1_THEME_A_GATE13_EQUIVOCENESS_NOTE_2026-12-25.md is 7,593 B / 630009c2fd357fdbe8a90201ffc13aadf774edf749a9a463d598d53b21a6f978",
+        "actual": "3,991 B / 09ccf63d68f7f239bbe1d91f38a1fe506eab9c18eeddc0ed42c4db10f70c0ede"
+      }
+    ],
+    "root_cause": "write order — GAPS written 22:46:48, EQUIVOCENESS rewritten 22:47:03, FOLLOWUP rewritten 22:47:46. GAPS's cross-references went stale within 58 seconds of its own write.",
+    "l2_assessment": "Not a blocker. It misrepresents no measured evidence and asserts no gate status. Recorded for accuracy and left for L1-A to fix at convenience."
+  },
+  "also_verified_clean": {
+    "no_gate_13_pass_claim_anywhere": true,
+    "no_self_talk_in_any_return": true,
+    "no_role_purity_breach": true,
+    "wrong_tally_26_pass_0_fail_removed": true,
+    "correct_tally_present": "24 PASS / 2 FAIL / 1 NOT_TESTED at EQUIVOCENESS_NOTE lines 11 and 35"
+  },
+  "gate_state_verified_unchanged": {
+    "gate_checks_json": "28,583 B, 9e88339a6128058051a3b5e195d8ce10e9a44975cb185dc6859db753d8b9edaa, generated 2026-12-25T16:59:08Z",
+    "tally": "24 PASS / 2 FAIL / 1 NOT_TESTED",
+    "non_pass_gates": [[9, "FAIL"], [13, "FAIL"], [21, "NOT_TESTED"]],
+    "all_pass": false,
+    "g13": "real_identical 4/14, synthetic_identical 4/7, live_ruff_clean true, median_regression_pct 13.25, pass false",
+    "decide_py": "22,161 B, 8be10b87…, mtime 22:04:18, still uncommitted",
+    "equivalence_artifact": "7,182 B, a2a5e38e…, generated 22:29:02, pass false, real 4/14, synthetic 4/7",
+    "latency_artifact": "4,344 B, 7488711f…, pass false, median_regression_pct 13.25",
+    "ruff_independent_rerun": "All checks passed!, exit 0"
+  },
+  "l2_action_taken": {
+    "correction_accepted": true,
+    "evidence_question_closed": true,
+    "message_sent": true,
+    "purpose": "accept the correction, record the residual, and resume the Vinay redirect which had been stalled for four rounds behind the evidence dispute",
+    "no_code_written": true,
+    "no_worker_dispatched": true,
+    "no_project_model_or_token_routed": true,
+    "no_external_contact": true,
+    "vinay_redirect_items_reopened": [
+      "PDF-viewer failure root cause — reproduce and confirm, do not guess",
+      "14-field versus 47-column mapping table against Vinay's master data rights.xlsx",
+      "output-layer change and dependencies — do not build yet, type_of_rights vocabulary is owed by Vinay at [20:14]",
+      "the 3 zero-provenance rows — fix or explain"
+    ]
+  },
+  "commercial_framing_put_to_l1": "Only 3 of Vinay's 47 columns are currently populable: exclusivity, term_of_agreement (start/end dates), and territory. That gap is what Vinay was measuring when he said 60-70% and 'good start'. The commercial problem is the mapping gap, not the return documentation.",
+  "cut_over_impact": {
+    "ta_v1_4_cutover_blockers": ["gate 9 FAIL", "gate 13 FAIL", "gate 21 NOT_TESTED"],
+    "blocker_count": 3,
+    "cutover_remains_owner_gated": true,
+    "nothing_deployed": true,
+    "owner_decision_pending": "revert decide.py and keep ta-engine-1.1.0 frozen, or accept a new engine version. Re-baselining would turn gate 13 green by redefining 'unchanged' — an engine version change, not a lint cleanup.",
+    "human_gold": "0/168, NOT MEASURED, no accuracy percentage claimed"
+  },
+  "evidence_grade": "VERIFIED",
+  "verification_method": "L2 recomputed every file size, mtime and SHA-256 on disk, extracted all 12 distinct 64-hex hashes cited across the three returns and cross-checked each against disk, grepped for every residual phrase, and independently re-ran ruff. No agent summary was accepted."
+}

@@ -1,0 +1,126 @@
+{
+  "return_type": "L1_COMPLETION",
+  "packet_id": "L2-MEDIACELL-2026-12-22-MARKET-RESEARCH",
+  "lane": "mediaCell",
+  "completed_ist": "2026-12-22T03:15:00+05:30",
+  "completed_by": "MEDIACELL-L1 (control plane)",
+  "stakeholder_ask": {
+    "exact_words": "Please share the market research report for data companies you prepared",
+    "speaker": "Vinay Gahlot",
+    "when": "15/12/26, 9:50 pm IST",
+    "source": "/Users/srujansai/Desktop/VS R&D CP/02_memory/sources/whatsapp/2026-12-15/WhatsApp Chat with Vinay Gahlot.txt line 1510",
+    "status_before": "never answered, never delivered",
+    "status_after": "real source-cited draft V1.1 on disk, NOT SENT — owner decides whether/how to share"
+  },
+  "verdict": "ACCEPTED — V1.1 draft complete and independently verified; D1-D6 material/moderate defects fixed; residual cosmetic items recorded for owner review",
+  "acceptance_criteria": {
+    "report_v1_complete_8plus_sections_cited": "PASS — 10 sections (S0-S9); 39-row register; 0 orphan citations; 0 uncited register rows (L0-r2 recount + L1 spot verification)",
+    "verified_vs_inferred_vs_gaps_explicit": "PASS — three-way labels in body: 47 VERIFIED PUBLIC FACT / 48 INFERENCE / 11 GAP / 6 COMPANY CLAIM; S7 lists gaps needing Vinay's input (V1-V8)",
+    "vault_stack_fit_grounded_in_actual_capability": "PASS — S6 market-side grounding + L1 addendum A1-A9 internal grounding (WhatsApp lines 1491-1510 verified verbatim; CURRENT_LIVE_STATE.md capability records; Vault Vision pause status); all capability claims traced or labelled GAP",
+    "no_outreach_no_external_sends": "PASS — NOT-SENT banner; zero external actions by any agent; verified by L0-r2 check and L1 review",
+    "machine_summary_plus_return_with_per_section_citations": "PASS — summary V1_1 JSON + this return with per-section citation list and command evidence"
+  },
+  "deliverables": [
+    {
+      "path": "/Users/srujansai/Desktop/mediaCell/work/market_research_data_companies_2026-12-22/MARKET_RESEARCH_DATA_COMPANIES_DRAFT_V1_1.md",
+      "bytes": 109059,
+      "sha256": "ee659377a73fc30048337f764b26c81669fa3cb134d9405c3812591154ba268f",
+      "role": "corrected report draft (owner-review copy)"
+    },
+    {
+      "path": "/Users/srujansai/Desktop/mediaCell/work/market_research_data_companies_2026-12-22/MARKET_RESEARCH_DATA_COMPANIES_DRAFT_V1.md",
+      "bytes": 105570,
+      "sha256": "b6253af99066a482abe6407d321b74f94fdd25dddd88e6953e21081ccf1a0403",
+      "role": "original draft, preserved unmodified"
+    },
+    {
+      "path": "/Users/srujansai/Desktop/mediaCell/work/market_research_data_companies_2026-12-22/market_research_data_companies_summary_V1_1.json",
+      "bytes": 38401,
+      "sha256": "aa407dd15f42046b225730b6f5d98353e5a0df9471da94e860fc5e224274c675"
+    },
+    {
+      "path": "/Users/srujansai/Desktop/mediaCell/work/market_research_data_companies_2026-12-22/L0_VERIFICATION_RETURN_2026-12-22.json",
+      "sha256": "b0a89ead00ddf748b28b16bd4142d8c64ce9f803ebc9bf36da79dddd853e76c7",
+      "role": "independent verification of V1 (11 defects found)"
+    },
+    {
+      "path": "/Users/srujansai/Desktop/mediaCell/work/market_research_data_companies_2026-12-22/L0_V1_1_COMPLETION_RETURN_2026-12-22.json",
+      "sha256": "dbb74742c11e4e5bad5179653e94e2ae67b46647fe8b2794888aeff70ae71e7a"
+    },
+    {
+      "path": "/Users/srujansai/Desktop/mediaCell/work/market_research_data_companies_2026-12-22/L1_ADDENDUM_INTERNAL_CAPABILITY_GROUNDING_2026-12-22.md",
+      "sha256": "0fbaee4cfabf1e171aaaa10c8f4b97afa946c3d3374a855de714d37077ee17ca",
+      "role": "internal capability grounding for S6 (A1-A9, all labelled)"
+    },
+    {
+      "path": "/Users/srujansai/Desktop/mediaCell/work/market_research_data_companies_2026-12-22/RESEARCH_NOTES_RAW.md",
+      "bytes": 35203,
+      "sha256": "caf98b497dcb0fee8b1cdc4405e4ebdacbad9de329bca89497ca02d8765d6416",
+      "role": "prior-session raw research notes, preserved"
+    }
+  ],
+  "report_structure_V1_1": {
+    "S0": "Title block, scope and status (NOT-SENT banner)",
+    "S1": "Executive summary",
+    "S2": "Market framing — what data companies means here",
+    "S3": "Category landscapes (A annotation vendors, B marketplaces/crowdsourcing, C synthetic data, D RLHF/preference, E domain-specific medical + Indic/multilingual)",
+    "S4": "Pricing models observed",
+    "S5": "Strengths & gaps synthesis",
+    "S6": "Indic / multilingual, document, and medical positioning (Vault-Stack fit; 4 positioning options with counter-arguments)",
+    "S7": "Gaps needing Vinay's input (V1-V8)",
+    "S8": "Source register (39 rows, S01-S39, publisher+URL+type+access date)",
+    "S9": "Method & limitations"
+  },
+  "per_section_citations": {
+    "note": "full per-section source-ID and URL mapping is machine-readable in market_research_data_companies_summary_V1_1.json and the V1 completion return; headline mapping:",
+    "S1_Executive_summary": "25 distinct sources incl. S01-S04 Snorkel, S08 Surge, S09-S10/S31 EXL-iMerit, S11 Labelbox, S12/S35 Mercor, S13/S14 Turing, S17 Tonic, S18-S23 synthetic-data consolidation, S27 Troveo/Shaip",
+    "S2_Market_framing": "S05-S07 AI4Bharat, S26 Defined.ai, S30 Appen",
+    "S3_Categories": "S01-S39 across 5 categories, 24 distinct companies",
+    "S4_Pricing": "S11 (Labelbox 404), S17 (Tonic public pricing), S24/S25 (marketplace commissions), S28 (Toloka), S33 (AWS Data Exchange)",
+    "S5_Strengths_gaps": "S08, S09, S11, S12, S14, S17, S26, S27",
+    "S6_Fit": "S05-S07 (AI4Bharat), S08, S09, S11, S12, S14, S17, S24, S25, S26, S27, S33 + L1 addendum internal sources (WhatsApp lines 1491-1510; CURRENT_LIVE_STATE.md)",
+    "S7_Gaps": "internal — needs Vinay's input (V1-V8)",
+    "S8_Register": "S01-S39 self",
+    "S9_Method": "S32/S34 weakest-evidence disclosures, S30 ASX caveat"
+  },
+  "defect_ledger": {
+    "found_by_verification": ["D1 title-block source count 34 vs register 38", "D2 company count 20 vs 24 distinct (30 slots, 6 dual-categoried)", "D3 Mercor $142/hr stale -> live $137/hr; 5M+ experts unverifiable", "D4 S38 locator wrong (pointed at mediaCell STATUS.md)", "D5 S18 never cited in body", "D6 re-check statements undated", "D7-D11 minor JSON/label-count/cosmetic findings"],
+    "fixed_in_V1_1": ["D1 (39 rows with new S39)", "D2 (24 distinct everywhere)", "D3 ($137/hr + S39 live capture + COMPANY CLAIM labels)", "D4 (S38 repointed to CP sources; MP3 sha ddac5b02 vs transcript txt distinction corrected)", "D5 (S18 cited in S1)", "D6 (dated 22 Dec 2026)"],
+    "residual_cosmetic_for_owner": ["title block still reads Version V1 - DRAFT / Document ID -V1 while content is V1.1 (change log at top makes version explicit)", "closing line still names V1", "S12 type note says mercor.com fetch timed out, superseded by S39", "S18 Supports column broader than its single citation", "old summary.json and V1 completion JSON retain their original (superseded) counts — preserved as history, not edited"]
+  },
+  "route_ledger": [
+    {"route": "nvidia-nim/minimax-m3.1-flash", "outcome": "transport timeout ~02:32 IST", "agent": "6b65d7d1-815e-44fd-9852-ffff40801add"},
+    {"route": "nvidia-nim/kimi-k3.1-pro (reroute 1)", "outcome": "transport timeout", "agent": "6b65d7d1-815e-44fd-9852-ffff40801add"},
+    {"route": "nvidia-nim/nemotron-3-ultra (reroute 2)", "outcome": "503 service overloaded", "agent": "6b65d7d1-815e-44fd-9852-ffff40801add"},
+    {"route": "minimax-code/M4-thinking (reroute 3)", "outcome": "COMPLETED verification pass + V1.1", "agent": "310b6734-6331-4df4-b5d7-50fe8077dc0b"}
+  ],
+  "key_claims_independently_confirmed": [
+    "Snorkel AI $350M Series E at $3.5B valuation; ~$375M annualized revenue run-rate, ~18x in 12 months (announced ~22 Sep 2026) — confirmed by L1 websearch AND L0-r2 web check (multiple independent sources)",
+    "EXL acquired iMerit up to $310M ($170M upfront + $140M earnouts), announced 24 Jun 2026 — confirmed by L1 websearch AND L0-r2 (secondary sources split 31 Jul vs 3 Aug on close date; draft cites EXL newsroom primary)",
+    "Mercor live homepage shows $137/hr average contracted rate (was $142 in Nov captures) — caught by L0-r2, fixed in V1.1"
+  ],
+  "command_evidence": [
+    "shasum -a 256 on all deliverables (hashes above, reproduced by L1 on disk)",
+    "grep structure check: sections S0-S9 = 10 (requirement >= 8) — PASS",
+    "label counts in V1: 40/48/11 bracketed; V1.1: 47/48/11 VPF/INFERENCE/GAP + 6 COMPANY CLAIM (L0-r2 recount; line-wrap aware)",
+    "register: 39 rows S01-S39; 459 markers, 39 distinct; 0 orphans; 0 uncited rows (V1.1 sanity check)",
+    "cd /Users/srujansai/Desktop/mediaCell && python3 work/verify_raw_mediacell.py -> 71/74 PASS (3 pre-existing memory findings, see below); manifest check: shasum -a 256 -c MANIFEST.sha256 -> all 6 canonical outputs OK",
+    "cd /Users/srujansai/Desktop/mediaCell && python3 work/build_raw_mediacell.py all -> append-only sync 164 snapshot files, 0 amended rows; raw.md sha 2ecfcb72…, raw_refined.md sha e64a8f5b…, evidence sha eff9ec49…"
+  ],
+  "pre_existing_findings_not_caused_by_this_work": [
+    "[C] O-0026..O-0031 owner sections contain embedded agent bodies (A-0124/A-0129/A-0134/A-0136/A-0138)",
+    "[F] O-0057/O-0061/O-0062 contain P05 content; 5 stray P05 tokens (A-0119@2932, A-0123@1794, A-0240@3506, A-0291@1217, A-0291@1746)",
+    "These are historical raw-memory classification findings; recorded for owner/L2 review, not silently mutated."
+  ],
+  "governance_compliance": {
+    "no_outreach": "zero external messages, zero sends by any agent",
+    "frozen_outputs": "all 8 canonical mediaCell outputs byte-identical (verifier + manifest)",
+    "prior_work_preserved": "V1 and all prior-session files untouched (re-hashed after every pass)",
+    "scope": "writes confined to work/market_research_data_companies_2026-12-22/, _inbox_from_L1/ packet, CP outbox twin, and this return file"
+  },
+  "next_actions_for_owner": [
+    "Review V1.1 (owner-review copy; V1 preserved if original wording preferred)",
+    "Decide section S6 options A-D positioning and answer S7 gaps V1-V8 (needs Vinay's input by design)",
+    "Decide whether/when to send to Vinay — sending is owner-only; agents will not send"
+  ]
+}

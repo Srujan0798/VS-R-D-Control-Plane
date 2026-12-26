@@ -1,0 +1,39 @@
+{
+  "event_id": "2026-12-06_returns_verification_001",
+  "recorded_at": "2026-12-06T03:18:07+05:30",
+  "recorder": "VS-PORTFOLIO-ORCHESTRATOR (L1, opencode session)",
+  "kind": "RETURNS_VERIFIED+DRAFT_REFRESH",
+  "confidence": "high",
+  "facts": [
+    {
+      "fact": "VV-2026-12-06-002 was accepted and completed. L1 reran both registered commands: the deterministic replay returned 0 and all 3 no-silent-rewrite unit tests passed. On 5,344 aligned descriptive rows, PARSeq-ext scored 85.40% WRR / 4.98% mean per-word grapheme CER; the four-reader proxy scored 64.52% / 14.37% at full coverage and underperformed the single reader. Artifact hashes reproduced exactly: report 892b2c517bf4d14fc31e64d5e459361b68b274954431ba371bcd8fc959ef7008 and rows 94e46019c8e8363bcb6f78aea6a25d0087630c90bff3540f6259e4225eadd122.",
+      "source": "python3 harness/hack7/analysis/VV-L22/exp_b_cpu.py ...; python3 -m unittest discover ...; shasum -a 256",
+      "classification": "VERIFIED"
+    },
+    {
+      "fact": "RR-2026-12-05-001 was delivered to the control plane byte-identically (source and destination sha256 25aa02d1617cb1072c1834f167d20bc183608cd146382d13e3c5b8c35d0c7099). L1 reran the five defect tests (5/5 PASS), the v17 engine freeze before and after (9/9 OK each), and both frozen scorers. Scorer hashes stayed byte-identical: benchmark 73eef97864e5a0a368defd43fc9d921847aa53dec152f042f487ea75371164e8 and development 22baf9ee2a6a57aa5902107751afdec342be808d1cf7725acf79970c50f93875. Results: 8/13 benchmark PASS with 0 wrong; 6/6 development PASS with 0 wrong; 73 correct known-key bindings preserved.",
+      "source": "python3 experiment/tests_rr_l16.py; shasum -a 256 -c private/boss/engine-freeze-v17-2026-12-05.sha256; score_twelve.py; score_v11.py; aggregate score parsing",
+      "classification": "VERIFIED"
+    },
+    {
+      "fact": "The verified RAG improvement and Vision negative result were drafted for Srujan at 05_returns/rag_rl/WHATSAPP_FOR_VINAY_2026-12-06.txt. The draft explicitly says coverage is incomplete and the Vision crop set is descriptive/non-independent. No external message was sent.",
+      "source": "the dated draft and this event",
+      "classification": "STATUS"
+    }
+  ],
+  "decisions": [
+    "Do not adopt the four-reader grapheme proxy from VV-L22(a,b); the measured proxy underperforms PARSeq-ext on this descriptive set.",
+    "Do not claim production readiness for RAG-RL: five of 13 companies still miss the binding bar.",
+    "Do not reopen VV-L22(c) exam freeze/scope autonomously; it remains an owner decision."
+  ],
+  "requests": [],
+  "inferences": [],
+  "ambiguities": [
+    "VV-L22(c) frozen exam scope remains undecided.",
+    "Medical has no new completed return in this verification window."
+  ],
+  "actions": [
+    "VV packet marked acknowledged/completed and both returns logged VERIFIED.",
+    "Vinay package draft refreshed; Srujan remains the only sender."
+  ]
+}

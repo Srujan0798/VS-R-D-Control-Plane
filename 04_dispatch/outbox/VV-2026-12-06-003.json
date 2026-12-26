@@ -1,0 +1,46 @@
+{
+  "packet_id": "VV-2026-12-06-003",
+  "source_event_id": "2026-12-06_provider_recovery_001",
+  "created_at": "2026-12-06T03:27:14+05:30",
+  "target_project": "vault_vision",
+  "target_agent_id": "08688782-7509-49d7-a98c-79e31cd10378",
+  "classification": "ASSIGNMENT",
+  "priority": "UNRANKED",
+  "summary": "Complete the read-only VV-L28 follow-up: resolve the four NVIDIA slide links and assess licence/lineage and relevance without downloading models or starting OCR work.",
+  "source_evidence": [
+    "/Users/srujansai/Desktop/South/harness/hack7/BACKLOG.md line 79: VV-L28 slide ingested; next step is read-only resolution of four URLs plus licence/lineage check and a research card.",
+    "01_portfolio/VINAY_LEDGER.md VV-L28: NVIDIA Nemotron + Open Indic Data Pipeline slide shared 4 Dec.",
+    "Slide links: nvda.ws/3WktNcJ, nvda.ws/4zRzYmJ, nvda.ws/48vKdlm, nvda.ws/4C8Binj."
+  ],
+  "instructions": [
+    "Skill block first.",
+    "Create one corresponding ACTIVE WT-* block before work, naming the exact read-only verification steps and output card path.",
+    "Resolve all four URLs and record final destinations, source titles and accessible evidence. Do not bypass login, paywall or access controls.",
+    "Check licence/lineage claims against primary sources. Separate measured facts, publisher claims, inference and unknowns; do not assume the 2.8T dataset or Nemotron weights are commercially usable.",
+    "Write one research card assessing (a) relevance of the Indic data to tokenizer additions and synthetic line generation and (b) Nemotron VLM/Parse as a possible non-Chinese base candidate. State what remains unverified.",
+    "Update STATUS.log, BACKLOG.md and a dated CP return with exact commands/sources. Do not change VV-L22(c)'s open exam-scope decision."
+  ],
+  "acceptance_criteria": [
+    "All four links have a resolved destination or an explicit access failure; no link is silently skipped.",
+    "The card contains primary-source licence/lineage evidence and clearly labelled usability unknowns.",
+    "No model/dataset weight or bulk-data download occurs.",
+    "The return distinguishes source facts from recommendations and does not claim a benchmark, training result or commercial licence clearance."
+  ],
+  "deadline": null,
+  "dependencies": [
+    "Existing VV-L28 slide and read-only web access",
+    "Codex service_tier=default and plan_mode=false"
+  ],
+  "excluded_scope": [
+    "No downloads, OCR inference, transcription, training, GPU, product-code change or Vinay contact.",
+    "No VV-L22(c) exam freeze/scope decision and no pause-marker change.",
+    "No access-control bypass, git push or deletion."
+  ],
+  "confidence": "high",
+  "approval_required": false,
+  "delivery_status": "completed",
+  "message_id": "5f1c4368-2c26-4cde-854b-bc8a6ec2e143",
+  "acknowledged": true,
+  "return_path": "05_returns/vault_vision/VV-2026-12-06-003_return.md",
+  "card_sha256": "aa1a24ccb7f30ecce0dbc7b859d358bdc95fea5b25a2b309ab960329a43b9f5a"
+}

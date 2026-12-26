@@ -1,0 +1,31 @@
+{
+  "schema": "vs.l2.mc007.gate_receipt.v1",
+  "generated_ist": "2026-12-16 12:37:04",
+  "generated_by": "VS-L2-ORCHESTRATOR scheduled run d14b9e90-f5f2-4371-b809-b2fbce72d5f4 (nvidia-nim)",
+  "command": "python3 work/mc007/packaging/mc7pack_gate.py --check-gate --l1-authorized",
+  "cwd": "/Users/srujansai/Desktop/mediaCell",
+  "script": "/Users/srujansai/Desktop/mediaCell/work/mc007/packaging/mc7pack_gate.py",
+  "script_sha256": "7cca8d71431b69fadca8effe5e6fa98e55867cb81b924cc69e4514eb5aae6429",
+  "read_only": true,
+  "returncode": 0,
+  "stderr": "",
+  "stdout_json": {
+    "schema": "mc7pack.gate_check.v1",
+    "flag_l1_authorized": true,
+    "authorization": {
+      "pass": true,
+      "detail": "authorization file byte-exact; token verified"
+    },
+    "invariants": {
+      "pass": true,
+      "detail": "packet + frozen candidate + MANIFEST (pinned digest, 6 entries) all verified"
+    },
+    "source_pin": {
+      "pass": true,
+      "detail": "live source matches pin (18 files, 4949443 bytes)"
+    },
+    "overall": "OPEN",
+    "requirement": null
+  },
+  "verdict": "OPEN"
+}

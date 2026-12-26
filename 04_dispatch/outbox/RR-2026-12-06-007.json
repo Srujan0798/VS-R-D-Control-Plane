@@ -1,0 +1,53 @@
+{
+  "packet_id": "RR-2026-12-06-007",
+  "supersedes": null,
+  "source_event_id": "2026-12-06_rr_005_verified_001",
+  "created_at": "2026-12-06T17:44:00+05:30",
+  "target_project": "rag_rl",
+  "target_agent_id": "4eb8bbd3-f7bc-4400-b0a6-accd1d5c2ea5",
+  "classification": "L1_RECOMMENDED_MEASUREMENT",
+  "priority": "MEDIUM",
+  "summary": "L1-recommended, not owner-requested — decline freely. RR-2026-12-06-005 (L1-verified) measured the cost side of the N2 Part B retrieval-pool ablation: BM25-20 is 28.5% faster than the full scan (6.506s vs 9.093s over 18 rooms) but 88.4% of arm B's own time is pool construction, and an exploratory split showed 3.443s of BM25 ranking vs 0.672s of tokenization, with ranking cost tracking room page count at correlation 0.875. The lead's own reading was that the lever is the ranking, not the pool size. This packet pre-registers and measures cheaper local ranker candidates against the same frozen coverage bars. Measurement only: whether any cheaper ranker is adopted is a direction decision for Srujan, explicitly not taken here.",
+  "source_evidence": {
+    "source_return": "05_returns/rag_rl/RR-2026-12-06-005_return.md",
+    "l1_verification_event": "2026-12-06_rr_005_verified_001",
+    "cost_split": "Arm B pool construction 88.4% of own time; exploratory split ranking 3.443s vs tokenization 0.672s; ranking cost vs room page count r=0.875 (from RR-005 return / RESULTS.retrieval-pool-cost-v18.2026-12-06.md)",
+    "reference_coverage": "BM25-20 arm: 37/39 bound balance sheets, 132/136 known-key bindings, 0 wrong, NTPC PASS->FAIL — all 18 rooms reproduced exactly in RR-005",
+    "reference_timing": "Arm A full scan 9.093s (8.774-9.447); Arm B BM25-20 6.506s (6.274-6.859); 3 repetitions, ranges non-overlapping",
+    "runner": "private/experiment/n2/retrieval_pool_cost_v18.py (sha256 32ef5465..., per RR-005 return) imports the registered runner and frozen scorer unchanged"
+  },
+  "instructions": [
+    "Skill block first, then read this packet and 05_returns/rag_rl/RR-2026-12-06-005_return.md with its RESULTS file.",
+    "Task 1 — Pre-register before any timing run: write experiment/PREREG.cheaper-ranker-v18.2026-12-06.md naming the candidate ranker(s), the exact clock boundaries (reuse the RR-005 boundaries so times are comparable), the 3-repetition protocol, and the bars in Task 3. Candidates must be local, deterministic, CPU-only and already available on this machine with no download or model pull (the Ollama arms stay excluded: ollama list is empty under the no-pull rule). If no defensible cheaper candidate exists locally, say so in the pre-registration's stead and return that as the finding — do not manufacture one.",
+    "Task 2 — Measure on the same 18 keyed rooms, same frozen room JSON, keys and scorer as RR-005: the candidate pool's wall clock (with the ranking/tokenization/downstream split), and its coverage through the frozen scorer (bound balance sheets, known-key bindings, wrong count, per-room PASS/FAIL against the v18 reference).",
+    "Task 3 — Judge against pre-registered bars: (a) total time below the BM25-20 arm's 6.506s aggregate; (b) coverage at least the BM25-20 arm's (37/39 bound, 132/136 known-key); (c) 0 wrong in every room. Report each bar as MET or NOT MET per candidate. A candidate that is faster but loses NTPC exactly as BM25-20 does is reported as such, not rounded up.",
+    "Task 4 — Write the return to experiment/RETURN.rr-2026-12-06-007.md and copy byte-identically to /Users/srujansai/Desktop/VS R&D CP/05_returns/rag_rl/RR-2026-12-06-007_return.md, with sha256 for every artefact touched or created, freeze checks before and after, and the exact reproducing commands with interpreters. Append the outcome row to harness/EXPERIMENTS.md append-only and log STATUS.log lines."
+  ],
+  "acceptance_criteria": [
+    "Pre-registration file written before any candidate timing run, with candidates, clock boundaries, repetition protocol and bars stated in advance.",
+    "Per-candidate aggregate wall clock with ranking/tokenization/downstream split, over the same 18 rooms, comparable to RR-005's 9.093s / 6.506s references (3 repetitions).",
+    "Per-candidate coverage through the frozen scorer: bound balance sheets /39, known-key /136, wrong count, and the per-room PASS/FAIL delta against v18, NTPC named explicitly.",
+    "Each registered bar (faster than 6.506s; coverage >= BM25-20; 0 wrong) reported MET or NOT MET without softening; a no-viable-candidate outcome is reported plainly if that is the result.",
+    "Engine v18 freeze 9/9 OK and keys freeze 12/12 OK before and after; no frozen engine file, scorer, key, room output or registered corpus edited; EXPERIMENTS.md edit append-only (insertions, zero deletions).",
+    "No download, model pull, training, GPU/MPS, git push, deletion or Vinay contact; nothing in reports/ touched or sent. The return states explicitly that adoption is Srujan's decision and recommends nothing as adopted."
+  ],
+  "deadline": null,
+  "dependencies": [
+    "Frozen engine v18, the 18 keyed rooms, registered pools and RR-005 cost runner/results exactly as L1-verified",
+    "RR-005 clock boundaries and 3-repetition protocol for comparability",
+    "Interpreters: cost runner needs /usr/local/bin/python3 (PyMuPDF via build_corpus), per RR-005"
+  ],
+  "excluded_scope": [
+    "No adoption or recommendation-as-decision: measurement and bars only; the direction decision is Srujan's.",
+    "No Ollama pull or any model download; Ollama arms remain unrun.",
+    "No engine, scorer, key, vocabulary, corpus or room-output change; no new freeze version.",
+    "No re-litigation of SBILIFE, COALINDIA or ULTRACEMCO. No certifier work (RR-006 closed the v2 lane recording)."
+  ],
+  "confidence": "high",
+  "approval_required": false,
+  "delivery_status": "completed",
+  "acknowledged": true,
+  "l1_verification_event": "02_memory/events/2026-12-06_rr_007_verified_001.json",
+  "return_path": "05_returns/rag_rl/RR-2026-12-06-007_return.md",
+  "return_sha256": "891d0c203e17a778c7365e7dc9e261b07696d51977e5061de9e6f0c1337a71d3"
+}

@@ -1,0 +1,73 @@
+{
+  "packet_id": "VV-2026-12-06-007",
+  "supersedes": null,
+  "source_event_id": "2026-12-06_vv_006_verified_001",
+  "created_at": "2026-12-06T17:15:00+05:30",
+  "target_project": "vault_vision",
+  "target_agent_id": "c77e8832-6d20-48fb-856c-63cdd58648b4",
+  "classification": "L1_RECOMMENDED_MEASUREMENT_CORRECTION",
+  "priority": "MEDIUM",
+  "summary": "VV-2026-12-06-006 was honest and correctly caveated, but its numerator source is truncated while its denominator is complete, so the packet's actual question is bounded rather than answered. L1 recomputed the ceilings: retained substitution mass is only 24.52 / 7.33 / 20.59 / 23.92 percent of the full substitution denominators, and the retained source holds 218 distinct substitution classes against 15,268 unique confusion types. Regenerate the full confusion class table from the stored predictions, then recompute coverage against complete class data and against the matra_or_conjunct_edits denominator the confusion report already carries.",
+  "source_evidence": {
+    "source_return": "05_returns/vault_vision/VV-2026-12-06-006_return.md",
+    "l1_verification_event": "02_memory/events/2026-12-06_vv_006_verified_001.json",
+    "truncation": "harness/hack7/analysis/VV-L21/top_confusions.csv is capped at 500 rows (224 deletion, 168 substitution, 108 insertion) and confusion_matrix_report.json top_confusions carries 50 rows per engine. Retained distinct substitution classes after deduplicating the union: 218.",
+    "total_confusion_types": "confusion_matrix_report.json unique_confusion_types: PARSeq_bn 6,533; Tesseract_ben 5,930; PARSeq_ext 790; Bodhan 2,015. Sum 15,268.",
+    "ceilings_computed_by_l1": {
+      "PARSeq_bn": "reported 6.15 percent (663 of 10,776); retained substitution mass 2,642; ceiling 24.52 percent",
+      "Tesseract_ben": "reported 0.00 percent (0 of 8,185); retained substitution mass 600; ceiling 7.33 percent",
+      "PARSeq_ext": "reported 15.65 percent (149 of 952); retained substitution mass 196; ceiling 20.59 percent",
+      "Bodhan": "reported 21.28 percent (700 of 3,290); retained substitution mass 787; ceiling 23.92 percent"
+    },
+    "bias_direction": "The 68 candidates are matra and conjunct substitutions. The retained top-N is dominated by high-count classes: Tesseract_ben deletion of the Bengali letter ra carries 811 edits and PARSeq_bn insertion of a space carries 1,158. Low-count matra and conjunct confusions are exactly what a top-500 cap drops, so the truncation biases against the candidates' own target class.",
+    "unused_better_denominator": "confusion_matrix_report.json already carries matra_or_conjunct_edits per engine: PARSeq_bn 10,981; Tesseract_ben 12,530; PARSeq_ext 871; Bodhan 2,986. The VV-006 analysis did not use it.",
+    "thresholds_are_unfalsifiable": "The 50, 80, 90 and 95 percent class counts were reported as not reached for every engine, but no engine's retained mass reaches 50 percent at all. That result is an artifact of truncation, not a finding about the candidates."
+  },
+  "instructions": [
+    "Skill block first, then read this packet, 05_returns/vault_vision/VV-2026-12-06-006_return.md and 02_memory/events/2026-12-06_vv_006_verified_001.json.",
+    "Create one ACTIVE task file harness/hack7/tasks/WT-VV-L21-FULLCOV-20261206.md before running any analysis or writing any code.",
+    "Task 1 — Emit the complete confusion class table. harness/hack7/analysis/VV-L21/confusion_matrix.py already computes every confusion class, because the report records unique_confusion_types per engine; it only caps what it writes. Produce a complete per-engine class table (engine, kind, reference_grapheme, prediction_grapheme, count) from the same stored prediction JSONs and the same Levenshtein alignment settings the report declares (Unicode extended grapheme cluster, no normalization, no spell rewrite, tie priority diagonal then deletion then insertion). Do not change the alignment, the unit or the normalization. Verify that the regenerated class table reconciles with the report's per-engine substitution, deletion and insertion totals and with its unique_confusion_types counts; if it does not reconcile, stop and report the discrepancy rather than proceeding.",
+    "Task 2 — Recompute coverage against complete class data. Using the full class table as the numerator source and the same exact raw tuple match on (engine, kind, reference_grapheme, prediction_grapheme) with no family match and no normalization, report per engine the substitution, deletion and insertion coverage of the 68 candidates. These are measurements, not lower bounds. State explicitly whether the earlier figures fall inside or outside the L1-computed ceilings.",
+    "Task 3 — Report coverage against matra_or_conjunct_edits as a second denominator, since the 68 candidates are matra and conjunct substitutions and that is the closest available proxy for the class they target. State plainly that matra_or_conjunct_edits exceeds the substitution total for PARSeq_bn and Tesseract_ben, so it includes non-substitution edits and is not a like-for-like denominator.",
+    "Task 4 — Recompute the cumulative coverage curve and the 50, 80, 90 and 95 percent class counts against the full class table. If a threshold is genuinely not reached, say so and give the class count that is reached; if the earlier not-reached result was purely a truncation artifact, say that plainly.",
+    "Task 5 — Ranked gap list against the full class table, so candidate additions can be sized on complete data rather than on the top-500.",
+    "Task 6 — Retain every disclosure. R-LEAK stays 78.9 percent (4,218 of 5,344): non-independent error evidence, not validation, does not freeze VV-L22(c). M2 Picker stays summary-only (n=5,344, exact 4,067, WRR 0.761) and excluded from row-wise counts. Candidate config stays preparation-only: no candidate generation, no hard-negative synthesis, no render.",
+    "Task 7 — Sync and return. Update harness/hack7/BACKLOG.md, append exact reproducing commands and PASS/FAIL lines to harness/STATUS.log, close the WT block, and write /Users/srujansai/Desktop/VS R&D CP/05_returns/vault_vision/VV-2026-12-06-007_return.md with sha256 for every artefact created or touched and the input hashes."
+  ],
+  "acceptance_criteria": [
+    "An ACTIVE WT-VV-L21-FULLCOV-20261206.md exists, created before code or analysis, and closed on completion.",
+    "A complete per-engine confusion class table exists and reconciles exactly with the report's per-engine substitution, deletion and insertion totals and its unique_confusion_types counts. Any failure to reconcile is reported rather than worked around.",
+    "Coverage of the 68 candidates is reported per engine for substitution, deletion and insertion against complete class data, with the matching rule stated, and the return states whether each figure is a measurement or still a bound.",
+    "Coverage against matra_or_conjunct_edits is reported as a second denominator, with the caveat that it includes non-substitution edits for PARSeq_bn and Tesseract_ben.",
+    "The 50, 80, 90 and 95 percent class counts are recomputed against the full table, and the return states plainly whether the earlier not-reached result was a truncation artifact.",
+    "A ranked gap list built on complete class data is produced.",
+    "R-LEAK 78.9 percent disclosed; no independent-validation claim; VV-L22(c) not frozen; M2 Picker excluded from row-wise counts; no silent normalization or spell rewrite.",
+    "Unit tests for the new analysis pass under unittest discovery and the exact commands are recorded in harness/STATUS.log.",
+    "Write scope strictly limited to harness/hack7/**, harness/STATUS.log and the CP return. Zero edits to product/, docs/canon/, data/, level2/out/ or level2/reports/. No CV.PILOT sign-off, no OCR_PAUSED change, no GPU/MPS, no training, no weights loaded, no download, no Sarvam call, no Vinay contact."
+  ],
+  "deadline": null,
+  "dependencies": [
+    "harness/hack7/analysis/VV-L21/confusion_matrix.py and confusion_matrix_report.json as VV-2026-12-06-004 left them",
+    "The stored 5,344-row prediction JSONs in docs/campaign/gold/ (read-only): hw1_official_5344.json, parseq_ext_alone_5344.json, m1_third_engine_bodhan_5344.json",
+    "harness/hack7/pilot/hard_negatives_v1.json (68 candidates, preparation-only)",
+    "Codex service_tier=default and plan_mode=false"
+  ],
+  "excluded_scope": [
+    "No change to the alignment unit, the Levenshtein tie priority, the normalization policy or the spell-rewrite policy: the regenerated table must be comparable with the stored report.",
+    "No model weight loading, no torch, no GPU/MPS, no training, no inference, no synthetic image rendering, no HF or web download, no Sarvam API call.",
+    "No candidate generation, no hard-negative synthesis and no render: the 68-candidate config stays preparation-only.",
+    "No tokenizer vocabulary change and no edit to TOKENS_TO_ADD_CORPUS_V1.json, CORPUS_TOKENIZER_22LANG_2026-12-06.md, the VV-005 artefacts or the VV-006 artefacts. VV-006's files are a record of what was measured and must not be rewritten.",
+    "No VV-L22(c) exam freeze, no CV.PILOT approval, no OCR_PAUSED change, no edit to product/, docs/canon/, data/, level2/out/ or level2/reports/, no git push, no deletion, no Vinay contact."
+  ],
+  "confidence": "high",
+  "confidence_note": "The measurement defect and its direction are established by L1 arithmetic on the stored artefacts, so the task is unambiguous. It remains L1-recommended rather than owner-requested: no source names a full-table coverage run as the next step. Srujan may decline it, but if it is declined then VV-L21's 68-candidate adequacy stays unknown and no sizing decision can be made from VV-006.",
+  "approval_required": false,
+  "delivery_status": "completed",
+  "acknowledged": true,
+  "delivery_endpoint": "codex/gpt-6-luna",
+  "delivered_at": "2026-12-06T17:18:00+05:30",
+  "workspace_local_copy": true,
+  "l1_verification_event": "02_memory/events/2026-12-06_vv_007_verified_001.json",
+  "return_path": "05_returns/vault_vision/VV-2026-12-06-007_return.md",
+  "return_sha256": "a149fe1cb9438795aa760d8e342e4a466970fad2268a5cd758105fea5ad60aff"
+}

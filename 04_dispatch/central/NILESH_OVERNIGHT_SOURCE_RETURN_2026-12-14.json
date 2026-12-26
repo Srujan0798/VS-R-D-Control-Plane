@@ -1,0 +1,82 @@
+{
+  "source_intelligence_run": {
+    "packet_id": "CP-2026-12-14-NILESH-SOURCE-001",
+    "timestamp": "2026-12-14T23:59:59+05:30",
+    "status": "COMPLETED_SUCCESSFULLY",
+    "sources_inspected": [
+      {
+        "path": "02_memory/sources/whatsapp/2026-12-14/overnight_ingest/nilesh/WhatsApp Chat with Nilesh.txt",
+        "sha256": "6600d91246de7e55d64ee7c290f6c8f3fdc3f680aa7f4cafd75721cb1c81b78d"
+      },
+      {
+        "path": "02_memory/sources/recordings/2026-12-14/nilesh_20261214_1252_transcript.txt",
+        "sha256": "0ee7c38e4d6161aa024a24a8f6437a52a06ef517cf4c3d69207ebff8eaacb01c"
+      },
+      {
+        "path": "02_memory/sources/whatsapp/2026-12-14/overnight_ingest/nilesh_original.zip",
+        "sha256": "dab3c143efc7d5bb50193a4fa4c829ca06460b8c2dba59002e224f057688b8c9"
+      }
+    ]
+  },
+  "explicit_instructions_with_dates": [
+    {
+      "date": "2026-12-03",
+      "instruction": "Nilesh asked which models are used for coding tasks (Claude, Grok, Minimax, GLM, Kimi via OpenCode and NVIDIA API keys)."
+    },
+    {
+      "date": "2026-12-14T12:52",
+      "instruction": "Voice call instruction: Focus on ZEE contract OCR (Theme A) and Video Finder (Theme B). Build separately from existing RAG-RL repository. Backend in Python only; React + TypeScript UI deferred for later. OCR needs extraction of 14 specified attributes from 10-15 sample PDFs with exact page and bounding box source provenance (click attribute to jump to exact location on right-side PDF view). Video Finder: frame extraction, text captioning (Qwen2.5-VL / SigLIP2), Whisper ASR for dialog search, FAISS + RRF retrieval."
+    },
+    {
+      "date": "2026-12-14T13:04",
+      "instruction": "Nilesh WhatsApp: 'dont focus on ui part because we will do it later. for now just remembed that once contract is uploaded we should see the attributes and its values extracted and from where it is extracted like it should point to the exact location of pdf on right side of screen'."
+    },
+    {
+      "date": "2026-12-14T23:17",
+      "instruction": "Nilesh WhatsApp: Invited inspection of his implementation at localhost:8100 via tunnel command `ssh -N -L 8100:127.0.0.1:8100 yourname@vaultstackai`."
+    },
+    {
+      "date": "2026-12-14T23:23",
+      "instruction": "Nilesh WhatsApp: Requested hosting of Video Finder project on VaultStack infrastructure so he can run test cases."
+    },
+    {
+      "date": "2026-12-14T23:31",
+      "instruction": "Nilesh WhatsApp / discussion points: Qwen-VL outperformed SigLIP in visual captioning accuracy in his benchmarks, but both should be combined for optimal results. Proposed algorithmic scoring/formula weighting between SigLIP and Qwen outputs, RRF tuning, handling multimodal queries (voice ASR + visual), and applying a reranker model over top retrieved clips."
+    }
+  ],
+  "requirements_by_theme": {
+    "theme_a_contract_ocr": {
+      "scope": "Extraction of 14 specified attributes from ZEE movie/content license agreements and contract PDFs.",
+      "technical_constraints": "Python backend, independent project structure, PyMuPDF for digital text, Qwen2.5-VL (7B) / PaddleOCR for scanned PDFs, exact source provenance (page & bounding box reference).",
+      "status": "99/126 attribute slots (78.6%) extracted in current run; v2 validation and scanned PDF GPU tests pending."
+    },
+    "theme_b_video_finder": {
+      "scope": "Multimodal video retrieval via frame indexing, visual embeddings (SigLIP2), video captioning (Qwen2.5-VL), ASR transcription (Whisper), FAISS + RRF ranking, and emotion filtering.",
+      "technical_constraints": "Sub-second search latency, VFR-safe timestamps, model fusion (SigLIP + Qwen), cross-encoder reranking.",
+      "status": "Bounded demo complete (180 frames, 3 clips, 14 queries: Top-1 92.9%, Hit@5 100%, p95 latency 15.4 ms)."
+    },
+    "second_brain_and_infrastructure": {
+      "scope": "Independent backend deployment on VaultStack, port forwarding / tunneling (port 8100 inspection), resource management within local VRAM limits.",
+      "status": "Localhost:8100 not reachable directly without SSH tunnel activation; hosting requested by Nilesh for comparative test cases."
+    }
+  },
+  "source_and_sample_corrections": {
+    "zee_folder_audit": "Audit of `02_memory/sources/zee_contract_ocr/contract ocr/` reveals 15 files total (14 PDF agreements + 1 `List of attributes.docx`), matching the 14-attribute requirement and confirming exact sample provenance without relying solely on filenames."
+  },
+  "localhost_8100_observations": {
+    "status": "UNREACHABLE_WITHOUT_TUNNEL",
+    "notes": "Direct HTTP check to http://127.0.0.1:8100 returned connection refused (Errno 61). SSH tunnel command (`ssh -N -L 8100:127.0.0.1:8100 yourname@vaultstackai`) required to establish view per Nilesh's instructions."
+  },
+  "execution_deltas_and_comparison_points": {
+    "theme_a_deltas": "Complete v2 validation on scanned contracts; ensure 100% provenance linkage to exact page/box coordinates.",
+    "theme_b_deltas": "Host Video Finder backend on VaultStack, provide port/tunnel details to Nilesh, execute standardized query set (14 test queries) on both implementations for comparative benchmarking.",
+    "architectural_insights": "Combine SigLIP and Qwen-VL scores via calibrated weighting formula; integrate a cross-encoder reranker for top-k results; establish clear routing between ASR and visual query intents."
+  },
+  "unresolved_questions_and_confidence": {
+    "unresolved_questions": [
+      "Exact SSH credentials / username for vaultstackai host to inspect localhost:8100.",
+      "Whether Nilesh's Qwen-vs-SigLIP weighting formula has been committed or shared."
+    ],
+    "confidence": "HIGH"
+  }
+}

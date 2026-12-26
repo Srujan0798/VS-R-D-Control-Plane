@@ -1,0 +1,66 @@
+{
+  "packet_id": "ZEE-A-2026-12-15-CONSOLIDATION-001",
+  "created_at": "2026-12-15T12:15:00+05:30",
+  "created_by": "ZEE L1 supervisor (autonomous run 69da1f4a)",
+  "target_project": "zee_theme_a_contract_ocr",
+  "target_l1": "b0eedd8d-c199-4880-b653-508e785852be",
+  "supersedes": null,
+  "predecessor_packet": "ZEE-A-2026-12-15-RECOVERY-002",
+  "scope_reason": "RECOVERY-002 closed its assigned gates (direct-v3 accepted; scanned error pages zero; NOT_PRESENT audit defect fixed). GATE B - the scanned CONSOLIDATED layer being semantically unfit - was explicitly OUTSIDE that packet's remit and was correctly not fixed there. It is dispatched here as its own narrowly-scoped packet.",
+
+  "defect": {
+    "summary": "The frozen runner's consolidate_attributes() picks max(found, key=confidence) across all pages with no semantic check, so a checkbox/signature/ordinal cell scored confidence=1.0 outranks the correct substantive value.",
+    "code_reference": "run_scanned_candidate_v2.py, consolidate_attributes(), lines 255-291 (remote /home/srujan/zee-ocr-finder/candidate_attempt2/)",
+    "mechanism": "best = max(found, key=lambda a: a.get('confidence', 0.0))",
+    "pre_existing": true,
+    "not_a_recovery_regression": "Consolidated layer of the RECOVERY-002 merged outputs was verified byte-identical to the original *_candidate_v2_full.json for all three contracts.",
+    "examples": [
+      {"contract": "adwise", "attribute": "territory", "junk_winner": "Immediate", "winner_page": 17, "winner_conf": 1.0, "correct_value_available": "Worldwide subject to availability region wise", "correct_page": 1, "correct_conf": 0.9923},
+      {"contract": "etisalat", "attribute": "dubbing_rights", "junk_winner": "YES", "winner_page": 26, "winner_conf": 1.0, "correct_value_available": "Not Allowed", "correct_page": 1, "correct_conf": 0.9999},
+      {"contract": "adwise", "attribute": "yt_channels", "junk_winner": "Immediate", "winner_page": 20, "winner_conf": 1.0, "correct_value_available": "5 (five) YouTube Channels", "correct_page": 1, "correct_conf": 0.9998}
+    ],
+    "full_junk_token_inventory": {
+      "adwise": {"territory": "Immediate", "yt_channels": "Immediate", "license_fees_payment_tranches": "Immediate", "holdback": "Immediate", "specific_restrictions": "Immediate", "subtitling_rights": "Immediate", "excluded_territory": "Dub", "term_of_agreement": "2024"},
+      "etisalat": {"dubbing_rights": "YES", "exclusivity": "YES", "yt_channels": "YES", "excluded_rights": "YES", "excluded_territory": "YES"},
+      "dubuzz": {"term_of_agreement": "10", "excluded_territory": "11", "holdback": "20'"}
+    }
+  },
+
+  "required_execution": [
+    "DO NOT modify the frozen runner. Verify its sha256 is still e33bd2c7571245349dabb08625716759f030de441f4179232bddcff0e381c91f before and after your work.",
+    "DO NOT re-run any OCR/scanned page. The per-page slot data already contains the better candidates. This is a RE-SELECTION task over existing per-page FOUND records, not a re-extraction. NO GPU JOB is required or permitted.",
+    "Write a NEW separate script (e.g. recovery_002/../consolidation_fix/reselect_consolidated.py) that reads the three merged+audited candidates and re-selects the consolidated winner per attribute using evidence-based rules.",
+    "Re-selection rules must be evidence-based and explainable, e.g.: (a) deprioritize bare generic tokens YES / NA / N/A / Immediate / None / blank / pure ordinals (10, 11, 2024) when a substantive candidate exists for the same attribute; (b) prefer a candidate whose evidence_text contains a label-adjacent value cell; (c) prefer candidates whose value appears verbatim in the cited page OCR lines; (d) never invent a value, never change a status, never fabricate a page/bbox/evidence.",
+    "Every consolidated record that changes MUST keep its original page, bbox, confidence, method and evidence_text, and MUST record in lineage: the old winner (page/conf/value), the new winner (page/conf/value), the rule id that fired, and the candidate list it competed in.",
+    "Where no substantive candidate exists for an attribute, the honest outcome is to keep the page-level record as-is and mark it explicitly as an unresolved value-quality item for L1 - do NOT silently keep a junk token as if it were the answer, and do NOT downgrade a FOUND to NOT_PRESENT to make the output look clean.",
+    "Apply the same treatment to the 3 WATCH-A wrong-row findings (Adwise p1 permitted_languages cites the Subtitling Rights row; no language row exists on Adwise p1 - the real row is p2 'Authorized Language' / 'Hindi Language'). Adjudicate each on its merits: if a corrected value exists in the per-page data, re-select it with full lineage; if not, report it as an open item. Dubuzz p3 and p17 must be adjudicated but NOT asserted as defects without proof.",
+    "Apply the same treatment to the 3 WATCH-B duplicate-clause findings (specific_restrictions evidence identical to territory evidence: Adwise p1, Adwise p15, Etisalat p31).",
+    "Produce SEPARATELY NAMED output files. Do not overwrite adwise_candidate_v3_final_audited.json or any prior artifact.",
+    "Independently re-run the verifier (recovery_002/verify_scanned_candidate.py) and the semantic check (recovery_002/semantic_check_scanned.py) on your new outputs and report results.",
+    "Independently re-run pytest and report the EXACT numbers for the environment you run in. If docling is unavailable, report that plainly and report the collectable subset count. Do not restate another environment's number as verified in yours.",
+    "Write a checkpoint under _autonomy/ and return exact artifacts, commands, counts, hashes, changed vs unchanged records, and remaining open items to ZEE L1. L1 alone grants acceptance."
+  ],
+
+  "excluded_scope": "No OCR re-run, no GPU job, no new model, no whole-scan rerun, no modification of the frozen runner or any prior artifact, no deletion (no rm), no git push, no UI, no external send, no touching Nilesh processes (PIDs 1247768 / 1247765 / 2350575), no public service exposure, no touching the Theme B service on 127.0.0.1:8101, no forced 14/14 or 101/126 acceptance claim, no unsupported accuracy/anonymization claim, no whole-ZEE completion claim.",
+
+  "boundaries_to_preserve": {
+    "theme_b_hosting": "127.0.0.1:8101 on vaultstackai, PID 2678357 - MUST remain alive, CPU-only, read-only, loopback-only. Do not restart, reconfigure or probe it.",
+    "nilesh_processes": "Never signal, kill or restart Nilesh's asr-venv (1247768), embed-venv (1247765) or sceneseek (2350575) on 8100.",
+    "gpu": "Do not start any GPU job. nvidia-smi should show only Nilesh's processes.",
+    "stopped_lanes": "RAG-RL and Vault Vision remain stopped. Do not revive them.",
+    "external_comms": "No agent messages to Vinay or Nilesh. No external send of any kind."
+  },
+
+  "acceptance_criteria": [
+    "Frozen runner sha256 unchanged at e33bd2c7571245349dabb08625716759f030de441f4179232bddcff0e381c91f",
+    "All 4 original artifacts still byte-identical (a5e386e7..., d4bd51ac..., aedd6979..., e33bd2c7...)",
+    "New consolidated outputs produced under new names with per-record lineage for every changed attribute",
+    "No attribute's value is a bare generic token while a substantive candidate existed and was not explained",
+    "No invented values, statuses, pages, bboxes or evidence",
+    "Verifier and semantic check re-run and reported on the new outputs",
+    "pytest reported with exact environment-appropriate numbers",
+    "8101 hosting still alive on PID 2678357 and Nilesh processes untouched at the end"
+  ],
+
+  "route": "Use a live non-Claude route where practical; do not let one provider failure stop the checkpoint. This task needs no GPU and should complete quickly."
+}

@@ -1,0 +1,79 @@
+{
+  "event": "THEME_B_L1_DEMO_HOSTING_VERIFIED_END_TO_END_AND_L0_DISPATCHED",
+  "timestamp_ist": "2026-12-22T02:55:00+05:30",
+  "actor": "THEME-B-L1 (control-plane session mvs_14be6bf20888464f87f6ff4327defa3a)",
+  "trigger": "L2 dispatch packet L2-THEME-B-2026-12-21-CONTROL (one message, entire contract) + the 21 Dec 16:29 and 20 Dec 20:04 Vinay calls",
+  "source_ingested": {
+    "recording_21dec": "02_memory/sources/recordings/2026-12-21/Vinay Gahlot(07976828201)_20261221162900.mp3",
+    "audio_sha256_21dec": "ddac5b0274b6d2ad353de490117a9f3fba1cd23717d459b92d0299c7de3ab0b8",
+    "transcript_21dec": "02_memory/sources/recordings/2026-12-21/vinay_20261221_1629_transcript.txt",
+    "duration_s_21dec": 375.6,
+    "recording_20dec": "02_memory/sources/recordings/2026-12-20/Vinay Gahlot(00917976828201)_20261220200429.mp3",
+    "audio_sha256_20dec": "4f6e8835de29811a3a29152b04dfb148425ae08065cf8b054adf25e90a209268",
+    "transcript_20dec": "02_memory/sources/recordings/2026-12-20/vinay_20261220_2004_transcript.txt",
+    "duration_s_20dec": 591.2,
+    "review_status": "L1-B read both transcripts in full (folded chunk reads) plus the packet and the governing protocol set before dispatching or accepting anything",
+    "limitation": "single-stream ASR, no speaker diarization - speaker attribution below is inferred from context"
+  },
+  "verified_delta_theme_b": [
+    {"source": "21 Dec 16:29 call", "speaker_inferred": "Vinay", "statement": "the video extraction part is the first one priority from my side and the OCR is second", "label": "DIRECT", "requirement": "Theme B is the #1 owner priority tonight; Theme A is second"},
+    {"source": "21 Dec 16:29 call", "speaker_inferred": "Vinay", "statement": "can you host it on server and set it up for me so that I can see it ... just message me when you host it", "label": "DIRECT", "requirement": "The deliverable is a HOSTED, reachable demo. The owner sends the URL - agents never contact Vinay/Nilesh/Harshil"},
+    {"source": "21 Dec 16:29 call", "speaker_inferred": "Vinay", "statement": "try to close one thing, please", "label": "DIRECT", "requirement": "Close Theme B completely with command evidence; no partial claims"},
+    {"source": "20 Dec 20:04 call", "speaker_inferred": "Vinay", "statement": "I need to demo it tomorrow evening man ... no no I need it live on my system so that I show from my system", "label": "DIRECT", "requirement": "Public reachability from Vinay's own machine, not localhost"},
+    {"source": "20 Dec 20:04 call", "speaker_inferred": "Vinay", "statement": "the video finding part, do you feel it's good? ... Yes", "label": "DIRECT", "requirement": "Retrieval quality is already judged acceptable by the owner; do not re-litigate"},
+    {"source": "Nilesh WhatsApp 20 Dec 20:23", "speaker_inferred": "Nilesh", "statement": "Please host your video rag on vaultstack pc so with frontend also so that vinay sir can test it manually", "label": "DIRECT", "requirement": "Host on the VaultStack PC, frontend included, manual test path for Vinay"}
+  ],
+  "l1_dispatch": {
+    "l0_b": {
+      "agent_id": "f12e6199-0ad3-4e9b-a293-aac7bb1019cc",
+      "provider": "minimax-code / m:minimax:MiniMax-M3:v:",
+      "mode": "default",
+      "auto_accept": true,
+      "workspace": "wks_b6bb33db51071719",
+      "cwd": "/Users/srujansai/Desktop/ZEE",
+      "created_utc": "2026-12-21T20:28:24Z",
+      "contract_file": "04_dispatch/outbox/L1B-L0-THEME-B-DEMO-READY-CONTRACT-2026-12-22.md",
+      "contract_sha256": "9a5f15fa2b51ff495ffe14548ae84172ea92c348a2845345522ae54727e7dab0",
+      "dispatch_form": "entire contract in ONE message (agent initialPrompt); on-disk copy recorded for audit",
+      "communication": "workers -> L0 -> L1; L0 -> L1 once at integration; L1 -> L2 once at completion; no status spam"
+    },
+    "l1_corrective_messages_to_l0": [
+      {"seq": 1, "queued_ist": "2026-12-22T02:40", "content": "ngrok interstitial mechanism (abuse_interstitial cookie, 7 days; ngrok-skip-browser-warning request header bypasses it; curl's non-browser UA also bypasses it - which is why every curl probe passed and only the browser failed); the browser empty-responses are the same edge degradation seen as curl (16) HTTP2 framing errors under concurrent load; no browser had ever loaded the public URL (earlier suites used http://127.0.0.1:18102 and http://127.0.0.1:8102)"},
+      {"seq": 2, "queued_ist": "2026-12-22T02:55", "content": "demo-pack corrections: the interstitial must be step 0 of README_ACCESS.md and DEMO_SCRIPT.md (otherwise Vinay reads it as an outage and aborts the demo), and the KNOWN_LIMITS.md HTTP/2 paragraph is wrong - L1's real-Chrome run needed no Chrome flags, so 'force HTTP/1.1 in the browser' must be removed"}
+    ]
+  },
+  "l1_independent_verification": {
+    "method": "L1-B re-ran every critical check itself rather than accepting any worker's claim. Read-only probes only; no project code written.",
+    "evidence_dir": "05_returns/zee/evidence_l1_theme_b_2026-12-21/",
+    "script": "l1_verify_theme_b.sh (16 checks) + l1_verify_baseline_pin.py + l1_browser_cdp_check.js (real Chrome over CDP, Node built-in WebSocket)",
+    "public_url": "https://5e34-2401-4900-88e1-8a8a-994e-4f1e-40c5-f34c.ngrok-free.app",
+    "ngrok": "pid 93418, ngrok 3.39.16, --region in, addr http://127.0.0.1:18102; keeper pid 93389 running scripts/public_tunnel.sh __loop (auto-restart + records every issued URL)",
+    "ssh_tunnel": "ssh pid 4776 -> PC 127.0.0.1:8102, control socket /tmp/zee-tunnel-18102.sock; keeper pid 69831 reopens every 10 s",
+    "pc_service": "PID 3239419 alive (uptime 14:16:24 at 02:00 IST), python 3.12.3, hosting_app.py --host 127.0.0.1 --host 100.105.243.101 --port 8102, listeners on both addresses",
+    "sealed_build": "hosting_app.py sha256 bcb21a579efbc6153efae8b33b1f3be1b486493aff6e08291bb049a5e833cf90 (short id bcb21a57); hosting_ranker.py a2d454e4...; hosting_app_check.py 82f2b61f...; index d6b0aa45... == accepted",
+    "baseline": "35/35 pinned files re-verified, 0 mismatches. Deployed build is NOT byte-identical to the pinned pre-deploy snapshot (0bafd960) because of the 21 Dec 10:26 B-W2 re-sync deployed at 10:37; ranking equivalence proven by wave3 regression 14/14 top-50 identical",
+    "browser_proof": "Real Google Chrome 159 over CDP, DEFAULT flags (no --disable-http2, no --disable-quic): S1 ngrok interstitial ERR_NGROK_6024 -> click 'Visit Site' -> cookie abuse_interstitial set -> S2 SPA mounted, title 'Video Finder - ZEE Theme B', live badge 'backend online . vaultstackai . 180 frames / 3 transcripts . accepted index . W3 route fusion' -> S3 app 'Try:' example -> 10 results, route HYBRID mixed, rank #1 '0:56 Big Buck Bunny frame 0:56-0:57 disgust score 0.697' + caption, 10 thumbnails -> S4 thumbnail click -> <video src=.../big_buck_bunny.mp4#t=54>, player status 'paused 0:54-1:00' = the SEGMENT opens, not the whole clip",
+    "queries_through_public_url": 5,
+    "error_paths_verified": ["missing q -> 400", "unknown path -> 404", "bad frame id -> 404", "top_k out of range -> 400", "top_k non-integer -> 400", "invalid emotion -> 400"],
+    "no_result_path": "NOT REACHABLE - the ranker has no relevance floor; a nonsense query still returns 10 results and every valid emotion filter returns >= 1. Contract gate 6 recorded PARTIAL, not PASS."
+  },
+  "defects_found_by_l1": [
+    "ngrok free-tier one-time browser interstitial (ERR_NGROK_6024) - first-visit experience; documented as demo step 0",
+    "free-tier edge degrades under concurrent load: 6/20 requests failed with curl (16) HTTP2 framing errors and never reached the tunnel; single-user load is clean (36/36 + 10/10)",
+    "no true no-result state in the backend",
+    "public URL has no authentication",
+    "hostname changes on every tunnel restart (2 URLs already issued)",
+    "tailnet is NOT a fallback for Vinay - no Vinay device on the tailnet and http://100.105.243.101:8102 timed out from this Mac",
+    "mp4 files are not faststart (moov at file end) - first playback must fetch the tail"
+  ],
+  "cleanups_performed": [
+    "L1-B started a temporary second ngrok tunnel (pid 37295, --region us) to test whether a fresh edge session changes browser behaviour, then KILLED it. Only the approved tunnel (pid 93418) remains; no second public endpoint is exposed.",
+    "No project code was modified. No Theme A file was touched. No V5 rerun. No external message to Vinay/Nilesh/Harshil."
+  ],
+  "deliverables": {
+    "l1_return_file": "05_returns/zee/L1_THEME_B_CONTROL_COMPLETION_2026-12-21.json (45436 bytes, sha256 40725da42ab5a3c7e483a3926fd51b071b43d4cf8b44805542d7af6f5af60fa7) + byte-identical mirror in the ZEE tree",
+    "demo_pack": "/Users/srujansai/Desktop/ZEE/outputs/l2_1423/theme_b_hosting/demo_pack_2026-12-21/ (README_ACCESS, TEST_QUERIES, DEMO_SCRIPT, KNOWN_LIMITS, BUG_REPORT, RESTART_RUNBOOK, CURRENT_URL.txt, url_history.log, EVIDENCE/)",
+    "gates": "9/10 contract gates PASS, gate 6 PARTIAL; 6/6 L2 packet acceptance criteria PASS"
+  },
+  "l1_next": "receive L0-B completion report (queued corrections still to be applied), confirm the interstitial step landed in README_ACCESS.md and DEMO_SCRIPT.md, then send ONE milestone report to L2 with the URL, the one line Vinay must be told about the interstitial, and the disclosed gaps"
+}

@@ -1,0 +1,33 @@
+{
+  "event": "transcript_pack_canonical_resolution",
+  "recorded_ist": "2026-12-24 17:45 IST",
+  "recorded_by": "L2 2a3aa31c-bfa3-4bac-8c7e-f7277890d696",
+  "owner_request": "read all four protocol/raw transcript md files, follow the call-transcript protocols, merge duplicates into final hybrid md files, one original source",
+  "files_inspected": {
+    "SOURCE_RAW_CALL_TRANSCRIPTS_26_RECORDS.md": "4,090 lines / 367,839 B — verbatim canonical, 26 records",
+    "SOURCE_RAW_REFINED_CALL_TRANSCRIPTS_26_RECORDS.md": "960 lines / 139,137 B — derived reading layer, 26 record headings",
+    "RAW_CALL_TRANSCRIPTS.md": "58 lines / 3,077 B — 23 Dec status/index, all bodies PENDING, now stale",
+    "RAW_REFINED_CALL_TRANSCRIPTS.md": "56 lines / 4,299 B — 23 Dec status/index, all 26+ NOT VERIFIED, now stale"
+  },
+  "verification": {
+    "method": "extract bodies between BEGIN/END_VERBATIM markers, sha256 each, compare to header hash; handle documented single-newline exception for records 10, 14, 19, 20",
+    "result": "26 of 26 match",
+    "record_17_note": "header carries two hashes: .txt source 9a7015bd... matches body; DOCX original ad47b147... not inlined. A first pass flagged 17 because it read the DOCX hash; body is correct.",
+    "byte_identity": "raw file identical to 00_SOURCE_VAULT/02_RAW_CALL_TRANSCRIPTS.md (no diff); refined differs by one line only"
+  },
+  "defect_found_and_resolved": {
+    "type": "stale source pointer, 44 bytes",
+    "governance_pack": "meetings_vinay/dec9_meeting_transcript.md (MISSING)",
+    "vault_copy": "02_memory/sources/transcripts/provided/2026-12-09/sync_setup_evals_bank_transcript.md (exists, 58,627 B)",
+    "resolution": "vault pointer correct; no 26-record file edited; recorded in 09_TRANSCRIPT_SOURCE_CANONICAL_2026-12-24.md"
+  },
+  "deliverable": "00_governance/CURRENT_PROTOCOLS_2026-12-23/09_TRANSCRIPT_SOURCE_CANONICAL_2026-12-24.md",
+  "hard_limits_upheld": [
+    "no source file edited, moved or deleted",
+    "no PHI created",
+    "no external contact",
+    "no git push",
+    "no rm"
+  ],
+  "next": "None for the transcript corpus. The two 23 Dec status indexes should be cited as superseded, not read as status."
+}

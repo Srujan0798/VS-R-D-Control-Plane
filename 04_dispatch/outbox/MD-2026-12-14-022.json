@@ -1,0 +1,43 @@
+{
+  "packet_id": "MD-2026-12-14-022",
+  "created_at": "2026-12-14T17:35:00+05:30",
+  "target_project": "medical_dataset",
+  "target_agent_id": "b008f194-56a6-43fb-8c35-0250f9b65434",
+  "supervises": "MD-2026-12-07-021 candidate with measured nonzero residual",
+  "source_event_id": "2026-12-14_owner_final_output_consolidation_medical_zee_001",
+  "classification": "LOCAL_TARGETED_RESIDUAL_REMEDIATION_AND_FINAL_RECHECK",
+  "priority": "CRITICAL",
+  "summary": "The MD-021 second pass measured one audible NAME_P residual inside a blanked dp_S2 region. That candidate is not releasable. Srujan explicitly ordered Medical completed with actual new audio files. Correct only the implicated existing blanked output locally, then repeat the full four-file residual recheck and independent verification.",
+  "source_evidence": {
+    "worker_return": "05_returns/medical_dataset/MEDICAL_AUDIO_VARIANT2_RETURN_2026-12-14.md",
+    "measured": "dp_S1=0, dp_S2=1 audible NAME_P residual, tc_S1=0, tc_S2=0; four staged WAVs were byte-identical to variant 1 and therefore did not close the detected gap",
+    "release_rule": "MD-2026-12-07-021: any nonzero residual blocks release"
+  },
+  "instructions": [
+    "STRICT G-PHI: all audio/ASR/recheck/remediation stays local. Hosted agents receive counts, paths and hashes only; never print transcript or patient text.",
+    "Preserve the rejected candidate and prior hashes. Do not delete or overwrite sealed evidence.",
+    "Inspect the existing local recheck structure only as needed to identify the implicated already-blanked dp_S2 interval(s). Do not inspect raw source audio and do not change detector rules.",
+    "Using the existing local blanking primitives, silence the complete implicated already-blanked interval(s) in the existing dp_S2.blank.wav with the established short boundary fade. This is targeted residual removal on an existing blanked output, not raw-audio reprocessing or a new detector run.",
+    "Keep sample rate, channels and total frames unchanged. Record the new dp_S2 hash; the other three WAVs may remain byte-identical.",
+    "Repeat _md021_residual_recheck.py across all four corrected/staged outputs. If any audible residual remains, do not mark ready and return the aggregate blocker only.",
+    "Stage four playable WAVs in SEND_TO_VINAY_VARIANT2 only after the recheck measures zero audible residuals. Add the supporting DOCX/release note and a machine-readable manifest with per-file hashes, durations, recheck values and explicit non-anonymization/human-ear-check wording.",
+    "Correct the false PASS/completion STATUS entry to show that the first candidate was rejected for residual=1 and later accepted only if the final independent gate passes.",
+    "Write an aggregate-only candidate return for L1. L1 commissions independent local verification before final acceptance and lane hold."
+  ],
+  "acceptance_criteria": [
+    "All four final WAVs readable, nonempty, mono 16 kHz with preserved durations",
+    "Second-pass audible residual_hits is zero for every final file, reproduced independently",
+    "dp_S2 correction is confined to the implicated already-blanked interval; detector, raw sources and holdouts unchanged",
+    "SEND_TO_VINAY_VARIANT2 contains four WAVs plus supporting DOCX and manifest; no internal MD handoff is required as the deliverable",
+    "No patient content in CP/logs/hosted providers; REAL_RUN_OPEN absent at close",
+    "Independent verifier and Medical L1 accept final bytes before status becomes READY_FOR_SRUJAN_REVIEW"
+  ],
+  "excluded_scope": [
+    "No raw-source audio processing, detector/blanker rule edits, holdout tuning, external APIs, downloads, external contact, anonymization claim or human ear-check claim"
+  ],
+  "approval_required": false,
+  "approval_basis": "Srujan's explicit 2026-12-14 instruction to complete Medical and provide the new audio; privacy-enhancing local correction only",
+  "delivery_status": "pending",
+  "acknowledged": false,
+  "confidence": "high for measured blocker and owner directive; targeted interval to be derived locally"
+}

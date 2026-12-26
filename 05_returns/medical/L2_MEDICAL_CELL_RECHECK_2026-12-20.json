@@ -1,0 +1,23 @@
+{
+  "schema": "l2_medical_cell_recheck_v1",
+  "written_at": "2026-12-20T12:50:00+05:30",
+  "written_by": "VS-PORTFOLIO-ORCHESTRATOR",
+  "lane": "medical_cell",
+  "command": "python3 /Users/srujansai/Desktop/Med Dataset/work/l2_1423/medical_cell_n4_verify/n4_independent_verify.py",
+  "exit_code": 0,
+  "checks": 20,
+  "pass": 20,
+  "fail": 0,
+  "final": "PASS",
+  "report_sha256": "770836a6fc0d84c0a8822f10313f474af79b94dfd7f88809c6ff7cb8c3322e68",
+  "report_bytes": 8266,
+  "gates_unchanged": {
+    "ear": false,
+    "anonymization_claimed": false,
+    "auto_release": false,
+    "release_blocked": true,
+    "G_TRAIN": "CLOSED",
+    "G_PHI": "CLOSED"
+  },
+  "note": "Recheck only. The verifier rewrote its own report under medical_cell_n4_verify/, which is the script's declared write root. No scrub file was edited by this recheck. No further technical work is required on this lane."
+}

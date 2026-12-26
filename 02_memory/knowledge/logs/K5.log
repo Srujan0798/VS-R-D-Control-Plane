@@ -4,7 +4,7 @@
 I'll start by reading the protocol file and the inputs.
 [0m→ [0mRead PROTOCOL_EXTRACTION.md
 [0m
-[0m$ [0mls -la "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge/" && ls -la "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge/inputs/transcripts/" && ls -la "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge/raw/" 2>/dev/null || echo "no raw dir"
+[0m$ [0mls -la "/Users/srujansai/Desktop/VS R&D CP/02_memory/knowledge/" && ls -la "/Users/srujansai/Desktop/VS R&D CP/02_memory/knowledge/inputs/transcripts/" && ls -la "/Users/srujansai/Desktop/VS R&D CP/02_memory/knowledge/raw/" 2>/dev/null || echo "no raw dir"
 total 48
 drwxr-xr-x@ 10 srujansai  staff   320 Dec  3 13:12 .
 drwxr-xr-x@  9 srujansai  staff   288 Dec  3 13:15 ..
@@ -46,7 +46,7 @@ drwxr-xr-x@ 10 srujansai  staff     320 Dec  3 13:12 ..
 [0m→ [0mRead inputs/transcripts/17-11-2026_07.43.txt
 [0m→ [0mRead inputs/transcripts/provided_17-11-2026_07.26.transcribe-free.txt
 [0m
-[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge/inputs/transcripts" && fold -s -w 160 provided_17-11-2026_07.26.transcribe-free.txt
+[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/02_memory/knowledge/inputs/transcripts" && fold -s -w 160 provided_17-11-2026_07.26.transcribe-free.txt
 You've mentioned now the model ranking the candidates approach No, it is a without RL Okay, but without RL, what's the approach? Like rag there is a different 
 approach then what's the approach here? I'm not clear So you have mentioned the model ranking the candidates what exactly it's happening here in this approach 
 like it is doing on a normally what normally like the rag rag thing retrieving so rag you are already doing about simple rag bm25 you are already doing then 
@@ -64,7 +64,7 @@ There's a big difference. Yeah. So, yeah, with AI, like, I still prefer, like, u
 should be also there, man. Yeah. So, have your own understanding, at least have a mental model, exactly is happening where it's what's going what's coming out 
 and all okay yeah cool man so yeah have a check it check on it and just text me regarding it cool bye bye take care
 [0m
-[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge/inputs/transcripts" && fold -s -w 160 provided_17-11-2026_07.43.transcribe-free.txt
+[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/02_memory/knowledge/inputs/transcripts" && fold -s -w 160 provided_17-11-2026_07.43.transcribe-free.txt
 Hello, I saw the message. So essentially you are saying that what we are doing is like giving the whole data set and asking the model to rank it. But doesn't 
 it a very timely process, like it is a time consuming process. Based on if it makes a shift in such a way it will be good like dividing it. Okay, maybe like 
 can we have some like the index rules from it and the model can rank the page number from the index like the table of contents we have or is it like it is 
@@ -122,7 +122,7 @@ share Cool man, take care if I have any doubts, I will mention in the chat.
 [0m→ [0mRead tasks.txt
 Protocol read. Now writing objects in chunks.
 [0m
-[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge" && cat >> raw/K5.jsonl <<'EOJ'
+[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/02_memory/knowledge" && cat >> raw/K5.jsonl <<'EOJ'
 {"id":"K5-001","type":"fact","date":"2026-11-14","speaker":"Srujan","project":"PF","text":"Srujan says his job interview went fine and well.","quote":"It's fine, it went well.","source":"Vinay_Gahlot_07976828201__20261114184726.txt","locator":"00:07","status":"done","supersedes":"","confidence":"high"}
 {"id":"K5-002","type":"fact","date":"2026-11-14","speaker":"Vinay","project":"PF","text":"Vinay says the interview Srujan passed was with the same company whose interview was postponed the previous day.","quote":"Done for the same company that got postponed yesterday?","source":"Vinay_Gahlot_07976828201__20261114184726.txt","locator":"00:10","status":"done","supersedes":"","confidence":"medium"}
 {"id":"K5-003","type":"fact","date":"2026-11-14","speaker":"Srujan","project":"RR","text":"The interviewer is mainly focused on RLHF and RLEIF post-training topics.","quote":"He is mainly focused on this RLHF and RLEIF.","source":"Vinay_Gahlot_07976828201__20261114184726.txt","locator":"00:24","status":"done","supersedes":"","confidence":"high"}
@@ -142,7 +142,7 @@ EOJ
 wc -l raw/K5.jsonl
 15 raw/K5.jsonl
 [0m
-[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge" && cat >> raw/K5.jsonl <<'EOJ'
+[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/02_memory/knowledge" && cat >> raw/K5.jsonl <<'EOJ'
 {"id":"K5-016","type":"fact","date":"2026-11-14","speaker":"Vinay","project":"PF","text":"Vinay recalls that in a previous day's discussion Srujan said Chinese models are not good at everything and that Kimi was giving him good results.","quote":"models are not good in all, you were saying that I am using Kimmy and it's giving me good","source":"Vinay_Gahlot_07976828201__20261114184726.txt","locator":"04:02","status":"done","supersedes":"","confidence":"medium"}
 {"id":"K5-017","type":"fact","date":"2026-11-14","speaker":"Srujan","project":"PF","text":"Srujan says in general he uses everything combined for his work.","quote":"In general, I use everything combined.","source":"Vinay_Gahlot_07976828201__20261114184726.txt","locator":"04:15","status":"done","supersedes":"","confidence":"high"}
 {"id":"K5-018","type":"fact","date":"2026-11-14","speaker":"Srujan","project":"PF","text":"Srujan says he used Kimi previously but is not using it now.","quote":"Like Kimmy I used to use it previously but I am not using it now.","source":"Vinay_Gahlot_07976828201__20261114184726.txt","locator":"04:18","status":"done","supersedes":"","confidence":"high"}
@@ -162,7 +162,7 @@ EOJ
 wc -l raw/K5.jsonl
 30 raw/K5.jsonl
 [0m
-[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge" && cat >> raw/K5.jsonl <<'EOJ'
+[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/02_memory/knowledge" && cat >> raw/K5.jsonl <<'EOJ'
 {"id":"K5-031","type":"fact","date":"2026-11-14","speaker":"Vinay","project":"RR","text":"Vinay gives the rule example that the number of directors appointed cannot be less than three.","quote":"So there is a rule that number of directors appointed could be less than three minimum.","source":"Vinay_Gahlot_07976828201__20261114184726.txt","locator":"07:47","status":"done","supersedes":"","confidence":"high"}
 {"id":"K5-032","type":"request","date":"2026-11-14","speaker":"Vinay","project":"RR","text":"Vinay wants the retrieval model to locate the information in the provided PDFs and return the result with the full source.","quote":"So I want the retrieval model to figure out where call this information will be in the","source":"Vinay_Gahlot_07976828201__20261114184726.txt","locator":"08:03","status":"open","supersedes":"","confidence":"high"}
 {"id":"K5-033","type":"resource","date":"2026-11-14","speaker":"Vinay","project":"RR","text":"Vinay has a sample RAG dataset and will share it, calling it a baby project for Srujan.","quote":"and i can share you that sample data set you can build i think that will be like a baby project","source":"Vinay_Gahlot_07976828201__20261114184726.txt","locator":"08:47","status":"open","supersedes":"","confidence":"high"}
@@ -182,7 +182,7 @@ EOJ
 wc -l raw/K5.jsonl
 45 raw/K5.jsonl
 [0m
-[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge" && cat >> raw/K5.jsonl <<'EOJ'
+[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/02_memory/knowledge" && cat >> raw/K5.jsonl <<'EOJ'
 {"id":"K5-046","type":"suggestion","date":"2026-11-14","speaker":"Vinay","project":"RR","text":"Vinay wants a comparison of three approaches: the paper's new method, simple RAG and a deterministic check, to see how each works.","quote":"So like I just want to have a comparison of three and how it's working.","source":"Vinay_Gahlot_07976828201__20261114184726.txt","locator":"13:09","status":"open","supersedes":"","confidence":"high"}
 {"id":"K5-047","type":"decision","date":"2026-11-14","speaker":"Vinay","project":"RR","text":"Vinay decides that if improvements show in the comparison, they will build a lot of things on top of that method.","quote":"So we will be on top of that we can build a lot of things.","source":"Vinay_Gahlot_07976828201__20261114184726.txt","locator":"13:25","status":"open","supersedes":"","confidence":"high"}
 {"id":"K5-048","type":"decision","date":"2026-11-14","speaker":"Vinay","project":"RR","text":"Vinay says that if the core engine and the technology part work, they can be used, and the software part can be made quick for any company.","quote":"So if the core engine part, the technology part is working, then we can use it.","source":"Vinay_Gahlot_07976828201__20261114184726.txt","locator":"13:44","status":"open","supersedes":"","confidence":"high"}
@@ -202,7 +202,7 @@ EOJ
 wc -l raw/K5.jsonl
 60 raw/K5.jsonl
 [0m
-[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge" && cat >> raw/K5.jsonl <<'EOJ'
+[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/02_memory/knowledge" && cat >> raw/K5.jsonl <<'EOJ'
 {"id":"K5-061","type":"fact","date":"2026-11-17","speaker":"Vinay","project":"RR","text":"Vinay says the difference in accuracy is not small, it is 13 to 14 percent.","quote":"Like not a small difference, like it's a 13, 14% difference.","source":"17-11-2026_07.26.txt","locator":"03:32","status":"done","supersedes":"","confidence":"high"}
 {"id":"K5-062","type":"suggestion","date":"2026-11-17","speaker":"Vinay","project":"PF","text":"Vinay prefers running the agents with AI but says understanding should also be there.","quote":"Yeah. So yeah, with AI, like I still prefer, like, understand, like, running the agents","source":"17-11-2026_07.26.txt","locator":"03:37","status":"open","supersedes":"","confidence":"high"}
 {"id":"K5-063","type":"request","date":"2026-11-17","speaker":"Vinay","project":"PF","text":"Vinay asks Srujan to have his own understanding and a mental model of what exactly is happening.","quote":"have your own understanding at least have a mental model what exactly is happening","source":"17-11-2026_07.26.txt","locator":"04:00","status":"open","supersedes":"","confidence":"high"}
@@ -222,7 +222,7 @@ EOJ
 wc -l raw/K5.jsonl
 75 raw/K5.jsonl
 [0m
-[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge" && cat >> raw/K5.jsonl <<'EOJ'
+[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/02_memory/knowledge" && cat >> raw/K5.jsonl <<'EOJ'
 {"id":"K5-076","type":"resource","date":"2026-11-17","speaker":"Srujan","project":"RR","text":"Srujan shares all the due diligence documents, including CSV files and the downloads folder, with Vinay.","quote":"Hello. Hello, I am just sharing all the documents.","source":"17-11-2026_07.43.txt","locator":"04:57","status":"done","supersedes":"","confidence":"high"}
 {"id":"K5-077","type":"suggestion","date":"2026-11-17","speaker":"Srujan","project":"RR","text":"Srujan says finding the page is not the main thing in diligence; the main thing is knowing which year and figure each figure belongs to.","quote":"Like it's about knowing which here and figure all these figures belongs to which citation","source":"17-11-2026_07.43.txt","locator":"06:20","status":"open","supersedes":"","confidence":"medium"}
 {"id":"K5-078","type":"fact","date":"2026-11-17","speaker":"Vinay","project":"RR","text":"Vinay says having a timeline of things is very important.","quote":"yeah I think having that timeline of things is a very important","source":"17-11-2026_07.43.txt","locator":"06:31","status":"open","supersedes":"","confidence":"high"}
@@ -242,7 +242,7 @@ EOJ
 wc -l raw/K5.jsonl
 90 raw/K5.jsonl
 [0m
-[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge" && cat >> raw/K5.jsonl <<'EOJ'
+[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/02_memory/knowledge" && cat >> raw/K5.jsonl <<'EOJ'
 {"id":"K5-091","type":"fact","date":"2026-11-17","speaker":"Vinay","project":"RR","text":"Vinay says that in most due diligence cases the checklist is always fixed, the same items are checked each time.","quote":"Most of the cases, for due diligence, the problem we are trying to solve, the checklist","source":"17-11-2026_07.43.txt","locator":"14:30","status":"done","supersedes":"","confidence":"high"}
 {"id":"K5-092","type":"suggestion","date":"2026-11-17","speaker":"Vinay","project":"RR","text":"Vinay proposes not asking the model over all documents but mapping the needed documents deterministically and answering only from those.","quote":"just map those documents deterministically and provide answers from that only.","source":"17-11-2026_07.43.txt","locator":"15:06","status":"open","supersedes":"","confidence":"high"}
 {"id":"K5-093","type":"status","date":"2026-11-17","speaker":"Srujan","project":"RR","text":"Srujan says the deterministic approach is how they are already building one tool.","quote":"So this is how we are already building one tool.","source":"17-11-2026_07.43.txt","locator":"15:31","status":"open","supersedes":"","confidence":"high"}
@@ -262,7 +262,7 @@ EOJ
 wc -l raw/K5.jsonl
 105 raw/K5.jsonl
 [0m
-[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge" && cat >> raw/K5.jsonl <<'EOJ'
+[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/02_memory/knowledge" && cat >> raw/K5.jsonl <<'EOJ'
 {"id":"K5-106","type":"request","date":"2026-11-17","speaker":"Vinay","project":"RR","text":"Vinay asks for the explanation in very simple terms written by Srujan in his own words rather than written via AI.","quote":"man also give me in very simplistic terms and don't write it via ai write in your in your terms","source":"provided_17-11-2026_07.26.transcribe-free.txt","locator":"para 1","status":"open","supersedes":"","confidence":"high"}
 {"id":"K5-107","type":"request","date":"2026-11-17","speaker":"Vinay","project":"PF","text":"Vinay asks Srujan to have his own understanding and a mental model of exactly what is happening.","quote":"have your own understanding, at least have a mental model, exactly is happening","source":"provided_17-11-2026_07.26.transcribe-free.txt","locator":"para 1","status":"open","supersedes":"","confidence":"high"}
 {"id":"K5-108","type":"fact","date":"2026-11-17","speaker":"Vinay","project":"RR","text":"Vinay restates the method as handing the whole data set to the model and asking it to rank.","quote":"So essentially you are saying that what we are doing is like giving the whole data set","source":"provided_17-11-2026_07.43.transcribe-free.txt","locator":"para 1","status":"done","supersedes":"","confidence":"high"}
@@ -282,7 +282,7 @@ EOJ
 wc -l raw/K5.jsonl
 120 raw/K5.jsonl
 [0m
-[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge" && cat >> raw/K5.jsonl <<'EOJ'
+[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/02_memory/knowledge" && cat >> raw/K5.jsonl <<'EOJ'
 {"id":"K5-121","type":"status","date":"2026-11-28","speaker":"Srujan","project":"PF","text":"Srujan says the college programme told him to talk to the professor and continue.","quote":"They said to talk to the professor and continue.","source":"Vinay_Gahlot_00917976828201__20261128230507.txt","locator":"01:49","status":"open","supersedes":"","confidence":"high"}
 {"id":"K5-122","type":"commitment","date":"2026-11-28","speaker":"Srujan","project":"PF","text":"Srujan will send Vinay his proposal and the reason he was selected.","quote":"Like, I will keep you the PPP like what I have proposed and why they have selected me.","source":"Vinay_Gahlot_00917976828201__20261128230507.txt","locator":"02:03","status":"open","supersedes":"","confidence":"medium"}
 {"id":"K5-123","type":"request","date":"2026-11-28","speaker":"Vinay","project":"PF","text":"Vinay asks Srujan to be very clear with him and let him be transparent.","quote":"so do you want to have like, you can be very clear with me and let me be transparent,","source":"Vinay_Gahlot_00917976828201__20261128230507.txt","locator":"01:55","status":"open","supersedes":"","confidence":"high"}
@@ -302,7 +302,7 @@ EOJ
 wc -l raw/K5.jsonl
 135 raw/K5.jsonl
 [0m
-[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge" && cat >> raw/K5.jsonl <<'EOJ'
+[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/02_memory/knowledge" && cat >> raw/K5.jsonl <<'EOJ'
 {"id":"K5-136","type":"fact","date":"2026-11-28","speaker":"Vinay","project":"PF","text":"Vinay says he is putting effort into Srujan.","quote":"I am putting effort with you","source":"Vinay_Gahlot_00917976828201__20261128230507.txt","locator":"05:53","status":"open","supersedes":"","confidence":"high"}
 {"id":"K5-137","type":"fact","date":"2026-11-28","speaker":"Vinay","project":"PF","text":"Vinay says that at the start he said Srujan would be onboarded and on that basis provided all the access.","quote":"On that test, I provided you all the access.","source":"Vinay_Gahlot_00917976828201__20261128230507.txt","locator":"08:04","status":"done","supersedes":"","confidence":"high"}
 {"id":"K5-138","type":"concern","date":"2026-11-28","speaker":"Vinay","project":"PF","text":"Vinay says Srujan seems to have almost three or four directions of focus.","quote":"you have almost three, four directions like focus.","source":"Vinay_Gahlot_00917976828201__20261128230507.txt","locator":"07:23","status":"open","supersedes":"","confidence":"high"}
@@ -322,7 +322,7 @@ EOJ
 wc -l raw/K5.jsonl
 150 raw/K5.jsonl
 [0m
-[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge" && cat >> raw/K5.jsonl <<'EOJ'
+[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/02_memory/knowledge" && cat >> raw/K5.jsonl <<'EOJ'
 {"id":"K5-151","type":"fact","date":"2026-11-28","speaker":"Vinay","project":"VV","text":"Vinay says he was going to Singapore to check on that particular set of things.","quote":"things i was going to Singapore just have uh check on that set of things but when you're","source":"Vinay_Gahlot_00917976828201__20261128230507.txt","locator":"11:26","status":"open","supersedes":"","confidence":"low"}
 {"id":"K5-152","type":"concern","date":"2026-11-28","speaker":"Vinay","project":"PF","text":"Vinay says the current way of working does not work in startups; it works in MNCs where a manager sits on you.","quote":"It doesn't work in startups man. It works in NNCs.","source":"Vinay_Gahlot_00917976828201__20261128230507.txt","locator":"11:39","status":"open","supersedes":"","confidence":"high"}
 {"id":"K5-153","type":"fact","date":"2026-11-28","speaker":"Vinay","project":"PF","text":"Vinay says startups need ownership and that is how one gets equity.","quote":"We need to take ownership. That's how you get equity for all.","source":"Vinay_Gahlot_00917976828201__20261128230507.txt","locator":"11:52","status":"open","supersedes":"","confidence":"high"}
@@ -335,7 +335,7 @@ wc -l raw/K5.jsonl
 157 raw/K5.jsonl
 [0m
 Now verifying all quotes against sources (read-only check, no writes to other files):
-[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge" && python3 - <<'PY'
+[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/02_memory/knowledge" && python3 - <<'PY'
 import json,glob,os,re,unicodedata
 def norm(s):
     s=unicodedata.normalize('NFKC',s); s=re.sub(r'[‘’]',"'",s); s=re.sub(r'[“”]','"',s)
@@ -366,7 +366,7 @@ MISS ('K5-123', 'Vinay_Gahlot_00917976828201__20261128230507.txt', 'so do you wa
 MISS ('K5-152', 'Vinay_Gahlot_00917976828201__20261128230507.txt', "It doesn't work in startups man. It works in NNCs.")
 MISS ('K5-153', 'Vinay_Gahlot_00917976828201__20261128230507.txt', "We need to take ownership. That's how you get equity for all.")
 [0m
-[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge" && python3 - <<'PY'
+[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/02_memory/knowledge" && python3 - <<'PY'
 import json,glob,os,re,unicodedata
 def norm(s):
     s=unicodedata.normalize('NFKC',s); s=re.sub(r'[‘’]',"'",s); s=re.sub(r'[“”]','"',s)
@@ -412,7 +412,7 @@ PY
    best: we need to take ownership.
    ctx : to do? [11:50.24] this is not how startups work. [11:52.10] we need to take ownership. [11:54.34] that's how you get equity for all. [11:56.60] if you don't show that commitment, that ownership, [12:02.32] which means, right? [12:09.18] so don't think by time pass you'll get your
 [0m
-[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge" && python3 - <<'PY'
+[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/02_memory/knowledge" && python3 - <<'PY'
 import re
 p='inputs/transcripts/Vinay_Gahlot_00917976828201__20261128230507.txt'
 for i,l in enumerate(open(p,encoding='utf-8'),1):
@@ -426,7 +426,7 @@ PY
 125 "[09:47.52] So be very clear. Even if things are working in remote doesn't mean that I'm being lenient.\n"
 133 '[10:32.20] Why then you be very clear think of it till tomorrow, how you want to pursue then only\n'
 [0m
-[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge" && python3 - <<'PY'
+[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/02_memory/knowledge" && python3 - <<'PY'
 import json
 p='raw/K5.jsonl'
 lines=open(p,encoding='utf-8').read().split('\n')
@@ -450,7 +450,7 @@ print('rewrote',len(out))
 PY
 rewrote 157
 [0m
-[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge" && cat >> raw/K5.jsonl <<'EOJ'
+[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/02_memory/knowledge" && cat >> raw/K5.jsonl <<'EOJ'
 {"id":"K5-158","type":"fact","date":"2026-11-28","speaker":"Vinay","project":"PF","text":"Vinay says showing ownership is how one gets equity.","quote":"That's how you get equity for all.","source":"Vinay_Gahlot_00917976828201__20261128230507.txt","locator":"11:54","status":"open","supersedes":"","confidence":"high"}
 {"id":"K5-159","type":"fact","date":"2026-11-28","speaker":"Vinay","project":"PF","text":"Vinay contrasts MNCs, where the manager sits on you, with startups.","quote":"Your manager sits on you.","source":"Vinay_Gahlot_00917976828201__20261128230507.txt","locator":"11:43","status":"open","supersedes":"","confidence":"high"}
 EOJ
@@ -496,7 +496,7 @@ Counter({'fact': 68, 'request': 20, 'status': 14, 'concern': 14, 'commitment': 1
 [0m← [0mWrite raw/K5_digest.md
 Wrote file successfully.
 [0m
-[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge" && wc -w raw/K5_digest.md && wc -l raw/K5.jsonl && python3 -c "
+[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/02_memory/knowledge" && wc -w raw/K5_digest.md && wc -l raw/K5.jsonl && python3 -c "
 import json
 print('valid json lines:', sum(1 for l in open('raw/K5.jsonl') if json.loads(l)))
 " && ls -la raw/ && git status --short
@@ -523,7 +523,7 @@ Digest is over the 600-word limit; trimming it.
 [0m← [0mWrite raw/K5_digest.md
 Wrote file successfully.
 [0m
-[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge" && wc -w raw/K5_digest.md && python3 - <<'PY'
+[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/02_memory/knowledge" && wc -w raw/K5_digest.md && python3 - <<'PY'
 import json,glob,os,re,unicodedata
 def norm(s):
     s=unicodedata.normalize('NFKC',s); s=re.sub(r'[‘’]',"'",s); s=re.sub(r'[“”]','"',s)
@@ -552,7 +552,7 @@ final quote OK 159 / 159
 [0m← [0mWrite raw/K5_digest.md
 Wrote file successfully.
 [0m
-[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge" && wc -w raw/K5_digest.md && python3 -c "
+[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/02_memory/knowledge" && wc -w raw/K5_digest.md && python3 -c "
 import re
 t=open('raw/K5_digest.md',encoding='utf-8').read()
 body=re.sub(r'[#*]','',t)
@@ -565,10 +565,10 @@ prose words (stripped markdown): 705
 [0m← [0mWrite raw/K5_digest.md
 Wrote file successfully.
 [0m
-[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge" && wc -w raw/K5_digest.md
+[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/02_memory/knowledge" && wc -w raw/K5_digest.md
 704 raw/K5_digest.md
 [0m
-[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge" && python3 - <<'PY'
+[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/02_memory/knowledge" && python3 - <<'PY'
 import re
 t=open('raw/K5_digest.md',encoding='utf-8').read()
 parts=re.split(r'(?m)^## ',t)
@@ -586,7 +586,7 @@ PY
 [0m← [0mWrite raw/K5_digest.md
 Wrote file successfully.
 [0m
-[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge" && wc -w raw/K5_digest.md && python3 - <<'PY'
+[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/02_memory/knowledge" && wc -w raw/K5_digest.md && python3 - <<'PY'
 import re
 t=open('raw/K5_digest.md',encoding='utf-8').read()
 for p in re.split(r'(?m)^## ',t):
@@ -603,16 +603,16 @@ PY
 [0m← [0mWrite raw/K5_digest.md
 Wrote file successfully.
 [0m
-[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge" && wc -w raw/K5_digest.md
+[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/02_memory/knowledge" && wc -w raw/K5_digest.md
 624 raw/K5_digest.md
 [0m
 [0m← [0mWrite raw/K5_digest.md
 Wrote file successfully.
 [0m
-[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge" && wc -w raw/K5_digest.md
+[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/02_memory/knowledge" && wc -w raw/K5_digest.md
 604 raw/K5_digest.md
 [0m
-[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge" && python3 - <<'PY'
+[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/02_memory/knowledge" && python3 - <<'PY'
 p='raw/K5_digest.md'
 t=open(p,encoding='utf-8').read()
 reps=[
@@ -629,7 +629,7 @@ PY
 wc -w raw/K5_digest.md
 600 raw/K5_digest.md
 [0m
-[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge" && python3 - <<'PY'
+[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/02_memory/knowledge" && python3 - <<'PY'
 p='raw/K5_digest.md'
 t=open(p,encoding='utf-8').read()
 for a,b in [
@@ -684,7 +684,7 @@ wc -w raw/K5_digest.md && cat raw/K5_digest.md
 - Expects ownership as the price of equity (K5-152, K5-153, K5-158).
 - Blunt about trust and focus; wants honesty not reassurance (K5-146…K5-148).
 [0m
-[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge" && python3 - <<'PY'
+[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/02_memory/knowledge" && python3 - <<'PY'
 import json,glob,os,re,unicodedata
 def norm(s):
     s=unicodedata.normalize('NFKC',s); s=re.sub(r'[‘’]',"'",s); s=re.sub(r'[“”]','"',s)

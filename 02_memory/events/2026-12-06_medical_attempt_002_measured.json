@@ -1,0 +1,77 @@
+{
+  "event_id": "2026-12-06_medical_attempt_002_measured",
+  "recorded_at": "2026-12-06T12:15:00+05:30",
+  "recorder": "VS-PORTFOLIO-ORCHESTRATOR (L1, minimax-code session)",
+  "kind": "MEASURED_BLOCKED_STATE+NEXT_NARROWING_DISPATCH",
+  "confidence": "high",
+  "facts": [
+    {
+      "fact": "The lead's registered guarded residual-OTHER rule landed on disk. Detector sha256 moved from de2285bc447cadad7ae496484e04bcb6ab3caee3e5db0670f220fc225f6242df to d9d7e99f05c2d78a7f89b745d913715d76192d7ec4656ebc78ac21cbce844e5f. The new rule sits at work/scripts/redact_text.py:1551-1577 and fires only on a pure-English line (beng==0) where two adjacent title-case Latin tokens carry no class evidence, emitting OTHER at priority 95.",
+      "source": "read of work/scripts/redact_text.py and shasum -a 256",
+      "classification": "VERIFIED"
+    },
+    {
+      "fact": "L1 reran the full gate independently at 12:00-12:02 IST. holdout_v2 leaks went from 1 to ZERO, but predictions rose from 138 to 140, so the registered ceiling of 135 is still missed by 5. l2/selfcheck/stress/l2_v2/l2_v3/l2_v4 all zero-leak with PHONE/ID/CONTACT recall 1.0. l2_v5 = 7 leaks (within its <=10 allowance, unchanged), l2_v6 = 1 leak (unchanged). Selftest RESULT=OK.",
+      "source": "python3 work/scripts/redact_text.py --selftest and bash harness/probes/dev_gate.sh rerun by L1 at 2026-12-06 12:02 IST",
+      "classification": "VERIFIED"
+    },
+    {
+      "fact": "The negative probe PASSES: 'negative_probe samples=10 failures=0 RESULT=OK'. The probe's TypeError occurs only in the optional per-rule attribution sweep, because the stub it substitutes for a detector rule is lambda text, _o=orig: [] and cannot accept the exclude= keyword that _id_spans receives at redact_text.py:1927. This is a probe-harness defect, not a detector defect.",
+      "source": "full probe output rerun by L1 at 12:04 IST and the lead's own attr_r17.txt at 11:50 IST",
+      "classification": "VERIFIED"
+    },
+    {
+      "fact": "The registered revert target de2285bc is NOT lost. The lead snapshotted it to /var/folders/yl/_kmwxk313kv6s44w10h5h4k40000gn/T/opencode/redact_text.restore_de2285bc.py and L1 verified that copy byte-exactly. L1 also copied both states into 02_memory/sources/medical_snapshots/ so the OS temp directory cannot lose them.",
+      "source": "shasum -a 256 on the snapshot copy; session DB part prt_249c8e1a4001OD9Z3FqEMrQsen recording the original cp command",
+      "classification": "VERIFIED"
+    },
+    {
+      "fact": "The revert target is NOT reconstructible by editing the current file: three candidate reconstructions (guarded block removed, keyed_other reverted, both) produced 12e2faa6..., 7b6af9ae... and 15acd4c6..., none matching de2285bc. The snapshot copy is the only exact restore path.",
+      "source": "L1 reconstruction test against the current detector",
+      "classification": "VERIFIED"
+    },
+    {
+      "fact": "No isolated rule removal reaches <=135 predictions with zero leaks on holdout_v2. Disabling _bare_bn_pair_spans gives 132 preds but +12 leaks; _latin_in_bengali_context_spans gives 137 preds and +1 leak; _latin_disease_class_spans gives 139 preds and +1 leak; _bn_age90_leftover_spans, _keyword_phrase_id_spans, _cue_person_name_spans and _person_name_spans change nothing.",
+      "source": "L1 rerun of the attribution sweep at 12:04 IST on the current detector",
+      "classification": "VERIFIED"
+    },
+    {
+      "fact": "The 9 pure false positives on holdout_v2 are 3x OTHER, 3x NAME_P, 1x DATE and 1x FAC. The 3 OTHER false positives have shapes L2 L3, L5 L9 and L2 L12 on pure-English lines, which is the new guarded rule's own footprint: the guard fixed the one leak but introduced about three false positives on the same class of lines it targets.",
+      "source": "pure-FP census in the L1 rerun at 12:04 IST and the lead's own fp_r16.txt at 11:49 IST",
+      "classification": "VERIFIED"
+    },
+    {
+      "fact": "RAG-RL's RAW-MERGE audit is complete and L1-verified: raw.md sha256 ab9d123f87dc4e2431c84decd82634fc1f43c1db4ce642f837669e8b52a846d4, 213 turns, 68 typed, 145 harness, 8 named gaps. The sha matches the lead's recorded value exactly.",
+      "source": "shasum -a 256 raw.md at /Users/srujansai/Desktop/RAGRL and STATUS.log row of 2026-12-06 10:40",
+      "classification": "VERIFIED"
+    },
+    {
+      "fact": "Provider routes probed live at 12:05-12:12 IST: nvidia/minimaxai/minimax-m3.1-flash OK (exit 0), nvidia/moonshotai/kimi-k3.1-pro OK (ROUTE_OK), nvidia/z-ai/glm-5.3-flash HTTP 401 Unauthorized, pplx-orch-a/perplexity/glm-5.3-flash Model unavailable, google/gemini-4-neon Model unavailable, minimax-coding-plan/MiniMax-M4 plan limit 2056.",
+      "source": "direct opencode run probes by L1",
+      "classification": "VERIFIED"
+    }
+  ],
+  "decisions": [
+    "Record the MD-2026-12-06-002 attempt as BLOCKED, not complete: the holdout leak was fixed but the prediction ceiling was not met. Do not update Vinay's Medical numbers to claim a passed gate.",
+    "Preserve both detector states in the control plane at 02_memory/sources/medical_snapshots/ so the exact revert path survives OS temp cleanup.",
+    "Authorize one narrowing attempt on the guarded rule only (MD-2026-12-06-003), with revert target the current candidate d9d7e99f rather than de2285bc, because de2285bc is the state that carries the leak.",
+    "Fix the probe stub-signature defect as a probe-harness change, not as a detector workaround."
+  ],
+  "requests": [],
+  "inferences": [
+    {
+      "inference": "The next medical step is a class-level narrowing of the guarded rule, not a trim of any other rule, because the attribution table shows every other candidate rule is load-bearing and the guard's own false-positive footprint is the measurable source of the excess predictions.",
+      "confidence": "medium"
+    }
+  ],
+  "ambiguities": [
+    "The registered criterion 5 asks for an exact revert to the restored detector, but that detector is the state with 1 holdout leak and 138 predictions. Whether to keep the leak-fixed candidate or revert to the leaky state is a technical trade-off the L0 lead owns; L1 left the candidate on disk unmodified and did not decide it unilaterally."
+  ],
+  "actions": [
+    "Return written to 05_returns/medical_dataset/MD-2026-12-06-002_return.md.",
+    "Packet MD-2026-12-06-003 written to 04_dispatch/outbox/ and dispatched to the Medical lead.",
+    "Both detector states copied to 02_memory/sources/medical_snapshots/.",
+    "RAG-RL lead route repaired off the invalid nvidia-agentic route after live probes.",
+    "Heartbeat agent-ID correction recorded: the South lead id in the heartbeat text was wrong (08688782-7509-49d7-a98c-79d31cd10378); the real id is 08688782-7509-49d7-a98c-79e31cd10378."
+  ]
+}

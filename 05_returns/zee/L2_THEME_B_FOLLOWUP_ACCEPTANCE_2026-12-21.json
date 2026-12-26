@@ -1,0 +1,26 @@
+{
+  "schema": "l2_theme_b_followup_acceptance_v1",
+  "written_at": "2026-12-21T00:15:00+05:30",
+  "written_by": "VS-PORTFOLIO-ORCHESTRATOR",
+  "lane": "theme_b",
+  "overall": "LOCAL_FOLLOWUP_ACCEPTED_REMOTE_STILL_UNREACHABLE",
+  "theme_b_complete": false,
+  "production_claim": false,
+  "reproduced_by_l2": {
+    "command": "python3 -m pytest -q test_f3_route_weights.py",
+    "cwd": "/Users/srujansai/Desktop/ZEE/outputs/l2_1423/theme_b_execution/2026-12-19T0033_1e91e3c2/weight_resolution",
+    "result": "15 passed in 0.10s",
+    "exit_code": 0
+  },
+  "weight_choice": "W3 preregistered route configs remain the live weights. W2 dictionaries stay in history.",
+  "ssh": {
+    "aliases_tried": ["flair2", "flair2.iitgn.ac.in"],
+    "result": "BLOCKED_REMOTE_UNREACHABLE",
+    "evidence": "both BatchMode ConnectTimeout=5 exited 255"
+  },
+  "independent_labels": "BLOCKED_INDEPENDENT_LABELS. Packet exists. No named human reviewer. No model gold was written.",
+  "demo": "DEMO_NOT_RUN",
+  "return_path": "/Users/srujansai/Desktop/ZEE/outputs/l2_1423/theme_b_followup/L1_RETURN.json",
+  "manifest_sha256": "639441e3571307ec620600d42d731938473730d8d76acbc8bf43b4ea68b6cc2d",
+  "not_done": ["sealed V5 was not rerun", "no holdout score", "no download", "no external send"]
+}

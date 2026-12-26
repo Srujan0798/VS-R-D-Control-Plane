@@ -1,0 +1,50 @@
+{
+  "packet_id": "VV-2026-12-06-016",
+  "supersedes": null,
+  "source_event_id": "2026-12-06_vv_013_verified_001",
+  "created_at": "2026-12-06T22:12:00+05:30",
+  "target_project": "vault_vision",
+  "target_agent_id": "e74a627f-8af1-4646-80f2-6911bba3faab",
+  "classification": "MEASUREMENT_EXTENSION",
+  "priority": "MEDIUM",
+  "summary": "Srujan directed 2026-12-06 ~20:45 IST: do not stop, keep leads working (route change if a model runs out). VV-016 extends the VV-L15 measurement curve beyond k=2000: VV-010 verified defensible candidacy at k=500/1000/2000 and VV-013 measured added-token savings at those tiers (Paddle 9.75%->15.87%, LightOn/Qwen 21.65%->35.45%). Whether k=5000/10000 continues to pay (or flattens) is the missing evidence for any future vocabulary-size decision. This packet measures round-trip candidacy + sample savings at k=5000 and k=10000 with the identical VV-010/VV-013 methods, reporting measured tiers only. No vocabulary change, no pilot-base decision (CV.PILOT unsigned).",
+  "source_evidence": {
+    "prior_packets": "VV-2026-12-06-010 (L1-verified PASS): defensible 500/1000/2000 per tokenizer, 0 failures, via tokenizers encode/decode. VV-2026-12-06-013 (L1-verified PASS): realized sample savings Paddle 9.75/12.95/15.87%, LightOn=Qwen 21.65/29.10/35.45% at k=500/1000/2000 on exact VV-005 sample (ordered digest 8d5479fc...)",
+    "candidates": "harness/hack7/bakeoff/TOKENS_TO_ADD_CORPUS_V1.json (sha256 8cea6d0b507471d5774392798aba2ae3b595db7cf7602bcc6af768824fa2dc24); ranked counts ~20k per tokenizer so k=10000 tiers exist in the ranked lists (verify per tokenizer; report actual available count if fewer)",
+    "scripts": "harness/hack7/analysis/VV-L21/roundtrip_20261206/verify_roundtrip.py (VV-010) and harness/hack7/analysis/VV-L15/savings_20261206/measure_savings.py (VV-013) — reuse/extend by copy under the new WT outputs; originals not edited",
+    "lighton_qwen_identity": "L1-verified 2026-12-06: LightOn and Qwen tokenizer JSONs produce identical tokenizations (vocab 151,669 both) — identical savings rows expected; still measure both independently and report any divergence"
+  },
+  "instructions": [
+    "Task 0 — Named WT block first (board rule). harness/PASTES.md (ACTIVE Phase 1 block) authorises only dispatched Hack7 workers running named WT blocks from harness/hack7/tasks/WT-*.md. Before any measurement, create harness/hack7/tasks/WT-VV-L15-EXT-20261206.md with Status: ACTIVE, this packet id (VV-2026-12-06-016), scope, hard limits and closeout mirroring the VV-007-015 WT pattern (header Status updated to CLOSED at closeout, not only the Result section), then work only under that block. If you judge even this insufficient authority, decline again plainly and stop — do not touch VV-010/VV-013 artefacts either way.",
+    "Task 1 — Round-trip at extended tiers. With verify_roundtrip.py's exact method (Tokenizer.from_file, encode add_special_tokens=False, decode skip_special_tokens=False, token_to_id single-check, defensible = not-single AND exact AND fragmented), measure k=5000 and k=10000 per tokenizer. Copy/extend the script under the new WT outputs (original VV-010 script untouched); per tokenizer report tested/already-single/fragmented/exact/failed/defensible. If a tokenizer's ranked list has fewer than k candidates, measure to its available count and say so. Any round-trip failure is reported verbatim (candidate + codepoints), not filtered.",
+    "Task 2 — Savings at extended tiers. With measure_savings.py's exact method (fresh tokenizer per tier, in-memory AddedToken normalized=False, same ordered VV-005 sample — reproduce ordered digest 8d5479fc89caf1589b60646f6bc17f1ebcdf1a3bc7763bbe96ffe45f5abe1a80 or halt and report mismatch), measure baseline/after/delta/percent at k=5000 and k=10000 per tokenizer. Present the full curve k=500..10000 (VV-013 tiers cited as prior verified measurements, new tiers measured here) with marginal gain per tier (delta between successive tiers as % of baseline) so flattening is visible. Per-language breakdown for new tiers in CSV as before.",
+    "Task 3 — Return to 05_returns/vault_vision/VV-2026-12-06-016_return.md in your workspace (state if CP copy needed L1 copying), with sha256 ledger (new scripts/outputs + unchanged inputs), STATUS.log PASS lines, BACKLOG.md VV-L15 row appended. Close WT header + Result CLOSED."
+  ],
+  "acceptance_criteria": [
+    "WT-VV-L15-EXT-20261206.md ACTIVE before measurement, header CLOSED at end; writes only harness/hack7/** + harness/STATUS.log + return; VV-010/VV-013 scripts and outputs byte-unchanged (extended copies only).",
+    "k=5000 and k=10000 round-trip counts per tokenizer measured (or available-count stated) with failures verbatim if any; defensible definition identical to VV-010.",
+    "Savings measured at new tiers on the identical ordered sample (digest reproduced 8d5479fc... or halt reported); marginal-gain-per-tier curve presented; unmeasured tiers never extrapolated.",
+    "LightOn/Qwen measured independently; identity or divergence reported as found (expected identical per L1 VV-013 check, but measured, not assumed).",
+    "No vocabulary/tokenizer file edited on disk; candidate file 8cea6d0b... and hard_negatives_v1.json 03c90b7d... unchanged; CV.PILOT unsigned, OCR_PAUSED untouched, no pilot-base decision; R-LEAK 78.9% + M2 Picker disclosures restated; no training/inference/GPU/download/Sarvam call; no git push, deletion, or Vinay contact."
+  ],
+  "deadline": null,
+  "dependencies": [
+    "VV-010 verify_roundtrip.py + VV-013 measure_savings.py methods (copy/extend, originals read-only)",
+    "TOKENS_TO_ADD_CORPUS_V1.json ranked lists (~20k/tokenizer) + three local tokenizer JSONs",
+    "VV-005 ordered sample reproduction via corpus_tokenizer_22lang.py sampler (seed 20261206)",
+    "CPU-only, local files only"
+  ],
+  "excluded_scope": [
+    "No tiers beyond k=10000 and no extrapolation to full ranked lists or retrained-vocab savings.",
+    "No vocabulary/tokenizer modification anywhere — in-memory added tokens only.",
+    "No pilot-base retention/sourcing decision; no CV.PILOT/OCR_PAUSED action.",
+    "No edits outside harness/hack7/**, harness/STATUS.log and the return path."
+  ],
+  "confidence": "medium",
+  "approval_required": false,
+  "delivery_status": "completed",
+  "acknowledged": true,
+  "l1_verification_event": "02_memory/events/2026-12-06_vv_016_verified_001.json",
+  "return_path": "05_returns/vault_vision/VV-2026-12-06-016_return.md (lead-written directly to CP)",
+  "return_sha256": "9787674aa93d8f65bb747d02bc0d498de3f5990bc08e56356b3a494c8975ad74"
+}

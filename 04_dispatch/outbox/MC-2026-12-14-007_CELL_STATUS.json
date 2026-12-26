@@ -1,0 +1,302 @@
+{
+  "packet_id": "MC-2026-12-14-007",
+  "status": "ACTIVE_CELL_NOT_CLEAN_PACKAGING_UNAUTHORIZED",
+  "v4_application": {
+    "source": "00_governance/MASTER_OPERATING_CONTRACT_V4_2026-12-14.md",
+    "source_sha256": "5314805ce4fb72e43de3f5a01b76fabee7cc409cf577b3302471845a81c157f6",
+    "application_packet_sha256": "e5282d135ac8151e309d50318a18f60599520104ab8d478d74e35103ffeb1d2f",
+    "l0_message_id": "9c1a3667-24e0-436d-b64c-523a97d6edc9",
+    "l0_confirmation_message_id": "a049ac9f-d7bc-4b42-ba0f-c2e39863c35c",
+    "cell_registry": "work/mc007/CELL_REGISTRY.json and CELL_REGISTRY.md — real IDs/models/modes/assignments/output dirs/sequence positions/iteration log/recovery history/deferred items",
+    "rules": "One actual L0 + at least 3–4 real workers; worker→L0→L1 reporting; no idling after rejection; checkpoint recovery; actual registry; safe-checkpoint raw updates; independent verdict before pin-bound packaging and restored-backup proof"
+  },
+  "l1_agent_id": "2f09c361-4dd1-452d-9d66-b26508cecc5e",
+  "active_l0_agent_id": "2b49fea4-648e-42a1-a04d-01a4b6810688",
+  "workers": [
+    {"lane": "MC7-IR", "agent_id": "afb9a038-d659-42bb-bd8a-cc4a72e2af91", "role": "independent_content_representation", "state": "ACTIVE"},
+    {"lane": "MC7-SV2", "agent_id": "b587acf8-b9cc-43e7-8efb-9d62640f8407", "role": "incremental_source_variant_duplicate_url_verification", "state": "RUNNING on GLM from checkpoint; current repair mirror 196/194/471/467 + HF/Suno QA"},
+    {"lane": "MC7-REPAIR2", "agent_id": "761351e1-c436-443e-934d-9764b26b1ec2", "role": "preservation_first_candidate_repair", "state": "RUNNING on nvidia/z-ai/glm-5.3-flash from preserved repair scope after DeepSeek start failed at birth; no self-approval"},
+    {"lane": "MC7-PACK2", "agent_id": "bb0f8f3c-a3d7-4273-8a37-98887e2cad39", "role": "negative_authorization_gate_battery", "state": "RUNNING on GLM; no ZIP/backup/auth file/re-pin or edits"},
+    {"lane": "MC7-CEO2", "agent_id": "7759b95b-acd8-4380-b090-e1d17f5a9133", "role": "incremental_ceo_output_provenance_limitations_review", "state": "RUNNING on GLM from checkpoint; early CEO/provenance/limitations QA"}
+  ],
+  "source_variant_verified": {
+    "route_rows": 196,
+    "normalized_company_keys": 194,
+    "duplicate_keys": ["huggingface", "suno"],
+    "source_url_occurrences": 471,
+    "unique_exact_url_strings": 467,
+    "unique_normalized_urls": 467,
+    "malformed_urls": 0,
+    "external_source_files": 23,
+    "logical_workstreams_with_main": 24,
+    "zip_file_members_reviewed": 159,
+    "sealed_manifest": "6/6 OK"
+  },
+  "open_defects": [
+    "F1 MAJOR — URL metrics JSON says 20 evidence-verified but 0 HTTP200/all other_access_state, inconsistent with status table and actual 20 HTTP200",
+    "F2 MAJOR — candidate hash drift on four deliverables and two fabricated sealed hashes in candidate prose",
+    "F3 MINOR — architecture says 13 Markdown sources but actual 14",
+    "F4 MINOR — two VERBATIM/HIGH insights have empty evidence_sources",
+    "F5 MINOR — candidate duplicate prose mislabels Hugging Face and Suno route roles",
+    "OBSERVATION — lineage variant_contributions covers only 6 ZIP providers; 17 standalone prose/spec sources need explicit mapping",
+    "CEO C1 MAJOR — QA receipts and supporting-output hash PASS are inconsistent/false",
+    "CEO C2 MAJOR — Source_Lineage H3:H198 repeats one identical variant-contribution string on all 196 rows",
+    "CEO C3 MAJOR — Evidence A200:L202 column-shifted",
+    "CEO C4 MAJOR — 281 caveat missing/inconsistent across workbook and supporting tables",
+    "CEO C5 MAJOR — pending gates omit call evidence and CEO says two gates",
+    "CEO C6 MAJOR — Project_Architecture has stray trailing cells, 4-vs-8 question error and wrong agent IDs",
+    "CEO minor — C7–C12 metrics/cache/status-rule/verifier/count/hash/conflict-reason issues",
+    "SV-O1 — MC7C-001 cites non-reproducible SHA token 09393ee963a0; actual source file SHA 5dfd84cb…",
+    "SV-O2 — all 17 standalone files carry ACCEPTED_CONTRIBUTION, but 10 have zero output-level citation and require status/disposition correction",
+    "N1 — work/A_major_labs.csv malformed header/field counts cause four shifted EVIDENCE rows 197–200; those rows bind to no canonical route",
+    "N2 — MC7C-001 wrong SHA token confirmed; package VARIANT_CONTENT_REVIEW has correct source hash",
+    "R-SC — 0/58 insight referents are inside SEND_TO_VINAY, so no insight token is independently recomputable from package alone; embed per-insight excerpt/full hash/path and add package-alone QA",
+    "I1 MAJOR — MC7C-019/027/028 and IE variants pin overwritten raw.md bytes and now-empty line 50; preserve original snapshot or re-pin to current L0 snapshot with hash/watermark proof",
+    "I2 MAJOR — MEDIACELL_URL_METRICS.json cites nonexistent independent_url_recheck_mc7g2.py; supply real script or remove reference/claims",
+    "I3 MAJOR — LANE_D 'only 5 P1 survive' row truncated, losing four company names into notes; rebuild faithfully to STATUS.md:51",
+    "I4–I12 — bare-281 excerpts, identical standalone_disposition_index, stale QA/file/verifier metadata, missing reviewer/date, BUILD_SUMMARY absent, stage 16/18, and build_xlsx.py hardcoded old schema/conflict count"
+  ],
+  "ceo_review": {
+    "verdict": "NOT_APPROVED_6_MAJOR_6_MINOR_0_BLOCKER",
+    "artifacts": "work/mc007/review/ceo/",
+    "independent_representation": "FAIL — Q1/Q4/Q5/Q7 PASS; Q2/Q3/Q6/Q8 PARTIAL"
+  },
+  "v6_application": {
+    "source": "00_governance/MASTER_OPERATING_CONTRACT_V6_2026-12-15.md",
+    "source_sha256": "e2300c4017865aa0ed9d848aa11dc226215b89363fce5b74a2df56150487b691",
+    "application_packet_sha256": "8493d30f623bdbb3034e683a15f61da6309ec5dc50ee1a0719c95a9ef8fa354e",
+    "l0_message_id": "305b8137-e3a1-4859-a7eb-2fa200bdf78d",
+    "l0_confirmation_message_id": "7e4bf629-4e75-4a9f-a8c2-d3d7bfef7b75",
+    "registry_iteration": "IT-18 — V6 worker-completion discipline adopted: actual-output inspection, correctness check, corrective re-dispatch or integration, remaining-work check",
+    "supersedes": "V4 for project execution from current checkpoint; no restart or gate weakening",
+    "l1_strategic_loop": "Read main/project raw records and calls directly; identify remaining requirements and product/commercial direction within owner scope; prepare complete work packages; no passive idle or generic contact research",
+    "baseline": "196 route rows / 194 normalized company keys / 471 URL occurrences / 467 unique exact URL strings; duplicate HF and Suno require route-alternative proof; 467 strings not automatically verified",
+    "recovery": "Level-owned failover with checkpoints; MC7-REPAIR2 and MC7-H7R recovered on nvidia/z-ai/glm-5.3-flash after free-pool exhaustion",
+    "current_gate": "Independent content/representation verdict, then pin-bound packaging and restored-backup proof"
+  },
+  "independent_review_round1": {
+    "verdict": "REJECT — correction round required; packaging formally blocked",
+    "reviewer_agent_id": "afb9a038-d659-42bb-bd8a-cc4a72e2af91",
+    "solid_core_reproduced": "canonical 196=165+31, 7/99/59/31, 194 keys, HF/Suno legitimate, 471/467 metrics, 244 located records, 23 sources/187 review rows, 82,261 recalc cells zero errors, initial_rejected 6/6",
+    "defect_classes": [
+      "B1 evidence defensibility",
+      "B2 variant-review genuineness",
+      "M3 145 chosen_values contradict sealed values",
+      "M4 stale/false URL_METRICS internals",
+      "M5 281 caveat and unaudited 537/507 derivatives",
+      "M6 stale insights and missing quote locators",
+      "M7 malformed architecture/overflow cells",
+      "M8 prohibited P05 token shipped",
+      "M9 stale S30 hash/counts",
+      "M10 QA inconsistencies",
+      "m11 aggregate-only redirect/error-page labels",
+      "m12 Company_View rule and nonexistent recheck script"
+    ],
+    "repair_dispatch": "addendum 7 to MC7-REPAIR; C2 last, then deterministic QA + SV --strict + zero-P05 scan + two-run byte determinism"
+  },
+  "independent_review_round2": {
+    "planned_reviewer_provider": "opencode/nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+    "creation_gate": "Only after repaired candidate and deterministic QA are ready",
+    "independence": "Different from Claude candidate writer, Kimi repair lane, GLM L0 and subq CEO reviewer; original REJECT evidence supplied but fresh verdict required",
+    "steering_message_id": "6e91b924-3f42-45a9-b890-6f35cfd61f45"
+  },
+  "repair_steering_message_id": "981e9fbd-e4e3-464a-80c3-3e4c750eaf6f",
+  "packaging_preparation": {
+    "state": "REV3_HARDENING_COMPLETE; GATE_CLOSED_ON_LIVE_SOURCE_DELTA; EXECUTION_STILL_UNAUTHORIZED",
+    "rev3_live_fire": {
+      "source_pin_before": "18 files / 4,233,826 bytes",
+      "source_pin_after_detected_delta": "5,084,800 bytes across 6 repaired files",
+      "gate_result": "SOURCE PIN DELTA — CLOSED; nothing packaged and no self-repin",
+      "interpretation": "Consistent with MC7-REPAIR in-flight mirror refresh; final state must be reconciled by repair completion report",
+      "required_authorization": "New token bound to NEW final pin only after repair report, SV --strict, zero-P05 scan, two-run determinism, CEO re-review and fresh Nemotron verdict sequence",
+      "l0_report_message_id": "8e9d6f82-aabe-4835-8b5d-a510390ebbf1"
+    },
+    "negative_authorization_battery": {
+      "verdict": "PASS — 50 CLI cases + 13 harness variants; every refusal path held and gate stays CLOSED",
+      "evidence": "work/mc007/packaging/negative_battery/ REPORT.md d87df17f… and REPORT_EVIDENCE.sha256 016d30f6…",
+      "nothing_written": "401-file diff has zero packaging changes; 8 root seals and 18 delivery files unchanged; no auth file, backup dir or new ZIP",
+      "next_assignment": "On-call for final pin validation only after content approval and new L1 pin-bound authorization; no duplicate packaging work",
+      "l1_message_id": "f485bbbe-e1ac-4c3b-b7e0-5152c43b8e58"
+    },
+    "reaudit": {
+      "verdict": "GATE_SAFE — 0 blocker / 0 major / 5 minor / 1 documented residual",
+      "bare_invocation": "exit 3 with nothing written",
+      "source_pin": "18 files / 4,233,826 bytes, pin sha 8118c8e1…",
+      "prepared_manifest": "PREPARED_SHA256.txt 9/9 OK",
+      "authorization_file_exists": false,
+      "delivery_backup_directory_created": false,
+      "cp_backup_directory_created": false,
+      "minor_hardening": ["H2 --prepare-pin under --force", "H3 --temp-root validation", "H4 packaging-root overwrite of unsealed gate code", "H5 manifest self-integrity pinning", "H6b restore manifest subset-of-source"],
+      "residual": "H1 raw-tool worker could write AUTHORIZATION.md itself; accepted with mitigation",
+      "planned_l1_authorization": "L1 quotes exact token bytes plus AUTHORIZATION.md sha256 in written message; MC7-PACK and MC7-CEO independently verify the created file before any gate opens; scripts cannot write the auth file",
+      "artifacts": "work/mc007/review/ceo_packaging_gate/RE_AUDIT_REPORT.md and RE_AUDIT_findings.json",
+      "l0_report_message_id": "bd4db02a-9746-42bb-a023-de87e98de461"
+    },
+    "artifacts": "work/mc007/packaging/",
+    "audit_artifacts": "work/mc007/review/ceo_packaging_gate/",
+    "audit_verdict": "DEFECTS_FOUND — 2 MAJOR / 5 MINOR / 0 BLOCKER; static only",
+    "major_defects": [
+      "G1 — bare script invocation could create ZIP without an authorization flag/file",
+      "G2 — P0 did not pin reviewed bytes and P1 allowed delta-continue"
+    ],
+    "minor_defects": [
+      "G3 — output paths not allow-listed; sealed-file overwrite possible",
+      "G4 — CRC checked names but not member hashes against manifest",
+      "G5 — restore/read proof counted top-level files only"
+    ],
+    "revision": "MC7-PACK re-dispatched for mechanical authorization + reviewed-bytes pinning + output allow-list + member-hash CRC + recursive restore proof; MC7-CEO will independently re-audit before readiness",
+    "delivery_backup_directory_created": false,
+    "cp_backup_directory_created": false,
+    "independent_gate_audit_assignment": "MC7-CEO to audit packaging scripts/plan under work/mc007/review/ceo_packaging_gate/ without running packaging",
+    "steering_message_id": "fa234941-0aff-4f7c-86c9-d978c6176247",
+    "l0_audit_report_message_id": "7f57a67c-7136-40b3-a52a-7689009b84da"
+  },
+  "package_containment": {
+    "baseline": "824 locators: 196 RESOLVED_IN_PACKAGE / 386 REQUIRES_OUT_OF_PACKAGE declared / 242 UNRESOLVED",
+    "post_repair_target": "438 RESOLVED_IN_PACKAGE / 386 declared out-of-package / 0 UNRESOLVED with --strict exit 0",
+    "resolution_rules": "185 research ordinals use minimal in-package ROW_EXTRACT provenance extracts; 57 insight referents use declared verbatim excerpts; no full A/B/C tables shipped",
+    "e4_l1_ruling": "Embed E4 verbatim excerpt with path, source/content SHA and exact locator; sealed-pinned external reference does not satisfy containment",
+    "steering_message_id": "60bed282-9c00-4179-bf92-633dbca0fc1b"
+  },
+  "sv4_unbound_classification": {
+    "canonical_binding_defects": 0,
+    "in_scope_unbound_rows": 50,
+    "duplicate_rows": 13,
+    "hold_context": 2,
+    "legitimate_support": 33,
+    "orphan_defects": 2,
+    "handling": "Bind only provenance for Luma AI and Reuters Connect; add two L1_ADJUDICATION_PENDING conflict rows; sealed canonical untouched"
+  },
+  "structural_backlog": {
+    "b_global_labs_actual_vs_documented": "28 vs 18 (+10)",
+    "c_media_channels_actual_vs_documented": "153 vs 117 (+36)",
+    "post_d_source_rows": 46,
+    "uncanonicalized_support_companies": 33,
+    "l1_decision": "DISCLOSE_AS_ISOLATED_PENDING_BACKLOG_ONLY; no adoption, no contact research, no count inflation; future adjudication requires fresh owner-directed round",
+    "steering_message_id": "919192fc-9abf-42c5-8167-2931e75849c4"
+  },
+  "l0_cell_report_message_id": "b465a985-cbe0-443a-b27d-597182153faf",
+  "repair_sequence": "REPAIR -> deterministic QA -> MC7-SV -> MC7-CEO -> MC7-IR -> only then L1 packaging authorization",
+  "memory_side_lane": {
+    "status": "DEFERRED_UNTIL_AFTER_MC007_DELIVERY",
+    "snapshot_integrity": "append-only snapshots intact; render byte-deterministic; canonical A-section and MANIFEST pass",
+    "verifier": "65/67 with cross-store duplicate-classification and P05-boundary phrasing failures requiring later review",
+    "incident_actor": "MC7-PACK2 bb0f8f3c-a3d7-4273-8a37-98887e2cad39, session ses_d855353eeffdpX8Farx19L4pHG, ran build_raw_mediacell.py all at 2026-12-15T17:16:22.629Z and completed 17:16:27.800Z; not the L1 heartbeat",
+    "later_sync": "Same session at 18:09:42Z produced 104 snapshots and raw hash a2287b481e10…; safe checkpoint must use current bytes and disclose drift",
+    "l1_evidence_message_id": "f57c7dea-edaf-4364-b9a1-ce1e16ad0365",
+    "delivery_impact": "No mid-delivery snapshot or MC-007 artifact changes authorized"
+  },
+  "source_variant_artifacts": "work/mc007/review/source_variant/",
+  "locator_integrity": {
+    "locators_scanned": 824,
+    "reproducible": 817,
+    "not_reproducible": 5,
+    "ambiguous_referent": 2,
+    "reproducer": "work/mc007/review/source_variant/evidence_locator_integrity.py",
+    "result": "Two-run byte-identical; 762 exact content matches across 766 EVIDENCE rows; 12 source groups have contiguous ordinals",
+    "current_bounded_task": "Classify ~54 unbound evidence rows as LEGITIMATE_SUPPORT/HOLD_CONTEXT/ORPHAN_DEFECT/DUPLICATE_ROW for repair and re-review"
+  },
+  "l1_baseline_reconciliation": {
+    "record": "work/mc007/review/l1_baseline/reconciliation_2026-12-16.json",
+    "result": "PASS — canonical stage byte-identical to sealed de1cb7bb; 196 route rows (165 active+31 HOLD), 194 keys, 471 occurrences/467 exact+normalized, 0 malformed, all 196 rows have URLs, HF/Suno legitimate alternatives",
+    "remaining_gate": "Does not clear repair/stabilization blockers or packaging prohibition",
+    "l0_message_id": "0e868497-47c1-4ec2-923f-d996696c35c9"
+  },
+  "sv2_incremental_findings": {
+    "result": "81/89 checks pass; five flags blocking stabilization",
+    "artifacts": "work/mc007/review/source_variant/incremental/",
+    "flags": [
+      "F1 BUILD_SUMMARY.json absent",
+      "F4 139 blank-priority evidence rows and divergence 218 vs stale 216",
+      "F3 duplicated trailing headers in four stage files",
+      "F2 phantom independent_url_recheck_mc7g2.py",
+      "F7 two bare-281 excerpts"
+    ],
+    "l0_message_id": "0e868497-47c1-4ec2-923f-d996696c35c9"
+  },
+  "source_variant_reproduction": "python3 work/mc007/review/source_variant/verify_source_variant.py",
+  "l0_steering_message_id": "46bd09f2-04c5-43cb-8586-0cde90d9db52",
+  "worker_failover_recovery": {
+    "event": "MC7-REPAIR 23398868 and MC7-H7 fec2ea12 closed externally at ~2026-12-15T12:56–12:57Z; closer unlabeled; no cause guessed",
+    "repair_replacement": "MC7-REPAIR2 761351e1-c436-443e-934d-9764b26b1ec2 re-routed in place to nvidia/z-ai/glm-5.3-flash after DeepSeek start failed at birth",
+    "hack7_replacement": "MC7-H7R e3c9472b-406c-4dba-a095-67d7dd3ae753 re-routed in place to nvidia/z-ai/glm-5.3-flash after MiMo start failed at birth",
+    "provider_constraint": "opencode FREE usage pool exhausted; documented fallback per V4 §2.2, registry IT-17, not cosmetic concurrency",
+    "correction_message_id": "4fe998f8-2039-41c3-8643-3b48bbf7ee49",
+    "durable_repair_scope": "work/mc007/repair/REPAIR_SCOPE.md persists the full repair contract independent of session closure",
+    "completed_work_duplicated": false,
+    "gates_changed": false,
+    "l0_report_message_id": "ed07b1a4-3ab6-4976-816b-7866c12b17bd"
+  },
+  "hack7_adoption": {
+    "packet_sha256": "268e74e146b1f5899b12d07e2c37ae34d2a0be6d52a632b2ca635ae38fa9e2fd",
+    "master_spec_sha256": "7aa4504ca744499ac157aed4bcf1539ef3e267e7f4191cb0e2a1fc233cf996ac",
+    "south_core_sha256": "d12825a7fa95f3b49e66f1fc66019a7c226a1f448cef93af1e2968937bf87e5e",
+    "worker_agent_id": "e3c9472b-406c-4dba-a095-67d7dd3ae753",
+    "lane": "MC7-H7R",
+    "output_root": "work/hack7_adoption/",
+    "non_interference": "No writes to existing harness, MC-007 candidates, seals, South or other review directories; MC-007 repair/QA/review continues",
+    "initial_provider_error": "hy4-flash-free free usage limit reached before adoption evidence",
+    "recovery": "hy4 -> DeepSeek free-limit failure -> Kimi recovery -> external closure of original MC7-H7; replacement MC7-H7R e3c9472b on opencode/mimo-v2.6-flash-free resumed from generic-core checkpoint; no duplicate healthy lane",
+    "closure_recovery_message_id": "ed07b1a4-3ab6-4976-816b-7866c12b17bd",
+    "completion_gate": "COMPLETED — VERIFIED for isolated development-time adapter; L1 reproduced 10/10 gate with all return codes 0 and independent Nemotron reviewer READY on all ten §8 items",
+    "l1_acceptance_record": "05_returns/mediacell/HACK7-2026-12-15_L1_ACCEPTANCE.md",
+    "writer_candidate": "docs/ACCEPTANCE_REPORT.md and evidence_l0_verify/gate_run.json reproduce pass=10/fail=0; only per-item seconds timing fields vary",
+    "first_reviewer": "MC7-H7-REV 1e809d8d-6161-4cd0-99c5-a064bdd51dc6 on codex/gpt-6-luna failed immediately on usage limit before evidence",
+    "reviewer_recovery": "L1 directed replacement on opencode/nvidia/nvidia/nemotron-3-ultra-550b-a55b from stopped-writer checkpoint; no duplicate healthy review",
+    "reviewer_recovery_message_id": "f4bd9f3c-5ba8-46ab-9093-04957b15ac5c"
+  },
+  "v7_application": {
+    "source_sha256": "84eed6eccac78439250c20788c81e1fde4a76f6c37ee1cddd37b0d1d389d109a",
+    "application_packet_sha256": "3f11275d8f7fcc343949b1a156052eab13805839cf3ce310e51ab5f2e23301b4",
+    "l0_message_id": "4a253d15-26b7-4747-9909-6fe0e3dab12e",
+    "rules": "§11 hierarchical recovery; §13–14 Hack7 + South/RAG-RL mechanics reuse after inspection only; §21 runtime evidence/status format on every meaningful report",
+    "hack7_reviewer": "MC7-H7-REV3 db02182f-1a45-4bd1-9939-ae6af9648160 on Nemotron, running independently after Codex failure and pre-evidence Claude supersession",
+    "market_research_worker": "MC7-MRR f2af2b28-a9c4-4460-b8f0-387e705eed71 recovered on nvidia/z-ai/glm-5.3-flash after Kimi content-safety rejection during rendered-image review; remaining QA is text-only",
+    "market_research_recovery": {
+      "existing_artifacts": "DOCX, 43-row evidence CSV, content.json, rendered PDF with 13 pages and read-back text are preserved",
+      "error": "input rejected by content safety screening during rendered-image review at 2026-12-15T21:06:18Z",
+      "recovery": "Same worker resumed on GLM with no report regeneration, no screenshots/images/raw reprocessing; only DOCX/XML/text/pdfinfo/deterministic QA",
+      "message_id": "3ef3bf99-af65-470a-bf03-fc5b6e9a96fb",
+      "qa_review": "MEDIACELL_MARKET_RESEARCH_QA.json now exists but is NOT final: A4 rank-core check and B3 http(s)-only check are over-strict and are being corrected by MRR3; no acceptance until corrected QA and L0 verification"
+    }
+  },
+  "disk_constraint": {
+    "state": "ACTIVE — /dev/disk3s1 100% used, ~2.2 GiB free",
+    "rules": "No new model/tool downloads or installs; small DOCX/evidence writes only; no large temp artifacts or repeated renders",
+    "errno_28_handling": "Stop the failed write, preserve partial checkpoint and report exact file path/error instead of retrying; no unrelated deletion or cleanup",
+    "l0_message_id": "b61a082e-4626-43f5-99c4-9daba8c92e4d"
+  },
+  "log_discipline_incident": {
+    "protocol": "04_dispatch/LOG_APPEND_PROTOCOL.md",
+    "observed_damage": "delivery_log.jsonl is 791 bytes / 0 lines / no newline bytes; rebuild copy has 124 lines / 57,217 bytes",
+    "action": "No rewrite or repair by mediaCell; L2 owns recovery from canonical rebuild + git",
+    "rules": "Portfolio log append-only via >> with one newline-terminated JSON object per line; routine cell checkpoints/worker statuses/MRR/repair/QA use mediaCell-local logs only; only completion/blocker/escalation/failover/verdict goes through L1 to portfolio log",
+    "l0_message_id": "846deb90-f180-48cb-8e7d-427746a60642",
+    "l0_ack_rewrite": "L2 confirmed MEDIACELL_LOG_PROTOCOL_ACK was itself a full-file rewrite of delivery_log.jsonl (single line/no newline), clobbering the recovered 125-line log; L2 repaired to 127 lines with ACK preserved",
+    "enforcement_message_id": "6399f701-bb48-46c0-b0b5-f9fe3e22c433"
+  },
+  "opencode_infrastructure_recovery": {
+    "incident": "OpenCode server at 127.0.0.1:49374 stopped accepting connections (ECONNREFUSED) at 2026-12-15T21:21:47Z; prior L0, repair, packaging and MRR2 all errored",
+    "recovery_l0": "28a3bd57-e998-4614-a84a-2e3426766c82 on claude-sonnet-5-5",
+    "workers": [
+      "MC7-REPAIR3 8b198d4a-c753-498e-8a76-38c6b3be0254",
+      "MC7-SV3 a39de773-9da0-4b3b-9380-4b9609f37928",
+      "MC7-PACK3 b1e2f28b-f457-41c6-a6c5-b80cd68d9ef9",
+      "MC7-CEO3 dc67e6b9-8192-422f-88eb-e2aaa48041a1",
+      "MC7-MRR3 b025817e-e212-461b-b7f4-7d162a4b86a7"
+    ],
+    "strategy": "Checkpoint-preserving replacement on Claude after verified infrastructure failure; no duplicate healthy boss or completed work restart",
+    "l0_message_id": "b62c4718-6801-4fe3-a0cd-a653dd28c2c4",
+    "packaging": "UNAUTHORIZED"
+  },
+  "continuous_supervision_heartbeat": {
+    "id": "e33f514a",
+    "cadence": "*/15 * * * * Asia/Kolkata",
+    "status": "active",
+    "purpose": "Persistent L1 strategic loop and worker-state/artifact inspection until whole verified completion; no one-round idle boss",
+    "duplicate_schedule_created": false
+  },
+  "packaging_authorized": false,
+  "external_send": false,
+  "final_acceptance": "PENDING_CORRECTION_AND_INDEPENDENT_REVIEW"
+}

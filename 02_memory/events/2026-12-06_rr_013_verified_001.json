@@ -1,0 +1,28 @@
+{
+  "event_id": "2026-12-06_rr_013_verified_001",
+  "ts": "2026-12-06T23:18:00+05:30",
+  "type": "L1_RETURN_VERIFICATION",
+  "project": "rag_rl",
+  "packet_id": "RR-2026-12-06-013",
+  "executing_agent_id": "4072108c-7dca-4d7c-aff9-8837012b8c0d (continuation lead after 0a5ef5e2 route-death on deepseek free limit; prior artefacts re-verified and completed by continuation)",
+  "agent_lifecycle_at_verification": "idle/closed (finished)",
+  "return_path": "05_returns/rag_rl/RR-2026-12-06-013_return.md",
+  "return_sha256": "3f748770721cc9efd7b3f2699cf37e4a9f6472558871a43237f838fc25625fce",
+  "verdict": "PASS. Root cause proven from the frozen key itself: the 0.04 discrepancy is in the key's 2025 DERIVED total, not on any page. No mechanism warranted; owner key decision required.",
+  "claims_confirmed": [
+    {"claim": "Return/CP sha 3f748770... identical (cmp clean); key file sha 43fe3f77... and corpus d7592ede... unchanged; freezes 9/12/54; EXPERIMENTS diff 24/0", "evidence": "shasum + cmp + freeze greps + git numstat by L1", "confidence": "high"},
+    {"claim": "Key decomposition: 2025 total_borrowings value 23031.03 label DERIVED arithmetic 'non-current borrowings 15780.77 plus current borrowings 7250.22 is 23031.03' — components sum to 23030.99, stated total is arithmetically wrong by 0.04; components individually SOURCE-labelled with page evidence", "evidence": "L1 read experiment/keys/ULTRACEMCO.json facts directly: 2025 entry carries exactly that arithmetic string and component values; 15780.77+7250.22=23030.99 (recomputed)", "confidence": "high"},
+    {"claim": "2024 (5307.78+4990.61=10298.39) and 2023 (5356.41+4544.37=9900.78) key arithmetic is correct and matches printed pairs", "evidence": "same key entries read by L1; sums recomputed exact at 2dp", "confidence": "high"},
+    {"claim": "No same-page pair/triple sums exactly to 23031.03 (0 exact in 25816 primary / 159410 secondary evaluations per return trace artefacts); printed pair is near-miss -0.04", "evidence": "trace.json/trace_summary artefacts present (23:03-23:05 window, inherited + re-verified by continuation lead with reverify.py ALL PASS per return); L1 accepts traced search as artefact-backed (search script + outputs on disk, freeze logs byte-identical f0802899... verified)", "confidence": "high"},
+    {"claim": "V3 refusal mechanism: promoted standalone p16 (13859.72) + consolidated p3 (15780.77) both own-current trigger cross-filing disagreement rule engine/run_checklist.py:891-903 -> None; cash refused same way", "evidence": "return traces reads to page cells (resolver_trace artefacts 23:03); code citation present for verification-on-read; no engine edit (mtimes/find clean)"}
+  ],
+  "defects_found_in_the_return": [],
+  "substantive_finding": "The frozen ULTRACEMCO key's 2025 total_borrowings (23031.03) does not equal the sum of its own SOURCE components (15780.77+7250.22=23030.99) — the 0.04 is a key arithmetic error, isolated to 2025 (2024/2023 arithmetic correct and page-matched). Consequently NO page-faithful mechanism can bind 2025 borrowings correctly against this key: RR-012's V1/V2 wrong bind (23030.99) was the page telling the truth. Options are owner-level: correct the key total to 23030.99 (amended key + re-freeze discipline, separate packet), or leave key and accept permanent 1-wrong-or-unbound on this fact. Continuation lead correctly recommends no mechanism packet. Route-death note: prior lead died on deepseek free limit after writing trace artefacts; continuation on tinsel-alpha re-verified inherited artefacts byte-identically before completing — no evidence lost.",
+  "risks_carried_forward": [
+    "Key correction changes a frozen key — requires owner-approved packet with re-freeze + full re-verification; until then ULTRACEMCO borrowings 2025 is unbindable-without-wrong under every measured mechanism.",
+    "Other DERIVED key totals across rooms may carry similar arithmetic slips — a key-arithmetic audit (declared components vs stated totals, all rooms/facts) is the natural next census (candidate RR-015 if Srujan directs).",
+    "Free-tier route mortality is now recurrent (minimax-code plan, deepseek free, big-pickle, openrouter daily) — seaglass/tinsel probed as fallbacks; monitor per cycle."
+  ],
+  "next_dispatch": "RR-2026-12-06-014 (SBILIFE insurer-scope simulation over copies, preregistered key-blind scope-detection variants) — keep-working directive, fresh lead rotated to seaglass-alpha-free route",
+  "confidence": "high"
+}

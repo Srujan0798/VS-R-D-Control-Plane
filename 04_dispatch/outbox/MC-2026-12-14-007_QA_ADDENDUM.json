@@ -1,0 +1,55 @@
+{
+  "packet_id": "MC-2026-12-14-007_QA_ADDENDUM",
+  "parent_packet_id": "MC-2026-12-14-007",
+  "created_date_ist": "2026-12-14",
+  "target_agent_id": "7a17527a-f0dd-4d45-8a5c-40db4d77e18f",
+  "source_baseline": "/Users/srujansai/Desktop/VS R&D CP/05_returns/mediacell/PRE_MC007_BASELINE_2026-12-14.json",
+  "mandatory": true,
+  "summary": "Add explicit route-row versus company-key accounting and reproducible URL metrics. Do not claim 196 unique companies or 281 URLs unless independently proved. Preserve sealed canonical bytes; route any real defect through L1.",
+  "l1_independently_reproduced_baseline": {
+    "canonical_sha256": "de1cb7bbf404314d8c1b6960fbc01262122b67f0ba5107ee1df50a39d184923c",
+    "route_rows": 196,
+    "normalized_company_keys": 194,
+    "normalization_rule": "lowercase company, then remove every non-[a-z0-9] character",
+    "duplicate_company_keys": [
+      {
+        "company": "Hugging Face",
+        "normalized_key": "huggingface",
+        "rows": [
+          {"csv_row": 46, "priority": "P2", "route": "OFFICIAL_FORM", "contact": "https://huggingface.co/contact/sales|https://huggingface.co/enterprise"},
+          {"csv_row": 128, "priority": "P3", "route": "FALLBACK_LOW_FIT", "contact": "press@huggingface.co"}
+        ]
+      },
+      {
+        "company": "Suno",
+        "normalized_key": "suno",
+        "rows": [
+          {"csv_row": 91, "priority": "P2", "route": "GENERAL_ALIAS", "contact": "support@suno.com|https://sunomusic.typeform.com/to/CNlOMEPu"},
+          {"csv_row": 155, "priority": "P3", "route": "FALLBACK_LOW_FIT", "contact": "https://suno.com/careers"}
+        ]
+      }
+    ],
+    "source_url_occurrences": 471,
+    "unique_exact_url_strings": 467,
+    "unique_conservatively_normalized_urls": 467,
+    "malformed_url_occurrences_under_declared_rule": 0,
+    "rows_with_at_least_one_source_url": 196,
+    "maximum_urls_on_one_row": 7
+  },
+  "required_qa_outputs": [
+    "MEDIACELL_DUPLICATE_COMPANY_DECISIONS.csv — every duplicate normalized key, every row/route/priority/contact, and a source-backed decision proving legitimate distinct route alternatives versus a dedup defect. Do not silently collapse or delete either Hugging Face or Suno record.",
+    "MEDIACELL_COMPANY_VIEW.csv — exactly 194 normalized company keys with all linked route row IDs. Include an explicit deterministic company-status derivation rule and explain that 196 is the route-record count, not the unique-company count.",
+    "MEDIACELL_URL_METRICS.json — reproducible definitions and counts for source_url_occurrences, unique_exact_url_strings, unique_normalized_urls, malformed URLs, normalization changes, URLs per accepted row, and evidence-verified URL counts broken down by status/source.",
+    "Workbook CEO_Summary and QA_Receipts must state 196 route records / 194 normalized companies and must not equate accepted route rows with unique companies."
+  ],
+  "url_metric_rules": [
+    "Split source_urls on the literal pipe character and trim surrounding whitespace. Report raw occurrences before deduplication.",
+    "Report exact unique strings separately from normalized URLs. Normalization must be conservative and deterministic: trim whitespace and remove only documented trailing prose punctuation; never rewrite schemes, hosts, paths, queries, fragments or trailing slashes merely to increase agreement.",
+    "Malformed check: http/https scheme, nonempty netloc, no whitespace/control characters, and no documented trailing prose punctuation after normalization. Preserve raw and normalized values plus row ID for every exception; zero exceptions must be reproduced, not assumed.",
+    "Evidence-verified URLs are a separate metric from strings present in the CSV. Count only URLs with a located verification record, and break down HTTP 200, redirects, 403/other access states and unverified/unknown. Do not call all 467 verified unless every one has evidence.",
+    "The historical 281 figure must not be reused unless independently recomputed from the actual verification artifacts. If 281 is a verified subset, state its exact definition and evidence coverage relative to the 467 present strings.",
+    "All Active/HOLD and company views must trace back to stable route row IDs; no company-level dedup decision may silently alter the sealed baseline. Any actual canonical defect goes into MEDIACELL_CONFLICT_DECISIONS.csv for L1 adjudication rather than being silently repaired."
+  ],
+  "acceptance_addition": "Independent verifier must reproduce 196/194/471/467 from the accepted baseline and verify the final package explains all duplicate company keys and every URL metric. Any count mismatch is a rejection unless explicitly explained with row-level evidence.",
+  "excluded_scope": "No sealed-byte edits, silent row removal, silent company merge, inflated unique-company or verified-URL claim, external send, P05 content or deletion."
+}

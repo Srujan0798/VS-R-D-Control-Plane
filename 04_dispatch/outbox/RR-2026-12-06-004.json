@@ -1,0 +1,48 @@
+{
+  "packet_id": "RR-2026-12-06-004",
+  "source_event_id": "2026-12-06_rr_003_verified_001",
+  "created_at": "2026-12-06T14:30:00+05:30",
+  "target_project": "rag_rl",
+  "target_agent_id": "fb3dd4f2-dd46-4a55-9063-9cb7da8cf146",
+  "classification": "ASSIGNMENT",
+  "priority": "HIGH",
+  "summary": "Fix the stale 'three companies' contradiction at line 57 of reports/vinay-results-draft-2026-12-06.md (+ .docx, NOT SENT), build pre-registered RR-L11 Figure Certifier v3 (E11r2) with class-level continuation-page scope inheritance, and run deterministic retrieval-pool ablation (N2 Part B deterministic arms: full scan vs BM25 top-20 vs folder-date/recency top-40) on frozen engine v18 across all 18 keyed rooms without touching frozen v18 files or pulling Ollama models.",
+  "source_evidence": [
+    "02_memory/events/2026-12-06_rr_003_verified_001.json: L1 verification of RR-2026-12-06-003 plus audit findings.",
+    "RAGRL/reports/vinay-results-draft-2026-12-06.md line 57: stale sentence ('The three companies that pass from the exchange set are a set of three, not a market result') contradicts line 13 ('On the 13 companies from the public exchange, 10 pass the per-company bar': 9/12 keyed + Reliance 2/3 unkeyed).",
+    "experiment/RETURN.rr-2026-12-06-003.md: certify_v2 caught 316/316 mutations (1.0000) with 0 false alarms in 18/19 rooms, and 7 P3_SCOPE_NOT_ON_PAGE false alarms on untitled continuation page ...e859dbc8a75d::p31 in Grasim (where p30 carries the Consolidated balance-sheet title).",
+    "private/boss/protocols/N2-model-path-more-rooms.md & ollama list (empty: 0 local Ollama models installed; no-pull rule keeps Ollama arms unrun while deterministic pool arms run CPU-only)."
+  ],
+  "instructions": [
+    "Skill block first. Respect the external-directory rule: read and write strictly inside /Users/srujansai/Desktop/RAGRL/. Read this packet from _inbox_from_L1/RR-2026-12-06-004.json and write your return to experiment/RETURN.rr-2026-12-06-004.md (L1 will copy it to CP).",
+    "Verify engine v18 9-file freeze checksums pass 9/9 before starting and keep all 9 frozen engine files, scorers, answer keys, and engine/certify_v2.py untouched throughout.",
+    "Task 1 — Fix Line 57 Contradiction in Dated 2026-12-06 Local Vinay Drafts (NOT SENT): Update reports/vinay-results-draft-2026-12-06.md line 57 so it aligns with line 13 (10 of 13 exchange companies pass — 9 of 12 keyed plus Reliance 2 of 3 unkeyed — while clearly stating the 12-company keyed sample is still a small benchmark sample, not a market guarantee). Regenerate reports/RAGRL - Example results for Vinay - 2026-12-06.docx using scripts/md_to_docx.py and check that zero internal file paths or numeric contradictions exist. Keep all 3/4 Dec files untouched.",
+    "Task 2 — RR-L11 Figure Certifier v3 (E11r2, Pre-registered Continuation-Page Scope Inheritance): Write experiment/PREREG.rr-l11-certifier-v3.2026-12-06.md BEFORE coding, then experiment/tests_rr_l11_v3.py, then standalone sidecar engine/certify_v3.py (leaving certify_v2.py intact). Define a class-level structural continuation rule (NOT Grasim-fitted): when page doc::p has zero standalone/consolidated scope words and zero new statement or auditor-report title break, allow scope_mode='inherited_prev_page' from immediate predecessor doc::p-1 of the exact same filing ONLY when doc::p-1 carries an explicit balance-sheet title with a single unambiguous scope word AND period column headers compatible with the row. Held-out unit fixtures MUST test and reject: (a) p-1 Consolidated + p printing Standalone; (b) p-1 Consolidated + p separated by an auditor/notes break or mismatched period columns; (c) non-adjacent p-2 inheritance; paired with clean 2-page continuation controls. Run python3 engine/certify_v3.py --all across all 19 v18 rooms and report exact clean figures certified, false alarms/room (target <=1), and mutation catch rate (target >=0.95) honestly.",
+    "Task 3 — Deterministic Retrieval-Pool Ablation on Frozen v18 (N2 Part B Deterministic Arms, CPU-only, Zero Downloads/Ollama): Note ollama list is empty so Ollama ranking arms remain honestly unrun under the no-pull rule. Write experiment/PREREG.retrieval-pool-v18.2026-12-06.md BEFORE running. Under private/experiment/n2/, build a read-only wrapper feeding frozen engine v18 three deterministic page pools across all 18 keyed rooms (12 keyed benchmark + 6 dev): (A) Full-room scan (stored v18 baseline), (B) Top-20 BM25 pages per balance-sheet query, (C) Deterministic folder-and-date/recency top-40 pool (matching the indexfirst rule-table style). Score bound balance sheets, bound known-key figures, and wrong figures using the frozen scorers without editing keys/scorers/engine, and write experiment/RESULTS.retrieval-pool-v18.2026-12-06.md answering how close bounded deterministic pools get to full scan while keeping 0 wrong.",
+    "Re-verify engine v18 9/9 freeze sha256, re-run experiment/tests_rr_l11_v3.py, engine/certify_v3.py --all, and verify retrieval-pool outputs, append STATUS.log, and write experiment/RETURN.rr-2026-12-06-004.md."
+  ],
+  "acceptance_criteria": [
+    "Engine v18 9-file freeze passes 9/9 before and after; zero frozen engine files, scorers, answer keys, or certify_v2.py modified.",
+    "reports/vinay-results-draft-2026-12-06.md & .docx have zero contradiction at line 57, remain NOT SENT, and preserve 3/4 Dec files untouched.",
+    "PREREG.rr-l11-certifier-v3 predates tests_rr_l11_v3.py and certify_v3.py; held-out fixtures pass 100%; certify_v3.py --all reports exact per-room false alarms and mutation catch rate honestly.",
+    "PREREG.retrieval-pool-v18 predates retrieval-pool runs; RESULTS.retrieval-pool-v18 reports all 18 keyed rooms across Full, BM25-20, and Folder-Date-40 pools with frozen scorer metrics and sha256s.",
+    "STATUS.log and experiment/RETURN.rr-2026-12-06-004.md completed with reproducing commands."
+  ],
+  "deadline": null,
+  "dependencies": [
+    "Verified engine v18 baseline, frozen scorers, and certify_v2.py baseline",
+    "Workspace-local packet and source event in RAGRL/_inbox_from_L1/"
+  ],
+  "excluded_scope": [
+    "No edits to frozen engine v18 files, scorers, answer keys, or certify_v2.py; no Ollama pull or model downloads; no git push; no deletion; no Vinay contact."
+  ],
+  "confidence": "high",
+  "approval_required": false,
+  "delivery_status": "completed",
+  "workspace_packet_path": "/Users/srujansai/Desktop/RAGRL/_inbox_from_L1/RR-2026-12-06-004.json",
+  "workspace_source_event_path": "/Users/srujansai/Desktop/RAGRL/_inbox_from_L1/RR-2026-12-06-004.source_event.json",
+  "acknowledged": true,
+  "return_path": "05_returns/rag_rl/RR-2026-12-06-004_return.md",
+  "return_sha256": "3fcc13fe3d1521e406fc1982346abe11665d356239b5a59ae8a4d8bcb8955eee",
+  "verification_event_id": "2026-12-06_rr_004_verified_001"
+}

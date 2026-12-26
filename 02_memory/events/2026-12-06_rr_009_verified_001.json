@@ -1,0 +1,28 @@
+{
+  "event_id": "2026-12-06_rr_009_verified_001",
+  "ts": "2026-12-06T21:52:00+05:30",
+  "type": "L1_RETURN_VERIFICATION",
+  "project": "rag_rl",
+  "packet_id": "RR-2026-12-06-009",
+  "executing_agent_id": "2b688a1f-b057-4c4b-8c8c-221cdbfe95b2",
+  "agent_lifecycle_at_verification": "idle/closed (finished)",
+  "return_path": "05_returns/rag_rl/RR-2026-12-06-009_return.md",
+  "return_sha256": "ad67df302ee6e3e9ca7d5b9249433602fe376f7e900b6736608abbe824d36221",
+  "verdict": "PASS. D1 adoption evidence package complete: inputs reconcile to RR-007 exactly before certification; certify_v3 certifies all D1 bound figures with zero false alarms.",
+  "claims_confirmed": [
+    {"claim": "Return sha ad67df30... identical in both copies; emitter e9f5bce3..., adapter 0bb07911..., certify JSONs 6be9fab1.../232c6edd...", "evidence": "shasum -a 256 reproduces all hashes from the agent report", "confidence": "high"},
+    {"claim": "Freezes intact: engine 9/9, keys 12/12, registered pools 54/54, D1 pools 54/54; certify_v2 0cb7ed3c... and certify_v3 ce5db574... byte-unchanged (mtimes 14:24/14:32, pre-packet); no engine file modified in packet window; EXPERIMENTS diff 20 insertions / 0 deletions", "evidence": "L1 re-ran all freeze checks (counts 9/12/54/54), git diff --numstat, find engine -newermt packet start empty", "confidence": "high"},
+    {"claim": "D1 inputs reconcile to RR-007 before certification: 37 bound / 132 known-key / 0 wrong / 14 passing; rooms with no bound figures = COALINDIA, SBILIFE, ULTRACEMCO", "evidence": "d1_bound_figures.json status RECONCILED with totals bound 37 known_key 132 wrong 0 passing 14 and rr007_* fields equal; rooms_with_no_bound_figures lists exactly the three blocked rooms", "confidence": "high"},
+    {"claim": "Certifier aggregate: 132 presented, 132 certified, 0 false alarms every room, 264/264 mutations caught (1.0000), 5 Grasim inheritances, fixtures 9/9 per return", "evidence": "d1_certify_v3.json aggregate block matches (figures_presented 132, certified 132, false_alarms 0, mutations_caught/total 264, catch_rate 1.0, inherited 5); per-room records show false_alarms [] and mutation_failures [] on spot-checked rooms including zero-figure blocked rooms handled with catch_rate null, not zero-division accidents", "confidence": "high"},
+    {"claim": "Baseline distinction honest: RR-004 certifier baseline (165/165 over 19 rooms incl. Reliance/full-scan inputs) vs D1 set (132 over 18 keyed rooms, scorer bindings) — different universes, stated in return and JSON baseline_rr004 block", "evidence": "d1_certify_v3.json baseline_rr004 carries source RR-004 (L1-verified) figures separately from D1 aggregate; return adoption table does not conflate them", "confidence": "high"}
+  ],
+  "defects_found_in_the_return": [],
+  "substantive_finding": "The D1 adoption evidence package is now complete on every leg except the decision itself: time (3.261s vs 6.506s registered bar / 5.326s same-run / 9.093s full scan), coverage identical to BM25-20 (37/132/0 wrong/14 passing), pool identity 18/18 (RR-007), and certifier cleanliness (132/132 certified, 0 FA, 264/264 mutations, fixtures 9/9). D1 inherits BM25-20's NTPC PASS->FAIL pool loss exactly — carried verbatim in the return. Nothing was adopted, registered or made default; the decision is Srujan's with a now-complete evidence table.",
+  "risks_carried_forward": [
+    "Certifier pass reuses RR-007's D1 scoring path by import; edge interactions if D1 were adopted as default (different downstream callers) remain unmeasured.",
+    "NTPC loss is a pool effect, not ranker effect — D1 adoption does not mitigate it; full-scan remains the only NTPC-passing arm measured.",
+    "Timing remains machine-state sensitive (RR-007 same-run reference disclosure stands)."
+  ],
+  "next_dispatch": "RR-2026-12-06-010 (COALINDIA corpus-rebuild candidate measurement, sidecar only) — keep-working directive, fresh lead rotated to deepseek route",
+  "confidence": "high"
+}

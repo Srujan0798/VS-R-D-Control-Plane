@@ -1,0 +1,75 @@
+{
+  "packet_id": "MD-2026-12-06-003",
+  "source_event_id": "2026-12-06_medical_blocked_001",
+  "created_at": "2026-12-06T12:15:00+05:30",
+  "target_project": "medical_dataset",
+  "target_agent_id": "43329fe5-ff6a-4c02-8597-19dbf9a24935",
+  "classification": "BOUNDED_NARROWING_ATTEMPT",
+  "priority": "HIGH",
+  "summary": "One registered narrowing attempt on the guarded residual-OTHER rule so that the holdout_v2 leak stays fixed at zero while predictions fall to <=135. The guard is over-firing on its own target class: it fixed the one leak but introduced about three OTHER false positives on the same pure-English title-case pairs. This packet authorises narrowing the guard, not adding new detection power, and not trimming other rules.",
+  "source_evidence": {
+    "source_return": "05_returns/medical_dataset/MD-2026-12-06-002_return.md",
+    "source_event_id": "2026-12-06_medical_blocked_001",
+    "l1_measured_gate_at_2026-12-06T12:02": {
+      "detector_sha256": "d9d7e99f05c2d78a7f89b745d913715d76192d7ec4656ebc78ac21cbce844e5f",
+      "probe_sha256": "41add5114484f82f5ddc9a11d1947bc7c7047d07110738e6c44bb1bce2428c21",
+      "selftest": "RESULT=OK (9 spans, CLI path same)",
+      "negative_probe": "samples=10 failures=0 RESULT=OK",
+      "sets": {
+        "l2": { "leaks": 0, "pred": 557, "gold": 483, "recall": "1.0/1.0/1.0" },
+        "selfcheck": { "leaks": 0, "pred": 552, "gold": 481, "recall": "1.0/1.0/1.0" },
+        "stress": { "leaks": 0, "pred": 549, "gold": 487, "recall": "1.0/1.0/1.0" },
+        "l2_v2": { "leaks": 0, "pred": 587, "gold": 520, "recall": "1.0/1.0/1.0" },
+        "l2_v3": { "leaks": 0, "pred": 178, "gold": 133, "recall": "1.0/1.0/1.0" },
+        "l2_v4": { "leaks": 0, "pred": 457, "gold": 306, "recall": "1.0/1.0/1.0" },
+        "l2_v5": { "leaks": 7, "pred": 441, "gold": 378, "recall": "1.0/1.0/1.0" },
+        "l2_v6": { "leaks": 1, "pred": 768, "gold": 634, "recall": "1.0/1.0/1.0" },
+        "l2_holdout_v2": { "leaks": 0, "pred": 140, "gold": 126, "recall": "1.0/1.0/1.0" }
+      }
+    },
+    "holdout_v2_pure_fp_census": "9 pure false positives: 3x OTHER (shapes L2 L3, L5 L9, L2 L12 on pure-English lines), 3x NAME_P, 1x DATE, 1x FAC",
+    "holdout_v2_rule_attribution": {
+      "_bare_bn_pair_spans": { "pred": 132, "leaks": 12, "dp": -8, "dl": 12 },
+      "_latin_in_bengali_context_spans": { "pred": 137, "leaks": 1, "dp": -3, "dl": 1 },
+      "_latin_disease_class_spans": { "pred": 139, "leaks": 1, "dp": -1, "dl": 1 },
+      "_bn_age90_leftover_spans": { "pred": 140, "leaks": 0 },
+      "_keyword_phrase_id_spans": { "pred": 140, "leaks": 0 },
+      "_cue_person_name_spans": { "pred": 140, "leaks": 0 },
+      "_person_name_spans": { "pred": 140, "leaks": 0 }
+    },
+    "probe_defect": "The negative probe passes. The crash is in the optional attribution sweep only: attribution_sets replaces a rule with lambda text, _o=orig: [] which cannot accept the exclude= keyword that _id_spans is called with at redact_text.py:1927."
+  },
+  "instructions": [
+    "Skill block first, then read the CP return 05_returns/medical_dataset/MD-2026-12-06-002_return.md and this packet. Do not repeat the earlier diagnosis narrative.",
+    "Fix the probe stub signature defect first, so attribution can run to completion: the stub used in attribution_sets must accept and ignore the exclude= keyword argument that _id_spans receives. This is a probe-harness fix only. Do not change detector behaviour to work around it.",
+    "Register the exact candidate narrowing before editing, with the revert condition. Narrowing only: the guarded residual-OTHER rule at work/scripts/redact_text.py:1551-1577 is the only detector rule that may change. Do not add detection power and do not touch any other rule.",
+    "The measured target is precise: the guard fixed the single holdout leak but introduced about three OTHER false positives of shape L2 L3, L5 L9 and L2 L12 on pure-English title-case pairs. Find the class-level distinction between the true residual leak shape and those false positives, and express it as a class condition, not as a fitted token list or a literal surface match.",
+    "Snapshot the current detector before editing and keep the snapshot outside the repo, as in the last attempt. Also confirm the previously registered restore point de2285bc447cadad7ae496484e04bcb6ab3caee3e5db0670f220fc225f6242df still exists at /var/folders/yl/_kmwxk313kv6s44w10h5h4k40000gn/T/opencode/redact_text.restore_de2285bc.py and report its sha. L1 has independently copied it to 02_memory/sources/medical_snapshots/redact_text.restore_de2285bc.py, so the restore point is safe either way.",
+    "Run, in this order: the fixed negative probe, python3 work/scripts/redact_text.py --selftest, and bash harness/probes/dev_gate.sh. Report every set's leaks, predictions and the PHONE/ID/CONTACT recall, not a summary line.",
+    "If the acceptance criteria are met, keep the narrowed rule on disk and write the return. If any criterion fails, revert to the snapshot taken at the start of this attempt, verify the revert by sha, and return BLOCKED with the measured numbers and the per-rule attribution.",
+    "One registered attempt only. Do not iterate further inside this packet. If it fails, return the measurements and stop."
+  ],
+  "acceptance_criteria": [
+    "holdout_v2: zero redacted leaks AND pred_spans <=135.",
+    "l2, selfcheck, stress, l2_v2, l2_v3 and l2_v4 remain zero-leak with PHONE/ID/CONTACT recall >=0.98.",
+    "l2_v5 stays at or below the restored 7 and within its <=10 allowance; l2_v6 stays at or below the restored 1.",
+    "Selftest passes; the negative probe passes; the attribution sweep completes without an exception; no core or recall regression.",
+    "If any criterion fails: the pre-attempt detector d9d7e99f05c2d78a7f89b745d913715d76192d7ec4656ebc78ac21cbce844e5f is restored exactly and verified by sha, and the result is returned BLOCKED with per-rule attribution."
+  ],
+  "deadline": null,
+  "dependencies": [
+    "Current detector sha256 d9d7e99f05c2d78a7f89b745d913715d76192d7ec4656ebc78ac21cbce844e5f",
+    "Registered restore point de2285bc447cadad7ae496484e04bcb6ab3caee3e5db0670f220fc225f6242df (snapshot verified by L1)",
+    "Current synthetic development corpora and a live provider route"
+  ],
+  "excluded_scope": [
+    "No generator edits, no test_l2.py edits, no existing-corpus edits, no virgin holdout_v3 access, no patient data, no downloads, no production claim, no Vinay contact.",
+    "No new detection rules, no edits to any rule other than the guarded residual-OTHER rule, and no fitting to literal surface tokens.",
+    "No repeated tuning cycles beyond this one registered attempt, and no weakening of refusal, privacy or recall guards.",
+    "No attempt to reach the prediction ceiling by disabling or narrowing a rule other than the guarded residual-OTHER rule; the attribution table shows those rules are load-bearing."
+  ],
+  "confidence": "high",
+  "approval_required": false,
+  "delivery_status": "ready",
+  "acknowledged": false
+}

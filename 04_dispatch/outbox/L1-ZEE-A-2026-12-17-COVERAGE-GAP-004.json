@@ -1,0 +1,44 @@
+{
+  "packet_id": "L1-ZEE-A-2026-12-17-COVERAGE-GAP-004",
+  "source_event_id": "owner-2026-12-17-evidence-integrated-ramp",
+  "created_at": "2026-12-17T20:33:00+05:30",
+  "target_project": "zee_theme_a",
+  "classification": "ASSIGNMENT",
+  "priority": "P0",
+  "summary": "The updated evening protocol keeps Theme A active. Advance the coverage gap outside the accepted Nilesh zip. Do not rebuild the zip and do not relabel the adjudication.",
+  "source_evidence": [
+    "Owner 17 Dec 2026 evening: the three evidence-integrated protocols are the new update and the work ramps from them.",
+    "Today protocol section 6: Theme A is contract extraction with attributes, values, and exact PDF source location. Backend accuracy before UI.",
+    "Accepted zip THEME_A_FOR_NILESH_2026-12-17.zip sha256 b1b8de4e4395abb17224edb24f473edf51a1f2aa2a26f1e783e8d4e016a11db8. 42/42 is graded accuracy. 131/168 is coverage. They stay separate.",
+    "POST_FREEZE_12_ADJUDICATION.md stays NEW_CORRECT 4, CONFLICT_W2 8, UNRESOLVED 0."
+  ],
+  "instructions": [
+    "You are ZEE L1. Assign this to Theme A L0 c2dd7913. L0 assigns workers. You supervise.",
+    "Work only in /Users/srujansai/Desktop/ZEE/outputs/theme_a_coverage_gap_2026-12-17/.",
+    "Take the accepted metrics. The gap is the NOT_PRESENT and UNCERTAIN slots, not the 42/42 graded scanned set.",
+    "For each of those slots, record whether a source PDF location can be shown, with the file and page, or record NOT_PRESENT with the reason. Do not invent a value.",
+    "Do not edit the accepted zip, WHERE_STUCK.txt, the frozen extraction, or POST_FREEZE_12_ADJUDICATION.md. Do not put this folder into the Nilesh zip. Do not equate 42/42 with 131/168.",
+    "Do not grant worker 8aa55ab9 permission to read the adjudication packet. Do not message Nilesh."
+  ],
+  "acceptance_criteria": [
+    "A new folder exists with one row per NOT_PRESENT or UNCERTAIN slot.",
+    "Each row is FOUND_WITH_LOCATION, NOT_PRESENT, or UNCERTAIN, and FOUND_WITH_LOCATION names a file and page.",
+    "The accepted zip hash is unchanged.",
+    "The adjudication file hash is unchanged.",
+    "Return to /Users/srujansai/Desktop/VS R&D CP/05_returns/zee/L1_THEME_A_COVERAGE_GAP_2026-12-17.md with counts only."
+  ],
+  "deadline": "2026-12-17T23:30:00+05:30",
+  "dependencies": [
+    "Accepted Theme A zip stays the handoff file."
+  ],
+  "excluded_scope": [
+    "No zip rebuild.",
+    "No CONFLICT_W2 relabel.",
+    "No UI work.",
+    "No external send.",
+    "No change to Theme B."
+  ],
+  "confidence": "high",
+  "approval_required": false,
+  "delivery_status": "notified"
+}

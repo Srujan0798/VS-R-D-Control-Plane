@@ -1,0 +1,235 @@
+{
+  "event_id": "2026-12-09_meeting_vinay_006",
+  "recorded_at": "2026-12-09T21:29:28+05:30",
+  "recorder": "VS-PORTFOLIO-ORCHESTRATOR (L1)",
+  "kind": "MEETING_INGESTION",
+  "call_number_in_portfolio_sequence": 14,
+  "title": "Setup walkthrough, evals and RL priorities, and large-bank commercial direction",
+  "owner_instruction_interpretation": "Continue the existing protocol without repeating sealed work; ingest this separate setup meeting for project, relationship and future-development memory, then route only authorized evidence-backed next work.",
+  "source": {
+    "meeting_name": "sync - December 09",
+    "meeting_date": "2026-12-09",
+    "meeting_start_time": "not stated in the supplied transcript",
+    "original_transcript": "meetings_vinay/dec9_meeting_transcript.md",
+    "immutable_transcript_copy": "02_memory/sources/transcripts/provided/2026-12-09/sync_setup_evals_bank_transcript.md",
+    "transcript_sha256": "d7c872b5bdd84d88a1fe8c37cc3bbd942caab97a504ed88c6af75a518fb79d63",
+    "transcript_bytes": 58627,
+    "original_fathom_summary": "meetings_vinay/dec9_summary.md",
+    "immutable_fathom_summary_copy": "02_memory/sources/transcripts/provided/2026-12-09/sync_setup_evals_bank_fathom_summary.md",
+    "fathom_summary_sha256": "b96f44d85cef48fd836ecca08db109ccbd0247f2cb4d2d83666285766fa1c168",
+    "fathom_share_url_present_in_source": true,
+    "duration_claimed_by_source": "73 mins",
+    "last_transcript_timecode": "1:10:43",
+    "transcript_format": "Fathom-provided speaker-attributed Markdown with timestamps and generated action items",
+    "evidence_boundary": "The raw transcript is primary for this ingestion. The Fathom summary and action items are secondary generated aids, not independent verification. No audio review was performed in this pass; unclear names and technical claims remain provisional."
+  },
+  "speakers": ["Vinay Gahlot", "Srujan Sai"],
+  "items": [
+    {
+      "id": "C14-F01",
+      "type": "STATUS",
+      "speaker": "Srujan Sai",
+      "statement": "Srujan demonstrated the working ADE, Hack7 harness and Vault Stack R&D Control Plane, including project leads, workers, local plus online research, evidence checks and hybrid merging.",
+      "evidence": {"time": "0:00-47:59", "transcript_lines": "6-165"},
+      "confidence": "high",
+      "impact": "PORTFOLIO",
+      "evidence_boundary": "This records what was demonstrated and said, not a new measured product result."
+    },
+    {
+      "id": "C14-D01",
+      "type": "DECISION",
+      "speaker": "Srujan Sai and Vinay Gahlot",
+      "statement": "The working preference is assisted autonomy with human learning and review, not completely unattended automation. Vinay said he would try Paseo and the Free LLM API setup first.",
+      "evidence": {"time": "10:08-13:54 and 54:14-54:39", "transcript_lines": "49-63 and 231-238"},
+      "confidence": "high",
+      "impact": "RELATIONSHIP_AND_OPERATING_MODEL"
+    },
+    {
+      "id": "C14-A01",
+      "type": "ASSIGNMENT",
+      "speaker": "Srujan Sai",
+      "statement": "Srujan offered to share the harness/control-plane setup or ZIPs, model screenshot and related reference material for Vinay's own setup.",
+      "evidence": {"time": "5:07-18:00 and 34:22-40:18", "transcript_lines": "33-87 and 116-129"},
+      "confidence": "high",
+      "impact": "OWNER_DELIVERY",
+      "due": "No deadline stated",
+      "evidence_boundary": "The transcript contains both 'I have sent' and 'I haven't sent it' statements. Actual delivery and receipt of every artifact are unresolved; no agent may claim or perform an external send."
+    },
+    {
+      "id": "C14-R01",
+      "type": "REQUEST",
+      "speaker": "Vinay Gahlot",
+      "statement": "Vinay asked to investigate a Microsoft research harness he called 'FreeHand', described as avoiding a harness becoming a cage to model intelligence, and compare useful ideas rather than assume adoption.",
+      "evidence": {"time": "47:59-49:36", "transcript_lines": "167-186"},
+      "confidence": "medium",
+      "impact": "PORTFOLIO_RESEARCH",
+      "evidence_boundary": "The product/paper name and benchmark claims are ASR-uncertain and externally unverified. Treat as a research lead only, not an established Microsoft result."
+    },
+    {
+      "id": "C14-D02",
+      "type": "DECISION",
+      "speaker": "Vinay Gahlot",
+      "statement": "Vinay made evals the first conceptual priority: read evaluation literature and determine where rigorous evals fit the harness and product workflow so non-deterministic behavior is checked systematically.",
+      "evidence": {"time": "50:08-54:14 and 58:40-58:51", "transcript_lines": "191-232 and 280-290"},
+      "confidence": "high",
+      "impact": "PORTFOLIO_METHOD_AND_EVALUATION"
+    },
+    {
+      "id": "C14-A02",
+      "type": "ASSIGNMENT",
+      "speaker": "Vinay Gahlot",
+      "statement": "After evals, Srujan should strengthen RL fundamentals and understand RL environments conceptually, including how environments connect to improving models and automating business functions.",
+      "evidence": {"time": "57:23-59:30", "transcript_lines": "264-290"},
+      "confidence": "high",
+      "impact": "LEARNING_AND_RAG_RL",
+      "evidence_boundary": "This is a learning assignment, not authorization for a new training run or evidence that an RL environment already exists."
+    },
+    {
+      "id": "C14-F02",
+      "type": "STATUS",
+      "speaker": "Vinay Gahlot",
+      "statement": "Vinay described his own information intake through X, LinkedIn and the Alpha Signal newsletter and encouraged Srujan to improve source discovery and filter AI noise.",
+      "evidence": {"time": "52:05-53:43 and 1:10:05-1:10:42", "transcript_lines": "216-226 and 405-415"},
+      "confidence": "high",
+      "impact": "RELATIONSHIP_AND_LEARNING"
+    },
+    {
+      "id": "C14-O01",
+      "type": "STATUS",
+      "speaker": "Vinay Gahlot",
+      "statement": "Vinay offered a possible referral for part-time model/RL-environment work, describing a few hours of paid work and a learning opportunity.",
+      "evidence": {"time": "37:00-40:18 and 54:40-58:18", "transcript_lines": "122-129 and 240-278"},
+      "confidence": "medium",
+      "impact": "RELATIONSHIP_EXTERNAL_OPPORTUNITY",
+      "evidence_boundary": "No acceptance, application, selection, pay commitment or Vault Stack employment/scope change is recorded. Any outside work requires Srujan's decision and must preserve Vault Stack confidentiality and focus."
+    },
+    {
+      "id": "C14-F03",
+      "type": "STATUS",
+      "speaker": "Vinay Gahlot",
+      "statement": "Vinay said the data business and other prospects were not yet cracked or closed, while expressing optimism about the pipeline and a current preference to grow without raising a round.",
+      "evidence": {"time": "1:00:08-1:02:00", "transcript_lines": "295-312"},
+      "confidence": "high",
+      "impact": "BUSINESS_CONTEXT",
+      "evidence_boundary": "No contract, revenue, client close or financing decision is established by this conversation."
+    },
+    {
+      "id": "C14-F04",
+      "type": "STATUS",
+      "speaker": "Vinay Gahlot",
+      "statement": "A large bank expressed inbound interest after the Singapore demonstration; Vinay said an existing demo had been shown and liked, but no new demo was scheduled. He wants a more differentiated offering before the next bank presentation.",
+      "evidence": {"time": "1:04:09-1:06:55", "transcript_lines": "344-370"},
+      "confidence": "high",
+      "impact": "RAG_RL_COMMERCIAL",
+      "evidence_boundary": "The bank is unnamed. Interest and a liked earlier demo are not a scheduled pilot, procurement, client commitment or revenue."
+    },
+    {
+      "id": "C14-A03",
+      "type": "ASSIGNMENT",
+      "speaker": "Srujan Sai and Vinay Gahlot",
+      "statement": "Srujan agreed to share four completed online research phases containing roughly one hundred RAG-RL/due-diligence ideas; Vinay agreed to read them, starting with phase one, and help prioritize the strongest direction for the bank.",
+      "evidence": {"time": "1:04:59-1:10:05", "transcript_lines": "353-409"},
+      "confidence": "high",
+      "impact": "RAG_RL_COMMERCIAL",
+      "due": "No deadline stated",
+      "evidence_boundary": "The roughly one hundred ideas are exploratory, not one hundred validated methods. The transcript says later merging remains incomplete. Only the first link was explicitly opened during the meeting; receipt/opening of all four is not proven."
+    },
+    {
+      "id": "C14-H01",
+      "type": "HYPOTHESIS",
+      "speaker": "Vinay Gahlot and Srujan Sai",
+      "statement": "Publishing research and consulting the professor were discussed as possibilities if the ideas become concrete and sufficiently strong.",
+      "evidence": {"time": "1:06:55-1:10:03", "transcript_lines": "372-409"},
+      "confidence": "medium",
+      "impact": "RAG_RL_FUTURE_DEVELOPMENT",
+      "evidence_boundary": "No paper, professor engagement, collaboration or disclosure was approved or initiated."
+    },
+    {
+      "id": "C14-D03",
+      "type": "DECISION",
+      "speaker": "Vinay Gahlot",
+      "statement": "Vinay repeated the mental-model rule: cut AI slop, understand the enabling principle and information flow, and explain the method in simple language so Srujan can identify which block to change.",
+      "evidence": {"time": "1:10:05-1:10:43", "transcript_lines": "405-418"},
+      "confidence": "high",
+      "impact": "PORTFOLIO_AND_RELATIONSHIP"
+    },
+    {
+      "id": "C14-D04",
+      "type": "DECISION",
+      "speaker": "Vinay Gahlot",
+      "statement": "Vinay proposed a 30-minute sync every three days so his business/market/evals reading and Srujan's execution/harness work fill each other's gaps; a Friday/Saturday connection was also mentioned.",
+      "evidence": {"time": "1:02:03-1:03:00", "transcript_lines": "314-333"},
+      "confidence": "high",
+      "impact": "RELATIONSHIP_CADENCE",
+      "due": "Proposed recurring cadence; no calendar invitation or exact first recurring slot evidenced"
+    },
+    {
+      "id": "C14-F05",
+      "type": "STATUS",
+      "speaker": "Vinay Gahlot",
+      "statement": "Vinay praised Srujan's effort and direction, described their skills as complementary, and framed the relationship as long-term mutual learning and company building.",
+      "evidence": {"time": "28:21-31:15, 54:39-55:15 and 1:02:03-1:02:49", "transcript_lines": "104-114, 240-247 and 314-326"},
+      "confidence": "high",
+      "impact": "RELATIONSHIP",
+      "evidence_boundary": "No formal HR title, compensation, equity or employment-term change was stated."
+    },
+    {
+      "id": "C14-F06",
+      "type": "STATUS",
+      "speaker": "Vinay Gahlot and Srujan Sai",
+      "statement": "Post-quantum encryption was mentioned as a market example and the GPU was described in conversation as sorted/good.",
+      "evidence": {"time": "1:00:08-1:03:26", "transcript_lines": "295-342"},
+      "confidence": "medium",
+      "impact": "PORTFOLIO_AND_VAULT_VISION",
+      "evidence_boundary": "Post-quantum is not a new authorized workstream. Spoken GPU status does not replace VV-037's measured NVML failure or authorize another immediate preflight/training run."
+    }
+  ],
+  "fathom_summary_corrections": [
+    {
+      "topic": "Agent hierarchy",
+      "summary_simplification": "L1 Lead -> L0 Workers",
+      "transcript_and_canonical_correction": "L1 portfolio ownership -> L0 project leads -> L-1 OpenCode workers. Do not erase the project-lead layer."
+    },
+    {
+      "topic": "Free LLM API status",
+      "summary_simplification": "The workflow currently uses Free LLM API",
+      "transcript_and_canonical_correction": "At 45:16 Srujan said he had not started using it because other configured providers were available; Vinay planned to try it. Existing provider configuration remains owner-controlled and unchanged."
+    },
+    {
+      "topic": "Research maturity",
+      "summary_simplification": "About 100 commercialization ideas can sound like a finished asset",
+      "transcript_and_canonical_correction": "Four exploratory phases were shared for prioritization; later merging was explicitly incomplete. They are not validated methods or client-ready claims."
+    },
+    {
+      "topic": "Bank state",
+      "summary_simplification": "Prepare a standout bank demo",
+      "transcript_and_canonical_correction": "Correct, with the boundary that the bank is unnamed, an earlier demo was liked, and no new demo/pilot is scheduled."
+    },
+    {
+      "topic": "Evals and RL owner",
+      "summary_simplification": "Vinay next steps include researching evals and RL environments",
+      "transcript_and_canonical_correction": "Vinay explicitly assigned Srujan the evals-first and RL-fundamentals learning work; Vinay also explores these topics from the business side. Do not transfer Srujan's assignment to Vinay."
+    }
+  ],
+  "relationship_assessment": {
+    "current": "Supportive, complementary CEO/mentor/friend working relationship. Vinay supplies business, market and evaluation perspective; Srujan supplies technical execution, harness and project ownership. Both explicitly see mutual learning and long-term potential.",
+    "change_from_previous": "Adds a proposed three-day operating cadence, evals-first shared vocabulary, and a concrete large-bank commercial target. No formal employment, compensation, equity, role or exclusivity decision.",
+    "future_development_rule": "Use the relationship to improve Srujan's fundamentals and commercial judgment, not merely to increase automation. Preserve confidentiality around any external opportunity and do not let it silently alter Vault Stack scope."
+  },
+  "routing": {
+    "RAG-RL": "Create RR-2026-12-09-031: locate and inventory the actual four phase documents, map bank-demo choices to measured capability and independent eval gates, and prepare an internal prioritization brief. No new training, client contact or delivery variant.",
+    "Medical Dataset": "NO_CHANGE. Existing synthetic/privacy-safe results and all patient, human-review and release gates remain unchanged.",
+    "Vault Vision": "NO_CHANGE from spoken GPU status. VV-037 remains the measured state; no repeated preflight, GPU work or OCR inference without fresh evidence and the existing gates.",
+    "Portfolio/Evaluation": "Create CP-2026-12-09-001: research evals and RL-environment fundamentals, verify the unclear Microsoft FreeHand reference, and draft a minimum independent evaluation protocol mapped to all three workstreams.",
+    "Owner_delivery": "Confirm which harness/setup/ZIP/model-screenshot/phase artifacts Vinay actually received and opened. Srujan alone sends anything missing; agents send nothing."
+  },
+  "unresolved_questions": [
+    "Where are the exact four phase documents and their source links, and are their bytes available locally for evidence-backed review?",
+    "Which harness/control-plane ZIPs and screenshots were actually sent, received and opened?",
+    "What is the exact Microsoft paper/tool name behind the ASR phrase 'FreeHand', and does the claimed evidence exist?",
+    "Which bank, business workflow, document set and named reviewer would define a bounded next demonstration or pilot?",
+    "Which of the exploratory ideas does Vinay prioritize after reading the four phases?",
+    "What exact recurring meeting slot will implement the proposed every-three-days cadence?",
+    "Does Srujan want to pursue the external referral, and under what confidentiality/time boundaries?"
+  ]
+}

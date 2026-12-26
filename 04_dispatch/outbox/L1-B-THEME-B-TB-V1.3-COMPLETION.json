@@ -1,0 +1,178 @@
+{
+  "dispatch_id": "L1-B-THEME-B-TB-V1.3-COMPLETION-2026-12-23",
+  "timestamp_utc": "2026-12-23T15:30:00Z",
+  "timestamp_ist": "2026-12-23 21:00 IST",
+  "from": "L1-B (Theme B product owner, control plane)",
+  "to": "L0-B (Theme B execution lead, ZEE workspace wks_b6bb33db51071719)",
+  "project": "ZEE Theme B — Video RAG / Video Finder",
+  "version": "TB-V1.3 — COMPLETION & CUTOVER",
+  "contract_ref": "04_dispatch/central/L1B-L0B-TB-V1.3-VERSION-CONTRACT-2026-12-23.md",
+  "contract_sha256": "9fee98f415a3c8105d334a7342a203e3a7b779fb2923873ded4a908acbc4a6e4",
+  "l0_agent_id": "5aae433e-7361-4b1c-a24b-80cc97160e2f",
+  "l0_agent_title": "L0-B — Theme B TB-V1.3 (r5)",
+  "l0_status": "paused pre-W8 cut-over (quota hit 23 Dec 14:48 IST, W1–W7 done, PC staged)",
+  "l0_workspace": "wks_b6bb33db51071719",
+  "l0_cwd": "/Users/srujansai/Desktop/ZEE",
+  "priority": "P0 — Vinay 21 Dec 16:29 call: Video extraction (Theme B) FIRST, Contract OCR (Theme A) second. Host Video RAG on VaultStack PC with frontend for Vinay's manual test, show measured retrieval latency, message him when posted.",
+  "owner_directive": "Complete Theme B end-to-end — production-credible, sellable, demonstrable Video RAG system hosted on VaultStack PC with frontend for Vinay's manual test, measured retrieval latency, real-video ingestion, timestamped retrieval, measured accuracy/latency, emotion tagging.",
+  "communication_discipline": "workers → L0 only; L0 → L1 only when ENTIRE task/version complete; L1 → L2 only at project completion or hard blocker; NO continuous status spam",
+  "current_state": {
+    "tb_v1_2_live": {
+      "public_url": "https://ddf9-2401-4900-8ff9-3e83-91f7-a223-fe0f-6d7a.ngrok-free.app",
+      "status": "ACCEPTED WITH 2 RECORDED SCOPE-BOUND GAPS (20/22 P0 PASS; A5 & A8 FAIL)",
+      "host": "vaultstackai (PC, laptop-independent, systemd+cron, 11s app / 6s ngrok rollback recovery)",
+      "version": "theme-b-hosting/1.2",
+      "index_sha256": "d6b0aa45c75ad764acff36e2841cb19573c46d0e749c1a1b83dece7aae8a6313",
+      "corpus": "3 Blender films (big_buck_bunny, sintel, tears_of_steel), 180 frames (60/video @ 1.0s), 3 transcript rows (tears_of_steel only)",
+      "acceptance_report": "05_returns/zee/L1_THEME_B_TB_V1_2_ACCEPTANCE_2026-12-23.json",
+      "demo_pack": "ZEE/outputs/l2_1423/theme_b_hosting/demo_pack_2026-12-21/",
+      "known_gaps": [
+        "Free-tier ngrok URL changes on restart (tracked in CURRENT_URL.txt + url_history.log)",
+        "Timestamp precision 1s (indexed frame per second)",
+        "3-film CC-BY demo corpus",
+        "No accuracy claims — only recorded query outputs",
+        "A5 FAIL: local borderline verifier not implemented (mathematically bounded by frozen encoders/W3 under A3 & A7)",
+        "A8 FAIL: dialogue-first retrieval not implemented (mathematically bounded by frozen encoders/W3 under A3 & A7)"
+      ]
+    },
+    "tb_v1_3_staged": {
+      "l0_agent": "5aae433e-7361-4b1c-a24b-80cc97160e2f (paused, quota hit)",
+      "work_completed": "W1–W7 done + Worker C calibration; PC staging at releases/tb-v1.3 (14:45 IST 23 Dec)",
+      "artifacts": {
+        "video_index_v1.3_sha256": "c1118a5a…",
+        "w3_frozen_eval_sha256": "a111078…",
+        "worker_c_calibration": "worker_c_v13_calibration.json",
+        "w6_emotion_audit": "completed",
+        "branch": "tb-v1.3",
+        "canary_ports": "8103/8104 clear"
+      },
+      "w8_cutover": "PAUSED — Nilesh 23 Dec 14:50:18 IST: 'See first of all don't focus on video rag much for now' (owner-relayed via 5771d583)"
+    },
+    "owner_actions_completed": [
+      "Vinay sent live TB-V1.2 URL + tester guide 23 Dec 14:16–14:21 IST (verified in WhatsApp export)",
+      "Nilesh replied 'Seems fine' / 'don't focus on video rag much for now' at 14:31 IST"
+    ],
+    "owner_actions_pending": [
+      "Ratify ngrok authtoken placement on VaultStack PC (vaultstackai:/home/srujan/.config/ngrok/ngrok.yml, mode 600)",
+      "Optional: configure free ngrok static domain (--url) for URL stability across reboots (Linger=yes already active)",
+      "Confirm whether Vinay wants proprietary Zee clips / user upload in manual test"
+    ]
+  },
+  "task_contract": {
+    "scope": "Complete TB-V1.3 cut-over and acceptance — close A5/A8 gaps, deploy TB-V1.3 to VaultStack PC as the new live production, measure and document retrieval latency, produce Vinay tester guide, ratify ngrok authtoken, verify end-to-end.",
+    "entire_task_in_one_packet": true,
+    "l0_workers_loop_until_done": true,
+    "acceptance_gates": [
+      {
+        "gate": "B1",
+        "name": "TB-V1.3 live on VaultStack PC with frontend",
+        "criteria": "HTTP 200 at public ngrok URL; frontend served; /api/health returns TB-V1.3 version (theme-b-hosting/1.3), build SHA, index SHA (c1118a5a…), run_id matching new PC PID; systemd+cron supervision active; 11s app / 6s ngrok rollback recovery verified",
+        "source": "Nilesh 20 Dec 20:23 WhatsApp; Vinay 21 Dec 16:29 call; Protocol 04_THEME_A_THEME_B_COMPLETE_PRODUCT_CONTRACT.md §B1–B6"
+      },
+      {
+        "gate": "B2",
+        "name": "Measured retrieval latency documented",
+        "criteria": "Latency probe against live TB-V1.3 endpoint (pc_via_tunnel_18102 and mac_local_8102): p50, p95, min, max, mean for wall_ms, server_total_ms, breakdown_p50_ms (text_encode, visual_encode, rank); SSH-tunnel/remote-encoder bottleneck analysis; reproducible via scripts/latency_probe.py",
+        "source": "Vinay 21 Dec call: 'show measured retrieval latency'; Protocol 04_THEME_A_THEME_B_COMPLETE_PRODUCT_CONTRACT.md §B3, §B4; L1-B roadmap R-B04"
+      },
+      {
+        "gate": "B3",
+        "name": "A5 gap closed — Local borderline verifier implemented",
+        "criteria": "Query-time confidence calibration for borderline/low-score results; documented in Worker C calibration (worker_c_v13_calibration.json); verifier returns PASS/FAIL/UNCERTAIN with evidence; tested against frozen eval set; no leakage from frozen encoders/W3 fusion",
+        "source": "TB-V1.2 acceptance: A5 FAIL carried as P0 closing gate in TB-V1.3 contract; L1B-L0B-TB-V1.3-VERSION-CONTRACT-2026-12-23.md"
+      },
+      {
+        "gate": "B4",
+        "name": "A8 gap closed — Dialogue-first retrieval implemented",
+        "criteria": "ASR transcript channel prioritized when query matches dialogue content; emotion-tagged dialogue segments retrievable; tested on tears_of_steel (only film with transcripts); documented in W3 ablation and Worker C calibration",
+        "source": "TB-V1.2 acceptance: A8 FAIL carried as P0 closing gate; Vinay 15–17 Dec calls: 'it will find the video emotion'; Protocol 04_THEME_A_THEME_B_COMPLETE_PRODUCT_CONTRACT.md §B3"
+      },
+      {
+        "gate": "B5",
+        "name": "Emotion tagging verified end-to-end",
+        "criteria": "W6 emotion blind-tag audit completed (Worker C); emotion filter (anger|disgust|fear|joy|neutral|sadness|surprise) functional on live endpoint; test queries with emotion= filter return correct dominant_emotion tags; documented in b_w6_emotion_audit.json",
+        "source": "Vinay 15–17 Dec calls; Protocol 04_THEME_A_THEME_B_COMPLETE_PRODUCT_CONTRACT.md §B3; L1-B roadmap R-B22"
+      },
+      {
+        "gate": "B6",
+        "name": "Real-video ingestion demonstrated",
+        "criteria": "Add-video ingestion pipeline tested on at least 1 new public CC-BY clip (unseen media); indexing completes; new video searchable via live endpoint; ingestion latency and index update documented",
+        "source": "L1-B roadmap R-B01, R-B07, D5; Protocol 04_THEME_A_THEME_B_COMPLETE_PRODUCT_CONTRACT.md §B2"
+      },
+      {
+        "gate": "B7",
+        "name": "Timestamped retrieval accuracy measured",
+        "criteria": "Top-1 and Best-of-Top-5 timestamp hit-within-tolerance at 0.0s, ±1.0s, ±3.0s, ±5.0s; temporal IoU; per-query breakdown (query_id, gt_window, top1_frame_sec, abs_error_sec, failure_reason); honesty statement on 1.0s sampling boundary vs video-level ranking",
+        "source": "Protocol 04_THEME_A_THEME_B_COMPLETE_PRODUCT_CONTRACT.md §B3, §B4; L1-B roadmap R-B05; TB-V1.3 contract"
+      },
+      {
+        "gate": "B8",
+        "name": "Vinay tester guide produced and accessible",
+        "criteria": "release/tester_pack/VINAY_TEST_GUIDE.md updated for TB-V1.3: URL, access key (if any), 5+ sample queries with expected behavior, corpus scope, known limitations, feedback path, restart/health instructions; served at public URL or in demo pack",
+        "source": "Nilesh 20 Dec 20:23 WhatsApp; Vinay 21 Dec call; TB-V1.2 demo_pack_2026-12-21/TEST_QUERIES.md + DEMO_SCRIPT.md"
+      },
+      {
+        "gate": "B9",
+        "name": "Ngrok authtoken ratified on VaultStack PC",
+        "criteria": "vaultstackai:/home/srujan/.config/ngrok/ngrok.yml exists with authtoken, mode 600, Linger=yes; ngrok runs as systemd/cron service with authenticated tunnel; URL stability documented; separate from Theme A tunnel (zee_theme_a -> 8766 on 127.0.0.1:4040)",
+        "source": "L1-B owner actions pending; TB-V1.2 live evidence; Protocol L1B-L0B-TB-V1.3-VERSION-CONTRACT-2026-12-23.md Gate B17"
+      },
+      {
+        "gate": "B10",
+        "name": "TB-V1.3 acceptance report written and reviewed",
+        "criteria": "L0_COMPLETION_TB-V1.3.json produced with: version_id, requirement/evidence IDs, code/repo commit, implemented scope, test commands/results, end-to-end status, deployment host/URL verification, demo steps, artifacts/paths, known limits, unresolved blockers, commercial/user fit, next-version recommendation; L1-B independent review; L2 notified",
+        "source": "Standing Order §3; Protocol 02_L1_L0_WORKER_EXECUTION_AND_COMMUNICATION.md §Version completion report"
+      }
+    ],
+    "excluded_scope": [
+      "TB-V1.4 accuracy improvements (fresh leakage-free protocol, new frozen holdout, model sweep) — held per S12/R-B25/D7",
+      "TB-V2.0 commercialization readiness (persistent domain, accounts, Zee integration API, cost/latency at library scale, operator SLA, Nilesh handoff) — requires TB-V1.4",
+      "Proprietary Zee clip ingestion / user upload — non-blocking, owner decision pending",
+      "Medical Dataset, RAG-RL, Vault Vision, Media Second Brain, MediaCell — separate projects, not in Theme B scope",
+      "Sealed V5 rerun or NEXT_HYPOTHESIS.txt launch — explicitly forbidden"
+    ],
+    "dependencies": [
+      "VaultStack PC (vaultstackai) reachable via SSH (srujan@100.105.243.101, key ~/.ssh/vinay_ocr_rsa)",
+      "SSH tunnel 127.0.0.1:18102 -> PC 8102 (control socket /tmp/zee-tunnel-18102.sock)",
+      "PC systemd service for TB-V1.3 (new unit, separate from TB-V1.2 theme-b-hosting-1.2)",
+      "PC cron for ngrok autostart + health monitoring",
+      "Theme A tunnel (zee_theme_a -> 8766 on 127.0.0.1:4040) MUST NOT be disturbed",
+      "antigravity/gemini-4-neon (full-access) route available for L0-B/workers"
+    ],
+    "worker_breakdown": {
+      "W1": "Stakeholder requirements reconciliation & baseline preservation (COMPLETED — verify integrity)",
+      "W2": "Media ingestion, index health, deploy package completion & robustness (COMPLETED — verify integrity)",
+      "W3": "Live retrieval evaluation & controlled modality/weight ablation (COMPLETED — verify integrity)",
+      "W4": "Segment/timestamp localization accuracy & latency verification (COMPLETED — verify integrity)",
+      "W5": "Worker C calibration for borderline verifier (COMPLETED — verify integrity)",
+      "W6": "Emotion blind-tag audit (COMPLETED — verify integrity)",
+      "W7": "Add-video ingestion & unseen media generalization (IN PROGRESS / NEEDS COMPLETION)",
+      "W8": "PC cut-over: deploy TB-V1.3 as live production, systemd+cron, ngrok authtoken, health verification, acceptance report (BLOCKED — THIS IS THE MAIN TASK)"
+    }
+  },
+  "evidence_references": {
+    "tb_v1_2_acceptance": "05_returns/zee/L1_THEME_B_TB_V1_2_ACCEPTANCE_2026-12-23.json",
+    "tb_v1_3_contract": "04_dispatch/central/L1B-L0B-TB-V1.3-VERSION-CONTRACT-2026-12-23.md",
+    "l1b_state_roadmap": "04_dispatch/central/theme_b_L1/L1B_STATE_AND_ROADMAP.md",
+    "demo_pack_v1_2": "ZEE/outputs/l2_1423/theme_b_hosting/demo_pack_2026-12-21/",
+    "deploy_package": "ZEE/outputs/l2_1423/theme_b_hosting/deploy_package/",
+    "baseline": "ZEE/outputs/l2_1423/theme_b_hosting/baseline/",
+    "wave4_tasks": "ZEE/outputs/l2_1423/theme_b_hosting/evidence/wave4/_task_packets/",
+    "l0_b_outputs": "ZEE/outputs/l1b/tb_v1.3/",
+    "v1_3_staged_on_pc": "vaultstackai:/home/srujan/releases/tb-v1.3/",
+    "video_finder_source": "ZEE/video_finder/",
+    "raw_transcripts": "VS R&D CP/raw_call_transcripts.md",
+    "refined_transcripts": "VS R&D CP/raw_call_transcripts_refined.md",
+    "current_protocols": "VS R&D CP/00_governance/CURRENT_PROTOCOLS_2026-12-22_UNIFIED_FINAL/",
+    "current_live_state": "VS R&D CP/01_portfolio/CURRENT_LIVE_STATE.md",
+    "l2_active_order": "VS R&D CP/01_portfolio/L2_ACTIVE_ORDER.md"
+  },
+  "confidence": "high",
+  "dispatch_type": "FULL_VERSION_COMPLETION",
+  "requires_l1_review_on_completion": true,
+  "notification": {
+    "on_completion": "L0-B writes L0_COMPLETION_TB-V1.3.json to ZEE/outputs/l1b/tb_v1.3/ and signals L1-B via durable subscription",
+    "on_blocker": "L0-B escalates to L1-B immediately (security/access/destructive risk or critical dependency failure)",
+    "no_status_spam": true
+  }
+}

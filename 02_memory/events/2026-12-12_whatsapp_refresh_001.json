@@ -1,0 +1,36 @@
+{
+  "event_id": "2026-12-12_whatsapp_refresh_001",
+  "recorded_at": "2026-12-15T03:10:00+05:30",
+  "recording_date": "2026-12-12",
+  "kind": "source_preservation_event",
+  "source": {
+    "filename": "2026-12-12/WhatsApp_Chat_with_Vinay_Gahlot.txt (extracted from zip)",
+    "sha256": "0c0c5ca9e36ac4315b13777a4097295f0e2ae588298114ed3680033e8c66d10d",
+    "zip_sha256": "6b65f8f0672b83b16851dfe358169be0d829689509d9358a27795bfd88ed4ad0",
+    "format": "WhatsApp full-history export snapshot (1,421 lines, 08/09/26 to 12/12/26)",
+    "immutable_copy": "02_memory/sources/whatsapp/2026-12-12/"
+  },
+  "summary": "Full-history WhatsApp snapshot of the Srujan-Vinay thread as of 12 Dec 2026. Includes the 12 Dec 11:48-11:50pm messages where Vinay introduces the worked/did-not-work outcome distinction across geographies and emotion-level labelling across geographies as design requirements for the later media second-brain schema. Content-wise superseded by the 14-12 full-history export; retained as governed snapshot.",
+  "items": [
+    {
+      "id": "W12-F01",
+      "class": "FACT",
+      "speaker": "Vinay",
+      "statement": "Important system design input: distinguish what worked and what did not, per geography (South vs North etc.); label at emotion level across geographies; many permutations exist; Srujan was asked to think about how to handle it.",
+      "evidence": {
+        "source": "02_memory/sources/whatsapp/2026-12-12/WhatsApp_Chat_with_Vinay_Gahlot.txt",
+        "pointer": "12/12/26 11:48pm-11:50pm",
+        "short_quote": "the important things to design the system will be distinction of what worked and what did not... certain things worked in south... not in North ... we need to label at emotion level across geographies"
+      },
+      "confidence": "high"
+    }
+  ],
+  "routing": {
+    "p05_media_second_brain": "schema-level requirement recorded; not implemented in the bounded demo",
+    "zee_theme_a": "NO_CHANGE",
+    "zee_theme_b": "NO_CHANGE",
+    "rag_rl": "NO_CHANGE",
+    "medical_dataset": "NO_CHANGE"
+  },
+  "external_action": "none"
+}

@@ -1,0 +1,61 @@
+{
+  "event_id": "2026-12-16_medical_prescription_ocr_vaultstack_restart_001",
+  "recorded_at": "2026-12-16T08:57:09+05:30",
+  "recording_date": "2026-12-16",
+  "kind": "owner_directive_restart_and_security_incident",
+  "source": {
+    "filename": "owner restart directive delivered to VS-PORTFOLIO-ORCHESTRATOR session after OpenCode server crash and model 429 errors",
+    "sha256": null,
+    "format": "owner session message (verbatim in owner session transcript; token value must never be copied into any file)",
+    "immutable_copy": "owner session transcript (control-plane DB only)"
+  },
+  "summary": "Owner directed restart and continuation of the W4 prescription-OCR generation on the VaultStack MedGemma route after an OpenCode server crash and repeated 429s. VaultStack preflight had passed (model qwen2.5vl:7b, 5 images, no HF token on remote); IMG-...-WA0002 transcript generated and hash-recorded; IMG-...-WA0003 exhausted 3 attempts on API_RESPONSE_TimeoutError and the driver stopped. Target: 5/5 transcripts + manifest.json hash-verified. 20% top-block crop confirmed. Disk constraint: no downloads without pinned manifest/revision and a 10 GB free-disk floor (64 GB free reported). Separate CRITICAL security incident: the Hugging Face access token (masked: hf_Dy...Tp) is exposed in agent-side stores; owner rotation required via non-transcript channel.",
+  "explicit_facts": [
+    "OpenCode server crashed and model 429 errors interrupted the Medical L1 line; owner ordered restart and continuation.",
+    "W4 prescription-OCR generation was active before the interruption and must resume.",
+    "MedGemma route continues on VaultStack; qwen2.5vl:7b is also installed there.",
+    "The 20% crop (top patient-info block removal) is confirmed.",
+    "Target state: 5/5 transcripts plus manifest.json, hash-verified.",
+    "VaultStack disk has 64 GB free; no downloads without manifest/revision pinning and a 10 GB free-disk floor.",
+    "Hugging Face token exposure is confirmed by the owner (reported 8 occurrences in the OpenCode DB); owner rotation required via a non-transcript secret channel.",
+    "The token value was re-pasted into this orchestrator session's transcript by the owner's restart message — a new exposure surface (see verified_occurrence_counts)."
+  ],
+  "verified_occurrence_counts": {
+    "method": "count-only ripgrep scan (no token content printed) at 2026-12-16T08:5x IST, pattern matching full-token shape hf_DyJ + 31+ alphanumerics, plus a prefix-only scan",
+    "full_token_occurrences": {
+      "~/.local/share/opencode/opencode.db": 38,
+      "~/.paseo/paseo.db": 13,
+      "~/.local/share/opencode/log/opencode.log": 8,
+      "~/.local/share/opencode/shell/ (this session's own command outputs)": 2
+    },
+    "prefix_only_extra": "04_dispatch/delivery_log.jsonl contains 1 masked reference line (full-token regex: 0 matches) — compliant, tighten mask to hf_Dy...Tp style",
+    "cp_files_full_token": 0,
+    "note": "Counts include this session's re-paste and this session's own scan commands; rotation + purge must cover opencode.db, paseo.db, opencode.log, shell outputs, and the VaultStack-side copy, then re-verify to zero."
+  },
+  "decisions": [
+    "Owner (explicit): rotation of the exposed HF token is required and must happen via a non-transcript secret channel.",
+    "Owner (explicit): resume W4 generation to 5/5 transcripts + hash-verified manifest on the VaultStack route."
+  ],
+  "commitments": [
+    "Medical cell resumes W4 prescription OCR; acceptance = 5/5 transcripts + manifest.json hash-verified.",
+    "No agent sends anything externally; outputs remain inside Med Dataset pending owner review."
+  ],
+  "routing": {
+    "affected_projects": ["medical_dataset"],
+    "medical_dataset": "dispatch packet MD-2026-12-16-024 to Medical L1 97ca5254-3dc7-45eb-91d6-a43e59536002",
+    "rag_rl": "NO_CHANGE",
+    "vault_vision": "NO_CHANGE"
+  },
+  "security_handling": [
+    "The token value is NOT copied into this event, any packet, any log, or any script; masked form hf_Dy...Tp only.",
+    "All future references use the masked form; any paste of the value into an agent transcript re-exposes it and widens the purge scope.",
+    "Owner actions: revoke/rotate at huggingface.co/settings/tokens; review HF access logs for unauthorized use; purge old value from opencode.db, paseo.db, opencode.log, shell outputs and VaultStack-side copy; install replacement via SSH-side file with mode 600 (no transcripts)."
+  ],
+  "g_phi_status": "closed — crops and transcripts remain inside Med Dataset; patient-level data stays out of the control plane",
+  "confidence": "high",
+  "evidence_refs": [
+    "Med Dataset/medgemma_outputs/2026-12-15/vaultstack_ocr_driver.log",
+    "Med Dataset/medgemma_outputs/2026-12-15/ocr_recovery_2026-12-16.log",
+    "01_portfolio/CURRENT_LIVE_STATE.md (Medical prescriptions sub-task, 15 Dec 21:51–22:28 WhatsApp routing)"
+  ]
+}

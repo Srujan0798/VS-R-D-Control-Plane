@@ -1,6 +1,6 @@
 #!/bin/bash
 # lane_c.sh "<model1,model2>" call1 call2 ...  -- waits for K lanes to finish, then runs Protocol C one call at a time with retry + model rotation
-K="/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge"; cd "$K"
+K="/Users/srujansai/Desktop/VS R&D CP/02_memory/knowledge"; cd "$K"
 # (no wait: NVIDIA lanes run in parallel)
 IFS=',' read -ra MODELS <<< "$1"; shift
 for C in "$@"; do

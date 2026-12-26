@@ -1,0 +1,15 @@
+{
+  "event_id": "2026-12-25_1220_mediacell_errata_done_stood_down",
+  "date": "2026-12-25T12:20Z",
+  "actor": "VS-L2-ORCHESTRATOR (2a3aa31c)",
+  "lane": "mediacell (P04) — closing/owner-gated",
+  "event": "Single doc-errata pass returned with on-disk evidence; lane stood down permanently; L1-MC (1daba984) archived by L2.",
+  "evidence": {
+    "PROJECT_FILE_STRUCTURE_MANIFEST.md": "5,361 B, SHA-256 55f3b43932c1837acdc19f98bf73cb52338be1f0c5c347ecc30b1e35672a8f28 — entry count corrected 1,485->1,244; false '25 files included' and 'negative_battery missing' claims corrected",
+    "CLOSURE_CONTRACT.md": "2,612 B, SHA-256 6f91aeac818edc64e525aed07e0b734ae54655b05c6094e08d921d4f5e8a9365 — stale manifest hash replaced with live cross-reference (167,259 B, 1,244 entries)",
+    "CP_mirror": "05_returns/mediacell/final_closure_return_2026-12-24.md, 591 B, SHA-256 b393b7765f603b9a016b1ecd526358320eee14f8bcbe3b4f09f9253c7aa50ad4 — STAND_DOWN — OWNER_GATED preserved",
+    "manifest_verification": "shasum -a 256 -c MANIFEST.sha256 -> EXIT 0, 1,244 OK / 0 FAILED"
+  },
+  "remaining_owner_gates": "Rights 10/10 and external send remain owner-gated. No external contact made.",
+  "worker_purity": "No workers spawned; L0-MC not woken; no ZIP changes; no git push; no deletion."
+}

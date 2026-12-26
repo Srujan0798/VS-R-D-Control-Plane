@@ -1,0 +1,54 @@
+{
+  "packet_id": "P05-2026-12-11-005D-REPORTING-ISOLATION",
+  "amends": "P05-2026-12-11-005C-L0-MANAGER-HIERARCHY with mandatory communication isolation",
+  "source_event_id": "2026-12-11_owner_l2_whole_completion_reporting_001",
+  "created_at": "2026-12-11T22:45:00+05:30",
+  "target_project": "p05_media_second_brain",
+  "target_workspace_id": "wks_5409725ac8987ef6",
+  "roles": {
+    "L2": "VS-PORTFOLIO-ORCHESTRATOR. Ownership, high-level inputs, complete-spec delegation and final verified completion only. No routine worker/L0 reports.",
+    "P05_L1": "91e3c52b-8fd5-48de-97a2-4a141ab73ffb. Project boss. Owns all P05 execution, worker/L0 reporting, verification and redirection. Contacts L2 only on a genuine owner/hard-gate blocker or completion of the entire assigned scope/day.",
+    "P05_L0": "A4 82f91759-f919-447e-9d6f-bd1bcabfe6f3. Reports all status and returns ONLY to P05_L1; never directly to L2.",
+    "L_minus_1": "Workers report ONLY to A4 as L0; never to L2 or P05_L1 unless A4 requests a specific direct review."
+  },
+  "mandatory_controls": [
+    "P05_L1 immediately instructs A4 and every active worker on this channel and uses notifyOnFinish=false for all intermediate prompts/reviews.",
+    "A4 must not send agent-messages or completion summaries to L2. Its current 005A report is redirected to P05_L1 for verification, not accepted by L2.",
+    "P05_L1 must not forward routine worker updates to L2. It reports only when the entire current specification is complete or an owner decision is required.",
+    "If parentage/notification routing cannot enforce this, P05_L1/A4 uses explicit prompts and notifyOnFinish=false and, only where necessary, replaces the offending session under the correct manager without losing disk work.",
+    "All current execution continues under existing scopes; communication isolation does not authorize rework, research, new variants or source deletion."
+  ],
+  "L1_required_onboarding": {
+    "purpose": "P05_L1 must first understand the project, official requirements, previous owner intent, current evidence and improvement goals before directing A4. It is the project boss, not a relay or worker-notification inbox.",
+    "read_in_order": [
+      "/Users/srujansai/Desktop/VS R&D CP/01_portfolio/CURRENT_LIVE_STATE.md — current projection; verify fresh evidence before acting",
+      "/Users/srujansai/Desktop/VS R&D CP/02_memory/sources/owner_directives/2026-12-11/P05_FINAL_CONSOLIDATION_ADD_ON_PROTOCOL.md and P05_FINAL_CONSOLIDATION_OWNER_NARRATIVE.txt — owner's complete convergence requirements",
+      "/Users/srujansai/Desktop/VS R&D CP/02_memory/events/2026-12-10_call_vinay_007.json and 2026-12-11_call_vinay_008.json — prior direct Vinay/company requirements and boundaries",
+      "/Users/srujansai/Desktop/VS R&D CP/02_memory/events/2026-12-11_owner_p05_parallel_per_file_merge_001.json, 2026-12-11_owner_p05_official_primary_helper_variants_001.json, 2026-12-11_owner_p05_l0_manager_hierarchy_001.json and 2026-12-11_owner_l2_whole_completion_reporting_001.json — latest execution, evidence hierarchy and reporting rules",
+      "_inbox_from_L1/sources/P05_SOURCE_MANIFEST_2026-12-11.json and 02_evidence/P05_SOURCE_LEDGER.json — actual original/derived source map and hashes",
+      "_inbox_from_L1/sources/2026-12-11/Dec 11 meeting.docx, overall solution.docx, Data Shared by client-20261211T092741Z-1-001.zip and Meetings-20261211T092731Z-1-001.zip — original meeting/company/cloud evidence; originals immutable",
+      "01_charter/P05_CHARTER.md and P05_CAPABILITY_CONTRACT.md — current project scope and non-goals",
+      "02_evidence/P05_VINAY_ANALYSIS.md plus workpackages/stakeholders/ — Vinay/stakeholder expectations and exact-quote evidence",
+      "_inbox_from_L1/P05-2026-12-11-005-L1-REJECTION-ROUND1.md and ROUND2.md — previous false consolidation defects to avoid",
+      "07_proposal/P05_FINAL_PROPOSAL_AND_IDEOLOGY.md, P05_FINAL_ARCHITECTURE_AND_METHODOLOGY.md and P05_FINAL_IMPLEMENTATION_INTEGRATION_BLUEPRINT.md plus 02_evidence/P05_SOURCE_CONSOLIDATION_REGISTER.json — current unaccepted consolidation state",
+      "raw.md, raw_refined.md and STATUS.log — project history/current records; preserve append-only history and correct only by new entries"
+    ],
+    "understand_before_delegating": [
+      "What the company actually needs versus what online agents proposed",
+      "Which sources are immutable originals, Vinay cloud reference, helper AI variants, governance or duplicates",
+      "What is genuinely built/measured versus proposed/unrun/reported-only",
+      "Which three final documents and one internal register constitute the only final package",
+      "Which family integrations, verification, retirement and final review steps remain",
+      "How to improve the final business/architecture/implementation result without new research or competing variants"
+    ],
+    "then_brief_L0": "After onboarding, P05_L1 sends A4 the complete current specification, source map, worker statuses, defects, final-output contract and reporting isolation. A4 and workers communicate only with each other; P05_L1 does not become their update inbox."
+  },
+  "L2_focus": "Ownership, high-level inputs, complete-spec delegation, control-plane improvement, leverage and final whole-completion verification. No routine project telemetry.",
+  "current_unverified_status_redirected_to_L1": {
+    "a4_report": "05_returns/p05_media_second_brain/P05-2026-12-11-005A-INTEGRATION-RECOVERY_return.md",
+    "claims": "Register v4 170 sources A22/B8/C114/EXCLUDED26; verifier 20/20; mutation 10/10; R1 integrated; R2/R6 review in progress; R4/R5 redo pending; R3/R7/R8 running; zero retirement executed",
+    "L2_disposition": "UNVERIFIED intermediate status; P05_L1 must verify and continue. Not final completion."
+  },
+  "completion_definition_for_L2_contact": "All source families processed and integrated, register/verifiers and negative tests accepted, exact C-only retirement approved and executed, final bytes frozen, two independent reviewers PASS the same hashes, final return and owner-review package ready. Any genuine owner/hard-gate blocker may be escalated earlier with exact evidence.",
+  "external_action": "none"
+}

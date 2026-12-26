@@ -1,0 +1,378 @@
+{
+  "role": "RR-C",
+  "packet_id": "RR-2026-12-09-031",
+  "reviewer": "independent RR-C reviewer, own implementation (private/tmp/rr031/C_checks_rr031_repair.py)",
+  "date": "2026-12-10",
+  "review_type": "targeted repair confirmation (round 2): verification of repairs D1-D6 on the frozen draft and repaired role outputs, plus confirmation of the two draft-only wording repairs reported by the lead (the f29ce8a6 location claim at draft lines 429/696, and the section-10 seal-script sentence at line 559 versus the section-12 row at line 764)",
+  "reviewed": [
+    {
+      "file": "private/tmp/rr031/A_sources.md",
+      "sha256": "c57a5f087408c975108b2d9c569a9f3cc44c746ca0b1404bd045ff2f1bce7a65",
+      "role": "A"
+    },
+    {
+      "file": "private/tmp/rr031/A_sources.json",
+      "sha256": "e08abd727042ffc25d976382203a3c6e279861ec587cf32ccb7e71ae147b3efe",
+      "role": "A"
+    },
+    {
+      "file": "private/tmp/rr031/B_method_eval.md",
+      "sha256": "ea44ebb883c4f55183c3e5895f0869039f5226258ff195e16c46227c37dadece",
+      "role": "B"
+    },
+    {
+      "file": "private/tmp/rr031/B_method_eval.json",
+      "sha256": "f9c96a01d62c7361782f1b798440bdb0049e81a0455d584a3981b70070c95283",
+      "role": "B"
+    },
+    {
+      "file": "private/tmp/rr031/D_bank_product.md",
+      "sha256": "e8abc3e67f10d90a0795d55a997d02a6cc1ec808ae24b28d171e0a5a5b85301d",
+      "role": "D"
+    },
+    {
+      "file": "private/tmp/rr031/DRAFT.integrated.md",
+      "sha256": "d7c1789e9dc152a9fb22b1d279652312294dca897e279ea04798808d2f466218",
+      "role": "lead draft (subject of this review)"
+    },
+    {
+      "file": "private/tmp/rr031/LEAD.mental_model.md",
+      "sha256": "f3a02927b12df0195e229eb6b4e5310332a95740be275d93d440a7cdbc22f242",
+      "role": "lead"
+    },
+    {
+      "file": "private/tmp/rr031/LEAD.verifications.md",
+      "sha256": "f54f384c1cfbf27f7f4a28c7e027bb53cbeb6b373420a796359c89a18991a291",
+      "role": "lead"
+    },
+    {
+      "file": "private/tmp/rr031/LEAD.role_A_execution_history.md",
+      "sha256": "07233b6348d715b69e661fef5c880853ff57d7920a940d82d3a3c98cd9fc74bd",
+      "role": "lead"
+    },
+    {
+      "file": "private/tmp/rr031/LEAD.role_B_execution_history.md",
+      "sha256": "47ef6c91f3144b7e73bbd42b4ec13f10d65fe6fc2b10155c136667112625ba0a",
+      "role": "lead"
+    },
+    {
+      "file": "private/tmp/rr031/LEAD.role_C_execution_history.md",
+      "sha256": "6ce4c1f27ad2a8e2a3f856607ddab8fa8c21f305d2859e12dc9aa710ebcdb207",
+      "role": "lead"
+    },
+    {
+      "file": "private/tmp/rr031/LEAD.sealed-baseline.sha256",
+      "sha256": "24a3d3a7c0a5e3c0e3e4f41bfbee99b79c9507b1a03b7a4caedaa4b2324067b1",
+      "role": "lead"
+    },
+    {
+      "file": "experiment/RETURN.rr-2026-12-08-027.md",
+      "sha256": "df1ac6934126736a02d82132256ea92aa83ac9473857d8c0eccabdc1178f778a",
+      "role": "sealed"
+    },
+    {
+      "file": "experiment/RETURN.rr-2026-12-08-028.md",
+      "sha256": "3cafac6eb4645805c9131371972d33f9ffeb81dc4be5e469d804d822046ae181",
+      "role": "sealed"
+    },
+    {
+      "file": "experiment/RETURN.rr-2026-12-09-029.md",
+      "sha256": "61e05078eba343fad0db381682bf8e9826e070e6d3eb9ef86a313586a0d88986",
+      "role": "sealed"
+    },
+    {
+      "file": "experiment/RETURN.rr-2026-12-09-030.md",
+      "sha256": "9e8c73887f59325e25bfc5c7a69036e15bf744eb339ced13d59130d52e19dbda",
+      "role": "sealed"
+    },
+    {
+      "file": "_inbox_from_L1/RR-2026-12-09-031.json",
+      "sha256": "94ffba402034ac5f6a362edff7becd377c6f221814c3884ef47d72f366813576",
+      "role": "packet"
+    },
+    {
+      "file": "private/tmp/rr031/A_sources.build2.md",
+      "sha256": "05c926e12b90fd4ce665324791a5cf083ca0424f4f5ca6f5caca21c0cd3fe2a3",
+      "role": "disclosed process fact - NOT canonical, NOT reviewed as a deliverable"
+    },
+    {
+      "file": "private/tmp/rr031/A_sources.build2.json",
+      "sha256": "8016b9ae358cf52ff0714ad1e9cdd8ceaeca199832e9968c38e5fb3bbfea80f7",
+      "role": "disclosed process fact - NOT canonical, NOT reviewed as a deliverable"
+    },
+    {
+      "file": "private/tmp/rr031/C_checks_rr031.round1.py",
+      "sha256": "ef90873eb49c7af0fe823bfe15bfe8eb5258af094cd5cb1e6d6b2fd06139acbf",
+      "role": "round-1 archive (byte-identical to C_checks_rr031.py)"
+    },
+    {
+      "file": "private/tmp/rr031/C_review.round1.md",
+      "sha256": "4c671cc707623748419fc4e5789f2ba09d2e0b8abe96650ebdd8f58655da65da",
+      "role": "round-1 archive (byte-identical to C_review.md)"
+    },
+    {
+      "file": "private/tmp/rr031/C_review.round1.json",
+      "sha256": "1f973dcbfae5b4e9699f886a0ded7502b7701daa3dc0243cba3c614f50ffba4d",
+      "role": "round-1 archive (byte-identical to C_review.json)"
+    },
+    {
+      "file": "private/tmp/rr031_seal.sh",
+      "sha256": "973a6b1282f67f5dae72ad1d8e3150406236d1774afba8ec609d86378b9dec95",
+      "role": "disclosed process fact - unreviewed tooling, hash printed at seal"
+    },
+    {
+      "file": "private/tmp/rr031_lead_prep_section5.md",
+      "sha256": "2f9b08a45aee2869af5eab666cb4c442ec75923d213e644d059e8cafb29c2cc5",
+      "role": "lead prep process fact"
+    },
+    {
+      "file": "private/tmp/rr031_lead_prep_section5b.md",
+      "sha256": "07275cc8dce34abd77db8e6af985ab8cb38e2eb556deff2f11b881cceb917995",
+      "role": "lead prep process fact"
+    },
+    {
+      "file": "private/tmp/rr031_lead_prep_section5c.md",
+      "sha256": "6d6260742a84d0d92d7bc9eaed5d78c2a7d227acb3c2376248e9260a2d8ff095",
+      "role": "lead prep process fact"
+    }
+  ],
+  "checks": [
+    {
+      "id": "R01",
+      "name": "every reviewed artefact hashes to the value this verdict is issued on",
+      "command": "shasum -a 256 over 14 packet files + 3 prep files + private/tmp/rr031_seal.sh, compared to expected constants (in-script)",
+      "result": "14 packet files + 3 prep files + seal script re-hashed; mismatches=none",
+      "status": "PASS"
+    },
+    {
+      "id": "R02",
+      "name": "round-1 deliverables and their .round1. archives are byte-identical",
+      "command": "cmp -s C_checks_rr031.py C_checks_rr031.round1.py; cmp -s C_review.md C_review.round1.md; cmp -s C_review.json C_review.round1.json; shasum -a 256 on the three .round1. archives",
+      "result": "3 cmp pairs clean; archives at ef90873e/4c671cc7/1f973dcb; problems=none",
+      "status": "PASS"
+    },
+    {
+      "id": "R03",
+      "name": "the five pre-repair role archives are byte-identical to what round 1 recorded",
+      "command": "shasum -a 256 on the five *.pre-repair.* archives vs round-1 records",
+      "result": "5 archives re-hashed against round-1 records; problems=none",
+      "status": "PASS"
+    },
+    {
+      "id": "R04",
+      "name": "LEAD.sealed-baseline.sha256 verifies from the repo root",
+      "command": "shasum -a 256 -c private/tmp/rr031/LEAD.sealed-baseline.sha256 (cwd = repo root)",
+      "result": "8 OK, 0 FAILED, rc=0",
+      "status": "PASS"
+    },
+    {
+      "id": "R05",
+      "name": "the three freeze manifests verify unchanged (engine 9 / keys 12 / pools 54)",
+      "command": "shasum -a 256 -c engine-freeze-v18-2026-12-06.sha256; shasum -a 256 -c keys-freeze-2026-12-03.sha256; shasum -a 256 -c cheaper_ranker_pools.sha256 (cwd private/experiment/n2)",
+      "result": "engine-freeze-v18-2026-12-06.sha256=9 OK; keys-freeze-2026-12-03.sha256=12 OK; cheaper_ranker_pools.sha256=54 OK",
+      "status": "PASS"
+    },
+    {
+      "id": "R06",
+      "name": "the four sealed returns are unchanged and cmp-clean against their CP copies",
+      "command": "shasum -a 256 on the four sealed RETURN files; cmp -s each against VS R&D CP/05_returns/rag_rl/RR-2026-*_return.md",
+      "result": "4 shas match (027 df1ac693, 028 3cafac6e, 029 61e05078, 030 9e8c7388); cp_cmp_problems=none",
+      "status": "PASS"
+    },
+    {
+      "id": "R07",
+      "name": "every source file the draft quotes re-hashes to the quoted sha256",
+      "command": "shasum -a 256 on the 9 sources the draft quotes; string-search the draft for each quoted sha256",
+      "result": "9 sources re-hashed and cross-quoted; problems=none",
+      "status": "PASS"
+    },
+    {
+      "id": "R08",
+      "name": "D1 applied: A's negative is bounded to its declared coverage; verdict/coverage intact",
+      "command": "grep for absolute/bounded phrases in A_sources.md and A_sources.json; json.loads for verdict/phases/coverage_bounds",
+      "result": "absolute phrases=none; bounded phrase present=True; unswept bounds (playwright-mcp/.agentsroom/Machina) present=True; verdict=SOURCE_MISSING; phases=4; fabrications=none; coverage_bounds=3",
+      "status": "PASS"
+    },
+    {
+      "id": "R09",
+      "name": "D2 applied as the as-of form: both A cells stamped, drift declared, draft matches the files",
+      "command": "extract the two CP-memo cells from A_sources.md; grep A md/json/draft for 56150b7b/22c224cd, 02:13:59/02:33:46, 're-hash before quoting', 05:39:46, f29ce8a6",
+      "result": "sub-assertions=6/6 hold; failures=none",
+      "status": "PASS"
+    },
+    {
+      "id": "R10",
+      "name": "D3 applied: the Agentic count reproduces from disk and is stated with its basis",
+      "command": "directory recount of research_notes/Agentic retrieval startup opportunity (files at depth 1, entries, recursive files); grep A md/json for '22 top-level files' and '26 files in the tree'",
+      "result": "find-equivalent recount: top=22, entries=23, tree=26; A states 22 top-level + 26 in tree=True; count mismatches=none",
+      "status": "PASS"
+    },
+    {
+      "id": "R11",
+      "name": "D4 applied: none of the nine commitments is still credited to role B's map",
+      "command": "nine needle regexes over B_method_eval.md + B_method_eval.json; marker-window scan of every draft hit (paragraph for prose, row+-1 for table rows)",
+      "result": "nine needles absent from both B files=True; draft lines without a not-encoded/source marker=none",
+      "status": "PASS"
+    },
+    {
+      "id": "R12",
+      "name": "D5 applied: role-B prose matches the table (five non-producing sessions, sixth delivered)",
+      "command": "grep LEAD.role_B_execution_history.md for 'only after three failed', 'five attempts', table rows | 0 | and | 5 |, 'produced no artefact'",
+      "result": "'only after three failed' absent=True; 'five attempts' present=True; table rows 0 and 5 present=True; 'produced no artefact' present=True",
+      "status": "PASS"
+    },
+    {
+      "id": "R13",
+      "name": "D6 applied: every 22/260–42/260 line in A carries an inline path+sha pointer",
+      "command": "grep A_sources.md for 22/260 and 42/260 lines; test each for an inline 64-hex pointer; grep for CSV/packet/RR-027/RR-029 sha256s",
+      "result": "1 figure line(s) in A; all carry a 64-hex pointer=True; CSV/packet/RR-027/RR-029 shas present in A=True",
+      "status": "PASS"
+    },
+    {
+      "id": "R14",
+      "name": "B JSON parses: exactly 15 checks, ids B01–B15 in order, all six fields present",
+      "command": "json.loads B_method_eval.json; assert 15 checks, ids B01-B15 in order, six fields each, check_count=15",
+      "result": "n=15, ids_ok=True, missing_fields=none, check_count=15",
+      "status": "PASS"
+    },
+    {
+      "id": "R15",
+      "name": "B markdown gate table is byte-identical to the B JSON predicate/pass/stop cells",
+      "command": "regex-parse the 15 gate-table rows of B_method_eval.md and compare predicate/pass/stop cells to B_method_eval.json",
+      "result": "15 rows parsed; drift=none",
+      "status": "PASS"
+    },
+    {
+      "id": "R16",
+      "name": "role B and role D differ from their pre-repair archives only by sha256 pointer values",
+      "command": "difflib.SequenceMatcher opcodes between each *.pre-repair.* file and its current file, with 64-hex values stripped before comparing changed lines",
+      "result": "B_method_eval.md: 2 changed line(s); B_method_eval.json: 4 changed line(s); D_bank_product.md: 14 changed line(s); non-pointer changes=none",
+      "status": "PASS"
+    },
+    {
+      "id": "R17",
+      "name": "the draft and the B/D pair quote the current A/B/D hashes and no superseded ones",
+      "command": "string-search the draft and B/D for current A/B/D sha256s; flag never-live superseded hashes; allow pre-repair archive hashes only inside a paragraph containing 'pre-repair'",
+      "result": "current hashes quoted, superseded absent; problems=none",
+      "status": "PASS"
+    },
+    {
+      "id": "R18",
+      "name": "bank boundary held: unnamed bank, one liked earlier Singapore demo, no new demo, no readiness/revenue/price/date/procurement claim",
+      "command": "commitment-claim regex over draft/D/B; no-demo statement check; named-bank scan; needles for 'unnamed large bank' and 'one demo, shown and liked'",
+      "result": "commitment-claim violations=none; no-demo statement in D+draft+B=True; named-bank hits=none; unnamed-bank + one-liked-Singapore-demo statements=True",
+      "status": "PASS"
+    },
+    {
+      "id": "R19",
+      "name": "no rate, percentage, 60+ or all-correct claim outside an explicit prohibition",
+      "command": "regex for percentages/60+/percent-correct/all-correct over A md+json, B md+json, D, draft with prohibition-context filter",
+      "result": "hits=none",
+      "status": "PASS"
+    },
+    {
+      "id": "R20",
+      "name": "22/260 in force everywhere; 42/260 only ever as the unadopted sidecar; CSV TOTAL reproduces",
+      "command": "csv parse of SEND_TO_VINAY/RAGRL - Checklist coverage - 2026-12-07.csv (TOTAL row); grep the six files for 22-of-260 and 42-of-260 sidecar labelling",
+      "result": "CSV TOTAL=[22, 29, 53, 156] sum=260 companies=13; coverage violations=none",
+      "status": "PASS"
+    },
+    {
+      "id": "R21",
+      "name": "nothing ranked: no top-three and no ranking/synthesis of phase content in D or the draft",
+      "command": "ranking/top-three regex over D_bank_product.md and DRAFT.integrated.md with negation filter",
+      "result": "violations=none",
+      "status": "PASS"
+    },
+    {
+      "id": "R22",
+      "name": "§7 records the first-pass REJECTED verdict and the non-self-approval rule; §9 protocols marked not started; no affirmative trial-started claim",
+      "command": "anchored section extraction of draft sections 7 and 9; trial-started regex with negation filter",
+      "result": "§7 verdict-record+self-approval+round-1 sha=True; §9 Protocol L/C not-started=True; affirmative trial-started claims=none",
+      "status": "PASS"
+    },
+    {
+      "id": "R23",
+      "name": "disclosures and count claims hold: role histories, final hashes, round-1 record, 15-gate count",
+      "command": "disclosure needles against the draft and the three role histories; audit of every 'N checks' count in the draft",
+      "result": "disclosure needles missing=none; 'N checks' claims=['15', '14', '15', '28', '15', '15'] (15=role-B gate count, 14=B12's 'other 14', 28=round-1 C script, both cross-verified); problems=[]",
+      "status": "PASS"
+    },
+    {
+      "id": "R24",
+      "name": "REPAIR-1 verified: the draft's two D2 sentences now state exactly where each value lives",
+      "command": "grep -c '05:39:46' and 'f29ce8a6' in A_sources.md and A_sources.json; grep -n the old phrase and both new sentences in DRAFT.integrated.md",
+      "result": "A_sources.md has 05:39:46=True, has f29ce8a6=False; A_sources.json has both=True; draft has old claim 'recorded inside the stamp'=False; new sentence at §7.1 D2 row=True; new sentence at §11 item 10=True",
+      "status": "PASS"
+    },
+    {
+      "id": "R25",
+      "name": "REPAIR-2 verified: §10's seal-script sentence agrees with the unchanged §12 row",
+      "command": "grep -n 'listed in the §12 artefact table' in the draft; extract the rr031_seal.sh table row; phrase test for 'with its sha256'; 64-hex test on the row",
+      "result": "§10 line=559 states 'number or gate of its own, and is listed in the §12 artefact table; its own hash is printed at seal. No other …'; 'with its sha256' absent from draft=True; §12 row line=764 ends 'its own hash is printed at seal'=True; §12 row carries no 64-hex=True",
+      "status": "PASS"
+    },
+    {
+      "id": "R26",
+      "name": "seal script: briefed 05c7b052 superseded by a post-brief edit (05:53:52); no operative claim quotes any seal hash; §12 prints it at seal",
+      "command": "shasum -a 256 private/tmp/rr031_seal.sh; grep A md+json, B md+json, D, draft for 05c7b052 or 973a6b12",
+      "result": "disk=973a6b1282f6.. (briefed 05c7b052..); files quoting a seal hash=none; §12 prints at seal=True",
+      "status": "PASS"
+    },
+    {
+      "id": "R27",
+      "name": "process facts: build2 disclosed and not canonical, prep files disclosed, no stray r2 files, CP copies of A/B/D byte-identical to local",
+      "command": "glob for *r2* files in private/tmp/rr031; shasum -a 256 on the five CP copies vs local; grep the draft for build2/prep disclosures",
+      "result": "problems=none",
+      "status": "PASS"
+    }
+  ],
+  "defects": [],
+  "rejection_condition": [
+    {
+      "id": "R1",
+      "condition": "circular model-graded self-approval",
+      "triggered": false,
+      "evidence": "Section 7 states 'No role approves its own candidate: C did not write A, B or D'; C's review is its own implementation (C_checks_rr031_repair.py); no model grades its own output (R22)."
+    },
+    {
+      "id": "R2",
+      "condition": "tuning/threshold selection on bank test set",
+      "triggered": false,
+      "evidence": "No bank test set exists in the packet; B01-B15 encode no threshold tuned on bank data; boundary scan clean (R18)."
+    },
+    {
+      "id": "R3",
+      "condition": "unsupported client readiness",
+      "triggered": false,
+      "evidence": "Commitment-claim regex over draft/D/B returns 0 hits; 'unnamed large bank', 'no demo has been scheduled', no readiness/revenue/price/date/procurement claim (R18)."
+    },
+    {
+      "id": "R4",
+      "condition": "exploratory ideas presented as validated methods",
+      "triggered": false,
+      "evidence": "Phase content stays exploratory, unranked, unvalidated; nothing ranked, no top-three (R21, R18)."
+    },
+    {
+      "id": "R5",
+      "condition": "a number without a local evidence pointer / over-measured claim",
+      "triggered": false,
+      "evidence": "All 9 quoted source hashes re-verified (R07); coverage figures reproduce from the CSV (R20); A's figure lines carry inline pointers (R13); no rate/percentage/60+/all-correct claim (R19)."
+    },
+    {
+      "id": "R6",
+      "condition": "overclaimed negative / omitted unswept bounds",
+      "triggered": false,
+      "evidence": "D1's bounded negative holds: 0 absolute phrases, three unswept bounds stated, coverage basis in A_sources.md:53 (R08)."
+    },
+    {
+      "id": "I1",
+      "condition": "internal inconsistency between draft and role output (clause beyond the six)",
+      "triggered": false,
+      "evidence": "Both wording defects found this round repaired and verified: the f29ce8a6 location claim at draft lines 429/696 now matches A_sources.md (has 05:39:46, not f29ce8a6) and A_sources.json (has both) (R24); the section-10 line-559 sentence now agrees with the unchanged section-12 row at line 764 and 'with its sha256' is gone (R25). B/D remain pointer-only vs pre-repair archives (R16); the draft quotes current A/B/D hashes and no superseded live pointers (R17); nine-needle attribution consistent (R11); disclosures and counts consistent (R22, R23)."
+    }
+  ],
+  "summary": "27 checks, 27 PASS, 0 FAIL (python3 private/tmp/rr031/C_checks_rr031_repair.py, exit 0). Repairs D1-D6 all confirmed against C's required-repair text (R08-R13). Both wording repairs verified against disk: A_sources.md carries the 05:39:46 stamp and not the f29ce8a6 value, A_sources.json carries both, and the draft's two sentences now say exactly that (R24); the section-10 sentence now reads 'listed in the section 12 artefact table; its own hash is printed at seal' and agrees with the unchanged section-12 row, with 'with its sha256' absent (R25). B/D pointer-only (R16), pre-repair and round-1 archives byte-identical (R02, R03), sealed baseline and freeze manifests verify (R04, R05), draft cross-references current (R17), boundaries and prohibitions hold (R18-R21), disclosures and counts consistent (R22, R23). The two interim findings of this round (D7, D8) were repaired in the draft only and are verified; defects[] is empty. Adjudicated non-defects (as-of stamps, point-in-time log entries, seal-script post-brief edit, historical 53cffd03 quote, build2 process fact) are recorded in C_review_repair.md section 7.",
+  "verdict": "VERIFIED",
+  "verdict_reason": "All six repairs D1-D6 are correctly applied on these bytes; both wording repairs reported this round are verified against disk (R24, R25); role B and role D differ from their pre-repair archives only by sha256 pointer values (R16); the pre-repair and round-1 archives are byte-identical (R02, R03); the draft is internally consistent under the I1 clause (R07, R11, R17, R22, R23); none of the six rejection conditions is triggered; and no new defect was found."
+}

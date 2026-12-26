@@ -1,0 +1,85 @@
+{
+  "packet_id": "L1-MEDRX-2026-12-22-BENCHMARK-L0-001",
+  "lane": "MED-RX-05 (prescription selective redaction) — slow lane, lower priority than Theme A/B per Vinay 20+21 Dec calls",
+  "from": "MED-RX-05-L1 (control plane /Users/srujansai/Desktop/VS R&D CP)",
+  "to_l0_agent_id": "db4b1b0e-055a-4bcb-88ec-58e95ac35b7a",
+  "to_l0_provider": "minimax-code/m:minimax:MiniMax-M3:v:",
+  "to_l0_mode": "default",
+  "to_l0_workspace": "wks_5155d43541502d4b",
+  "to_l0_cwd": "/Users/srujansai/Desktop/Med Dataset",
+  "dispatched_at": "2026-12-22 (L1 wake after VS-L2-ORCHESTRATOR order f29f9022-67b6-4196-b9dd-efd1f1634125)",
+  "status": "COMPLETE_L1_ACCEPTED",
+  "l1_acceptance_record": "/Users/srujansai/Desktop/VS R&D CP/05_returns/medical/MEDRX_L1_BENCHMARK_ACCEPTANCE_2026-12-22.json",
+  "l0_return_sha256": "7948cff02b0549e7fe5ed45bb4aa5bdd770ed8bbf1916d0269f2b195c1667050",
+  "l1_verification_summary": "Independent verification by L1: full 370-entry hash sweep (369 OK + 1 stale manifest entry explained), byte-identical return copies confirmed, aggregate metrics recomputed from master_metrics.json match all report claims, L1's own independent metric implementation reproduced collateral_px exactly on 4 approaches with identical rankings, determinism proven (hardcoded-ROOT regeneration left all fixture hashes unchanged), privacy audit clean (synthetic-only, no network, real paths in disclosure strings only). Verdict: ACCEPTED_WITH_MINOR_NOTES.",
+  "failover_history": [
+    {
+      "attempt": 1,
+      "agent_id": "114b711c-a9ab-42d9-9675-4183ae3c0492",
+      "provider": "nvidia-nim/nvidia/minimaxai/minimax-m3.1-flash",
+      "result": "ERRORED — provider transport timeout 'Timed out waiting for response headers' (code provider.transport) after ~20 min with zero output; agent archived 2026-12-22. No work was lost (agent produced nothing).",
+      "fallback_used": true,
+      "fallback_authorized_by": "original dispatch order: 'provider nvidia-nim/nvidia/minimaxai/minimax-m3.1-flash (fallback minimax-code/M3)'"
+    },
+    {
+      "attempt": 2,
+      "agent_id": "db4b1b0e-055a-4bcb-88ec-58e95ac35b7a",
+      "provider": "minimax-code/m:minimax:MiniMax-M3:v:",
+      "result": "RUNNING — same contract re-sent in full; contract file reference added to the prompt."
+    }
+  ],
+  "contract_preserved_at": "/Users/srujansai/Desktop/Med Dataset/_inbox_from_L1/MEDRX_L0_BENCHMARK_CONTRACT_2026-12-22.md",
+  "task_source": {
+    "quote": "Compare approximately 7\u20138 selective redaction approaches, preserving non-target clinical text and avoiding crude blur/white bands/visible patches. Benchmark target removal, text preservation, collateral damage and visual quality. No top-tier claims without measured references.",
+    "file": "02_memory/sources/owner_directives/2026-12-21/owner_intent_v3_nilesh_control/PROJECT_CONTROL_PLAN_HANDOFF_TO_L2_2026-12-21.md",
+    "section": "5. MED-RX-05 handling"
+  },
+  "scope": {
+    "execution_mode": "LOCAL benchmark on synthetic fixtures generated with Pillow + inventory-only reference to existing canonical local artifacts",
+    "forbidden": [
+      "processing any new real prescription images",
+      "sending any patient data (PHI) to any hosted model or API",
+      "opening the five real prescription images in the L1 or L0 agent context",
+      "network downloads, pip install",
+      "re-downloading the removed LaMa checkpoint"
+    ],
+    "approaches": [
+      "1 solid_fill_box",
+      "2 inpaint_telea_ns (Telea + Navier-Stokes)",
+      "3 generative_inpaint_local (LaMa removed \u2014 NOT_AVAILABLE disclosure)",
+      "4 template_reconstruction (font-aware background reconstruction)",
+      "5 stroke_morph_removal (rotation/erosion-based strokes removal)",
+      "6 color_threshold_inpaint",
+      "7 local_diffusion (no diffusers installed \u2014 NOT_AVAILABLE disclosure unless already-local checkpoint)",
+      "8 median_patch_baseline (any-baseline comparator)"
+    ],
+    "metrics": [
+      "target_removal_pct",
+      "nontext_preservation_pct (exact-match on rendered ground truth)",
+      "collateral_px (changed pixels outside target mask+halo)",
+      "ssim_full and ssim_patch vs clean template",
+      "residual_ink_px",
+      "runtime_ms"
+    ]
+  },
+  "pending_owner_decision_note": "Owner's newer instruction: clean-paper ink removal (no black rectangles). Earlier owner correction: in-place solid-fill over owner-marked boxes. L1 and L0 must NOT resolve this; the benchmark is the evidence and a RECOMMENDATION-marked memo is produced for the owner.",
+  "deliverables": {
+    "tree": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/",
+    "benchmark_report": "reports/BENCHMARK_REPORT.md",
+    "recommendation_memo": "reports/RECOMMENDATION_MEMO.md (first line: RECOMMENDATION \u2014 NOT A DECISION)",
+    "return_file_canonical": "/Users/srujansai/Desktop/VS R&D CP/05_returns/medical/MEDRX_L1_BENCHMARK_COMPLETION_2026-12-22.json",
+    "return_file_copy": "RETURN_COPY/MEDRX_L1_BENCHMARK_COMPLETION_2026-12-22.json"
+  },
+  "environment_verified_by_L1_2026_12_22": {
+    "use_python": "/usr/local/bin/python3 (3.14.3; PIL 12.3.0, cv2 4.10.0, numpy 2.3.5, skimage 0.26.0, torch 2.11.0, diffusers ABSENT)",
+    "venv_med": "/Users/srujansai/Desktop/Med Dataset/.venv-med/bin/python3 (3.11.10) \u2014 PIL import FAILS (verified); not used, not repaired",
+    "lama": "work/models/ contains only faster-whisper-large-v3 and hybrid_model.joblib; LaMa checkpoint removed \u2014 not re-downloaded",
+    "canonical_artifacts_present": [
+      "work/rx_fullpage_masked_2026-12-16/candidates/ (5 PNG, IMG-20261215-WA0002..WA0006)",
+      "work/rx_clean_redaction_2026-12-16/text/ (5 TXT + 5 JSON)",
+      "work/rx_real_from_reviews_2026-12-17/ (redaction tree; rejected_2023/ retained)"
+    ]
+  },
+  "comms": "workers\u2192L0 only; L0\u2192L1 one completion report; L1\u2192L2 at lane completion or hard blocker (00_READ_FIRST_NEW_GOVERNING_PROTOCOL.md \u00a73).",
+  "next_L1_action": "Review L0 completion evidence (files on disk, hashes, metrics) when the completion notice arrives; then write the L1 lane return and report to L2."
+}

@@ -1,0 +1,43 @@
+{
+  "schema": "l2_monitoring_event_v1",
+  "timestamp_ist": "2026-12-23T00:52:30+05:30",
+  "actor": "VS-L2-ORCHESTRATOR",
+  "session": "2a3aa31c-bfa3-4bac-8c7e-f7277890d696",
+  "event": "L0_B_TB_V1_2_COMPLETION_REPORT_DELIVERED",
+  "project": "zee_theme_b",
+  "lane": "TB-V1.2",
+  "source_agent": "51464616-e5b6-46a2-b891-9a3a21afd230",
+  "target_agent": "88047fab-d0ef-4c29-9da8-49c736d90006",
+  "evidence": [
+    "/Users/srujansai/Desktop/ZEE/outputs/l1b/tb_v1.2/L0_B_TB-V1.2_COMPLETION_REPORT.json",
+    "/Users/srujansai/Desktop/ZEE/outputs/l1b/tb_v1.2/L0_B_TB-V1.2_COMPLETION_REPORT.md",
+    "/Users/srujansai/Desktop/ZEE/outputs/l1b/tb_v1.2/ACCEPTANCE_MATRIX.md",
+    "/Users/srujansai/Desktop/ZEE/outputs/l1b/tb_v1.2/KNOWN_LIMITATIONS.md",
+    "/Users/srujansai/Desktop/ZEE/outputs/l1b/tb_v1.2/release/tester_pack/VINAY_TEST_GUIDE.md"
+  ],
+  "gate_verdict": {
+    "total_p0": 22,
+    "pass": 20,
+    "fail": [
+      "A5",
+      "A8"
+    ],
+    "fail_reason": "mathematically bounded by frozen encoders/W3 under A3 & A7; reported honestly with zero leakage"
+  },
+  "live_public_url": "https://ddf9-2401-4900-8ff9-3e83-91f7-a223-fe0f-6d7a.ngrok-free.app",
+  "deployment": {
+    "host": "vaultstackai (100.105.243.101)",
+    "supervision": "systemd --user + cron (Linger=yes, enabled units, @reboot + * * * * *)",
+    "rollback_recovery_app_sec": 11,
+    "rollback_recovery_ngrok_sec": 6,
+    "laptop_independence_min_sec": 377,
+    "access_key_mode": "600 file, hmac.compare_digest, HttpOnly SameSite=Lax 30-day cookie"
+  },
+  "owner_actions_needed": [
+    "send live URL, access key, VINAY_TEST_GUIDE.md to Vinay",
+    "ratify ngrok authtoken placement in vaultstackai:/home/srujan/.config/ngrok/ngrok.yml (mode 600)",
+    "optional: claim free static domain in ngrok dashboard and add --url to service"
+  ],
+  "l1b_status": "running, reviewing completion report, verifying 52/52 sealed vs production parity",
+  "boundaries": "no external send by agent; Srujan alone approves/sends"
+}

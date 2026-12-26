@@ -1,0 +1,22 @@
+{
+  "event": "L2_MEDICAL_CELL_BOUNDED_ACCEPTANCE",
+  "accepted_at": "2026-12-18T23:37:06.199641+05:30",
+  "candidate": "/Users/srujansai/Desktop/Med Dataset/work/l2_1423/medical_cell/L1_RETURN.json",
+  "acceptance_state": "ACCEPTED_WITH_DEFECTS (bounded scope)",
+  "independent_reproduction": {
+    "L1_verify": "RESULT PASS failures=0 notes=4",
+    "L0_VERIFY_W1_W4": "FAILS=0 []",
+    "real_workers": 5,
+    "roster_v4_sha256": "916284eb038f986c0283faeb538db968718dad442676c389ae1538107c6cb7e3",
+    "return_sha256": "9732ec996efd8d6ae91a54d920cc0ff80486a8557e8b436264aea6f6213d47b9",
+    "readme_declared_nonself_sum": 30535670
+  },
+  "not_accepted": [
+    "whole-lane completion",
+    "accuracy",
+    "anonymization",
+    "clinical or rights clearance",
+    "release or commercial delivery"
+  ],
+  "next_packet": "04_dispatch/outbox/L2-MEDICAL-CELL-NEXT-2026-12-18-CONTINUATION.md"
+}

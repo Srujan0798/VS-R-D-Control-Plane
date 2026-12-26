@@ -1,0 +1,254 @@
+{
+  "event_id": "2026-12-10_call_vinay_007",
+  "recorded_at": "2026-12-10T23:10:00+05:30",
+  "recorder": "VS-PORTFOLIO-ORCHESTRATOR (L1)",
+  "kind": "CALL_INGESTION",
+  "title": "New project announcement and Media's Second Brain (P05) requirements conversation",
+  "sequence_note": "Item ids use C15 (16:55 call) and C16 (16:59 call). The 9 Dec call is C13 and Meeting 14 uses C14; these numbers are provisional until CALL_REGISTER.md is updated.",
+  "sources": [
+    {
+      "call_id": "C15",
+      "filename": "Vinay Gahlot(00917976828201)_20261210165507.mp3",
+      "recording_started_at_from_filename": "2026-12-10T16:55:07+05:30",
+      "immutable_copy": "02_memory/sources/recordings/2026-12-10/Vinay Gahlot(00917976828201)_20261210165507.mp3",
+      "sha256": "d1191998b66c07b690b0801cad47c1618dc6a0d4bc97c08dcb2ba3f7ff7a196a",
+      "bytes": 257472,
+      "duration_seconds": 64.368,
+      "transcript_json": "02_memory/sources/transcripts/local_whisper/Vinay_Gahlot_00917976828201__20261210165507.json",
+      "transcript_json_sha256": "60cb4513e966f6910beb856e518fb0b4d2b5c7483d746019ed42518fb8b1021b",
+      "transcript_txt": "02_memory/sources/transcripts/local_whisper/Vinay_Gahlot_00917976828201__20261210165507.txt",
+      "transcript_txt_sha256": "0cc207c6eb0765563c3e7d9b47ee5687554f60587096e5d250c7fa90d2ed9d26",
+      "segments": 29,
+      "tool": "mlx-whisper large-v3-turbo, local/offline cached model",
+      "second_transcript": "02_memory/sources/transcripts/provided/2026-12-10-R2/2026-12-10_16-55_New_Project_Proposal_Scheduling.txt (Descript transcript supplied in the update package; speaker labels approximate)"
+    },
+    {
+      "call_id": "C16",
+      "filename": "Vinay Gahlot(07976828201)_20261210165932.mp3",
+      "recording_started_at_from_filename": "2026-12-10T16:59:32+05:30",
+      "immutable_copy": "02_memory/sources/recordings/2026-12-10/Vinay Gahlot(07976828201)_20261210165932.mp3",
+      "sha256": "6f43fd8155425df330d51c3987c416bd455205152172a834412310869abc4349",
+      "bytes": 1991712,
+      "duration_seconds": 497.928,
+      "transcript_json": "02_memory/sources/transcripts/local_whisper/Vinay_Gahlot_07976828201__20261210165932.json",
+      "transcript_json_sha256": "8070dc58bfacf0b730ada5cea1fe09bd20568f7cabd26614ed8e8cddc8ab1440",
+      "transcript_txt": "02_memory/sources/transcripts/local_whisper/Vinay_Gahlot_07976828201__20261210165932.txt",
+      "transcript_txt_sha256": "c2cc002dfb19e1659311218cd632f5bffd5ae0531693d43c648d53d27359f2bf",
+      "segments": 58,
+      "tool": "mlx-whisper large-v3-turbo, local/offline cached model",
+      "transcription_note": "This call had no transcript in the update package. It was transcribed locally on 2026-12-10 after the package was merged; the package README still lists it as untranscribed."
+    }
+  ],
+  "speaker_attribution": "No diarization exists. Speaker roles are inferred from dialogue context (who asks for the proposal, who describes the client and the vendor pilot). Quotations and attributions require human audio verification before external use.",
+  "items": [
+    {
+      "id": "C15-F01",
+      "type": "STATUS",
+      "speaker": "Srujan Sai (inferred)",
+      "statement": "Srujan said he was travelling to a relative's place and could work from there; the two agreed to connect later the same day.",
+      "evidence": {"call": "C15", "time": "00:00-00:35"},
+      "confidence": "medium",
+      "impact": "PORTFOLIO"
+    },
+    {
+      "id": "C15-F02",
+      "type": "FACT",
+      "speaker": "Vinay Gahlot (inferred)",
+      "statement": "Vinay said there is a new project and that a proposal needs to be given for it.",
+      "evidence": {"call": "C15", "time": "00:36-01:04", "note": "also present in the package Descript transcript"},
+      "confidence": "medium",
+      "impact": "P05"
+    },
+    {
+      "id": "C16-F01",
+      "type": "FACT",
+      "speaker": "Vinay Gahlot (inferred)",
+      "statement": "Vinay said he needs to create a client proposal and that this work is different from the three projects currently running.",
+      "evidence": {"call": "C16", "segments": "1-3", "time": "00:12-00:40"},
+      "confidence": "medium",
+      "impact": "P05"
+    },
+    {
+      "id": "C16-F02",
+      "type": "FACT",
+      "speaker": "Vinay Gahlot (inferred)",
+      "statement": "Vinay said they are working with a media company and that it is confidential, so he cannot reveal the client.",
+      "evidence": {"call": "C16", "segments": "5-6", "time": "00:46-01:04"},
+      "confidence": "medium",
+      "impact": "P05",
+      "evidence_boundary": "Client identity is not disclosed in this source and must not be inferred or written into any artefact."
+    },
+    {
+      "id": "C16-F03",
+      "type": "FACT",
+      "speaker": "Vinay Gahlot (inferred)",
+      "statement": "Vinay said the client wants a 'second brain' for their creative process, using TV serials as the example: what works with customers, what kind of sets to build and what kind of characters to build. He said this know-how currently sits in individual experience rather than being widely known.",
+      "evidence": {"call": "C16", "segments": "7-12", "time": "01:04-02:02"},
+      "confidence": "medium",
+      "impact": "P05",
+      "evidence_boundary": "The phrase rendered by ASR as 'peter's experience' is unclear and needs audio verification; do not quote it."
+    },
+    {
+      "id": "C16-F04",
+      "type": "FACT",
+      "speaker": "Vinay Gahlot (inferred)",
+      "statement": "Vinay said the goal is an AI system/model that gives the right recommendations from the client's internal data.",
+      "evidence": {"call": "C16", "segments": "13-14", "time": "02:02-02:20"},
+      "confidence": "medium",
+      "impact": "P05"
+    },
+    {
+      "id": "C16-F05",
+      "type": "FACT",
+      "speaker": "Vinay Gahlot (inferred)",
+      "statement": "Vinay said the system should respond to the user, will have multi-agentic systems, should synthesise the different kinds of information it holds, and should give recommendations with the right sources mentioned so the user can see why an answer is produced.",
+      "evidence": {"call": "C16", "segments": "15-21", "time": "02:20-03:16"},
+      "confidence": "medium",
+      "impact": "P05"
+    },
+    {
+      "id": "C16-F06",
+      "type": "FACT",
+      "speaker": "Vinay Gahlot (inferred)",
+      "statement": "Asked whether it is based on the serial/topic or on the developer/user side, Vinay said both, describing four or five things combining into answers with sources.",
+      "evidence": {"call": "C16", "segments": "18-20", "time": "02:46-03:10"},
+      "confidence": "medium",
+      "impact": "P05"
+    },
+    {
+      "id": "C16-F07",
+      "type": "FACT",
+      "speaker": "Vinay Gahlot (inferred)",
+      "statement": "Vinay said this is not related to the fourth thing they are doing in media, and that the earlier engagement with this client was different; the client now wants this one.",
+      "evidence": {"call": "C16", "segments": "21-23", "time": "03:10-03:30"},
+      "confidence": "medium",
+      "impact": "P05",
+      "evidence_boundary": "Read together with the 8 Dec call, this supports keeping P04 mediaCell separate from P05. It is not a statement about mediaCell's commercial status."
+    },
+    {
+      "id": "C16-F08",
+      "type": "FACT",
+      "speaker": "Vinay Gahlot (inferred)",
+      "statement": "Vinay said the client previously tried another vendor: they put up a show and asked whether it would work in a particular geography, received wrong recommendations, and scrapped the pilot. He said the better approach is local/current advice, because the earlier attempt was done globally instead of asking the local or current people.",
+      "evidence": {"call": "C16", "segments": "24-28", "time": "03:30-04:21"},
+      "confidence": "medium",
+      "impact": "P05",
+      "evidence_boundary": "This is a spoken account of a third-party pilot. No vendor name, metric or contract detail is established."
+    },
+    {
+      "id": "C16-F09",
+      "type": "FACT",
+      "speaker": "Vinay Gahlot (inferred)",
+      "statement": "Vinay said a lot of nuance comes into the creative part, so the creative process has to be thought through in design.",
+      "evidence": {"call": "C16", "segments": "29-30", "time": "04:24-04:42"},
+      "confidence": "medium",
+      "impact": "P05"
+    },
+    {
+      "id": "C16-C01",
+      "type": "COMMITMENT",
+      "speaker": "Vinay Gahlot (inferred)",
+      "statement": "Vinay said he will share a PDF describing the requirements and what the creative process looks like, after which they decide which portion to start with as a proof of concept, and scale it through the client's organisation if it works.",
+      "evidence": {"call": "C16", "segments": "30-32", "time": "04:33-05:01"},
+      "confidence": "medium",
+      "impact": "P05",
+      "due": "No deadline stated"
+    },
+    {
+      "id": "C16-F10",
+      "type": "FACT",
+      "speaker": "Vinay Gahlot (inferred)",
+      "statement": "Asked whether the client has servers, a repo or a workspace, Vinay said that will be taken care of and that Srujan should think on the solutioning side and aim for the best solution, ideally one that learns over time from their inputs.",
+      "evidence": {"call": "C16", "segments": "33-36", "time": "05:04-05:38"},
+      "confidence": "medium",
+      "impact": "P05"
+    },
+    {
+      "id": "C16-F11",
+      "type": "FACT",
+      "speaker": "Vinay Gahlot (inferred)",
+      "statement": "Vinay said the system should be both autonomous and interactive: autonomous for research, checking multiple things and bringing out conclusions, and interactive so users can ask things like which type of set will work for a given situation or story plot.",
+      "evidence": {"call": "C16", "segments": "37-42", "time": "05:30-06:15"},
+      "confidence": "medium",
+      "impact": "P05"
+    },
+    {
+      "id": "C16-F12",
+      "type": "FACT",
+      "speaker": "Vinay Gahlot (inferred)",
+      "statement": "Vinay described the requirement as very open-ended, said he will share details, and connected it to Srujan's harness-building work as relevant background.",
+      "evidence": {"call": "C16", "segments": "43-46", "time": "06:15-06:53"},
+      "confidence": "medium",
+      "impact": "P05"
+    },
+    {
+      "id": "C16-D01",
+      "type": "DECISION",
+      "speaker": "Vinay Gahlot (inferred)",
+      "statement": "Vinay said this is more important than the three projects currently running, because they need to give the client a proposal and this one has the highest probability of converting into a client among all the work being done.",
+      "evidence": {"call": "C16", "segments": "46-48", "time": "06:42-07:07"},
+      "confidence": "medium",
+      "impact": "PORTFOLIO",
+      "evidence_boundary": "A spoken priority statement about commercial probability. It does not change project ownership, employment, compensation, equity or contractual commitments, and it does not authorise implementation."
+    },
+    {
+      "id": "C16-R01",
+      "type": "REQUEST",
+      "speaker": "Vinay Gahlot (inferred)",
+      "statement": "Vinay asked Srujan to think it through, said they can connect once he reaches home, that he will share material to read, and asked for Srujan's idea of how best to start and integrate.",
+      "evidence": {"call": "C16", "segments": "49-51", "time": "07:11-07:34"},
+      "confidence": "medium",
+      "impact": "P05"
+    },
+    {
+      "id": "C16-F13",
+      "type": "FACT",
+      "speaker": "Vinay Gahlot (inferred)",
+      "statement": "Vinay said the people they need to tell are not technical people.",
+      "evidence": {"call": "C16", "segment": "52", "time": "07:36-07:39"},
+      "confidence": "medium",
+      "impact": "P05"
+    },
+    {
+      "id": "C16-C02",
+      "type": "COMMITMENT",
+      "speaker": "Vinay Gahlot (inferred)",
+      "statement": "Vinay said he will send a video and a synthesised version, within about an hour.",
+      "evidence": {"call": "C16", "segment": "56", "time": "08:05-08:10"},
+      "confidence": "medium",
+      "impact": "P05",
+      "due": "Approximately one hour from the call; receipt is not evidenced in this control plane"
+    }
+  ],
+  "conflicts_and_reconciliation": [
+    {
+      "topic": "Which call carries P05 requirements",
+      "package_claim": "docs/07_PROJECT_05_MEDIA_SECOND_BRAIN_INTAKE.md treats the 9 Dec 14:07 call and the 10 Dec 16:59 call as the two untranscribed P05 sources.",
+      "verified": "The 9 Dec 14:07 call is already ingested as 2026-12-09_call_vinay_005 (Call 13, 26m24s, 223 segments) and its content is RAG-RL method, commercial direction and the protocol walkthrough. It contains no P05 requirement in the ingested record. The 10 Dec 16:59 call is now transcribed locally and does carry the P05 requirements.",
+      "disposition": "Use the 10 Dec 16:55 and 16:59 calls as the P05 source. Do not describe the 9 Dec call as a P05 source unless a fresh read of its transcript shows otherwise."
+    },
+    {
+      "topic": "P05 domain clue",
+      "package_claim": "The media/entertainment domain (serials/series, actors/talent) is an owner recollection clue, not verified.",
+      "verified": "The 10 Dec 16:59 call independently confirms a media company, TV serials, sets, characters, story plots and geography. It does not mention actors/talent explicitly.",
+      "disposition": "Domain is now source-supported for serials, sets, characters, story plots and geography. Keep 'actors/talent' as an unverified extension until Vinay's material confirms it."
+    }
+  ],
+  "routing": {
+    "P05": "Register Media's Second Brain as a provisional intake-only project; draft a one-page charter from these items; recover Vinay's PDF/video material; no workspace, repo, code or agent run before the charter and success criteria are frozen with Vinay/Srujan ownership.",
+    "RAG-RL": "NO_CHANGE from these calls.",
+    "Medical Dataset": "NO_CHANGE from these calls.",
+    "Vault Vision": "NO_CHANGE from these calls.",
+    "mediaCell (P04)": "NO_CHANGE; the call reinforces that P05 is a different engagement and must not be merged with mediaCell.",
+    "Portfolio": "Record the spoken priority signal and Srujan's own instruction that P05 is now the main priority. Keep the three existing lanes running; this does not close or de-prioritise them."
+  },
+  "unresolved_questions": [
+    "Who is the client, and what is the exact business/organisation type? Vinay said it is confidential and did not disclose it.",
+    "What is the proposal audience, format and deadline? Only 'non-technical people' and 'we need to give them the proposal' are established.",
+    "Has Vinay's PDF of requirements and the video/synthesised material actually been received? No receipt is evidenced in this control plane.",
+    "What data does the client hold, who may access it, and what rights, privacy and retention limits apply? Nothing was stated.",
+    "What integrations, deployment model, success metrics and non-goals apply? Nothing was stated.",
+    "Does the scope include actors/talent as the owner recollected, or only serials, sets, characters and story plots?",
+    "What exactly did the failed vendor pilot measure, and what made its recommendations wrong?"
+  ]
+}

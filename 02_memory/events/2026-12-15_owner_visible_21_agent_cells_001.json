@@ -1,0 +1,23 @@
+{
+  "event_id": "2026-12-15_owner_visible_21_agent_cells_001",
+  "type": "owner_directive",
+  "recorded_at": "2026-12-15T12:20:00+05:30",
+  "provenance": "owner_typed_in_L2_session",
+  "raw_source": "02_memory/sources/owner_directives/2026-12-15/VISIBLE_21_PLUS_AGENT_CELLS.txt",
+  "required_visible_structure": {
+    "active_workstreams": ["zee_theme_a", "zee_theme_b", "medical_dataset", "mediacell"],
+    "l2": 1,
+    "l1_bosses": 4,
+    "l0_leads": 4,
+    "workers_minimum": "3-4 per L0, with four assigned per active workstream where genuine work exists",
+    "visible_total_target": "21+ including L2",
+    "operation": "Continuous autonomous execution through whole completion; replace failed roles from checkpoints; no idle finished-session list presented as active progress"
+  },
+  "assignments_sent_to_l1_bosses": {
+    "zee_theme_a": "b0eedd8d-c199-4880-b653-508e785852be",
+    "zee_theme_b": "c0456061-9e43-42bf-96c9-debef3380a02",
+    "medical_dataset": "15be29f7-e914-48fe-88d6-80257aa457e5",
+    "mediacell": "2f09c361-4dd1-452d-9d66-b26508cecc5e"
+  },
+  "constraints": "L1 creates/directs each L0 and workers; workers have disjoint real deliverables and report to L0; L0 reports to L1; L1 contacts L2 only on whole verified completion or genuine blocker. No external send, no patient-content exposure, no duplicate healthy work, no unsupported completion."
+}

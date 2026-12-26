@@ -1,0 +1,53 @@
+{
+  "packet_id": "RR-2026-12-06-020",
+  "supersedes": null,
+  "source_event_id": "2026-12-06_rr_019_verified_001",
+  "created_at": "2026-12-07T12:22:00+05:30",
+  "target_project": "rag_rl",
+  "target_agent_id": "cb07ff13-3450-4802-9a82-5002e59da45a",
+  "classification": "CENSUS_MEASUREMENT",
+  "priority": "HIGH",
+  "summary": "RR-019 (L1-verified PASS) established as a measured fact that Reliance 20250425 p16 has a PDF text layer that dropped the entire 2025 value column and the whole second header line, and that the stored corpus inherits that drop silently (columns[*].header empty, years []). Nothing is known about whether this defect class is isolated to p16. RR-020 sizes it: a read-only, corpus-wide census of text-layer completeness for pages that carry multi-column financial tables, reporting per page whether the layer's column/header structure matches what the page image shows. This is the measurement that tells us whether the p16 finding is a one-off or a systematic source-document quality problem requiring a standing audit workstream. Read-only throughout: no engine, scorer, key, corpus, vocabulary or freeze-manifest change; no model call, no OCR-branch execution, no adoption.",
+  "source_evidence": {
+    "prior_packet": "RR-2026-12-06-019 (L1-verified PASS, return b14dc84e...): p16 text layer has zero occurrences of 106502 anywhere on the page; only the 2024 column at x 517-562 survives; stored cells inherit the drop so they are silent about 2025 rather than disagreeing with the printed 106,502; record fields columns[*].header '' and years []",
+    "corroboration": "Cross-filing stored cells 0fd4d2409fa8::p13 row 55 Opening Balance of Cash and Cash Equivalents 106,502 (106,502 + 4,998 = 111,500 closing) and ::p12 row 31 col 4 = 106,502 — different pages, so not a second reading of p16, but they show the value exists elsewhere in the corpus",
+    "precedent": "RR-019 method: locate source PDF from stored record fields only (doc / doc_sha256 / page), resolve by hashing, render one page at the build's own OCR_DPI with PyMuPDF, extract layer text with coordinates. Reuse the same read-only extraction shape; do NOT fire the OCR branch (that was RR-010's scope and is a separate owner decision).",
+    "boundaries_state": "engine v18 freeze 9/9 OK at L1 verification 12:16 IST; canonical RELIANCE key 147aacff... and corpus 3a08429b... unchanged; reports/ untouched"
+  },
+  "instructions": [
+    "Step 0 (state check): run `shasum -a 256 -c private/boss/engine-freeze-v18-2026-12-06.sha256` and confirm 9/9 OK; confirm canonical RELIANCE key sha 147aacff... and corpus sha 3a08429b... are unchanged; confirm no adoption has occurred since RR-019. Halt and report drift rather than measuring a moved state.",
+    "Task 1 — Define the completeness test before measuring. State, in the return and before any result is reported, the exact per-page test that classifies a page's text layer as COMPLETE / COLUMN-DROP / HEADER-DROP / INDETERMINATE with respect to multi-column financial tables. The test must be computable from the PDF text layer alone plus the page's own geometry (column x-ranges, header-line presence), because an image-reading second opinion is out of scope here. Fix the classification rules in a probe header before the first run, mutually exclusive, as MD-015 did.",
+    "Task 2 — Corpus-wide census. Enumerate the stored corpus pages that carry multi-column financial tables (state the selection rule and the resulting page count explicitly, including how many documents and how many pages were examined and how many were excluded and why). For each examined page record: doc, doc_sha256, page, the layer's detected column count and header-line count, the stored record's columns[*].header and years fields, and the completeness verdict. Report per-document and corpus-level aggregates (counts and percentages only for aggregates).",
+    "Task 3 — Size the p16 class. Report how many pages exhibit COLUMN-DROP or HEADER-DROP, whether they cluster by document, filer, filing type, or PDF producer, and whether the stored records for those pages show the same empty-header/empty-years signature that p16 showed. If a page is INDETERMINATE, say so and name the settling evidence rather than forcing a verdict. Do not render or read page images to resolve indeterminacy — that is a separate owner-approved packet.",
+    "Task 4 — Explicitly do NOT repair, re-extract, or re-ingest anything. If the census shows a non-trivial defect population, state what a future repair packet would need to prove (including that a repair must never adopt 97,225 as 2025 cash on p16, per RR-019) and that repair is an owner decision.",
+    "Task 5 — Return to experiment/RETURN.rr-2026-12-06-020.md plus a byte-identical CP copy at 05_returns/rag_rl/RR-2026-12-06-020_return.md (verify cmp clean and quote both shas). Include: Step 0 result, the pre-registered completeness test, the census table, the defect-class sizing, the sha256 ledger proving engine/keys/corpus/reports unchanged, reproducing commands, and an EXPERIMENTS.md append-only row. STATUS rows via the project's own logging, counts only.",
+    "Boundaries: READ-ONLY measurement only. No engine/scorer/key/corpus/vocabulary/freeze-manifest edit; no OCR-branch execution; no model call, pull, download, training or GPU; no adoption of any kind; no git push; no rm; no deletion; no contact with Vinay. New artefacts only under private/tmp/rr020/ plus the return, its CP copy, STATUS.log and the EXPERIMENTS.md append-only row. CPU only."
+  ],
+  "acceptance_criteria": [
+    "Step 0 recorded (freeze 9/9 OK, canonical key and corpus shas unchanged) or drift halted and reported.",
+    "Completeness test pre-registered in the return before any result is stated, with mutually exclusive classes and an explicit INDETERMINATE class.",
+    "Census covers a stated, reproducible page selection with explicit examined/excluded counts; per-page verdicts plus per-document and corpus aggregates.",
+    "Defect-class sizing reported with clustering analysis, and the p16 empty-header/empty-years signature checked against the other COLUMN-DROP pages.",
+    "Zero state change proven by sha256 ledger (engine freeze, canonical RELIANCE key, corpus, reports/ newest-unchanged); no repair or re-extraction performed.",
+    "Return present at both paths, cmp clean, shas quoted; STATUS and EXPERIMENTS.md rows appended counts-only."
+  ],
+  "deadline": null,
+  "dependencies": [
+    "RR-2026-12-06-019 return (b14dc84e...) as the method precedent and the p16 control case",
+    "Stored corpus records (doc / doc_sha256 / page fields) and the source PDFs they resolve to",
+    "Engine v18 freeze manifest for the Step 0 state check"
+  ],
+  "excluded_scope": [
+    "No repair, re-extraction, re-ingestion or adoption of any kind — measurement only.",
+    "No page-image reading or OCR-branch execution to resolve INDETERMINATE pages; that requires a separate owner-approved packet.",
+    "No second independent image reader (explicitly excluded in RR-019 as well).",
+    "No change to the two-reading bar or to RR-019's INDETERMINATE verdict; p16 is a control case here, not re-adjudicated.",
+    "No engine/scorer/key/corpus/vocabulary/freeze-manifest modification."
+  ],
+  "confidence": "high",
+  "approval_required": false,
+  "delivery_status": "delivered",
+  "acknowledged": false,
+  "dispatched_at": "2026-12-07T12:32:00+05:30",
+  "dispatch_endpoint": "opencode/opencode/deepseek-v4.1-flash-free"
+}

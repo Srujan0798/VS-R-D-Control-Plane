@@ -1,0 +1,635 @@
+{
+  "query": "girl with sword fighting dragon",
+  "top_k": 10,
+  "emotion_filter": null,
+  "run_id": "vaultstackai-8102-20261221T061351Z-3239419",
+  "version": "theme-b-hosting/1.1 (2026-12-21)",
+  "model_version": "all-MiniLM-L6-v2 + ViT-B-16-SigLIP2/webli | w3 route fusion",
+  "index_sha256": "d6b0aa45c75ad764acff36e2841cb19573c46d0e749c1a1b83dece7aae8a6313",
+  "route": {
+    "router_label": "HYBRID",
+    "fusion_route": "mixed",
+    "weights": {
+      "text": 0.35,
+      "visual": 0.35,
+      "transcript": 0.3
+    },
+    "weights_fingerprint": "bed557014ef8e3af7e2380a41ab88057e30ca89682396cde4cbf056882a689a1",
+    "weights_status": "authoritative_live",
+    "weights_source": "W3_FUSION preregistered ROUTE_CONFIGS",
+    "router_confidence": {
+      "confidence": 0.0,
+      "fallback": true,
+      "basis": "lexical_heuristic (uncalibrated)"
+    }
+  },
+  "fusion": {
+    "method": "route_weighted_minmax_sum",
+    "ranker": "w3_fusion_candidate.candidate_rank",
+    "rrf_k": 60,
+    "streams": [
+      "text",
+      "visual",
+      "transcript"
+    ]
+  },
+  "result_count": 10,
+  "results": [
+    {
+      "rank": 1,
+      "id": "sintel:000028",
+      "row_type": "frame",
+      "video_id": "sintel",
+      "title": "Sintel",
+      "video_filename": "sintel.mp4",
+      "query": "girl with sword fighting dragon",
+      "run_id": "vaultstackai-8102-20261221T061351Z-3239419",
+      "model_version": "all-MiniLM-L6-v2 + ViT-B-16-SigLIP2/webli | w3 route fusion",
+      "locator": {
+        "kind": "indexed_frame",
+        "interval_s": [
+          28.0,
+          29.0
+        ],
+        "frame_timestamp_s": 28.0,
+        "frame_sampling_interval_s": 1.0,
+        "precision": "one indexed frame every 1 s; this is the frame sampled at 28 s (no sub-second localisation)",
+        "basis": "frame image + caption similarity"
+      },
+      "start": 28.0,
+      "end": 29.0,
+      "caption": "A person is holding a sword and pointing it at another person's chest, who is lying down on a white surface.",
+      "transcript": null,
+      "dominant_emotion": "disgust",
+      "emotions": {
+        "anger": 0.01851470984999518,
+        "disgust": 0.9511832750450413,
+        "fear": 0.0028572162149286453,
+        "joy": 0.0004528174832953206,
+        "neutral": 0.023045555134059453,
+        "sadness": 0.002174021246080518,
+        "surprise": 0.0017724050265996375
+      },
+      "frame_url": "/api/frame/sintel:000028.jpg",
+      "play_start": 26.0,
+      "play_end": 32.0,
+      "clip_url": "/api/video/sintel.mp4#t=28",
+      "clip_available": true,
+      "scores": {
+        "fused": 0.691824,
+        "text": 0.366698,
+        "visual": 0.121034,
+        "transcript": null,
+        "norm": {
+          "text": 0.976639,
+          "visual": 1.0,
+          "transcript": 0.0
+        }
+      },
+      "evidence": [
+        "text",
+        "visual"
+      ]
+    },
+    {
+      "rank": 2,
+      "id": "sintel:000029",
+      "row_type": "frame",
+      "video_id": "sintel",
+      "title": "Sintel",
+      "video_filename": "sintel.mp4",
+      "query": "girl with sword fighting dragon",
+      "run_id": "vaultstackai-8102-20261221T061351Z-3239419",
+      "model_version": "all-MiniLM-L6-v2 + ViT-B-16-SigLIP2/webli | w3 route fusion",
+      "locator": {
+        "kind": "indexed_frame",
+        "interval_s": [
+          29.0,
+          30.0
+        ],
+        "frame_timestamp_s": 29.0,
+        "frame_sampling_interval_s": 1.0,
+        "precision": "one indexed frame every 1 s; this is the frame sampled at 29 s (no sub-second localisation)",
+        "basis": "frame image + caption similarity"
+      },
+      "start": 29.0,
+      "end": 30.0,
+      "caption": "A person in a dark outfit is holding a large object, possibly a weapon, while another person in a light-colored outfit is kneeling and holding their hands. The scene appears to be tense and possibly violent.",
+      "transcript": null,
+      "dominant_emotion": "disgust",
+      "emotions": {
+        "anger": 0.04009187076451668,
+        "disgust": 0.9410883761398716,
+        "fear": 0.009059438243634416,
+        "joy": 0.0005504372401122354,
+        "neutral": 0.006079015468523354,
+        "sadness": 0.002425400227102352,
+        "surprise": 0.0007054619162393192
+      },
+      "frame_url": "/api/frame/sintel:000029.jpg",
+      "play_start": 27.0,
+      "play_end": 33.0,
+      "clip_url": "/api/video/sintel.mp4#t=29",
+      "clip_available": true,
+      "scores": {
+        "fused": 0.595806,
+        "text": 0.293286,
+        "visual": 0.106295,
+        "transcript": null,
+        "norm": {
+          "text": 0.790428,
+          "visual": 0.911874,
+          "transcript": 0.0
+        }
+      },
+      "evidence": [
+        "text",
+        "visual"
+      ]
+    },
+    {
+      "rank": 3,
+      "id": "sintel:000017",
+      "row_type": "frame",
+      "video_id": "sintel",
+      "title": "Sintel",
+      "video_filename": "sintel.mp4",
+      "query": "girl with sword fighting dragon",
+      "run_id": "vaultstackai-8102-20261221T061351Z-3239419",
+      "model_version": "all-MiniLM-L6-v2 + ViT-B-16-SigLIP2/webli | w3 route fusion",
+      "locator": {
+        "kind": "indexed_frame",
+        "interval_s": [
+          17.0,
+          18.0
+        ],
+        "frame_timestamp_s": 17.0,
+        "frame_sampling_interval_s": 1.0,
+        "precision": "one indexed frame every 1 s; this is the frame sampled at 17 s (no sub-second localisation)",
+        "basis": "frame image + caption similarity"
+      },
+      "start": 17.0,
+      "end": 18.0,
+      "caption": "A person in a dark outfit is holding a weapon, possibly a sword, in a dramatic pose. The background is foggy and features a statue or sculpture.",
+      "transcript": null,
+      "dominant_emotion": "disgust",
+      "emotions": {
+        "anger": 0.007632131963819703,
+        "disgust": 0.8482666400343807,
+        "fear": 0.08622792148348232,
+        "joy": 0.002200434162410336,
+        "neutral": 0.03876249768128916,
+        "sadness": 0.010304817673141255,
+        "surprise": 0.006605557001476502
+      },
+      "frame_url": "/api/frame/sintel:000017.jpg",
+      "play_start": 15.0,
+      "play_end": 21.0,
+      "clip_url": "/api/video/sintel.mp4#t=17",
+      "clip_available": true,
+      "scores": {
+        "fused": 0.545016,
+        "text": 0.375908,
+        "visual": 0.046973,
+        "transcript": null,
+        "norm": {
+          "text": 1.0,
+          "visual": 0.557189,
+          "transcript": 0.0
+        }
+      },
+      "evidence": [
+        "text",
+        "visual"
+      ]
+    },
+    {
+      "rank": 4,
+      "id": "sintel:000019",
+      "row_type": "frame",
+      "video_id": "sintel",
+      "title": "Sintel",
+      "video_filename": "sintel.mp4",
+      "query": "girl with sword fighting dragon",
+      "run_id": "vaultstackai-8102-20261221T061351Z-3239419",
+      "model_version": "all-MiniLM-L6-v2 + ViT-B-16-SigLIP2/webli | w3 route fusion",
+      "locator": {
+        "kind": "indexed_frame",
+        "interval_s": [
+          19.0,
+          20.0
+        ],
+        "frame_timestamp_s": 19.0,
+        "frame_sampling_interval_s": 1.0,
+        "precision": "one indexed frame every 1 s; this is the frame sampled at 19 s (no sub-second localisation)",
+        "basis": "frame image + caption similarity"
+      },
+      "start": 19.0,
+      "end": 20.0,
+      "caption": "A close-up of a character's face in a snowy environment, with a blurred background.",
+      "transcript": null,
+      "dominant_emotion": "disgust",
+      "emotions": {
+        "anger": 0.03031052341464589,
+        "disgust": 0.5134066172812031,
+        "fear": 0.0885098202874642,
+        "joy": 0.007664395200210785,
+        "neutral": 0.27867212221195814,
+        "sadness": 0.04038130454154322,
+        "surprise": 0.041055217062974644
+      },
+      "frame_url": "/api/frame/sintel:000019.jpg",
+      "play_start": 17.0,
+      "play_end": 23.0,
+      "clip_url": "/api/video/sintel.mp4#t=19",
+      "clip_available": true,
+      "scores": {
+        "fused": 0.542069,
+        "text": 0.230254,
+        "visual": 0.107356,
+        "transcript": null,
+        "norm": {
+          "text": 0.630548,
+          "visual": 0.918221,
+          "transcript": 0.0
+        }
+      },
+      "evidence": [
+        "text",
+        "visual"
+      ]
+    },
+    {
+      "rank": 5,
+      "id": "sintel:000032",
+      "row_type": "frame",
+      "video_id": "sintel",
+      "title": "Sintel",
+      "video_filename": "sintel.mp4",
+      "query": "girl with sword fighting dragon",
+      "run_id": "vaultstackai-8102-20261221T061351Z-3239419",
+      "model_version": "all-MiniLM-L6-v2 + ViT-B-16-SigLIP2/webli | w3 route fusion",
+      "locator": {
+        "kind": "indexed_frame",
+        "interval_s": [
+          32.0,
+          33.0
+        ],
+        "frame_timestamp_s": 32.0,
+        "frame_sampling_interval_s": 1.0,
+        "precision": "one indexed frame every 1 s; this is the frame sampled at 32 s (no sub-second localisation)",
+        "basis": "frame image + caption similarity"
+      },
+      "start": 32.0,
+      "end": 33.0,
+      "caption": "A close-up of a person's hands holding a knife, with a blurred background.",
+      "transcript": null,
+      "dominant_emotion": "disgust",
+      "emotions": {
+        "anger": 0.0043532604508434766,
+        "disgust": 0.9733496372044117,
+        "fear": 0.015627591998684853,
+        "joy": 0.0004697208087303374,
+        "neutral": 0.003099453845603508,
+        "sadness": 0.0017454416975708944,
+        "surprise": 0.0013548939941552267
+      },
+      "frame_url": "/api/frame/sintel:000032.jpg",
+      "play_start": 30.0,
+      "play_end": 36.0,
+      "clip_url": "/api/video/sintel.mp4#t=32",
+      "clip_available": true,
+      "scores": {
+        "fused": 0.511254,
+        "text": 0.222847,
+        "visual": 0.095773,
+        "transcript": null,
+        "norm": {
+          "text": 0.611762,
+          "visual": 0.848963,
+          "transcript": 0.0
+        }
+      },
+      "evidence": [
+        "text",
+        "visual"
+      ]
+    },
+    {
+      "rank": 6,
+      "id": "sintel:000036",
+      "row_type": "frame",
+      "video_id": "sintel",
+      "title": "Sintel",
+      "video_filename": "sintel.mp4",
+      "query": "girl with sword fighting dragon",
+      "run_id": "vaultstackai-8102-20261221T061351Z-3239419",
+      "model_version": "all-MiniLM-L6-v2 + ViT-B-16-SigLIP2/webli | w3 route fusion",
+      "locator": {
+        "kind": "indexed_frame",
+        "interval_s": [
+          36.0,
+          37.0
+        ],
+        "frame_timestamp_s": 36.0,
+        "frame_sampling_interval_s": 1.0,
+        "precision": "one indexed frame every 1 s; this is the frame sampled at 36 s (no sub-second localisation)",
+        "basis": "frame image + caption similarity"
+      },
+      "start": 36.0,
+      "end": 37.0,
+      "caption": "A close-up of a person's hands holding a knife, with another hand reaching towards it.",
+      "transcript": null,
+      "dominant_emotion": "disgust",
+      "emotions": {
+        "anger": 0.006796919138183213,
+        "disgust": 0.9765388318855533,
+        "fear": 0.013624988226160428,
+        "joy": 0.0005236432801161256,
+        "neutral": 0.0006455690190372168,
+        "sadness": 0.0011915582227898362,
+        "surprise": 0.0006784902281598408
+      },
+      "frame_url": "/api/frame/sintel:000036.jpg",
+      "play_start": 34.0,
+      "play_end": 40.0,
+      "clip_url": "/api/video/sintel.mp4#t=36",
+      "clip_available": true,
+      "scores": {
+        "fused": 0.510896,
+        "text": 0.225292,
+        "visual": 0.094565,
+        "transcript": null,
+        "norm": {
+          "text": 0.617962,
+          "visual": 0.841741,
+          "transcript": 0.0
+        }
+      },
+      "evidence": [
+        "text",
+        "visual"
+      ]
+    },
+    {
+      "rank": 7,
+      "id": "sintel:000027",
+      "row_type": "frame",
+      "video_id": "sintel",
+      "title": "Sintel",
+      "video_filename": "sintel.mp4",
+      "query": "girl with sword fighting dragon",
+      "run_id": "vaultstackai-8102-20261221T061351Z-3239419",
+      "model_version": "all-MiniLM-L6-v2 + ViT-B-16-SigLIP2/webli | w3 route fusion",
+      "locator": {
+        "kind": "indexed_frame",
+        "interval_s": [
+          27.0,
+          28.0
+        ],
+        "frame_timestamp_s": 27.0,
+        "frame_sampling_interval_s": 1.0,
+        "precision": "one indexed frame every 1 s; this is the frame sampled at 27 s (no sub-second localisation)",
+        "basis": "frame image + caption similarity"
+      },
+      "start": 27.0,
+      "end": 28.0,
+      "caption": "A person is holding a long, dark object, possibly a stick or rod, while another person's feet are visible in the foreground. The scene appears to be indoors with a plain background.",
+      "transcript": null,
+      "dominant_emotion": "disgust",
+      "emotions": {
+        "anger": 0.008306284144032802,
+        "disgust": 0.8822587419347976,
+        "fear": 0.05914149598665649,
+        "joy": 0.0014767170133427926,
+        "neutral": 0.03709620107361622,
+        "sadness": 0.008317572704564154,
+        "surprise": 0.003402987142989979
+      },
+      "frame_url": "/api/frame/sintel:000027.jpg",
+      "play_start": 25.0,
+      "play_end": 31.0,
+      "clip_url": "/api/video/sintel.mp4#t=27",
+      "clip_available": true,
+      "scores": {
+        "fused": 0.49238,
+        "text": 0.194154,
+        "visual": 0.098927,
+        "transcript": null,
+        "norm": {
+          "text": 0.53898,
+          "visual": 0.867821,
+          "transcript": 0.0
+        }
+      },
+      "evidence": [
+        "text",
+        "visual"
+      ]
+    },
+    {
+      "rank": 8,
+      "id": "sintel:000026",
+      "row_type": "frame",
+      "video_id": "sintel",
+      "title": "Sintel",
+      "video_filename": "sintel.mp4",
+      "query": "girl with sword fighting dragon",
+      "run_id": "vaultstackai-8102-20261221T061351Z-3239419",
+      "model_version": "all-MiniLM-L6-v2 + ViT-B-16-SigLIP2/webli | w3 route fusion",
+      "locator": {
+        "kind": "indexed_frame",
+        "interval_s": [
+          26.0,
+          27.0
+        ],
+        "frame_timestamp_s": 26.0,
+        "frame_sampling_interval_s": 1.0,
+        "precision": "one indexed frame every 1 s; this is the frame sampled at 26 s (no sub-second localisation)",
+        "basis": "frame image + caption similarity"
+      },
+      "start": 26.0,
+      "end": 27.0,
+      "caption": "A person in a brown leather outfit is kneeling on the ground, holding a long, dark object in their right hand. The person's left hand is resting on the ground, and their right hand is gripping the object firmly.",
+      "transcript": null,
+      "dominant_emotion": "disgust",
+      "emotions": {
+        "anger": 0.00801512439669659,
+        "disgust": 0.9510206899846932,
+        "fear": 0.026191146062069272,
+        "joy": 0.0004752051768842496,
+        "neutral": 0.00793937061593091,
+        "sadness": 0.005156434780093904,
+        "surprise": 0.0012020289836318545
+      },
+      "frame_url": "/api/frame/sintel:000026.jpg",
+      "play_start": 24.0,
+      "play_end": 30.0,
+      "clip_url": "/api/video/sintel.mp4#t=26",
+      "clip_available": true,
+      "scores": {
+        "fused": 0.479855,
+        "text": 0.141181,
+        "visual": 0.115414,
+        "transcript": null,
+        "norm": {
+          "text": 0.404615,
+          "visual": 0.966399,
+          "transcript": 0.0
+        }
+      },
+      "evidence": [
+        "text",
+        "visual"
+      ]
+    },
+    {
+      "rank": 9,
+      "id": "sintel:000013",
+      "row_type": "frame",
+      "video_id": "sintel",
+      "title": "Sintel",
+      "video_filename": "sintel.mp4",
+      "query": "girl with sword fighting dragon",
+      "run_id": "vaultstackai-8102-20261221T061351Z-3239419",
+      "model_version": "all-MiniLM-L6-v2 + ViT-B-16-SigLIP2/webli | w3 route fusion",
+      "locator": {
+        "kind": "indexed_frame",
+        "interval_s": [
+          13.0,
+          14.0
+        ],
+        "frame_timestamp_s": 13.0,
+        "frame_sampling_interval_s": 1.0,
+        "precision": "one indexed frame every 1 s; this is the frame sampled at 13 s (no sub-second localisation)",
+        "basis": "frame image + caption similarity"
+      },
+      "start": 13.0,
+      "end": 14.0,
+      "caption": "A close-up of a person's hands holding a small object, possibly a toy or a piece of jewelry, against a blurred background.",
+      "transcript": null,
+      "dominant_emotion": "disgust",
+      "emotions": {
+        "anger": 0.016614969577979425,
+        "disgust": 0.7249823486454791,
+        "fear": 0.06478390767182089,
+        "joy": 0.006936184183395422,
+        "neutral": 0.15433118772782242,
+        "sadness": 0.011926986629077995,
+        "surprise": 0.020424415564424807
+      },
+      "frame_url": "/api/frame/sintel:000013.jpg",
+      "play_start": 11.0,
+      "play_end": 17.0,
+      "clip_url": "/api/video/sintel.mp4#t=13",
+      "clip_available": true,
+      "scores": {
+        "fused": 0.473546,
+        "text": 0.224839,
+        "visual": 0.076909,
+        "transcript": null,
+        "norm": {
+          "text": 0.616813,
+          "visual": 0.736176,
+          "transcript": 0.0
+        }
+      },
+      "evidence": [
+        "text",
+        "visual"
+      ]
+    },
+    {
+      "rank": 10,
+      "id": "sintel:000025",
+      "row_type": "frame",
+      "video_id": "sintel",
+      "title": "Sintel",
+      "video_filename": "sintel.mp4",
+      "query": "girl with sword fighting dragon",
+      "run_id": "vaultstackai-8102-20261221T061351Z-3239419",
+      "model_version": "all-MiniLM-L6-v2 + ViT-B-16-SigLIP2/webli | w3 route fusion",
+      "locator": {
+        "kind": "indexed_frame",
+        "interval_s": [
+          25.0,
+          26.0
+        ],
+        "frame_timestamp_s": 25.0,
+        "frame_sampling_interval_s": 1.0,
+        "precision": "one indexed frame every 1 s; this is the frame sampled at 25 s (no sub-second localisation)",
+        "basis": "frame image + caption similarity"
+      },
+      "start": 25.0,
+      "end": 26.0,
+      "caption": "A person is lying on a white surface, wearing a brown vest and brown shoes. They are holding a black object in their right hand, which appears to be a tool or device. The person's left hand is raised, and they are looking down at it.",
+      "transcript": null,
+      "dominant_emotion": "disgust",
+      "emotions": {
+        "anger": 0.014347587817620674,
+        "disgust": 0.8824893943524403,
+        "fear": 0.008780513746070156,
+        "joy": 0.0014429644776975468,
+        "neutral": 0.0829463499528868,
+        "sadness": 0.005365462782272738,
+        "surprise": 0.004627726871011701
+      },
+      "frame_url": "/api/frame/sintel:000025.jpg",
+      "play_start": 23.0,
+      "play_end": 29.0,
+      "clip_url": "/api/video/sintel.mp4#t=25",
+      "clip_available": true,
+      "scores": {
+        "fused": 0.471488,
+        "text": 0.133526,
+        "visual": 0.114664,
+        "transcript": null,
+        "norm": {
+          "text": 0.385198,
+          "visual": 0.961911,
+          "transcript": 0.0
+        }
+      },
+      "evidence": [
+        "text",
+        "visual"
+      ]
+    }
+  ],
+  "timing_ms": {
+    "text_encode": 29.06,
+    "visual_encode": 153.45,
+    "rank": 0.88,
+    "total": 183.76
+  },
+  "http_latency_ms": 183.76,
+  "retrieval": {
+    "run_id": "vaultstackai-8102-20261221T061351Z-3239419",
+    "app_version": "theme-b-hosting/1.1 (2026-12-21)",
+    "index_sha256": "d6b0aa45c75ad764acff36e2841cb19573c46d0e749c1a1b83dece7aae8a6313",
+    "index_matches_accepted": true,
+    "models": {
+      "text": {
+        "name": "all-MiniLM-L6-v2",
+        "kind": "local"
+      },
+      "visual": {
+        "name": "ViT-B-16-SigLIP2/webli",
+        "kind": "local",
+        "endpoint": null
+      }
+    },
+    "weights_sha256": {
+      "text": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db",
+      "visual": "d0a51069d2fa6c95b371b3bffd2a2c765c1815004798ee99f075290dbca73041",
+      "visual_verified_by": "this host"
+    },
+    "identity_status": "ready",
+    "accepted_weights_sha256": {
+      "text": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db",
+      "visual": "d0a51069d2fa6c95b371b3bffd2a2c765c1815004798ee99f075290dbca73041"
+    },
+    "fusion_method": "w3",
+    "frame_sampling_interval_s": 1.0
+  }
+}

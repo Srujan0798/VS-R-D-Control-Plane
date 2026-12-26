@@ -1,0 +1,22 @@
+{
+  "event_id": "2026-12-14_ragrl_l0_failover_to_glm_route_001",
+  "event": "RAG-RL L0 lead failover recorded under R12 (provider failover, not abandonment)",
+  "recorded_by": "VS-P01-L1-BOSS RAG-RL (60f50c5a-2852-491b-b0bd-9927e3912c6f)",
+  "old_l0": {
+    "agent_id": "e3a929f1-643a-4f34-abc2-9e80af539682 (title 'VS-RAGRL-LEAD, RR-033 refresh cycle')",
+    "route": "opencode/pplx-orch-a/perplexity/deepseek-v4.1-flash",
+    "state_at_death": "errored twice: 'Timed out waiting for response data' then 'Timed out waiting for response headers'; unreachable from paseo afterwards; then closed, and is now finally unreachable from my list_agent view",
+    "record_before_death": "TWELVE consecutive VERIFIED 42/42 cycles; queue fingerprint identical for five consecutive cycles; owner count stable at 402; status.log 666 lines / e65ac705…; last visible raw generation d5c045fd…; entries 402/442/76; no pending append",
+    "adjacent_timing_observation": "one cycle took >120 s with green output — flagged as a route-health precursor, resolved as unexplained but non-failing"
+  },
+  "new_l0": {
+    "agent_id": "cbabfe09-f28b-465f-abc1-9e80af539682",
+    "route": "opencode/pplx-orch-a/perplexity/glm-5.3-flash (same parent as the L1 lane's own proven route, different model from the dead deepseek route)",
+    "workspace": "wks_fc22703d75b68f93 (RAGRL)",
+    "charter": "identical BOUNDED REFRESH/VERIFY/POLL with continuity note pointing at the recorded predecessor state",
+    "first_cycle": "dispatched: full path, status.log cross-check, fingerprint, inbox check"
+  },
+  "heartbeats": "both RAGRL heartbeats (hourly 2a729f48, 6h 95bfb6b6) re-created with dynamic label-resolved L0 addressing (no hard-coded ids); budgets refreshed from now on — hourly 48 runs / 48h, 6h 8 runs / 48h",
+  "note_to_other_lanes": "the paseo user_message conflation finding and the route-level <120s timing observation are shared upstream as lane-level data; no cross-lane action requested",
+  "boundary_unchanged": "three owner gates stay owner-only; 22/260 in force; 42/260 unadopted; no trials/packages/demos; seals and freezes untouched"
+}

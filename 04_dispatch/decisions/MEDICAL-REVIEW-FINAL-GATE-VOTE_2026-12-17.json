@@ -1,0 +1,32 @@
+{
+  "decision_id": "MEDICAL-REVIEW-FINAL-GATE-VOTE_2026-12-17",
+  "domain": "lane_1_medical_dataset",
+  "voting_round": 1,
+  "submitted_at": "2026-12-17T11:33:00Z",
+  "voter": "L1-MEDICAL-BOSS (282772da-8e20-4dfb-9a1a-3551f28aea1b)",
+  "proposals": [
+    {
+      "id": "PROPOSED_A",
+      "label": "Short-circuit OpenCV Verification (skip template-header test) — proceed to L0 dispatch",
+      "rationale": "OpenCV's installed version (5.1.0.95 from unapproved pip install) is already functional per BOSS R26. Template-header vs blue-ink segmentation hypothesis is speculative; BOSS R25 rejected solid-fill/mask methodology; current clean-lineage (MECHANICAL_QA.json + OCR_QA.json) already 5/5 PASS. Unapproved opencv installation is documented incident only; SWARM packet's 'verify OpenCV template-header' requirement is low-probability win with zero PHI exposure.",
+      "gates_affected": ["opencode-python-package-access", "medical_rx-dematic_reduction_test"]
+    },
+    {
+      "id": "PROPOSED_B",
+      "label": "Hold SWARM dispatch pending owner decision on opencv-python installation + clean-paper method",
+      "rationale": "BOSS R26 explicitly states 'No further install/revert/delete/cache action without owner decision.' Attempting to verify OpenCV template-header segmentation requires controlled opencv usage; unapproved dependency incident is not cleaned. Diamond-py incident precedent: 4k-device-spike incident, diamond-py incidents table — gating diamond-py gateway actions on owner decision. This opencv incident is similar: unnecessary install, documented but gated.",
+      "gates_affected": ["opencode-python-package-access", "MED-RX-NEXT-01_dispatch_gate"]
+    },
+    {
+      "id": "PROPOSED_C",
+      "label": "Use existing opencv-python 5.1.0.95 anyway to verify hypothesis (accept unapproved incident risk)",
+      "rationale": "Ruled out in favor of PROPOSED_B. BOSS R26 is owner-gated; bypassing it contradicts explicit owner instruction. Diamond-py precedent: gating diamond-py gateway actions on owner decision even if technically possible.",
+      "gates_affected": ["opencode-python-package-access", "MED-RX-NEXT-01_dispatch_gate"]
+    }
+  ],
+  "vote": null,
+  "outcome": null,
+  "owner_response_due_by": "2026-12-17 23:59:59 UTC",
+  "min_owners_required": "OWNER",
+  "notes": "This vote gates L0-MEDICAL-LEAD dispatch of MED-RX-NEXT-01 per SWARM packet section 4.4 'No EXTERNAL SEND / NO `rm` / NO `git push' and OWNER-GATED gates. Decision must be recorded in TASK_CHECKPOINT_STORE.json[decisions] before L0 activation."
+}

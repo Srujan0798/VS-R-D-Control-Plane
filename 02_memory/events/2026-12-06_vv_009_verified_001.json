@@ -1,0 +1,29 @@
+{
+  "event_id": "2026-12-06_vv_009_verified_001",
+  "ts": "2026-12-06T21:12:00+05:30",
+  "type": "L1_RETURN_VERIFICATION",
+  "project": "vault_vision",
+  "packet_id": "VV-2026-12-06-009",
+  "executing_agent_id": "2c175f1f-0f19-4bb9-8ae5-2cb1e682aa42",
+  "agent_lifecycle_at_verification": "idle/closed (finished)",
+  "return_path": "05_returns/vault_vision/VV-2026-12-06-009_return.md (L1-copied byte-identical from South workspace; lead permission-blocked from CP path as in VV-008)",
+  "return_sha256": "ce2e8c7abd730a8744bb69f3075b9b1966a1f416d5e8486bfffb9fa81291dd2b",
+  "verdict": "PASS. Exam-freeze readiness proposal assembled as PROPOSAL_NOT_APPROVED only; all re-verified counts reproduce from the artefacts.",
+  "claims_confirmed": [
+    {"claim": "Return sha ce2e8c7a...; candidate manifest baaabe40...; WT file 7718f9e1...", "evidence": "shasum -a 256 reproduces all three; BACKLOG.md 2fbb05dc... and STATUS.log 7a7d7161... on disk match the return ledger exactly", "confidence": "high"},
+    {"claim": "300 candidate rows / 300 distinct documents; 300 PNG hashes in manifest", "evidence": "candidate_file_manifest.csv: 300 rows, doc_id unique count 300, columns include image_sha256 per row", "confidence": "high"},
+    {"claim": "Zero overlaps re-verified: test/profile doc 0, test/eval-pool 0 (all five pools), test/labelled-text 0, render errors 0", "evidence": "reverified_leakage_audit.json: profile_vs_test doc_id_overlap_count=0, page_id_overlap_count=0, extract_errors=0; eval_pool_doc_audit shows overlap 0 for GT_POOL/EXAM_PROPOSAL/DEV_SPLIT/PROBE_BENCH/LABELLED_400; STATUS 21:01 line concurs", "confidence": "high"},
+    {"claim": "2,393 disclosure exact: 217 exact + 1,470 word-13 + 706 char-13 across 108 test documents", "evidence": "reverified_leakage_pairs.csv filtered to profile_1000_vs_test_300_pdf_layer: 2,393 rows, Counter word_13gram 1470 / char_13gram 706 / exact_text_hash 217, distinct eval_doc_id = 108. The separate 16 labelled/profile matches (total across pairs 2,409) correctly distinguished in the return.", "confidence": "high"},
+    {"claim": "Language coverage honest: 20/22 Indic represented (278 rows), Malayalam+Tamil zero rows, 22 English rows outside scoreboard", "evidence": "scoreboard_schema.md states universe exclusions (English/Mixed/test) and NO_CANDIDATE_ROWS handling with no fabricated zeros; STATUS line concurs; no numeric scores present in schema (grep: no score lines)", "confidence": "high"},
+    {"claim": "Boundaries held", "evidence": "hard_negatives_v1.json unchanged 03c90b7d...; WT-VV-L22-EXAMFREEZE-20261206 Status CLOSED PASS; R-LEAK 78.9% + M2 Picker restated; VV-L23 bars cited as context not met; UNROUTED items left open; writes since 20:48 outside harness/** + return: none (find empty apart from L1 inbox copies/.git)", "confidence": "high"}
+  ],
+  "defects_found_in_the_return": [],
+  "substantive_finding": "The 300-row test candidate is hash-manifested and document-disjoint with the disclosed template-text matches carried verbatim under the 5 Dec disposition. Two coverage holes are now explicit for the freeze decision: Malayalam and Tamil have zero candidate rows, and 22 English rows sit outside the 22-language scoreboard by construction. No freeze was taken; the proposal awaits Srujan's sign-off, and VV-L23's UNROUTED sub-items (30-row check, dhash eyeballs, writer-id) remain open.",
+  "risks_carried_forward": [
+    "R-LEAK 78.9% unchanged; proposal arithmetic inherits stored-prediction evidence only.",
+    "Freeze decision itself (plus transcription start) remains Srujan's; VV-L22(c) scoreboard has no scores until then.",
+    "Language holes (Malayalam/Tamil) may matter for the freeze decision — surfaced, not resolved, correctly."
+  ],
+  "next_dispatch": "VV-2026-12-06-010 (VV-L15 tokenizer-candidate round-trip verification, WT-VV-L15-ROUNDTRIP-20261206 first) — dispatched under Srujan's 20:45 keep-working directive",
+  "confidence": "high"
+}

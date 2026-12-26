@@ -1,0 +1,32 @@
+{
+  "schema": "l2_monitoring_event_v1",
+  "timestamp_ist": "2026-12-23T10:20:00+05:30",
+  "actor": "VS-L2-ORCHESTRATOR",
+  "session": "2a3aa31c-bfa3-4bac-8c7e-f7277890d696",
+  "event": "L1_A_TA_V1_3_ACCEPTED",
+  "project": "zee_theme_a",
+  "lane": "TA-V1.3",
+  "source_agent": "22f03236-dc60-4269-a877-dd2bc65332b6",
+  "verdict": "ACCEPTED",
+  "gate_verdict": {
+    "total": 21,
+    "pass": 21,
+    "all_pass": true
+  },
+  "live_public_url": "https://afe7-2401-4900-8ff9-3e83-91f7-a223-fe0f-6d7a.ngrok-free.app",
+  "deployment": "VaultStack PC (Option 1, shared ngrok with TB-V1.2)",
+  "theme_b_non_disturbance": "verified",
+  "records": [
+    "05_returns/zee/L1_THEME_A_TA_V1_3_ACCEPTANCE_2026-12-23.json",
+    "04_dispatch/central/THEME_A_L1_LEDGER.md",
+    "04_dispatch/delivery_log.jsonl (L1A_TA_V1_3_ACCEPTED)",
+    "ZEE/outputs/l2_1423/theme_a_product/L0_COMPLETION_TA-V1.3.json",
+    "ZEE/outputs/l2_1423/theme_a_product/hosted/TESTER_GUIDE.md"
+  ],
+  "owner_decisions_pending": [
+    "Share URL + key + TESTER_GUIDE.md with Vinay/Nilesh",
+    "Confirm ngrok TLS posture for real contracts",
+    "Decide on TA-V1.4 vs wait for Vinay feedback"
+  ],
+  "boundaries": "no external sends, no git push, no deletions, no hosted PHI"
+}

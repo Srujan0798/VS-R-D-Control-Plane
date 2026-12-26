@@ -1,0 +1,36 @@
+{
+  "event": "L2_THEME_B_BOUNDED_IMPLEMENTATION_ACCEPTANCE",
+  "accepted_at": "2026-12-18T15:42:25.454049+05:30",
+  "candidate": "/Users/srujansai/Desktop/ZEE/outputs/l2_1423/theme_b/L1_RETURN.json",
+  "acceptance_state": "BOUNDED_IMPLEMENTATION_VERIFIED; EMPIRICAL_ACCEPTANCE_BLOCKED",
+  "independent_reproduction": {
+    "combined_tests_command": "PYTHONDONTWRITEBYTECODE=1 /usr/local/bin/python3 -m pytest -q -p no:cacheprovider video_finder/tests/test_theme_b.py outputs/l2_1423/theme_b/W2_ROUTER/test_query_router_candidate.py outputs/l2_1423/theme_b/W3_FUSION/tests/test_w3_fusion_candidate.py outputs/l2_1423/theme_b/W4_RERANK_TIMESTAMP/test_w4_rerank_timestamp.py outputs/l2_1423/theme_b/L0_INTEGRATION/test_integrated_demo.py",
+    "combined_tests_exit_code": 0,
+    "combined_tests_stdout": "39 passed in 0.25s",
+    "manifest_entries_checked": 57,
+    "manifest_errors": 0,
+    "frozen_fusion_sha256": "863b6e13fc19e0d3c4d2198221a8633a7cc65ea023014f7f42161eacbf185eda",
+    "sealed_v5_sha256": "1e9f4047d192343ace21f915274b0fd202e7a13ac29e329f341ebc6609abcf54",
+    "rank6_postfix_all_hit_and_mrr_at_5": 0.0,
+    "default_python_environment_note": "Default python3.15 lacked pytest; verification used existing /usr/local/bin/python3 with no installation."
+  },
+  "actual_roster": {
+    "l0": "b966a5b6-a8c2-4351-85f3-c14da1981d31",
+    "workers": [
+      "e5402d33-469b-4c8f-8120-94a9e3d2593e",
+      "32d96c63-f018-432f-a8ac-3f84f92b0854",
+      "a3a38369-6f62-4138-bb09-fc362911bd35",
+      "b70f9175-d985-4d31-9b85-e34b3c3b7581",
+      "dc56cb9e-d54b-4b5f-96c3-8f7db4d4f998"
+    ]
+  },
+  "not_accepted": [
+    "candidate improvement",
+    "dev or holdout score",
+    "live retrieval demo",
+    "remote service health",
+    "production readiness",
+    "Theme B whole-project completion"
+  ],
+  "next_packet": "04_dispatch/outbox/L2-THEME-B-NEXT-2026-12-18-1423.md"
+}

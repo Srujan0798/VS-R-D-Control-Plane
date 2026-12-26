@@ -1,0 +1,48 @@
+{
+  "packet_id": "VV-2026-12-06-024",
+  "supersedes": null,
+  "source_event_id": "2026-12-06_vv_023_verified_001",
+  "created_at": "2026-12-06T23:36:00+05:30",
+  "target_project": "vault_vision",
+  "target_agent_id": "96bc4f5f-a515-4f2e-8c2d-7d4834e35490",
+  "classification": "READONLY_AUDIT",
+  "priority": "LOW",
+  "summary": "Srujan directed 2026-12-06 ~20:45 IST: do not stop, keep leads working (route change if a model runs out). VV-024 applies the located L13 slide rules as a READ-ONLY audit of the newest deck VV-023 censused (AksharDrishti_FINAL_for_Vinay_2026-11-04.pptx, 13 slides, sha256 0b84f08986e5b26d96ed48448f38594b1ca444d69a74a654ed0ff681908dda2a): per slide, extract heading text and body/image inventory from the .pptx package (zip/xml read-only), score against harness/hack7/drafts/L13_slide_rules.md (heading-as-sentence takeaway, one real output per slide with source path, do-nots), and report slide-by-slide verdicts with evidence. No deck file is edited, re-saved, rendered or converted; audit only. Which deck is 'next' remains owner TBD-1 (VV-023) — this audit examines FINAL as the newest-dated candidate specimen, without designating it.",
+  "source_evidence": {
+    "prior_packet": "VV-2026-12-06-023 (L1-verified PASS): decks exist (FINAL + CORRECTED, 13 slides each, Nov 4); slide rules located at harness/hack7/drafts/L13_slide_rules.md:9,12,26,29; LABELING_SAMPLES are GT-side only",
+    "deck_under_audit": "docs/campaign/pitch/out/AksharDrishti_FINAL_for_Vinay_2026-11-04.pptx (2,392,341 B, sha256 0b84f08986e5b26d96ed48448f38594b1ca444d69a74a654ed0ff681908dda2a, L1-verified) — read-only package inspection (zip entries + slide XML text extraction; no conversion, no render, no re-save)",
+    "rules_source": "harness/hack7/drafts/L13_slide_rules.md (heading sentence :9; one real output + source path :12; do-nots :26 noun-phrase heading, :29 unshowable brand claim) + precedent harness deck_final_verify.py (cite its actual path/lines from disk)",
+    "spec_precedent": "harness/hack7/analysis/VV-L13/VV-L13_APPLICATION_SPEC_20261206.md (VV-023 conditional spec + owner TBDs — audit measures against it without presuming its TBD answers)"
+  },
+  "instructions": [
+    "Task 0 — Named WT block first (board rule). harness/PASTES.md (ACTIVE Phase 1 block) authorises only dispatched Hack7 workers running named WT blocks from harness/hack7/tasks/WT-*.md. Before any inspection, create harness/hack7/tasks/WT-VV-L13-AUDIT-20261206.md with Status: ACTIVE, this packet id (VV-2026-12-06-024), scope, hard limits and closeout mirroring the VV-007-023 WT pattern (header Status updated to CLOSED at closeout, not only the Result section), then work only under that block. If you judge even this insufficient authority, decline again plainly and stop — do not open the deck either way (read-only in this packet regardless). Scratch only under harness/hack7/** (no /tmp writes).",
+    "Task 1 — Extract the specimen read-only. Open the FINAL .pptx strictly as a zip: per slide (in presentation order via presentation.xml slide list), extract heading text (first title/heading placeholder text as stored), body text first lines, and image/media inventory (embedded image count + sizes per slide, no extraction to disk outside harness/hack7/** outputs — hashes of media parts listed from the zip directory are sufficient). Record deck sha256 before/after audit proving byte-unchanged. Handle CORRECTED deck ONLY as a contrast row if cheap (slide count + heading list diff vs FINAL) — it is not the audit subject.",
+    "Task 2 — Score per slide against located rules. For each of the 13 slides: (a) heading-as-sentence takeaway? Quote heading verbatim; classify PASS (complete-sentence takeaway) / LABEL (noun-phrase topic) / UNCLEAR with reason. (b) One real output shown? Count embedded images that are plausibly model/output artefacts vs decorative/diagram images (state the basis per slide; where indeterminate say UNCLEAR, don't guess). (c) Source path shown under outputs? Yes/no verbatim. (d) Do-not violations: noun-phrase headings (from a), unshowable brand claims in heading/body text (quote the claim text if present). Slide-level verdicts only — no aggregate 'deck passes' unless every slide passes every applicable rule, and even then only as measured-rule compliance, not owner approval.",
+    "Task 3 — Return to 05_returns/vault_vision/VV-2026-12-06-024_return.md in your workspace (state if CP copy needed L1 copying), with per-slide audit table (headings quoted), deck sha before/after, extraction script + outputs under harness/hack7/analysis/VV-L13/audit_20261206/, STATUS.log PASS lines, BACKLOG.md VV-L13 row appended. Close WT header + Result CLOSED."
+  ],
+  "acceptance_criteria": [
+    "WT-VV-L13-AUDIT-20261206.md ACTIVE before inspection, header CLOSED at end; writes only harness/hack7/** + harness/STATUS.log + return; deck file byte-unchanged (sha256 0b84f089... before/after proven in return).",
+    "All 13 slides audited in presentation order: heading quoted verbatim + sentence/label classification, image inventory per slide, source-path presence, do-not violations quoted — UNCLEAR stated where indeterminate, never guessed.",
+    "Rules applied are exactly those located at L13_slide_rules.md lines (quoted with file:line); VV-023 spec TBDs not presumed answered (deck designation remains owner TBD-1).",
+    "No deck edit/re-save/render/convert, no sample embedding, no web/download/GPU/Sarvam call; hard_negatives_v1.json byte-unchanged (03c90b7d...); candidate file byte-unchanged (8cea6d0b...); CV.PILOT unsigned + OCR_PAUSED untouched; R-LEAK 78.9% + M2 Picker disclosures restated; no git push, deletion, or Vinay contact."
+  ],
+  "deadline": null,
+  "dependencies": [
+    "docs/campaign/pitch/out/AksharDrishti_FINAL_for_Vinay_2026-11-04.pptx read-only (zip/xml inspection; python zipfile stdlib sufficient)",
+    "harness/hack7/drafts/L13_slide_rules.md + VV-023 spec/census artefacts as rule/scope authority",
+    "CPU/local static package inspection only; scratch under harness/hack7/** only"
+  ],
+  "excluded_scope": [
+    "Audit only: no deck edit, re-save, render, conversion, or slide content authored.",
+    "No deck designation: FINAL is specimen because newest-dated in VV-023 census; owner TBD-1 untouched.",
+    "No CORRECTED-deck full audit (contrast heading-diff only if cheap); no sample embedding from LABELING_SAMPLES.",
+    "No edits outside harness/hack7/**, harness/STATUS.log and the return path."
+  ],
+  "confidence": "medium",
+  "approval_required": false,
+  "delivery_status": "completed",
+  "acknowledged": true,
+  "l1_verification_event": "02_memory/events/2026-12-06_vv_024_verified_001.json",
+  "return_path": "05_returns/vault_vision/VV-2026-12-06-024_return.md (L1-copied byte-identical from South workspace)",
+  "return_sha256": "99ad81dd3d67457ab3b629c6bdefba05f59676085835ca441fedb65bac1f050c"
+}

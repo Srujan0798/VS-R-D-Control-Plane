@@ -1,0 +1,38 @@
+{
+  "event_id": "2026-12-26_1810_owner_redirection_five_prescriptions_and_theme_ab",
+  "timestamp_ist": "2026-12-26T18:10:00+05:30",
+  "actor": "VS-L2-ORCHESTRATOR",
+  "owner_input_ref": "Owner message 26 Dec: 'why are you sitting quiet... the five prescription thing... we did it worst... focus on theme A and theme B... how L1s and L0s should do work and L workers should swarm'",
+  "type": "owner_redirection_prescription_redo_theme_ab_gap_assessment",
+  "understood_from_raw": "raw.md lines ~79766-80330 (Vinay 15 Dec 21:50-22:28): five prescription images WA0002-WA0006; 'remove patient info' means remove handwritten name/address/contact in place, NOT crop/cut the page; top-20% crop was the wrong method; Vinay wants a specific review brief for a top-tier AI, not generic advice.",
+  "corrections_recorded": [
+    "Redaction is in-place removal of identifiers; the page/body is not cropped.",
+    "Prior top-20% crop method is wrong and must not be repeated.",
+    "Five images, not four audio items; the audio thread is secondary.",
+    "Local Qwen2.5-VL on the VaultStack RTX 5090 was used, not MedGemma (HF-gated).",
+    "Medical control plane holds hashes/metadata only; no patient-level data."
+  ],
+  "dispatched": [
+    {
+      "agent": "23cd346f-2ca0-4a04-8c2c-93c911a4920b (L1-MED)",
+      "message_id": "d04e942b-f4ad-4d30-8b9e-44546277a606",
+      "ask": "Corrected redaction method proposal (no originals modified), per-image honest status from existing artifacts, specific top-tier review brief, one-page plan update."
+    },
+    {
+      "agent": "0bb2c9ae-87e1-403b-aee4-b88c34b49f4e (L1-A)",
+      "message_id": "1a9ae017-ba9b-4f14-849b-8eca9b5b9319",
+      "ask": "Measured gap assessment of live Theme A against Vinay's 15 Dec bar; ranked gaps, unmeasurable items, smallest path, owner-gated list. No code/deploy."
+    }
+  ],
+  "hierarchy_stated": "L1 owns the contract and outcome; L0 executes and allocates workers; L2 monitors and verifies only. L2 does not spawn workers or route models.",
+  "guardrails": {
+    "phi_opened_by_l2": false,
+    "phi_copied_to_cp": false,
+    "originals_modified": false,
+    "deploy": false,
+    "code_written_by_l2": false,
+    "worker_dispatch_by_l2": false,
+    "external_contact": false,
+    "git_push": false
+  }
+}

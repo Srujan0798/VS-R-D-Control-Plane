@@ -1,0 +1,30 @@
+{
+  "packet": "CP-2026-12-13-001",
+  "task": "P01 RAG-RL raw collection rebuild (R1-compliant)",
+  "completed_at": "2026-12-13 (after L0 extraction + L1 byte-level verification + atomic promotion)",
+  "promoted_files": {
+    "raw.md": {"lines": 11556, "sha256": "4bae8309e78e51a626c47920aa991bb8ebb2e5852bf175f7ba6baafecce851f8", "entries": "402 verified owner entries (text_sha= records) + 3 L1-vouched in-session owner texts; gap section present"},
+    "raw_refined.md": {"lines": 174, "sha256": "321fc9ea1ecc50c53689a3d06db0f0ae15386cf3e36b045d868ebbc57304872d", "content": "working brief derived from rebuilt raw — counts by source, decision points, gaps; no agent narrative"}
+  },
+  "contaminated_pair_moved_aside_recoverable": {
+    "raw.md": {"lines_before": 189, "sha256": "a7dde1479e34cf91dda6effcb7c3e3f498c790f149dfa9dcdfd8a36fb4ff5bf3"},
+    "raw_refined.md": {"sha256": "34107076b4b9918b9c534218225eb167354db070a6704c8d33589fc6e7cb0cdd"},
+    "ledger": "CONTAMINATED_ASIDE.sha256 (in-folder); no rm anywhere"
+  },
+  "verification_performed_before_promotion": [
+    "entry count: 402 lines carrying text_sha= records — matches RAW_INPUTS_EVIDENCE.json verified owner count exactly",
+    "agent/metadata records: zero A- and zero S- count matches; the draft is not RAGRL/raw.md and holds no agent content",
+    "banned-phrase scan (7 D6 markers): zero hits in both drafts",
+    "gap sections present in both files (R2)"
+  ],
+  "owner_pending_decisions_disclosed_not_resolved_by_agents": {
+    "review_queue_46_items": "flags imported VERBATIM with their pending status — decision authority stays with Srujan; digest at /Users/srujansai/Desktop/RAGRL/research_notes/session_reconstruction/OWNER_REVIEW_QUEUE_DIGEST_2026-12-13.md waits for his read; O-0026 still unanswered",
+    "duplicates": "occurrences kept as distinct chronological typing events (per his chronological requirement); the evidence ledger's duplicate_groups remain the dedup authority"
+  },
+  "structural_findings_for_library_wide_use": {
+    "42_quoted_old_lines": "cross-matched against all 402 verified owner entries — 0 matches; excluding all 42 loses zero owner material",
+    "paseo_user_message_conflation": "paseo snapshot user_message records conflate human typing with agent dispatches: of 145 paseo rows scanned in this lane, 0 were owner text (dispatch prompts, STOP directives, harness probes). Do not treat paseo user_message as owner-text source by default in any lane rebuild."
+  },
+  "gap_ledger": "G1-G10 declared inside raw.md per R2 (including G9 Grok enumeration boundary, G10 nothing before 2026-11-14)",
+  "recorded_by": "VS-P01-L1-BOSS RAG-RL (60f50c5a-2852-491b-b0bd-9927e3912c6f) — writer and vouch"
+}

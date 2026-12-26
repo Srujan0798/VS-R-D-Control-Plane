@@ -1,0 +1,59 @@
+{
+  "event_id": "2026-12-22_unified_final_protocol_install_and_theme_rampup",
+  "date": "2026-12-22",
+  "actor": "VS-PORTFOLIO-ORCHESTRATOR (L2)",
+  "owner_instruction": "Install the new unified final protocols from Downloads, replace the old protocol set, and ramp Theme A and Theme B to the max for end-to-end completion.",
+  "actions": [
+    {
+      "action": "protocol_install",
+      "source": "~/Downloads/VINAY_VAULT_UNIFIED_FINAL_PROTOCOLS_2026-12-22/ (7 files, dropped 14:29 local)",
+      "installed_to": "/Users/srujansai/Desktop/VS R&D CP/00_governance/CURRENT_PROTOCOLS_2026-12-22_UNIFIED_FINAL/",
+      "files": [
+        "GOVERNING_FINAL_OPERATING_CONTRACT.md",
+        "SOURCE_INVENTORY_AND_TRANSCRIPT_TRUTH.md",
+        "L1_L0_WORKER_EXECUTION_AND_COMMUNICATION.md",
+        "PROTOCOL_UPDATE_SOURCE_RECONCILIATION_AND_CLEANUP.md",
+        "L2_OWNER_TRAINING_AND_L1_MONITORING.md",
+        "04_THEME_A_THEME_B_COMPLETE_PRODUCT_CONTRACT.md",
+        "THEME_A_CONTRACT_OCR_COMPLETE_PRODUCT_CONTRACT.md (derived split, per 06 manifest)",
+        "THEME_B_VIDEO_RAG_COMPLETE_PRODUCT_CONTRACT.md (derived split, per 06 manifest)"
+      ],
+      "verification": "sha256 of the 5 direct copies byte-match Downloads originals (e.g. 00: 76c2e1a4..., 04: f2b14e00...); derived split files hashed separately (2773ce02..., 42e52920...)",
+      "confidence": "high"
+    },
+    {
+      "action": "protocol_retirement",
+      "moved": "00_governance/CURRENT_PROTOCOLS_2026-12-21 -> 00_governance/ARCHIVE/PROTOCOLS_2026-12-21_RETIRED_2026-12-22",
+      "method": "mv (bytes preserved, no deletion)",
+      "confidence": "high"
+    },
+    {
+      "action": "standing_order_replacement",
+      "new_file": "04_dispatch/central/L1_STANDING_ORDER_UNIFIED_2026-12-22.md",
+      "supersedes": ["04_dispatch/central/L1_CONTINUOUS_LOOP_STANDING_ORDER_2026-12-22.md reporting cadence", "15-minute status-spam rules"],
+      "reporting_rule": "completed version review / urgent decision / urgent blocker only",
+      "confidence": "high"
+    },
+    {
+      "action": "lane_respawn",
+      "lanes": [
+        {"lane": "THEME_A", "agent_id": "139eff86-7f88-4cd0-b93b-0675b94e95f1", "provider": "opencode/zai-coding-plan/glm-5.4", "state": "running"},
+        {"lane": "THEME_B", "agent_id": "868cabb0-50ac-403b-ba23-d3a86af89698", "provider": "opencode/zai-coding-plan/glm-5.4", "state": "running"}
+      ],
+      "prior_dead_agents_this_date": ["5c897808", "23043928", "001a41a4", "e77a1796", "4136a25a", "08c04c45", "7d4631d3", "1929c48e"],
+      "failure_causes_recorded": "minimax-code Token Plan limit 2056 (account-wide); nvidia-nim first-turn cold-start timeouts on simultaneous spawns",
+      "confidence": "high"
+    },
+    {
+      "action": "watchdog_retarget",
+      "schedule_id": "31f1c2d9",
+      "change": "prompt updated to unified final contract paths, two priority lanes (Theme A + B), nudge-then-respawn self-heal on glm-5.4, no status-spam reporting",
+      "confidence": "high"
+    }
+  ],
+  "notes": [
+    "MED and MEDIACELL lanes left down by design: owner's explicit priority is Theme A + Theme B to the max; they are respawned after Theme A/B are stable or on explicit instruction.",
+    "Per SOURCE_INVENTORY_AND_TRANSCRIPT_TRUTH.md: no 22 Dec call recording is present in Downloads as of install time (latest audio: 21 Dec 23:41 MP3). If Srujan adds the 22 Dec call, it becomes the highest-priority source.",
+    "Watchdog 31f1c2d9 retained as self-healing mechanism only; its status-report language was removed."
+  ]
+}

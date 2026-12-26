@@ -1,0 +1,54 @@
+{
+ "event_id": "2026-12-27_0305_execution_layer_dark_all_project_l0s_closed",
+ "recorded_at": "2026-12-27T03:05:00+05:30",
+ "recorder": "VS-L2-ORCHESTRATOR (L2)",
+ "kind": "FLEET_STATE_FINDING",
+ "severity": "material — no product execution possible; production unaffected",
+ "summary": "All three project L0s are closed. Two of three L1s are idle and one is closed. Live agents: L2 (running), L1-A (idle), L1-B (idle). Zero L0s, zero workers.",
+ "verified_agent_states": [
+  {"id": "bdf8fe12-4701-40c7-81c0-895361fe3acf", "title": "L0-A — Theme A TA-V1.3 Completion", "status": "closed", "attention_reason": "error", "error_at_utc": "2026-12-26T17:57:43.060Z", "error_at_ist": "2026-12-26 23:27:43 IST", "last_error": "All models exhausted: 73 routes checked (28 rate-limited or on cooldown, 6 prompt too large for the model, 37 model lacks tool-calling, 2 unavailable). Add more API keys or wait for rate limits to reset. Soonest reset ~39s. 122 models skipped: no key configured for their platform.", "note": "No credential values appear in the error text. Dead ~3.5 h at time of recording.", "parent": "L2"},
+  {"id": "27d2e12e-290f-41eb-97b6-16a336888e0b", "title": "L0-B — Theme B TB-V1.3 Execution (recovery)", "status": "closed", "attention_reason": "finished", "closed_at_utc": "2026-12-25T09:32:42.446Z", "closed_at_ist": "2026-12-25 15:02:42 IST", "parent": "L1-B 1e8cc17e"},
+  {"id": "85760a12-e17c-4d91-a1f3-aad865003e5b", "title": "L0-SB — Media Second Brain Execution Lead (recovery 3)", "status": "closed", "attention_reason": "finished", "closed_at_utc": "2026-12-25T09:31:25.706Z", "closed_at_ist": "2026-12-25 15:01:25 IST", "parent": "L2"},
+  {"id": "e0aedde9-2195-485d-b43a-b8d10bd936c3", "title": "L1-SB — Media Second Brain (P05)", "status": "closed", "transition": "reported idle at the 02:30 tick; closed by the 03:00 tick with updatedAt unchanged at 2026-12-26T20:12:30.915Z (01:42:30 IST)", "archived": false},
+  {"id": "0bb2c9ae-87e1-403b-aee4-b88c34b49f4e", "title": "L1-A — Theme A Contract OCR (recovery)", "status": "idle", "waiting_on": 1, "local_waiting_on": 1, "active_turn": null, "background_work_count": 0, "updated_at_utc": "2026-12-26T21:02:10.676Z", "context_window_used_tokens": 156546, "context_window_max_tokens": 209715, "note": "Believes it is waiting on an executor that is closed. Verified stalled loop. Context ~74.6% used."},
+  {"id": "1e8cc17e-fe80-4391-850d-0336dc4969ae", "title": "L1-B — Theme B Video RAG", "status": "idle", "updated_at_utc": "2026-12-26T20:33:34.275Z", "note": "Delivered corrected return 02:03 IST; next step is owner-gated G3 execution."}
+ ],
+ "live_agent_count": 3,
+ "l0_count_live": 0,
+ "worker_count_live": 0,
+ "production_probes_0300_ist": {
+  "theme_a": "200 /, 200 /api/health (release_version TA-V1.3, engine_version 1.1.0, access gated, busy 0/0), 401 /api/runs",
+  "theme_b": "200 /, 200 /healthz uptime_sec 284596.6 vs expected 284596.8 — drift -0.2 s (rounding), zero restarts, 401 /api/health",
+  "url_rotation": "none; no CURRENT_URL.txt under ZEE",
+  "conclusion": "production healthy and unaffected by the fleet state"
+ },
+ "canon_unchanged_since_0230_read": {
+  "01_portfolio/L2_ACTIVE_ORDER.md": "mtime 2026-12-24 23:11, sha 6fc02326393c",
+  "01_portfolio/project_registry.yaml": "mtime 2026-12-25 05:36, sha bfccab3618a3",
+  "00_governance/.../05_L2_OWNER_TRAINING_AND_L1_MONITORING.md": "mtime 2026-12-24 11:16, sha 52fbc209d8bc"
+ },
+ "new_files_since_0230": {
+  "control_plane_05_returns": "none",
+  "control_plane_04_dispatch_outbox": "none",
+  "project_l2_inboxes": "none",
+  "zee_project": "outputs/l2_1423/theme_b_hosting/evidence/local_run/hosting_app_8102.log — the local 8102 instance's own log; benign, confirms the local Theme B process is alive"
+ },
+ "monitoring_blind_spot_found": "L1-SB wrote its 27 Dec return to the PROJECT workspace at /Users/srujansai/Desktop/Media Second Brain/05_returns/p05_media_second_brain/P05_L2_RETURN_2026-12-27.md, not to the control-plane 05_returns/. Control-plane-only checks for new returns would miss P05 deliverables. Earlier L2 records cited the path without the absolute prefix; corrected here.",
+ "l2_action_taken": {
+  "prompted": "L1-A 0bb2c9ae — one bounded request (message 367636f6-8ed3-44de-a19f-6dfb0d85965f) reporting the verified L0-A error and asking what it is waiting on, the state of in-flight work, a recovery plan requiring nothing from L2, and whether the model exhaustion is transient or structural. Accepted; turn started.",
+  "not_prompted": [
+   "L1-B — already received two bounded requests this cycle; its next step is owner-gated (registry G3). A third prompt would be inflation, not work.",
+   "L1-SB — closed, and its blocker is a closed L0-SB; another return would restate the same block."
+  ],
+  "explicitly_not_done": "L2 did not revive, spawn or dispatch any L0 or worker, and did not route any model. Reviving a project L0 is outside L2's remit."
+ },
+ "owner_decisions_required": [
+  "Whether to revive L0-A (errored on model exhaustion), L0-B (closed 25 Dec) and/or L0-SB (closed 25 Dec) — L2 cannot do this.",
+  "Whether the model-route exhaustion is a capacity problem to fix (73 routes checked, 28 rate-limited, 37 lacking tool-calling, 122 models with no configured platform key) or a transient cooldown to wait out.",
+  "Theme B priority conflict (directive P0 vs Nilesh 23 Dec) — still unresolved.",
+  "Registry gate G3: authorize live 5-clip A5/A8 prod evaluation — still owner-gated."
+ ],
+ "held_lanes": "South and RAGRL untouched; no _inbox_from_L2 present. L1-MED and L1-MC not woken.",
+ "external_action": "none",
+ "production_change": "none"
+}

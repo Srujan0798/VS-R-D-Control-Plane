@@ -1,0 +1,78 @@
+{
+  "event_id": "2026-12-06_rr_005_verified_001",
+  "ts": "2026-12-06T17:20:00+05:30",
+  "type": "L1_RETURN_VERIFICATION",
+  "project": "rag_rl",
+  "packet_id": "RR-2026-12-06-005",
+  "executing_agent_id": "770ed8fd-75cd-44ef-a49a-5abacb5fef02",
+  "agent_lifecycle_at_verification": "idle (finished)",
+  "return_path": "05_returns/rag_rl/RR-2026-12-06-005_return.md",
+  "return_sha256": "c2b53d6d92111cd447abfa7191a3972800a18d7b70d404af55c0814b61165273",
+  "verifier": "VS-PORTFOLIO-ORCHESTRATOR (L1), read-only",
+  "verdict": "PASS. Both tasks complete, the freeze held, and the cost measurement is an honest modest negative rather than an oversold saving.",
+  "claims_confirmed": [
+    {
+      "claim": "Return bytes identical at the workspace and control-plane paths",
+      "evidence": "experiment/RETURN.rr-2026-12-06-005.md and 05_returns/rag_rl/RR-2026-12-06-005_return.md both sha256 c2b53d6d92111cd447abfa7191a3972800a18d7b70d404af55c0814b61165273",
+      "confidence": "high"
+    },
+    {
+      "claim": "Engine v18 freeze 9/9 OK before and after",
+      "evidence": "L1 re-ran shasum -a 256 -c private/boss/engine-freeze-v18-2026-12-06.sha256: all 9 files OK (bank_layout.py, booth.py, demo.py, hand_reads.json, run_checklist.py, vocabulary.json, vocabulary_sop.json, build_corpus.py, labels.py). Keys freeze OK.",
+      "confidence": "high"
+    },
+    {
+      "claim": "No engine file touched",
+      "evidence": "find engine -maxdepth 1 -type f -newermt '2026-12-06 17:02' returns nothing",
+      "confidence": "high"
+    },
+    {
+      "claim": "engine/certify_v2.py untouched at the RR-003 value",
+      "evidence": "shasum reproduces 0cb7ed3cf3f5e305efb4362a4e93855ae59af0657b82c5110dcd92f27664d911",
+      "confidence": "high"
+    },
+    {
+      "claim": "Registered ablation artefacts unchanged",
+      "evidence": "retrieval_pool_v18.py aa564e31..., retrieval_pool_v18.json 1f53c43a..., pools.sha256 7f6506b4... all match the return exactly; shasum -c on pools.sha256 reports 54 of 54 OK",
+      "confidence": "high"
+    },
+    {
+      "claim": "Registry edit is append-only and the v3 row is untouched",
+      "evidence": "git diff --numstat harness/EXPERIMENTS.md reports 16 insertions and 0 deletions. The RR-L11 Figure Certifier v2 (E11r) row is present at line 62 and the E11r2 v3 row is still present.",
+      "confidence": "high"
+    },
+    {
+      "claim": "No Ollama pull, Ollama arms still unrun",
+      "evidence": "ollama list returns an empty table",
+      "confidence": "high"
+    },
+    {
+      "claim": "Pre-registration preceded the timing run",
+      "evidence": "PREREG mtime 17:09:35; cost runner retrieval_pool_cost_v18.py mtime 17:09:50; cost_pools.sha256 and RESULTS both 17:13. Ordering holds.",
+      "confidence": "high"
+    }
+  ],
+  "defects_found_in_the_return": [
+    {
+      "defect": "Stated pre-registration mtime does not match the file's current mtime",
+      "detail": "The return says the pre-registration's 'mtime is 17:06'. The file's current mtime is 17:09:35. The return also discloses that it amended the pre-registration twice before running, so 17:06 is plausibly the original write and 17:09:35 the last amendment. The ordering claim is unaffected: the PREREG still precedes the runner (17:09:50) and every measurement artefact (17:13).",
+      "severity": "low",
+      "action": "Recorded. No measurement is affected."
+    }
+  ],
+  "measured_results_accepted_as_reported": {
+    "task_1_registry": "One append-only row for RR-L11 Figure Certifier v2 (E11r), sourced only from the RR-003 return and its pre-registration, with the false-alarm bar stated as NOT MET rather than softened. The lead re-ran certify_v2.py --all on all 19 rooms to confirm the row's numbers from the artefact rather than from the return: 7 false alarms, all in Grasim, all P3_SCOPE_NOT_ON_PAGE, 316 of 316 mutations caught.",
+    "task_2_cost": "Arm A full scan 9.093 s over 18 rooms; arm B BM25-20 6.506 s. Arm B is 2.587 s faster, 28.5 percent of arm A's time, with non-overlapping aggregate ranges and a per-room saving larger than either arm's spread in all 18 rooms. Arm B's own time is 88.4 percent pool construction. Coverage held at the registered values: 39/54 vs 37/54 bound, 136 vs 132 known-key, 0 wrong in both, 15/18 vs 14/18 passing.",
+    "where_the_time_goes": "The pre-registered failure mode did not fire: downstream work scales with pool size (arm A classifies 25,410 pages, arm B 1,174, at 0.284 ms vs 0.291 ms per page). Fact resolution is the one phase that does not collapse: 270 calls in both arms, falling only 57.5 percent. Pool construction is dominated by BM25 ranking, 3.443 s against 0.672 s of tokenization, correlating with room page count at 0.875.",
+    "the_trade": "A quarter of the clock, bought with a full-corpus BM25 pass that is most of arm B's own time, in exchange for 2 balance sheets, 4 known-key figures and one passing company, NTPC, going PASS to FAIL. The lead's own reading: the pool is nearly enough for coverage and barely worth it for cost on this runner, and if a real cost win is wanted the lever is the ranking, not the pool size."
+  },
+  "honesty_assessment": "The packet's honesty clause asked the lead to say plainly if no meaningful cost difference existed and not to manufacture a saving. The lead found a real but modest saving, measured it with non-overlapping ranges, decomposed it by phase, and then stated that it is barely worth it. The exploratory tokenize-versus-rank split is labelled exploratory and placed outside the pre-registered comparison, the same way arm C2 was handled in the coverage ablation. No oversell found.",
+  "open_items_carried_forward": [
+    "The RR-003 certifier v2 pre-registration registered a third measurement, a 100 percent bounded rate on emitted proofs, and the RR-003 return does not record it separately. The registry row says so rather than asserting a number the source does not carry. Dispatched as RR-2026-12-06-006 to close it.",
+    "SBILIFE, COALINDIA and ULTRACEMCO remain diagnosed-blocked and were not re-litigated. Binding them risks the zero-wrong gate. This needs an owner decision.",
+    "The Ollama ranking arms stay unrun under the no-pull rule. A model-ranking arm would also have a cost profile this measurement does not cover.",
+    "Whether cost optimisation is a goal at all is an owner decision. The measurement says the pool is barely worth it for cost and that the lever would be a cheaper ranker, which is a direction change, not a queued task."
+  ],
+  "next_dispatch": "RR-2026-12-06-006 (the registered-but-unreported 100 percent bounded rate on certifier v2 emitted proofs)",
+  "confidence": "high"
+}

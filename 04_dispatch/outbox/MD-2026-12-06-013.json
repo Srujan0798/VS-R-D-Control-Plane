@@ -1,0 +1,50 @@
+{
+  "packet_id": "MD-2026-12-06-013",
+  "supersedes": null,
+  "source_event_id": "2026-12-06_md_012_verified_001",
+  "created_at": "2026-12-07T09:10:00+05:30",
+  "target_project": "medical_dataset",
+  "target_agent_id": "5001679e-04c6-417b-b118-9282f280014d",
+  "classification": "DOCUMENTATION_FIX",
+  "priority": "LOW",
+  "summary": "Srujan directed 2026-12-06 ~20:45 IST: do not stop, keep leads working (route change if a model runs out), and 2026-12-07 08:46 IST: 24-hour autonomous hourly revision cycles. MD-013 applies the seven presentational gap fixes (GA1-GA7) that MD-012's self-sufficiency audit found in the boss-review bundle — bundle pages only (work/reviews/md011_bundle/), no gate scripts, no evidence values changed: (GA1) name the absolute CP root once for CP-relative pointers; (GA2) correct test_l3.py half_words anchor :137 -> :138; (GA3) un-truncate the temp-reconstruction path ellipsis; (GA4) itemise §B per-set pred values with explicit trace pointers (MD-005 §5.4(c) + MD-010 replicate row) where STATUS rows don't itemise them; (GA5) annotate the stored 22:17 STATUS row truncation at 'rtf' with the JSON-pinned full values pointer; (GA6) correct ff49 find wording vs the .git/objects pathname; (GA7) correct E2 'both metric-eras' wording (baseline has no half_words key). Re-ledger every changed page sha; MD-011 return remains historical and is not edited.",
+  "source_evidence": {
+    "prior_packet": "MD-2026-12-06-012 (L1-verified PASS): bundle SUFFICIENT-WITH-GAPS; pointer audit 27/27 MATCH, value audit all MATCH, deviations D1-D7/O1-O5 CONFIRMED; gaps GA1-GA7 presentational only",
+    "bundle_state": "work/reviews/md011_bundle/{INDEX.md eb2dbab4..., EVIDENCE_MAP.md 193883f0..., DEVIATIONS_AND_LIMITS.md ea6c78a6...} (all L1-shasum-verified unchanged post-audit)",
+    "gap_authority": "MD-012 return GA1-GA7 table (exact gap definitions — this packet fixes ONLY those enumerated items, no other bundle text changes)",
+    "protected_set": "Five gate scripts dea4fa66/96168d18/bff07285/8ea10e28/335b821d + snapshots candidate_4b06953d/ff49c9a7/dea4fa66 (all L1-verified through MD-012)"
+  },
+  "instructions": [
+    "Step 0 (state check): confirm five gate-script shas match MD-012 close ledger and REAL_RUN_OPEN absent; halt and report drift instead of editing a moved bundle. Read MD-012 return GA table verbatim first — it is the complete fix list; anything not in GA1-GA7 is out of scope even if noticed (log as observation in return, don't fix).",
+    "Task 1 — Apply GA fixes to bundle pages only. Edit ONLY work/reviews/md011_bundle/{INDEX.md,EVIDENCE_MAP.md,DEVIATIONS_AND_LIMITS.md} as enumerated: GA1 add absolute CP root definition once in INDEX (exact string CP root path as on disk); GA2 anchor :137->:138 in EVIDENCE_MAP (and any INDEX pointer to same anchor); GA3 replace ellipsis-truncated reconstruction path with full exact path; GA4 add per-set pred itemisation pointers in §B (MD-005 §5.4(c) table + MD-010 replicate STATUS row values, quoted counts only); GA5 annotate 22:17 STATUS truncation at 'rtf' with pointer to JSON-pinned full values (MD-005 return §6 row + replicate JSON sha 0edc13b7...); GA6 correct ff49 find wording to match the .git/objects pathname form; GA7 correct E2 wording re half_words key absence in baseline. No measured value, caveat wording (§4.3 verbatim block), deviation statement, or closing non-activation line may change by even a character — verify by diffing those blocks before/after in your working notes and stating so in return.",
+    "Task 2 — Re-ledger. Recompute sha256 for all three bundle pages after fixes; publish superseding ledger in return (old sha -> new sha per page, with GA item mapping per page). Confirm MD-011 return file itself untouched (sha f13f8e72... still) — it remains the historical record; new shas live only in MD-013 return + bundle INDEX updated ledger section if INDEX carries one (if INDEX ledger edit is needed for GA1 root naming, that edit is in-scope as part of GA1 but no other INDEX content changes).",
+    "Task 3 — Return to 05_returns/medical_dataset/MD-2026-12-06-013_return.md (CP) + in-checkout work/reviews/ copy byte-identical (cmp proof): Step 0 result, per-GA fix table (gap -> edit -> page:line), verbatim-preservation proof for §4.3 block + closing line (byte-compare excerpts before/after), sha ledger (gate scripts unchanged + bundle old/new), STATUS row via harness/log_status.sh (counts only).",
+    "Boundaries: edits ONLY under work/reviews/md011_bundle/ + return pair + STATUS append; NO gate script/detector/corpus/generator/bundle-external artefact edits; NO runs (no safe_run/test_l3/ASR — text edits + shasum/grep/read only); holdout_v3 untouched (stat only if needed); W3.4 closed; G-PHI closed (no transcript/code content copied into bundle beyond existing pointer-style references — GA fixes are path/anchor/wording corrections only); no downloads/pip/GPU/training/rm/push/Vinay contact."
+  ],
+  "acceptance_criteria": [
+    "Step 0 recorded (five shas + REAL_RUN_OPEN absent) or drift halted/reported; GA1-GA7 each fixed exactly as enumerated in MD-012 return (fix table with page:line per edit), no other bundle text changed.",
+    "Protected verbatim blocks byte-identical before/after: §4.3 caveat in EVIDENCE_MAP §A.1 and closing non-activation line in DEVIATIONS_AND_LIMITS (proven by excerpt cmp in return artefacts).",
+    "Superseding sha ledger published (old->new per bundle page); MD-011 return sha f13f8e72... untouched; five gate scripts unchanged at close (shas match MD-012 ledger).",
+    "Counts-only STATUS row; holdout_v3 stat-only untouched; zero transcript/code content added to bundle; no runs executed in this packet."
+  ],
+  "deadline": null,
+  "dependencies": [
+    "MD-012 return GA1-GA7 table (fix list authority) + md011_bundle pages (edit targets)",
+    "MD-005 return §4.3/§5.4 + MD-010 replicate row as GA4/GA5 pointer sources (read-only)",
+    "Text edits + shasum/grep/read only — no execution environment required"
+  ],
+  "excluded_scope": [
+    "Bundle pages only: no gate-script, detector, corpus, or prior-return edits (MD-011 return stays historical).",
+    "No evidence-value changes: corrections are pointers/anchors/wording only, enumerated GA items only.",
+    "No re-audit or re-verification runs (L1 re-verifies after; a second self-audit is out of scope).",
+    "No presumption on Srujan's pending MD-005 deviation decision (bundle presents both paths, unchanged)."
+  ],
+  "confidence": "medium",
+  "approval_required": false,
+  "delivery_status": "completed",
+  "acknowledged": true,
+  "delivery_endpoint": "opencode/opencode/tinsel-alpha-free",
+  "l1_verification_event": "02_memory/events/2026-12-06_md_013_verified_001.json",
+  "return_path": "05_returns/medical_dataset/MD-2026-12-06-013_return.md",
+  "return_sha256": "c0fc5123872a7537469d7db90f2d553b850ed7557a4e223425ce5873e02b4241"
+}

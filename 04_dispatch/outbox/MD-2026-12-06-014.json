@@ -1,0 +1,49 @@
+{
+  "packet_id": "MD-2026-12-06-014",
+  "supersedes": null,
+  "source_event_id": "2026-12-06_md_013_verified_001",
+  "created_at": "2026-12-07T09:12:00+05:30",
+  "target_project": "medical_dataset",
+  "target_agent_id": "8d30724d-7480-4af0-931c-4e5c0d9c9e7e",
+  "classification": "READONLY_INVENTORY",
+  "priority": "MEDIUM",
+  "summary": "Srujan directed 2026-12-06 ~20:45 IST: do not stop, keep leads working (route change if a model runs out), and 2026-12-07 08:46 IST: 24-hour autonomous hourly revision cycles. MD-014 inventories every stored synthetic corpus artefact under work/synth/ (and related review/probe dirs) that could serve as validation evidence for a future V2+V4a application packet — per set: artefact classes present (lines.jsonl texts, wav16k audio, ASR jsons, gold/label files), record counts, sha256 of manifest-level files, and a usability verdict for precision-rule validation (has per-span gold or only aggregate dev-gate counts). Read-only census: no runs, no regeneration, no detector execution beyond inventory reads; holdout_v3 stat-only (never opened, as always); W3.4 closed. Output is the inventory table a future application packet can cite instead of re-censusing.",
+  "source_evidence": {
+    "prior_packet": "MD-2026-12-06-013 (L1-verified PASS): bundle GA1-GA7 fixes applied, protected blocks byte-preserved, superseding ledger published",
+    "known_sets": "MD-008 census: nine l2-family sets with lines.jsonl (340/340/340/340/127/340/340/600/120 lines); L3 set work/synth/l3/ (26 files) + l3_out final artefacts; MD-006 replays under work/synth/_probe/md006/; MD-010 replicate under work/synth/_probe/md010_replicate/ — inventory must verify each from disk, not copy these claims",
+    "gate_state": "Detector dea4fa66 live; snapshots candidate_4b06953d/ff49c9a7/dea4fa66 intact; five gate scripts at MD-013 verified shas (dea4fa66/96168d18/bff07285/8ea10e28/335b821d)",
+    "forbidden": "work/synth/l2_holdout_v3/ — stat metadata only (size/mtime/inode), never opened or read, as in every prior packet"
+  },
+  "instructions": [
+    "Step 0 (state check): confirm five gate-script shas match MD-013 close ledger and REAL_RUN_OPEN absent; halt and report drift instead of inventorying a moved state.",
+    "Task 1 — Set inventory. For each top-level set directory under work/synth/ (enumerate from disk — include l2, selfcheck, stress, l2_v2..l2_v6, holdout_v2, l3, l3_out, _probe/* as separate entries where they hold distinct artefacts): report file-class counts (lines.jsonl/text, wav, asr.json, audit/stats json, gold/label files by filename pattern), record counts per class where cheaply countable by line-counting (wc -l style, no parsing of transcript content into outputs), sha256 of the manifest-level file(s) per set (lines.jsonl or summary JSON as applicable), and total size. holdout_v3: stat only (size/mtime/inode), never opened/listed recursively.",
+    "Task 2 — Gold-availability verdict per set. For each set state what ground truth exists in stored form: per-span gold (audit/gold files), aggregate dev-gate counts only (MD-005 §5.4 table values), or none — with file:line/path evidence. This determines which sets could validate a precision rule at span level vs aggregate level in a future application packet; classify each set VALIDATION-READY (span gold) / AGGREGATE-ONLY / NOT-USABLE with reason, counts only.",
+    "Task 3 — Return to 05_returns/medical_dataset/MD-2026-12-06-014_return.md (CP) + in-checkout work/reviews/ copy byte-identical: inventory table (per set: classes, counts, manifest sha, gold verdict), census commands reproduced, sha ledger proving gate scripts + snapshots unchanged, STATUS row via harness/log_status.sh (counts only). Recommendation labelled recommendation only (which sets a future V2+V4a application packet should validate on, and in what order).",
+    "Boundaries: READ-ONLY census — no runs (no safe_run/test_l3/ASR/detector execution; shasum/grep/stat/wc reads only), no corpus/generator edits, no file copies out of synth dirs (hashes/counts only), W3.4 closed, G-PHI closed (filenames/counts/hashes only — no transcript text in outputs), no downloads/pip/GPU/training/rm/push/Vinay contact."
+  ],
+  "acceptance_criteria": [
+    "Step 0 recorded (five shas + REAL_RUN_OPEN absent) or drift halted/reported; inventory covers every top-level work/synth set directory from disk enumeration (none assumed from prior packets without verification).",
+    "Per set: artefact-class counts + manifest sha256 recomputed at census time; gold-availability verdict (span-gold / aggregate-only / not-usable) with path evidence; holdout_v3 stat-only proof (size/mtime/inode unchanged from MD-012 recorded values).",
+    "Validation-usability recommendation labelled recommendation only, grounded in gold-availability classes (no set upgraded without stored gold evidence).",
+    "Five gate scripts byte-unchanged at close (shas match MD-013 ledger); snapshots untouched; counts-only STATUS row; zero transcript content in any output."
+  ],
+  "deadline": null,
+  "dependencies": [
+    "work/synth/ tree on disk (read-only inventory; holdout_v3 stat-only)",
+    "MD-008 census counts as cross-check targets (verify, don't copy)",
+    "Static reads only (find/wc/shasum/stat) — no execution environment required"
+  ],
+  "excluded_scope": [
+    "Inventory only: no validation runs, no detector execution, no new corpora generated.",
+    "No application of V2+V4a (own packet, gated on Srujan's MD-005 decision).",
+    "No holdout_v3 access in any form beyond stat metadata.",
+    "No edits outside work/reviews/ (return pair) and harness/STATUS.log append."
+  ],
+  "confidence": "medium",
+  "approval_required": false,
+  "delivery_status": "completed",
+  "acknowledged": true,
+  "l1_verification_event": "02_memory/events/2026-12-06_md_014_verified_001.json",
+  "return_path": "05_returns/medical_dataset/MD-2026-12-06-014_return.md",
+  "return_sha256": "de5170b9fa9284d10bac05ae7ca128a9ce82542ff2b0d8a1b9473f70b6562e1a"
+}

@@ -1,0 +1,20 @@
+{
+  "event": "L2_MEDICAL_CELL_CONTINUATION_ACCEPTANCE",
+  "accepted_at": "2026-12-19T00:42:26.032529+05:30",
+  "candidate": "/Users/srujansai/Desktop/Med Dataset/work/l2_1423/medical_cell_next/L1_RETURN.json",
+  "acceptance_state": "ACCEPTED_WITH_DEFECTS (bounded scope) \u2014 continuation phase complete",
+  "independent_reproduction": {
+    "manifest_command": "shasum -a 256 -c L1_MANIFEST.txt",
+    "entries_ok": 83,
+    "errors": 0,
+    "w1_unique_hash_count": 11,
+    "w2_point_in_time_reproduction": "150e1cbb\u2026ab06 reproduces under S08; current 821596678dbe\u2026c7b97a divergence explained by legitimate support rewrite",
+    "w4": "C1\u2013C8+C10 PASS, C9 honest FAIL exit 1",
+    "w5": "VERIFIED_WITH_DEFECTS; separate agent, same-route deviation disclosed"
+  },
+  "remaining_gates": [
+    "N4 quarantined-folder reference and scratch metadata scrub required before owner-facing handoff",
+    "human ear-check, visual/privacy/clinical review, independent human gold, external delivery/release remain open"
+  ],
+  "next_packet": "04_dispatch/outbox/L2-MEDICAL-CELL-N4-SCRUB-2026-12-19.md"
+}

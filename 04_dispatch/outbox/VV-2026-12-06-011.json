@@ -1,0 +1,50 @@
+{
+  "packet_id": "VV-2026-12-06-011",
+  "supersedes": null,
+  "source_event_id": "2026-12-06_vv_010_verified_001",
+  "created_at": "2026-12-06T21:20:00+05:30",
+  "target_project": "vault_vision",
+  "target_agent_id": "1b29392c-4f46-4f28-8819-fd946e40a131",
+  "classification": "PREPARATION_PROPOSAL",
+  "priority": "MEDIUM",
+  "summary": "Srujan directed 2026-12-06 ~20:45 IST: do not stop, keep leads working (route change if a model runs out). VV-011 prepares the VV-L26 clean-exam freeze candidate: BACKLOG records VV-L26 analysis DONE (harness/hack7/analysis/L26/REPORT.md: Urdu re-extract, Malayalam drop, Punjabi/Odia/Hindi/Bengali score-as-is) with the clean re-score blocked only on the owner freezing harness/pre_lv5/data/EXAM_PROPOSAL_CLEAN.csv. This packet builds that freeze CANDIDATE as a labelled proposal sidecar (manifest, hashes, row-level diff vs EXAM_PROPOSAL, dispositions applied exactly as the L26 report states) for Srujan's sign-off. No freeze is taken, no canonical file is created/replaced, and no re-score is computed in this packet.",
+  "source_evidence": {
+    "prior_packet": "VV-2026-12-06-010 (L1-verified PASS): VV-L15 round-trip verification complete; no vocabulary change made",
+    "vv_l26_record": "BACKLOG VV-L26: Analysis DONE (harness/hack7/analysis/L26/REPORT.md): Urdu re-extract, Malayalam drop, Punjabi/Odia/Hindi/Bengali score-as-is. Clean re-score blocked only on owner freezing harness/pre_lv5/data/EXAM_PROPOSAL_CLEAN.csv",
+    "exam_proposal": "harness/pre_lv5/data/EXAM_PROPOSAL.csv is the existing proposal file the clean candidate derives from (locate exact current path/row count from disk; multiple dated variants may exist — identify the canonical current one by evidence in the L26 report/backlog, and state the choice)",
+    "freeze_context": "VV-009 readiness proposal (L1-verified PASS) already manifested the VV-L23 300-row test candidate; this packet is the separate VV-L26 exam-proposal clean candidate, not a re-freeze of VV-L23"
+  },
+  "instructions": [
+    "Task 0 — Named WT block first (board rule). harness/PASTES.md (ACTIVE Phase 1 block) authorises only dispatched Hack7 workers running named WT blocks from harness/hack7/tasks/WT-*.md. Before any analysis, create harness/hack7/tasks/WT-VV-L26-CLEAN-CANDIDATE-20261206.md with Status: ACTIVE, this packet id (VV-2026-12-06-011), scope, hard limits and closeout mirroring the VV-007/008/009/010 WT pattern, then work only under that block and close it (Status: CLOSED with result) in the return. If you judge even this insufficient authority, decline again plainly and stop — do not touch EXAM_PROPOSAL artefacts either way.",
+    "Task 1 — Source identification. Read harness/hack7/analysis/L26/REPORT.md in full and the VV-L26 backlog row. Identify the canonical current EXAM_PROPOSAL file (exact path, row count, sha256) the dispositions apply to. If multiple candidate files exist and the report does not unambiguously name one, stop and report the ambiguity plainly in the return instead of guessing — do not build a candidate on a guessed source.",
+    "Task 2 — Build the clean candidate sidecar. Apply the L26 report's dispositions exactly as written (Urdu re-extract rows flagged as requiring re-extraction — listed, not silently re-extracted unless the report's own recorded method does so from existing local artefacts; Malayalam rows dropped; Punjabi/Odia/Hindi/Bengali rows carried score-as-is unchanged). Write the candidate CSV ONLY under harness/hack7/analysis/VV-L26/clean_candidate_20261206/ labelled PROPOSAL_NOT_APPROVED in its manifest/summary. Never create or overwrite harness/pre_lv5/data/EXAM_PROPOSAL_CLEAN.csv or modify EXAM_PROPOSAL.csv.",
+    "Task 3 — Manifest and diff. Report: source row count, candidate row count, per-language row counts before/after, dropped-row list summary (page ids + language + reason per L26 disposition), Urdu re-extract-required row list, and confirmation that score-as-is rows are byte-identical to source rows. Hash source, candidate, and every manifest file. No re-score, no model run, no metric computed from the candidate.",
+    "Task 4 — Return to 05_returns/vault_vision/VV-2026-12-06-011_return.md in your workspace (state if the CP copy needed L1 copying, as VV-008/009/010), with sha256 ledger, exact reproducing commands, STATUS.log PASS lines, BACKLOG.md VV-L26 row updated append-only. Close the WT block PASS only if Tasks 1-3 are complete; if Task 1 stops on ambiguity, close BLOCKED with the ambiguity stated."
+  ],
+  "acceptance_criteria": [
+    "WT-VV-L26-CLEAN-CANDIDATE-20261206.md created ACTIVE before analysis and closed with result; writes only under harness/hack7/** + harness/STATUS.log + return.",
+    "Canonical source file identified by evidence (path, rows, sha256) or ambiguity reported plainly with no candidate built on a guess.",
+    "Candidate sidecar exists under harness/hack7/analysis/VV-L26/clean_candidate_20261206/ labelled PROPOSAL_NOT_APPROVED; EXAM_PROPOSAL.csv byte-unchanged; EXAM_PROPOSAL_CLEAN.csv NOT created at harness/pre_lv5/data/.",
+    "Per-language before/after counts, dropped rows, Urdu re-extract-required rows, and byte-identity of score-as-is rows all reported and recomputable from the manifest.",
+    "No freeze claimed, no re-score/metric computed, no transcription/training/inference/GPU/download/Sarvam call; CV.PILOT and OCR_PAUSED untouched; hard_negatives_v1.json byte-unchanged (03c90b7d...); VV-005-010 artefacts not rewritten; R-LEAK 78.9% + M2 Picker disclosures restated; no git push, deletion, or Vinay contact."
+  ],
+  "deadline": null,
+  "dependencies": [
+    "harness/hack7/analysis/L26/REPORT.md dispositions exactly as recorded",
+    "Canonical EXAM_PROPOSAL file on disk under harness/pre_lv5/data/ (read-only source)",
+    "CPU-only, local files only"
+  ],
+  "excluded_scope": [
+    "No freeze taken (EXAM_PROPOSAL_CLEAN.csv at harness/pre_lv5/data/ is Srujan's sign-off act, not this packet).",
+    "No re-score or metric computed on the candidate; no inference of any kind.",
+    "No Urdu re-extraction beyond what the L26 report's recorded method already documents from existing local artefacts; undecided rows are listed, not guessed.",
+    "No edits outside harness/hack7/**, harness/STATUS.log and the return path; pre_lv5/data is read-only in this packet."
+  ],
+  "confidence": "medium",
+  "approval_required": false,
+  "delivery_status": "completed",
+  "acknowledged": true,
+  "l1_verification_event": "02_memory/events/2026-12-06_vv_011_verified_001.json",
+  "return_path": "05_returns/vault_vision/VV-2026-12-06-011_return.md (L1-copied byte-identical from South workspace)",
+  "return_sha256": "18eabb1491eb253b3abd942353a2686c3137790c4a4f9fdbe9c57d8fab06a402"
+}

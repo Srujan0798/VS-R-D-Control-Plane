@@ -1,0 +1,91 @@
+{
+  "event": "l2_second_fleet_collapse_measured_and_lanes_resumed",
+  "recorded_ist": "2026-12-24 14:15 IST",
+  "recorded_by": "L2 2a3aa31c-bfa3-4bac-8c7e-f7277890d696",
+  "trigger": "Owner message 24 Dec 14:14 IST after seven consecutive L2 keep-alive ticks failed on provider.transport",
+  "fleet_measured": {
+    "method": "list_agents with status filter running|idle|initializing, includeBackground=true",
+    "live_agents_total": 2,
+    "has_more": false,
+    "live_agents": [
+      "2a3aa31c-bfa3-4bac-8c7e-f7277890d696 — VS-L2-ORCHESTRATOR — running",
+      "d2b0e11f-1da6-4649-8781-02e7fd690ffb — preserved long-chat exception — idle"
+    ],
+    "closed_agents_returned": 100,
+    "closed_agents_note": "Unfiltered list hit the 100-record limit; the authoritative fact is the status-filtered totalCount of 2.",
+    "l1_state": "all five closed — L1-A 5a63a4ab (error), L1-B 1e8cc17e (error), L1-MC 1daba984 (error), L1-MED 23cd346f (finished), L1-SB e0aedde9 (finished)",
+    "l0_state": "all five closed — L0-A bdf8fe12, L0-B 27d2e12e, L0-MED 437ba90f, L0-MC c1587e1c, L0-SB 937cd0ea",
+    "workers_live": 0,
+    "last_activity_anywhere": "L1-B errored 2026-12-24 10:19 IST (04:49:22Z)",
+    "dead_duration": "~4 hours with zero agents executing"
+  },
+  "root_cause": {
+    "primary": "The keep-alive cadence no longer exists. list_schedules returned 0. inspect_schedule on 68927b64 ('L2 ecosystem keep-alive v4') and 507016c9 ('L2 ecosystem keep-alive v3') both returned 'Schedule not found'.",
+    "class": "identical failure mode to the 24 Dec 01:14 IST collapse — an agent that ends its turn is never woken again, so the whole ladder dies silently while production keeps serving",
+    "secondary": "Approximately seven consecutive L2 ticks failed on nvidia-nim transport timeouts (provider.transport), so ticks that did fire never executed. A tick that errors is not a tick. L2 is now on minimax-code.",
+    "remediation": "New keep-alive heartbeat recreated 24 Dec 14:20 IST, */20 Asia/Kolkata, carrying corrected production truth and the L1/L0 id map."
+  },
+  "production_verified": {
+    "theme_a_ta_v1_3": {
+      "url": "https://8f0c-2401-4900-88e1-80b7-9ca9-34ba-36a3-5e31.ngrok-free.app",
+      "root": 200,
+      "api_health": 200,
+      "verdict": "HEALTHY — unaffected by the fleet collapse"
+    },
+    "theme_b_tb_v1_3": {
+      "url": "https://ddf9-2401-4900-8ff9-3e83-91f7-a223-fe0f-6d7a.ngrok-free.app",
+      "root": 200,
+      "healthz": 200,
+      "api_health": 401,
+      "uptime_sec": 65897.8,
+      "independent_proof": "uptime 65,897.8 s = 18.30 h; from 14:15 IST 24 Dec that places process start at ~19:57 IST 23 Dec, matching the recorded cut-over. No restart, no outage.",
+      "verdict": "HEALTHY — TB-V1.3 confirmed live"
+    },
+    "no_action_taken": "No restart, no re-cut-over, no rollback. Production was never touched."
+  },
+  "claims_not_accepted": [
+    {
+      "lane": "Medical Dataset",
+      "claim": "L1-MED declared 'PROJECT CLOSED' ~05:46 IST and stated it was writing the final return to 05_returns/medical_dataset/",
+      "l2_verdict": "NOT ACCEPTED — no 24 Dec file exists in 05_returns/medical_dataset/; newest return in that directory is dated 16 Dec. The closure return was never written.",
+      "rule": "A closure without its evidence file is not a closure."
+    },
+    {
+      "lane": "Theme A",
+      "claim": "L1-A reported TA-V1.4 complete: 26/27 gates, 150-file release tree, manifest ac8a893d..., tag ta-v1.4, then errored",
+      "l2_verdict": "NOT YET VERIFIED — L2 could not confirm the release tree from the control plane. Only two *V1.4* documents exist under ZEE/outputs/l2_1423/theme_a_product/docs/ (INTERFACE_TA-V1.4.md, ATTRIBUTE_DEBUG_PROTOCOL_TA-V1.4.md). L1-A and L0-A must re-verify manifest, tag and verify_release_tree on disk.",
+      "rule": "A dead session produces no evidence."
+    },
+    {
+      "lane": "MediaCell",
+      "claim": "Closure in progress",
+      "l2_verdict": "NOT CLOSED — L1-MC and L0-MC both errored on provider 429 ('6 keys are paused by provider free limits'). No final closure return exists."
+    },
+    {
+      "lane": "Media Second Brain",
+      "claim": "L1-SB reported all P0 gaps and D-deliverables closed",
+      "l2_verdict": "ACCEPTED AS REPORTED, WITH OPEN ITEMS — two L1 decisions remain open (authoritative version for 6 NO-REGISTERED-UPSTREAM-SOURCE docs; alias retirement), 7 verifier warnings OPEN, exit 1. That exit 1 is the correct honest steady state and must not be forced into a pass."
+    }
+  ],
+  "corrections_to_canonical_order": {
+    "file": "04_dispatch/central/L2-RESTART-ORDER-2026-12-24-0120.md",
+    "section_added": "§0 READ FIRST — 24 Dec 2026 14:15 IST",
+    "corrections": [
+      "L0-A bdf8fe12 is closed, not 'idle and alive' as §5 stated",
+      "L0-B is the recovery agent 27d2e12e; the 9e872623 named in §5 was closed-unreachable and superseded — do not resume it",
+      "L1-MED closure claim recorded as unverified",
+      "TA-V1.4 recorded as not yet a verified completed version"
+    ]
+  },
+  "hard_limits_upheld": [
+    "no external contact with Vinay, Nilesh or Harshil",
+    "no git push",
+    "no rm",
+    "no PHI in control plane",
+    "no project code written by L2",
+    "no worker dispatch or model routing by L2",
+    "no production restart, cut-over or rollback",
+    "no owner ping"
+  ],
+  "next": "Five L1s resumed with one bounded message each. Keep-alive heartbeat recreated. Owner is not contacted until something is directly sellable."
+}

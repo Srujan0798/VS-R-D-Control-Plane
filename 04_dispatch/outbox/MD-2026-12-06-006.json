@@ -1,0 +1,51 @@
+{
+  "packet_id": "MD-2026-12-06-006",
+  "supersedes": null,
+  "source_event_id": "2026-12-06_md_005_verified_001",
+  "created_at": "2026-12-06T22:52:00+05:30",
+  "target_project": "medical_dataset",
+  "target_agent_id": "4ab2a2d9-8526-482e-baca-30c265683d76",
+  "classification": "DIAGNOSIS_AND_SIMULATION",
+  "priority": "MEDIUM",
+  "summary": "Srujan directed 2026-12-06 ~20:45 IST: do not stop, keep leads working (route change if a model runs out). MD-006 diagnoses the six detector false positives that MD-2026-12-06-005 §9.1 left open — NAME_P rules firing on garbled ASR noise in l3_04, l3_09, l3_18, l3_20, l3_22, l3_25 (res_outside=3 + hits_on_silence=3 on the final run) — and simulates key-blind precision-rule candidates over stored ASR artefacts. NO detector edit in this packet: classification + simulation over copies/stored texts only, with gold-item preservation measured (every true span the current detector finds on the gold items must survive each variant). Any detector change afterwards needs its own packet with snapshot-before-gate + full W3.6a re-gate discipline. G-PHI closed throughout: counts/codepoints/categories only, never transcript text in logs or returns beyond what MD-005's precedent already permits (hit ranges, categories, code points).",
+  "source_evidence": {
+    "prior_packet": "MD-2026-12-06-005 (L1-verified PASS WITH DEVIATIONS): W3.3 RESULT=PASS on detector dea4fa66; §3 per-hit table (6 NAME_P FPs, 0 audible ms inside regions) + §9.1 names the six files; attempt-budget deviation and metric correction disclosed for Srujan decision — this packet does not presume that decision, it works on the live dea4fa66 state and records both baselines where relevant",
+    "detector_state": "work/scripts/redact_text.py dea4fa66f1d21ff919f73507d71f235a2e44a71d214d83a5eee92a51d80e45e9 live; snapshots candidate_4b06953d (restore anchor), candidate_ff49c9a7, candidate_dea4fa66 in 02_memory/sources/medical_snapshots/ (all L1-shasum-verified 22:47 IST)",
+    "final_run_artefacts": "work/synth/l3_out/ final-run outputs (per-file redacted.txt, asr.json, audit.jsonl, stats.json) + test_l3 final summary JSON (json_sha=55fe975c per STATUS 22:17 line — locate exact file in return §1.3 artefacts)",
+    "gate_baseline": "W3.6a on dea4fa66: holdout_v2 leaks 0 pred 135/135 (zero margin), core six zero-leak, recalls 1.0 (STATUS 22:13, L1-verified vs 4b06953d baseline identical)"
+  },
+  "instructions": [
+    "Step 0 (state check): confirm live detector sha256 is dea4fa66... and snapshots are intact; confirm no other window is writing work/scripts/. If detector sha has moved, stop and report the new sha rather than simulating on an unregistered state. Read MD-005 return §3 + §9.1 and §4 diff disclosures first (blank.py 96168d18, deid_pipeline.py bff07285, test_l3.py 8ea10e28, _probe_w36a.py 335b821d are the live edited set — do not edit any of them in this packet).",
+    "Task 1 — FP classification (stored artefacts only). For each of the six FP hits (l3_04, l3_09, l3_18, l3_20, l3_22, l3_25): identify from stored final-run artefacts (audit.jsonl HIT records via the MD-005 harness outputs, detector rule attribution like _probe_w36a's minus-one-rule sweep pattern) which NAME_P rule(s) fired, the hit's category/range class (outside vs silence), and the ASR-noise characterisation in counts/codepoints only (token counts, codepoint classes, digit/letter composition — never quoted transcript text beyond MD-005's own codepoint-level precedent). Classify each FP: (a) noise-shape (garbled tokens coincidentally matching name pattern), (b) silence-adjacent (fires on silence/low-energy ASR hallucination), (c) other (named).",
+    "Task 2 — Precision-rule candidates (key-blind, preregistered in the return before simulating). Define 2-3 candidate precision shapes from token/rule structure alone (e.g. minimum token-quality/codepoint-class conditions on NAME_P spans, silence-overlap suppression using existing hit metadata, cue-context requirements) — never from the six FPs' identities or key values. State each rule's exact trigger shape and predicted effect per FP file BEFORE running it.",
+    "Task 3 — Simulate over stored texts. Run the live detector code imported read-only (no file edit; variant logic in a new private probe script under work/scripts/ with a NEW filename, counts-only output) over the stored final ASR texts: per variant report FPs removed (per file), gold finds lost (must be 0 — detector_found on the 16 gold items and full-corpus span counts vs live dea4fa66 as control), and any new spans introduced. Control run with zero variants must reproduce live span counts exactly or halt and report.",
+    "Task 4 — Return to 05_returns/medical_dataset/MD-2026-12-06-006_return.md (+ in-checkout copy path as MD-005 did): FP classification table, preregistered variant definitions with mtime ordering proof (definitions written before simulation outputs), simulation results per variant, recommendation labelled recommendation only, exact sha256 ledger (detector/snapshots unchanged proofs, probe script, outputs), STATUS rows via harness/log_status.sh (counts only).",
+    "Boundaries: NO detector/test_l3/blank/deid_pipeline edit in this packet; simulation in new probe files only. l2_holdout_v3 never opened. W3.4 stays closed (REAL_RUN_OPEN unset). No generator/corpus edits. No fitted token lists learned from the six FPs (that would be fitting to the eval — variants must be shape-general and declared blind). Counts/codepoints only in logs and return."
+  ],
+  "acceptance_criteria": [
+    "State check recorded: live dea4fa66 + snapshot shas intact at packet start; any drift halted and reported instead of simulated.",
+    "All six FPs classified by firing rule + noise class from stored artefacts, counts/codepoints only.",
+    "Variant definitions preregistered in return before simulation results; key-blind shapes only; control reproduces live dea4fa66 span counts exactly.",
+    "Per variant: FPs removed per file, gold finds lost (0 required for a viable candidate), new spans introduced (0 required); any gold loss reported as variant NOT viable, not averaged away.",
+    "Detector and all gate scripts byte-unchanged at close (sha256 ledger: redact_text.py dea4fa66..., blank.py, deid_pipeline.py, test_l3.py, _probe_w36a.py); snapshots untouched; W3.4 closed + holdout_v3 untouched proven (mtime/sha); no downloads/pip/GPU/training/rm/push/Vinay contact; zero transcript/patient text in any output."
+  ],
+  "deadline": null,
+  "dependencies": [
+    "MD-005 final artefacts in work/synth/l3_out/ + detector dea4fa66 live state (read-only simulation imports)",
+    "MD-005 return §3 per-hit table + §9.1 FP file list",
+    "Locked heavy-run etiquette: any ASR-adjacent rerun goes through harness/safe_run.sh + lockf heavy.lock as MD-005 did; stored-text simulation preferred (no ASR re-run needed)"
+  ],
+  "excluded_scope": [
+    "No detector edit of any kind in this packet — diagnosis + simulation only; a fix needs its own snapshot-before-gate packet.",
+    "No FP-identity-fitted rules (no token lists learned from the six FPs); shapes must generalise beyond the six files.",
+    "No attempt-budget or metric-correction decisions taken here (Srujan's MD-005 deviation decision stands separately).",
+    "No W3.4 activation, no real audio, no holdout_v3 access, no generator/corpus edits."
+  ],
+  "confidence": "medium",
+  "approval_required": false,
+  "delivery_status": "completed",
+  "acknowledged": true,
+  "l1_verification_event": "02_memory/events/2026-12-06_md_006_verified_001.json",
+  "return_path": "05_returns/medical_dataset/MD-2026-12-06-006_return.md",
+  "return_sha256": "c0047f664be46c2eadb80c0cc42ea25d6462b69385e85a13130d8aa3df5f73d1"
+}

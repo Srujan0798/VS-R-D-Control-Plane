@@ -1,0 +1,121 @@
+portfolio_name: Vault Stack
+control_plane: Vault Stack R&D Control Plane
+level_2_session: VS-PORTFOLIO-ORCHESTRATOR   # main L2; five project-specific L1 leads connect to their L0 managers
+level_1_session: VS-PORTFOLIO-ORCHESTRATOR   # legacy field retained for compatibility; current main role is L2
+level_1_live_session_alias: vs-r-d-cp-66   # observed via ListAgents 2026-12-03 13:14 IST (renames on restart)
+execution_override:
+  effective_at: "2026-12-14T17:15:00+05:30"
+  source_event: "2026-12-14_owner_final_output_consolidation_medical_zee_001"
+  active_build_projects: [zee_contract_ocr, zee_video_finder]
+  active_final_delivery_projects: [medical_dataset, mediacell]
+  stopped_projects: [rag_rl, vault_vision]
+  held_projects: [p05_second_brain]
+  post_delivery_hold: "Medical and mediaCell enter a 4-5 day owner hold only after verified actual outputs"
+  zee_mode: independent_contract_ocr_and_video_finder_on_existing_vaultstack_gpu
+projects:
+  - id: rag_rl
+    name: RAG-RL
+    level_1_session: VS-RAGRL-L1-LEAD
+    level_1_agent_id: 75cc60f5-fe94-4c5d-95a2-a56bcba7066c   # OPEN_PAUSED_NO_WORK; resume only on explicit L2 instruction
+    level_0_session: VS-RAGRL-LEAD
+    live_agent_id: 5951029d-ee05-4bf2-ae8d-ee30ca367673   # RR-033 complete/L1-verified 08a6df0b at 42/42 with independent C; bank owner gates remain
+    live_session_alias: ragrl-41   # observed via ListAgents 2026-12-03 13:14 IST (renames on restart)
+    workspace_path: "/Users/srujansai/Desktop/RAGRL"
+    scope:
+      - financial due-diligence intelligence
+      - retrieval and ranking
+      - RAG/RL experimentation and evaluation
+    harness:
+      source: "Hack7 harness in Vault Vision / South / Vajrastra"
+      status: adopted-reviewed-core-0.1.0-independent-adapter; no project runtime linkage
+  - id: medical_dataset
+    name: Medical Dataset Intelligence
+    status: active_variant2_completion_then_4_to_5_day_hold
+    level_1_session: VS-P02-L1-BOSS Medical
+    level_1_agent_id: f445eaf5-2e64-451f-9477-0c672eec233e
+    previous_l1_agent_id: 329aacc8-8f34-4226-ae05-8567b0dc51b9   # closed after independent FAIL; preserved history
+    prior_l1_agent_id: 828b2946-83bb-4bb3-8cfb-048273e9ee53   # provider-limited; preserved history
+    level_0_session: MEDICAL-MD023 — baseline restore and staged recheck
+    live_agent_id: 71d89cd1-4db2-47ae-abd9-92fe4850cdd1
+    complete_project_audit_agent_id: 6349886a-8409-4ed6-b755-49b9b8a5b356
+    prior_variant2_agent_id: b008f194-56a6-43fb-8c35-0250f9b65434   # closed; history preserved
+    active_packet: MD-2026-12-14-023
+    workspace_id: wks_72b93b7cd9670028
+    workspace_path: "/Users/srujansai/Desktop/Med Dataset"
+    current_output: "SEND_TO_VINAY_VARIANT2; NOT READY until four existing blanked WAVs have measured recheck/residual_hits and independent aggregate verification"
+    scope:
+      - medical data preparation
+      - personally identifiable information detection and de-identification
+      - data quality and validation
+      - explicitly approved downstream dataset work
+    data_classification: sensitive-health-data
+    boundaries: "G-PHI closed; recheck existing blanked outputs only; no raw-source reprocessing, reblanking, detector/holdout changes, external send or anonymization claim"
+    harness:
+      source: "Hack7 harness in Vault Vision / South / Vajrastra"
+      status: adopted-reviewed-core-0.1.0-independent-adapter; no project runtime linkage
+  - id: vault_vision
+    name: Vault Vision
+    aliases:
+      - South
+      - Vajrastra
+    level_1_session: VS-VAULT-VISION-L1-LEAD
+    level_1_agent_id: a484e6e9-e002-4a53-a65c-794619b0e6fc   # OPEN_PAUSED_NO_WORK; no GPU/training; resume only on explicit L2 instruction
+    level_0_session: VS-VAULT-VISION-LEAD
+    live_agent_id: 08362b8d-6be3-4d4c-addd-a65d22e6d703   # VV-039 complete/L1-verified 80a0462b at 26/26; post-seal raw +4 verified; owner/admin/pilot-cleanup gates
+    live_session_alias: south-db   # observed via ListAgents 2026-12-03 13:14 IST (renames on restart)
+    workspace_path: "/Users/srujansai/Desktop/South"
+    scope:
+      - Indic OCR
+      - document intelligence
+      - OCR model research and benchmarking
+    harness:
+      role: source-of-truth Hack7 harness
+      status: canonical-source-preserved-core-0.1.2; do not overwrite
+  - id: mediacell
+    name: MediaCell
+    portfolio_id: P04
+    status: active_final_content_consolidation_then_4_to_5_day_hold
+    level_1_session: VS-P04-L1-BOSS mediaCell
+    level_1_agent_id: 2f09c361-4dd1-452d-9d66-b26508cecc5e
+    level_0_session: MEDIACELL-DELIVERABLE — CSV package for Vinay
+    live_agent_id: 7a17527a-f0dd-4d45-8a5c-40db4d77e18f
+    active_packet: MC-2026-12-14-007
+    workspace_id: wks_d90968e3bafc9f67
+    workspace_path: "/Users/srujansai/Desktop/mediaCell"
+    current_output: "SEND_TO_VINAY; REJECTED inventory-only candidate being rebuilt as self-contained CSV/XLSX output with evidence, lineage, conflicts, insights and QA"
+    scope:
+      - media/music/audio/video dataset commercial routes
+      - buyer and data-partnership contact research
+      - final content-level consolidation of A/B/C/D outputs and all 23 online variants
+    boundary: do_not_merge_with_P05
+    status_note: Historical accepted baseline 196 rows = 165 active + 31 HOLD; no external outreach; final consolidated package not yet verified
+  - id: p05_media_second_brain
+    name: ZEE
+    aliases: ["Media's Second Brain", "Second Brain"]
+    portfolio_id: P05
+    status: theme_b_completed_verified_demo_theme_a_active_second_brain_pending_integration
+    level_1_session: ZEE-L1-BOSS — Contract OCR + Video Finder
+    level_1_agent_id: b0eedd8d-c199-4880-b653-508e785852be   # closed; preserved history
+    theme_a_recovery_l1_agent_id: 9f1c5e8e-e63b-418b-8ad1-8c29823023ac
+    theme_l1_agent_ids:
+      contract_ocr: 2d6530a5-998c-4110-86ea-0398f0baa4cd
+      video_finder: 2a52f4a5-f72f-4bc5-a8ca-793975503834
+    previous_theme_b_l1_agent_id: c0456061-9e43-42bf-96c9-debef3380a02   # bounded-demo owner; archived after persistent replacement
+    theme_l0_agent_ids:
+      contract_ocr: af373e36-efe4-4082-97f9-012f828c4622
+      video_finder_next_stage: b877fd25-0622-4930-8389-fff64975eda6
+      video_finder_hosting: be3deaf9-3163-4038-a4a0-02de5aa00a60
+    accepted_demo_l0_agent_id: cdba2942-884f-41cc-ac95-1fc78601e73d   # archived after bounded-demo acceptance
+    prior_theme_a_l0_agent_id: a2e11020-6814-4e99-83a2-36b587917269   # provider 429; artifacts preserved
+    overnight_packets: [ZEE-A-2026-12-14-OVERNIGHT-001, ZEE-B-2026-12-14-HOSTING-001]
+    workspace_id: wks_b6bb33db51071719
+    workspace_path: "/Users/srujansai/Desktop/ZEE"
+    source_workspace_path: "/Users/srujansai/Desktop/Media Second Brain"
+    active_packet: ZEE_EXECUTION_BRIEF_2026-12-14
+    scope:
+      - "ON HOLD: Second Brain main-contract proposal and architecture"
+      - "ACTIVE Theme A: contract attribute/value extraction with exact PDF page and bounding-box provenance; UI later"
+      - "COMPLETED — VERIFIED bounded demo Theme B: 180-frame real index + 3 transcripts, timestamped retrieval, emotion filtering and measured accuracy/latency; caption/emotion/small-corpus limits preserved"
+    provenance: "Owner events 2026-12-14_owner_directive_zee_pivot_stop_four_001 and 2026-12-14_owner_final_output_consolidation_medical_zee_001; Vinay/Nilesh calls and source ZIP preserved"
+    next_gate: "Theme A full measured extraction/provenance on direct and scanned samples, then Theme A+B compatibility review before Second Brain integration. Theme B hosting L1-accepted on loopback 8101; literal timestamp Hit@5=0.7857/MRR@5=0.6667 correction issued; no production/emotion-accuracy overclaim"
+    boundaries: "Build separately first; Nilesh repo not a prerequisite; existing VaultStack GPU/Ollama authorized; do not kill Nilesh processes; no external send, production commitment, patient data or Second Brain runtime"

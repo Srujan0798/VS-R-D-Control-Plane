@@ -1,0 +1,85 @@
+{
+  "event": "l2_keepalive_v8_tick",
+  "date": "2026-12-25",
+  "tick_window_ist": "14:20-14:30",
+  "agent": "VS-L2-ORCHESTRATOR (2a3aa31c-bfa3-4bac-8c7e-f7277890d696)",
+  "fleet_truth": {
+    "method": "list_agents statuses [running,idle,initializing,error] limit 100",
+    "count": 7,
+    "running": [
+      "2a3aa31c VS-L2-ORCHESTRATOR (waitingOn 4)",
+      "0bb2c9ae L1-A Theme A (waitingOn 2)",
+      "bdf8fe12 L0-A Theme A",
+      "1e8cc17e L1-B Theme B",
+      "23cd346f L1-MED Medical",
+      "e0aedde9 L1-SB Media Second Brain"
+    ],
+    "error": [
+      "d2b0e11f stray L2 clone (grok/grok-4.7), title 'man u ar ejust l2 clon eu ar eisolated u dotn need to connet'"
+    ],
+    "not_woken": {
+      "agent": "1daba984 L1-MC MediaCell",
+      "reason": "closure return filed at 05_returns/mediacell/final_closure_return_2026-12-24.md, disposition STAND_DOWN OWNER_GATED, manifest 1244/1244 OK exit 0, 0 live workers. Stands down permanently per keep-alive rule."
+    }
+  },
+  "production_probes": {
+    "theme_b": {
+      "url": "https://ddf9-2401-4900-8ff9-3e83-91f7-a223-fe0f-6d7a.ngrok-free.app",
+      "at_ist": "14:20",
+      "root": 200,
+      "healthz": 200,
+      "uptime_sec_observed": [152613.0, 152613.6],
+      "uptime_sec_expected_from_2026-12-23T19:57:02": 152617,
+      "api_health": 401,
+      "server_header": "ZEEThemeBHosting/1.3 Python/3.12.3",
+      "verdict": "matches expectation; monotonic uptime, no restart"
+    },
+    "theme_a": {
+      "url": "https://afe7-2401-4900-8ff9-3e83-91f7-a223-fe0f-6d7a.ngrok-free.app",
+      "at_ist": "14:20",
+      "root": "no successful read this tick",
+      "api_health": "no successful read this tick",
+      "api_runs": "401 on 1 of 2 attempts",
+      "note": "Earlier in the same session both root and /api/health returned 200. No production change was made."
+    },
+    "tunnel_instability": {
+      "finding": "Both ngrok-free.app tunnels intermittently return 'Empty reply from server' / SSL_ERROR_SYSCALL / connection reset while general internet (example.com, google.com, ngrok.com) returns 200 and DNS resolves the ngrok edge.",
+      "classification": "ngrok free-tier edge flapping. NOT an application outage.",
+      "evidence": "Theme B /healthz returned 200 with correct uptime at 14:20, then failed at 14:27; Theme A returned 200 on one round then failed.",
+      "risk": "Owner demo with Vinay at 15:00 IST may fail on link delivery.",
+      "action_taken": "none. No restart, no cut-over, no rollback, no config change."
+    }
+  },
+  "material_changes_this_tick": {
+    "protocols_installed": "00_governance/OWNER_UPLOAD_2026-12-25/ — 23 files with MANIFEST.sha256, additive, nothing deleted or overwritten",
+    "l1_orders_dispatched": ["L1-A", "L1-B", "L1-MED", "L1-SB"],
+    "harness_ground_truth": {
+      "hack7": "exists at /Users/srujansai/Desktop/South/harness/hack7 VERSION 0.1.2, Python stdlib only, 20 modules, run_worker.sh -> opencode run; prior invocation evidence tasks/LEDGER.csv 63 rows and 207 logs",
+      "divergent_copies": "Med Dataset 0.1.0 and RAGRL 0.1.0",
+      "absent_from": ["VS R&D CP", "ZEE", "Media Second Brain", "mediaCell"],
+      "graphify": "installed and runnable at /Users/srujansai/.local/bin/graphify (uv tool graphifyy 0.9.65); graphify-out/ present in control plane covering 25 governance files",
+      "not_installed": ["GStack", "Gary Brain", "Headroom", "BMS", "AD", "GSP"],
+      "top30_installed_of_30": ["Graphify", "Superpowers", "ECC", "Taste"],
+      "note": "Inventory produced by read-only subagent. No binaries were executed, so runnability is not proven."
+    },
+    "rx_verification_baseline": {
+      "method": "local-only qwen2.5vl:7b on localhost:11434, boolean and count outputs only, no page content returned to any hosted model",
+      "handwritten_date_visible_after_redaction": "5 of 5",
+      "handwritten_name_visible_after_redaction": "1 of 5 (IMG-20261215-WA0004)",
+      "gender_age_address_phone_removed": "5 of 5",
+      "medication_line_counts_preserved": "5 of 5 (10,10,10,15,8)",
+      "mask_coverage": "2.1-2.5 percent of page, confined to top 20 and bottom 20 percent bands; middle three bands 0.00 percent",
+      "untested_fields": ["email", "doctor name"],
+      "canonical_release_status": "BLOCKED_PENDING_OWNER_VISUAL_AND_CLINICAL_REVIEW, approved_boxes=0"
+    },
+    "correction_applied": "AI_REVIEW_PACKAGE_MEDICAL_PRESCRIPTIONS.md given an additive correction banner; its 'Done' and 'G-PHI: CLOSED' lines are superseded. Original lines preserved."
+  },
+  "limits": {
+    "no_owner_contact": true,
+    "no_external_contact": true,
+    "no_git_push": true,
+    "no_production_mutation": true,
+    "no_medical_image_or_clinical_text_in_records": true,
+    "no_credentials_printed": true
+  }
+}

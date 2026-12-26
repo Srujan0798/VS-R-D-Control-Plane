@@ -1,0 +1,91 @@
+{
+  "info": {
+    "id": "ses_db5f4219effePVt3oCFAmAVwFP",
+    "projectID": "802d3c355ad3af433de72db980549e9f2afc72de",
+    "agent": "notools",
+    "model": {
+      "id": "minimaxai/minimax-m3.1-flash",
+      "providerID": "nvidia",
+      "variant": "default"
+    },
+    "cost": 0,
+    "tokens": {
+      "input": 5122,
+      "output": 16,
+      "reasoning": 73,
+      "cache": {
+        "read": 364,
+        "write": 0
+      }
+    },
+    "outcome": "succeeded",
+    "time": {
+      "created": 1796538621549,
+      "updated": 1796538623943,
+      "busy": 1796538621559,
+      "idle": 1796538622652
+    },
+    "title": "NVIDIA Minimax probe reply",
+    "location": {
+      "directory": "/Users/srujansai/Desktop/VS R&D CP"
+    }
+  },
+  "messages": [
+    {
+      "id": "msg_24a0bde730011WKj5WawX2G1o2",
+      "time": {
+        "created": 1796538621566
+      },
+      "text": "Reply with exactly: NVIDIA_MINIMAX_PROBE_OK",
+      "files": [],
+      "type": "user"
+    },
+    {
+      "id": "msg_24a0bde84001oqCbpIFaWZ9Bo6",
+      "time": {
+        "created": 1796538621575,
+        "firstToken": 1796538622588,
+        "streamed": 1796538622635,
+        "completed": 1796538622650
+      },
+      "type": "assistant",
+      "agent": "notools",
+      "model": {
+        "id": "minimaxai/minimax-m3.1-flash",
+        "providerID": "nvidia",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "NVIDIA_MINIMAX_PROBE_OK"
+        }
+      ],
+      "snapshot": {
+        "start": "c992f0b02165f8958ccc051ca88b47b15ac2eb7f",
+        "end": "c992f0b02165f8958ccc051ca88b47b15ac2eb7f",
+        "files": []
+      },
+      "finish": "stop",
+      "rawFinish": "stop",
+      "cost": 0,
+      "tokens": {
+        "input": 4511,
+        "output": 9,
+        "reasoning": 0,
+        "cache": {
+          "read": 364,
+          "write": 0
+        }
+      }
+    },
+    {
+      "id": "msg_24a0be2bc0018rv8At2X4Q6UKE",
+      "time": {
+        "created": 1796538622652
+      },
+      "type": "idle",
+      "outcome": "succeeded"
+    }
+  ]
+}

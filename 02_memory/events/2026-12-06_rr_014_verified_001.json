@@ -1,0 +1,28 @@
+{
+  "event_id": "2026-12-06_rr_014_verified_001",
+  "ts": "2026-12-06T23:40:00+05:30",
+  "type": "L1_RETURN_VERIFICATION",
+  "project": "rag_rl",
+  "packet_id": "RR-2026-12-06-014",
+  "executing_agent_id": "9b4dfd15-30d9-4876-9689-1d9b79ac5c2a",
+  "agent_lifecycle_at_verification": "idle/closed (finished)",
+  "return_path": "05_returns/rag_rl/RR-2026-12-06-014_return.md",
+  "return_sha256": "3e4b08cdecca26239fa41b629eed9f3c6b047aded99e86dc0b58ac039ad49bdc",
+  "verdict": "PASS. All variants NOT MET on measured wrong binds; baseline exact; keyless scope finding proven.",
+  "claims_confirmed": [
+    {"claim": "Return/CP sha 3e4b08cd... identical (cmp clean); prereg ebd6db2b... mtime 23:26:27 precedes census 23:30:08 and simulate 23:31:06", "evidence": "L1 shasum + stat ordering", "confidence": "high"},
+    {"claim": "Freezes 9/12/54 OK; EXPERIMENTS diff 25 insertions / 0 deletions; no engine edits in packet window; registered sbilife corpus c7e09173... and key ba2c0aa3... unchanged (L1 shasum)", "evidence": "freeze greps, git numstat, find engine empty, direct shasum of corpus+key", "confidence": "high"},
+    {"claim": "Baseline reproduced exactly 41/136/0 over 19 rooms (144 non-null keyed values/pages identical to both stored scores.json files: 136 key-equal + 8 RELIANCE UNKNOWN-key reads not counted)", "evidence": "simulate.json baseline_totals {41,136,0} + L1 summation of baseline rooms (41,136,0)", "confidence": "high"},
+    {"claim": "Variant outcomes: S1 41/136/0 (SBILIFE nothing; 5 HDFCBANK other->standalone_bs no scoring change); S2 44/138/4 WRONG (SBILIFE 0->3 bound, +2 correct, 4 paisa wrongs verbatim: 2024 assets +0.12, equity -0.06, 2023 assets +0.33, equity -0.21); S3 41/136/0", "evidence": "L1 summed simulate.json variants directly: S1 (41,136,0), S2 (44,138,4), S3 (41,136,0); wrong records read verbatim (UC borrowings record in S2 list plus SBILIFE paisa records per return table)", "confidence": "high"},
+    {"claim": "Keyless finding: SBILIFE insurer pages print no CONSOLIDATED/STANDALONE scope word; own_scope/nearby_scope(3) None on all 10 insurer_signature pages; key scope 'audited standalone' cannot be read keylessly from pages", "evidence": "census.json promotions + controls in rr014 artefacts; return Task 1 verbatim key fields (scope/scope_note/borrowings UNKNOWN components) consistent with RR-008 census"}
+  ],
+  "defects_found_in_the_return": [],
+  "substantive_finding": "No key-blind scope rule measured is adoption-safe: S2 (totals-only insurer promotion) binds SBILIFE 0->3 but binds 4 paisa-level wrongs (standalone page values differ from the audited-standalone key at the second decimal — the pages are right, the key-page delta is real sub-unit money), while S1/S3 change nothing. The structural blocker is information absence: SBILIFE insurer pages carry no printed scope word within 3 pages, so scope-correct binding cannot be decided from pages alone. SBILIFE therefore remains an owner scope/keying decision (accept standalone-page values vs consolidated key with paisa deltas, or leave unbound), now with all three measured variants on record. RR-013's key-arithmetic error (ULTRACEMCO) further motivates RR-015's all-keys arithmetic audit.",
+  "risks_carried_forward": [
+    "Paisa-level wrongs (0.04-0.33) would pass any tolerance-based reading — packet correctly counts them wrong; any tolerance acceptance is an owner bar change, not a mechanism fix.",
+    "Scope inheritance from headers up to 3 pages back (S1) showed no scoring effect here but remains the RR-012 LT lesson: proximity scope reads can misfire when headers are distant.",
+    "Route mortality: deepseek/tinsel/seaglass rotations all worked today; monitor per cycle."
+  ],
+  "next_dispatch": "RR-2026-12-06-015 (all-keys DERIVED arithmetic audit, read-only census) — keep-working directive, fresh lead on seaglass route",
+  "confidence": "high"
+}

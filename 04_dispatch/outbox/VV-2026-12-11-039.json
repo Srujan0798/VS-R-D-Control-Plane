@@ -1,0 +1,37 @@
+{
+  "always_on_skills": ["graphify", "catchup", "readchk", "nba", "factchk", "mandela", "ssotize", "laya-gate", "ecc:deep-research", "ecc:research-ops", "ecc:ecc-guide", "ecc:ecc-recipes", "ecc:market-research", "ecc:scientific-thinking-literature-review", "ecc:eval-harness", "ecc:benchmark-methodology", "ecc:pytorch-patterns", "ecc:mle-workflow", "ecc:verification-loop", "ecc:unified-memory", "ecc:terminal-ops", "ecc:council-multi-model", "ecc:living-docs-governance", "ecc:santa-method", "ecc:loop-design-check", "ecc:security-review", "ecc:product-lens", "ecc:operator-approval-loop", "ecc:cost-tracking", "superpowers:systematic-debugging", "superpowers:verification-before-completion", "superpowers:dispatching-parallel-agents", "workflow-authoring", "anthropic-skills:docs"],
+  "packet_id": "VV-2026-12-11-039",
+  "source_event_id": "2026-12-11_owner_p05_live_raw_restart_directive_001",
+  "created_at": "2026-12-11T01:14:00+05:30",
+  "target_project": "vault_vision",
+  "target_agent_id": "08362b8d-6be3-4d4c-addd-a65d22e6d703",
+  "classification": "PROJECT_SESSION_RAW_REFINED_RECONSTRUCTION_AND_READ_ONLY_PILOT_INCIDENT_CLOSEOUT",
+  "priority": "HIGH",
+  "summary": "Create South's raw.md/raw_refined.md from all project-relevant Claude, Grok, OpenCode and Paseo sessions and install the idle-restart procedure. Also reconcile the VV-029/031 pilot using fresh read-only evidence: Paddle returned SSH rc 255 with zero training records; Qwen started only at 00:11 on 11 Dec, beyond the authorized six-hour total window. No process may be signalled and no new GPU run may be launched.",
+  "source_evidence": {
+    "owner_event": "02_memory/events/2026-12-11_owner_p05_live_raw_restart_directive_001",
+    "reference_builder": "_inbox_from_L1/reference_raw_reconstruction/build_raw_owner_inputs_v2_2026-12-10.py",
+    "reference_verifier": "_inbox_from_L1/reference_raw_reconstruction/verify_raw_owner_inputs_2026-12-10.py",
+    "pilot_packet": "VV-2026-12-07-029 authorized paddle+qwen3vl, 360 minutes total, sequential, no downloads and no process killing",
+    "l1_fresh_evidence": "Local pilot_paddle.txt ends pilot_train return code 255; remote paddle_train.jsonl has zero records and no paddle.json. Qwen qwen3vl_run.json started 2026-12-11 00:11:19 with status running and no final qwen3vl.json at last check."
+  },
+  "instructions": [
+    "Inventory and reconstruct all South/Vault Vision-relevant Claude, Grok, OpenCode and Paseo sessions into project-root raw.md/raw_refined.md plus evidence JSON. Use the CP scripts only as reference; preserve originals and existing raw files/backups. Owner text stays verbatim and separate from agent/harness input, with source/text hashes, chronological order, duplicate links, review queue and gaps.",
+    "Provide deterministic incremental builder and independent verifier; verify counts, IDs, hashes, provenance, owner/agent separation, refined coverage and source recounts. Record the process in AGENTS.md/STATUS.log and use raw/refined reload before continuing unblocked work after idle.",
+    "Read-only pilot reconciliation: capture current local/remote process, timestamps, run metadata, record counts and final-result existence. Do not signal/kill/restart any process, alter files remotely, launch GPU/training, download or install anything. Distinguish before-evaluation from training and a running metadata file from a finished result.",
+    "Write a concise incident section explaining that the launcher divided 360 minutes into 180 per base but did not enforce a six-hour total wall-clock deadline; Paddle's SSH transport failed before training, while Qwen began after the total window. Any cleanup requires explicit owner authorization; do not request it through Vinay.",
+    "Return counts/hashes/gaps, verifier output and the current pilot incident snapshot to CP `05_returns/vault_vision/VV-2026-12-11-039_return.md`. Preserve VV-038 and all prior sealed evidence; no model/base adoption or legal-clearance claim."
+  ],
+  "acceptance_criteria": [
+    "raw.md/raw_refined.md, evidence manifest and incremental verifier exist with complete declared source coverage.",
+    "Independent verification passes or every failure is explicit.",
+    "Pilot incident is supported by fresh read-only commands and distinguishes rc 255/zero training/running/final states accurately.",
+    "No process is signalled, no GPU/model run is started and no protected file is changed.",
+    "Idle-restart procedure is executable without inventing work or bypassing owner/admin gates."
+  ],
+  "excluded_scope": ["No process killing/signalling/restart", "No GPU/training/model download/install/remote write", "No external contact, git push or rm"],
+  "delivery_status": "ready_for_dispatch",
+  "acknowledged": false,
+  "confidence": "high for existing evidence; live pilot state must be refreshed",
+  "return_path": "05_returns/vault_vision/VV-2026-12-11-039_return.md"
+}

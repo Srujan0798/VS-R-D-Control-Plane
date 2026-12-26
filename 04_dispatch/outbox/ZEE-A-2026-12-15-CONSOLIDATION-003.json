@@ -1,0 +1,29 @@
+{
+  "packet_id": "ZEE-A-2026-12-15-CONSOLIDATION-003",
+  "created_at": "2026-12-15T12:15:00+05:30",
+  "target": "ZEE_L1_BOSS_ONLY",
+  "target_l1": "b0eedd8d-c199-4880-b653-508e785852be",
+  "hierarchy": "L1 reads the complete evidence, creates/directs L0; L0 directs workers; only whole verified outcome returns to L2",
+  "prior_l0_return": "d8d05a92-3b05-4c90-ac2c-073d414057ac completed RECOVERY-002 without starting any new GPU job",
+  "direct_v3_candidate_evidence": {
+    "reported_current_canonical_and_reproduce_sha256": "3fdf63ef5fb89a7e3070ce6e502de930f4d73f46d6f9351017dc2c32e4a36f5d",
+    "reported_counts": "126 slots / 101 FOUND / 0 status changes / 21 colon leaks corrected to 0 / 28 rules / 0 unresolved",
+    "reported_negative_control": "Removing the Siddharth p1 anchor makes find_anchor return None and builder reports UNRESOLVED",
+    "note": "Earlier a2f983a… was the first malformed-bbox build and is not canonical. L1 must verify current hash and acceptance itself."
+  },
+  "blocking_scanned_defect": {
+    "summary": "The consolidated attributes layer resolves multiple attributes to junk tokens despite sound per-page evidence. Original and recovered full outputs are byte-identical at the consolidated layer, so this is a pre-existing frozen-runner consolidation defect, not a recovery regression.",
+    "examples": ["Adwise Immediate/Dub/2024", "Etisalat YES", "Dubuzz 10/11/20"],
+    "recovered_page_evidence": "31/31 recovered FOUND records land evidence in cited OCR lines with 0 malformed bboxes",
+    "watch_items": "Wrong-row permitted_languages on Adwise p1 confirmed (Subtitling Rights / English subject to availability); real Authorized Language/Hindi Language is p2. Other WATCH-A/B items require adjudication.",
+    "consequence": "The current consolidated 14/14 counts must NOT be presented as accurate attribute-value extraction or accepted."
+  },
+  "required_l1_owned_execution": [
+    "Verify the direct-v3 current canonical/reproduce hash, counts, negative control and independent acceptance. Preserve first-build and prior-v2 history.",
+    "Create/direct an L0 for a NO-GPU deterministic consolidation and wrong-row repair. Use valid per-page evidence to select complete, attribute-appropriate values; never promote signature/checkbox/ordinal/label fragments to FOUND.",
+    "Adjudicate WATCH-A/WATCH-B against actual PDF/OCR rows. Preserve the original full runs and recovered-page artifacts; create attempt-unique consolidated candidates with lineage/hashes.",
+    "Require literal verifier and semantic review on the final consolidated candidates, including negative controls for junk tokens and wrong-row mappings. Stop writers before independent review.",
+    "Report to L2 only when direct+scanned are both independently accepted, or if a genuine owner-level blocker remains. Routine partial results stay inside the ZEE hierarchy."
+  ],
+  "excluded_scope": "No new GPU scan, no forced 14/14, no UI, no external send, no Nilesh process changes, no deleting prior evidence, no acceptance from consolidated counts alone."
+}

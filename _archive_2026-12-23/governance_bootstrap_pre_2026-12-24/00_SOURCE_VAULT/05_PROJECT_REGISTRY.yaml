@@ -1,0 +1,201 @@
+# Project registry — Vault Stack portfolio
+# Current-state projection. Updated 2026-12-23 20:45 IST by L2 (VS-L2-ORCHESTRATOR).
+# Authority: 00_governance/CURRENT_PROTOCOLS_2026-12-23/00A_OWNER_DIRECTIVE_AND_RESTART_DELTA_2026-12-23.md,
+# 01_portfolio/L2_ACTIVE_ORDER.md §0 (owner full-portfolio restart order ~20:35 IST), and
+# 04_dispatch/outbox/L2-OWNER-RESTART-ORDER-2026-12-23.md.
+# Provenance: previous registry (SHA-256 9ca69aed4b6cd31584ef7f7bebead481dfc81bfd52dc5101e6b188ecaafa489d) archived at
+# _archive_2026-12-23/project_registry_pre_2045_2026-12-23.yaml. Live agent ids verified with `paseo agent ls` 2026-12-23 20:44 IST.
+# Rule: if a fact is not in 00_SOURCE_VAULT/00_INDEX.md with a source link, it is not canon.
+
+portfolio_name: Vault Stack
+control_plane: /Users/srujansai/Desktop/VS R&D CP
+updated_at: "2026-12-23T20:45:20+05:30"
+updated_by: VS-L2-ORCHESTRATOR (2a3aa31c-bfa3-4bac-8c7e-f7277890d696)
+authority:
+  protocol_pack: 00_governance/CURRENT_PROTOCOLS_2026-12-23/
+  active_order: 01_portfolio/L2_ACTIVE_ORDER.md
+  source_vault: 00_SOURCE_VAULT/00_INDEX.md
+
+roles:
+  L2:
+    session: VS-L2-ORCHESTRATOR
+    agent_id: 2a3aa31c-bfa3-4bac-8c7e-f7277890d696
+    duty: "owner mentor + ecosystem monitor; governance, vault/memory, cross-project risk; does not dispatch project workers or write project code"
+  L1: "one per active project, lives in control plane; owns product outcome, architecture, commercialization, contracts, evaluation; one complete version contract to its L0"
+  L0: "one per active project in its project workspace; owns execution, worker swarm, worker routing, token/model allocation, integration, tests, deployment, packaging, project-folder cleanup"
+  workers: "report to their L0 only; target ≥5 genuinely useful worker agents per active project, real sessions/tasks/outputs/evidence — never fabricated counts or empty windows"
+
+fleet_verified_2026_12_23_2044_ist:
+  total_live_agents: 16
+  wanted: 12   # L2 + 5 L1 + 5 L0 + 1 newly created L0-B (counted in 5 L0s)
+  exceptions_preserved: 2
+  note: "L2, L1-A/B/MC/MED/SB in control plane; L0-A/B/MC/MED/SB in project workspaces; exceptions Grok d2b0e11f and old Med L0 43329fe5."
+  archived_2026_12_23: ["L0-MED duplicate 321890ce-e075-4816-9bf1-b21afa70087a (archived 20:42 IST)"]
+
+portfolio_state:
+  active_projects: [zee_theme_a, zee_theme_b, medical_dataset, mediacell, p05_media_second_brain]
+  held_projects: [vault_vision, rag_rl]
+  priority_order:
+    - "close Medical Dataset + MediaCell first (closure NOT accepted yet)"
+    - "evolve Theme A, Theme B, Media Second Brain toward executable, commercial, stakeholder-ready products"
+    - "preserve held South/Vault Vision and RAG-RL (no swarm, no edits)"
+  worker_swarm_target: "≥5 genuinely useful real worker agents per active project (25+ total); L0s create/route/verify; count starts at 0 verified workers at 20:45 IST"
+
+projects:
+  - id: zee_theme_a
+    name: ZEE Theme A — Contract OCR
+    portfolio_parent: ZEE
+    status: active_evolve
+    level_1_session: L1-A — Theme A Contract OCR
+    level_1_agent_id: 5a63a4ab-fc1d-41cc-91ae-963cd9aea4e3
+    level_0_session: L0-A — Theme A TA-V1.3 Completion
+    level_0_agent_id: bdf8fe12-4701-40c7-81c0-895361fe3acf
+    workspace_id: wks_b6bb33db51071719
+    workspace_path: /Users/srujansai/Desktop/ZEE
+    current_state: "TA-V1.3 CLOSED (21/21 gates PASS, tag ta-v1.3 @ 4f023be). Next evolution: TA-V1.4 human gold set / correctness gap. Restart steer sent 20:44 IST; L0-A woken to resume execution under L1-A contract."
+    verified_issues:
+      - "ZEE/PROJECT_FILE_STRUCTURE_MANIFEST.md written 20:35:29 IST by L1-A (16,237 B, SHA-256 6692979fa63fba80d3e0edadf96db059532c3a410fd08427e3216f145243365b) but header claims 'Generated 2026-12-23 20:45 IST' — future-dated; correction requested."
+      - "Canonical URL pointer = https://8f0c-2401-4900-88e1-80b7-9ca9-34ba-36a3-5e31.ngrok-free.app; earlier sent link was afe7-… — verify live status/history, owner sends externally."
+      - "ZEE root-manifest ownership disputed with L1-B (L1-B report claimed it created it) — coordinate single canonical shared-root manifest."
+    honest_gap: "correctness vs human gold NOT MEASURED — no human gold set exists. V1.4 work targets this."
+    live_url_files:
+      - ZEE/outputs/l2_1423/theme_a_product/hosted/CURRENT_URL.txt
+    boundary: "no agent contacts Vinay/Nilesh/Harshil; owner sends. No git push. Never claim accuracy without gold."
+    scope:
+      - 14-attribute contract extraction with exact page + bounding-box provenance
+      - contract review workflow (owner-facing)
+    history:
+      - "L1-A earlier agent bd8ab14b-97e1-4e9b-a504-dd1f78297759 archived 2026-12-23 (quota-limited duplicate)."
+
+  - id: zee_theme_b
+    name: ZEE Theme B — Video RAG / Video Finder
+    portfolio_parent: ZEE
+    status: active_evolve_maintenance
+    level_1_session: L1-B — Theme B Video RAG
+    level_1_agent_id: 1e8cc17e-fe80-4391-850d-0336dc4969ae
+    level_0_session: L0-B — Theme B TB-V1.3 Execution
+    level_0_agent_id: 9e872623-1065-482e-b560-a9428d036dbe
+    workspace_id: wks_b6bb33db51071719
+    workspace_path: /Users/srujansai/Desktop/ZEE
+    current_state: "Production TB-V1.2 live (verified 200 on /health and / at 20:40 IST); canonical URL = https://ddf9-2401-4900-8ff9-3e83-91f7-a223-fe0f-6d7a.ngrok-free.app (outputs/l1b/tb_v1.2/CURRENT_URL.txt). TB-V1.3 staged on branch tb-v1.3, HEAD 629809c; B01_B16 code audit exists (17,300 B). Cut-over paused per S12/R-B25/D7 + owner-relayed Nilesh feedback 'don't focus on video rag much for now'. L0-B created 20:43 IST; contract L1B-L0B-TB-V1.3-FINAL-2026-12-23 dispatched pending L1-B reconciliation with owner restart order."
+    verified_issues:
+      - "L1-B latest report cited wrong URL 8f0c-2401-… (that is Theme A); correction requested — source of truth is CURRENT_URL.txt ddf9-…."
+      - "L1-B report claimed creating ZEE root manifest; actual file written by L1-A 20:35:29 IST."
+      - "No L0-B existed before 20:43 IST; now 9e872623-1065-482e-b560-a9428d036dbe."
+    live_url_files:
+      - ZEE/outputs/l1b/tb_v1.2/CURRENT_URL.txt
+    boundary: "no agent contacts Vinay/Nilesh/Harshil; no git push; no paid-API/network violations; free ngrok URL rotates on restart — CURRENT_URL.txt is source of truth."
+    scope:
+      - video/audio retrieval with timestamped provenance
+      - visual + transcript hybrid indexing and evaluation
+    history:
+      - "Archived duplicate L0-B agents 0db47920 / 03484078 on 2026-12-23; archived earlier L1-B agent bde94b22-b2f5-435d-833c-d3e803c548f8."
+
+  - id: medical_dataset
+    name: Medical Dataset Intelligence (MED-RX-05)
+    status: active_closing
+    level_1_session: L1-MED — Medical Dataset (close)
+    level_1_agent_id: 23cd346f-2ca0-4a04-8c2c-93c911a4920b
+    level_0_session: L0-MED
+    level_0_agent_id: 437ba90f-d8f1-4784-b3b7-e95522175dc5
+    workspace_id: wks_72b93b7cd9670028
+    workspace_path: /Users/srujansai/Desktop/Med Dataset
+    duplicate_l0_archived: 321890ce-e075-4816-9bf1-b21afa70087a
+    current_state: "Closure NOT accepted (L2 verified 20:43–20:45 IST). Writes landed 20:40–20:43 in work/rx_real_from_reviews_2026-12-17 and work/rx_closure_2026-12-23. Inventory (19:59:47, 1,995,805 B, dc855fcc…) and manifest (20:27:59, 15,674 B, cd3e5092…) predate writes. CLOSURE_CONTRACT.md (3,176 B, c6139485…) lines 21–24 still hold 4 wrong WAV hashes. Archive state inconsistent (copies in _archive_2026-12-23 while originals remain). Steer sent 20:44 IST; L1-MED/L0-MED instructed to stop writes, regenerate, correct."
+    verified_wav_hashes_live:
+      SEND_TO_VINAY_VARIANT2/dp_S1.blank.wav: "3,943,908 B — 45e0f05a0334697a21a586360072ee529ed185118dfb4dbe83323d4a05306fde"
+      SEND_TO_VINAY_VARIANT2/dp_S2.blank.wav: "7,799,998 B — 2e6994b921ce950b1bac0ca20f5cdc16273029983073b2d84f8049bb7b872f1f"
+      SEND_TO_VINAY_VARIANT2/tc_S1.blank.wav: "13,077,548 B — 4b028fa1ebf719bf3d04c81402855788762afb590a6e3b53fa684b321d0dad14"
+      SEND_TO_VINAY_VARIANT2/tc_S2.blank.wav: "5,660,972 B — f7f6c74d045d527b748d870ad9c8e1d8800d71836eb0da2849fc0d6e9d133e92"
+    closure_files:
+      contract: "_closure_2026-12-23/CLOSURE_CONTRACT.md (3,176 B, c6139485… — stale, wrong WAV hashes)"
+      manifest: "_closure_2026-12-23/PROJECT_FILE_STRUCTURE_MANIFEST.md (15,674 B, cd3e5092… — predates writes)"
+      inventory: "_closure_2026-12-23/PROJECT_FILE_STRUCTURE_INVENTORY.json (1,995,805 B, dc855fcc… — predates writes)"
+    data_classification: sensitive-health-data
+    boundary: "G-PHI closed: no patient data leaves this Mac, none enters control plane. No hosted-agent PHI. Owner visual/clinical/human-gold review stays OPEN. Never claim release or privacy sufficiency. No rm — move aside only; never touch the 5 raw originals or _autonomy/incident_evidence_* snapshot."
+    known_open:
+      - "competing canonical designations rx_fullpage_masked_2026-12-16 vs rx_clean_redaction_2026-12-16 — OPEN"
+      - "OI-4: confirm scope/status of the five MED-RX-05 source images IMG-20261215-WA0002..WA0006 — OPEN"
+    scope:
+      - medical data preparation and de-identification
+      - data quality, validation, provenance
+    history:
+      - "Long-chat exception preserved untouched: 43329fe5-ff6a-4c02-8597-19dbf9a24935 (VS-MEDICAL-DATA-LEAD, idle since 2026-12-16)."
+      - "Archived duplicate L1-MED agents on 2026-12-23 (90f8a1d0, 9a67c333, etc.)."
+      - "Duplicate L0-MED 321890ce (idle, in control-plane workspace) archived 2026-12-23 20:42 IST."
+
+  - id: mediacell
+    name: MediaCell
+    portfolio_id: P04
+    status: active_closing
+    level_1_session: L1-MC — MediaCell (close)
+    level_1_agent_id: 1daba984-44dd-4cbe-b89b-6f67b44ecf0e
+    level_0_session: MediaCell L0-MC
+    level_0_agent_id: c1587e1c-343d-4f99-9a08-fce930838559
+    workspace_id: wks_d90968e3bafc9f67
+    workspace_path: /Users/srujansai/Desktop/mediaCell
+    current_state: "Closure NOT accepted (L2 verified 20:39–20:41 IST). Live MANIFEST.sha256 = 247,016 B, 1,484 lines, c17b6add1d4c8829a5697c51c63d24e83c45faf7f4b494b0b5d8fd86283286d6, 1484/1484 OK. Docs stale: PROJECT_FILE_STRUCTURE_MANIFEST.md 3,263 B 8b813e70… (old manifest hash 6bb055d2…, stale 'Next step' text); CLOSURE_CONTRACT.md 1,924 B 94c83e70… (obsolete .bak rollback wording). MANIFEST.sha256.bak 247,137 B a7ea87c0… is pre-clean snapshot, NOT byte-identical. Stray CP-root MANIFEST.sha256 archived 20:45 IST. Steer sent 20:44 IST to rewrite docs to live facts."
+    accepted_baseline: "MEDIACELL_CONTACTS_CANONICAL_196.csv — 196 rows = 165 active + 31 HOLD"
+    deliverable_hashes_earlier_verified:
+      XLSX: "9f94b909…"
+      ZIP: "845b2ad9…"
+      CSV: "7a32fbd3…"
+      QA: "070caaba…"
+    owner_pending:
+      - "send market research V1.1 to Vinay (owner only)"
+      - "review and answer S7 gaps V1–V8 (owner only)"
+    boundary: "do not merge with P05. No external outreach/send by agents. No rm — move aside only."
+    scope:
+      - media/music/audio dataset commercial routes
+      - buyer/data-partnership contact research
+      - final content consolidation and verification
+
+  - id: p05_media_second_brain
+    name: Media Second Brain (P05)
+    portfolio_id: P05
+    status: active_evolve
+    level_1_session: L1-SB — Media Second Brain (P05)
+    level_1_agent_id: e0aedde9-2195-485d-b43a-b8d10bd936c3
+    level_0_session: L0-SB (Media Second Brain Execution Lead)
+    level_0_agent_id: 937cd0ea-bcd2-4b03-aa99-ba8e843cbb71
+    workspace_id: wks_5409725ac8987ef6
+    workspace_path: /Users/srujansai/Desktop/Media Second Brain
+    current_state: "Active. L2 has NOT accepted P05 closure as final: REORGANIZATION_COMPLETE.md/REORGANIZATION_SUMMARY.md claim 'ready for independent verification' but VERIFIER_V2 emits multiple warnings (proposal/architecture/blueprint docs not directly verified against sources; Vinay source may lack outcome+emotion/geography concepts). Live files 20:40 IST: manifest 4,930 B cccce5f0… (20:17), REORGANIZATION_COMPLETE.md 8,902 B d1bffa21… (20:30), summary 6,487 B 354822d6… (20:30), VERIFIER_V2 5,141 B 956bb135… (20:29). Steer sent 20:44 IST; L0-SB woken."
+    boundary: "Different project from MediaCell (P04). Do not merge. Deliverable is proposal/framework + samples/PoC per client ask; not a client-facing live product without owner decision. No git push/external send."
+    scope:
+      - second-brain proposal and framework for a confidential media client's creative process
+      - plot/character/set/production retrieval with sources, multi-agent, emotion tags, institutional memory
+    note: "The pre-2026-12-23 registry conflated P05 with ZEE; they are separate roots and separate L1s. Corrected here."
+
+  - id: vault_vision
+    name: Vault Vision (South / Vajrastra)
+    aliases: [South, Vajrastra]
+    status: hold
+    level_1_session: null
+    level_1_agent_id: null
+    live_agent_id: null
+    workspace_path: /Users/srujansai/Desktop/South
+    boundary: "HOLD — preserve, no swarm. Canonical Hack7 source workspace; do not modify or lose original harness."
+    history:
+      - "Pre-2026-12-23 agents: L1 a484e6e9-e002-4a53-a65c-794619b0e6fc; L0 08362b8d-6be3-4d4c-addd-a65d22e6d703. Not live."
+
+  - id: rag_rl
+    name: RAG-RL
+    status: hold
+    level_1_session: null
+    level_1_agent_id: null
+    live_agent_id: null
+    workspace_path: /Users/srujansai/Desktop/RAGRL
+    boundary: "HOLD — preserve, no swarm."
+    history:
+      - "Pre-2026-12-23 agents: L1 75cc60f5-fe94-4c5d-95a2-a56bcba7066c; L0 5951029d-ee05-4bf2-ae8d-ee30ca367673. Not live."
+
+change_log:
+  - at: "2026-12-23T20:45:20+05:30"
+    by: VS-L2-ORCHESTRATOR
+    what: "Owner restart order applied: L0-B created (9e872623…); L0-MED recorded (437ba90f…); duplicate L0-MED 321890ce archived; 5 L1 in control plane, 5 L0 in project workspaces verified via paseo agent ls 20:44 IST; closure status MediaCell/Medical = NOT accepted with live hashes; Theme A manifest timestamp + Theme B URL/authorship corrections recorded; worker swarm target ≥5 real workers per project."
+    previous_sha256: 9ca69aed4b6cd31584ef7f7bebead481dfc81bfd52dc5101e6b188ecaafa489d
+  - at: "2026-12-23T20:20:00+05:30"
+    by: VS-L2-ORCHESTRATOR
+    what: "Rebuilt registry from verified live state: 5 active projects each with own L1 (and L0 where created); 2 held; P05 split out from ZEE; live agent ids from list_agents 20:18 IST; archived previous bytes."
+    previous_sha256: ac6ee21d2b9ba6478341a6ddac3a0a57f9bfe6d108f2dbbe3f1e537b917a54ba

@@ -1,0 +1,46 @@
+{
+  "packet_id": "VV-2026-12-08-033",
+  "created_at": "2026-12-08T19:00:00+05:30",
+  "target_project": "vault_vision",
+  "target_agent_id": "4ec5e4bf-bf42-49df-80a6-daa05fbf8200",
+  "target_workspace_id": "wks_180bacfc49ead9a3",
+  "classification": "LOCAL_METHOD_EVOLUTION_AND_COMMERCIAL_PILOT",
+  "priority": "HIGH",
+  "summary": "Owner directive: go beyond replaying the same models. Read recent call/project intent, preregister and test justified new OCR method variants on local CPU using existing inputs, independently evaluate them, and convert only validated learning into a client-discovery demo and bounded pilot. GPU training is held; no GPU/MPS/training/downloads or unsupported accuracy/checkpoint claim.",
+  "source_evidence": {
+    "current_return": "05_returns/vault_vision/VV-2026-12-08-032_return.md",
+    "canonical_set": "300/300/21 SOP, worked examples, 96-second process video, 10-page replay and 44/44 self-test",
+    "limitations": "85.4% is non-independent at a 100% re-read budget and overlaps training labels; no human 300-page transcription yet; no real trained/evaluated checkpoint; Qwen3-VL-4B smoke versus 2B pilot base unresolved",
+    "fresh_gpu_check": "2026-12-08T18:46:46+05:30 NVML driver/library mismatch persists; root disk 98% full/about 23GB free; GPU training held"
+  },
+  "fanout_required": {
+    "lead": "Existing VS-VAULT-VISION-LEAD coordinates exactly four bounded local-only workers and integrates one return. No GPU/training.",
+    "workers": [
+      {"id": "VV-A", "scope": "History and method intent: read the last 3-4 relevant calls and existing method/research records. Identify what was already tried, what counts as genuinely new, and preregister 2-3 bounded CPU-safe variants with baseline and held-out design before outputs."},
+      {"id": "VV-B", "scope": "Method implementation: execute the preregistered variants using existing local inputs/weights only. Candidate mechanisms may include preprocessing/tiling/crops, confidence selective-read routing/ensemble, prompt/schema variation or post-correction, but only where evidence supports them. No weight edits or downloads."},
+      {"id": "VV-C", "scope": "Independent evaluation: rerun baseline and candidate on disjoint untouched examples; compare CER/WER/latency/failure classes and controls; reject leakage, overfit and unsupported accuracy/generalization claims."},
+      {"id": "VV-D", "scope": "Product/commercial review: turn only validated evidence into a 10-minute client-discovery runbook and bounded pilot requiring independent human gold, held-out evaluation and reviewer. Check owner voice and no invented client/pricing/readiness."}
+    ]
+  },
+  "instructions": [
+    "Read recent call/project intent before choosing variants. Preserve current canonical demo and protected harness; do not create another delivery folder, ZIP or competing presentation variant.",
+    "Preregister baseline, variants, exact learning/mechanism difference, development and untouched-test split, metrics and stop conditions before viewing candidate outputs. A new prompt alone is not evidence of improvement; a new base-model name alone is not a method contribution.",
+    "Use local CPU and existing inputs only. No GPU/MPS/training/weight edits/model downloads. Respect the heavy lock and memory gate for any local model load; use tiny fixtures first and stop if resources are insufficient.",
+    "Independent evaluation must compare baseline and candidate on disjoint untouched examples and report every regression. Smoke results remain smoke evidence, not independent accuracy/product readiness. Preserve 85.4%/100% re-read/non-independence and Qwen-base limitations.",
+    "Commercial output must distinguish verified demo evidence from unvalidated product claims. Vinay chooses target user/use case; any real pilot requires independent human gold, held-out baseline/evaluation, CER/WER/latency/failure metrics and reviewer. No client/pricing/revenue/deadline invention.",
+    "Inventory generated junk only if it obstructs the current method/delivery path; do not move or delete it in this packet. Report any proposed quarantine separately with hashes.",
+    "Write method/evidence return and byte-identical CP copy `/Users/srujansai/Desktop/VS R&D CP/05_returns/vault_vision/VV-2026-12-08-033_return.md`. No agent external message, git push or rm."
+  ],
+  "acceptance_criteria": [
+    "At least one genuinely different method mechanism is preregistered and tested on CPU, or the exact technical blocker is evidenced",
+    "Baseline and candidate are independently evaluated on disjoint untouched examples with all regressions disclosed",
+    "No GPU/training/downloads/source mutation/new delivery variants and no independent-accuracy/checkpoint/readiness claim",
+    "Client-discovery runbook and bounded pilot accurately reflect only the validated evidence and required independent human-gold evaluation",
+    "Independent review and return copies cmp-clean; next method and commercial steps are explicit"
+  ],
+  "excluded_scope": ["No GPU/MPS/training/inference at scale/model downloads/weight edits", "No independent-accuracy/checkpoint/production-readiness claim", "No new delivery variants or junk moves/deletes", "No pricing/client/revenue/deadline invention", "No external messages/git push/rm"],
+  "external_release_requires_owner": true,
+  "delivery_status": "verified_with_open_findings",
+  "acknowledged": true,
+  "confidence": "high"
+}

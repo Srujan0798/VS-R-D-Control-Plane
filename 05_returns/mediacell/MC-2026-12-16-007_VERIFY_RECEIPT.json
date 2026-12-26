@@ -1,0 +1,23 @@
+{
+  "schema": "vs.l2.mc007.verify_receipt.v1",
+  "generated_ist": "2026-12-16 12:37:04",
+  "generated_by": "VS-L2-ORCHESTRATOR scheduled run d14b9e90-f5f2-4371-b809-b2fbce72d5f4 (nvidia-nim)",
+  "command": "python3 work/mc007/verify_final_package.py --skip-emit",
+  "cwd": "/Users/srujansai/Desktop/mediaCell",
+  "script": "/Users/srujansai/Desktop/mediaCell/work/mc007/verify_final_package.py",
+  "script_sha256": "b0bccb66d4ddd1f6051e308b7774e3c67084c04168e597a609ede061a3143ef0",
+  "read_only": true,
+  "receipt_file_written_by_tool": false,
+  "run_1": {
+    "returncode": 1,
+    "stdout": "{\n  \"total\": 79,\n  \"failed\": 1,\n  \"failed_names\": [\n    \"supporting_hash_refs_match_disk\"\n  ],\n  \"receipt\": \"not written (skip-emit)\"\n}\n",
+    "stderr": ""
+  },
+  "run_2": {
+    "returncode": 1,
+    "stdout": "{\n  \"total\": 79,\n  \"failed\": 1,\n  \"failed_names\": [\n    \"supporting_hash_refs_match_disk\"\n  ],\n  \"receipt\": \"not written (skip-emit)\"\n}\n",
+    "stderr": ""
+  },
+  "two_runs_byte_identical": true,
+  "verdict": "FAIL"
+}

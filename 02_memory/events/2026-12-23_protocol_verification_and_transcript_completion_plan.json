@@ -1,0 +1,48 @@
+{
+  "event": "L2_PROTOCOL_VERIFICATION_AND_TRANSCRIPT_COMPLETION_PLAN",
+  "timestamp": "2026-12-23T00:19:22+05:30",
+  "actor": "VS-L2-ORCHESTRATOR (2a3aa31c-bfa3-4bac-8c7e-f7277890d696)",
+  "owner_request": "Confirm whether all owner instructions are completed; follow the protocols from Downloads; read/understand all transcripts and determine what must be completed.",
+  "protocol_verification": {
+    "active_path": "/Users/srujansai/Desktop/VS R&D CP/00_governance/CURRENT_PROTOCOLS_2026-12-22_UNIFIED_FINAL/",
+    "downloads_unified_final": "~/Downloads/VINAY_VAULT_UNIFIED_FINAL_PROTOCOLS_2026-12-22/ (7 files)",
+    "byte_identical_match": "6 of 7 files SHA-256 identical to active set; 06_INSTALL_AND_CLEANUP_MANIFEST.md preserved in 00_governance/ARCHIVE/PROTOCOLS_2026-12-22_SOURCE_BUNDLE/",
+    "retired_2026_12_21": "00_governance/ARCHIVE/PROTOCOLS_2026-12-21_RETIRED_2026-12-22/ (8 files)",
+    "verification_report": "06_reports/2026-12-22_PROTOCOL_INSTALL_VERIFICATION.md",
+    "bundle_hashes": "00_governance/ARCHIVE/PROTOCOLS_2026-12-22_SOURCE_BUNDLE/SOURCE_BUNDLE_HASHES.json",
+    "agent_context_loading_evidence": {
+      "L1-A-r4": "abacd93a-7d77-4b77-a078-7bd0a78957ae read standing order + governing contract + TA contract + PROGRESS; spawned L0-A r2 09bc311b-b5b6-4953-b85b-b17efc30010f; W4 committed 4c3c6c9, PROGRESS updated 00:15 IST",
+      "L1-B-r4": "88047fab-d0ef-4c29-9da8-49c736d90006 read standing order + governing contract + TB contract + roadmap; spawned L0-B r4 51464616-e5b6-46a2-b891-9a3a21afd230; baseline 243c727, 108-query frozen set 2370760, LABELLING_RULE.md written"
+    }
+  },
+  "transcript_truth": {
+    "records": "26/26 canonical records complete (24 audio calls + 2 transcript-only meetings)",
+    "latest_recording": "2026-12-21 16:29 IST (Record 26); no 22 Dec recording present; Downloads MP3s byte-identical to stored copies",
+    "open_gaps": [
+      "G8 schema drift in 13 pre-existing call-event JSONs (owner decision)",
+      "G9 22 recordings remain inference-attributed (acoustic diarization only 20 & 21 Dec)"
+    ]
+  },
+  "what_to_complete": {
+    "priority_1_theme_b": "Host full Video RAG frontend+backend on VaultStack PC (TB-V1.2 W6), honest states/timestamps/security (W3-W5), tester guide (W7), frozen-set measured latency (W2), acceptance report (W8); owner sends URL/key to Vinay.",
+    "priority_2_theme_a": "TA-V1.3 hosted & closed (W3/W6/W7 connection fix, W4 access control, W5 frontend, W1/W2 git+lint identity, W8 OpenContracts/ContextGem/LexNLP idea review, W9 release); then TA-V1.4 multi-contract yes/no table, TA-V1.5 measured gold set, TA-V1.6 alternatives benchmark (owner approval D6).",
+    "priority_3_portfolio": "One visible completed verifiable artifact; production-quality code; owner sends update to Vinay when posted.",
+    "other_projects": "Medical slow/owner-blocked; MediaCell rights missing 10/10; RAG-RL and Vault Vision owner-held; Second Brain not active under two-theme priority."
+  },
+  "documents_written": [
+    "06_reports/2026-12-22_PROTOCOL_INSTALL_VERIFICATION.md",
+    "04_dispatch/central/WHAT_TO_COMPLETE_FROM_TRANSCRIPTS_2026-12-23.md",
+    "01_portfolio/CURRENT_LIVE_STATE.md (new top projection 2026-12-23 01:00 IST inserted; earlier bytes preserved)",
+    "00_governance/ARCHIVE/PROTOCOLS_2026-12-22_SOURCE_BUNDLE/ (06 manifest + SOURCE_BUNDLE_HASHES.json)"
+  ],
+  "owner_deliverables_reverified": {
+    "raw_call_transcripts.md": "367839 B sha256 4d1ef16cba60be7e375af699a744fbad1b4dd3db5bccecd2ae0066d1644cf7ca",
+    "raw_call_transcripts_refined.md": "136033 B sha256 a3a64aacda5e436ddac8a944dea20f3ef855d144cec663dd14cf25575201164d",
+    "raw.md": "7553796 B sha256 b18a59d1f6e1f28b74433755f6557fce7eee2e96c448d3ed329f1a2ad9ee4595",
+    "raw_refined.md": "334535 B sha256 a472d8c1dee790f2afa5089da2acf2c7836f913449ab4ddcd6fbc405f52bb482",
+    "backups_untouched": [
+      "raw_v1_backup_2026-12-10.md",
+      "raw_refined_v1_backup_2026-12-10.md"
+    ]
+  }
+}

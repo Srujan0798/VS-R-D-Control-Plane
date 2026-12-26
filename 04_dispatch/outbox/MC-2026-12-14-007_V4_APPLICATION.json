@@ -1,0 +1,37 @@
+{
+  "packet_id": "MC-2026-12-14-007_V4_APPLICATION",
+  "parent_packet_id": "MC-2026-12-14-007",
+  "created_date_ist": "2026-12-15",
+  "target_project": "mediacell",
+  "target_l0_agent_id": "2b49fea4-648e-42a1-a04d-01a4b6810688",
+  "source": "/Users/srujansai/Desktop/VS R&D CP/00_governance/MASTER_OPERATING_CONTRACT_V4_2026-12-14.md",
+  "source_sha256": "5314805ce4fb72e43de3f5a01b76fabee7cc409cf577b3302471845a81c157f6",
+  "mandatory": true,
+  "summary": "Apply the full V4 operating contract to the existing MC-007 cell from its current checkpoint. Do not reinitialize completed work or weaken the round-one REJECT, independent-review or packaging gates.",
+  "current_state_preserved": {
+    "round_one_ir_verdict": "REJECT — remains binding until repaired bytes earn a fresh independent verdict",
+    "active_l0": "2b49fea4-648e-42a1-a04d-01a4b6810688",
+    "active_or_on_call_workers": ["afb9a038-d659-42bb-bd8a-cc4a72e2af91", "6b545717-d274-4685-869f-ecbec98b13eb", "23398868-bf78-4e29-814c-62b09a90524d", "bcea2e41-61c8-4997-bbe6-498efa374765", "7ccf2bfd-4bb0-4d61-bf23-339422c34f88"],
+    "repair_sequence": "REPAIR -> deterministic QA -> SV strict containment -> zero-P05 -> two-run determinism -> CEO re-review -> fresh independent verdict -> packaging authorization -> ZIP + restored-backup proof",
+    "packaging": "UNAUTHORIZED"
+  },
+  "binding_application_rules": [
+    "Maintain one actual L0 and at least 3–4 real non-overlapping Paseo workers through final delivery. On-call workers count only while genuinely assigned and ready to resume; never fabricate active status.",
+    "Worker -> L0 -> L1 reporting only. L0 integrates and verifies; L1 reviews and authorizes packaging. No worker contacts L2 directly and no L0 bypasses L1.",
+    "Do not idle after rejection or partial repair. Every iteration must produce a correction, verified test, newly discovered gap, improved implementation or updated decision record—not a repeated prompt.",
+    "Recover failed agents from preserved checkpoints and route models without losing previous work. Probe the fresh round-two review model only when repaired bytes and all trigger checks are stable.",
+    "Maintain the actual cell registry with real agent IDs, models, current assignments, output paths, last checkpoints, supervisor and recovery history. The registry is evidence only, never a substitute for execution.",
+    "Continue repair and verification until the full acceptance criteria pass. Partial repairs, schema-only QA or a list of workers are not completion.",
+    "Keep raw records current at the next safe checkpoint using the deterministic append-only builder/verifier. Do not disturb in-flight MC-007 candidate bytes or conceal the deferred cross-store classification and P05-boundary failures; record and verify the correction rather than editing history silently.",
+    "No repository reorganization, external send, sealed-baseline edits, inflated contacts, premature hold or completion claim."
+  ],
+  "required_next_evidence": [
+    "MC7-REPAIR completion report with per-finding disposition and not-completed list",
+    "deterministic QA full pass",
+    "SV --package --strict 438/386/0 and zero unresolved evidence/insight referents",
+    "zero-P05 scan and two-run byte determinism",
+    "MC7-CEO re-review of stabilized bytes",
+    "fresh independent reviewer availability probe and verdict on the stabilized bytes",
+    "L1 packaging authorization bound to the final source pin, then ZIP CRC, all manifest hashes, source-byte equality and independent restore/read proof"
+  ]
+}

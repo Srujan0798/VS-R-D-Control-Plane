@@ -1,0 +1,109 @@
+{
+  "info": {
+    "id": "ses_db064ceaefferIxP8ILka2QJZk",
+    "projectID": "802d3c355ad3af433de72db980549e9f2afc72de",
+    "agent": "notools",
+    "model": {
+      "id": "subq-savant-1.4-free",
+      "providerID": "opencode",
+      "variant": "default"
+    },
+    "cost": 0,
+    "tokens": {
+      "input": 4494,
+      "output": 14,
+      "reasoning": 127,
+      "cache": {
+        "read": 896,
+        "write": 0
+      }
+    },
+    "outcome": "succeeded",
+    "time": {
+      "created": 1796631900504,
+      "updated": 1796631903240,
+      "busy": 1796631900543,
+      "idle": 1796631902063
+    },
+    "title": "Exact ROUTE_OK response",
+    "location": {
+      "directory": "/Users/srujansai/Desktop/VS R&D CP"
+    }
+  },
+  "messages": [
+    {
+      "id": "msg_24f9b3169001Bm5rmIWF0dand9",
+      "time": {
+        "created": 1796631900563
+      },
+      "text": "Reply with exact string ROUTE_OK",
+      "files": [],
+      "type": "user"
+    },
+    {
+      "id": "msg_24f9b31a2001QON0UUxvt9ok04",
+      "time": {
+        "created": 1796631900589,
+        "firstToken": 1796631901432,
+        "streamed": 1796631902051,
+        "completed": 1796631902060
+      },
+      "type": "assistant",
+      "agent": "notools",
+      "model": {
+        "id": "subq-savant-1.4-free",
+        "providerID": "opencode",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "native": {
+            "itemId": "rs_01a24f9b346071a682a35de1777df5f5",
+            "reasoningEncryptedContent": "rt1.0.7HanCLd+of/cCMsGZzsR6dFaXUgexNA/2IJTFwyd0IaR5B9W26TDeocF2EIK8DZ/gG+m79vaH6s5DYROyd+nXDarYZR2RPoOt6PRmgRpqaiXZ2TeMUEWFn9iviM6B+araNu5f/RRAyzFLON1fYAs+p2mgrVJrhXOljS/Y2FirAI5bHbcjtrFE7QXG5ZT1FWBPZl5fNlFApkyKd9PbF+IrKHZKWpaM95BATjM4aV43r6tD3Yz6bDKxJgUqmda"
+          },
+          "time": {
+            "created": 1796631901433,
+            "completed": 1796631902016
+          }
+        },
+        {
+          "type": "text",
+          "text": "ROUTE_OK",
+          "native": {
+            "itemId": "msg_01a24f9b330476a2b4a065bfab49c22c",
+            "phase": "final_answer"
+          }
+        }
+      ],
+      "snapshot": {
+        "start": "b06c9f4ab170980a52dd4698b48a19d435ea60bb",
+        "end": "b06c9f4ab170980a52dd4698b48a19d435ea60bb",
+        "files": []
+      },
+      "finish": "stop",
+      "native": {
+        "responseId": "resp_01a24f9b330476a2b4a065becc7d41dd"
+      },
+      "cost": 0,
+      "tokens": {
+        "input": 4404,
+        "output": 5,
+        "reasoning": 38,
+        "cache": {
+          "read": 512,
+          "write": 0
+        }
+      }
+    },
+    {
+      "id": "msg_24f9b376f001evhFib8BELgoka",
+      "time": {
+        "created": 1796631902063
+      },
+      "type": "idle",
+      "outcome": "succeeded"
+    }
+  ]
+}

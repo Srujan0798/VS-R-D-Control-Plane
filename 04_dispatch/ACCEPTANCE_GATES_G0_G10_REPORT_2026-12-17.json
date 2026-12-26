@@ -1,0 +1,70 @@
+{
+  "schema": "vs_rdcp_acceptance_gates_g0_g10_v1",
+  "executed_at": "2026-12-17T06:30:12.924001+00:00",
+  "gates": {
+    "G0": {
+      "passed": true,
+      "git_head": "84a8f8719e3b1f29c4e2560334b7e80e5ebb07b3",
+      "hack7_sha256": "d12825a7fa95f3b49e66f1fc66019a7c226a1f448cef93af1e2968937bf87e5e"
+    },
+    "G1": {
+      "passed": true,
+      "feature_count": 10
+    },
+    "G2": {
+      "passed": true,
+      "blocked_cases": 7,
+      "repair_tasks_logged": 7
+    },
+    "G3": {
+      "passed": true,
+      "counts": {
+        "l2": 1,
+        "l1": 4,
+        "l0": 4,
+        "worker": 16
+      },
+      "reconciled_with_live_registry": 24
+    },
+    "G4": {
+      "passed": true,
+      "allowed_edges": 4,
+      "blocked_edges": 7
+    },
+    "G5": {
+      "passed": true,
+      "session_switches": 2,
+      "tasks_preserved": 12
+    },
+    "G6": {
+      "passed": true,
+      "terminated_rc": -15,
+      "resumed_from_step": 1,
+      "next_step": 2
+    },
+    "G7": {
+      "passed": true,
+      "circuit_state": "OPEN",
+      "independent_l2": "antigravity/gemini-pro-orchestrator-argon",
+      "independent_l1": "claude/claude-sonnet-5-5"
+    },
+    "G8": {
+      "passed": true,
+      "fallback_selected": "claude/claude-sonnet-5-5"
+    },
+    "G9": {
+      "passed": true,
+      "queued_next_round": [
+        "MED-RX-NEXT-01",
+        "MC-NEXT-01",
+        "ZEE-A-NEXT-01",
+        "ZEE-B-NEXT-01"
+      ]
+    },
+    "G10": {
+      "passed": true,
+      "artifacts_verified": 44
+    }
+  },
+  "all_passed": true
+}

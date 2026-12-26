@@ -1,0 +1,24 @@
+{
+  "schema": "l2_second_brain_independent_verification_acceptance_v1",
+  "written_at": "2026-12-20T12:50:00+05:30",
+  "written_by": "VS-PORTFOLIO-ORCHESTRATOR",
+  "lane": "second_brain",
+  "overall": "ACCEPTED_WITH_CORRECTION",
+  "what_was_accepted": "The independent hash review of the frozen package. Four sampled freeze entries matched bytes and sha256, including ARTIFACT_MANIFEST.json and W5_INDEPENDENT_REVIEW.final.json.",
+  "defect_found_and_fixed": {
+    "defect": "The verifier wrote L2_INDEPENDENT_VERIFICATION_2026-12-20.json and .md inside the frozen package. Both verifiers then exited 1 with problem_count 2, naming exactly those two unlisted files.",
+    "fix": "Copied both files to 05_returns/p05_media_second_brain/ and removed them from the package. No other package file was edited."
+  },
+  "reproduced_after_fix": {
+    "verify_pre_freeze.py": {"exit": 0, "result": "PASS", "problem_count": 0, "artifact_files_checked": 191},
+    "verify_freeze.py": {"exit": 0, "result": "PASS", "problem_count": 0, "freeze_files_checked": 192, "aggregate_sha256": "34bbc2c5f290bfd322cb734dd873a7faa839b7d3ec12447b16369d179f52a663"}
+  },
+  "preserved_report": {
+    "json": "05_returns/p05_media_second_brain/L2_INDEPENDENT_VERIFICATION_2026-12-20.json",
+    "bytes": 13708,
+    "sha256": "79e44abf4544da2470f5ec18cdfaec78c3aa3277aca2967c94fd55ff6b51e09f",
+    "md_sha256": "d27cc0a22603a438c1571ab726b3398c80b3b0fb9556c3bf804fb858884d62a8"
+  },
+  "w5_timestamp_impossibility": "Still confirmed in that report. reviewed_at 2026-12-18T20:16:44.000Z versus file mtime 2026-12-18T20:36:13Z. The independence claim inside W5_INDEPENDENT_REVIEW.final.json is not accepted. The freeze hash check is a different, weaker claim and it passes.",
+  "not_claimed": ["COMPLETED_VERIFIED", "real-data OCR", "live ASR", "deployment", "rights clearance"]
+}

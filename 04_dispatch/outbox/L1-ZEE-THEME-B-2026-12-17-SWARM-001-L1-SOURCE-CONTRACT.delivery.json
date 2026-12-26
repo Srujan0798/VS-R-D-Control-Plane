@@ -1,0 +1,36 @@
+{
+  "packet_id": "L1-ZEE-THEME-B-2026-12-17-SWARM-001",
+  "continuation_id": "L1-ZEE-THEME-B-2026-12-17-SWARM-001-L1-SOURCE-CONTRACT",
+  "source_agent_id": "86136f54-b8aa-4f2b-a4f7-1c1db6f41876",
+  "target_l0_agent_id": "be3deaf9-3163-4038-a4a0-02de5aa00a60",
+  "continuation_path": "/Users/srujansai/Desktop/ZEE/video_finder/next_stage/dispatch/L1-ZEE-THEME-B-2026-12-17-SWARM-001-L1-SOURCE-CONTRACT.md",
+  "continuation_sha256": "47700d9fb875f3f3f5ae6e9bb48814917eab8f60a5159162e015bc133aad1101",
+  "initial_l0_message_id": "87f9b3d5-3108-4a45-b287-2fe9e619e97c",
+  "targeted_correction_message_id": "7f805c8c-9bdf-44b6-9f8f-51623d64aa03",
+  "status": "L0_INTEGRATING_TARGETED_CORRECTIONS",
+  "workers": {
+    "W1": {"agent_id": "d1012259-ed8f-4b23-b9fd-f9a4f162ad69", "artifact": "compat_contract/W1_IO_CONTRACT_AND_CAPABILITIES.json", "sha256": "b638a64b91bdd74d3ee8014dcc9eec82a3a2fe736aacccf92685117c24f69a1f"},
+    "W2R3": {"agent_id": "c920404c-161d-4186-b7e4-e787a83f664e", "artifact": "compat_contract/W2_THEME_A_B_SCHEMA_COMPATIBILITY_CONTRACT.json", "sha256": "62abfb60cceeb7aba3bd8378c8b9022a55e70b0f4965ea4f04a5e6e7a44f185b"},
+    "W3": {"agent_id": "2d0445f4-b9d6-47c1-97b8-2e736ebdd269", "artifact": "compat_contract/W3_INDEPENDENT_VERIFICATION.json", "sha256": "c5d4cdad9cd6df617c62eac7702b8b4ee61728f87a06300a83c5c0497ee9cf21", "verdict": "PASS_WITH_DEFECTS", "spot_checks": "72/72 corroborated"},
+    "W4": {"agent_id": "c98bd0b2-ccd2-4370-a93d-e70ceb514841", "artifact": "compat_contract/W4_NEXT_STAGE_LEAKAGE_FREE_EVAL_DESIGN.json", "sha256": "880e1ee49651ac090000e3e6560481ef2e36155cfa60bdbf4be861b03d1abc3e"}
+  },
+  "zero_mutation": {
+    "sealed_v5_verdict_sha256": "1e9f4047d192343ace21f915274b0fd202e7a13ac29e329f341ebc6609abcf54",
+    "accepted_index_sha256": "d6b0aa45c75ad764acff36e2841cb19573c46d0e749c1a1b83dece7aae8a6313",
+    "accepted_8101_pid": 2678357,
+    "v5_rerun": false,
+    "nilesh_8100_process_mutation": false,
+    "note": "W3 proved zero sealed-state mutation. Nilesh-8100 pre-existing restart/PID drift is distinguished from swarm action. Only 8101 access log grew by 99 bytes from W3's two explicitly permitted read-only probes; index/WAL/SHM/FAISS unchanged."
+  },
+  "remaining_before_final_integration": [
+    "Generalized 640x360 corrected to per-clip varying dimensions",
+    "ASR hallucination counts reconciled with actual values and explicit threshold or disclosed ambiguity",
+    "V4 failed pre-retrieval versus normalized-V5 completed invocation wording separated",
+    "Append-only supersession sidecar added for two pre-correction artifacts",
+    "Existing W3 targeted final review after writers stop",
+    "L0 final byte inspection and whole-completion return"
+  ],
+  "final_output_target": "/Users/srujansai/Desktop/ZEE/video_finder/next_stage/NEXT_ROUND_COMPATIBILITY_CONTRACT.json",
+  "l2_reporting": "Not yet reported: whole verified completion is pending",
+  "recorded_at_ist": "2026-12-17T11:54:40+05:30"
+}

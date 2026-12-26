@@ -1,0 +1,53 @@
+{
+  "schema": "l2_dispatch_packet_v2",
+  "packet_id": "L2-THEME-B-2026-12-21-002",
+  "supersedes": "L2-THEME-B-HOSTING-2026-12-21-001 (retained; that agent c676155c is closed and L2 verified its result as PARTIAL)",
+  "written_at": "2026-12-21T10:10:00+05:30",
+  "written_by": "VS-PORTFOLIO-ORCHESTRATOR (VS-L2-ORCHESTRATOR session)",
+  "owner_authority": "02_memory/sources/owner_directives/2026-12-21/owner_intent_v3_nilesh_control/ — L2_MASTER_EXECUTION_CONTRACT_2026-12-19_OWNER_INTENT_V2_CALL_NILESH_CONTROL_UPDATED.md (sha256 7c9ffbd6ea9a7f9a44075327e1c5eaf88f84ae14da1df92600f903b83898454e) and PROJECT_CONTROL_PLAN_HANDOFF_TO_L2_2026-12-21.md (sha256 836397ad63227217575b8a9ebb7f624fcf5118cb2aa306571b1346357d702c0f)",
+  "project": "zee_theme_b",
+  "destination": "Theme B L1 agent (Paseo, workspace wks_b6bb33db51071719, cwd /Users/srujansai/Desktop/ZEE)",
+  "priority": "P0 — the owner's immediate focus, and the only lane with a stated deadline",
+  "due_date": "21 Dec 2026 evening IST. Vinay: 'I need to demo it tomorrow evening man'. Exact time was not stated on the call. This is the hardest deadline in the portfolio.",
+  "task": "Finish Theme B to a state a human can actually open and test: preserve the working Video Finder baseline, make the query -> retrieval -> result path reproducible, measure it, and deliver a real manual-test access path for Vinay. Inherit the existing wave output. Do not restart the lane.",
+  "inherit_existing_work": {
+    "output_root": "/Users/srujansai/Desktop/ZEE/outputs/l2_1423/theme_b_hosting/",
+    "verified_by_l2": "L2 verified independently, not from the agent's claim: the app answers on 127.0.0.1:8102/healthz; evidence/local_check_02.json has all_passed true across 29 checks on the accepted index d6b0aa45…6313 (live weights, CPU-only, frontend assets served, 14-query search schema, clip range 206, path-traversal blocked). A keeper-held SSH tunnel to the VaultStack PC is up on 127.0.0.1:18102.",
+    "superseded_evidence": "evidence/local_check_01.json was a FAILED run with three checks down. Only local_check_02.json may be cited.",
+    "known_gaps": "No manual tester path. No named recovery task. No README, requirements or index data in deploy_package/. No new retrieval evaluation or ablation — the eval files under evidence/remote_snapshot_2026-12-21/logs/ are dated 14-15 Dec and were copied off the PC, not produced by this wave. No return file. LAN serving is not running, so there is still no URL Vinay can open.",
+    "l2_verification_record": "05_returns/zee/L2_THEME_B_HOSTING_VERIFICATION_2026-12-21.json — verdict PARTIAL, criterion by criterion."
+  },
+  "source_evidence": [
+    "Nilesh message 20 Dec 20:23, verbatim: 'Please host your video rag on vaultstack pc so with frontend also so that vinay sir can test it manually'. Quoted in L2_MASTER_EXECUTION_CONTRACT_..._CALL_NILESH_CONTROL_UPDATED.md:1014. Owner-attested only; no Nilesh export on this Mac contains it.",
+    "Vinay call 20 Dec 20:04, transcript at 02_memory/sources/recordings/2026-12-20/vinay_20261220_2004_transcript.txt. seg046-050 and seg061-070: 'I need to demo it tomorrow evening man … I need to it live on my system so that I show from my system'. seg031: 'what's the speed for that'. seg076-080: 'The video finding part is working good, yeah? … Yes.' seg070-072: Nilesh is on a separate track and already has the files and code. Speaker attribution is inferred — single-stream ASR, no diarization.",
+    "The 21 Dec protocol states this call produced no transcript. That is stale: the local transcript and 110-segment JSON exist, are hashed and were read in full.",
+    "Source-to-requirement ledger: 06_reports/2026-12-21_SOURCE_TO_REQUIREMENT_LEDGER.md, rows R7-R11."
+  ],
+  "acceptance_criteria": [
+    "1. Baseline preserved and version-pinned before any change: repository, version, index hash, model weights, current capabilities. Vinay's 'working good' is a status statement, not an accuracy claim.",
+    "2. Repeatable end-to-end path: query -> ranked video/clip results -> timestamp or truthful segment locator -> open/play the clip. Result records carry video identity, title/filename, start-end interval, preview/thumbnail, rank, query, and retrieval run/model version. Where exact timestamp localization is unsupported, show a truthful clip/segment locator rather than fabricated precision.",
+    "3. Frontend usable by a tester: query entry, submit, results, timestamps, clip playback, visible loading/error state, empty-result behaviour, basic usage instructions and demo data.",
+    "4. Measured latency with the measurement path stated — Vinay asked for speed explicitly. Report p50/p95 and what dominates. Do not quote a number you did not measure in this run. Note for the record: an earlier file reported 5.2 ms p50 which contradicts that same file's per-query timings; treat any inherited figure as a claim to verify, not a fact.",
+    "5. A real evaluation produced by this wave on a stated test set, with metrics and at least one ablation against the baseline. Copied 14-15 Dec eval files do not satisfy this.",
+    "6. Deployment to the VaultStack PC with frontend AND backend, with evidence of actual host health, access path, frontend-backend connection, corpus availability, query path and manual test steps. Code copied to a host is not deployment proof.",
+    "7. If VaultStack access fails: record the specific failure, use the documented recovery or alternate/local path, keep a deployable package, continue independent work, and keep the deployment subtask OPEN. An unreachable host is a recovery incident, not a portfolio stop.",
+    "8. A named manual tester path — the exact URL/steps a human follows — plus a named recovery task. These were missing from the previous wave.",
+    "9. deploy_package/ contains README, requirements and the index data needed to run it.",
+    "10. Return file at /Users/srujansai/Desktop/ZEE/outputs/l2_1423/theme_b_hosting/L1_RETURN_2026-12-21.json with per-criterion status, evidence paths, run IDs, limitations and next fixes. A finish notice is not acceptance; the file on disk is."
+  ],
+  "dependencies": [
+    "The access path by which Vinay reaches the app from his own machine is an OWNER decision and is still open. Do not block on it: continue local test, packaging, evaluation and runbook work, and report the exact blocker.",
+    "The keeper-held SSH tunnel on 127.0.0.1:18102 and the local app on 127.0.0.1:8102 may or may not still be alive — check before assuming.",
+    "Vinay cannot be contacted on 21 Dec (call seg000). Do not block on any reply."
+  ],
+  "excluded_scope": [
+    "Do NOT open ports, change firewall rules, edit tailnet ACLs or make any access-policy change on the VaultStack PC or the tailnet. That requires sudo and is reserved to the owner. Report what would be needed instead.",
+    "No external send to Vinay, Nilesh or Harshil. The owner sends.",
+    "Do not rerun Theme B sealed V5. It stays NO-GO — preserve baseline. Do not launch video_finder/NEXT_HYPOTHESIS.txt; its status is BLOCKED — NO RUN IS AUTHORIZED and the two named holdout files are absent.",
+    "Do not rebuild the accepted Nilesh zips (hashes pinned in 01_portfolio/L2_ACTIVE_ORDER.md).",
+    "Do not silently overwrite or merge another developer's code. Nilesh is on a separate track and already has the files; share updates and compare compatible artifacts only at an explicit boundary.",
+    "No MED-RX-05 work in this lane.",
+    "Do not claim RUNNING, DEPLOYED, DEMO-READY or COMPLETED_VERIFIED without live/runtime or artifact evidence."
+  ],
+  "confidence": "high for the task and criteria (explicit in the owner's 21 Dec delta and Nilesh's message); medium for all Vinay speaker attribution (no diarization); the deadline time is unknown beyond 'evening'"
+}

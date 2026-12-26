@@ -1,0 +1,61 @@
+{
+  "event_id": "2026-12-11_p05_client_source_batch_001",
+  "recorded_at": "2026-12-11T15:27:41+05:30",
+  "source": {
+    "type": "owner_supplied_project_source_batch",
+    "speaker": "Srujan Sai",
+    "session": "VS-PORTFOLIO-ORCHESTRATOR (L1)",
+    "confidence": "high for file receipt, hashes and local verification; variable for machine-transcribed meeting content"
+  },
+  "readchk": "Understood as: continue the independently approved P05-002 baseline with the newly supplied meetings, strategy notes and sample audience data; extract exact source-linked creative rules and implement the next local synthetic workbench rather than restarting or treating real client rows as rights-cleared production/training data.",
+  "summary": "Four new P05 source files were moved into the P05 workspace before this event, yielding ten extracted Office members and twelve derived text files. L1 independently re-hashed all four originals and ten extracted members (14/14 PASS) and all twelve derived text files (12/12 PASS). The new batch is P05 evidence only and does not reset P05-002.",
+  "canonical_project_source_root": "/Users/srujansai/Desktop/Media Second Brain/_inbox_from_L1/sources/2026-12-11/",
+  "normalized_vinay_call_event": "02_memory/events/2026-12-11_call_vinay_008.json",
+  "source_manifest": {
+    "path": "/Users/srujansai/Desktop/Media Second Brain/_inbox_from_L1/sources/2026-12-11/SOURCE_MANIFEST.json",
+    "originals": [
+      {"path": "sources/2026-12-11/Data Shared by client-20261211T092741Z-1-001.zip", "sha256": "87f914aa17938c7f59201e5a8841405b71eb44934a602e1efda17997dd036361"},
+      {"path": "sources/2026-12-11/Meetings-20261211T092731Z-1-001.zip", "sha256": "ad696a92ea4221aaebedb098f4c5722460e728c1bcaab9bb65d9b5a1627dc526"},
+      {"path": "sources/2026-12-11/Dec 11 meeting.docx", "sha256": "ad47b147c1e4e94ff724e5c1c858fb640f97ae1187a70e147cb89a004bb2ca5a"},
+      {"path": "sources/2026-12-11/overall solution.docx", "sha256": "f76f70c46466c0ff295504372994069aa0b392d8accdb2231d0f625ca357ce63"}
+    ],
+    "extracted_member_count": 10,
+    "original_and_extracted_verification": "14/14 PASS; bytes and SHA-256 match the manifest"
+  },
+  "derived_text": {
+    "path": "/Users/srujansai/Desktop/Media Second Brain/_inbox_from_L1/sources/2026-12-11/derived_text/",
+    "manifest": "derived_text/MANIFEST.json",
+    "file_count": 12,
+    "verification": "12/12 PASS; bytes, line counts and SHA-256 match the derived-text manifest",
+    "limits": "Derived text is an inspection aid, not a replacement for original Office evidence. Charts, formatting, comments, embedded media and some relationships may not be represented. One-line or machine-transcribed interviews require exact quote anchors and uncertainty labels."
+  },
+  "baseline_continuation": {
+    "sealed_packet": "P05-2026-12-11-002",
+    "return_sha256_at_recheck": "b7d2ebdeb1ede8a19993c2ce48b3cf36bcf593b79738e8e6106834de6e97d09c",
+    "workspace_cp_return_cmp": true,
+    "independent_final_c": "06_eval/INDEPENDENT_C_FINAL_REVIEW_V2.md sha256 8c30c5a9feda4dc1426bbb5a88fc34b68ba455c2e9a2028b7b414347f7ec5eee; implementation and prior full package PASS",
+    "decision": "Extend, correct and implement from this baseline; do not restart from the earlier protocol."
+  },
+  "carry_forward_repairs": [
+    "Charter and README statements that no client material was received are stale for the four files and ten extracted members now present; replace them with an exact inventory rather than a blanket real-data-available claim.",
+    "raw_refined.md contains repeated Counts sections and a stale next-action projection; rebuild the operational index rather than appending another contradictory status block.",
+    "04_variants/COMPARISON_MATRIX.md has arithmetic/scale inconsistencies: star-weighted recalculation gives Deterministic 88.0 vs reported 87, Hybrid 58.0 vs 59, Agentic 34.0 vs 40.5, and Buy/Integrate/Do-Nothing 55.0 vs 50.5. Replace ungrounded scoring with defined evidence scales and a reproducible formula; preserve the old file as baseline history.",
+    "Generic 0-3/3-12/12+ month proposal phases are not owner/client commitments. Any pilot duration, show count, track, metric or ROI horizon in the next proposal must cite the new source and be labelled proposed unless explicitly agreed."
+  ],
+  "evidence_boundaries": [
+    "The Dec 11 Srujan/Vinay transcript is a new requirements discussion; the 10 Dec C15/C16 records remain valid context and the 9 Dec RAG-RL call is not a P05 requirements source.",
+    "Stakeholder interviews, strategy notes and architecture proposals are evidence of what their authors said or proposed, not automatic proof of client decisions, rights, budgets, deadlines, success thresholds or acceptance.",
+    "Document branding, show names and filenames are preserved as source metadata but do not independently confirm the current client identity or authorize external identification.",
+    "Receipt of sample TVR/consumer material corrects the older no-client-material projection only for the files actually present. It does not prove receipt of every promised PDF/video, complete scripts, scene joins, data rights or production access.",
+    "Real supplied rows remain local source evidence. The product runtime and frozen evaluation remain synthetic unless and until the owner confirms the real user, permitted use, rights and acceptance criteria.",
+    "No public research query, external message, client commitment, production deployment, git push, rm or unsupported accuracy/rights/commercial claim is authorized."
+  ],
+  "routing": {
+    "p05_media_second_brain": "P05-2026-12-11-003",
+    "rag_rl": "NO_CHANGE",
+    "medical_dataset": "NO_CHANGE",
+    "vault_vision": "NO_CHANGE",
+    "mediacell": "NO_CHANGE"
+  },
+  "external_action": "none"
+}

@@ -1,0 +1,91 @@
+{
+  "info": {
+    "id": "ses_db5861d2effeSwZevW7UYvKWx2",
+    "projectID": "802d3c355ad3af433de72db980549e9f2afc72de",
+    "agent": "notools",
+    "model": {
+      "id": "deepseek-v4.1-flash-free",
+      "providerID": "opencode",
+      "variant": "default"
+    },
+    "cost": 0,
+    "tokens": {
+      "input": 4857,
+      "output": 21,
+      "reasoning": 445,
+      "cache": {
+        "read": 512,
+        "write": 0
+      }
+    },
+    "outcome": "succeeded",
+    "time": {
+      "created": 1796545831634,
+      "updated": 1796545844906,
+      "busy": 1796545831645,
+      "idle": 1796545834326
+    },
+    "title": "ROUTE_OK token request",
+    "location": {
+      "directory": "/Users/srujansai/Desktop/VS R&D CP"
+    }
+  },
+  "messages": [
+    {
+      "id": "msg_24a79e2d7001TxynvUg8KOry1S",
+      "time": {
+        "created": 1796545831654
+      },
+      "text": "Reply with exact token ROUTE_OK only.",
+      "files": [],
+      "type": "user"
+    },
+    {
+      "id": "msg_24a79e2ed0016qz7vg5PmoHT8H",
+      "time": {
+        "created": 1796545831667,
+        "firstToken": 1796545834311,
+        "streamed": 1796545834316,
+        "completed": 1796545834324
+      },
+      "type": "assistant",
+      "agent": "notools",
+      "model": {
+        "id": "deepseek-v4.1-flash-free",
+        "providerID": "opencode",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "ROUTE_OK"
+        }
+      ],
+      "snapshot": {
+        "start": "eb3487ccf68b3b67615284092b474356cdcfe5ee",
+        "end": "eb3487ccf68b3b67615284092b474356cdcfe5ee",
+        "files": []
+      },
+      "finish": "stop",
+      "rawFinish": "stop",
+      "cost": 0,
+      "tokens": {
+        "input": 4396,
+        "output": 5,
+        "reasoning": 0,
+        "cache": {
+          "read": 512,
+          "write": 0
+        }
+      }
+    },
+    {
+      "id": "msg_24a79ed56001GYM5anMt0gXAL9",
+      "time": {
+        "created": 1796545834326
+      },
+      "type": "idle",
+      "outcome": "succeeded"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "event_id": "2026-12-06_vv_005_verified_001",
+  "ts": "2026-12-06T17:00:00+05:30",
+  "type": "L1_RETURN_VERIFICATION",
+  "project": "vault_vision",
+  "packet_id": "VV-2026-12-06-005",
+  "executing_agent_id": "f1d3d3c1-1f4c-4411-b5a4-32f9406b71a6",
+  "agent_lifecycle_at_verification": "closed (finished)",
+  "return_path": "05_returns/vault_vision/VV-2026-12-06-005_return.md",
+  "return_sha256": "372351af4a1f04b931a2e7914ff03fd3032e112c7ba17588ff6f2105194f334e",
+  "verifier": "VS-PORTFOLIO-ORCHESTRATOR (L1), read-only",
+  "verification_method": "Independent read-only hash reproduction of every artefact the return names, plus a scope-containment sweep and a gate-state check. No project code was written and no analysis was re-run by L1.",
+  "claims_confirmed": [
+    {
+      "claim": "All 10 deliverable sha256 values",
+      "evidence": "corpus_tokenizer_22lang.py 3e75d313..., test_corpus_tokenizer_22lang.py f2e1c4bf..., decision_rule_verifier.py fd4a38ac..., test_decision_rule.py 642c0059..., CORPUS_TOKENIZER_22LANG_2026-12-06.md aa1b0c1f..., TOKENS_TO_ADD_CORPUS_V1.json 8cea6d0b..., exp_c_selective_reread.py 6b352ed0..., test_exp_c.py 48ccf048..., exp_c_report.json d92a6caf..., exp_c_curve.csv 355b2247... — every one reproduced exactly",
+      "confidence": "high"
+    },
+    {
+      "claim": "All 6 read-only input sha256 values",
+      "evidence": "DATA_CARD.md dfb9ca45..., hw1_official_5344.json 6805ce73..., parseq_ext_alone_5344.json 985e7a22..., m1_third_engine_bodhan_5344.json 9066c5f2..., P3_5_PILOT.md a1c36e96..., pilot_train.py 0bec560f... — every one reproduced exactly",
+      "confidence": "high"
+    },
+    {
+      "claim": "Write scope limited to harness/hack7/**, harness/STATUS.log and the CP return",
+      "evidence": "find over the repo for files modified since 2026-12-06 14:55, excluding .git and harness/, returns nothing. Zero files touched outside harness/.",
+      "confidence": "high"
+    },
+    {
+      "claim": "CV.PILOT unsigned and OCR_PAUSED unchanged",
+      "evidence": "No CV.PILOT file at the repo root. OCR_PAUSED remains moved aside as OCR_PAUSED.lifted_2026-12-03 per harness/BOSS_NOW.txt ruling 16(b); no OCR job, dispatcher or training was started.",
+      "confidence": "high"
+    },
+    {
+      "claim": "Test suites pass",
+      "evidence": "harness/STATUS.log rows at 15:04 record VV-L21 unittest discovery 17 tests PASS and VV-L22 unittest discovery 9 tests PASS. Test files present on disk: test_confusion_matrix.py, test_corpus_tokenizer_22lang.py, test_decision_rule.py in VV-L21; test_exp_b_cpu.py, test_exp_c.py in VV-L22.",
+      "confidence": "high"
+    }
+  ],
+  "measured_results_accepted_as_reported": {
+    "vv_l15_corpus_study": "22 languages, 2,000 lines each, 44,000 sampled, seed 20261206, three local tokenizer JSONs. Ranked candidate counts Paddle 20,148, LightOn 20,228, Qwen 20,228. Projections are stated as upper bounds; no vocabulary was changed.",
+    "vv_l21_step7": "Fail-closed decision-rule verifier implemented from P3_5_PILOT.md section 8 and pilot_train.py. Reports incomplete when metrics are missing and uses no pilot scores.",
+    "vv_l22_exp_c": "5,344 aligned rows, seven budgets. At 0 percent raw WRR 0.0842065868, mean grapheme CER 0.8522514007; at 5 percent WRR 0.1178892216, CER 0.8098448961; at 100 percent WRR 0.8540419162, CER 0.0505121048. R-LEAK 4,218 of 5,344 (78.9%) disclosed, so this is not independent validation and does not freeze VV-L22(c)."
+  },
+  "defects_found_in_the_return": [],
+  "risks_carried_forward": [
+    "R-LEAK 78.9% means the Exp C curve describes the stored predictions, not an independent measurement. It cannot be used to freeze VV-L22(c).",
+    "VV-L15's next decision is an owner decision: retain or source the specified pilot bases (Qwen3.5-0.8B, Qwen3-VL-4B) or revise the pilot base list. No exact matching base exists in the inspected local set. Blocked on CV.PILOT, which is unsigned.",
+    "The 68-candidate hard-negative config is preparation-only with generation and render disabled, and its coverage of the 15,268 observed confusion types has never been measured."
+  ],
+  "backlog_items_not_dispatchable": [
+    "VV-L15 base decision: needs owner, blocked on unsigned CV.PILOT.",
+    "VV-L07 akshara-mapping experiment: blocked on the OCR pause decision and on Vinay's description of his arm.",
+    "VV-L26 clean re-score: blocked on the owner freezing EXAM_PROPOSAL_CLEAN.csv.",
+    "VV-L27 last red test_t1_all_cards_pass: needs the owner to restore or mark missing level2/training_assets/v3/.",
+    "VV-L03, VV-L11, VV-L12, VV-L13, VV-L16, VV-L18, VV-L19, VV-L20: all need owner input or Vinay, none dispatchable."
+  ],
+  "unrouted_for_srujan": {
+    "item": "VV-L23 open sub-items: '30-row second check' and '3 dhash eyeballs'",
+    "why_unrouted": "harness/hack7/BACKLOG.md lists them as open, but L1 found no matching text in harness/hack7/plans/L23_training_gate.md and no artefact naming what either check is. Human transcription has not started, so a 30-row second check may be premature. L1 will not guess the scope.",
+    "needed": "Srujan to say what the 30-row second check covers and whether the 3 dhash eyeballs are a visual inspection the lead can do or a human task."
+  },
+  "next_dispatch": "VV-2026-12-06-006 (L1-recommended confusion-coverage analysis, CPU-only, no owner decision needed)",
+  "confidence": "high"
+}

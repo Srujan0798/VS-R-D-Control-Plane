@@ -1,0 +1,85 @@
+{
+ "config": {
+  "max_pages": 0,
+  "ocr_dpi": 150,
+  "ocr_engine": "tesseract",
+  "text_layer_min_chars": 100
+ },
+ "config_hash": "b983dfdf0090df1c",
+ "determinism": {
+  "result_rule": "result.json excludes wall-clock data; identical input/version/config => identical bytes",
+  "run_id_rule": "TA + sha256(pdf_sha256|engine_version|config_hash)[:16]"
+ },
+ "engine_code_sha256": {
+  "__init__.py": "f040f3b311f04398585d344e6bc5a1d0976e5bda47418f09a2ed0854773e3517",
+  "cli.py": "e56982c4b10f3b92499febb20ec18db319ceba330b9c4fd02b3f498d0df1ee06",
+  "decide.py": "8be10b8710afc9814529c3b6ea8ec8277daf556fa9791c5d8147e86f43f7cf64",
+  "docmodel.py": "4c5650ea5e2a6ac82c412e2272d81d8eb8925cccbc58f3456a930a8786141b90",
+  "extract.py": "45f3ccb485a9a8880a61d9aad95850891bd668e75a6eeb13c2d537e35e8de49a",
+  "parse.py": "829083bd25b127f0cd0ce0c3587f28d61bd0796a84e55d51f3b3ce3897677ad5",
+  "pipeline.py": "b8716a2cad8db0c64b34e0017742949cfd9fad4903d315a1c9d0e9fe9ab7f80d",
+  "result.py": "13437dc92f48ea73b823d47a286fe3ab83d6ca8872d3b0a486536c4741867480",
+  "schema.py": "ff439ad7186720a8337a10565c59b2d85c052ba54db31ee923b63c9f057de93a",
+  "typers.py": "b878511fb6a71621bfd2eff8d623399db6bf6f6a7c4f240f51482641abdf744f",
+  "validate.py": "6472d6d79fa002bb140ff68894572e1b449fc8e69c8208a13ef0d40bef8a9215"
+ },
+ "engine_version": "ta-engine-1.1.0",
+ "environment": {
+  "fastapi": null,
+  "machine": "arm64",
+  "numpy": "2.5.5",
+  "onnxruntime": null,
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "pymupdf": "1.28.2",
+  "pytesseract": "0.3.13",
+  "python": "3.15.2",
+  "rapidocr": null
+ },
+ "execution_id": null,
+ "field_schema_version": "zee.theme_a.field_schema.v1",
+ "input": {
+  "bytes": 1293142,
+  "filename": "Dubuzz Event - REV_Executed (2).pdf",
+  "sha256": "0109d5f5f01f3c62a0751ea25f134f654e9586fe5df22d1ba47cf877561653db"
+ },
+ "parser": {
+  "ocr": {
+   "engine": "tesseract",
+   "tesseract_cmd": "tesseract",
+   "version": "5.5.5"
+  },
+  "ocr_dpi": 150,
+  "pymupdf_version": "1.28.2",
+  "text_layer_min_chars": 100,
+  "unreadable_pages": [
+   22
+  ]
+ },
+ "recorded_at_utc": "2026-12-25T20:13:38Z",
+ "result_sha256": "ff3840c0e12b1abc93d9ae06aa394e9b300c52e689c021ae2e9c663b52835c4a",
+ "run_id": "TA-40AC3922F4B97148",
+ "schema": "zee.theme_a.run_audit.v1",
+ "source_cross_check": {
+  "failures": [],
+  "ocr_regions_checked": 7,
+  "ocr_regions_with_ink": 7,
+  "ok": true,
+  "text_layer_coordinate_checks": 0,
+  "text_layer_coordinate_matches": 0,
+  "text_layer_quote_lines_checked": 0,
+  "text_layer_quote_lines_found": 0,
+  "text_layer_quotes_checked": 0,
+  "text_layer_quotes_found": 0
+ },
+ "timings_seconds": {
+  "extract": 0.04,
+  "parse": 11.179,
+  "total": 11.283
+ },
+ "validation": {
+  "checks": 87,
+  "failures": [],
+  "ok": true,
+  "withheld": []
+ }
+}

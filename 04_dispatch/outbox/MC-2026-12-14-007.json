@@ -1,0 +1,81 @@
+{
+  "always_on_skills": ["graphify", "catchup", "readchk", "nba", "factchk", "mandela", "ssotize", "laya-gate", "ecc:deep-research", "ecc:research-ops", "ecc:ecc-guide", "ecc:ecc-recipes", "ecc:market-research", "ecc:scientific-thinking-literature-review", "ecc:eval-harness", "ecc:benchmark-methodology", "ecc:pytorch-patterns", "ecc:mle-workflow", "ecc:verification-loop", "ecc:unified-memory", "ecc:terminal-ops", "ecc:council-multi-model", "ecc:living-docs-governance", "ecc:santa-method", "ecc:loop-design-check", "ecc:security-review", "ecc:product-lens", "ecc:operator-approval-loop", "ecc:cost-tracking", "superpowers:systematic-debugging", "superpowers:verification-before-completion", "superpowers:dispatching-parallel-agents", "workflow-authoring", "anthropic-skills:docs"],
+  "packet_id": "MC-2026-12-14-007",
+  "created_date_ist": "2026-12-14",
+  "target_project": "mediacell",
+  "target_workspace_id": "wks_d90968e3bafc9f67",
+  "target_agent_id": "7a17527a-f0dd-4d45-8a5c-40db4d77e18f",
+  "classification": "OWNER_REOPENED_FINAL_CONTENT_CONSOLIDATION_WITH_INDEPENDENT_VERIFICATION",
+  "priority": "HIGH_FINAL_CONTENT_DELIVERY",
+  "summary": "Reject the current inventory-only package and produce a self-contained, content-reviewed final XLSX + CSV delivery using the existing L0 and non-overlapping workers. L1 will commission a different-provider independent verifier, then write the final return and restore the 4–5 day owner hold.",
+  "current_rejected_state": {
+    "reconcile_script": "work/mc007/reconcile.py lines 18-20 explicitly contain dummy placeholder logic, not a real merge",
+    "xlsx": "work/mc007/MEDIACELL_DELIVERABLE_2026-12-14.xlsx contains only Active_Routes and HOLD_Routes sheets",
+    "send_inventory": "SEND_TO_VINAY currently has no XLSX and has a COVER_NOTE.md, which is not the requested final deliverable",
+    "missing": "No self-contained supporting-evidence table, content-level source/variant contribution lineage, deterministic all-variant content review, conflict-decision ledger, useful non-contact insight layer or independent cross-provider verdict"
+  },
+  "accepted_baselines": {
+    "canonical": "196 rows = 165 active + 31 HOLD; 7 P1 / 99 P2 / 59 P3; do not inflate or silently alter",
+    "mc002_sha256": "5120f12d40c06e3c3e4cea27817cd1f4aa598a73a36461e7ca30ee7a2414c34e",
+    "mc003_sha256": "51ecf27612fd9f3df67d3b3291dfe6df76f2d466063ce0dd9116b4fd4eac58c6",
+    "mc005_sha256": "1d9682e10970dc4e58fea413e9fd00232551bb4b9644560fa52afa4bc75b3143",
+    "accepted_manifest": "6/6 OK"
+  },
+  "required_non_overlapping_worker_lanes": [
+    {"role": "MC7-A", "scope": "Structured extraction of every work/A_*, work/B_*, work/C_* and work/D_* output plus canonical/final-QA/rejected/E4 adjudication sources. No online-variant content."},
+    {"role": "MC7-B", "scope": "Structured content extraction of all 23 Online_work(varients) files and every ZIP/CSV member. No prose/DOCX insight review and no A/B/C/D lane work."},
+    {"role": "MC7-C", "scope": "Full content review of all variant Markdown/prose/DOCX files for useful mediaCell-relevant non-contact insights only. Exclude unrelated OCR/other-project insights and do not invent contact rows."},
+    {"role": "MC7-D", "scope": "Only after A/B/C returns: real merge, evidence mapping, source/variant contribution lineage and deterministic conflict decisions. No self-approval."},
+    {"role": "MC7-E", "scope": "Only after D: deterministic QA of final CSVs/XLSX, all counts, source/content hashes, review coverage and package self-containment. QA writes only its own artifacts."}
+  ],
+  "worker_evidence_required": "Final L0 candidate return must name every actual worker agent ID, provider, exact input/output scope and return path. L0 doing all labour alone does not satisfy this packet. Do not create another boss.",
+  "final_outputs": {
+    "directory": "/Users/srujansai/Desktop/mediaCell/SEND_TO_VINAY/",
+    "xlsx": "MEDIACELL_DELIVERABLE_2026-12-14.xlsx",
+    "csvs": [
+      "MEDIACELL_CONTACTS_CANONICAL_196.csv",
+      "MEDIACELL_ACTIVE_ROUTES_165.csv",
+      "MEDIACELL_HOLD_ROUTES_31.csv",
+      "MEDIACELL_EVIDENCE.csv",
+      "MEDIACELL_SOURCE_LINEAGE.csv",
+      "MEDIACELL_VARIANT_CONTENT_REVIEW.csv",
+      "MEDIACELL_CONFLICT_DECISIONS.csv",
+      "MEDIACELL_NON_CONTACT_INSIGHTS.csv"
+    ],
+    "qa": "MEDIACELL_QA_RECEIPTS.json",
+    "forbidden_in_final_directory": "Any MD handoff/cover note, inventory-only placeholder, unreviewed candidate or unverified new contact"
+  },
+  "xlsx_requirements": {
+    "sheets": ["CEO_Summary", "Active_Routes", "HOLD_Routes", "Evidence", "Source_Lineage", "Variant_Review", "Conflict_Decisions", "Insights", "QA_Receipts"],
+    "presentation": "CEO-viewable professional font, clear title/legend, freeze panes, filters and usable widths; Active/HOLD derived views must mirror the CSVs exactly",
+    "formulas": "Summary counts and derived QA values must use formulas referencing the data sheets, not hardcoded derived results; recalculate with LibreOffice and prove zero formula errors",
+    "self_contained": "The workbook and companion CSVs must include every URL/evidence/locator and every disposition/conflict reason needed to understand and defend the final output without reading old sources or an MD handoff"
+  },
+  "content_rules": [
+    "Preserve the accepted 196 canonical companies/routes unless deterministic evidence identifies a defect; any proposed correction or new candidate must be isolated with official evidence and L1 review, never silently merged.",
+    "Every canonical row must map to its supporting official URL(s), source file/member, content hash, exact evidence excerpt or explicit HOLD/gap reason, verification date/status and confidence. No unsupported or inflated contact is allowed.",
+    "Every A/B/C/D output and all 23 online-variant sources must have deterministic proof of content review: source hash, extracted-content hash, content type, member/paragraph/row counts as applicable, reviewer worker and review status. Inventory-only hashing is not content review.",
+    "Source/variant lineage must record every contribution, duplicate group, accepted/rejected/superseded/HOLD disposition and reason, with all locators preserved internally. Old sources remain preserved but are not required to understand the final package.",
+    "Conflict decisions must be deterministic and traceable: company, field, candidate values, chosen value, rejected value(s), decision rule, official evidence locator, source IDs and reason. Do not hide route replacements, alias conflicts, priority changes or duplicate collapse.",
+    "Non-contact insights must be mediaCell-relevant, source-located, verbatim-quote-backed or explicitly labelled inference, and separated from contacts. Do not import unrelated OCR/other-project content.",
+    "Preserve the initial rejected package and scripts under work/mc007/initial_rejected/ before replacing them; move the MD cover note out of SEND_TO_VINAY rather than deleting it. No deletion or rm."
+  ],
+  "verification_and_return": [
+    "L0 must supply a deterministic verify_final_package.py and machine-readable QA receipts proving every acceptance criterion, including all 23 variant content reviews and all ZIP-member reviews.",
+    "L0 writes only a candidate return under work/mc007/L0_RETURN_CANDIDATE.md with worker IDs, outputs, hashes, formulas/recalc result and gaps. It must not claim L1 or independent acceptance.",
+    "After L0 completion, L1 will independently inspect bytes/content and commission a fresh verifier on opencode/nvidia/moonshotai/kimi-k3.1-pro (different provider from Claude L0), restricted to independent review and its own verification artifacts.",
+    "Only after the independent verifier passes will L1 write 05_returns/mediacell/MC-2026-12-14-007_return.md and a new STOP record restoring the owner hold. L0 does not stop schedules or write the final return/stop record."
+  ],
+  "excluded_scope": [
+    "No duplicate boss and no L1 edits to L0 output files",
+    "No external send or direct Vinay contact",
+    "No P05 content/agents, patient content or credentials",
+    "No new generic contact research or unverified contact inflation",
+    "No MD handoff as the final deliverable",
+    "No rights-cleared asset/outreach claim without separate explicit owner directive",
+    "No deletion, git push or additional work after independent verification except the owner hold"
+  ],
+  "delivery_status": "ready_for_existing_L0_final_content_rebuild",
+  "acknowledged": false,
+  "confidence": "high that current package is inventory-only and incomplete; final content verdict remains unverified"
+}

@@ -1,0 +1,91 @@
+{
+  "info": {
+    "id": "ses_da47ca924ffe9tdhzxxpeKPYSm",
+    "projectID": "802d3c355ad3af433de72db980549e9f2afc72de",
+    "agent": "notools",
+    "model": {
+      "id": "deepseek-v4.1-flash-free",
+      "providerID": "opencode",
+      "variant": "default"
+    },
+    "cost": 0,
+    "tokens": {
+      "input": 461,
+      "output": 16,
+      "reasoning": 537,
+      "cache": {
+        "read": 0,
+        "write": 0
+      }
+    },
+    "outcome": "failed",
+    "time": {
+      "created": 1796831663836,
+      "updated": 1796831676288,
+      "busy": 1796831663969,
+      "idle": 1796831664586
+    },
+    "title": "ROUTE_OK token only",
+    "location": {
+      "directory": "/Users/srujansai/Desktop/VS R&D CP"
+    }
+  },
+  "messages": [
+    {
+      "id": "msg_25b8357050013J4BvzrDGJrAL0",
+      "time": {
+        "created": 1796831663979
+      },
+      "text": "Reply with exact token ROUTE_OK only.",
+      "files": [],
+      "type": "user"
+    },
+    {
+      "id": "msg_25b835772001M4v6BcMNRa1Zhh",
+      "time": {
+        "created": 1796831663991,
+        "completed": 1796831664584
+      },
+      "type": "assistant",
+      "agent": "notools",
+      "model": {
+        "id": "deepseek-v4.1-flash-free",
+        "providerID": "opencode",
+        "variant": "default"
+      },
+      "content": [],
+      "snapshot": {
+        "start": "f92c1e5b7d59b7ae4f8da85079479a3f6fe71021",
+        "end": "f92c1e5b7d59b7ae4f8da85079479a3f6fe71021",
+        "files": []
+      },
+      "finish": "error",
+      "error": {
+        "type": "provider.free-limit",
+        "message": "Free usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models.",
+        "status": 429,
+        "response": {
+          "body": "{\"type\":\"error\",\"error\":{\"type\":\"FreeUsageLimitError\",\"message\":\"Free usage limit reached. Free models work in OpenCode (https://opencode.ai); subscribe to OpenCode Go to keep going: https://opencode.ai/go\"}}"
+        },
+        "retryAfterMs": 30024000
+      }
+    },
+    {
+      "id": "msg_25b8359ca001Ye5eJzdGvtGeri",
+      "time": {
+        "created": 1796831664586
+      },
+      "type": "idle",
+      "outcome": "failed",
+      "error": {
+        "type": "provider.free-limit",
+        "message": "Free usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models.",
+        "status": 429,
+        "response": {
+          "body": "{\"type\":\"error\",\"error\":{\"type\":\"FreeUsageLimitError\",\"message\":\"Free usage limit reached. Free models work in OpenCode (https://opencode.ai); subscribe to OpenCode Go to keep going: https://opencode.ai/go\"}}"
+        },
+        "retryAfterMs": 30024000
+      }
+    }
+  ]
+}

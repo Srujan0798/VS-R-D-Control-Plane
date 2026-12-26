@@ -1,0 +1,36 @@
+{
+  "event": "DOWNLOADS_MIGRATION_ADDENDUM",
+  "recorded_at": "2026-12-17T17:20:00+05:30",
+  "operations": [
+    {
+      "scope": "DESKTOP_ROOT",
+      "classification": "MEDICAL_RX",
+      "disposition": "QUARANTINED_NON_EXECUTING_REVIEW",
+      "before": "/Users/srujansai/Desktop/run_ocr_on_originals.py",
+      "after": "/Users/srujansai/Desktop/Med Dataset/_autonomy/review_inbox_2026-12-17/run_ocr_on_originals.py",
+      "sha256": "7aa2c4063f2836381ea016a3257881fdc654becc050241a31fc0cec8fa95fde4",
+      "bytes": 6635,
+      "source_absent_after_move": true,
+      "destination_hash_verified": true,
+      "executed": false,
+      "authoritative": false
+    },
+    {
+      "scope": "DESKTOP_ROOT",
+      "classification": "CONTROL_PLANE",
+      "disposition": "QUARANTINED_TRUNCATED_STUB",
+      "before": "/Users/srujansai/Desktop/DAILY_CONTROL_PLANE_EXECUTION_PROTOCOL_2026-12-17.md",
+      "after": "/Users/srujansai/Desktop/VS R&D CP/02_memory/sources/downloads_migration_quarantine/2026-12-17/desktop_root_truncated_stubs/DAILY_CONTROL_PLANE_EXECUTION_PROTOCOL_2026-12-17.md",
+      "sha256": "5b47c4a3527a4c87fe73e3719b9dcb2a5e2027840664371efd4935bca339e3a1",
+      "bytes": 3,
+      "source_absent_after_move": true,
+      "destination_hash_verified": true,
+      "authoritative": false
+    }
+  ],
+  "manifest": "/Users/srujansai/Desktop/VS R&D CP/02_memory/sources/DOWNLOADS_MIGRATION_MANIFEST.csv",
+  "appended_rows": 2,
+  "manifest_rows_after_append": 81,
+  "no_deletion": true,
+  "note": "Both residual Desktop owner-review dispositions resolved mechanically; no execution or authoritative adoption."
+}

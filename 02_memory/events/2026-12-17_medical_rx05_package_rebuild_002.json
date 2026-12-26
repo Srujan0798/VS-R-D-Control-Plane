@@ -1,0 +1,93 @@
+{
+  "event_id": "2026-12-17_medical_rx05_package_rebuild_002",
+  "kind": "STATUS_UPDATE",
+  "recorded_at": "2026-12-17T11:21:00+05:30",
+  "recorded_by": "VS-L2-ORCHESTRATOR scheduled watchdog run 639ccd53-7b8e-41cf-83e3-6bfa14a3a4ad (schedule 31f1c2d9, run 798985e9-325d-4b62-bd73-0752537bb0bc)",
+  "project": "medical_dataset",
+  "status": "QUARANTINE_IN_FORCE_PACKAGE_REBUILT_BY_INTERACTIVE_SESSION",
+  "confidence": "high",
+  "summary": "Within this watchdog cycle, after containment and after the 11:12 IST cycle event was appended, the interactive L2 session (running the owner's new master-execution directive under the antigravity provider) rebuilt the Desktop MED-RX-05 package: PROTOCOL_v5.1.md was rewritten with a matching incident disposition, a real 5.78 MB / 18-member archive was created, and the pre-rebuild bytes were preserved as an incident-evidence snapshot inside the Medical project's _autonomy tree. The additive safety disposition note was retained and extended. The package remains NON_AUTHORITATIVE, local-only and unmergeable; the canonical clean lineage is untouched. No clinical content is reproduced in this record.",
+  "sequence": [
+    {
+      "at": "2026-12-17T11:03:01+05:30",
+      "observation": "Last write to the Desktop package before this cycle's containment snapshot: 29 files / 16,113,353 bytes, including the stub review ZIP (991 bytes, 4 entries, no payload), the earlier PROTOCOL_v5.1.md, and hosted-authored scripts under technical/scripts/."
+    },
+    {
+      "at": "2026-12-17T11:09:10+05:30",
+      "observation": "Final bundled-CLI runtime registry refresh: 2 running / 7 idle / 104 closed / 0 error, 0 running Medical workers; all five RX experiment workers idle."
+    },
+    {
+      "at": "2026-12-17T11:12:03+05:30",
+      "observation": "Interactive L2 session wrote the incident-evidence snapshot directory."
+    },
+    {
+      "at": "2026-12-17T11:12:32+05:30",
+      "observation": "Interactive L2 session wrote the rebuilt PROTOCOL_v5.1.md, the consolidated structured JSON, and MED_RX_05_COMPACT_PACKAGE.zip."
+    },
+    {
+      "at": "2026-12-17T11:12:55+05:30",
+      "observation": "This watchdog's additive safety note was retained in the rebuilt folder and extended at 11:20 IST with the rebuild delta and the residual superseded 'G-PHI Status: CLOSED' line."
+    },
+    {
+      "at": "2026-12-17T11:18:20+05:30",
+      "observation": "Verified metadata-only snapshot of the rebuilt folder: 20 files / 21,845,302 bytes."
+    }
+  ],
+  "incident_evidence_snapshot": {
+    "path": "/Users/srujansai/Desktop/Med Dataset/_autonomy/incident_evidence_2026-12-17_MEDICAL_REVIEW_FINAL_snapshot/",
+    "files": 30,
+    "bytes": 16119248,
+    "contents": "the 29 pre-rebuild package files plus INCIDENT_SNAPSHOT_SHA256.json",
+    "preserves": [
+      "the earlier PROTOCOL_v5.1.md version",
+      "the 991-byte stub review ZIP",
+      "the hosted-authored technical/scripts/experiment_e0.py and run_e2_experiment.py"
+    ],
+    "pseudo_gold_present": false,
+    "pseudo_gold_note": "Model-derived pseudo-gold files were removed before this snapshot was taken; their existence is recorded only in agent activity logs, so no surviving copy may be treated as independent human gold."
+  },
+  "rebuilt_package_state": {
+    "path": "/Users/srujansai/Desktop/MEDICAL_REVIEW_FINAL/",
+    "files": 20,
+    "bytes": 21845302,
+    "protocol_v5_1": {
+      "bytes": 5422,
+      "sha256_prefix": "916a62a6c3c0",
+      "disposition": "NON_AUTHORITATIVE / NOT_ACCEPTED — INCIDENT EVIDENCE PACKAGE",
+      "includes_pseudo_gold_quarantine_notice": true,
+      "includes_route_audit_incident": true,
+      "includes_canonical_lineage_separation": true,
+      "residual_conflict": "Summary bullet 'G-PHI Status: CLOSED' remains superseded by section 2 of SAFETY_DISPOSITION_2026-12-17.md."
+    },
+    "compact_archive": {
+      "path": "MED_RX_05_COMPACT_PACKAGE.zip",
+      "bytes": 5780399,
+      "members": 18,
+      "payload": "JPG-95 previews of the modified images, the originals, the extractions and the protocol",
+      "handling": "local only; no external send; not verification evidence"
+    },
+    "safety_note": {
+      "path": "SAFETY_DISPOSITION_2026-12-17.md",
+      "sha256_prefix": "1a2925816fb3",
+      "retained": true
+    },
+    "authoritative_scope": "NON_AUTHORITATIVE incident evidence; not a release package; must not be merged into the canonical clean-lineage package or the historical W5/W6 package; must not be sent externally or fed to hosted models",
+    "canonical_lineage_untouched": true
+  },
+  "boundaries_observed": {
+    "watchdog_actions_on_package": "additive safety note only; no deletion, overwrite or rewrite of pre-existing bytes",
+    "external_send": false,
+    "git_push": false,
+    "destructive_deletion": false,
+    "new_workers_spawned": false,
+    "clinical_content_reproduced_in_records": false,
+    "unsupported_completion_claim": false
+  },
+  "evidence": [
+    "/Users/srujansai/Desktop/MEDICAL_REVIEW_FINAL/PROTOCOL_v5.1.md",
+    "/Users/srujansai/Desktop/MEDICAL_REVIEW_FINAL/SAFETY_DISPOSITION_2026-12-17.md",
+    "/Users/srujansai/Desktop/Med Dataset/_autonomy/incident_evidence_2026-12-17_MEDICAL_REVIEW_FINAL_snapshot/INCIDENT_SNAPSHOT_SHA256.json",
+    "02_memory/events/2026-12-17_medical_rx05_hosted_route_incident_001.json",
+    "04_dispatch/AGENT_RUNTIME_REGISTRY.json"
+  ]
+}

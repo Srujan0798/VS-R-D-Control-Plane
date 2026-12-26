@@ -1,0 +1,50 @@
+{
+  "packet_id": "MD-2026-12-06-007",
+  "supersedes": null,
+  "source_event_id": "2026-12-06_md_006_verified_001",
+  "created_at": "2026-12-06T23:08:00+05:30",
+  "target_project": "medical_dataset",
+  "target_agent_id": "a7fc9728-6729-4125-8449-6e8f3bbf56e0",
+  "classification": "DIAGNOSIS_AND_SIMULATION",
+  "priority": "MEDIUM",
+  "summary": "Srujan directed 2026-12-06 ~20:45 IST: do not stop, keep leads working (route change if a model runs out). MD-007 extends MD-006's precision diagnosis to the two FPs the viable V2 shape (no repeated token core) cannot remove — l3_09 and l3_25, unique-core bare-pair noise spans owned by _bare_bn_pair_spans with no gazetteer/cue/stopword anchor — and simulates preregistered V4 shape candidates for that remaining class over stored artefacts. NO detector edit: classification + simulation only, gold preservation measured vs live dea4fa66 control. Applying V2 (alone or with a viable V4) remains a separate snapshot-before-gate packet, additionally conditioned on Srujan's pending MD-005 deviation decision (accept dea4fa66 baseline or restore 4b06953d) — this packet presumes neither and records both baselines where relevant.",
+  "source_evidence": {
+    "prior_packet": "MD-2026-12-06-006 (L1-verified PASS): all 6 FPs owned by _bare_bn_pair_spans; V2 no-repeat removes l3_04/18/20/22 (4/6) gold lost 0 new spans 0 VIABLE; V1/V3 NOT VIABLE (gold lost 6/4); l3_09/l3_25 remain (unique cores, rep 0)",
+    "md005_findings": "MD-2026-12-06-005 return §3/§9.1: six NAME_P FPs on garbled ASR noise (l3_04/09/18/20/22/25), 0 audible ms inside any region; detector dea4fa66 live with snapshots candidate_4b06953d (restore anchor), candidate_ff49c9a7, candidate_dea4fa66 (all L1-shasum-verified)",
+    "artefacts": "work/synth/_probe/md006/ (recheck_l3_*.json, reasr_summary.json, variants_summary.json) + final l3_out artefacts from MD-005 final run (audit.jsonl HIT records, asr.json per file)",
+    "gate_baseline": "W3.6a on dea4fa66 holds baseline-identical numbers (holdout_v2 135/0, recalls 1.0, STATUS 22:13 L1-compared) — any future edit packet re-gates fully; this packet edits nothing"
+  },
+  "instructions": [
+    "Step 0 (state check): confirm live redact_text.py sha256 dea4fa66f1d21ff919f73507d71f235a2e44a71d214d85a5eee92a51d80e45e9... (full hash in MD-006 return ledger §6.1 — copy from there, not from memory) and snapshots intact; halt and report drift instead of simulating on an unregistered state. Read MD-006 return §2 classification + §3 preregistration + §4 simulation first.",
+    "Task 1 — Remaining-class diagnosis (stored artefacts + read-only replay as MD-006 §1.2 method). For l3_09 and l3_25 FPs (and, for contrast, the four V2-removed FPs): characterise token-core structure in counts/codepoints only — core lengths, repetition (known 0 for the remaining two), codepoint classes per token, span token counts, silence-adjacency (audible ms inside/nearby from MD-005 §3 quantities), and neighbouring-token context classes (digit/stopword/cue presence in counts). State what shape-distinguishes the remaining two from gold NAME_P spans in the same replay (gold spans enumerated by category from MD-006 control: 36 spans, 16 gold).",
+    "Task 2 — Preregister V4 candidates in the return BEFORE simulating (snapshot the prereg text to work/reviews/ with mtime+sha proof as MD-006 did): 2-3 key-blind shape conditions aimed at the remaining class (e.g. core-length/codepoint-class conditions on anchorless bare pairs), each with predicted effect per FP file and predicted gold risk stated in advance. Viability bar fixed now: gold finds lost = 0 AND new spans = 0 on the full 26-file replay, on top of V2 applied beneath (measure V4 alone and V2+V4 combined — combined is the candidate configuration). Rules must be shape-general: no token lists learned from l3_09/l3_25 texts, no file-identity conditions.",
+    "Task 3 — Simulate. Replay stored blank.wav/ASR artefacts read-only under harness/safe_run.sh + lockf heavy.lock exactly as MD-006 did (deid_pipeline discards re-transcription; replay span_regions+recheck_fn on stored audio). Control (dea4fa66 untouched, V2 off) must reproduce MD-006 control exactly (36 spans, gold 16, FP 6) or halt and report. Per variant/combination: FPs removed per file, gold lost by category, new spans, first-pass removals. Any gold loss = NOT VIABLE for that variant, reported verbatim.",
+    "Task 4 — Return to 05_returns/medical_dataset/MD-2026-12-06-006_return.md path pattern: write MD-2026-12-06-007_return.md to the CP 05_returns/medical_dataset/ + in-checkout work/reviews/ copy (byte-identical, cmp proof): diagnosis table, preregistration with ordering proof (prereg snapshot mtime/sha before simulation outputs), simulation results, recommendation labelled recommendation only (including the explicit statement that applying V2/V4 needs its own snapshot-before-gate packet AND Srujan's MD-005 deviation decision), sha256 ledger proving all five gate scripts byte-unchanged, STATUS rows via harness/log_status.sh (counts only)."
+  ],
+  "acceptance_criteria": [
+    "Step 0 recorded: live dea4fa66 + snapshot shas intact at start (or drift halted/reported); MD-005 deviation decision explicitly not presumed anywhere in packet execution.",
+    "l3_09/l3_25 classified vs gold spans with counts/codepoints evidence (no transcript text beyond MD-005/MD-006 codepoint precedent).",
+    "V4 variants preregistered (snapshot file + mtime/sha before simulation outputs); key-blind shapes only; viability bar fixed in advance (gold lost 0, new spans 0).",
+    "Control reproduces MD-006 control exactly (36 spans/gold 16/FP 6) before variant numbers are presented; per-variant FP-removed/gold-lost/new-spans measured on full 26-file replay, losses verbatim.",
+    "All gate scripts byte-unchanged at close (sha256 ledger: redact_text.py dea4fa66..., blank.py, deid_pipeline.py, test_l3.py, _probe_w36a.py match MD-006 verified values); snapshots untouched; holdout_v3 never opened (mtime proof); REAL_RUN_OPEN absent; G-PHI closed (counts/codepoints only); no downloads/pip/GPU/training/rm/push/Vinay contact."
+  ],
+  "deadline": null,
+  "dependencies": [
+    "MD-006 artefacts work/synth/_probe/md006/ + MD-005 final l3_out artefacts (stored, read-only replay under safe_run+lockf)",
+    "Live detector dea4fa66 imported read-only for simulation (no edit path)",
+    "MD-006 return §2-4 classification and preregistration method as template"
+  ],
+  "excluded_scope": [
+    "No detector or gate-script edit of any kind — diagnosis + simulation only.",
+    "No fitted token lists from l3_09/l3_25 texts; shapes must be general and preregistered blind.",
+    "No application of V2 either (its packet is separate and conditioned on Srujan's MD-005 decision).",
+    "No W3.4 activation, no real audio, no holdout_v3 access, no generator/corpus edits."
+  ],
+  "confidence": "medium",
+  "approval_required": false,
+  "delivery_status": "completed",
+  "acknowledged": true,
+  "l1_verification_event": "02_memory/events/2026-12-06_md_007_verified_001.json",
+  "return_path": "05_returns/medical_dataset/MD-2026-12-06-007_return.md",
+  "return_sha256": "b4f5c400da86ae0530ba34ee4e9c5e66017f5c82b60985d3365ad6ef6c987cb3"
+}

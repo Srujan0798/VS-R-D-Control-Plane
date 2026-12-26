@@ -1,0 +1,26 @@
+{
+  "event_id": "2026-12-06_vv_025_verified_001",
+  "ts": "2026-12-06T23:48:00+05:30",
+  "type": "L1_RETURN_VERIFICATION",
+  "project": "vault_vision",
+  "packet_id": "VV-2026-12-06-025",
+  "executing_agent_id": "034edeb7-c7ac-416e-9aaf-2ad8fbe8e0e9",
+  "agent_lifecycle_at_verification": "idle/closed (finished)",
+  "return_path": "05_returns/vault_vision/VV-2026-12-06-025_return.md (L1-copied byte-identical from South workspace)",
+  "return_sha256": "08d421ae444b240c476f0a7251601816ab15f099ea33d3b25f9500e33e26d7ef",
+  "verdict": "PASS, no defects. All six send-package components present and hashed; queue recount exact; nothing sent or edited.",
+  "claims_confirmed": [
+    {"claim": "Return 08d421ae...; WT ea6601f0... header Status: CLOSED; queue file 728af16b...", "evidence": "L1 shasum reproduces all; WT head CLOSED", "confidence": "high"},
+    {"claim": "LABEL_QUEUE.csv recounted independently: 4,331 data rows; Hindi 653, Punjabi 721, Sanskrit 475, Gujarati 426, Sindhi 335, Telugu 261, Bodo 254, Kannada 185, Bengali 179, Nepali 137, Assamese 134, Manipuri 120, Tamil 103, Dogri 74, Malayalam 74, Santali 60, Urdu 58, Odia 56, Mixed 16, Kashmiri 10 (sum 4331)", "evidence": "L1 csv DictReader count by language column — exact match incl. Dogri AND Malayalam 74 each (agent summary's combined listing resolved)", "confidence": "high"},
+    {"claim": "All six components present under drafts/: LABELING_SOP.md (4,307 B), LABELING_SAMPLES.zip (1,989,463 B, sha 8f5d6fb6...) + directory twin, LABELING_RECORDING/labelling_demo.mp4 (sha 38698505...), CHECK_BEFORE_SEND.md unsigned (11 items unchecked), DISK_NOTE.md NOT SENT-gated", "evidence": "L1 ls + shasum spot checks (zip + mp4 prefixes match census); census JSON/checklist sidecar hashes in return ledger; SOP internal '(540-row queue...)' text vs actual 4,331 flagged for owner with no edit made (correct handling)", "confidence": "high"},
+    {"claim": "Boundaries held: candidate 8cea6d0b + hard-negatives 03c90b7d unchanged (L1 shasum); no send/copy/zip/split; scratch inside harness only", "evidence": "shasums; return boundary record"}
+  ],
+  "defects_found_in_the_return": [],
+  "substantive_finding": "The labelling send package is materially ready pending owner acts: all six components exist with hashes, zip contents match directory (8/8), queue claim 4,331 confirmed exactly. Two owner items surfaced: (1) SOP text internally says '(540-row queue...)' while the actual queue is 4,331 rows — owner should correct/confirm before sending (lead flagged, did not edit); (2) CHECK_BEFORE_SEND gate is unsigned (all 11 items unchecked, Date read blank) and DISK_NOTE is gated on it; Vinay hiring remains the external prerequisite per VV-L01. Nothing was sent anywhere by this packet.",
+  "risks_carried_forward": [
+    "SOP 540-row internal figure is stale vs 4,331 queue — sending as-is would misstate package size; owner correction needed pre-send.",
+    "Zip/directory twin correspondence verified by content hashes in census; re-verify at actual send time if artefacts change."
+  ],
+  "next_dispatch": "VV-2026-12-06-026 (VV-L09 methodology-docs readiness census + diff-protocol spec draft, WT first) — keep-working directive, fresh lead on tinsel route",
+  "confidence": "high"
+}

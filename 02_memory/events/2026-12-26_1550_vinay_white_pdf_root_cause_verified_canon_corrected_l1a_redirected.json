@@ -1,0 +1,87 @@
+{
+  "event_id": "2026-12-26_1550_vinay_white_pdf_root_cause_verified_canon_corrected_l1a_redirected",
+  "timestamp_ist": "2026-12-26T15:50:00+05:30",
+  "actor": "VS-L2-ORCHESTRATOR",
+  "owner_input_ref": "O-1158 (verbatim re-delivery of O-1157; nothing new to ingest)",
+  "type": "root_cause_verified_and_canon_corrected",
+  "summary": "L2 verified on disk the true root cause of Vinay's white PDF panel, found the canon's recorded diagnosis was wrong, corrected it, and redirected L1-A to the real end deliverable (per-title master-rights register).",
+  "verified_findings": {
+    "white_pdf_root_cause": "Source PDF is never fetched unless the user first clicks a navigable row. App.tsx:45-77 gates loading on sourceAvailability(selection, result.pages).navigable; domain/source.ts makes a row navigable only when FOUND with valid page+bbox+coordinateSpace; PdfViewer.tsx renders a 0x0 .pdf-page container plus a one-line placeholder when source is null. That is Vinay's [14:26] 'I am getting white' and [16:03] 'you can see a small box above'.",
+    "hypotheses_disproved": [
+      "Worker missing: FALSE. prod GET /assets/pdf.worker.min-CIqJB0yW.mjs returns HTTP 200, 1,271,915 bytes. Earlier 404s were L2 probing wrong paths.",
+      "Viewer is text-based and cannot render scanned pages: FALSE. It is pdf.js canvas (pdfjs-dist ^6.5.438; pdfjsSource.ts uses page.render({canvas, canvasContext, viewport})), which rasterises scanned pages correctly.",
+      "Corpus is all scanned: FALSE. Only 4 of 14 PDFs have 0 text chars (Dubuzz (2) 22p, Dubuzz (3) 22p, Etisalat (2) 32p, Etisalat (3) 32p). The other 10 carry 8,652-66,526 text chars."
+    ],
+    "canon_correction": {
+      "file": "02_memory/knowledge/VINAY_CALL_2026-12-25_REQUIREMENTS.md",
+      "section": "4",
+      "wrong_claim": "100% scanned, 0 of 22 pages have a text layer, a viewer built for text shows white",
+      "new_size_bytes": 13996,
+      "new_sha256": "b24d19c36ea967c9bb3cdd232468638b278ec1cfa20e87c5ee8d80a417bb787e",
+      "original_preserved": "struck through, retained as history"
+    },
+    "provenance_verified": {
+      "main_pdf": "Dubuzz Event - REV_Executed (2).pdf",
+      "sha256": "0109d5f5f01f3c62a0751ea25f134f654e9586fe5df22d1ba47cf877561653db",
+      "note": "Byte-identical to the sha256 recorded in TA-C1A12E9C9D313DD1.export.csv despite the CSV naming the file (1).pdf. The CSV is genuinely that PDF's output and is a valid self-consistency baseline. It is NOT independent ground truth; the TA- run-id prefix is our own export."
+    },
+    "export_quality_on_vinay_document": {
+      "rows": 14,
+      "found": 8,
+      "needs_review": 6,
+      "rows_with_bbox_quote_page_confidence": 11,
+      "rows_with_no_provenance": 3
+    },
+    "end_deliverable_gap": {
+      "vinay_requirement": "[21:23] create this table; [26:27] the format of this CSV file, the rights register, master rights",
+      "target_schema": "master data rights.xlsx, 47 columns, 100 rows, one row per title",
+      "our_current_output": "28 columns, 14 rows, one row per extracted field",
+      "fields_that_map": "approximately 3 of 14",
+      "implementation_exists": false,
+      "rights_are_binary": "[22:16] which rights if it's there it's yes otherwise no",
+      "explicitly_not_targets": "Star Cast, IMDb, Genre, Synopsis, Trailer Links, Negative, Material Availability, VLD ([22:10]); payment excluded from final table ([23:11])",
+      "missing_column": "type_of_rights after exclusivity, called 'very important' by Vinay ([19:37-20:14])"
+    }
+  },
+  "production_probes": {
+    "theme_a": {"root": 200, "api_health": 200, "api_runs": 401, "release_version": "TA-V1.3", "engine_version": "1.1.0"},
+    "theme_b": {"root": 200, "healthz": 200, "api_health": 401, "uptime_sec": 243979.0, "expected_uptime_sec": 243979.1, "drift_sec": 0.1, "restarts": 0}
+  },
+  "fleet_truth": {
+    "count": 3,
+    "running": ["2a3aa31c-bfa3-4bac-8c7e-f7277890d696 (L2)"],
+    "idle": ["0bb2c9ae-87e1-403b-aee4-b88c34b49f4e (L1-A)", "d2b0e11f-1da6-4649-8781-02e7fd690ffb (out-of-workflow preserved exception)"],
+    "closed_or_absent": ["L1-B 1e8cc17e", "L1-SB e0aedde9", "L1-MED 23cd346f", "L1-MC 1daba984"],
+    "note": "Fleet has collapsed again. L2 deliberately did not wake the four closed lanes: today's call is entirely Theme A and the owner's standing direction is that non-expectation background work is waste. Recorded as a decision the owner may overrule, not made silently."
+  },
+  "actions_taken": [
+    "Sent L1-A one bounded L1-level directive (messageId 3fd029c9-6b1b-41bb-b6c8-c469089a8796) naming the verified root cause, the corrected diagnosis, the end-deliverable gap, priority order, hard fences and required return format. L2 specified no workers and no models.",
+    "Corrected 02_memory/knowledge/VINAY_CALL_2026-12-25_REQUIREMENTS.md section 4.",
+    "Appended DELTA to 01_portfolio/CURRENT_LIVE_STATE.md."
+  ],
+  "owner_decision_required": {
+    "item": "Authorize a Theme A frontend redeploy",
+    "why": "The white-screen fix is frontend-only and engine-untouched, but L2 cannot deploy and will not. Until authorised, Vinay continues to see a blank PDF panel.",
+    "blocking": true,
+    "other_theme_a_items_owner_gated": false
+  },
+  "guardrails_maintained": {
+    "deploy": false,
+    "prod_change": false,
+    "project_code_written_by_l2": false,
+    "worker_dispatch": false,
+    "model_routing": false,
+    "external_contact": false,
+    "git_push": false,
+    "g_phi": "no medical images, prescription OCR text or MEDICAL_REVIEW_FINAL clinical content opened or copied",
+    "credentials_printed": false,
+    "owner_impersonation": false
+  },
+  "open_items": [
+    "Fleet collapse: L1-B, L1-SB, L1-MED, L1-MC closed/absent; restart is an owner decision.",
+    "Prod still serves stale TA-V1.3 bundle c9332c4b18ac29883aef3861e8ac0ae6ad2d0d9d7bf43d2bc2e8190fd265f545, which matches neither local dist build (739a0cb1..., 7f59c36a...).",
+    "Theme B registry figure 'blind emotion accuracy 36.7% (n=30, p=0.344)' may rest on interim silver labels the project's own checkpoint forbids for final evaluation. Do not quote to Vinay until L1-B states interim vs frozen-v4.",
+    "07_training/ still has no artifact covering the 25 Dec 16:05 call findings; newest is 25 Dec 15:11, pre-call.",
+    "06_reports/2026-12-25_ULTIMATE_EVOLUTION_EXECUTION_18.md and 06_reports/2026-12-26_ULTIMATE_EVOLUTION_EXECUTION_19.md are hermetic-reproducibility audits that consumed effort while the product did not move. This is the class of work the owner called worthless; preserved as evidence, not deleted."
+  ]
+}

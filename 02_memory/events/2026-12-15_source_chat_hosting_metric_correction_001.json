@@ -1,0 +1,25 @@
+{
+  "event_id": "2026-12-15_source_chat_hosting_metric_correction_001",
+  "type": "verified_source_and_execution_checkpoint",
+  "recorded_at": "2026-12-15T00:35:00+05:30",
+  "source_event": "2026-12-14_owner_overnight_execution_001",
+  "sources": {
+    "ingest_manifest": "02_memory/sources/whatsapp/2026-12-14/overnight_ingest/INGEST_MANIFEST.json",
+    "vinay_return": "04_dispatch/central/VINAY_OVERNIGHT_SOURCE_RETURN_2026-12-14.json",
+    "nilesh_return": "04_dispatch/central/NILESH_OVERNIGHT_SOURCE_RETURN_2026-12-14.json",
+    "nilesh_8100": "04_dispatch/central/NILESH_8100_OBSERVATIONS_2026-12-15.json"
+  },
+  "verified_execution": {
+    "theme_b_hosting": "L1 accepted at 05_returns/zee/THEME_B_HOSTING_L1_ACCEPTANCE_2026-12-15.md; VaultStack loopback port 8101 remains live; 14/14 accepted video and timestamp ranks reproduced independently",
+    "metric_correction": "Literal timestamp Hit@5=0.7857 and MRR@5=0.6667; previous 0.9286/0.6871 values are Hit@10/MRR@10. Video metrics unchanged. Original return preserved; correction at 05_returns/zee/THEME_B_METRIC_CORRECTION_2026-12-15.json",
+    "nilesh_draft": "05_returns/zee/NILESH_HOSTING_AND_METRIC_CORRECTION_DRAFT_2026-12-15.txt; NOT SENT"
+  },
+  "source_deltas_for_next_stages": {
+    "theme_b_method": "Nilesh's Qwen/SigLIP fusion, voice/visual routing and top-k reranker are hypotheses requiring fresh evaluation, not accepted improvements",
+    "second_brain_schema": "Vinay's outcome and emotion-across-geographies concepts are additive future requirements, not current demo capability",
+    "mediacell_scope": "Older Vinay wording asks for people/contacts/job titles at model-training labs; current MC-007 company/project consolidation remains the owner's active requirement. Record as possible separate contact layer, not a blocker or silent substitution"
+  },
+  "memory_updates": ["raw.md", "raw_refined.md", "00_governance/STANDING_ORDERS.md", "01_portfolio/CURRENT_LIVE_STATE.md", "01_portfolio/project_registry.yaml", "04_dispatch/SWARM_REGISTRY.json"],
+  "external_send": false,
+  "confidence": "high for reproduced hosting/metrics/source paths; medium for ASR-derived intent where speaker labels are absent"
+}

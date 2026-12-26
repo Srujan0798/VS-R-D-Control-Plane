@@ -1,0 +1,24 @@
+{
+  "event_id": "2026-12-07_source_consolidation_001",
+  "recorded_at": "2026-12-07T16:00:00+05:30",
+  "kind": "SOURCE_FILE_CONSOLIDATION",
+  "manifest": "02_memory/sources/DOWNLOADS_CONSOLIDATION_2026-12-07.tsv",
+  "verification": {
+    "manifest_records": 12,
+    "destinations_hash_verified": 12,
+    "errors": 0,
+    "downloads_project_sources_remaining": 0,
+    "verification_command": "Python TSV reader recomputed SHA-256 for every destination and listed remaining Downloads items"
+  },
+  "dispositions": [
+    "VaultStack-RD-Control-Plane-Hack7-Complete.zip preserved as INCEPTION_REFERENCE_ONLY under 02_memory/sources/control_plane_setup; 35 current-identical members, 7 superseded, no overlay",
+    "VS-RDCP-Owner-Operating-Pack.zip preserved as SUPPLEMENTARY_REFERENCE_ONLY; deployment and governance replacement rejected; internal 13/13 checksums passed",
+    "new-20261204T140007Z-1-001.zip and older Vinay ZIP moved to quarantine after byte-identical canonical matches",
+    "General community source preserved in CP; RAG/Medical/Vault Vision community exports preserved in their own project source folders",
+    "Latest Vinay (1).zip preserved separately; canonical _chat_2026-12-07.txt extracted once; 13 appended messages and 10 timestamp corrections ingested",
+    "R2 Otter payloads preserved in South as an external interview, not a Vinay call"
+  ],
+  "unchanged": "Unrelated Downloads content was left untouched, including resumes, AirG.A.P/minus1rc material and newly appeared artwork. rwx-dan-manges.mp4 remains pending any demonstrated project relevance and was not moved on a guess.",
+  "privacy": "No patient audio/text was copied into CP. No raw archive was overlaid onto live governance and no source evidence was permanently deleted.",
+  "confidence": "high"
+}

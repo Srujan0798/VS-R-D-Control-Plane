@@ -1,5 +1,5 @@
 #!/bin/bash
-K="/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge"; cd "$K"
+K="/Users/srujansai/Desktop/VS R&D CP/02_memory/knowledge"; cd "$K"
 W=$1; IFS=',' read -ra MODELS <<< "$2"; OUT=$3; IN=$4
 for a in 1 2 3 4 5 6; do
   [ -s "$OUT" ] && [ $(wc -w < "$OUT") -gt 300 ] && break

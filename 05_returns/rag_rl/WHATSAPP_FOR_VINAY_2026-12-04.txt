@@ -1,0 +1,13 @@
+Hi Vinay — my thinking first: the pipeline's number checker has not produced a wrong number in the current company runs; the real gap is still coverage on normal companies' balance sheets. We have now run the second fix across the 12 companies plus Reliance: 2 of 13 companies meet the current binding check, 11 still fail coverage, and 0 wrong values were produced. Next I will register and run the row-name/column-detection fix, then rerun the full set and report the result honestly.
+
+On your asks from yesterday's call:
+
+1. The company data — the filled checklists (Reliance + the twelve companies) and example outputs are attached. The full filing set is 3,194 files and is ready to share; tell me your preferred way and I will prepare the handover.
+
+2. Vision/OCR — the core system passed all 25 tests and 16 independent checks. Both papers you shared are read end to end with page-marked notes. The no-GPU pilot preparation is complete, five candidate models are pinned and checksum-verified, and the signed training gate is >=85% on the independent validation protocol with a 6-hour GPU cap. No training has run yet. One protocol gap remains: this corpus has no writer IDs, so the independent-writer split is currently only document-disjoint.
+
+3. Medical — the aggregate review is attached. Our own held-out suites pass, but the harder independently written gate still fails: 22 of 120 lines contain missed or wrongly split personal information. The Bengali-script and category fixes are in progress; no real patient recording has been processed. One thing we need from you: who gives consent for the doctor-patient recordings and what agreement covers them.
+
+Everything measured, nothing hidden. And from the call: the method is the checker — the figure path uses no model — and the long timing run stands (300 calls, 32.32 minutes against a registered bar of 37.43).
+
+From you: the way you want the filings shared, who gives consent for the recordings, and whether the document-disjoint proxy is acceptable for the Vision pilot's independent-writer gate.

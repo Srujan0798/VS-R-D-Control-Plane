@@ -1,0 +1,341 @@
+{
+  "acceptance_granted": false,
+  "acceptance_probe": "refused",
+  "bundle_bytes": 94359,
+  "bundle_check_states": {
+    "anchored-evidence-currency": "UNRESOLVED",
+    "contradiction-detection": "FAIL",
+    "current-truth-promotion": "PASS",
+    "evidence-claim-measurement": "FAIL",
+    "instruction-reduction": "PASS",
+    "source-path-integrity": "BLOCKED",
+    "stakeholder-omission": "NOT_RUN"
+  },
+  "bundle_classification": "CURRENT",
+  "bundle_path": "06_eval/context_assembly/live_request_e16.json",
+  "bundle_returncode": 0,
+  "bundle_schema": "context-assembly-2",
+  "bundle_sha256": "40e23f7a491ec019c6762aa3c6ce112d5df3dfb2ebacfdc0023b996437912423",
+  "census_path": "06_eval/raw_census/e16_census.json",
+  "census_sha256": "591ebc458a3e1c8b9b7dd7dee12fcbb610f44d8d5fb1f8f7cc53cf6c7d92df28",
+  "child_env_has_pythonpath": false,
+  "citation_attempted": true,
+  "citation_binds": true,
+  "citation_bytes": 9640,
+  "citation_classification": "CURRENT",
+  "citation_path": "06_eval/raw_census/live_citation_sample_e16.json",
+  "citation_returncode": 0,
+  "citation_schema": "raw-oid-citation-sample-2",
+  "citation_sha256": "7992ffb0a2ffd0b205a98c580790e96a4f662350a519a8d47184ec53e7a84f3b",
+  "classification_root": "snapshot",
+  "code_manifest": [
+    {
+      "bytes": 71597,
+      "copy_path": "scripts/context_assembly.py",
+      "path": "scripts/context_assembly.py",
+      "role": "producer",
+      "sha256": "08c639fd6ac53ad22e930a9cc739fbcea660268f688a0a2e2d594a85192bb09a",
+      "status": "PRESENT"
+    },
+    {
+      "bytes": 58016,
+      "copy_path": "scripts/raw_census.py",
+      "path": "scripts/raw_census.py",
+      "role": "producer",
+      "sha256": "35e59501ed756a3e1550708f6c30674aa8387538ae9830beebc8ce65c11c6e28",
+      "status": "PRESENT"
+    },
+    {
+      "bytes": 12191,
+      "copy_path": "scripts/evidence_claims.py",
+      "path": "scripts/evidence_claims.py",
+      "role": "producer_dependency",
+      "sha256": "c71e8c74ab5bfa0bc41b98bf5a427e6a8223e05dff87573c56a481b4106658ae",
+      "status": "PRESENT"
+    },
+    {
+      "bytes": 4236,
+      "copy_path": "scripts/l2_owner_index/parse_raw.py",
+      "path": "scripts/l2_owner_index/parse_raw.py",
+      "role": "producer_dependency",
+      "sha256": "06104b3c088dcbbe6b92d31998d3d93fc60f85c23b318d672bf7b29f6d587307",
+      "status": "PRESENT"
+    },
+    {
+      "bytes": 10528,
+      "copy_path": "scripts/e16_invoke.py",
+      "path": "scripts/e16_invoke.py",
+      "role": "invoker",
+      "sha256": "de6acf9d6e2c2218a78bb46d25467890fd1d21ddd69d0161e607067165127a45",
+      "status": "PRESENT"
+    }
+  ],
+  "current_designation": "CURRENT",
+  "declared_runtime": {
+    "code_root_is_control_plane_scripts": true,
+    "configuration": "none",
+    "env": {
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "PYTHONNOUSERSITE": "1",
+      "PYTHONSAFEPATH": "1"
+    },
+    "generated_at": "2026-12-25T12:02:41+05:30",
+    "python_implementation": "CPython",
+    "python_version": "3.14.3",
+    "pythonpath": null
+  },
+  "deterministic_bytes_observed": true,
+  "hooks_invoked": [],
+  "lineage": [
+    {
+      "path": "01_portfolio/L2_ACTIVE_ORDER.md",
+      "sha256": "6fc02326393c848af425134e90d273f21093f38d150970f9689fcf2a21723d86",
+      "status": "PRESENT"
+    },
+    {
+      "path": "00_governance/OWNER_CONCERNS_AS_RULES_2026-12-13.md",
+      "sha256": null,
+      "status": "BLOCKED"
+    },
+    {
+      "path": "01_portfolio/OWNER_INSTRUCTION_REGISTER.md",
+      "sha256": "038b215b168cfe319237b63a9ceeba660019fa25500e13d81a23831088fab32e",
+      "status": "PRESENT"
+    },
+    {
+      "path": "raw.md",
+      "sha256": "6936f339f06dda26814b4a16d5b9ef8eee0eb587eeed07c055df65d708d70def",
+      "status": "PRESENT"
+    },
+    {
+      "path": "scripts/execution_gate.py",
+      "sha256": "6c41e3b41aec518961fb5257ac36df7e26adda1a85bf1c66e094aed20849b181",
+      "status": "PRESENT"
+    },
+    {
+      "path": "09_hack7_adaptation/SOUTH_HACK7_ACCEPTANCE_GATE.md",
+      "sha256": "a24b1eefac8a688487311ce484580edd2f8841ccfdf6d25683d0e69a2b67f7fd",
+      "status": "PRESENT"
+    },
+    {
+      "path": "01_portfolio/portfolio_state.yaml",
+      "sha256": "fec172b4e991dfe20c2f77703d6deceb360b1fae24f3371cf497222ed6183b7d",
+      "status": "PRESENT"
+    },
+    {
+      "path": "06_reports/2026-12-18_NIGHT_SEND_PACK.md",
+      "sha256": null,
+      "status": "EXPECTED_ABSENT"
+    }
+  ],
+  "live_inventory_promotion": "not_performed",
+  "lookups_path": "06_eval/raw_census/e16_lookups.json",
+  "lookups_sha256": "36ea70ecf800a00cc5a21956ea636d9d80f70da3fc2b58b5b06f35034dbd8a24",
+  "manifest_sha256": "3967ea87754c9caeefe67ae5b9af7b6cd52460518c995b0b7e97419a3412b465",
+  "producer_hashes_after": {
+    "scripts/context_assembly.py": "08c639fd6ac53ad22e930a9cc739fbcea660268f688a0a2e2d594a85192bb09a",
+    "scripts/e16_invoke.py": "de6acf9d6e2c2218a78bb46d25467890fd1d21ddd69d0161e607067165127a45",
+    "scripts/evidence_claims.py": "c71e8c74ab5bfa0bc41b98bf5a427e6a8223e05dff87573c56a481b4106658ae",
+    "scripts/l2_owner_index/parse_raw.py": "06104b3c088dcbbe6b92d31998d3d93fc60f85c23b318d672bf7b29f6d587307",
+    "scripts/raw_census.py": "35e59501ed756a3e1550708f6c30674aa8387538ae9830beebc8ce65c11c6e28"
+  },
+  "producer_hashes_before": {
+    "scripts/context_assembly.py": "08c639fd6ac53ad22e930a9cc739fbcea660268f688a0a2e2d594a85192bb09a",
+    "scripts/e16_invoke.py": "de6acf9d6e2c2218a78bb46d25467890fd1d21ddd69d0161e607067165127a45",
+    "scripts/evidence_claims.py": "c71e8c74ab5bfa0bc41b98bf5a427e6a8223e05dff87573c56a481b4106658ae",
+    "scripts/l2_owner_index/parse_raw.py": "06104b3c088dcbbe6b92d31998d3d93fc60f85c23b318d672bf7b29f6d587307",
+    "scripts/raw_census.py": "35e59501ed756a3e1550708f6c30674aa8387538ae9830beebc8ce65c11c6e28"
+  },
+  "producers_edited": false,
+  "producers_ran_from": "staged_snapshot",
+  "quarantined": [],
+  "race_limitation": "staged snapshot files only; control-plane raw.md and the live producer files are not written; a fixture test is not live-source race protection",
+  "race_test_type": "concurrent_append_lock",
+  "refusal_reason": null,
+  "reproducible_build_proven": false,
+  "safe_for_acceptance": false,
+  "selection": {
+    "bundle": "06_eval/context_assembly/live_request_e16.json",
+    "citation": "06_eval/raw_census/live_citation_sample_e16.json"
+  },
+  "selector_edited": false,
+  "selector_sha256_after": "3bd929099998ea4c37d8bbdf382f825d413f74ee5333bcae030bee8af763b47a",
+  "selector_sha256_before": "3bd929099998ea4c37d8bbdf382f825d413f74ee5333bcae030bee8af763b47a",
+  "snapshot_id": "3967ea87754c9cae",
+  "snapshot_root": "06_eval/source_snapshots/e16/3967ea87754c9cae",
+  "staged_files": [
+    {
+      "bytes": 198486,
+      "copy_path": "01_portfolio/L2_ACTIVE_ORDER.md",
+      "path": "01_portfolio/L2_ACTIVE_ORDER.md",
+      "role": "lineage",
+      "sha256": "6fc02326393c848af425134e90d273f21093f38d150970f9689fcf2a21723d86",
+      "status": "PRESENT"
+    },
+    {
+      "bytes": null,
+      "copy_path": null,
+      "path": "00_governance/OWNER_CONCERNS_AS_RULES_2026-12-13.md",
+      "role": "lineage",
+      "sha256": null,
+      "status": "BLOCKED"
+    },
+    {
+      "bytes": 6576,
+      "copy_path": "01_portfolio/OWNER_INSTRUCTION_REGISTER.md",
+      "path": "01_portfolio/OWNER_INSTRUCTION_REGISTER.md",
+      "role": "lineage",
+      "sha256": "038b215b168cfe319237b63a9ceeba660019fa25500e13d81a23831088fab32e",
+      "status": "PRESENT"
+    },
+    {
+      "bytes": 7602163,
+      "copy_path": "raw.md",
+      "path": "raw.md",
+      "role": "lineage",
+      "sha256": "6936f339f06dda26814b4a16d5b9ef8eee0eb587eeed07c055df65d708d70def",
+      "status": "PRESENT"
+    },
+    {
+      "bytes": 6768,
+      "copy_path": "scripts/execution_gate.py",
+      "path": "scripts/execution_gate.py",
+      "role": "lineage",
+      "sha256": "6c41e3b41aec518961fb5257ac36df7e26adda1a85bf1c66e094aed20849b181",
+      "status": "PRESENT"
+    },
+    {
+      "bytes": 1404,
+      "copy_path": "09_hack7_adaptation/SOUTH_HACK7_ACCEPTANCE_GATE.md",
+      "path": "09_hack7_adaptation/SOUTH_HACK7_ACCEPTANCE_GATE.md",
+      "role": "lineage",
+      "sha256": "a24b1eefac8a688487311ce484580edd2f8841ccfdf6d25683d0e69a2b67f7fd",
+      "status": "PRESENT"
+    },
+    {
+      "bytes": 13734,
+      "copy_path": "01_portfolio/portfolio_state.yaml",
+      "path": "01_portfolio/portfolio_state.yaml",
+      "role": "lineage",
+      "sha256": "fec172b4e991dfe20c2f77703d6deceb360b1fae24f3371cf497222ed6183b7d",
+      "status": "PRESENT"
+    },
+    {
+      "bytes": null,
+      "copy_path": null,
+      "path": "06_reports/2026-12-18_NIGHT_SEND_PACK.md",
+      "role": "lineage",
+      "sha256": null,
+      "status": "EXPECTED_ABSENT"
+    },
+    {
+      "bytes": 22146,
+      "copy_path": "00_SOURCE_VAULT/00_INDEX.md",
+      "path": "00_SOURCE_VAULT/00_INDEX.md",
+      "role": "relocation_index",
+      "sha256": "91af4b2abd79df6ceff9bd8734221aba4f497bcbfcc93292dae188d8b6312d08",
+      "status": "PRESENT"
+    },
+    {
+      "bytes": 2738,
+      "copy_path": "06_eval/evidence_claims/claims.jsonl",
+      "path": "06_eval/evidence_claims/claims.jsonl",
+      "role": "claims",
+      "sha256": "36928c409356a28c30d937dfa460e8bc5e4907ef9a1067e868862eb8c8ee50e1",
+      "status": "PRESENT"
+    },
+    {
+      "bytes": 16637,
+      "copy_path": "01_portfolio/project_registry.yaml",
+      "path": "01_portfolio/project_registry.yaml",
+      "role": "claim_evidence",
+      "sha256": "bfccab3618a38cb6cb3b07c80b603a571aec746ada27cb36567da843d0387936",
+      "status": "PRESENT"
+    },
+    {
+      "bytes": 1742,
+      "copy_path": "06_reports/2026-12-18_MORNING_STATUS.md",
+      "path": "06_reports/2026-12-18_MORNING_STATUS.md",
+      "role": "claim_evidence",
+      "sha256": "fc23fc2019e99b97231a5b11a403c93a5cd123bbf09051b67e4913aca87f48bc",
+      "status": "PRESENT"
+    },
+    {
+      "bytes": null,
+      "copy_path": null,
+      "path": "05_returns/zee/L1_THEME_B_RAMP_HOLD_2026-12-17.md",
+      "role": "claim_evidence",
+      "sha256": null,
+      "status": "ABSENT"
+    },
+    {
+      "bytes": 1802,
+      "copy_path": "06_reports/2026-12-17_NIGHT_SEND_PACK.md",
+      "path": "06_reports/2026-12-17_NIGHT_SEND_PACK.md",
+      "role": "claim_evidence",
+      "sha256": "44d5767ae694fec855e27664f8960dce04dd07607fe3503863e881bee7335b1b",
+      "status": "PRESENT"
+    },
+    {
+      "bytes": 71597,
+      "copy_path": "scripts/context_assembly.py",
+      "path": "scripts/context_assembly.py",
+      "role": "producer",
+      "sha256": "08c639fd6ac53ad22e930a9cc739fbcea660268f688a0a2e2d594a85192bb09a",
+      "status": "PRESENT"
+    },
+    {
+      "bytes": 58016,
+      "copy_path": "scripts/raw_census.py",
+      "path": "scripts/raw_census.py",
+      "role": "producer",
+      "sha256": "35e59501ed756a3e1550708f6c30674aa8387538ae9830beebc8ce65c11c6e28",
+      "status": "PRESENT"
+    },
+    {
+      "bytes": 12191,
+      "copy_path": "scripts/evidence_claims.py",
+      "path": "scripts/evidence_claims.py",
+      "role": "producer_dependency",
+      "sha256": "c71e8c74ab5bfa0bc41b98bf5a427e6a8223e05dff87573c56a481b4106658ae",
+      "status": "PRESENT"
+    },
+    {
+      "bytes": 4236,
+      "copy_path": "scripts/l2_owner_index/parse_raw.py",
+      "path": "scripts/l2_owner_index/parse_raw.py",
+      "role": "producer_dependency",
+      "sha256": "06104b3c088dcbbe6b92d31998d3d93fc60f85c23b318d672bf7b29f6d587307",
+      "status": "PRESENT"
+    },
+    {
+      "bytes": 10528,
+      "copy_path": "scripts/e16_invoke.py",
+      "path": "scripts/e16_invoke.py",
+      "role": "invoker",
+      "sha256": "de6acf9d6e2c2218a78bb46d25467890fd1d21ddd69d0161e607067165127a45",
+      "status": "PRESENT"
+    }
+  ],
+  "staged_hash_after_bundle": "match",
+  "staged_hash_after_citation": "match",
+  "staged_hash_before_producers": "match",
+  "staged_write_challenger": {
+    "PermissionError": 54304,
+    "other": 0,
+    "wrote": 0
+  },
+  "traceability_is_not_reproducibility": true,
+  "witness_bundle_returncode": 0,
+  "witness_bundle_sha256": "40e23f7a491ec019c6762aa3c6ce112d5df3dfb2ebacfdc0023b996437912423",
+  "witness_census_sha256": "591ebc458a3e1c8b9b7dd7dee12fcbb610f44d8d5fb1f8f7cc53cf6c7d92df28",
+  "witness_citation_returncode": 0,
+  "witness_citation_sha256": "7992ffb0a2ffd0b205a98c580790e96a4f662350a519a8d47184ec53e7a84f3b",
+  "witness_is_not_a_second_live_current": true,
+  "witness_lookups_sha256": "36ea70ecf800a00cc5a21956ea636d9d80f70da3fc2b58b5b06f35034dbd8a24",
+  "witness_root": "06_eval/source_snapshots/e16/3967ea87754c9cae-rerun",
+  "witness_staged_hash_after_citation": "match"
+}

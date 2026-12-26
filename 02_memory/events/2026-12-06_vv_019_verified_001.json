@@ -1,0 +1,26 @@
+{
+  "event_id": "2026-12-06_vv_019_verified_001",
+  "ts": "2026-12-06T22:52:00+05:30",
+  "type": "L1_RETURN_VERIFICATION",
+  "project": "vault_vision",
+  "packet_id": "VV-2026-12-06-019",
+  "executing_agent_id": "fc0b4140-22eb-46f2-820f-98b1a355af17",
+  "agent_lifecycle_at_verification": "idle/closed (finished, after authority clarification)",
+  "return_path": "05_returns/vault_vision/VV-2026-12-06-019_return.md (lead-written to CP directly; South-workspace copy absent — CP file authoritative)",
+  "return_sha256": "9787674aa93d8f65bb747d02bc0d498de3f5990bc08e56356b3a494c8975ad74",
+  "verdict": "PASS, no defects. Curve completed to list end with identical methods; tail counts and savings reproduce from artefacts.",
+  "claims_confirmed": [
+    {"claim": "Return sha 9787674a... at CP path; WT header CLOSED; ledger sha 0484fab8... matches agent report", "evidence": "shasum reproduces return (CP), WT (9571d1f1...), ledger; candidate 8cea6d0b... + config 03c90b7d... unchanged on disk", "confidence": "high"},
+    {"claim": "Tail round-trip complete: Paddle ranks beyond 10000 = 10,148 tested/defensible, LightOn/Qwen 10,228 each, zero failures, no gaps/overlap with prior tiers", "evidence": "tail10001_to_end_roundtrip.csv = 30,604 rows, defensible=true on all rows (Paddle 20,148 total list − 10,000 prior = 10,148 tail; LightOn/Qwen 20,228 − 10,000 = 10,228) — L1 counted rows and defensible flags directly", "confidence": "high"},
+    {"claim": "Full-list savings: Paddle 1,573,706 saved (20.1323%), LightOn/Qwen 5,360,456 each (42.1351%); final-segment marginals vs k=10000 = 26,283 / 50,609 / 50,609 tokens", "evidence": "full_list_savings_report.json baselines identical to VV-013/016 verified values (7,816,835 / 12,722,077); L1 arithmetic: 7,816,835−6,243,129≈1,573,706 (20.1323%), 12,722,077−7,361,621≈5,360,456 (42.1351%); marginals vs VV-016 k10000 deltas (1,547,423 / 5,309,847) = +26,283 / +50,609 exact", "confidence": "high"},
+    {"claim": "Sample identity held (digest 8d5479fc... present in savings report; sampler imported per VV-013 method)", "evidence": "digest string present in full_list_savings_report.json sample block; candidate/tokenizer input hashes in ledger spot-consistent with VV-013/016 verified values"}
+  ],
+  "defects_found_in_the_return": [],
+  "substantive_finding": "Curve complete to list end (20,148 Paddle / 20,228 LightOn / 20,228 Qwen candidates, every one round-trip defensible under current tokenizers). The final segment (ranks 10001..end, ~10k more tokens/tokenizer) buys only +0.34pts (Paddle) / +0.68pts (LightOn/Qwen) of sample token reduction — diminishing returns confirmed to the end of the lists. Total measured added-token savings at full list: 20.13% (Paddle) and 42.14% (LightOn=Qwen, identical tokenizations proven VV-013). Retrained-vocabulary savings and pilot-base transfer remain unmeasured/owner-gated; no vocabulary decision taken.",
+  "risks_carried_forward": [
+    "All-defensible tail is expected given VV-005 selection construction (round-trip-safe fragmented graphemes) — candidacy confirmation, not independent discovery (as VV-010).",
+    "Added-token simulation fidelity limits from VV-013 carry forward unchanged."
+  ],
+  "next_dispatch": "VV-2026-12-06-020 (VV-L08 radar local census + draft cards, WT first) — keep-working directive",
+  "confidence": "high"
+}

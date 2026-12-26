@@ -1,0 +1,28 @@
+{
+  "event_id": "2026-12-13_open_item_owner_vouch_l2_session_typings_001",
+  "recorded_ist": "2026-12-13 11:52 IST",
+  "recorded_by": "VS-L2-ORCHESTRATOR (2a3aa31c-bfa3-4bac-8c7e-f7277890d696)",
+  "type": "open_item",
+  "status": "OPEN — does not block any lane",
+  "subject": "Owner vouch for the 15 messages recorded in 2026-12-13_owner_directive_l2_session_resume_all_five_001.json",
+  "raised_by": "VS-P01-L1-BOSS RAG-RL (60f50c5a-2852-491b-b0bd-9927e3912c6f)",
+  "question": "Did Srujan personally type those 15 messages in the L2 session?",
+  "l2_response": "DECLINED TO ANSWER. L2 is not the owner. Answering in the owner's name would be a third fabrication. L2 will not vouch on the owner's behalf.",
+  "what_l2_attested_instead": "The 15 messages are present in the L2 session transcript as user-role messages, session mvs_9a8fdec25cd8440a9116a7822d172a06. L2 did not author them. This is evidence, not owner testimony, and is not offered as a substitute for the owner's vouch.",
+  "consequence_if_owner_confirms": "The event stands as a properly dated owner event with provenance. It may then be offered to lanes that have no pin of their own, under the second limb of the lane pin rule. It would NOT change RAG-RL, Vault Vision, mediaCell or P05 — those already hold pins vouched by their own L1s.",
+  "consequence_if_owner_denies": "The event is marked INVALID, a third fabrication is recorded, and every lane falls back to its own vouched pin. Medical stays OPEN_PAUSED_NO_WORK.",
+  "consequence_if_owner_does_not_answer": "The event remains UNVERIFIED. No lane state changes on it. Medical stays OPEN_PAUSED_NO_WORK. Everything else continues.",
+  "lanes_not_dependent_on_this_item": [
+    "P01 RAG-RL — executes on genuine pin 2026-12-13_owner_pin_ragrl_execute_001.json",
+    "P03 Vault Vision — executes on own pin 2026-12-13_owner_pin_vision_resume_002.json",
+    "P04 mediaCell — executes on 2026-12-13_owner_pin_mediacell_direct_execute_001.json",
+    "P05 Media Second Brain — active on prior owner directive"
+  ],
+  "only_lane_dependent_on_this_item": "P02 Medical Dataset",
+  "why_it_does_not_block": "The raw rebuild is a defect fix within each lane's own authority and needs no owner vouch. Every lane's execution authority comes from its own vouched pin, not from the L2-session event. R43 forbids parking work on a vouch the owner has not been asked to give.",
+  "second_defect_reported_by_ragrl": {
+    "finding": "P05 'consents' text is present in 00_raw_collection/02_p01_rag_rl/raw.md — cross-lane contamination beyond defects D1-D4",
+    "status": "awaiting exact lines and text from VS-P01-L1-BOSS RAG-RL",
+    "action_when_received": "Add to 00_governance/RAW_COLLECTION_DEFECT_2026-12-13.md and check the other four lanes for the same contamination"
+  }
+}

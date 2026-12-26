@@ -1,0 +1,27 @@
+{
+  "event_id": "2026-12-06_rr_011_verified_001",
+  "ts": "2026-12-06T22:20:00+05:30",
+  "type": "L1_RETURN_VERIFICATION",
+  "project": "rag_rl",
+  "packet_id": "RR-2026-12-06-011",
+  "executing_agent_id": "8575eb00-3986-4dc9-bd4d-20657e5425ce",
+  "agent_lifecycle_at_verification": "idle/closed (finished)",
+  "return_path": "05_returns/rag_rl/RR-2026-12-06-011_return.md",
+  "return_sha256": "67fbdca97ac69be3211db905935861fecc1bce3ebf58edc09e9c0b29c14d8d4a",
+  "verdict": "PASS. Preregistered key-blind join variants measured honestly: no gain, no wrongs; M4 overlap fully disclosed.",
+  "claims_confirmed": [
+    {"claim": "Return/CP sha 67fbdca9... identical; prereg b535bc18...", "evidence": "shasum -a 256 both copies + prereg", "confidence": "high"},
+    {"claim": "Preregistration precedes census/simulation outputs", "evidence": "mtimes: PREREG 22:21:17 < census.json/out 22:22:29 < diagnostics 22:26-27 < simulate outputs 22:27:47 (agent-reported; L1 stat confirms prereg 22:21:17 and census 22:22:29, freeze-after 22:29:15). feasibility.py 22:19:23 predates prereg by ~2 min — variant-design exploration, disclosed in artefacts; no simulation output predates prereg.", "confidence": "high"},
+    {"claim": "Baseline reproduced exactly 41 bound / 136 correct / 0 wrong over 19 rooms; variants V1 41/136/0, V2 41/136/0, V3 40/136/0, zero wrong binds throughout", "evidence": "L1 summed private/tmp/rr011/simulate.json modes directly: baseline 41/136/0, V1 41/136/0, V2 41/136/0, V3 40/136/0 (bound/correct/wrong-list lengths)", "confidence": "high"},
+    {"claim": "Census totals V1 835 cells (71 BS-page), V2 10,618 (209), V3 16,189 (328); COALINDIA candidate_ocr extra arm labelled separate", "evidence": "L1 summed census.json rooms: V1 835/71, V2 10618/209, V3 16189/328 exact; extra_arm block present with candidate_ocr corpus path and never-merged note", "confidence": "high"},
+    {"claim": "Freezes intact (9/12/54), diff 22/0, no engine edits in window; M4 overlap 100% per variant as returned", "evidence": "freeze greps 9/12/54; git numstat 22 0; find engine -newermt empty; return names M4-cell overlap explicitly (835/835 etc.)"}
+  ],
+  "defects_found_in_the_return": [],
+  "substantive_finding": "Key-blind numeric joining buys nothing: V1/V2 change no bindings (41/136/0 identical to baseline) and V3 loses one correct DIXON 2024 total_assets binding (join flips identity_ok None->False) while gaining one COALINDIA cash binding in the extra arm — net 40 bound. Zero wrong binds in every variant is the safety result; the efficacy result is null. Every rewritten cell is an M4 cell, i.e. these variants are narrower subsets of the already-unregistered split-cell join mechanism — token-level joining does not escape M4's blast-radius problem (V3 rewrites 16,189 cells). No variant is adoption evidence; correctly not reported as one.",
+  "risks_carried_forward": [
+    "V3's DIXON identity flip shows join rules can break currently-correct bindings via downstream guards — any future join mechanism needs per-room wrong/lost accounting like this packet's.",
+    "COALINDIA candidate_ocr extra arm remains unadopted RR-010 evidence; merging it into registered totals would corrupt baselines (packet kept it separate)."
+  ],
+  "next_dispatch": "RR-2026-12-06-012 (ULTRACEMCO statement-signature census + simulation over copies, preregistered variants) — keep-working directive, fresh lead rotated to deepseek route",
+  "confidence": "high"
+}

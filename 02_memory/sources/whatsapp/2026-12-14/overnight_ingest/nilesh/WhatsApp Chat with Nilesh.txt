@@ -1,0 +1,106 @@
+03/12/26, 6:50 pm - Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to, or share them. *Learn more*
+03/12/26, 6:50 pm - Nilesh is a contact.
+03/12/26, 6:50 pm - Nilesh: Hello Srujan
+03/12/26, 6:50 pm - Nilesh: Myself Nilesh working on vaultstackai
+03/12/26, 6:50 pm - Nilesh: I just wanted to know which models do you use for coding tasks
+03/12/26, 6:54 pm - no need: claude, grok ,minimax, glm, kimi
+03/12/26, 6:54 pm - Nilesh: are all these paid or on which platform do you use these
+03/12/26, 6:55 pm - no need: opencode
+03/12/26, 6:55 pm - no need: and claude is subscription
+03/12/26, 6:55 pm - no need: and otehr are free
+03/12/26, 6:55 pm - no need: from nvdia api keys n opencode free
+03/12/26, 6:56 pm - Nilesh: So nvidia api keys in which agent
+03/12/26, 6:56 pm - no need: opencode
+03/12/26, 6:56 pm - Nilesh: Okay
+14/12/26, 12:48 pm - no need: Hello
+14/12/26, 12:48 pm - no need: Nilesh
+14/12/26, 12:49 pm - no need: Vinay told me about these 2 new themes
+14/12/26, 12:49 pm - no need: Ocr n' video part
+14/12/26, 12:49 pm - Nilesh: Hloo
+14/12/26, 12:49 pm - no need: May i know when we can connect regarding thesee
+14/12/26, 12:50 pm - Nilesh: Now?
+14/12/26, 12:51 pm - no need: Ok
+14/12/26, 1:04 pm - Nilesh: <Media omitted>
+14/12/26, 1:04 pm - Nilesh: dont focus on ui part because we will do it later.
+14/12/26, 1:05 pm - Nilesh: for now just remembed that once contract is uploaded we should see the attributes and its values extracted
+14/12/26, 1:05 pm - Nilesh: and from where it is extracted like it should point to the exact location of pdf on right side of screen
+14/12/26, 1:10 pm - no need: Okay
+14/12/26, 8:25 pm - Nilesh: Hii
+14/12/26, 8:25 pm - Nilesh: Is this going well
+14/12/26, 8:25 pm - no need: Yes nilesh
+14/12/26, 8:26 pm - Nilesh: Have you implemented
+14/12/26, 8:26 pm - no need: Yes
+14/12/26, 8:26 pm - no need: I got initially 67% accuracy
+14/12/26, 8:27 pm - Nilesh: Okay
+14/12/26, 8:27 pm - Nilesh: Have you user other models
+14/12/26, 8:32 pm - no need: I am currently using same model
+14/12/26, 8:33 pm - Nilesh: Okay
+14/12/26, 10:50 pm - no need: . <This message was edited>
+14/12/26, 11:11 pm - no need: Nilesh, here's the report till now if any suggestions mention it man
+14/12/26, 11:12 pm - no need: Both have separate working Python backends on VaultStack. The Video Finder bounded demo is complete and verified; Contract OCR is still being completed. GPU usage is controlled, and your existing processes were left untouched.
+
+Contract OCR — Theme A
+Direct-text extraction is at 99/126 attribute slots (78.6%), with exact page and bounding-box provenance and a byte-identical rerun. Implemented PyMuPDF spatial extraction plus targeted extraction for holdback, excluded_rights and yt_channels, with regression tests. v2 validation and scanned-contract GPU testing are in progress.
+
+Video Finder — Theme B
+The bounded demo is complete and independently verified: 180 frames + 3 transcript segments indexed across 3 public clips.
+
+• Video Top-1: 92.9%
+• Video Hit@5: 100%
+• Timestamp Hit@5: 92.9%
+• End-to-end p95 latency: 15.4 ms
+
+Implemented SigLIP2 visual embeddings, VFR-safe timestamps, Whisper CPU transcription, FAISS + RRF retrieval and emotion filtering. Emotion filtering is mechanically exact, but emotion-label quality still needs improvement. These accuracy results are demo-scale, not yet production-library results.
+
+Main models/components used:
+• OCR: PyMuPDF, PaddleOCR and qwen2.5vl:7b for scanned OCR
+• Captions: qwen2.5vl:3b, with Moondream available as fallback
+• Visual embeddings: google/siglip2-base-patch16-224
+• Text embeddings: all-MiniLM-L6-v2
+• ASR: openai-whisper-small
+• Emotion classification: j-hartmann emotion classifier
+• Retrieval: FAISS + RRF
+
+Qwen 7B was also tested for video captioning but was not adopted because of empty outputs and VRAM pressure.
+
+UI remains deferred as you suggested. Current priority is backend extraction, retrieval, exact source provenance and evaluation. Next is completing OCR v2 validation and scanned-contract results, then reviewing integration compatibility.
+14/12/26, 11:15 pm - Nilesh: Okay good one you implemented both
+14/12/26, 11:16 pm - Nilesh: So the result for video finder was good ?
+14/12/26, 11:16 pm - Nilesh: See I also tried this
+14/12/26, 11:17 pm - Nilesh: you can run ssh -N -L 8100:127.0.0.1:8100 yourname@vaultstackai
+and see on localhost 8100
+14/12/26, 11:17 pm - Nilesh: To see this you can have a look
+14/12/26, 11:17 pm - Nilesh: It seems great for now
+14/12/26, 11:17 pm - no need: ok
+14/12/26, 11:17 pm - no need: i will do it
+14/12/26, 11:18 pm - Nilesh: Yes bro
+14/12/26, 11:23 pm - Nilesh: You can alsohost you videofinder project on vaultstack so I can also use it
+14/12/26, 11:23 pm - no need: oh it is
+14/12/26, 11:23 pm - no need: ok i will do it
+14/12/26, 11:24 pm - Nilesh: Yes
+14/12/26, 11:25 pm - Nilesh: After hosting tell me the port so I can also run some test cases
+14/12/26, 11:26 pm - no need: the results are good for the current bounded demo for now
+14/12/26, 11:27 pm - no need: In the 14 test queries, the correct video came first 13 times, and it appeared within the top five results in all 14. Search latency was also around 15.4 ms at p95.
+14/12/26, 11:27 pm - no need: But this is still based on 3 public clips and 14 queries, so I want to test it on a larger real dataset before calling it production-ready
+14/12/26, 11:28 pm - no need: Emotion filtering works correctly, although the emotion-label quality still needs improvement
+14/12/26, 11:28 pm - no need: I’ll check your implementation through localhost:8100 as well
+14/12/26, 11:29 pm - no need: in final ,,
+14/12/26, 11:29 pm - no need: the current demo results are good on the small test set. I’ll check your build on 8100 too.
+
+I’ll host my Video Finder backend on VaultStack and send you the port and tunnel command once it’s up. Then you can run your test cases, and we can compare both implementations on the same queries. Backend/API only for now; final UI is later.
+14/12/26, 11:29 pm - no need: thats all for today
+14/12/26, 11:30 pm - Nilesh: Yes
+14/12/26, 11:30 pm - Nilesh: I haven't implemented models for emotion for now'
+14/12/26, 11:31 pm - no need: ok now worries
+14/12/26, 11:31 pm - Nilesh: I benchmarked some cases and found that qwen vl was way better than siglip
+14/12/26, 11:31 pm - no need: if u have any ideas or ,backings share with me i will try to implement thosee
+14/12/26, 11:31 pm - Nilesh: But still we have to use both for better accuracy
+14/12/26, 11:31 pm - no need: oh ok
+14/12/26, 11:32 pm - Nilesh: Key point which I found till now is thatjke we had to get a accurate formula or some algo that in which case , we had to give which model a greater score
+14/12/26, 11:33 pm - no need: hmm yes these are not enough
+14/12/26, 11:33 pm - Nilesh: Rrf is giving the scoring from this siglip one and qwen but but still it needs improvement so I was just trying few algos formula from claude
+14/12/26, 11:34 pm - Nilesh: But I was also done for the day so I thought let's give it a try tomorrow
+14/12/26, 11:34 pm - no need: okay
+14/12/26, 11:34 pm - Nilesh: And also since whisper model has been implemented then how to handle queries for visual and voice has to be taken care carefully
+14/12/26, 11:37 pm - Nilesh: Just one more thing worth trying that let say we got 10 clips then we can use a re ranker model on that clips
+14/12/26, 11:38 pm - no need: hmm, we will try it tommrow

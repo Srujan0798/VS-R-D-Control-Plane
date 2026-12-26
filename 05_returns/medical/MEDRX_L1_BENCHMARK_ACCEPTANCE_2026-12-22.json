@@ -1,0 +1,38 @@
+{
+  "record": "MEDRX_L1_BENCHMARK_ACCEPTANCE_2026-12-22",
+  "lane": "MED-RX-05 prescription selective redaction",
+  "author": "MED-RX-05-L1 (control plane)",
+  "accepts": "L0 completion by agent db4b1b0e-055a-4bcb-88ec-58e95ac35b7a (minimax-code/M3) for dispatch L1-MEDRX-2026-12-22-BENCHMARK-L0-001",
+  "l0_return_file": "/Users/srujansai/Desktop/VS R&D CP/05_returns/medical/MEDRX_L1_BENCHMARK_COMPLETION_2026-12-22.json",
+  "l0_return_sha256": "7948cff02b0549e7fe5ed45bb4aa5bdd770ed8bbf1916d0269f2b195c1667050",
+  "verdict": "ACCEPTED_WITH_MINOR_NOTES",
+  "L1_independent_verification": {
+    "artifact_sweep": "373 files on disk, 0 empty; sha256_manifest.json has 370 entries; full-hash sweep re-verified 369/370 OK, 1 stale entry (see minor_notes.a); 0 missing",
+    "return_file": "byte-identical in control plane and RETURN_COPY (cmp clean), sha256 7948cff0... confirmed by L1 via shasum; also recorded in manifests/return_file_sha256.txt",
+    "aggregate_metrics_recomputed_by_L1": "means recomputed from metrics/master_metrics.json match every number quoted in BENCHMARK_REPORT.md and RECOMMENDATION_MEMO.md: color_threshold_inpaint 99.90% removal / 6.3 px collateral / ssim_full 0.9992 / ssim_patch 0.9934 / 13.1 ms; solid_fill_box 95.74% / 7123.4 px / 0.9705; TELEA ssim_patch 0.9524 / collateral 4756.4; median_patch 0.9608 / 36.0 px / 87.2 ms; B1 rows TELEA 0.9438 vs color_threshold 0.9937 (5 px collateral); nontext_preservation 100.000% for all runnable approaches; approaches 3 and 7 disclosure NOT_AVAILABLE with zero metric values anywhere",
+    "independent_metric_reimplementation": "L1 wrote its own metric code (not L0's) and recomputed rx_synth_01 for 4 approaches: collateral_px reproduced EXACTLY (solid_fill 2942, color_threshold 1, template 0, telea 4576); target_removal_pct reproduced within definitional tolerance under a stricter per-pixel paper check (97.74/99.98/100.00/99.84 vs stored 100.00/100.00/100.00/100.00) with identical ranking; ssim_patch reproduced within tolerance using a mask-derived bbox instead of the ground-truth target_block_bbox (0.9795/0.9943/1.0000/0.9273 vs 0.9856/0.9960/1.0000/0.9488), identical ranking; decision-relevant conclusions hold under both implementations",
+    "determinism": "PROVEN BY L1: src/gen_corpus.py carries a hardcoded absolute ROOT, so an L1 probe run regenerated the canonical fixtures in place; the subsequent full manifest sweep verified all fixture hashes UNCHANGED, i.e. regeneration was bit-identical and the canonical tree is intact. This is stronger evidence than the L0's self-reported second run.",
+    "privacy_audit": "grep of src/ shows real prescription paths appear ONLY inside disclosure strings (gen_reports.py, gen_return.py, gen_manifest.py) and in no code path that opens/reads images; no network/http/requests/pip anywhere in src; corpus fonts are macOS system fonts (Courier New Bold, Bradley Hand Bold) rendering synthetic strings; L1 never opened any real prescription image or text; no PHI left the machine"
+  },
+  "minor_notes": {
+    "a": "sha256_manifest.json RETURN_COPY entry (67603468..., 143004 bytes) is stale: it was hashed before gen_return.py wrote the final return file. The authoritative final hash is in manifests/return_file_sha256.txt and was independently confirmed by L1. One bookkeeping fix in the manifest would make the sweep 370/370.",
+    "b": "RECOMMENDATION_MEMO.md says template_reconstruction 'collateral 0': true on 8/9 fixtures; rx_synth_05 measured 52 px (mean 5.8). Rounding overstatement of an already-dominant result; not decision-changing.",
+    "c": "nontext_preservation_pct is 100% for every runnable approach (all are region-restricted) and therefore cannot discriminate; L0 flagged this honestly and the decision rests on collateral_px, ssim_patch and residual instead.",
+    "d": "The recommendation's main untested precondition, flagged by L0 and confirmed by L1: the corpus renders target ink blue by construction, so 'target ink is chromatically separable' is unproven for real pages. Gated check on a real page requires owner authorization."
+  },
+  "owner_decisions_left_open": [
+    "Option A (clean-paper ink removal, recommended via color_threshold_inpaint) vs option B (in-place solid fill over owner-marked boxes): RECOMMENDATION ONLY, owner decides.",
+    "Whether to authorize a gated single-page real prescription check of chromatic separability (owner authorization required; no real page was touched in this benchmark)."
+  ],
+  "environment_record": {
+    "use_python": "/usr/local/bin/python3 3.14.3 (PIL 12.3.0, cv2 4.10.0, numpy 2.3.5, skimage 0.26.0, torch 2.11.0, diffusers ABSENT)",
+    "venv_med": "PIL import fails (verified 22 Dec); not used, not repaired",
+    "lama": "removed from work/models/; NOT re-downloaded; disclosed NOT_AVAILABLE",
+    "local_diffusion": "NOT_AVAILABLE (no diffusers, no local checkpoint, downloads prohibited)"
+  },
+  "next_actions": [
+    "Owner: read reports/RECOMMENDATION_MEMO.md and decide A vs B (and optionally authorize the gated real-page check).",
+    "L1: on owner decision, issue the next version contract (implement the chosen method in the production redaction path).",
+    "Optional L0 follow-up: regenerate sha256_manifest.json to clear the stale RETURN_COPY entry."
+  ]
+}

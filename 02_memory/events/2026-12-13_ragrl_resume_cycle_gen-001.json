@@ -1,0 +1,36 @@
+{
+  "event_id": "2026-12-13_ragrl_resume_cycle_gen-001",
+  "supersedes": "2026-12-13_owner_pin_ragrl_execute_001 (pin was the authorization; this event records the first executed cycles)",
+  "recorded_by": "VS-P01-L1-BOSS RAG-RL (60f50c5a-2852-491b-b0bd-9927e3912c6f)",
+  "execution": {
+    "standalone_check_only_1": "REJECTED pass=41 fail=1 (O-0047/O-0049/O-0051 → live jsonl 88e75d78 drift)",
+    "full_refresh_run_A": "da93220df0cfb6262ea39b6258ccb1a222c855c0e638175a6fa8d6b459ab4926 raw 4317749B; refined 42427e8a...; evidence fa552cc0...; VERIFIED 42/42; STATUS row '2026-12-13 07:37' appended (665→666 lines, sha 0fdfb4ea→e65ac705)",
+    "full_refresh_run_B": "raw 27ee631c4475c303a0f069ae6deaba192ed7504483b1573f366c777c94fa7660; refined e4d16131...; evidence cd44d646... (paseo snapshot 18024→18027 records); VERIFIED 42/42 twice in one chain",
+    "stable_identity_anchors": "entries 905 = 402 owner / 427 agent / 76 summary; review queue 46; gaps 10; sources 31; packet RR-2026-12-11-033 sha 1270513b (4417 B)",
+    "root_cause_verdict": "--check-only is racy while the paseo recorder and owner-side Claude jsonl are live-appending; rebuild+verify inside a single run is the stable green. Canonical per-cycle command = full path.",
+    "interleave_anomaly_closed": "L0 first-turn read pre-append STATUS (665/0fdfb4ea) while batch-1 was mid-flight; disk re-measured twice at 666/e65ac705. No drift actor."
+  },
+  "baseline_preservation": {
+    "path": "/Users/srujansai/Desktop/RAGRL/research_notes/session_reconstruction/baseline_before_2026-12-13_refresh/",
+    "preserved_bytes": "raw.md 9f9f8e5b435daafb0616ce5879d263d37c7e218321f1c0137acb142834b6b19d; raw_refined.md 4bb4a9769a49013b61a926aef65c274ea34e851db75947fc5eef19a56de7051e; RAW_INPUTS_EVIDENCE.json ce62ec62142fd2c251985d35f4cb76668eb7ef0bfbdc624617da6df227a83e80",
+    "ledger": "BASELINE.sha256 written"
+  },
+  "l0_lead": {
+    "agent_id": "e3a929f1-643a-4f34-abad-6dd6a3825c8f",
+    "note": "replaced archived 5951029d; provider route opencode/pplx-orch-a/perplexity/deepseek-v4.1-flash; workspace wks_fc22703d75b68f93; charter = bounded refresh/verify/poll, five-line cycle reports",
+    "first_cycle_verdict": "FAIL surfaced correctly; cycle semantics corrected by L1 (full-path per cycle)"
+  },
+  "automation": {
+    "hourly_ingest": {"id": "2a729f48", "cron": "7 * * * *", "tz": "Asia/Kolkata", "bounds": "maxRuns 48 / expires 48h, renewable"},
+    "six_hour_report": {"id": "95bfb6b6", "cron": "37 */6 * * *", "tz": "Asia/Kolkata", "bounds": "maxRuns 8 / expires 48h, renewable"},
+    "principle": "bounded, no unbounded loops; exceptions-only reporting to L2"
+  },
+  "continuing_boundaries": [
+    "sealed RR-031 (20213df7...) / RR-032 (0c4b2e6e...) returns re-confirmed OK by both runs; RR-033 return 08a6df0b stays frozen",
+    "engine 9/9, keys 12/12, pool 54/54, sealed baseline 8/8 freeze manifests OK",
+    "production 22/260 in force; 42/260 stays unadopted",
+    "G1/G2/G3 remain owner-only, reported each cycle, never worked around",
+    "review queue 46 items is triage-decision for Srujan per the script's own next-step rule"
+  ],
+  "poll_status": "no Dec-13 owner inputs in RAGRL lanes; newest inbox entries are Dec-11"
+}

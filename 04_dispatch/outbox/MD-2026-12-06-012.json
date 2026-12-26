@@ -1,0 +1,50 @@
+{
+  "packet_id": "MD-2026-12-06-012",
+  "supersedes": null,
+  "source_event_id": "2026-12-06_md_011_verified_001",
+  "created_at": "2026-12-07T09:05:00+05:30",
+  "target_project": "medical_dataset",
+  "target_agent_id": "e2c38849-676c-48af-8579-5ed1215bd43e",
+  "classification": "READONLY_AUDIT",
+  "priority": "MEDIUM",
+  "summary": "Srujan directed 2026-12-06 ~20:45 IST: do not stop, keep leads working (route change if a model runs out), and 2026-12-07 08:46 IST: 24-hour autonomous hourly revision cycles. MD-012 independently audits the MD-011 boss-review bundle for self-sufficiency: starting ONLY from work/reviews/md011_bundle/INDEX.md (no MD-005..010 return reading until bundle pointers lead there), follow every pointer, recompute every cited sha256, verify every clause/bar value against its cited STATUS row/artefact, and report gaps (pointer misses, sha mismatches, values that cannot be reached from bundle citations alone). Read-only audit — bundle and all cited artefacts untouched; gaps are reported, not fixed (fixes would be a separate L1/boss packet). This is the completeness check a boss reviewer would implicitly perform, done by the lead before the boss has to.",
+  "source_evidence": {
+    "prior_packet": "MD-2026-12-06-011 (L1-verified PASS): bundle assembled (INDEX eb2dbab4..., EVIDENCE_MAP 193883f0..., DEVIATIONS ea6c78a6...), 20 shas recomputed, runs=0 edits=0",
+    "bundle_location": "work/reviews/md011_bundle/{INDEX.md,EVIDENCE_MAP.md,DEVIATIONS_AND_LIMITS.md} + MD-011 return (05_returns/medical_dataset/MD-2026-12-06-011_return.md sha f13f8e72..., L1-cmp-verified) — audit starts at INDEX only",
+    "gate_state": "Five gate scripts dea4fa66/96168d18/bff07285/8ea10e28/335b821d (L1-verified through MD-010/MD-011); snapshots candidate_4b06953d/ff49c9a7/dea4fa66 intact; W3.4 closed, holdout_v3 stat-only",
+    "status_chain": "harness/STATUS.log rows 15:03/20:10/22:13/22:17 (MD-005), 23:04 (MD-006), 23:21 (MD-007), 23:29 (MD-008), 23:47 (MD-009), 08:56 (MD-010) — bundle map citations should resolve to these"
+  },
+  "instructions": [
+    "Step 0 (state check): confirm the five gate-script shas still match the MD-011 bundle ledger (dea4fa66/96168d18/bff07285/8ea10e28/335b821d) and REAL_RUN_OPEN absent; report drift instead of auditing a moved bundle. Then read ONLY md011_bundle/INDEX.md first — do not open MD-005..010 returns until the bundle pointers have been followed and logged (the audit tests bundle-alone navigability; note in your return the exact point where you first needed an outside pointer, if any).",
+    "Task 1 — Pointer audit. For every artefact pointer in INDEX/EVIDENCE_MAP/DEVIATIONS pages: resolve path exists, recompute sha256 and compare to bundle-stated sha, record MATCH/MISMATCH/MISSING per pointer. Count totals (pointers checked/matched). Any sha mismatch is reported verbatim (expected vs actual) — bundle files themselves are never edited to fix a mismatch in this packet.",
+    "Task 2 — Value audit. For every clause/bar row in EVIDENCE_MAP: trace cited STATUS row + artefact and verify the measured value stated in the map equals the artefact/STATUS value (counts-only comparison; delegate_pipeline/test_l3 values are filed counts, compare numerically). Report per-row MATCH or GAP (value differs, artefact missing, pointer ambiguous). The §4.3 metric caveat must be present in map wherever residual clauses appear — verify verbatim presence, report absence as GAP if missing.",
+    "Task 3 — Deviations page audit. Verify DEVIATIONS_AND_LIMITS.md statements against their cited sources (attempt-budget table vs snapshots mtimes/shas, ff49 gap vs STATUS absence, metric correction vs MD-005 §4.3, stray probe sha 465f3159... vs live file, duplicate-incident pointer resolves, closing non-activation line present). Report each statement CONFIRMED/GAP with evidence.",
+    "Task 4 — Return to 05_returns/medical_dataset/MD-2026-12-06-012_return.md (CP) + in-checkout work/reviews/ copy byte-identical: pointer-audit table (totals + every MISMATCH/MISSING/GAP verbatim), value-audit table, deviations verdicts, overall bundle-sufficiency verdict (SUFFICIENT / SUFFICIENT-WITH-GAPS listed / INSUFFICIENT), sha256 ledger proving bundle+gate scripts unchanged, STATUS row via harness/log_status.sh (counts only).",
+    "Boundaries: READ-ONLY audit — no bundle edits, no gate-script edits, no runs (shasum/grep/read only; no safe_run/ASR/detector execution), holdout_v3 untouched (stat only if needed to prove non-access in bundle citations), W3.4 closed, G-PHI closed (bundle contains paths/hashes/counts only — keep it that way in your return too), no downloads/pip/GPU/training/rm/push/Vinay contact."
+  ],
+  "acceptance_criteria": [
+    "Step 0 recorded (five shas + REAL_RUN_OPEN absent) or drift halted/reported; audit confined to bundle-first navigation with first-outside-pointer point logged if reached.",
+    "Every bundle pointer resolved+rehashed (totals + per-pointer MATCH/MISMATCH/MISSING verbatim); every clause/bar value traced to STATUS/artefact with MATCH/GAP verdict incl. §4.3 caveat presence check.",
+    "Deviations statements each CONFIRMED/GAP against cited sources (snapshots, STATUS, stray probe sha, incident pointer, closing line verbatim).",
+    "Bundle + all cited artefacts byte-unchanged at close (sha ledger before/after); five gate scripts unchanged; holdout_v3 stat-only; counts-only STATUS row; zero transcript/code content added anywhere."
+  ],
+  "deadline": null,
+  "dependencies": [
+    "md011_bundle/ three pages + MD-011 return ledger (audit starting point; returns MD-005..010 only via bundle pointers)",
+    "Five live gate scripts + snapshots (read-only sha targets)",
+    "harness/STATUS.log rows as value sources (read-only)"
+  ],
+  "excluded_scope": [
+    "Audit only: no bundle fixes, no artefact edits, no runs — gaps reported for a separate fix packet if Srujan directs.",
+    "No bundle-external evidence hunting beyond following pointers (discovery beyond bundle is out of scope; log first outside-pointer need instead).",
+    "No W3.4 activation steps, no detector/blanking changes, no corpus/generator access beyond cited artefacts.",
+    "No edits outside work/reviews/ (audit report pair) and harness/STATUS.log append."
+  ],
+  "confidence": "medium",
+  "approval_required": false,
+  "delivery_status": "completed",
+  "acknowledged": true,
+  "l1_verification_event": "02_memory/events/2026-12-06_md_012_verified_001.json",
+  "return_path": "05_returns/medical_dataset/MD-2026-12-06-012_return.md",
+  "return_sha256": "deee93a55242154b618fbc4f48ef9911766b90bbdf2be2dd6d9f7e2774dd40a3"
+}

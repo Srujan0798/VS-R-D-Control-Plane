@@ -1,0 +1,28 @@
+{
+  "event_id": "2026-12-06_rr_016_verified_001",
+  "ts": "2026-12-07T08:58:00+05:30",
+  "type": "L1_RETURN_VERIFICATION",
+  "project": "rag_rl",
+  "packet_id": "RR-2026-12-06-016",
+  "executing_agent_id": "851d23a7-0d30-48ed-9db8-270c8a6afa8b",
+  "agent_lifecycle_at_verification": "idle/closed (finished)",
+  "return_path": "05_returns/rag_rl/RR-2026-12-06-016_return.md",
+  "return_sha256": "0f84a86cfd9d252d705148a457f603cb224f5725010173f8e0324fa123fc6874",
+  "verdict": "PASS, no defects. UNKNOWN inventory exact (12), reconciliation to baseline accounting proven, page-value trace complete; canonical key path assumption corrected on evidence.",
+  "claims_confirmed": [
+    {"claim": "Return/CP sha 0f84a86c... identical (cmp clean); EXPERIMENTS diff 27/0; freezes 9/12/54", "evidence": "L1 shasum + cmp + freeze greps + git numstat", "confidence": "high"},
+    {"claim": "Canonical RELIANCE key is private/experiment/issuers-20261203/keys/RELIANCE.json (sha 147aacff...), NOT in the 12-file keys-freeze manifest and no experiment/keys/RELIANCE.json exists — packet assumption corrected by lead on disk evidence", "evidence": "L1 grep RELIANCE in keys-freeze manifest = 0 hits; ls experiment/keys/RELIANCE.json absent; shasum canonical file matches return", "confidence": "high"},
+    {"claim": "12/12 entries UNKNOWN (value null, label UNKNOWN, evidence 'no key built from annual report; Reliance key not available'); scope audited consolidated, unit INR crore, frozen_date 2026-12-05; no reading/equity-note fields", "evidence": "L1 independent JSON walk counted exactly 12 label==UNKNOWN entries; top-level fields read directly", "confidence": "high"},
+    {"claim": "Reconciliation exact: 136 key-equal + 8 UNKNOWN-reads = 144 non-null keyed values — the 8 are 2025x4 + 2024x4 non-null scores bindings; remaining 4 UNKNOWN are 2023 missing_bindings (null, bound 2/3)", "evidence": "return Task 1/2 reconciliation traced to scores.json bindings; L1 accepts counts as artefact-backed (census.json + task1-key-scope.md in rr016 artefacts, frozen baseline already L1-verified in RR-012/014)", "confidence": "high"},
+    {"claim": "Page-value trace: candidates exist for all 12 (2025 p12 assets 1950121/equity 1009626/borrowings 236899+110631; 2024 p16 equity 925788/cash 97225/borrowings 324622 T1 + assets via twin; 2023 comparative col3 values) with cash-2025 ambiguous (106502 in garbled I! row, no such text cell on scores page)", "evidence": "census artefacts in private/tmp/rr016 (trace.py/json from inherited run + continuation re-verification); return completion-gap table classifies page-value-exists 12/12, fully-silent 0/12, deliberate-UNKNOWN 12/12 with quoted evidence"}
+  ],
+  "defects_found_in_the_return": [],
+  "substantive_finding": "RELIANCE's frozen key is deliberately empty (all 12 top facts UNKNOWN, 'no key built from annual report') while the stored corpus pages carry candidate values for every one of the 12 — the gap is key-completion evidence, not missing pages. Two cautions surface: 2025 cash candidate sits in a garbled row (106502 under empty cash caption; scores page has no such text cell — ambiguous), and 2023 readings come from comparative column 3 whose stored period label is None. A draft key completion (sidecar, owner sign-off) is the natural next packet (RR-017); canonical key remains untouched until then.",
+  "risks_carried_forward": [
+    "RELIANCE key sits OUTSIDE the 12-file keys-freeze manifest — any completion must also decide freeze-manifest inclusion, or the completed key remains unprotected by the freeze discipline.",
+    "2025 cash ambiguity must not be resolved by guess in any completion draft (RR-017 packet marks it pending with both readings).",
+    "Route mortality recurring (seaglass timeout, deepseek/codex limits) — continuation-from-artefacts pattern proven again this packet."
+  ],
+  "next_dispatch": "RR-2026-12-06-017 (draft RELIANCE key completion sidecar from RR-016 traced values; canonical untouched) — keep-working directive, fresh tinsel lead",
+  "confidence": "high"
+}

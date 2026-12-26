@@ -1,0 +1,53 @@
+{
+  "packet_id": "L1-MEDICAL-2026-12-17-RX-REAL-FROM-REVIEWS-003",
+  "source_event_id": "owner-2026-12-17-evening-reviews-must-run-on-the-five",
+  "created_at": "2026-12-17T20:25:00+05:30",
+  "target_project": "medical_dataset",
+  "classification": "ASSIGNMENT",
+  "priority": "P0",
+  "summary": "The GPT, Gemini, Claude and Kimi reviews were turned into the V6 protocol and the synthetic gate passed. They were not run on the five real prescriptions. Produce new images and new text from that updated method. Do not ask the owner.",
+  "source_evidence": [
+    "Owner 17 Dec 2026 evening: the five outputs he saw are below the bar; patient details must vanish; the text must be what the doctor wrote; do not send the review back to him.",
+    "Owner same evening: he already supplied GPT, Gemini, Claude and Kimi reviews and asked whether that update was run into new pictures, new txt, and a stricter protocol.",
+    "Vinay WhatsApp 15 Dec 21:51-22:28: remove the top patient block (name, gender, address) and digitize the handwriting. Owner replied Ok.",
+    "Vinay call 16 Dec 13:28: the doctor's writing text is not good enough for the data sale.",
+    "Vinay call 17 Dec 11:35: the medical lane is the data product for brokers, so the research division can be funded.",
+    "Protocol /Users/srujansai/Desktop/Med Dataset/_inbox_from_L1/MED_RX_V6_REVIEW_SYNTHESIS_AND_EXECUTION_PROTOCOL_2026-12-17.md section 8 had blocked applying V6 to the five real pages. This packet is the owner override of items 1 and 3 only.",
+    "Measured 17 Dec 20:14-20:25 IST: rx_clean.py mtime 16 Dec 19:14, rx_ocr_local.py mtime 16 Dec 19:27, no new real RX png/jpg/txt after 12:40. Synthetic report remains the 19:56 SYNTHETIC_V6_PASS."
+  ],
+  "instructions": [
+    "Read the V6 synthesis protocol first. The review register is Kimi MED-RX-05_REVIEW_RESPONSE_v2.md, Claude REVIEW_REPORT_v5.1.md, Gemini/GPT gemini_gpt_review.md, all under _inbox_from_L1/reviews_2026-12-17/.",
+    "Synthetic V6 already passed at 19:56 IST. Do not rerun rx_verify_v6.py. Do not edit rx_scribe_gate.py again. A 20:17 edit of that file is not a new verdict.",
+    "This packet lifts only section 8 items 1 and 3: apply the updated method to the five real prescriptions, and call the already-installed local qwen2.5vl:7b on them. Items 4, 5, 6 and 7 stay blocked: no external reviewer, no downloads, no new clinic table, no change to MEDICAL_REVIEW_FINAL, no external send.",
+    "Hosted agents do not open the five images or their text. A local script writes the outputs. The hosted return contains counts and hashes only.",
+    "Write a new tree at /Users/srujansai/Desktop/Med Dataset/work/rx_real_from_reviews_2026-12-17/. Do not modify the 16 Dec canonical bytes in place. Do not modify /Users/srujansai/Desktop/MEDICAL_REVIEW_FINAL.",
+    "New images: the top patient block Vinay named (name, gender, address) is gone by local texture fill inside the value region only. No black box, no solid fill, no crop hole. Printed labels and rules stay. A local OCR of each new image must report identity hits 0.",
+    "New txt: only the doctor's clinical handwriting. Two local reads. Agreed lines are kept. Disagreed lines stay UNCERTAIN with no guessed drug, dose, route, frequency, or duration. Printed template labels are not clinical facts. Do not lower the uncertain count by guessing. The 16 Dec baseline is medications 44 and uncertain 46, reported as counts only.",
+    "Write a short protocol note in that new tree stating which review findings F03, F04, F05, F07 and F08 this run executed, with hashes of the five new images and five new txt files.",
+    "Model name in every note is qwen2.5vl:7b, local. Do not label it MedGemma. Do not pip install. Do not pull weights. Do not use a hosted model. Do not put any of this in the Nilesh zip. Do not message Vinay or Nilesh. Do not ask Srujan."
+  ],
+  "acceptance_criteria": [
+    "Five new images and five new txt files exist under work/rx_real_from_reviews_2026-12-17/, each with size and sha256.",
+    "Identity-hit count on each new image is 0, measured by a local check, with the command and exit code recorded and no patient string in the return.",
+    "Uncertain-line count is lower than 46, or the return states the exact lines that stayed uncertain because the two local reads disagreed, by count only.",
+    "16 Dec canonical files and MEDICAL_REVIEW_FINAL are byte-identical to their pre-run hashes.",
+    "Return file is /Users/srujansai/Desktop/VS R&D CP/05_returns/medical/L1_MEDICAL_REAL_FROM_REVIEWS_2026-12-17.md and contains no patient text and no clinical values."
+  ],
+  "deadline": "2026-12-17T23:30:00+05:30",
+  "dependencies": [
+    "Synthetic V6 pass at verification_report.json sha256 e18e93af502bec13c0ff3e3bb2d29e8e2e7ef4a9ac1c10396d1e4b1727946550 stays the fixture verdict and is not reopened.",
+    "Local Ollama qwen2.5vl:7b already installed. If the local listener is down, start it on a port other than 8100 and 8101."
+  ],
+  "excluded_scope": [
+    "No hosted-model read of prescription pixels or text.",
+    "No pip install, no weight download, no MedGemma label.",
+    "No edit of MEDICAL_REVIEW_FINAL.",
+    "No in-place rewrite of the 16 Dec canonical images or text.",
+    "No Nilesh zip change, no external send, no message to Vinay.",
+    "No question back to Srujan.",
+    "No second synthetic verifier run."
+  ],
+  "confidence": "high",
+  "approval_required": false,
+  "delivery_status": "notified"
+}

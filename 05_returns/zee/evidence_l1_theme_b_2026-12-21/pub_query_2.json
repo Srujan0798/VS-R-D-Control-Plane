@@ -1,0 +1,635 @@
+{
+  "query": "sad robot in the rain",
+  "top_k": 10,
+  "emotion_filter": null,
+  "run_id": "vaultstackai-8102-20261221T061351Z-3239419",
+  "version": "theme-b-hosting/1.1 (2026-12-21)",
+  "model_version": "all-MiniLM-L6-v2 + ViT-B-16-SigLIP2/webli | w3 route fusion",
+  "index_sha256": "d6b0aa45c75ad764acff36e2841cb19573c46d0e749c1a1b83dece7aae8a6313",
+  "route": {
+    "router_label": "HYBRID",
+    "fusion_route": "mixed",
+    "weights": {
+      "text": 0.35,
+      "visual": 0.35,
+      "transcript": 0.3
+    },
+    "weights_fingerprint": "bed557014ef8e3af7e2380a41ab88057e30ca89682396cde4cbf056882a689a1",
+    "weights_status": "authoritative_live",
+    "weights_source": "W3_FUSION preregistered ROUTE_CONFIGS",
+    "router_confidence": {
+      "confidence": 0.0,
+      "fallback": true,
+      "basis": "lexical_heuristic (uncalibrated)"
+    }
+  },
+  "fusion": {
+    "method": "route_weighted_minmax_sum",
+    "ranker": "w3_fusion_candidate.candidate_rank",
+    "rrf_k": 60,
+    "streams": [
+      "text",
+      "visual",
+      "transcript"
+    ]
+  },
+  "result_count": 10,
+  "results": [
+    {
+      "rank": 1,
+      "id": "tears_of_steel:000035",
+      "row_type": "frame",
+      "video_id": "tears_of_steel",
+      "title": "Tears of Steel",
+      "video_filename": "tears_of_steel.mp4",
+      "query": "sad robot in the rain",
+      "run_id": "vaultstackai-8102-20261221T061351Z-3239419",
+      "model_version": "all-MiniLM-L6-v2 + ViT-B-16-SigLIP2/webli | w3 route fusion",
+      "locator": {
+        "kind": "indexed_frame",
+        "interval_s": [
+          35.0,
+          36.0
+        ],
+        "frame_timestamp_s": 35.0,
+        "frame_sampling_interval_s": 1.0,
+        "precision": "one indexed frame every 1 s; this is the frame sampled at 35 s (no sub-second localisation)",
+        "basis": "frame image + caption similarity"
+      },
+      "start": 35.0,
+      "end": 36.0,
+      "caption": "A hand holding a newspaper with a headline about 'Optician Creates Killer Robots'. The newspaper is partially obscured by a plastic bag.",
+      "transcript": null,
+      "dominant_emotion": "disgust",
+      "emotions": {
+        "anger": 0.01666346406242355,
+        "disgust": 0.8998103663484995,
+        "fear": 0.011061382053054718,
+        "joy": 0.0032538441259722627,
+        "neutral": 0.058442908349506204,
+        "sadness": 0.006131227721771821,
+        "surprise": 0.00463680733877194
+      },
+      "frame_url": "/api/frame/tears_of_steel:000035.jpg",
+      "play_start": 33.0,
+      "play_end": 39.0,
+      "clip_url": "/api/video/tears_of_steel.mp4#t=35",
+      "clip_available": true,
+      "scores": {
+        "fused": 0.681817,
+        "text": 0.35028,
+        "visual": 0.082322,
+        "transcript": null,
+        "norm": {
+          "text": 0.988001,
+          "visual": 0.960047,
+          "transcript": 0.0
+        }
+      },
+      "evidence": [
+        "text",
+        "visual"
+      ]
+    },
+    {
+      "rank": 2,
+      "id": "sintel:000016",
+      "row_type": "frame",
+      "video_id": "sintel",
+      "title": "Sintel",
+      "video_filename": "sintel.mp4",
+      "query": "sad robot in the rain",
+      "run_id": "vaultstackai-8102-20261221T061351Z-3239419",
+      "model_version": "all-MiniLM-L6-v2 + ViT-B-16-SigLIP2/webli | w3 route fusion",
+      "locator": {
+        "kind": "indexed_frame",
+        "interval_s": [
+          16.0,
+          17.0
+        ],
+        "frame_timestamp_s": 16.0,
+        "frame_sampling_interval_s": 1.0,
+        "precision": "one indexed frame every 1 s; this is the frame sampled at 16 s (no sub-second localisation)",
+        "basis": "frame image + caption similarity"
+      },
+      "start": 16.0,
+      "end": 17.0,
+      "caption": "A person is holding a large, dark object in a foggy, rocky landscape.",
+      "transcript": null,
+      "dominant_emotion": "fear",
+      "emotions": {
+        "anger": 0.005895096783965886,
+        "disgust": 0.2935648548220826,
+        "fear": 0.6721179457152907,
+        "joy": 0.001480879255883436,
+        "neutral": 0.013118684236859829,
+        "sadness": 0.009794522967119372,
+        "surprise": 0.004028016218798167
+      },
+      "frame_url": "/api/frame/sintel:000016.jpg",
+      "play_start": 14.0,
+      "play_end": 20.0,
+      "clip_url": "/api/video/sintel.mp4#t=16",
+      "clip_available": true,
+      "scores": {
+        "fused": 0.604366,
+        "text": 0.277514,
+        "visual": 0.079822,
+        "transcript": null,
+        "norm": {
+          "text": 0.79124,
+          "visual": 0.935521,
+          "transcript": 0.0
+        }
+      },
+      "evidence": [
+        "text",
+        "visual"
+      ]
+    },
+    {
+      "rank": 3,
+      "id": "tears_of_steel:000040",
+      "row_type": "frame",
+      "video_id": "tears_of_steel",
+      "title": "Tears of Steel",
+      "video_filename": "tears_of_steel.mp4",
+      "query": "sad robot in the rain",
+      "run_id": "vaultstackai-8102-20261221T061351Z-3239419",
+      "model_version": "all-MiniLM-L6-v2 + ViT-B-16-SigLIP2/webli | w3 route fusion",
+      "locator": {
+        "kind": "indexed_frame",
+        "interval_s": [
+          40.0,
+          41.0
+        ],
+        "frame_timestamp_s": 40.0,
+        "frame_sampling_interval_s": 1.0,
+        "precision": "one indexed frame every 1 s; this is the frame sampled at 40 s (no sub-second localisation)",
+        "basis": "frame image + caption similarity"
+      },
+      "start": 40.0,
+      "end": 41.0,
+      "caption": "A close-up of a ship's bow with a light shining on it, surrounded by a dark, foggy atmosphere.",
+      "transcript": null,
+      "dominant_emotion": "fear",
+      "emotions": {
+        "anger": 0.007993721928035278,
+        "disgust": 0.4016474749112008,
+        "fear": 0.5312904468327542,
+        "joy": 0.00335307953543226,
+        "neutral": 0.01106110101547802,
+        "sadness": 0.03162811531665002,
+        "surprise": 0.013026060460449441
+      },
+      "frame_url": "/api/frame/tears_of_steel:000040.jpg",
+      "play_start": 38.0,
+      "play_end": 44.0,
+      "clip_url": "/api/video/tears_of_steel.mp4#t=40",
+      "clip_available": true,
+      "scores": {
+        "fused": 0.594507,
+        "text": 0.24325,
+        "visual": 0.086394,
+        "transcript": null,
+        "norm": {
+          "text": 0.698591,
+          "visual": 1.0,
+          "transcript": 0.0
+        }
+      },
+      "evidence": [
+        "text",
+        "visual"
+      ]
+    },
+    {
+      "rank": 4,
+      "id": "tears_of_steel:000033",
+      "row_type": "frame",
+      "video_id": "tears_of_steel",
+      "title": "Tears of Steel",
+      "video_filename": "tears_of_steel.mp4",
+      "query": "sad robot in the rain",
+      "run_id": "vaultstackai-8102-20261221T061351Z-3239419",
+      "model_version": "all-MiniLM-L6-v2 + ViT-B-16-SigLIP2/webli | w3 route fusion",
+      "locator": {
+        "kind": "indexed_frame",
+        "interval_s": [
+          33.0,
+          34.0
+        ],
+        "frame_timestamp_s": 33.0,
+        "frame_sampling_interval_s": 1.0,
+        "precision": "one indexed frame every 1 s; this is the frame sampled at 33 s (no sub-second localisation)",
+        "basis": "frame image + caption similarity"
+      },
+      "start": 33.0,
+      "end": 34.0,
+      "caption": "A dimly lit room with a person lying on the floor, surrounded by various objects and equipment. The person appears to be resting or sleeping, with a blanket and a pillow nearby. The room has a window with bars, and outside, a boat is visible in the distance.",
+      "transcript": null,
+      "dominant_emotion": "disgust",
+      "emotions": {
+        "anger": 0.00863486184511993,
+        "disgust": 0.8467590455293907,
+        "fear": 0.0787514900459982,
+        "joy": 0.003933300477520662,
+        "neutral": 0.03267269730209497,
+        "sadness": 0.008629843880003877,
+        "surprise": 0.02061876091987161
+      },
+      "frame_url": "/api/frame/tears_of_steel:000033.jpg",
+      "play_start": 31.0,
+      "play_end": 37.0,
+      "clip_url": "/api/video/tears_of_steel.mp4#t=33",
+      "clip_available": true,
+      "scores": {
+        "fused": 0.568547,
+        "text": 0.221289,
+        "visual": 0.084887,
+        "transcript": null,
+        "norm": {
+          "text": 0.63921,
+          "visual": 0.985211,
+          "transcript": 0.0
+        }
+      },
+      "evidence": [
+        "text",
+        "visual"
+      ]
+    },
+    {
+      "rank": 5,
+      "id": "tears_of_steel:000002",
+      "row_type": "frame",
+      "video_id": "tears_of_steel",
+      "title": "Tears of Steel",
+      "video_filename": "tears_of_steel.mp4",
+      "query": "sad robot in the rain",
+      "run_id": "vaultstackai-8102-20261221T061351Z-3239419",
+      "model_version": "all-MiniLM-L6-v2 + ViT-B-16-SigLIP2/webli | w3 route fusion",
+      "locator": {
+        "kind": "indexed_frame",
+        "interval_s": [
+          2.0,
+          3.0
+        ],
+        "frame_timestamp_s": 2.0,
+        "frame_sampling_interval_s": 1.0,
+        "precision": "one indexed frame every 1 s; this is the frame sampled at 2 s (no sub-second localisation)",
+        "basis": "frame image + caption similarity"
+      },
+      "start": 2.0,
+      "end": 3.0,
+      "caption": "A futuristic scene with a glowing, mechanical figure in a dark, industrial setting. The figure is surrounded by red and blue lights, and there is a bright, fiery explosion in the background.",
+      "transcript": null,
+      "dominant_emotion": "anger",
+      "emotions": {
+        "anger": 0.775407390722178,
+        "disgust": 0.19483805117741737,
+        "fear": 0.005773410813813479,
+        "joy": 0.0010891570108639516,
+        "neutral": 0.014678191514981122,
+        "sadness": 0.004495083106370946,
+        "surprise": 0.0037187156543751223
+      },
+      "frame_url": "/api/frame/tears_of_steel:000002.jpg",
+      "play_start": 0.0,
+      "play_end": 6.0,
+      "clip_url": "/api/video/tears_of_steel.mp4#t=2",
+      "clip_available": true,
+      "scores": {
+        "fused": 0.55243,
+        "text": 0.265364,
+        "visual": 0.068047,
+        "transcript": null,
+        "norm": {
+          "text": 0.758387,
+          "visual": 0.819985,
+          "transcript": 0.0
+        }
+      },
+      "evidence": [
+        "text",
+        "visual"
+      ]
+    },
+    {
+      "rank": 6,
+      "id": "tears_of_steel:000037",
+      "row_type": "frame",
+      "video_id": "tears_of_steel",
+      "title": "Tears of Steel",
+      "video_filename": "tears_of_steel.mp4",
+      "query": "sad robot in the rain",
+      "run_id": "vaultstackai-8102-20261221T061351Z-3239419",
+      "model_version": "all-MiniLM-L6-v2 + ViT-B-16-SigLIP2/webli | w3 route fusion",
+      "locator": {
+        "kind": "indexed_frame",
+        "interval_s": [
+          37.0,
+          38.0
+        ],
+        "frame_timestamp_s": 37.0,
+        "frame_sampling_interval_s": 1.0,
+        "precision": "one indexed frame every 1 s; this is the frame sampled at 37 s (no sub-second localisation)",
+        "basis": "frame image + caption similarity"
+      },
+      "start": 37.0,
+      "end": 38.0,
+      "caption": "A hand holding a newspaper with a headline about killer robots.",
+      "transcript": null,
+      "dominant_emotion": "disgust",
+      "emotions": {
+        "anger": 0.02451247029917891,
+        "disgust": 0.9655278258830773,
+        "fear": 0.0036262182915174196,
+        "joy": 0.0009310559203944748,
+        "neutral": 0.0032750827182951494,
+        "sadness": 0.001123862310992105,
+        "surprise": 0.0010034845765446098
+      },
+      "frame_url": "/api/frame/tears_of_steel:000037.jpg",
+      "play_start": 35.0,
+      "play_end": 41.0,
+      "clip_url": "/api/video/tears_of_steel.mp4#t=37",
+      "clip_available": true,
+      "scores": {
+        "fused": 0.538859,
+        "text": 0.354718,
+        "visual": 0.039469,
+        "transcript": null,
+        "norm": {
+          "text": 1.0,
+          "visual": 0.539596,
+          "transcript": 0.0
+        }
+      },
+      "evidence": [
+        "text",
+        "visual"
+      ]
+    },
+    {
+      "rank": 7,
+      "id": "tears_of_steel:000001",
+      "row_type": "frame",
+      "video_id": "tears_of_steel",
+      "title": "Tears of Steel",
+      "video_filename": "tears_of_steel.mp4",
+      "query": "sad robot in the rain",
+      "run_id": "vaultstackai-8102-20261221T061351Z-3239419",
+      "model_version": "all-MiniLM-L6-v2 + ViT-B-16-SigLIP2/webli | w3 route fusion",
+      "locator": {
+        "kind": "indexed_frame",
+        "interval_s": [
+          1.0,
+          2.0
+        ],
+        "frame_timestamp_s": 1.0,
+        "frame_sampling_interval_s": 1.0,
+        "precision": "one indexed frame every 1 s; this is the frame sampled at 1 s (no sub-second localisation)",
+        "basis": "frame image + caption similarity"
+      },
+      "start": 1.0,
+      "end": 2.0,
+      "caption": "A futuristic scene with two holographic figures, one glowing orange and the other glowing blue, standing in a dark, industrial environment with neon lights and mechanical structures.",
+      "transcript": null,
+      "dominant_emotion": "disgust",
+      "emotions": {
+        "anger": 0.010056409963154064,
+        "disgust": 0.9208034513825879,
+        "fear": 0.04161672298053672,
+        "joy": 0.0009629646954386924,
+        "neutral": 0.013847338356937038,
+        "sadness": 0.00786995958943835,
+        "surprise": 0.004843153031907266
+      },
+      "frame_url": "/api/frame/tears_of_steel:000001.jpg",
+      "play_start": 0.0,
+      "play_end": 5.0,
+      "clip_url": "/api/video/tears_of_steel.mp4#t=1",
+      "clip_available": true,
+      "scores": {
+        "fused": 0.53562,
+        "text": 0.185389,
+        "visual": 0.085192,
+        "transcript": null,
+        "norm": {
+          "text": 0.542136,
+          "visual": 0.988206,
+          "transcript": 0.0
+        }
+      },
+      "evidence": [
+        "text",
+        "visual"
+      ]
+    },
+    {
+      "rank": 8,
+      "id": "sintel:000019",
+      "row_type": "frame",
+      "video_id": "sintel",
+      "title": "Sintel",
+      "video_filename": "sintel.mp4",
+      "query": "sad robot in the rain",
+      "run_id": "vaultstackai-8102-20261221T061351Z-3239419",
+      "model_version": "all-MiniLM-L6-v2 + ViT-B-16-SigLIP2/webli | w3 route fusion",
+      "locator": {
+        "kind": "indexed_frame",
+        "interval_s": [
+          19.0,
+          20.0
+        ],
+        "frame_timestamp_s": 19.0,
+        "frame_sampling_interval_s": 1.0,
+        "precision": "one indexed frame every 1 s; this is the frame sampled at 19 s (no sub-second localisation)",
+        "basis": "frame image + caption similarity"
+      },
+      "start": 19.0,
+      "end": 20.0,
+      "caption": "A close-up of a character's face in a snowy environment, with a blurred background.",
+      "transcript": null,
+      "dominant_emotion": "disgust",
+      "emotions": {
+        "anger": 0.03031052341464589,
+        "disgust": 0.5134066172812031,
+        "fear": 0.0885098202874642,
+        "joy": 0.007664395200210785,
+        "neutral": 0.27867212221195814,
+        "sadness": 0.04038130454154322,
+        "surprise": 0.041055217062974644
+      },
+      "frame_url": "/api/frame/sintel:000019.jpg",
+      "play_start": 17.0,
+      "play_end": 23.0,
+      "clip_url": "/api/video/sintel.mp4#t=19",
+      "clip_available": true,
+      "scores": {
+        "fused": 0.530766,
+        "text": 0.292213,
+        "visual": 0.054339,
+        "transcript": null,
+        "norm": {
+          "text": 0.830986,
+          "visual": 0.685489,
+          "transcript": 0.0
+        }
+      },
+      "evidence": [
+        "text",
+        "visual"
+      ]
+    },
+    {
+      "rank": 9,
+      "id": "tears_of_steel:000036",
+      "row_type": "frame",
+      "video_id": "tears_of_steel",
+      "title": "Tears of Steel",
+      "video_filename": "tears_of_steel.mp4",
+      "query": "sad robot in the rain",
+      "run_id": "vaultstackai-8102-20261221T061351Z-3239419",
+      "model_version": "all-MiniLM-L6-v2 + ViT-B-16-SigLIP2/webli | w3 route fusion",
+      "locator": {
+        "kind": "indexed_frame",
+        "interval_s": [
+          36.0,
+          37.0
+        ],
+        "frame_timestamp_s": 36.0,
+        "frame_sampling_interval_s": 1.0,
+        "precision": "one indexed frame every 1 s; this is the frame sampled at 36 s (no sub-second localisation)",
+        "basis": "frame image + caption similarity"
+      },
+      "start": 36.0,
+      "end": 37.0,
+      "caption": "A hand holding a newspaper with a headline about 'Optician Closes' and 'Laser Robots'. The newspaper is partially folded and the hand is wearing a glove.",
+      "transcript": null,
+      "dominant_emotion": "disgust",
+      "emotions": {
+        "anger": 0.06909805217724892,
+        "disgust": 0.6907594481552087,
+        "fear": 0.023062771985673147,
+        "joy": 0.004311290836512207,
+        "neutral": 0.12415523999772558,
+        "sadness": 0.04730575313639382,
+        "surprise": 0.04130744371123755
+      },
+      "frame_url": "/api/frame/tears_of_steel:000036.jpg",
+      "play_start": 34.0,
+      "play_end": 40.0,
+      "clip_url": "/api/video/tears_of_steel.mp4#t=36",
+      "clip_available": true,
+      "scores": {
+        "fused": 0.52555,
+        "text": 0.191904,
+        "visual": 0.080464,
+        "transcript": null,
+        "norm": {
+          "text": 0.559751,
+          "visual": 0.941819,
+          "transcript": 0.0
+        }
+      },
+      "evidence": [
+        "text",
+        "visual"
+      ]
+    },
+    {
+      "rank": 10,
+      "id": "tears_of_steel:000030",
+      "row_type": "frame",
+      "video_id": "tears_of_steel",
+      "title": "Tears of Steel",
+      "video_filename": "tears_of_steel.mp4",
+      "query": "sad robot in the rain",
+      "run_id": "vaultstackai-8102-20261221T061351Z-3239419",
+      "model_version": "all-MiniLM-L6-v2 + ViT-B-16-SigLIP2/webli | w3 route fusion",
+      "locator": {
+        "kind": "indexed_frame",
+        "interval_s": [
+          30.0,
+          31.0
+        ],
+        "frame_timestamp_s": 30.0,
+        "frame_sampling_interval_s": 1.0,
+        "precision": "one indexed frame every 1 s; this is the frame sampled at 30 s (no sub-second localisation)",
+        "basis": "frame image + caption similarity"
+      },
+      "start": 30.0,
+      "end": 31.0,
+      "caption": "A dimly lit room with a large, dark figure standing in the foreground. Behind the figure, there is a window showing a cityscape with tall buildings and a street scene. The room has a vintage or industrial feel, with metal structures and cables visible.",
+      "transcript": null,
+      "dominant_emotion": "disgust",
+      "emotions": {
+        "anger": 0.01598674688956123,
+        "disgust": 0.48629968840009447,
+        "fear": 0.3672361705740968,
+        "joy": 0.003533269257335877,
+        "neutral": 0.050026416904720754,
+        "sadness": 0.03099629618743073,
+        "surprise": 0.045921411786760145
+      },
+      "frame_url": "/api/frame/tears_of_steel:000030.jpg",
+      "play_start": 28.0,
+      "play_end": 34.0,
+      "clip_url": "/api/video/tears_of_steel.mp4#t=30",
+      "clip_available": true,
+      "scores": {
+        "fused": 0.522542,
+        "text": 0.194013,
+        "visual": 0.079007,
+        "transcript": null,
+        "norm": {
+          "text": 0.565453,
+          "visual": 0.927523,
+          "transcript": 0.0
+        }
+      },
+      "evidence": [
+        "text",
+        "visual"
+      ]
+    }
+  ],
+  "timing_ms": {
+    "text_encode": 40.78,
+    "visual_encode": 102.71,
+    "rank": 1.0,
+    "total": 145.01
+  },
+  "http_latency_ms": 145.01,
+  "retrieval": {
+    "run_id": "vaultstackai-8102-20261221T061351Z-3239419",
+    "app_version": "theme-b-hosting/1.1 (2026-12-21)",
+    "index_sha256": "d6b0aa45c75ad764acff36e2841cb19573c46d0e749c1a1b83dece7aae8a6313",
+    "index_matches_accepted": true,
+    "models": {
+      "text": {
+        "name": "all-MiniLM-L6-v2",
+        "kind": "local"
+      },
+      "visual": {
+        "name": "ViT-B-16-SigLIP2/webli",
+        "kind": "local",
+        "endpoint": null
+      }
+    },
+    "weights_sha256": {
+      "text": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db",
+      "visual": "d0a51069d2fa6c95b371b3bffd2a2c765c1815004798ee99f075290dbca73041",
+      "visual_verified_by": "this host"
+    },
+    "identity_status": "ready",
+    "accepted_weights_sha256": {
+      "text": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db",
+      "visual": "d0a51069d2fa6c95b371b3bffd2a2c765c1815004798ee99f075290dbca73041"
+    },
+    "fusion_method": "w3",
+    "frame_sampling_interval_s": 1.0
+  }
+}

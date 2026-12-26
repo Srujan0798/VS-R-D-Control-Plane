@@ -1,0 +1,21 @@
+{
+  "event": "l0sb_status_reconciled",
+  "recorded_ist": "2026-12-24 19:25 IST",
+  "recorded_by": "L2 2a3aa31c-bfa3-4bac-8c7e-f7277890d696",
+  "agent": "85760a12-e17c-4d91-a1f3-aad865003e5b (L0-SB recovery 3)",
+  "corrected_truth": "2 of 5 complete, 3 not started",
+  "per_worker": {
+    "W01": "INITIALIZED (not started) — 03_research/workers/W01/W01_status.md",
+    "W02": "INITIALIZED (not started) — 03_research/workers/W02/W02_status.md",
+    "W03": "COMPLETE — 03_research/workers/W03/REPORT.md, artifacts under 05_prototype/v2/ui/",
+    "W04": "COMPLETE — 03_research/workers/W04/W04_status.md, 17-case hashes verified",
+    "W05": "INITIALIZED (not started) — 03_research/workers/W05/W05_status.md"
+  },
+  "note": "The earlier 5/5 claim was retracted after disk check. W02/report.md still contains the earlier synthetic placeholder description; that is a stale artifact, not a completion record.",
+  "hard_limits_upheld": [
+    "no external contact",
+    "no git push",
+    "no rm",
+    "no owner message"
+  ]
+}

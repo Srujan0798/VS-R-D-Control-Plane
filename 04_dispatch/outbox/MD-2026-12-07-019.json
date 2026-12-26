@@ -1,0 +1,43 @@
+{
+  "always_on_skills": ["graphify", "catchup", "readchk", "nba", "factchk", "mandela", "ssotize", "laya-gate", "ecc:deep-research", "ecc:research-ops", "ecc:ecc-guide", "ecc:ecc-recipes", "ecc:market-research", "ecc:scientific-thinking-literature-review", "ecc:eval-harness", "ecc:benchmark-methodology", "ecc:pytorch-patterns", "ecc:mle-workflow", "ecc:verification-loop", "ecc:unified-memory", "ecc:terminal-ops", "ecc:council-multi-model", "ecc:living-docs-governance", "ecc:santa-method", "ecc:loop-design-check", "ecc:security-review", "ecc:product-lens", "ecc:operator-approval-loop", "ecc:cost-tracking", "superpowers:systematic-debugging", "superpowers:verification-before-completion", "superpowers:dispatching-parallel-agents", "workflow-authoring", "anthropic-skills:docs"],
+  "packet_id": "MD-2026-12-07-019",
+  "supersedes": null,
+  "builds_on": ["MD-2026-12-07-018"],
+  "source_event_id": "2026-12-07_owner_master_directive_001",
+  "created_at": "2026-12-07T14:40:00+05:30",
+  "target_project": "medical_dataset",
+  "target_agent_id": "2c59440a-55d5-4248-9d7a-84afce93d725",
+  "classification": "VALIDATED_CLEANED_AUDIO_RELEASE_RECORD_COUNTS_ONLY",
+  "priority": "HIGH",
+  "summary": "Owner directive Stage D/E: convert the completed four-file de-identification run into a small canonical release package: dataset inventory, field-level dictionary, reproducible processing record, before/after validation and explicit release limitations. STRICT G-PHI. Do not expand into extra medical research or synthetic loops.",
+  "source_evidence": {
+    "owner_directive": "00_governance/MASTER_OWNERSHIP_DIRECTIVE_2026-12-07.md sections 8.2, 9, 11 and 12 (requirements reproduced here)",
+    "completed_return": "05_returns/medical_dataset/MD-2026-12-07-018_return.md",
+    "verified_counts": "4/4 blanked WAVs, 100 detected spans total, blank_qc_bad=0, half_words=0, unmapped_spans=0; residual/recheck fields are null because do_recheck=False",
+    "human_gate": "Srujan has not yet confirmed listening to all four files; automated silence QC is not equivalent to human ear verification or proof of anonymization"
+  },
+  "instructions": [
+    "Step 0 — STRICT G-PHI: never open/read/print raw audio, work/wav16k content, *.asr.json, *.redacted.txt, patient transcripts or holdout content. Use only file metadata, stats.json, audit category counts, existing aggregate returns and hashes. No external API/provider may see patient content.",
+    "Task 1 — Independently verify all four work/deid/<stem>/<stem>.blank.wav files and their SEND_TO_VINAY copies by size, sha256 and cmp; parse only aggregate stats to reproduce 4 files, 100 spans and zero blank_qc_bad/half_words/unmapped_spans. Confirm REAL_RUN_OPEN remains absent and holdout_v3 stat-only unchanged.",
+    "Task 2 — Create ONE canonical Medical release register inside the Medical workspace at work/reviews/MEDICAL_CLEANED_DATASET_RELEASE_2026-12-07.md containing: (a) dataset inventory (four source stems/groups, durations/counts, no transcript text); (b) field-level data dictionary for every released metadata field and span category; (c) exact reproducible processing record and code/config hashes already evidenced; (d) before/after record counts, identifier-category counts, blanked durations, structural integrity, duplicates/consistency and silence-QC results; (e) residual-sensitive-scan status, clearly marking second-pass recheck null/not performed; (f) re-identification risk and release limitations appropriate to voice recordings; (g) explicit statement that automated blank-region QC passed but anonymization and human ear-check are NOT claimed.",
+    "Task 3 — Produce a short Vinay-ready DOCX at SEND_TO_VINAY/Medical Dataset - Cleaned audio samples - 2026-12-07.docx only if the existing local document tooling supports it without installation; otherwise produce the canonical Markdown and report the DOCX blocker. The document must say what was received, what was transformed, what the four playable outputs are, measured QC, and what remains for Srujan's ear-check. No patient names, transcript excerpts, or identifying details.",
+    "Task 4 — Write work/reviews/MD-2026-12-07-019_return.md plus byte-identical CP copy /Users/srujansai/Desktop/VS R&D CP/05_returns/medical_dataset/MD-2026-12-07-019_return.md (cmp clean, aggregates/hashes only), and append STATUS. Keep extra medical work paused after this release record."
+  ],
+  "acceptance_criteria": [
+    "Four source/output pairs are verified byte-identical and aggregate counts reproduce from stats.",
+    "One canonical field-level release/processing/validation register exists inside Medical with no patient content.",
+    "Residual recheck and re-identification limitations are explicit; no unsupported anonymization claim and no human ear-check claim.",
+    "Vinay-ready supporting note exists or DOCX blocker is exact; four playable WAVs remain staged.",
+    "CP return is cmp-clean and contains no Bengali script, transcript text or patient-level fields."
+  ],
+  "deadline": null,
+  "dependencies": ["Existing local aggregate evidence only", "Srujan's later ear-check remains a human release gate"],
+  "excluded_scope": ["No raw/patient content inspection", "No new ASR/PII run or holdout scoring", "No synthetic/benchmark/generator work", "No downloads, pip installs, external APIs, git push, rm or contact with Vinay"],
+  "confidence": "high",
+  "approval_required": false,
+  "delivery_status": "delivered",
+  "acknowledged": false,
+  "dispatched_at": "2026-12-07T14:41:00+05:30",
+  "dispatch_endpoint": "opencode/tinsel-alpha-free",
+  "dispatch_message_id": "f6e927c3-3983-4f33-a947-e0449dfffe8e"
+}

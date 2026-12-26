@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-16T04:26:00Z",
+  "protocol": "V8 section 7",
+  "method": "Paseo archive/quarantine only after live dependency and replacement checks; no permanent deletion",
+  "permanent_file_or_folder_deletions": 0,
+  "archived_agents": [
+    {"id": "c9aa6900-37b9-4a9a-8479-71d7a4e003af", "reason": "cancelled duplicate old-route L2 schedule run", "dependencies": "persistent L2 2a3aa31c remains active"},
+    {"id": "4ffd6337-be7d-4eb7-bd1b-f2add458b2af", "reason": "duplicate failed-schedule ZEE boss", "dependencies": "persistent ZEE bosses b0eedd8d/8432bd4e/86136f54 active"},
+    {"id": "9aea8502-2293-42d0-b097-5c557fa91bf6", "reason": "duplicate failed-schedule ZEE boss", "dependencies": "same persistent ZEE ownership"},
+    {"id": "cba33eba-17aa-46f8-8647-eae07a84442e", "reason": "duplicate failed-schedule mediaCell boss", "dependencies": "persistent mediaCell L1 2f09c361 active; useful artifacts preserved"},
+    {"id": "2fad2521-a501-4e4e-82fb-b41a990156bb", "reason": "duplicate failed-schedule mediaCell boss", "dependencies": "persistent mediaCell L1 2f09c361 active; useful artifacts preserved"},
+    {"id": "329aacc8-8f34-4226-ae05-8567b0dc51b9", "reason": "errored superseded Medical L1", "dependencies": "replacement Medical L1 97ca5254 active"}
+  ],
+  "archived_workspaces": [
+    {"id": "wks_ecf760badbfda0d0", "reason": "duplicate failed ZEE schedule workspace", "removedDirectory": false},
+    {"id": "wks_e3202014d4e2209c", "reason": "duplicate failed ZEE schedule workspace", "removedDirectory": false},
+    {"id": "wks_6f0ab56bee3911ab", "reason": "cancelled old-route L2 schedule workspace", "removedDirectory": false},
+    {"id": "wks_ed7079af482a8de8", "reason": "failed quota-limited L2 schedule workspace", "removedDirectory": false},
+    {"id": "wks_cfa96d64eef4ee13", "reason": "failed legacy-transport L2 schedule workspace", "removedDirectory": false},
+    {"id": "wks_f301c682e2e72384", "reason": "cancelled duplicate L2 schedule workspace", "removedDirectory": false},
+    {"id": "wks_d85be84158b5863f", "reason": "stale schedule workspace with no live agent before archive", "removedDirectory": false},
+    {"id": "wks_5243d6a2f1ee5161", "reason": "duplicate mediaCell schedule workspace after child activity drained", "removedDirectory": false},
+    {"id": "wks_afc522c67e54190d", "reason": "duplicate mediaCell schedule workspace after child activity drained", "removedDirectory": false}
+  ],
+  "preserved": {
+    "green_completed_reusable_agents_and_workspaces": true,
+    "inactive_project_workspaces": ["South", "RAGRL", "Media Second Brain"],
+    "successful_schedule_history": ["wks_aed72cdf269d45c1", "wks_cdd8ff89e0dcb3ab", "wks_f3a8873b09a57583", "wks_c803affd54e2d324", "wks_d00d13ead4f7ccba"],
+    "medical_verification_history": ["wks_5155d43541502d4b", "wks_4df70807c75cb2f3", "wks_c9dab816aa907a44", "wks_3e94c16dfc44bbb9", "wks_6eb28e0937339ea2", "wks_8e4fe62d42b274e5"],
+    "project_directories": "all unchanged",
+    "provider_config_with_temporary_quota_failures": "preserved"
+  }
+}

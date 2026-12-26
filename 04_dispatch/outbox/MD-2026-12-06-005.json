@@ -1,0 +1,93 @@
+{
+  "packet_id": "MD-2026-12-06-005",
+  "supersedes": null,
+  "source_event_id": "2026-12-06_md_004_verified_001",
+  "created_at": "2026-12-06T17:00:00+05:30",
+  "target_project": "medical_dataset",
+  "target_agent_id": "446a623c-c67f-4d69-b3ee-59107ae28d01",
+  "classification": "W3_3_BLANKING_SIDE_FIX_PASS",
+  "priority": "HIGH",
+  "summary": "W3.6a is closed PASS and the --allow-net hardening is closed PASS, but W3.3 test_l3.py measured RESULT=FAIL on 2026-12-06 15:19 with a fully recognised corpus. The remaining faults are blanking-side, not recognition-side. Execute the W3.3-fix pass that MD-2026-12-06-004 §7 named as the concrete next dispatch, and hold every W3.6a bar while doing it, because holdout_v2 now sits at exactly the 135 ceiling with zero margin.",
+  "source_evidence": {
+    "source_return": "05_returns/medical_dataset/MD-2026-12-06-004_return.md",
+    "l1_verification_event": "02_memory/events/2026-12-06_md_004_verified_001.json",
+    "measured_w3_3_line": "l3 files=26 items=22 verifiable=16 gold_recognised=16/16 matched=15 mismatch=1 miss=0 unverifiable=6 detector_found=15 detector_miss=1 blanked=14 not_blanked=1 survivors=0 partial_survivors=1 residual_hits=7 res_in_blank=7 res_outside=0 hits_on_silence=1 blank_qc_bad=15 words=155 spans=35 keep_ratio=0.2839 audio_s=68.1 elapsed_s=852.3 rtf=12.523 threads=8 det_miss_by_cat={\"AGE90\": 1} res_by_cat={\"NAME_P\": 7} RESULT=FAIL",
+    "gate_clauses": {
+      "gold_recognised >= 15": "PASS at 16 of 16 verifiable",
+      "blanked == detector_found": "FAIL 14 vs 15",
+      "residual_hits == 0": "FAIL 7",
+      "survivors == 0": "PASS 0",
+      "partial_survivors == 0": "FAIL 1",
+      "every gold item classified": "PASS 15+1+0+6 = 22 = items",
+      "blank_qc_bad == 0": "FAIL 15 of 26 files"
+    },
+    "fault_classes_named_by_lead": [
+      "7 residual hits, all NAME_P, all res_in_blank (res_outside = 0): the detector's NAME_P hit reappears inside the region that was blanked, i.e. the blanking did not cover the whole word time.",
+      "blank_qc_bad on 15 of 26 files: the blanked audio failed its own quality check.",
+      "1 DATE item only partly covered (partial_survivors = 1, not_blanked = 1).",
+      "1 AGE90 detector miss on the ASR output (det_miss_by_cat AGE90 = 1)."
+    ],
+    "w3_6a_state_that_must_hold": {
+      "detector_sha256": "4b06953db055b769c6d13e8cd66d93452b626af3e51eaa1086f738486d912e1c",
+      "holdout_v2": "leaks 0, pred 135 (ceiling 135, ZERO margin), pure_fp 4",
+      "core_six_sets": "l2, selfcheck, stress, l2_v2, l2_v3, l2_v4 all leaks 0, PHONE/ID/CONTACT recall 1.0000",
+      "allowances": "l2_v5 = 7 (allowance <= 7), l2_v6 = 1 (allowance <= 1)",
+      "attempt_budget": "attempt 1 of 2 used; attempt 2 NOT consumed"
+    },
+    "registered_snapshots": {
+      "candidate_4b06953d": "02_memory/sources/medical_snapshots/redact_text.candidate_4b06953d.py",
+      "pre_attempt_d9d7e99f": "02_memory/sources/medical_snapshots/redact_text.pre_attempt_d9d7e99f.py",
+      "restore_de2285bc": "02_memory/sources/medical_snapshots/redact_text.restore_de2285bc.py"
+    }
+  },
+  "instructions": [
+    "Skill block first, then read this packet and 05_returns/medical_dataset/MD-2026-12-06-004_return.md (especially §3, §6 and §7). Scripts print counts only, never transcript text, patient names or audio.",
+    "Step 0 (state check): confirm work/scripts/redact_text.py is still sha256 4b06953db055b769c6d13e8cd66d93452b626af3e51eaa1086f738486d912e1c and that no window is writing work/scripts/. If the file has moved, stop and report the new sha rather than gating an unregistered candidate.",
+    "Step 1 (blanking coverage for NAME_P): the 7 residual hits are all res_in_blank with res_outside = 0, so the blanking window does not cover the whole word time. Make the blanking cover the whole word time plus a pad for a NAME_P span. This is a blanking-side change (blank.py / the pipeline's span-to-time mapping / test_l3.py as applicable) and is the primary fix.",
+    "Step 2 (blanked-audio QC): blank_qc_bad is 15 of 26. Diagnose which QC clause the blanked audio fails and fix the blanking so the QC passes on all 26 files. Report the clause-by-clause counts before and after.",
+    "Step 3 (the DATE partial): the one DATE item with partial_survivors = 1 and not_blanked = 1 must be blanked in full rather than partly.",
+    "Step 4 (the AGE90 detector miss) — CONSTRAINED: this is the only fault that may require editing work/scripts/redact_text.py, and the detector is at zero margin. If you edit it: (a) register the new candidate as a sha256-named snapshot under /Users/srujansai/Desktop/VS R&D CP/02_memory/sources/medical_snapshots/ BEFORE running any gate; (b) re-run the full W3.6a chain in order -- redact_text.py --selftest, then safe_run _probe_w36a.py work/synth/l2_holdout_v2 (negative_probe samples=10 failures=0 RESULT=OK and a full attribution sweep with zero exceptions), then harness/probes/dev_gate.sh; (c) holdout_v2 must stay leaks = 0 AND pred <= 135, the core six sets must stay zero-leak with PHONE/ID/CONTACT recall >= 0.98, l2_v5 <= 7 and l2_v6 <= 1. If that bar cannot be met, restore exactly 4b06953db055b769c6d13e8cd66d93452b626af3e51eaa1086f738486d912e1c, verify it by sha256, and report the AGE90 miss as an OPEN item instead of shipping a detector change that breaks W3.6a. Do not trim the 4 surviving pure FPs to buy margin: each sits in a leak-bearing rule.",
+    "Step 5 (the confirming run): re-run the W3.3 end-to-end test with bash harness/safe_run.sh .venv-med/bin/python work/scripts/test_l3.py under /usr/bin/lockf -k ~/.vs-rdcp/heavy.lock, free memory >= 25 percent, int8, CPU only, synthetic WAVs in work/synth/l3/ only. Report the exact measured line and the clause-by-clause verdict, including RESULT=FAIL with the fault classes if it still fails.",
+    "Step 6 (reporting): append dated counts-only rows to harness/STATUS.log via harness/log_status.sh and write /Users/srujansai/Desktop/VS R&D CP/05_returns/medical_dataset/MD-2026-12-06-005_return.md with exact sha256s, the before/after clause table, the W3.6a re-gate numbers if the detector was touched, and the honest W3.3 verdict."
+  ],
+  "acceptance_criteria": [
+    "W3.3 test_l3.py re-run under heavy.lock on the same 26-file synthetic corpus reports exact numbers, and every one of the seven gate clauses is reported clause by clause with its measured value.",
+    "residual_hits reported before and after; if the fix lands, res_in_blank NAME_P residuals go to 0.",
+    "blank_qc_bad reported before and after, with the failing QC clause named.",
+    "partial_survivors and not_blanked reported before and after.",
+    "If work/scripts/redact_text.py was edited: a new sha256-named candidate snapshot exists, registered before gating; the full W3.6a chain re-ran and passed with holdout_v2 leaks = 0 and pred <= 135, core six sets zero-leak with PHONE/ID/CONTACT recall >= 0.98, l2_v5 <= 7, l2_v6 <= 1. If it was not edited, the return states that plainly and 4b06953d is re-verified unchanged.",
+    "If W3.6a cannot be held after a detector edit: 4b06953db055b769c6d13e8cd66d93452b626af3e51eaa1086f738486d912e1c restored and sha256-verified, and the AGE90 miss reported as OPEN.",
+    "W3.4 real-sample run remains CLOSED; work/synth/l2_holdout_v3/ never opened or scored; zero transcript or patient text printed anywhere."
+  ],
+  "deadline": null,
+  "dependencies": [
+    "Registered detector candidate 4b06953d and the three snapshots under 02_memory/sources/medical_snapshots/",
+    ".venv-med/bin/python and work/models/faster-whisper-large-v3 already local on disk",
+    "~/.vs-rdcp/heavy.lock for the confirming test_l3.py run (the prior run took 852.3 s wall for 68.1 s of audio at rtf 12.523)"
+  ],
+  "excluded_scope": [
+    "NEVER open or score work/synth/l2_holdout_v3/.",
+    "NEVER touch real patient recordings or activate W3.4 (harness/REAL_RUN_OPEN stays unset).",
+    "No generator edits (make_synth_l3.py, make_synth_l2.py, gen_*.py) and no corpus edits: the corpus is not the fault, gold_recognised is already 16 of 16.",
+    "No fitted surface token lists in the detector; no trimming of the 4 surviving pure FPs to buy holdout_v2 margin.",
+    "No downloads, no pip install, no GPU/MPS, no training, no git push, no rm, no Vinay contact, no API or upload of any patient material (G-PHI closed)."
+  ],
+  "confidence": "high",
+  "approval_required": false,
+  "delivery_status": "completed",
+  "acknowledged": true,
+  "delivery_endpoint": "opencode/nvidia/minimaxai/minimax-m3.1-flash",
+  "delivered_at": "2026-12-06T17:05:00+05:30",
+  "workspace_local_copy": true,
+  "governance_incident": {
+    "event_id": "2026-12-06_md_005_duplicate_executor_001",
+    "severity": "high",
+    "summary": "An unassigned Hermes agent (43329fe5) executed this packet concurrently with the assigned lead in the same checkout and held the machine-wide heavy lock. L1 cancelled the unassigned run at 17:13. The detector was verified unchanged at 4b06953d before and after.",
+    "residue": "work/scripts/_probe_l3cont.py sha256 465f3159fe5c2a7216078605bdfade7ffb7b9cad4f020e2f902f8e06ecd4aed9 is an unregistered stray from the cancelled run; not a candidate, must not be gated or adopted.",
+    "open_decision": "Whether to archive agent 43329fe5. L1 recommends yes. Awaiting Srujan."
+  },
+  "l1_verification_event": "02_memory/events/2026-12-06_md_005_verified_001.json",
+  "return_path": "05_returns/medical_dataset/MD-2026-12-06-005_return.md",
+  "return_sha256": "033be397077e7ebf0be8030c960a83ece4305f5aa5e3482ce699c0d623a939eb",
+  "l1_verdict": "PASS WITH DEVIATIONS (attempt-budget exceedance + residual metric correction + ff49 gate-evidence gap) — Srujan accept/reverse decision pending; detector dea4fa66 live, restore anchor 4b06953d intact"
+}

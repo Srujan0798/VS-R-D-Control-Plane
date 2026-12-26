@@ -1,0 +1,122 @@
+{
+  "generated_at": "2026-12-27T04:03:25",
+  "probe": "l2_fleet_health_probe",
+  "read_only": true,
+  "production": {
+    "theme_a": {
+      "codes": {
+        "/": 200,
+        "/api/health": 200,
+        "/api/runs": 401
+      },
+      "release_version": "TA-V1.3",
+      "expected": {
+        "/": 200,
+        "/api/health": 200,
+        "/api/runs": 401
+      },
+      "ok": true
+    },
+    "theme_b": {
+      "codes": {
+        "/": 200,
+        "/healthz": 200,
+        "/api/health": 401
+      },
+      "uptime_sec": 288385.0,
+      "expected_uptime_sec": 288383.7,
+      "drift_sec": 1.3,
+      "expected": {
+        "/": 200,
+        "/healthz": 200,
+        "/api/health": 401
+      },
+      "ok": true
+    }
+  },
+  "canon_drift": [
+    {
+      "file": "01_portfolio/L2_ACTIVE_ORDER.md",
+      "status": "SUPERSEDED_IN_PLACE",
+      "marker": "exits `1` (6 passed, 7 warnings OPEN)",
+      "supersession_token": "item 4's P05 verifier claim is DISPROVEN"
+    }
+  ],
+  "registry_mirror": {
+    "registry_sha256": "be0e913644decaccd0776e46ab614428b2a4207469a2df6022b3e92ad9d16c72",
+    "mirror_sha256": "be0e913644decaccd0776e46ab614428b2a4207469a2df6022b3e92ad9d16c72",
+    "identical": true,
+    "header_claims_byte_identical": true,
+    "ok": true
+  },
+  "protocol_drops": {
+    "ZEE/2026-12-27_PROTOCOL_DROP": {
+      "manifest_entries": 8,
+      "files_on_disk": 8,
+      "mismatched": [],
+      "missing": [],
+      "unlisted_on_disk": [],
+      "ok": true
+    },
+    "ZEE/2026-12-27_BASE_GOVERNANCE_DROP": {
+      "manifest_entries": 18,
+      "files_on_disk": 18,
+      "mismatched": [],
+      "missing": [],
+      "unlisted_on_disk": [],
+      "ok": true
+    },
+    "Med Dataset/2026-12-27_PROTOCOL_DROP": {
+      "manifest_entries": 7,
+      "files_on_disk": 7,
+      "mismatched": [],
+      "missing": [],
+      "unlisted_on_disk": [],
+      "ok": true
+    },
+    "Med Dataset/2026-12-27_BASE_GOVERNANCE_DROP": {
+      "manifest_entries": 17,
+      "files_on_disk": 17,
+      "mismatched": [],
+      "missing": [],
+      "unlisted_on_disk": [],
+      "ok": true
+    },
+    "Media Second Brain/2026-12-27_PROTOCOL_DROP": {
+      "manifest_entries": 3,
+      "files_on_disk": 3,
+      "mismatched": [],
+      "missing": [],
+      "unlisted_on_disk": [],
+      "ok": true
+    },
+    "Media Second Brain/2026-12-27_BASE_GOVERNANCE_DROP": {
+      "manifest_entries": 17,
+      "files_on_disk": 17,
+      "mismatched": [],
+      "missing": [],
+      "unlisted_on_disk": [],
+      "ok": true
+    },
+    "mediaCell/2026-12-27_PROTOCOL_DROP": {
+      "manifest_entries": 5,
+      "files_on_disk": 5,
+      "mismatched": [],
+      "missing": [],
+      "unlisted_on_disk": [],
+      "ok": true
+    },
+    "mediaCell/2026-12-27_BASE_GOVERNANCE_DROP": {
+      "manifest_entries": 17,
+      "files_on_disk": 17,
+      "mismatched": [],
+      "missing": [],
+      "unlisted_on_disk": [],
+      "ok": true
+    },
+    "total_copies": 92
+  },
+  "agent_liveness": "NOT PROBEABLE FROM SCRIPT \u2014 the tick reads it via list_agents",
+  "alerts": [],
+  "clean": true
+}

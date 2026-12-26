@@ -1,0 +1,19 @@
+{
+  "event": "L2_MEDICAL_AUDIO_D01_ADJUDICATION_ACCEPTANCE",
+  "accepted_at": "2026-12-19T00:45:10.501495+05:30",
+  "candidate": "/Users/srujansai/Desktop/Med Dataset/work/l2_1423/medical_audio_d01/reports/d01_adjudication_results.json",
+  "acceptance_state": "D-01 ADJUDICATION COMPLETE \u2014 all three defects independently proven",
+  "independent_reproduction": {
+    "unit_error": "16x too short, confirmed",
+    "circular_regions": "4 mismatch zones, confirmed",
+    "on_silence": "valid never-blanked speech counted, confirmed",
+    "l0_child": "all three independently confirmed",
+    "test_commands_exit_codes": [
+      0,
+      0
+    ]
+  },
+  "verdict": "All prior residual-zero claims are invalid as cleanliness evidence; actual real-file cleanliness is unmeasured, not failed or passed.",
+  "lane_status": "PARTIAL; Variant 2 incomplete; release blocked; no real audio processed",
+  "next_packet": "04_dispatch/outbox/L2-MEDICAL-AUDIO-D02-CORRECTED-VALIDATOR-2026-12-19.md"
+}

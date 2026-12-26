@@ -1,0 +1,2882 @@
+{
+ "lane": "MED-RX-05",
+ "lane_title": "Prescription redaction - selective redaction method benchmark",
+ "task_id": "MED-RX-05-L0-BENCHMARK",
+ "date": "2026-12-22",
+ "generated_at": "2026-12-22T01:47:36+0530",
+ "executed_by": "MED-RX-05-L0 (execution lead)",
+ "reports_to": "MED-RX-05-L1",
+ "task_quote": "Compare approximately 7-8 selective redaction approaches, preserving non-target clinical text and avoiding crude blur/white bands/visible patches. Benchmark target removal, text preservation, collateral damage and visual quality. No top-tier claims without measured references.",
+ "task_quote_source": "owner control plan PROJECT_CONTROL_PLAN_HANDOFF_TO_L2_2026-12-21.md §5 (21 Dec)",
+ "status": "COMPLETE",
+ "status_detail": "All contracted deliverables produced, verified non-empty and sha256-hash-logged. 9 synthetic fixtures generated and fully characterised; 7 of the 8 approaches implemented and executed (approach 2 reported as two variants); 2 approaches NOT_AVAILABLE and disclosed with no simulated results. Both reports written from the measured numbers. No real prescription content was read.",
+ "artifact_root": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22",
+ "deliverable_tree": {
+  "fixtures/": "synthetic prescription PNGs, clean templates, ground_truth.json, mask .npy files",
+  "approaches/<name>/": "per-approach output images + metrics_per_fixture.json",
+  "metrics/": "summary.csv + master_metrics.json",
+  "evidence/": "side_by_side/, diff/, ssim_maps/, crops/",
+  "reports/": "BENCHMARK_REPORT.md + RECOMMENDATION_MEMO.md",
+  "manifests/": "sha256_manifest.txt/.json, environment.json, availability_check.json, run.log",
+  "RETURN_COPY/": "copy of this return file",
+  "src/": "the runnable benchmark source (generator, approaches, metrics, evidence, reports, manifest)"
+ },
+ "corpus": {
+  "synthetic_only": true,
+  "n_fixtures": 9,
+  "page_size": [
+   1240,
+   1754
+  ],
+  "background_classes": {
+   "B0_flat_paper": 3,
+   "B1_ruled_line_crossing": 6
+  },
+  "per_fixture": [
+   {
+    "fixture_id": "rx_synth_01",
+    "background_class": "B1",
+    "medicine_lines": 5,
+    "target_ink_px": 4295,
+    "target_mask_px": 12485,
+    "nontext_glyph_px": 10775
+   },
+   {
+    "fixture_id": "rx_synth_02",
+    "background_class": "B0",
+    "medicine_lines": 4,
+    "target_ink_px": 2361,
+    "target_mask_px": 10447,
+    "nontext_glyph_px": 10471
+   },
+   {
+    "fixture_id": "rx_synth_03",
+    "background_class": "B1",
+    "medicine_lines": 6,
+    "target_ink_px": 4758,
+    "target_mask_px": 13953,
+    "nontext_glyph_px": 20749
+   },
+   {
+    "fixture_id": "rx_synth_04",
+    "background_class": "B1",
+    "medicine_lines": 4,
+    "target_ink_px": 3691,
+    "target_mask_px": 12327,
+    "nontext_glyph_px": 10156
+   },
+   {
+    "fixture_id": "rx_synth_05",
+    "background_class": "B0",
+    "medicine_lines": 4,
+    "target_ink_px": 3842,
+    "target_mask_px": 12325,
+    "nontext_glyph_px": 7525
+   },
+   {
+    "fixture_id": "rx_synth_06",
+    "background_class": "B1",
+    "medicine_lines": 3,
+    "target_ink_px": 2996,
+    "target_mask_px": 11455,
+    "nontext_glyph_px": 9981
+   },
+   {
+    "fixture_id": "rx_synth_07",
+    "background_class": "B1",
+    "medicine_lines": 5,
+    "target_ink_px": 4723,
+    "target_mask_px": 14368,
+    "nontext_glyph_px": 10579
+   },
+   {
+    "fixture_id": "rx_synth_08",
+    "background_class": "B0",
+    "medicine_lines": 3,
+    "target_ink_px": 4044,
+    "target_mask_px": 12907,
+    "nontext_glyph_px": 8662
+   },
+   {
+    "fixture_id": "rx_synth_09",
+    "background_class": "B1",
+    "medicine_lines": 5,
+    "target_ink_px": 4880,
+    "target_mask_px": 13671,
+    "nontext_glyph_px": 18531
+   }
+  ]
+ },
+ "per_approach_metric_summary": [
+  {
+   "approach": "solid_fill_box",
+   "contract_number": "1",
+   "disclosure": "IMPLEMENTED",
+   "disclosure_reason": "Fully local deterministic rectangle fill with local paper colour. No network, no model.",
+   "ran": true,
+   "B1_means": {
+    "n": 6,
+    "target_removal_pct": 96.3953,
+    "nontext_preservation_pct": 100.0,
+    "collateral_px": 6108.8,
+    "ssim_full": 0.99663,
+    "ssim_patch": 0.971531,
+    "residual_ink_px": 0.0
+   },
+   "B0_means": {
+    "n": 3,
+    "target_removal_pct": 94.428,
+    "nontext_preservation_pct": 100.0,
+    "collateral_px": 9152.7,
+    "ssim_full": 0.996296,
+    "ssim_patch": 0.968554,
+    "residual_ink_px": 1.7
+   },
+   "means": {
+    "target_removal_pct": 95.7396,
+    "nontext_preservation_pct": 100.0,
+    "collateral_px": 7123.4444,
+    "ssim_full": 0.9965,
+    "ssim_patch": 0.9705,
+    "residual_ink_px": 0.5556,
+    "runtime_ms": 6.5444
+   },
+   "ranges": {
+    "target_removal_pct": [
+     83.284,
+     100.0
+    ],
+    "collateral_px": [
+     2029,
+     12972
+    ],
+    "ssim_patch": [
+     0.936369,
+     0.989701
+    ],
+    "residual_ink_px": [
+     0,
+     5
+    ],
+    "runtime_ms": [
+     5.33,
+     7.78
+    ]
+   },
+   "medicine_line_exact_match_fixtures": "9/9",
+   "worst_fixture": "rx_synth_04",
+   "worst_ssim_patch": 0.936369,
+   "output_dir": "approaches/solid_fill_box/"
+  },
+  {
+   "approach": "inpaint_telea_ns::telea",
+   "contract_number": "2",
+   "disclosure": "IMPLEMENTED",
+   "disclosure_reason": "Fully local OpenCV classical inpainting (Telea). No network, no model.",
+   "ran": true,
+   "B1_means": {
+    "n": 6,
+    "target_removal_pct": 99.986,
+    "nontext_preservation_pct": 100.0,
+    "collateral_px": 5356.2,
+    "ssim_full": 0.993326,
+    "ssim_patch": 0.943754,
+    "residual_ink_px": 229.8
+   },
+   "B0_means": {
+    "n": 3,
+    "target_removal_pct": 99.835,
+    "nontext_preservation_pct": 100.0,
+    "collateral_px": 3557.0,
+    "ssim_full": 0.996437,
+    "ssim_patch": 0.969748,
+    "residual_ink_px": 211.7
+   },
+   "means": {
+    "target_removal_pct": 99.9357,
+    "nontext_preservation_pct": 100.0,
+    "collateral_px": 4756.4444,
+    "ssim_full": 0.9944,
+    "ssim_patch": 0.9524,
+    "residual_ink_px": 223.7778,
+    "runtime_ms": 24.1
+   },
+   "ranges": {
+    "target_removal_pct": [
+     99.505,
+     100.0
+    ],
+    "collateral_px": [
+     1394,
+     8423
+    ],
+    "ssim_patch": [
+     0.925308,
+     0.982887
+    ],
+    "residual_ink_px": [
+     9,
+     588
+    ],
+    "runtime_ms": [
+     20.2,
+     29.61
+    ]
+   },
+   "medicine_line_exact_match_fixtures": "9/9",
+   "worst_fixture": "rx_synth_03",
+   "worst_ssim_patch": 0.925308,
+   "output_dir": "approaches/inpaint_telea_ns__telea/"
+  },
+  {
+   "approach": "inpaint_telea_ns::ns",
+   "contract_number": "2",
+   "disclosure": "IMPLEMENTED",
+   "disclosure_reason": "Fully local OpenCV classical inpainting (Navier-Stokes). No network, no model.",
+   "ran": true,
+   "B1_means": {
+    "n": 6,
+    "target_removal_pct": 100.0,
+    "nontext_preservation_pct": 100.0,
+    "collateral_px": 5230.3,
+    "ssim_full": 0.993383,
+    "ssim_patch": 0.944231,
+    "residual_ink_px": 256.0
+   },
+   "B0_means": {
+    "n": 3,
+    "target_removal_pct": 100.0,
+    "nontext_preservation_pct": 100.0,
+    "collateral_px": 3032.0,
+    "ssim_full": 0.996449,
+    "ssim_patch": 0.969853,
+    "residual_ink_px": 288.0
+   },
+   "means": {
+    "target_removal_pct": 100.0,
+    "nontext_preservation_pct": 100.0,
+    "collateral_px": 4497.5556,
+    "ssim_full": 0.9944,
+    "ssim_patch": 0.9528,
+    "residual_ink_px": 266.6667,
+    "runtime_ms": 23.2067
+   },
+   "ranges": {
+    "target_removal_pct": [
+     100.0,
+     100.0
+    ],
+    "collateral_px": [
+     1372,
+     8131
+    ],
+    "ssim_patch": [
+     0.925148,
+     0.983434
+    ],
+    "residual_ink_px": [
+     0,
+     858
+    ],
+    "runtime_ms": [
+     19.17,
+     28.83
+    ]
+   },
+   "medicine_line_exact_match_fixtures": "9/9",
+   "worst_fixture": "rx_synth_03",
+   "worst_ssim_patch": 0.925148,
+   "output_dir": "approaches/inpaint_telea_ns__ns/"
+  },
+  {
+   "approach": "generative_inpaint_local",
+   "contract_number": "3",
+   "disclosure": "NOT_AVAILABLE",
+   "disclosure_reason": "LaMa (and any other generative inpainting checkpoint) was REMOVED from work/models/ by the owner before this benchmark. Verified locally on 2026-12-22: work/models/ contains only faster-whisper-large-v3 and hybrid_model.joblib; no *.safetensors/*.ckpt/lama/diffusion checkpoint found under the Med Dataset tree (bounded depth-4 find) or in the local HuggingFace hub cache (~/.cache/huggingface/hub contains only ASR/OCR/VLM/sentence-transformer models). Re-downloading is prohibited by the hard rules, so this approach was NOT RUN. No results are simulated for it.",
+   "ran": false
+  },
+  {
+   "approach": "template_reconstruction",
+   "contract_number": "4",
+   "disclosure": "IMPLEMENTED",
+   "disclosure_reason": "Fully local. Uses the synthetic fixture's own clean template (page rendered without the identity block) as the upper-bound background reference. In production this maps to reconstructing the background from the known form layout / form template.",
+   "ran": true,
+   "B1_means": {
+    "n": 6,
+    "target_removal_pct": 99.6695,
+    "nontext_preservation_pct": 100.0,
+    "collateral_px": 0.0,
+    "ssim_full": 1.0,
+    "ssim_patch": 1.0,
+    "residual_ink_px": 0.0
+   },
+   "B0_means": {
+    "n": 3,
+    "target_removal_pct": 99.7023,
+    "nontext_preservation_pct": 100.0,
+    "collateral_px": 17.3,
+    "ssim_full": 1.0,
+    "ssim_patch": 1.0,
+    "residual_ink_px": 0.0
+   },
+   "means": {
+    "target_removal_pct": 99.6804,
+    "nontext_preservation_pct": 100.0,
+    "collateral_px": 5.7778,
+    "ssim_full": 1.0,
+    "ssim_patch": 1.0,
+    "residual_ink_px": 0.0,
+    "runtime_ms": 0.1122
+   },
+   "ranges": {
+    "target_removal_pct": [
+     98.613,
+     100.0
+    ],
+    "collateral_px": [
+     0,
+     52
+    ],
+    "ssim_patch": [
+     1.0,
+     1.0
+    ],
+    "residual_ink_px": [
+     0,
+     0
+    ],
+    "runtime_ms": [
+     0.1,
+     0.12
+    ]
+   },
+   "medicine_line_exact_match_fixtures": "9/9",
+   "worst_fixture": "rx_synth_01",
+   "worst_ssim_patch": 1.0,
+   "output_dir": "approaches/template_reconstruction/"
+  },
+  {
+   "approach": "stroke_morph_removal",
+   "contract_number": "5",
+   "disclosure": "IMPLEMENTED",
+   "disclosure_reason": "Fully local morphological stroke-width estimation + directional interpolation. No network, no model.",
+   "ran": true,
+   "B1_means": {
+    "n": 6,
+    "target_removal_pct": 99.8703,
+    "nontext_preservation_pct": 100.0,
+    "collateral_px": 4565.2,
+    "ssim_full": 0.993746,
+    "ssim_patch": 0.947285,
+    "residual_ink_px": 163.8
+   },
+   "B0_means": {
+    "n": 3,
+    "target_removal_pct": 99.8613,
+    "nontext_preservation_pct": 100.0,
+    "collateral_px": 7504.3,
+    "ssim_full": 0.993608,
+    "ssim_patch": 0.945769,
+    "residual_ink_px": 318.7
+   },
+   "means": {
+    "target_removal_pct": 99.8673,
+    "nontext_preservation_pct": 100.0,
+    "collateral_px": 5544.8889,
+    "ssim_full": 0.9937,
+    "ssim_patch": 0.9468,
+    "residual_ink_px": 215.4444,
+    "runtime_ms": 26.8356
+   },
+   "ranges": {
+    "target_removal_pct": [
+     99.222,
+     100.0
+    ],
+    "collateral_px": [
+     1372,
+     19762
+    ],
+    "ssim_patch": [
+     0.878694,
+     0.983445
+    ],
+    "residual_ink_px": [
+     11,
+     695
+    ],
+    "runtime_ms": [
+     17.15,
+     87.34
+    ]
+   },
+   "medicine_line_exact_match_fixtures": "9/9",
+   "worst_fixture": "rx_synth_02",
+   "worst_ssim_patch": 0.878694,
+   "output_dir": "approaches/stroke_morph_removal/"
+  },
+  {
+   "approach": "color_threshold_inpaint",
+   "contract_number": "6",
+   "disclosure": "IMPLEMENTED",
+   "disclosure_reason": "Fully local HSV colour isolation + classical inpainting. No network, no model.",
+   "ran": true,
+   "B1_means": {
+    "n": 6,
+    "target_removal_pct": 99.9503,
+    "nontext_preservation_pct": 100.0,
+    "collateral_px": 5.0,
+    "ssim_full": 0.999256,
+    "ssim_patch": 0.993734,
+    "residual_ink_px": 30.7
+   },
+   "B0_means": {
+    "n": 3,
+    "target_removal_pct": 99.7917,
+    "nontext_preservation_pct": 100.0,
+    "collateral_px": 9.0,
+    "ssim_full": 0.999129,
+    "ssim_patch": 0.992606,
+    "residual_ink_px": 173.0
+   },
+   "means": {
+    "target_removal_pct": 99.8974,
+    "nontext_preservation_pct": 100.0,
+    "collateral_px": 6.3333,
+    "ssim_full": 0.9992,
+    "ssim_patch": 0.9934,
+    "residual_ink_px": 78.1111,
+    "runtime_ms": 13.1078
+   },
+   "ranges": {
+    "target_removal_pct": [
+     99.375,
+     100.0
+    ],
+    "collateral_px": [
+     0,
+     21
+    ],
+    "ssim_patch": [
+     0.986996,
+     0.997076
+    ],
+    "residual_ink_px": [
+     0,
+     339
+    ],
+    "runtime_ms": [
+     12.56,
+     13.48
+    ]
+   },
+   "medicine_line_exact_match_fixtures": "9/9",
+   "worst_fixture": "rx_synth_03",
+   "worst_ssim_patch": 0.986996,
+   "output_dir": "approaches/color_threshold_inpaint/"
+  },
+  {
+   "approach": "local_diffusion",
+   "contract_number": "7",
+   "disclosure": "NOT_AVAILABLE",
+   "disclosure_reason": "diffusers is NOT installed in the sanctioned interpreter /usr/local/bin/python3 (verified 2026-12-22: ModuleNotFoundError) and installing it is prohibited. A bounded local filesystem check found NO already-downloaded diffusion checkpoint (no *.safetensors, no *.ckpt, no stable-diffusion/lama model directory under the Med Dataset tree, work/models/, CHECKPOINTS/, or the local HuggingFace hub cache). Downloads are prohibited, so this approach was NOT RUN. No results are simulated for it.",
+   "ran": false
+  },
+  {
+   "approach": "median_patch_baseline",
+   "contract_number": "8",
+   "disclosure": "IMPLEMENTED",
+   "disclosure_reason": "Fully local non-learning disk-neighbourhood median baseline. No network, no model.",
+   "ran": true,
+   "B1_means": {
+    "n": 6,
+    "target_removal_pct": 100.0,
+    "nontext_preservation_pct": 100.0,
+    "collateral_px": 4391.8,
+    "ssim_full": 0.994097,
+    "ssim_patch": 0.950243,
+    "residual_ink_px": 13.3
+   },
+   "B0_means": {
+    "n": 3,
+    "target_removal_pct": 100.0,
+    "nontext_preservation_pct": 100.0,
+    "collateral_px": 1172.7,
+    "ssim_full": 0.997864,
+    "ssim_patch": 0.981869,
+    "residual_ink_px": 81.3
+   },
+   "means": {
+    "target_removal_pct": 100.0,
+    "nontext_preservation_pct": 100.0,
+    "collateral_px": 3318.7778,
+    "ssim_full": 0.9954,
+    "ssim_patch": 0.9608,
+    "residual_ink_px": 36.0,
+    "runtime_ms": 87.1656
+   },
+   "ranges": {
+    "target_removal_pct": [
+     100.0,
+     100.0
+    ],
+    "collateral_px": [
+     962,
+     5022
+    ],
+    "ssim_patch": [
+     0.944443,
+     0.983021
+    ],
+    "residual_ink_px": [
+     0,
+     152
+    ],
+    "runtime_ms": [
+     82.01,
+     93.35
+    ]
+   },
+   "medicine_line_exact_match_fixtures": "9/9",
+   "worst_fixture": "rx_synth_09",
+   "worst_ssim_patch": 0.944443,
+   "output_dir": "approaches/median_patch_baseline/"
+  }
+ ],
+ "disclosures": {
+  "lama_removed": "LaMa (and any other generative inpainting checkpoint) was removed from work/models/ before this benchmark. It was NOT re-downloaded (prohibited). Verified locally on 2026-12-22: work/models/ contains only faster-whisper-large-v3, hybrid_model.joblib. A bounded local search of work/models/, CHECKPOINTS/, ~/.cache/huggingface/hub and ~/.cache/torch found 0 LaMa-like checkpoint(s) and 0 diffusion checkpoint(s). Approach 3 = NOT_AVAILABLE, not run, no simulated results.",
+  "diffusers_absent": "diffusers is NOT installed in the sanctioned interpreter /usr/local/bin/python3 (python 3.14.3); import fails with ModuleNotFoundError: No module named 'diffusers'. Installing it is prohibited. No already-downloaded diffusion checkpoint exists locally. Approach 7 = NOT_AVAILABLE, not run, no simulated results.",
+  "venv_med_pil_broken": "/Users/srujansai/Desktop/Med Dataset/.venv-med/bin/python3 has a broken PIL import (returncode 1). It was NOT used and NOT repaired.",
+  "synthetic_only_scope": "The entire benchmark corpus is synthetic, generated locally with Pillow. No real prescription image, text, crop or OCR result was read into this benchmark. The real prescriptions under work/rx_fullpage_masked_2026-12-16/candidates/, work/rx_clean_redaction_2026-12-16/text/ and work/rx_real_from_reviews_2026-12-17/ were referenced by PATH AND SHA256 ONLY. ALL claims in both reports are scoped to the synthetic corpus.",
+  "no_simulated_results": "Approaches 3 and 7 were not executed and no numbers are reported for them anywhere in the reports, the CSV or the master metrics JSON.",
+  "metric_clarifications": [
+   "target_removal_pct compares the output against the clean template's LOCAL MEDIAN over a 15x15 window, so a surviving ruled line counts as background structure rather than leftover ink.",
+   "residual_ink_px excludes ink that is already ink-dark in the clean template (i.e. the legitimate ruled line a correct redaction restores); without this, the B1 fixtures scored a false residual.",
+   "nontext_preservation_pct is computed over the union of the fixture's and the clean template's non-target glyph masks, so an approach that DESTROYS a non-target glyph is penalised.",
+   "ssim_full and ssim_patch compare the output against the CLEAN TEMPLATE (per contract), not against the original."
+  ],
+  "environment": {
+   "interpreter": "/usr/local/bin/python3",
+   "python_version": "3.14.3",
+   "packages": {
+    "PIL": "12.3.0",
+    "cv2": "4.10.0",
+    "numpy": "2.3.5",
+    "skimage": "0.26.0",
+    "torch": "2.11.0",
+    "diffusers": "NOT INSTALLED (ModuleNotFoundError)"
+   },
+   "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+   "network_used": false,
+   "downloads_performed": false,
+   "pip_install_performed": false,
+   "hosted_model_or_api_calls": false,
+   "gpu_or_mps_jobs": false,
+   "training_performed": false,
+   "git_push_performed": false,
+   "files_deleted": false,
+   "raw_audio_or_real_patient_data_touched": false
+  }
+ },
+ "recommendation_one_paragraph": "RECOMMENDATION - NOT A DECISION. On the synthetic corpus, clean-paper ink removal implemented as colour-threshold isolation of the target ink followed by mask-only inpainting (approach 6, color_threshold_inpaint) is the strongest shippable method measured: 99.90% target removal, 6 px collateral damage, ssim_full 0.9992, ssim_patch 0.9934 (B1 0.9937 / B0 0.9926), 78.1 px residual ink, 13.1 ms per page. The earlier owner-correction option (option B, in-place solid fill over owner-marked boxes, benchmarked as solid_fill_box) removes ink adequately (95.74%) and is marginally faster (6.5 ms) but produces a visible flat rectangular patch - the exact defect the mission excludes - and causes 7123 px of collateral change versus 6 px, because it rewrites paper texture across the whole box; its SSIM map shows a bright outline around each filled field (evidence/ssim_maps/rx_synth_01__solid_fill_box.png) and the side-by-side panel shows plainly lighter blocks (evidence/side_by_side/rx_synth_03.png). The decisive finding is that within clean-paper removal, MASKING DISCIPLINE matters more than the inpainting algorithm: generic inpainting (approach 2) also produces a clean-paper result but smears where the ink crosses a ruled line, dropping ssim_patch to 0.9438 on the B1 fixtures versus 0.9937 for approach 6, with collateral rising to 5356 px, because its dark-ink mask swallows the rule as well as the ink. Recommendation: option A (clean-paper ink removal) via approach 6, conditional on the redaction target ink being chromatically distinguishable from the page - the main open risk, since this synthetic corpus makes the target blue by construction; if the target ink is not separable by colour, option B or a hybrid with a generic ink-mask fallback becomes the practical choice. Where the form layout is known in advance, template_reconstruction (approach 4) dominates all options (ssim 1.0000, collateral 0, residual 0) and the A-vs-B question becomes moot. The owner decides; this benchmark only supplies the evidence.",
+ "recommendation_memo_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/reports/RECOMMENDATION_MEMO.md",
+ "benchmark_report_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/reports/BENCHMARK_REPORT.md",
+ "five_most_important_measured_findings": [
+  "Colour-threshold isolation of the target ink followed by mask-only inpainting (approach 6) is the best shippable method measured: 99.90% removal, 6 px collateral, ssim_patch 0.9934, 13.1 ms - it dominates on both quality and speed.",
+  "The earlier owner-correction method (solid fill over owner-marked boxes, approach 1) removes ink (95.74%) but leaves a visible flat patch and causes 7123 px of collateral change versus 6 px for approach 6 - the measurable cost of the option the mission's wording disfavours.",
+  "MASKING DISCIPLINE dominates the inpainting algorithm: on the B1 fixtures (target ink crossing a ruled line) generic inpainting smears, ssim_patch 0.9438 vs 0.9937, because its dark-ink mask swallows the rule; on flat B0 paper the two converge (0.9697 vs 0.9926).",
+  "All 7 runnable approaches preserved 100.000% of non-target glyph pixels and reproduced every medicine line exactly in 9/9 fixtures, because each is region-restricted; the metric that separates them is collateral damage and patch SSIM, not text preservation.",
+  "Approaches 3 (generative) and 7 (local diffusion) are NOT_AVAILABLE - LaMa was removed and not re-downloaded, diffusers is not installed and installation is prohibited, and a bounded local search found no usable checkpoint. They are unranked, not ranked last, and no results were simulated for them."
+ ],
+ "commands_to_reproduce": [
+  "cd \"/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22\"",
+  "/usr/local/bin/python3 src/gen_corpus.py          # corpus + ground_truth.json",
+  "/usr/local/bin/python3 src/check_availability.py   # local availability check (3, 7)",
+  "/usr/local/bin/python3 src/run_benchmark.py        # all approaches + all metrics",
+  "/usr/local/bin/python3 src/gen_evidence.py         # evidence images",
+  "/usr/local/bin/python3 src/gen_reports.py          # both reports from measured data",
+  "/usr/local/bin/python3 src/gen_manifest.py         # sha256 manifest + environment"
+ ],
+ "key_output_excerpts": {
+  "benchmark_summary": [
+   "solid_fill_box               rem= 95.74%  pres=100.000%  coll=  7123.4  ssimF=0.9965  ssimP=0.9705  resid=    0.6  t=   6.5ms",
+   "inpaint_telea_ns::telea      rem= 99.94%  pres=100.000%  coll=  4756.4  ssimF=0.9944  ssimP=0.9524  resid=  223.8  t=  24.1ms",
+   "inpaint_telea_ns::ns         rem=100.00%  pres=100.000%  coll=  4497.6  ssimF=0.9944  ssimP=0.9528  resid=  266.7  t=  23.2ms",
+   "generative_inpaint_local     NOT_AVAILABLE - disclosed, not run",
+   "template_reconstruction      rem= 99.68%  pres=100.000%  coll=     5.8  ssimF=1.0000  ssimP=1.0000  resid=    0.0  t=   0.1ms",
+   "stroke_morph_removal         rem= 99.87%  pres=100.000%  coll=  5544.9  ssimF=0.9937  ssimP=0.9468  resid=  215.4  t=  26.8ms",
+   "color_threshold_inpaint      rem= 99.90%  pres=100.000%  coll=     6.3  ssimF=0.9992  ssimP=0.9934  resid=   78.1  t=  13.1ms",
+   "local_diffusion              NOT_AVAILABLE - disclosed, not run",
+   "median_patch_baseline        rem=100.00%  pres=100.000%  coll=  3318.8  ssimF=0.9954  ssimP=0.9608  resid=   36.0  t=  87.2ms"
+  ],
+  "availability_conclusion": {
+   "generative_inpaint_local": {
+    "status": "NOT_AVAILABLE",
+    "reason": "LaMa (and any other generative inpainting checkpoint) was removed from work/models/ before this benchmark and re-downloading is prohibited. Local search found 0 LaMa-like checkpoint file(s) and 0 diffusion checkpoint file(s).",
+    "lama_like_files": [],
+    "diffusion_like_files": []
+   },
+   "local_diffusion": {
+    "status": "NOT_AVAILABLE",
+    "reason": "diffusers is not installed in the sanctioned interpreter and installing it is prohibited; no already-downloaded diffusion checkpoint exists locally.",
+    "diffusers_installed": false
+   },
+   "no_simulated_results": true
+  },
+  "diffusers_import_result": {
+   "installed": false,
+   "error": "ModuleNotFoundError: No module named 'diffusers'"
+  },
+  "venv_med_pil_result": {
+   "exists": true,
+   "returncode": 1,
+   "stderr_excerpt": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nModuleNotFoundError: No module named 'PIL'",
+   "used": false,
+   "repaired": false
+  },
+  "work_models_listing": [
+   {
+    "name": "faster-whisper-large-v3",
+    "is_dir": true,
+    "size": null
+   },
+   {
+    "name": "hybrid_model.joblib",
+    "is_dir": false,
+    "size": 4252512
+   }
+  ],
+  "determinism_check": {
+   "method": "re-ran src/gen_corpus.py and src/run_benchmark.py and compared",
+   "ground_truth_json_sha256_prefix": "c5dd95bb32079195 (identical before/after)",
+   "all_metric_values_identical_across_runs": true
+  }
+ },
+ "deliverables_with_sha256": [
+  {
+   "path": "approaches/color_threshold_inpaint/metrics_per_fixture.json",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/approaches/color_threshold_inpaint/metrics_per_fixture.json",
+   "bytes": 13240,
+   "sha256": "79c008affe8b4d3d23d94a2f12a8a9d15bec0799fb7982acd52cf7abd0511f8b"
+  },
+  {
+   "path": "approaches/color_threshold_inpaint/rx_synth_01.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/approaches/color_threshold_inpaint/rx_synth_01.png",
+   "bytes": 2894180,
+   "sha256": "2a37384857fd43ffb16e08b35b9989ac1cefb6bcfd202e9bf54d982d6ccac32f"
+  },
+  {
+   "path": "approaches/color_threshold_inpaint/rx_synth_02.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/approaches/color_threshold_inpaint/rx_synth_02.png",
+   "bytes": 3524540,
+   "sha256": "e47d0a385670837a2bb1abe513353d8b2076866f6b59d2e3c1630c7785c577a9"
+  },
+  {
+   "path": "approaches/color_threshold_inpaint/rx_synth_03.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/approaches/color_threshold_inpaint/rx_synth_03.png",
+   "bytes": 3695502,
+   "sha256": "78b80134ab46e08718162d6451e71f469f886d2f026da0da2d3184428b8b62d9"
+  },
+  {
+   "path": "approaches/color_threshold_inpaint/rx_synth_04.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/approaches/color_threshold_inpaint/rx_synth_04.png",
+   "bytes": 3360956,
+   "sha256": "6f154a4af9609a4447ed0e2e4bcbf0e72eba7694d50e1bf28146da33a4f23bb9"
+  },
+  {
+   "path": "approaches/color_threshold_inpaint/rx_synth_05.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/approaches/color_threshold_inpaint/rx_synth_05.png",
+   "bytes": 2483847,
+   "sha256": "35b8e1eb70edb9b2b6818bb0d34db72f372c00fdfa2c3cc83fb70535fdf8e73f"
+  },
+  {
+   "path": "approaches/color_threshold_inpaint/rx_synth_06.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/approaches/color_threshold_inpaint/rx_synth_06.png",
+   "bytes": 3122156,
+   "sha256": "341f905e121c2ba644cd62eab2ecf53c52845ab13ee7a8258061feb546c8beca"
+  },
+  {
+   "path": "approaches/color_threshold_inpaint/rx_synth_07.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/approaches/color_threshold_inpaint/rx_synth_07.png",
+   "bytes": 2549012,
+   "sha256": "76e0586386c30b8c9c84bfceb1c921653377c9646cf42b550bedbbe7ef9cf49d"
+  },
+  {
+   "path": "approaches/color_threshold_inpaint/rx_synth_08.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/approaches/color_threshold_inpaint/rx_synth_08.png",
+   "bytes": 3530458,
+   "sha256": "d68e4aa9eca4468d5a031b4cc4f2c34e301bbb169662dcef0a60371c3a24bc9f"
+  },
+  {
+   "path": "approaches/color_threshold_inpaint/rx_synth_09.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/approaches/color_threshold_inpaint/rx_synth_09.png",
+   "bytes": 3102203,
+   "sha256": "508f9161b3557abdcb598a09bc934555968cae327bdb46834517b2a53697d911"
+  },
+  {
+   "path": "approaches/generative_inpaint_local/metrics_per_fixture.json",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/approaches/generative_inpaint_local/metrics_per_fixture.json",
+   "bytes": 6594,
+   "sha256": "5b0dbd6cff1c8c5178acd4b2f2976dae5b221c1fda6fbc0f143345bc2185f12f"
+  },
+  {
+   "path": "approaches/inpaint_telea_ns__ns/metrics_per_fixture.json",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/approaches/inpaint_telea_ns__ns/metrics_per_fixture.json",
+   "bytes": 12831,
+   "sha256": "0b4b6fe6ed68601cc1b6c16e06eeba8f8830c71acb1753937387f817e9ad39de"
+  },
+  {
+   "path": "approaches/inpaint_telea_ns__ns/rx_synth_01.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/approaches/inpaint_telea_ns__ns/rx_synth_01.png",
+   "bytes": 2879762,
+   "sha256": "043bfdae65d14347277b684e10673f723458d3fe2db6c2500746ffb4b49f78ac"
+  },
+  {
+   "path": "approaches/inpaint_telea_ns__ns/rx_synth_02.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/approaches/inpaint_telea_ns__ns/rx_synth_02.png",
+   "bytes": 3504810,
+   "sha256": "325c4fdab6293fb2254ec9126caae7acade19b340b19dd07606e3ebbfb3d7d69"
+  },
+  {
+   "path": "approaches/inpaint_telea_ns__ns/rx_synth_03.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/approaches/inpaint_telea_ns__ns/rx_synth_03.png",
+   "bytes": 3664536,
+   "sha256": "8bc533c16e351a3310fe5ee492770cd38b4878b8e7aa1a136ef6529dbd224877"
+  },
+  {
+   "path": "approaches/inpaint_telea_ns__ns/rx_synth_04.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/approaches/inpaint_telea_ns__ns/rx_synth_04.png",
+   "bytes": 3344594,
+   "sha256": "68c7ad6c500b85f53cc54df9de09332e30723932ba6c51ca601a3a80941498ab"
+  },
+  {
+   "path": "approaches/inpaint_telea_ns__ns/rx_synth_05.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/approaches/inpaint_telea_ns__ns/rx_synth_05.png",
+   "bytes": 2470439,
+   "sha256": "4dbc8697c8947ad53eaa0083bb67d331113d48de9e28514b8cb7e90ac34ff95a"
+  },
+  {
+   "path": "approaches/inpaint_telea_ns__ns/rx_synth_06.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/approaches/inpaint_telea_ns__ns/rx_synth_06.png",
+   "bytes": 3111918,
+   "sha256": "a7fc27006b35b738a143dedf883287814e03b36b36ce280da43a2d19ee24d21e"
+  },
+  {
+   "path": "approaches/inpaint_telea_ns__ns/rx_synth_07.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/approaches/inpaint_telea_ns__ns/rx_synth_07.png",
+   "bytes": 2534668,
+   "sha256": "418c40bea29ccf818e998f2ea8be2ebb6aeb9541b17536a29a575081c3f9ba55"
+  },
+  {
+   "path": "approaches/inpaint_telea_ns__ns/rx_synth_08.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/approaches/inpaint_telea_ns__ns/rx_synth_08.png",
+   "bytes": 3501784,
+   "sha256": "10600a7405b46783a1035cd4a2fdacbbbd2ddb5082ed24a0780c2150ccddfa5a"
+  },
+  {
+   "path": "approaches/inpaint_telea_ns__ns/rx_synth_09.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/approaches/inpaint_telea_ns__ns/rx_synth_09.png",
+   "bytes": 3088621,
+   "sha256": "8609ea4cb54e5cceb8b17e7004e1a50c8a1fe3cce4343f33579d8f846813b6b6"
+  },
+  {
+   "path": "approaches/inpaint_telea_ns__telea/metrics_per_fixture.json",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/approaches/inpaint_telea_ns__telea/metrics_per_fixture.json",
+   "bytes": 12783,
+   "sha256": "bc8bd51755fd1469742ee1ff980f1dc36ecd13017ce22ade6b56e3d645117962"
+  },
+  {
+   "path": "approaches/inpaint_telea_ns__telea/rx_synth_01.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/approaches/inpaint_telea_ns__telea/rx_synth_01.png",
+   "bytes": 2888870,
+   "sha256": "5b0983ac1aaae3a9d8b77f95e2ec3a615fb73cfa089fd4644c395b7e50716918"
+  },
+  {
+   "path": "approaches/inpaint_telea_ns__telea/rx_synth_02.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/approaches/inpaint_telea_ns__telea/rx_synth_02.png",
+   "bytes": 3512716,
+   "sha256": "e44804d0337962f2322dd6b6b537ba56f2b50fbeca869f6ae1ad634ae387293f"
+  },
+  {
+   "path": "approaches/inpaint_telea_ns__telea/rx_synth_03.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/approaches/inpaint_telea_ns__telea/rx_synth_03.png",
+   "bytes": 3681531,
+   "sha256": "30fae1c7dab604521d6d0f9744d29db1c17d8cf9ce07ab5d56228b301ce86b61"
+  },
+  {
+   "path": "approaches/inpaint_telea_ns__telea/rx_synth_04.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/approaches/inpaint_telea_ns__telea/rx_synth_04.png",
+   "bytes": 3353804,
+   "sha256": "9f17e338c0a790e541cb42974c0455dd7789272179931a7559a2120352db25bc"
+  },
+  {
+   "path": "approaches/inpaint_telea_ns__telea/rx_synth_05.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/approaches/inpaint_telea_ns__telea/rx_synth_05.png",
+   "bytes": 2477811,
+   "sha256": "b390f5c2de5ba495f8ae31bfd0b137cc89b7d0e7d40ba85b6fd47cff8b0e5fb2"
+  },
+  {
+   "path": "approaches/inpaint_telea_ns__telea/rx_synth_06.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/approaches/inpaint_telea_ns__telea/rx_synth_06.png",
+   "bytes": 3118942,
+   "sha256": "a0ba1bc9483dd547188603f3ec536bc4915ef8a3aa9be2b9de07604b4f24c511"
+  },
+  {
+   "path": "approaches/inpaint_telea_ns__telea/rx_synth_07.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/approaches/inpaint_telea_ns__telea/rx_synth_07.png",
+   "bytes": 2543902,
+   "sha256": "9a5dab8df834669426816f4ebcda2be0ec859f608d85bd761b9491108487cbf4"
+  },
+  {
+   "path": "approaches/inpaint_telea_ns__telea/rx_synth_08.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/approaches/inpaint_telea_ns__telea/rx_synth_08.png",
+   "bytes": 3516549,
+   "sha256": "11f59b0cee58bcaddd02c1c955b13e6e78a0278f8b68f285854d192b4ba6a687"
+  },
+  {
+   "path": "approaches/inpaint_telea_ns__telea/rx_synth_09.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/approaches/inpaint_telea_ns__telea/rx_synth_09.png",
+   "bytes": 3097456,
+   "sha256": "06e13c2f3bcaa506482fbc5d4b02218a5e24f86c0b47ff2c60e3ac0055ffd86d"
+  },
+  {
+   "path": "approaches/local_diffusion/metrics_per_fixture.json",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/approaches/local_diffusion/metrics_per_fixture.json",
+   "bytes": 5845,
+   "sha256": "4d172baad6616a07c2364a9875764ba97180ea81b6c3cf25d0324b07eb008d9a"
+  },
+  {
+   "path": "approaches/median_patch_baseline/metrics_per_fixture.json",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/approaches/median_patch_baseline/metrics_per_fixture.json",
+   "bytes": 13503,
+   "sha256": "79a64412ef070416c0311c78185a0d8d1d3274ecc2ae3d4631f7cfbcf0af0874"
+  },
+  {
+   "path": "approaches/median_patch_baseline/rx_synth_01.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/approaches/median_patch_baseline/rx_synth_01.png",
+   "bytes": 2882655,
+   "sha256": "17b9a5f7dc073bcd57c5d83c30ac91d10717c57bc8c69f057c17834000a6f4ca"
+  },
+  {
+   "path": "approaches/median_patch_baseline/rx_synth_02.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/approaches/median_patch_baseline/rx_synth_02.png",
+   "bytes": 3517086,
+   "sha256": "63412e5c7246accc8db3c2da6c840f0189f05714d8cad920ccf12c85836328bc"
+  },
+  {
+   "path": "approaches/median_patch_baseline/rx_synth_03.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/approaches/median_patch_baseline/rx_synth_03.png",
+   "bytes": 3681614,
+   "sha256": "f6eb01fca271d7e9204bdd058b18395b41c08790936c6d44ffbf75e10a6be9e4"
+  },
+  {
+   "path": "approaches/median_patch_baseline/rx_synth_04.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/approaches/median_patch_baseline/rx_synth_04.png",
+   "bytes": 3348428,
+   "sha256": "465d5ae77489328d4803f309545f63e61ed977ff1f83e37863495a780e58dd44"
+  },
+  {
+   "path": "approaches/median_patch_baseline/rx_synth_05.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/approaches/median_patch_baseline/rx_synth_05.png",
+   "bytes": 2473336,
+   "sha256": "5cacdc27ed07f20305b2d9c0111659bdec64d7126b756346f6126f6e9c22ed91"
+  },
+  {
+   "path": "approaches/median_patch_baseline/rx_synth_06.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/approaches/median_patch_baseline/rx_synth_06.png",
+   "bytes": 3112244,
+   "sha256": "b45360c3c258de964957a500ac86d9e13fd067b9baa3a444a0ba207143e85595"
+  },
+  {
+   "path": "approaches/median_patch_baseline/rx_synth_07.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/approaches/median_patch_baseline/rx_synth_07.png",
+   "bytes": 2535607,
+   "sha256": "7b8592a12f7c24bce9902937b8c901db5a40f389fdfb5e91f0b8dcce499d066d"
+  },
+  {
+   "path": "approaches/median_patch_baseline/rx_synth_08.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/approaches/median_patch_baseline/rx_synth_08.png",
+   "bytes": 3520566,
+   "sha256": "c18aee4a8cef99fb7f7ff44e90abdc13ad5480a3198d315df46f4665336acfa2"
+  },
+  {
+   "path": "approaches/median_patch_baseline/rx_synth_09.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/approaches/median_patch_baseline/rx_synth_09.png",
+   "bytes": 3086969,
+   "sha256": "2b752073d5a697000b49f97d151fda38230836d4f19ae0c53601c52b8d2a328f"
+  },
+  {
+   "path": "approaches/solid_fill_box/metrics_per_fixture.json",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/approaches/solid_fill_box/metrics_per_fixture.json",
+   "bytes": 28898,
+   "sha256": "37090aa8c6ad6f1c4c49ecafd5c075f7e5117c5c75d1faeba8fa674821e91f55"
+  },
+  {
+   "path": "approaches/solid_fill_box/rx_synth_01.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/approaches/solid_fill_box/rx_synth_01.png",
+   "bytes": 2848105,
+   "sha256": "72f6ecd71e7386df23f61670c8861adf8cc1731eec21dfacdf57e8d5c0ad28ed"
+  },
+  {
+   "path": "approaches/solid_fill_box/rx_synth_02.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/approaches/solid_fill_box/rx_synth_02.png",
+   "bytes": 3447945,
+   "sha256": "cd4af39d6ca27cc0e8e1a3145a36ce057e4159fd87d173052283ea2b13f7e89a"
+  },
+  {
+   "path": "approaches/solid_fill_box/rx_synth_03.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/approaches/solid_fill_box/rx_synth_03.png",
+   "bytes": 3629187,
+   "sha256": "96e6ba6dd48829b0f557987f57856455e5b3b75d7c5857ea10d7e68e3051d61b"
+  },
+  {
+   "path": "approaches/solid_fill_box/rx_synth_04.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/approaches/solid_fill_box/rx_synth_04.png",
+   "bytes": 3281027,
+   "sha256": "19d00cc521dd2144df7ca48eb6ebec01c9cc75743bc6915a4e362a91336def1e"
+  },
+  {
+   "path": "approaches/solid_fill_box/rx_synth_05.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/approaches/solid_fill_box/rx_synth_05.png",
+   "bytes": 2440417,
+   "sha256": "4a54b9357a6363395c931905a4261a42189135c087de3e228480c8736b4f91a5"
+  },
+  {
+   "path": "approaches/solid_fill_box/rx_synth_06.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/approaches/solid_fill_box/rx_synth_06.png",
+   "bytes": 3066988,
+   "sha256": "f1aa4e62fa88245eb1768a891046c058f26d6b0982fb1b3d70bf251c49d8121e"
+  },
+  {
+   "path": "approaches/solid_fill_box/rx_synth_07.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/approaches/solid_fill_box/rx_synth_07.png",
+   "bytes": 2502955,
+   "sha256": "cc60ca4b75bc18965176677dd711b7ae5d37d83e63b761f44e3433cf2d2a097c"
+  },
+  {
+   "path": "approaches/solid_fill_box/rx_synth_08.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/approaches/solid_fill_box/rx_synth_08.png",
+   "bytes": 3457781,
+   "sha256": "4805ba7806198db8a030e8a2b2ea32f9bc24191820cb5ff47d0c1a1bf4f10f0a"
+  },
+  {
+   "path": "approaches/solid_fill_box/rx_synth_09.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/approaches/solid_fill_box/rx_synth_09.png",
+   "bytes": 3044582,
+   "sha256": "f8127f87feb094b4278c7bb5d25991beaeacc0752e6406fe5253256a849edffa"
+  },
+  {
+   "path": "approaches/stroke_morph_removal/metrics_per_fixture.json",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/approaches/stroke_morph_removal/metrics_per_fixture.json",
+   "bytes": 14560,
+   "sha256": "a8e186efc2d61062384aee28a35789a9cc1b154bb8ab11a47bc2d312fab05ba8"
+  },
+  {
+   "path": "approaches/stroke_morph_removal/rx_synth_01.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/approaches/stroke_morph_removal/rx_synth_01.png",
+   "bytes": 2892070,
+   "sha256": "27fb6f2fa719bd98ccdbb14347b548dae0c5a35db3b4adb6b674bda570abc7d9"
+  },
+  {
+   "path": "approaches/stroke_morph_removal/rx_synth_02.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/approaches/stroke_morph_removal/rx_synth_02.png",
+   "bytes": 3509884,
+   "sha256": "95392e0cbc5c0cda5d610319ee66f6e285be32666b70991615f221db7818d38d"
+  },
+  {
+   "path": "approaches/stroke_morph_removal/rx_synth_03.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/approaches/stroke_morph_removal/rx_synth_03.png",
+   "bytes": 3695386,
+   "sha256": "2e4763ceaa518fc3a18c1252e27ca24a6623a3599b7485e1fd44ed6d466d5616"
+  },
+  {
+   "path": "approaches/stroke_morph_removal/rx_synth_04.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/approaches/stroke_morph_removal/rx_synth_04.png",
+   "bytes": 3365601,
+   "sha256": "14eb249281cd1bd6beb3507a5be926d787748ac3cd0bccc0ead4e20d572d315c"
+  },
+  {
+   "path": "approaches/stroke_morph_removal/rx_synth_05.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/approaches/stroke_morph_removal/rx_synth_05.png",
+   "bytes": 2480687,
+   "sha256": "393a6ad88c11c62f3b0bceefa8186b004ff5175cecab7c4d070f2e22498ac4eb"
+  },
+  {
+   "path": "approaches/stroke_morph_removal/rx_synth_06.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/approaches/stroke_morph_removal/rx_synth_06.png",
+   "bytes": 3122169,
+   "sha256": "d79010c7842df7e7b289e8fcc468b1f6b9464682857f98e330f12005397c24fe"
+  },
+  {
+   "path": "approaches/stroke_morph_removal/rx_synth_07.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/approaches/stroke_morph_removal/rx_synth_07.png",
+   "bytes": 2547118,
+   "sha256": "9696724a28e81f6eab92c82012389ecda275224ef4704714b7069fb8fa9b096a"
+  },
+  {
+   "path": "approaches/stroke_morph_removal/rx_synth_08.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/approaches/stroke_morph_removal/rx_synth_08.png",
+   "bytes": 3531774,
+   "sha256": "4b1f881c78d47dad7adc67734635a4dd5c6d43ac790d38110b06c7fdf95468a5"
+  },
+  {
+   "path": "approaches/stroke_morph_removal/rx_synth_09.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/approaches/stroke_morph_removal/rx_synth_09.png",
+   "bytes": 3097300,
+   "sha256": "c3048e1436f34d57bd25145f6fce9d0da705d7f6c788dc9480d3b6158bd52514"
+  },
+  {
+   "path": "approaches/template_reconstruction/metrics_per_fixture.json",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/approaches/template_reconstruction/metrics_per_fixture.json",
+   "bytes": 18962,
+   "sha256": "3375011589c5d6088ea2ebaa550bfe7ba1b195c35fe8a793686d9f46d5db19a1"
+  },
+  {
+   "path": "approaches/template_reconstruction/rx_synth_01.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/approaches/template_reconstruction/rx_synth_01.png",
+   "bytes": 2898112,
+   "sha256": "160795be2f8fd04da41811172ec82196d5099fb72eed0c3fbf83f989a8eab594"
+  },
+  {
+   "path": "approaches/template_reconstruction/rx_synth_02.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/approaches/template_reconstruction/rx_synth_02.png",
+   "bytes": 3528811,
+   "sha256": "865c745bb0a566b19aa6541b6cfd7a788eb1c7251804c654f6cf679060d8fc0f"
+  },
+  {
+   "path": "approaches/template_reconstruction/rx_synth_03.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/approaches/template_reconstruction/rx_synth_03.png",
+   "bytes": 3702134,
+   "sha256": "99d06d9e8201538d287297fff24e9d5c0ac83dbf6117edfc2ea4b2493b87ac90"
+  },
+  {
+   "path": "approaches/template_reconstruction/rx_synth_04.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/approaches/template_reconstruction/rx_synth_04.png",
+   "bytes": 3365239,
+   "sha256": "6c0fad7e9e330e40d014df6a07399e587924875be3098e9bb2aad7796f714571"
+  },
+  {
+   "path": "approaches/template_reconstruction/rx_synth_05.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/approaches/template_reconstruction/rx_synth_05.png",
+   "bytes": 2484943,
+   "sha256": "6d74f0691f01e241982db7489f5ddde65b55ee4d9db0efc0cf3546c9b71852a5"
+  },
+  {
+   "path": "approaches/template_reconstruction/rx_synth_06.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/approaches/template_reconstruction/rx_synth_06.png",
+   "bytes": 3125220,
+   "sha256": "07e5250cbc54f607063340fe98f25cedf38f7120fc5b0f152fd5b7bdb560756d"
+  },
+  {
+   "path": "approaches/template_reconstruction/rx_synth_07.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/approaches/template_reconstruction/rx_synth_07.png",
+   "bytes": 2551347,
+   "sha256": "c29232da11c9c5830d8fa8cce7d1164cf1ca8e660cb70fb0caa251e0a2f630a2"
+  },
+  {
+   "path": "approaches/template_reconstruction/rx_synth_08.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/approaches/template_reconstruction/rx_synth_08.png",
+   "bytes": 3536009,
+   "sha256": "10da8f1a84be934bb8996cea3ced6f9ee74c8a64db77a44bf50e2c22a2c160f4"
+  },
+  {
+   "path": "approaches/template_reconstruction/rx_synth_09.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/approaches/template_reconstruction/rx_synth_09.png",
+   "bytes": 3107424,
+   "sha256": "c4f624354ae3e15cee4bdf2be81df56388fe3df43de25c5f12ac0dd46bf10086"
+  },
+  {
+   "path": "evidence/crops/rx_synth_01_target_block.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/crops/rx_synth_01_target_block.png",
+   "bytes": 361608,
+   "sha256": "24f1b34bfe2e6761abfaee5799a43f8a733b6ffe6f676364bb8659bf01744ce1"
+  },
+  {
+   "path": "evidence/crops/rx_synth_01_target_mask.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/crops/rx_synth_01_target_mask.png",
+   "bytes": 356585,
+   "sha256": "3ff37ed192628014641700c64a988a5fbaf0623caa784135dac88a2e3a8bccc1"
+  },
+  {
+   "path": "evidence/crops/rx_synth_02_target_block.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/crops/rx_synth_02_target_block.png",
+   "bytes": 452903,
+   "sha256": "19e276180a13ae49fdc25ec32c5a210704401db890aebe9bb6db8cfebb589a76"
+  },
+  {
+   "path": "evidence/crops/rx_synth_02_target_mask.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/crops/rx_synth_02_target_mask.png",
+   "bytes": 444638,
+   "sha256": "cb900b6c9eeefa0c8c08d59afb5d36779622225edbb3b01e0e516365bba85d71"
+  },
+  {
+   "path": "evidence/crops/rx_synth_03_target_block.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/crops/rx_synth_03_target_block.png",
+   "bytes": 468758,
+   "sha256": "e2e4b72dbb7bbc18e310b6e73f1109a850ae8f556fedd7a487d63842d3ed7433"
+  },
+  {
+   "path": "evidence/crops/rx_synth_03_target_mask.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/crops/rx_synth_03_target_mask.png",
+   "bytes": 461960,
+   "sha256": "0545f096110c8f52bceeb40e9627a3cf3461c78654f20b7121db89798b0b4b77"
+  },
+  {
+   "path": "evidence/crops/rx_synth_04_target_block.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/crops/rx_synth_04_target_block.png",
+   "bytes": 418957,
+   "sha256": "585dea88d560344bdfb1cdf2622319bdd6d344428aa6cad74065e4ef7b7c4a2b"
+  },
+  {
+   "path": "evidence/crops/rx_synth_04_target_mask.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/crops/rx_synth_04_target_mask.png",
+   "bytes": 412786,
+   "sha256": "1b695535644026365bb24d52b3d70f550f9cba306ddc980948c1298d48d9b27e"
+  },
+  {
+   "path": "evidence/crops/rx_synth_05_target_block.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/crops/rx_synth_05_target_block.png",
+   "bytes": 317558,
+   "sha256": "9a9cea895e19fa02b5189b3d34738199a1d2329271d38553b41aa693aee7bc30"
+  },
+  {
+   "path": "evidence/crops/rx_synth_05_target_mask.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/crops/rx_synth_05_target_mask.png",
+   "bytes": 314389,
+   "sha256": "5c32abb87972d0881cb3895b630d1c163e020132c2c3f99d384841da8e7584f0"
+  },
+  {
+   "path": "evidence/crops/rx_synth_06_target_block.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/crops/rx_synth_06_target_block.png",
+   "bytes": 401519,
+   "sha256": "f239c22b47da28748e5b9fc3eab93afde20faa7676a5024f179ac859bf4db984"
+  },
+  {
+   "path": "evidence/crops/rx_synth_06_target_mask.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/crops/rx_synth_06_target_mask.png",
+   "bytes": 392770,
+   "sha256": "175871fce4a57ab19662ff73b94c17bc2309fc11ea28bfbcc4f55e1ff54c796a"
+  },
+  {
+   "path": "evidence/crops/rx_synth_07_target_block.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/crops/rx_synth_07_target_block.png",
+   "bytes": 330724,
+   "sha256": "6a4d69d99c10975ae217e2059eb9b8f539c5e9571c92b5be5d3350468ba54a44"
+  },
+  {
+   "path": "evidence/crops/rx_synth_07_target_mask.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/crops/rx_synth_07_target_mask.png",
+   "bytes": 327797,
+   "sha256": "cb4a80dbc0d1e691ebfad448d0ee2fc2b1bb795e117b7aeef057f50066951b93"
+  },
+  {
+   "path": "evidence/crops/rx_synth_08_target_block.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/crops/rx_synth_08_target_block.png",
+   "bytes": 442477,
+   "sha256": "fa8548017a6efd5c8a61cf34108b7f0d2feaf7a35bbc95cc59f289b731419f41"
+  },
+  {
+   "path": "evidence/crops/rx_synth_08_target_mask.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/crops/rx_synth_08_target_mask.png",
+   "bytes": 435300,
+   "sha256": "cc755416bf7d0b7a4e40e4218ab74935a207fac405151830a9b6bcbd57243a36"
+  },
+  {
+   "path": "evidence/crops/rx_synth_09_target_block.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/crops/rx_synth_09_target_block.png",
+   "bytes": 386085,
+   "sha256": "7bf6d0b0d37035824a5af63dc94a794c72aa9eeabef3dd3e869c6329716cb6c3"
+  },
+  {
+   "path": "evidence/crops/rx_synth_09_target_mask.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/crops/rx_synth_09_target_mask.png",
+   "bytes": 379744,
+   "sha256": "45d9d106a00ce5c2aeec9fcf03f9432cc308a6d783dc7ab7204f5f55f54cff06"
+  },
+  {
+   "path": "evidence/diff/rx_synth_01__color_threshold_inpaint__diff.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_01__color_threshold_inpaint__diff.png",
+   "bytes": 29859,
+   "sha256": "8bbd267d3cd8bf48ed682ff1235671b27644e95dde1d0286f491c4a080ae352d"
+  },
+  {
+   "path": "evidence/diff/rx_synth_01__color_threshold_inpaint__ssimmap.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_01__color_threshold_inpaint__ssimmap.png",
+   "bytes": 57738,
+   "sha256": "41c8a243194661378771842cccd0cc3cfb7fc7ddb0a4dc0a227dc3bc50f59afe"
+  },
+  {
+   "path": "evidence/diff/rx_synth_01__inpaint_telea_ns__ns__diff.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_01__inpaint_telea_ns__ns__diff.png",
+   "bytes": 50775,
+   "sha256": "cd7f13a1babb9356f2d1b4d4f1d8a8c65a115f2ad56cba76ebc6107c48f89f97"
+  },
+  {
+   "path": "evidence/diff/rx_synth_01__inpaint_telea_ns__ns__ssimmap.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_01__inpaint_telea_ns__ns__ssimmap.png",
+   "bytes": 79578,
+   "sha256": "9b36460bcb4ecf48fa21b25c5921291d13220f768f1bcdd1b8ade1241aea1647"
+  },
+  {
+   "path": "evidence/diff/rx_synth_01__inpaint_telea_ns__telea__diff.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_01__inpaint_telea_ns__telea__diff.png",
+   "bytes": 52289,
+   "sha256": "8dd4e2b9ad669c4d4e54bd8f1f3d2f85234c1829dc63d7daf514b8b7c6770e3d"
+  },
+  {
+   "path": "evidence/diff/rx_synth_01__inpaint_telea_ns__telea__ssimmap.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_01__inpaint_telea_ns__telea__ssimmap.png",
+   "bytes": 79599,
+   "sha256": "b6314c734b1e786b445d99ceb7f577a2d849c181ae7556677fc3a2cb119e5183"
+  },
+  {
+   "path": "evidence/diff/rx_synth_01__median_patch_baseline__diff.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_01__median_patch_baseline__diff.png",
+   "bytes": 30145,
+   "sha256": "8948a35ffaa74cf5b718e6a02b8737ec1c67f80e23311c122b864ab9d3a836a7"
+  },
+  {
+   "path": "evidence/diff/rx_synth_01__median_patch_baseline__ssimmap.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_01__median_patch_baseline__ssimmap.png",
+   "bytes": 54873,
+   "sha256": "033ee9b1876a8370db3d1537643276d4791ebe6a40d4509bc752f9f29ed3f567"
+  },
+  {
+   "path": "evidence/diff/rx_synth_01__solid_fill_box__diff.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_01__solid_fill_box__diff.png",
+   "bytes": 86341,
+   "sha256": "cbe76610c57031d1168ae4d37fdc9bc16db0beba1941398cbedca4250ab976aa"
+  },
+  {
+   "path": "evidence/diff/rx_synth_01__solid_fill_box__ssimmap.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_01__solid_fill_box__ssimmap.png",
+   "bytes": 122016,
+   "sha256": "fe09c7c35c021089c2b9ca7484b3c055dd72a84f3b2e31d34d85e6f7e2aa2f53"
+  },
+  {
+   "path": "evidence/diff/rx_synth_01__stroke_morph_removal__diff.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_01__stroke_morph_removal__diff.png",
+   "bytes": 33523,
+   "sha256": "154043775379a91be0ba25a3719aaee7e319aa4b5c314bc657d3559caeb18f1b"
+  },
+  {
+   "path": "evidence/diff/rx_synth_01__stroke_morph_removal__ssimmap.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_01__stroke_morph_removal__ssimmap.png",
+   "bytes": 59656,
+   "sha256": "e464d144959b1d4176f0b46015d989cbf462e023553b80111fd75c24ad8ec79a"
+  },
+  {
+   "path": "evidence/diff/rx_synth_01__template_reconstruction__diff.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_01__template_reconstruction__diff.png",
+   "bytes": 1470,
+   "sha256": "9c05e1baef021500d3d45ccdfde485b002a80fcadf6c32f164d8c901a749c43f"
+  },
+  {
+   "path": "evidence/diff/rx_synth_01__template_reconstruction__ssimmap.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_01__template_reconstruction__ssimmap.png",
+   "bytes": 1615,
+   "sha256": "767b0a9aeb025111ffdf19b6986a857c316a22b9ee43ee5574624a24dff315fa"
+  },
+  {
+   "path": "evidence/diff/rx_synth_02__color_threshold_inpaint__diff.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_02__color_threshold_inpaint__diff.png",
+   "bytes": 31411,
+   "sha256": "97f68806a9d82b92a9b5bf56a4bb4fd3ebadb51f4cfd41311c86cdc460b8fb13"
+  },
+  {
+   "path": "evidence/diff/rx_synth_02__color_threshold_inpaint__ssimmap.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_02__color_threshold_inpaint__ssimmap.png",
+   "bytes": 51137,
+   "sha256": "24d35a9fc7b358633237ff91f3663af321402769695967e3565890259f5273f9"
+  },
+  {
+   "path": "evidence/diff/rx_synth_02__inpaint_telea_ns__ns__diff.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_02__inpaint_telea_ns__ns__diff.png",
+   "bytes": 80963,
+   "sha256": "a58302a28780b9578b7252c9cf267a9b6006879436f7c16b1aec3016e7991f9b"
+  },
+  {
+   "path": "evidence/diff/rx_synth_02__inpaint_telea_ns__ns__ssimmap.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_02__inpaint_telea_ns__ns__ssimmap.png",
+   "bytes": 157714,
+   "sha256": "7311a205a5eb1e826f8a9504ad491f1a85a2950c42a52b74ded2e211c6877886"
+  },
+  {
+   "path": "evidence/diff/rx_synth_02__inpaint_telea_ns__telea__diff.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_02__inpaint_telea_ns__telea__diff.png",
+   "bytes": 80917,
+   "sha256": "16dc7b5c9f831a20a764f3cb98c63d77e793a75e48a8b713b0dfcb41274f7e75"
+  },
+  {
+   "path": "evidence/diff/rx_synth_02__inpaint_telea_ns__telea__ssimmap.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_02__inpaint_telea_ns__telea__ssimmap.png",
+   "bytes": 158761,
+   "sha256": "c762d53da9fcadbad8caf5209643435bb278afcf1c1cc0dfbc0264b0a5b861ab"
+  },
+  {
+   "path": "evidence/diff/rx_synth_02__median_patch_baseline__diff.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_02__median_patch_baseline__diff.png",
+   "bytes": 26914,
+   "sha256": "80292566db3e3f1c1eae7ef3bf389df33e9a7696cbd686e2085c07b0797dbf03"
+  },
+  {
+   "path": "evidence/diff/rx_synth_02__median_patch_baseline__ssimmap.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_02__median_patch_baseline__ssimmap.png",
+   "bytes": 54452,
+   "sha256": "c0e25f34df80715586702252b5bbe566d541257e4ec97cd77385e25b9ad25748"
+  },
+  {
+   "path": "evidence/diff/rx_synth_02__solid_fill_box__diff.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_02__solid_fill_box__diff.png",
+   "bytes": 125609,
+   "sha256": "5e942631aebcb73ecd202c3c8f4a6cf0b830aac1d035821e4467ceea1678c82a"
+  },
+  {
+   "path": "evidence/diff/rx_synth_02__solid_fill_box__ssimmap.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_02__solid_fill_box__ssimmap.png",
+   "bytes": 55388,
+   "sha256": "9b15b47b1ffc032be253597abf127533224dcfa77cfb6503ef04205cef8b26a6"
+  },
+  {
+   "path": "evidence/diff/rx_synth_02__stroke_morph_removal__diff.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_02__stroke_morph_removal__diff.png",
+   "bytes": 248669,
+   "sha256": "c9130d7562362476bd8542886de93152e6cfb61e1208a71f4c0cfb6e409a2271"
+  },
+  {
+   "path": "evidence/diff/rx_synth_02__stroke_morph_removal__ssimmap.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_02__stroke_morph_removal__ssimmap.png",
+   "bytes": 61695,
+   "sha256": "1d18aa63333aacf265ea86678ac6a5708efada3227d65b413bf770f6d373b4ab"
+  },
+  {
+   "path": "evidence/diff/rx_synth_02__template_reconstruction__diff.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_02__template_reconstruction__diff.png",
+   "bytes": 1470,
+   "sha256": "9c05e1baef021500d3d45ccdfde485b002a80fcadf6c32f164d8c901a749c43f"
+  },
+  {
+   "path": "evidence/diff/rx_synth_02__template_reconstruction__ssimmap.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_02__template_reconstruction__ssimmap.png",
+   "bytes": 1615,
+   "sha256": "767b0a9aeb025111ffdf19b6986a857c316a22b9ee43ee5574624a24dff315fa"
+  },
+  {
+   "path": "evidence/diff/rx_synth_03__color_threshold_inpaint__diff.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_03__color_threshold_inpaint__diff.png",
+   "bytes": 39952,
+   "sha256": "fe6ebdba97dac0c3b7cb34c2be1a57ee3c7f6796ca54912dd28c46ddabdf11be"
+  },
+  {
+   "path": "evidence/diff/rx_synth_03__color_threshold_inpaint__ssimmap.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_03__color_threshold_inpaint__ssimmap.png",
+   "bytes": 44795,
+   "sha256": "cdacd0e162fe09ea9309a3d4c3439980f81e9acab431e30683eeecec6c7f505a"
+  },
+  {
+   "path": "evidence/diff/rx_synth_03__inpaint_telea_ns__ns__diff.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_03__inpaint_telea_ns__ns__diff.png",
+   "bytes": 103130,
+   "sha256": "abd614f12515d62390bd147fd26032224701500b25090aef9d08e6103b969b94"
+  },
+  {
+   "path": "evidence/diff/rx_synth_03__inpaint_telea_ns__ns__ssimmap.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_03__inpaint_telea_ns__ns__ssimmap.png",
+   "bytes": 93494,
+   "sha256": "6e4bbf492d38d37f2cfa31ec6b5e7ea35161d43404063fc9ee9ee8f24ab02fc0"
+  },
+  {
+   "path": "evidence/diff/rx_synth_03__inpaint_telea_ns__telea__diff.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_03__inpaint_telea_ns__telea__diff.png",
+   "bytes": 103857,
+   "sha256": "f6c8892eaebe2065894b547115bc0bb5f8b074568e52b71ca96f7814be9652be"
+  },
+  {
+   "path": "evidence/diff/rx_synth_03__inpaint_telea_ns__telea__ssimmap.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_03__inpaint_telea_ns__telea__ssimmap.png",
+   "bytes": 94638,
+   "sha256": "61a63de4457b070ff0f5c2ad668a2c812e5c980b29c306d40cca1bcd033044c4"
+  },
+  {
+   "path": "evidence/diff/rx_synth_03__median_patch_baseline__diff.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_03__median_patch_baseline__diff.png",
+   "bytes": 40727,
+   "sha256": "b67ee6e0542152ea01ed87292f10788e376dd16b080cb08f9bf4aef511a0fa85"
+  },
+  {
+   "path": "evidence/diff/rx_synth_03__median_patch_baseline__ssimmap.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_03__median_patch_baseline__ssimmap.png",
+   "bytes": 59446,
+   "sha256": "21c1ae971d07c9b5d3625cfa53dfea5ba9f4dbd0ea0808f47b1a2539542d5c00"
+  },
+  {
+   "path": "evidence/diff/rx_synth_03__solid_fill_box__diff.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_03__solid_fill_box__diff.png",
+   "bytes": 113085,
+   "sha256": "6a49f65e82c1646a2a7b0ff67f7dc63c41ef3686762eed866e7399e7ef872509"
+  },
+  {
+   "path": "evidence/diff/rx_synth_03__solid_fill_box__ssimmap.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_03__solid_fill_box__ssimmap.png",
+   "bytes": 36281,
+   "sha256": "a6d34ec517cabc1ff26e2e3d2ee7de41bb6b2d612d3c02c131d4e4c2a76c84d9"
+  },
+  {
+   "path": "evidence/diff/rx_synth_03__stroke_morph_removal__diff.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_03__stroke_morph_removal__diff.png",
+   "bytes": 44470,
+   "sha256": "7f5af38b2b3e0dbd598e4223ca418c59f08333a0f0410d439f1c9b6774d52c65"
+  },
+  {
+   "path": "evidence/diff/rx_synth_03__stroke_morph_removal__ssimmap.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_03__stroke_morph_removal__ssimmap.png",
+   "bytes": 42469,
+   "sha256": "98986f79208953685dc16b4de537310256c1bbfd2ad9fb63a74d73770f6aaf73"
+  },
+  {
+   "path": "evidence/diff/rx_synth_03__template_reconstruction__diff.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_03__template_reconstruction__diff.png",
+   "bytes": 1489,
+   "sha256": "e6be0cc5a11c141fb2fffdff0a1c1c760835a6aa00269547e0be8f16559fa531"
+  },
+  {
+   "path": "evidence/diff/rx_synth_03__template_reconstruction__ssimmap.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_03__template_reconstruction__ssimmap.png",
+   "bytes": 1635,
+   "sha256": "22aac57d39393f57f27f1c35134c853e1fbe7c0b0190703e17c58c3f69c9e656"
+  },
+  {
+   "path": "evidence/diff/rx_synth_04__color_threshold_inpaint__diff.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_04__color_threshold_inpaint__diff.png",
+   "bytes": 33035,
+   "sha256": "e4143451b9dc526be79c5d40cf5f7842f7b6267d1b3660ce2c33fe71022af939"
+  },
+  {
+   "path": "evidence/diff/rx_synth_04__color_threshold_inpaint__ssimmap.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_04__color_threshold_inpaint__ssimmap.png",
+   "bytes": 56860,
+   "sha256": "8fc3e6feb6ade07680407f22484fc855cf20ef4af11d4d18745ab804bca9d6dc"
+  },
+  {
+   "path": "evidence/diff/rx_synth_04__inpaint_telea_ns__ns__diff.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_04__inpaint_telea_ns__ns__diff.png",
+   "bytes": 59543,
+   "sha256": "ddb8a79519e1ac6485fd87d7b0c8a1f40e47ee20a8de6d81266dfdb2e13bf173"
+  },
+  {
+   "path": "evidence/diff/rx_synth_04__inpaint_telea_ns__ns__ssimmap.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_04__inpaint_telea_ns__ns__ssimmap.png",
+   "bytes": 98016,
+   "sha256": "b584bc67184726ef211ec87aa9665fb128c4f978bcf2212d1c4ee43245aa8fab"
+  },
+  {
+   "path": "evidence/diff/rx_synth_04__inpaint_telea_ns__telea__diff.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_04__inpaint_telea_ns__telea__diff.png",
+   "bytes": 59549,
+   "sha256": "799bcb2600f28b5653448882e2f3cbf938d0e77f2e9d347fe7d8cd5ca8b627ff"
+  },
+  {
+   "path": "evidence/diff/rx_synth_04__inpaint_telea_ns__telea__ssimmap.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_04__inpaint_telea_ns__telea__ssimmap.png",
+   "bytes": 98460,
+   "sha256": "789f9a274d35c53a5bb975960d0fd301b3eacc155bf43c70b0d40b717fb84a29"
+  },
+  {
+   "path": "evidence/diff/rx_synth_04__median_patch_baseline__diff.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_04__median_patch_baseline__diff.png",
+   "bytes": 33804,
+   "sha256": "2378c92c743c6fbcddf470d67012cd3fb27663a33ea025042713014ca404ba74"
+  },
+  {
+   "path": "evidence/diff/rx_synth_04__median_patch_baseline__ssimmap.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_04__median_patch_baseline__ssimmap.png",
+   "bytes": 58237,
+   "sha256": "e250708782664578f4b0f12c04a0f516383e936a157481e11f33fb31dcf8592d"
+  },
+  {
+   "path": "evidence/diff/rx_synth_04__solid_fill_box__diff.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_04__solid_fill_box__diff.png",
+   "bytes": 132378,
+   "sha256": "e765cd03fe380a345faf74e6ddc16433f064227f4e0c6929074b464bbbb3da8a"
+  },
+  {
+   "path": "evidence/diff/rx_synth_04__solid_fill_box__ssimmap.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_04__solid_fill_box__ssimmap.png",
+   "bytes": 144596,
+   "sha256": "e0c2f7bcf2af1527f5c5aefb304b2382fe49c2f1a6f2b6c967a423cc58ff5f60"
+  },
+  {
+   "path": "evidence/diff/rx_synth_04__stroke_morph_removal__diff.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_04__stroke_morph_removal__diff.png",
+   "bytes": 37390,
+   "sha256": "d98e9041d1c56b938b85227a90fa80be0412a540e9e90294429f89617630eda7"
+  },
+  {
+   "path": "evidence/diff/rx_synth_04__stroke_morph_removal__ssimmap.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_04__stroke_morph_removal__ssimmap.png",
+   "bytes": 52691,
+   "sha256": "811b66793475d70752b953d600a98d1e34e1f43cae5d151d8ac3e06bffdb5009"
+  },
+  {
+   "path": "evidence/diff/rx_synth_04__template_reconstruction__diff.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_04__template_reconstruction__diff.png",
+   "bytes": 1454,
+   "sha256": "834220467fea07bfd5db1e0fa26be803c58c9e91d451123908851ed4740325bd"
+  },
+  {
+   "path": "evidence/diff/rx_synth_04__template_reconstruction__ssimmap.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_04__template_reconstruction__ssimmap.png",
+   "bytes": 1600,
+   "sha256": "c75ced8e197f2e99e62d44bc4eee8fb0c0ac4a8d00cca1a48c7cc29c7824c095"
+  },
+  {
+   "path": "evidence/diff/rx_synth_05__color_threshold_inpaint__diff.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_05__color_threshold_inpaint__diff.png",
+   "bytes": 27976,
+   "sha256": "063cd79569955685840e784ef6b85934c5e189030eb5de1ee9bf01ce74bcbffa"
+  },
+  {
+   "path": "evidence/diff/rx_synth_05__color_threshold_inpaint__ssimmap.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_05__color_threshold_inpaint__ssimmap.png",
+   "bytes": 53330,
+   "sha256": "4bbb8fe41ca23971637cb29ff1dfd2d448d2994ac9f98e0d22571f5fbc7220ec"
+  },
+  {
+   "path": "evidence/diff/rx_synth_05__inpaint_telea_ns__ns__diff.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_05__inpaint_telea_ns__ns__diff.png",
+   "bytes": 36064,
+   "sha256": "74fe9158a9b9cf1029cd6a513bababf5bd65c360b607e5913c46d10157f4bb7a"
+  },
+  {
+   "path": "evidence/diff/rx_synth_05__inpaint_telea_ns__ns__ssimmap.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_05__inpaint_telea_ns__ns__ssimmap.png",
+   "bytes": 63809,
+   "sha256": "e77cae272411f5e933746759d1e1e51f56a4adf34cb6e5683e0c5942f7c8b8f8"
+  },
+  {
+   "path": "evidence/diff/rx_synth_05__inpaint_telea_ns__telea__diff.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_05__inpaint_telea_ns__telea__diff.png",
+   "bytes": 38516,
+   "sha256": "6da1b9f4a669599dc33a5552766991413760bf49e9161f1416fb93c8afa52153"
+  },
+  {
+   "path": "evidence/diff/rx_synth_05__inpaint_telea_ns__telea__ssimmap.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_05__inpaint_telea_ns__telea__ssimmap.png",
+   "bytes": 65871,
+   "sha256": "1b92572de83c654806db47d2a7d85ae28fab6516ce863b9689b8de26ef5365c0"
+  },
+  {
+   "path": "evidence/diff/rx_synth_05__median_patch_baseline__diff.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_05__median_patch_baseline__diff.png",
+   "bytes": 24214,
+   "sha256": "b62b5503ffae76d4a925a6a87d0d612eeb308ec34ff34cf1cd228a7810c0310a"
+  },
+  {
+   "path": "evidence/diff/rx_synth_05__median_patch_baseline__ssimmap.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_05__median_patch_baseline__ssimmap.png",
+   "bytes": 46821,
+   "sha256": "237a3ae7cbd2191ba0f8d14f87b67c11e92560732a0f334d3ab4d471f4b277cb"
+  },
+  {
+   "path": "evidence/diff/rx_synth_05__solid_fill_box__diff.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_05__solid_fill_box__diff.png",
+   "bytes": 80768,
+   "sha256": "a7216ed51de32f4230b3396397c2e2a8710b1ee4ab45f7ab5b49188622db552a"
+  },
+  {
+   "path": "evidence/diff/rx_synth_05__solid_fill_box__ssimmap.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_05__solid_fill_box__ssimmap.png",
+   "bytes": 109289,
+   "sha256": "39b1c62ea57bde84df6973fc235e36907c1063a0f9d6f590eefb02e9d8005865"
+  },
+  {
+   "path": "evidence/diff/rx_synth_05__stroke_morph_removal__diff.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_05__stroke_morph_removal__diff.png",
+   "bytes": 27657,
+   "sha256": "46bc002197300c8dba3023d06e175a9eaec6549fb8e24e81239163e580d6ed93"
+  },
+  {
+   "path": "evidence/diff/rx_synth_05__stroke_morph_removal__ssimmap.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_05__stroke_morph_removal__ssimmap.png",
+   "bytes": 54857,
+   "sha256": "5e840e26176aa4bf00b02cb7d821dbdec67a9939f47983508584085096dd2286"
+  },
+  {
+   "path": "evidence/diff/rx_synth_05__template_reconstruction__diff.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_05__template_reconstruction__diff.png",
+   "bytes": 1470,
+   "sha256": "b8082725d368365a893580f7b1bf4f6eaebf18d44af957c5be92d715bc3c9489"
+  },
+  {
+   "path": "evidence/diff/rx_synth_05__template_reconstruction__ssimmap.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_05__template_reconstruction__ssimmap.png",
+   "bytes": 1615,
+   "sha256": "a125c47ff28c413a213fac51ad4887aa50ec89e874d2cb7c3dc54ea61bfa3fea"
+  },
+  {
+   "path": "evidence/diff/rx_synth_06__color_threshold_inpaint__diff.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_06__color_threshold_inpaint__diff.png",
+   "bytes": 30615,
+   "sha256": "b972fb66b2a815625b31f4414f152f840079d793bbc58e513aa9bb2305fcde58"
+  },
+  {
+   "path": "evidence/diff/rx_synth_06__color_threshold_inpaint__ssimmap.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_06__color_threshold_inpaint__ssimmap.png",
+   "bytes": 59846,
+   "sha256": "38314a6a3d56ff3d79481f8264b8a6164fdd333f1891f601b4437e4b0c785c57"
+  },
+  {
+   "path": "evidence/diff/rx_synth_06__inpaint_telea_ns__ns__diff.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_06__inpaint_telea_ns__ns__diff.png",
+   "bytes": 46906,
+   "sha256": "b820e4a2f80328cbccb2aa4e80a4db4b55aab149f75998e5b255ba8040dbea9b"
+  },
+  {
+   "path": "evidence/diff/rx_synth_06__inpaint_telea_ns__ns__ssimmap.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_06__inpaint_telea_ns__ns__ssimmap.png",
+   "bytes": 72009,
+   "sha256": "93972f6c33e5f41ab737a75f6a66e237893f2e6e471a1d2fa861744dbb235a0c"
+  },
+  {
+   "path": "evidence/diff/rx_synth_06__inpaint_telea_ns__telea__diff.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_06__inpaint_telea_ns__telea__diff.png",
+   "bytes": 46734,
+   "sha256": "c48374a9e3e8c9a42a1fb4ce49838241425ce9393437bf6bd06f0c6fae93dd3f"
+  },
+  {
+   "path": "evidence/diff/rx_synth_06__inpaint_telea_ns__telea__ssimmap.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_06__inpaint_telea_ns__telea__ssimmap.png",
+   "bytes": 71779,
+   "sha256": "f978eddf89e00ea64a924a3f3fe4800a4f1b66505e0ba4bcad2eb2c92d8cc796"
+  },
+  {
+   "path": "evidence/diff/rx_synth_06__median_patch_baseline__diff.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_06__median_patch_baseline__diff.png",
+   "bytes": 31077,
+   "sha256": "b9fc8c086e215948e7c19f4c2a361cfe75c81bf8cb8f0abb742740b238c06a2d"
+  },
+  {
+   "path": "evidence/diff/rx_synth_06__median_patch_baseline__ssimmap.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_06__median_patch_baseline__ssimmap.png",
+   "bytes": 56743,
+   "sha256": "9d97bc07e7f7493641bf8f46795b2eef6af9021c0e01f2a91f4a2c97fce22d98"
+  },
+  {
+   "path": "evidence/diff/rx_synth_06__solid_fill_box__diff.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_06__solid_fill_box__diff.png",
+   "bytes": 95287,
+   "sha256": "1344e57d9ddc2cf437bd1b1f5b5fa295c38148a77d7b53a08b481e314c40aeb4"
+  },
+  {
+   "path": "evidence/diff/rx_synth_06__solid_fill_box__ssimmap.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_06__solid_fill_box__ssimmap.png",
+   "bytes": 128288,
+   "sha256": "ea57de38e4d4d924a9e1a0e67e1fd7a82dee7e9d3906f7837964fb61a4e2e4c2"
+  },
+  {
+   "path": "evidence/diff/rx_synth_06__stroke_morph_removal__diff.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_06__stroke_morph_removal__diff.png",
+   "bytes": 34611,
+   "sha256": "14a2816e6402ef29c426fecf63628ebcd6e9551771868a5af42ce9a44b4c32cd"
+  },
+  {
+   "path": "evidence/diff/rx_synth_06__stroke_morph_removal__ssimmap.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_06__stroke_morph_removal__ssimmap.png",
+   "bytes": 59930,
+   "sha256": "bd118bdc8e2caf7855877bc0fd58520789df32bd01dc36125fd06e7e4fa04a3d"
+  },
+  {
+   "path": "evidence/diff/rx_synth_06__template_reconstruction__diff.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_06__template_reconstruction__diff.png",
+   "bytes": 1489,
+   "sha256": "10cdab0b26eaf85f52163e103ef69adb94d84d7d3273d0fb17debcfaa04b05b7"
+  },
+  {
+   "path": "evidence/diff/rx_synth_06__template_reconstruction__ssimmap.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_06__template_reconstruction__ssimmap.png",
+   "bytes": 1635,
+   "sha256": "1e4431207f648c38a8b4cfb558513d4f7187bd9531dc3adc23400edda105b72e"
+  },
+  {
+   "path": "evidence/diff/rx_synth_07__color_threshold_inpaint__diff.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_07__color_threshold_inpaint__diff.png",
+   "bytes": 30911,
+   "sha256": "53733ae45d14674d016206ca91d879fa4634c45691f1f73efb5e1a1ef8b5a8e3"
+  },
+  {
+   "path": "evidence/diff/rx_synth_07__color_threshold_inpaint__ssimmap.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_07__color_threshold_inpaint__ssimmap.png",
+   "bytes": 57850,
+   "sha256": "d7ee6b45beba650be82279d9209de8fd27896e2f56a07de26719538fb6537146"
+  },
+  {
+   "path": "evidence/diff/rx_synth_07__inpaint_telea_ns__ns__diff.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_07__inpaint_telea_ns__ns__diff.png",
+   "bytes": 47783,
+   "sha256": "de63bffb8d949b5bdadd9e041b6fe1de1a7443a49548a78e085b716af36b193f"
+  },
+  {
+   "path": "evidence/diff/rx_synth_07__inpaint_telea_ns__ns__ssimmap.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_07__inpaint_telea_ns__ns__ssimmap.png",
+   "bytes": 72497,
+   "sha256": "28bae711c4cbfc6a7d5e23881b16e05a4b49d82be86f30b36febd854476d985d"
+  },
+  {
+   "path": "evidence/diff/rx_synth_07__inpaint_telea_ns__telea__diff.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_07__inpaint_telea_ns__telea__diff.png",
+   "bytes": 50509,
+   "sha256": "8ea18c8298fa25ccd81778932aaa16f89e9600c56dc148ffe5b3d02d9a40474e"
+  },
+  {
+   "path": "evidence/diff/rx_synth_07__inpaint_telea_ns__telea__ssimmap.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_07__inpaint_telea_ns__telea__ssimmap.png",
+   "bytes": 74677,
+   "sha256": "3a34e6998f6e12a4a012cc6eb6a06caa6f03a3a135df4ec30b2fff72a3b9fcac"
+  },
+  {
+   "path": "evidence/diff/rx_synth_07__median_patch_baseline__diff.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_07__median_patch_baseline__diff.png",
+   "bytes": 30526,
+   "sha256": "6f9dc1bc623e36799d3863a335525968f6d8dab05b6f9c27db2237b8f297f536"
+  },
+  {
+   "path": "evidence/diff/rx_synth_07__median_patch_baseline__ssimmap.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_07__median_patch_baseline__ssimmap.png",
+   "bytes": 53093,
+   "sha256": "cb8d1a386a1e2f1fb2854b85a1fc48a1efe98854706e0bbd176b255ee1c24c7e"
+  },
+  {
+   "path": "evidence/diff/rx_synth_07__solid_fill_box__diff.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_07__solid_fill_box__diff.png",
+   "bytes": 89657,
+   "sha256": "35dab1fd773afc631c78d62841aa2170933b5360022d6833f09f056c1218ec9b"
+  },
+  {
+   "path": "evidence/diff/rx_synth_07__solid_fill_box__ssimmap.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_07__solid_fill_box__ssimmap.png",
+   "bytes": 111964,
+   "sha256": "bdf163287df4e12f8e899eb1ccb01046e73ec22d04aa59b074a99fd7b57692c9"
+  },
+  {
+   "path": "evidence/diff/rx_synth_07__stroke_morph_removal__diff.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_07__stroke_morph_removal__diff.png",
+   "bytes": 34627,
+   "sha256": "b70f523aa6a2fd9b33c47f6f2fc9a869e425356b0cf5620b73f18a05fb839b33"
+  },
+  {
+   "path": "evidence/diff/rx_synth_07__stroke_morph_removal__ssimmap.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_07__stroke_morph_removal__ssimmap.png",
+   "bytes": 60515,
+   "sha256": "0957dddceb8d944adb597c80c698bec45a12eac903a4ecbddcd4b1a51d316302"
+  },
+  {
+   "path": "evidence/diff/rx_synth_07__template_reconstruction__diff.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_07__template_reconstruction__diff.png",
+   "bytes": 1489,
+   "sha256": "be3e651ebeb559022d34b0decf0afafa84cc29395954c21929c7c7368ca1779c"
+  },
+  {
+   "path": "evidence/diff/rx_synth_07__template_reconstruction__ssimmap.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_07__template_reconstruction__ssimmap.png",
+   "bytes": 1635,
+   "sha256": "91272deb10712e0a64dcfb60680cf59022ec0c85ec8d3fd0c5c05bda157d096c"
+  },
+  {
+   "path": "evidence/diff/rx_synth_08__color_threshold_inpaint__diff.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_08__color_threshold_inpaint__diff.png",
+   "bytes": 35823,
+   "sha256": "2a160212b156cbda7e54c2ee42f687359668bdd649fe530bf61da4564d2308e5"
+  },
+  {
+   "path": "evidence/diff/rx_synth_08__color_threshold_inpaint__ssimmap.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_08__color_threshold_inpaint__ssimmap.png",
+   "bytes": 55492,
+   "sha256": "cda43a9976179fbc129fcdfc485d57cfe3d94d1f9a8eb18bee334d5867a59af0"
+  },
+  {
+   "path": "evidence/diff/rx_synth_08__inpaint_telea_ns__ns__diff.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_08__inpaint_telea_ns__ns__diff.png",
+   "bytes": 88741,
+   "sha256": "eb82d44af53ece0c792b647f2e0b3a63b02946e94a0034866e1a445da86df041"
+  },
+  {
+   "path": "evidence/diff/rx_synth_08__inpaint_telea_ns__ns__ssimmap.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_08__inpaint_telea_ns__ns__ssimmap.png",
+   "bytes": 96776,
+   "sha256": "967b75ace785a4ea014189c9832e90f58bea20d67b799543998a70380e662231"
+  },
+  {
+   "path": "evidence/diff/rx_synth_08__inpaint_telea_ns__telea__diff.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_08__inpaint_telea_ns__telea__diff.png",
+   "bytes": 89636,
+   "sha256": "c2671b285ce6d2e052c992bc1fdb8f345b7dbbc77b0117a693b847f4d5d74ece"
+  },
+  {
+   "path": "evidence/diff/rx_synth_08__inpaint_telea_ns__telea__ssimmap.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_08__inpaint_telea_ns__telea__ssimmap.png",
+   "bytes": 95939,
+   "sha256": "7d74a539c201ab5ff1c0d58562868a591600d3c578f596fcd2cb892a1e06de31"
+  },
+  {
+   "path": "evidence/diff/rx_synth_08__median_patch_baseline__diff.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_08__median_patch_baseline__diff.png",
+   "bytes": 32143,
+   "sha256": "8399532a4b250b2feeec541718e6b24c1296579c84573a46303197837bd78800"
+  },
+  {
+   "path": "evidence/diff/rx_synth_08__median_patch_baseline__ssimmap.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_08__median_patch_baseline__ssimmap.png",
+   "bytes": 59980,
+   "sha256": "5213889f6de69ef92c0ee15c76755c7ff8e5f21773b9748dfb92446286f3d2fd"
+  },
+  {
+   "path": "evidence/diff/rx_synth_08__solid_fill_box__diff.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_08__solid_fill_box__diff.png",
+   "bytes": 122119,
+   "sha256": "2ec6842d56fdad0823c07fb82feb8699bb3a5b970d87ccb183d0347a63b59a60"
+  },
+  {
+   "path": "evidence/diff/rx_synth_08__solid_fill_box__ssimmap.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_08__solid_fill_box__ssimmap.png",
+   "bytes": 90009,
+   "sha256": "1f83713e9368143fe54fdb27f7f967f696e4b4ce6f6f6c4ab80dc7f0a7647ae2"
+  },
+  {
+   "path": "evidence/diff/rx_synth_08__stroke_morph_removal__diff.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_08__stroke_morph_removal__diff.png",
+   "bytes": 37528,
+   "sha256": "485e1114657cd38d486507f9bcf68e4892a43e8ffa63fd6f5ec01dfc4c27de29"
+  },
+  {
+   "path": "evidence/diff/rx_synth_08__stroke_morph_removal__ssimmap.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_08__stroke_morph_removal__ssimmap.png",
+   "bytes": 49097,
+   "sha256": "20dd467fd5770e761a681c70b88125479e5de07f9c34b6e4dd1fa92c66bcc4b7"
+  },
+  {
+   "path": "evidence/diff/rx_synth_08__template_reconstruction__diff.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_08__template_reconstruction__diff.png",
+   "bytes": 1483,
+   "sha256": "e023f152668c5a456a3d2bde9e13db372f891ceadec28b004bc76ab4138f8bfb"
+  },
+  {
+   "path": "evidence/diff/rx_synth_08__template_reconstruction__ssimmap.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_08__template_reconstruction__ssimmap.png",
+   "bytes": 1628,
+   "sha256": "5eb77e3ee109e4698669a3847a7bd12382a547fe8e497295e7e63de1b93c1270"
+  },
+  {
+   "path": "evidence/diff/rx_synth_09__color_threshold_inpaint__diff.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_09__color_threshold_inpaint__diff.png",
+   "bytes": 33812,
+   "sha256": "21af8f95a0256f3f455d881717c0e80ec2790bc82d8f8d3960cae5ba04bf3d41"
+  },
+  {
+   "path": "evidence/diff/rx_synth_09__color_threshold_inpaint__ssimmap.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_09__color_threshold_inpaint__ssimmap.png",
+   "bytes": 65610,
+   "sha256": "9305d4561c27b39c04828ec3c4a76d2fcc2f76e7cbe5dee302600bd8e436b2b8"
+  },
+  {
+   "path": "evidence/diff/rx_synth_09__inpaint_telea_ns__ns__diff.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_09__inpaint_telea_ns__ns__diff.png",
+   "bytes": 52474,
+   "sha256": "53dfb8ce0e0dbd935e246f4f7f1b238249bfbf53e42783f797c5806cfdf37d38"
+  },
+  {
+   "path": "evidence/diff/rx_synth_09__inpaint_telea_ns__ns__ssimmap.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_09__inpaint_telea_ns__ns__ssimmap.png",
+   "bytes": 82452,
+   "sha256": "a7c11caac2d2cbe3c24ef4b367bd091f1f96cb8682ff0816796af8acc1a86d01"
+  },
+  {
+   "path": "evidence/diff/rx_synth_09__inpaint_telea_ns__telea__diff.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_09__inpaint_telea_ns__telea__diff.png",
+   "bytes": 52913,
+   "sha256": "de4e82fbbce369190dc600ffbff104c231d05d71a9f0e1c9aba6f552053d1580"
+  },
+  {
+   "path": "evidence/diff/rx_synth_09__inpaint_telea_ns__telea__ssimmap.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_09__inpaint_telea_ns__telea__ssimmap.png",
+   "bytes": 81351,
+   "sha256": "491087d95fd97e16750131e89abea6d6ae92dbbdccd00aa1d9eab39df264f287"
+  },
+  {
+   "path": "evidence/diff/rx_synth_09__median_patch_baseline__diff.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_09__median_patch_baseline__diff.png",
+   "bytes": 35593,
+   "sha256": "11b7a46a7559c885d60f09cc16bd1c1f6f86441605c1eb3ef308c49599350bcf"
+  },
+  {
+   "path": "evidence/diff/rx_synth_09__median_patch_baseline__ssimmap.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_09__median_patch_baseline__ssimmap.png",
+   "bytes": 65099,
+   "sha256": "6089ed150457e951d740563f884fd345265705a1daa164f062f16a16c002b50c"
+  },
+  {
+   "path": "evidence/diff/rx_synth_09__solid_fill_box__diff.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_09__solid_fill_box__diff.png",
+   "bytes": 101846,
+   "sha256": "83b976d5e4946c3661aa36451e3030f251f1141aa7fd76c9f1b17e2e16e85628"
+  },
+  {
+   "path": "evidence/diff/rx_synth_09__solid_fill_box__ssimmap.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_09__solid_fill_box__ssimmap.png",
+   "bytes": 140499,
+   "sha256": "6a82674948409e7bd785ed29e9246d5a6447e4df704b47831dab4147ae094818"
+  },
+  {
+   "path": "evidence/diff/rx_synth_09__stroke_morph_removal__diff.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_09__stroke_morph_removal__diff.png",
+   "bytes": 39000,
+   "sha256": "8905f973c99ca30f7612cdb0e5ba76289e9abf8f2e0350931c2a8df362b24bd1"
+  },
+  {
+   "path": "evidence/diff/rx_synth_09__stroke_morph_removal__ssimmap.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_09__stroke_morph_removal__ssimmap.png",
+   "bytes": 67998,
+   "sha256": "d3d0bef4a8b513182ee2fb1cbadc748d78a559c3f00628eb32553ac7223e2796"
+  },
+  {
+   "path": "evidence/diff/rx_synth_09__template_reconstruction__diff.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_09__template_reconstruction__diff.png",
+   "bytes": 1477,
+   "sha256": "15f4e132dbdd6f857dbbb9384e22aa608210bea7b40f60bc0c6a2114c7b8f592"
+  },
+  {
+   "path": "evidence/diff/rx_synth_09__template_reconstruction__ssimmap.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/diff/rx_synth_09__template_reconstruction__ssimmap.png",
+   "bytes": 1622,
+   "sha256": "65adf469cea02cc7fdadd0fa1d4860e87e386b0f64af9f422a298eb450fe73f8"
+  },
+  {
+   "path": "evidence/side_by_side/rx_synth_01.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/side_by_side/rx_synth_01.png",
+   "bytes": 3085159,
+   "sha256": "254b0214ccfd7ec9480e96b1ffdfb6ea6b6fcc1d0f7c4d8253b64d131b34aa1c"
+  },
+  {
+   "path": "evidence/side_by_side/rx_synth_02.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/side_by_side/rx_synth_02.png",
+   "bytes": 3878030,
+   "sha256": "8ad12b50719b81971bf29435be3ca718e6ac395321a516570b1ace6fc44a0f57"
+  },
+  {
+   "path": "evidence/side_by_side/rx_synth_03.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/side_by_side/rx_synth_03.png",
+   "bytes": 3994614,
+   "sha256": "4dd166ca6ac1d3057ff9b59dbb9b6374601eff902fb98bd4511b4ae9e9908235"
+  },
+  {
+   "path": "evidence/side_by_side/rx_synth_04.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/side_by_side/rx_synth_04.png",
+   "bytes": 3557775,
+   "sha256": "5feec93c6d640ffe8360164152584353c14d82e853a46ba8f78e0e2f161a99d3"
+  },
+  {
+   "path": "evidence/side_by_side/rx_synth_05.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/side_by_side/rx_synth_05.png",
+   "bytes": 2704280,
+   "sha256": "7f9861d9266b0f8fe00b89e7edbcc23fec232220b75b90f3e3ef9623c7dc8d4b"
+  },
+  {
+   "path": "evidence/side_by_side/rx_synth_06.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/side_by_side/rx_synth_06.png",
+   "bytes": 3445891,
+   "sha256": "9d775bdbeeaac48350e645ed22d6c3ea7bf15c6fe6b612272886700bdfff3aac"
+  },
+  {
+   "path": "evidence/side_by_side/rx_synth_07.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/side_by_side/rx_synth_07.png",
+   "bytes": 2773087,
+   "sha256": "f6ac7361b0d7e6c9d15b71701d7caba71f06ffe101329b1cfa5d6410d2364ae3"
+  },
+  {
+   "path": "evidence/side_by_side/rx_synth_08.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/side_by_side/rx_synth_08.png",
+   "bytes": 3757528,
+   "sha256": "a563c675a821ec068c8b0139499e72fd2dac08ba5f033d2b706fa7dd6b3dfdd4"
+  },
+  {
+   "path": "evidence/side_by_side/rx_synth_09.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/side_by_side/rx_synth_09.png",
+   "bytes": 3274011,
+   "sha256": "2eba6817448cf5a74dc6eb113b0a113aad75e4a3cb1a9707ba7dfc6122fefe06"
+  },
+  {
+   "path": "evidence/ssim_maps/rx_synth_01__color_threshold_inpaint.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/ssim_maps/rx_synth_01__color_threshold_inpaint.png",
+   "bytes": 70498,
+   "sha256": "fbcec8e5b3a8677c27ab35b0cd5984f36a5d25a4684cb4c364ec4514702b990f"
+  },
+  {
+   "path": "evidence/ssim_maps/rx_synth_01__inpaint_telea_ns__ns.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/ssim_maps/rx_synth_01__inpaint_telea_ns__ns.png",
+   "bytes": 90937,
+   "sha256": "58627cff162b402e5f67555535e405f289286f04f4b31e09aedfd22698d8ec43"
+  },
+  {
+   "path": "evidence/ssim_maps/rx_synth_01__inpaint_telea_ns__telea.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/ssim_maps/rx_synth_01__inpaint_telea_ns__telea.png",
+   "bytes": 91016,
+   "sha256": "869bcf3b4d48a671e9b1c85105f04fb398d64632fe8a79a1485fedee09e91951"
+  },
+  {
+   "path": "evidence/ssim_maps/rx_synth_01__median_patch_baseline.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/ssim_maps/rx_synth_01__median_patch_baseline.png",
+   "bytes": 66879,
+   "sha256": "ad54de6b4e60603e7a928c8e1faf3c709ef822a6adb36a09b8c63d7c74798744"
+  },
+  {
+   "path": "evidence/ssim_maps/rx_synth_01__solid_fill_box.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/ssim_maps/rx_synth_01__solid_fill_box.png",
+   "bytes": 134214,
+   "sha256": "b12197c371e187b0cf75dfad246094abd8fb0e1f94a9b1268d9fd7943b8721b6"
+  },
+  {
+   "path": "evidence/ssim_maps/rx_synth_01__stroke_morph_removal.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/ssim_maps/rx_synth_01__stroke_morph_removal.png",
+   "bytes": 72304,
+   "sha256": "081e9d68d61f67ae79399bb116584ae518665440a2e8ca35d3fb730610ae63f3"
+  },
+  {
+   "path": "evidence/ssim_maps/rx_synth_01__template_reconstruction.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/ssim_maps/rx_synth_01__template_reconstruction.png",
+   "bytes": 12411,
+   "sha256": "b6396110ea740ff9dd2146cbdedf21e0495a83d8f0809b77e3efcaa3df25418c"
+  },
+  {
+   "path": "evidence/ssim_maps/rx_synth_02__color_threshold_inpaint.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/ssim_maps/rx_synth_02__color_threshold_inpaint.png",
+   "bytes": 64111,
+   "sha256": "7be9813531a8686ad4003acbb9ced610d88543fdda1d43da25b261a32894e0d2"
+  },
+  {
+   "path": "evidence/ssim_maps/rx_synth_02__inpaint_telea_ns__ns.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/ssim_maps/rx_synth_02__inpaint_telea_ns__ns.png",
+   "bytes": 170716,
+   "sha256": "4bc3414b7cdc725e738e3cc694ea5ec1dc4a07161d72d0a21ab9958d0a662565"
+  },
+  {
+   "path": "evidence/ssim_maps/rx_synth_02__inpaint_telea_ns__telea.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/ssim_maps/rx_synth_02__inpaint_telea_ns__telea.png",
+   "bytes": 171818,
+   "sha256": "d0d102ccd5b748314f3c5097e94f1a6d69f8aae4ed814b87ed49e227f987e9c8"
+  },
+  {
+   "path": "evidence/ssim_maps/rx_synth_02__median_patch_baseline.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/ssim_maps/rx_synth_02__median_patch_baseline.png",
+   "bytes": 67093,
+   "sha256": "42b295fbebb8bcfcaac6576f7ee20d8b29e72bea858b8154454eff755dcd5971"
+  },
+  {
+   "path": "evidence/ssim_maps/rx_synth_02__solid_fill_box.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/ssim_maps/rx_synth_02__solid_fill_box.png",
+   "bytes": 66593,
+   "sha256": "7afab3f7346730f01b4ce635ba5bc7f4ad197ac91ce11cbcdd1be81a3ece9cb3"
+  },
+  {
+   "path": "evidence/ssim_maps/rx_synth_02__stroke_morph_removal.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/ssim_maps/rx_synth_02__stroke_morph_removal.png",
+   "bytes": 74487,
+   "sha256": "72e0a8b46ac07abbfa2ec4fcf48d25e06dd94fcf4d7cd97b9d04461ccaa023b5"
+  },
+  {
+   "path": "evidence/ssim_maps/rx_synth_02__template_reconstruction.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/ssim_maps/rx_synth_02__template_reconstruction.png",
+   "bytes": 12411,
+   "sha256": "b6396110ea740ff9dd2146cbdedf21e0495a83d8f0809b77e3efcaa3df25418c"
+  },
+  {
+   "path": "evidence/ssim_maps/rx_synth_03__color_threshold_inpaint.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/ssim_maps/rx_synth_03__color_threshold_inpaint.png",
+   "bytes": 56429,
+   "sha256": "a0468217ab16d515fc924c64b72678980613e3ee889ca63df03c845b0546893a"
+  },
+  {
+   "path": "evidence/ssim_maps/rx_synth_03__inpaint_telea_ns__ns.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/ssim_maps/rx_synth_03__inpaint_telea_ns__ns.png",
+   "bytes": 106225,
+   "sha256": "322ffdd2fad9a633dbcfc27600bb99eebea051e18aed77752df282f0c17bcef0"
+  },
+  {
+   "path": "evidence/ssim_maps/rx_synth_03__inpaint_telea_ns__telea.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/ssim_maps/rx_synth_03__inpaint_telea_ns__telea.png",
+   "bytes": 107519,
+   "sha256": "bd15b616d26bc658fdd03e17a254e10ead5a00c4850aae00d1629b7d78a842ee"
+  },
+  {
+   "path": "evidence/ssim_maps/rx_synth_03__median_patch_baseline.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/ssim_maps/rx_synth_03__median_patch_baseline.png",
+   "bytes": 70861,
+   "sha256": "16d7f329f06499d4a3ba54f3d41901253da5a47515d82ff7f0f18146bb9e8b46"
+  },
+  {
+   "path": "evidence/ssim_maps/rx_synth_03__solid_fill_box.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/ssim_maps/rx_synth_03__solid_fill_box.png",
+   "bytes": 48836,
+   "sha256": "b043744ee1399aa836826dc794ebdbc56dffa85e7052d72d667f9df9c56cd787"
+  },
+  {
+   "path": "evidence/ssim_maps/rx_synth_03__stroke_morph_removal.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/ssim_maps/rx_synth_03__stroke_morph_removal.png",
+   "bytes": 54265,
+   "sha256": "caa922234f1efa9d782acab1f9a6c027e4fa39c4b6d5e846b70d50372bec0334"
+  },
+  {
+   "path": "evidence/ssim_maps/rx_synth_03__template_reconstruction.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/ssim_maps/rx_synth_03__template_reconstruction.png",
+   "bytes": 12411,
+   "sha256": "b6396110ea740ff9dd2146cbdedf21e0495a83d8f0809b77e3efcaa3df25418c"
+  },
+  {
+   "path": "evidence/ssim_maps/rx_synth_04__color_threshold_inpaint.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/ssim_maps/rx_synth_04__color_threshold_inpaint.png",
+   "bytes": 68112,
+   "sha256": "d25f7eba9c1658d654f2a83bf0fee2c16712130f9bd0a4e28b0259e6a008aca4"
+  },
+  {
+   "path": "evidence/ssim_maps/rx_synth_04__inpaint_telea_ns__ns.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/ssim_maps/rx_synth_04__inpaint_telea_ns__ns.png",
+   "bytes": 110437,
+   "sha256": "9bb0c1d203ae5aca7e142e3798e54f9fc8f971701174f04c24150030d62a85f0"
+  },
+  {
+   "path": "evidence/ssim_maps/rx_synth_04__inpaint_telea_ns__telea.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/ssim_maps/rx_synth_04__inpaint_telea_ns__telea.png",
+   "bytes": 110694,
+   "sha256": "ab7cae99631588fb987f3546bd61ac3528157d8373c5c5423cd9e9e38f3d3a38"
+  },
+  {
+   "path": "evidence/ssim_maps/rx_synth_04__median_patch_baseline.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/ssim_maps/rx_synth_04__median_patch_baseline.png",
+   "bytes": 70086,
+   "sha256": "93ea6d3d315167f17be46f260dfa65d03654399c6a2a626554b633631887f5d1"
+  },
+  {
+   "path": "evidence/ssim_maps/rx_synth_04__solid_fill_box.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/ssim_maps/rx_synth_04__solid_fill_box.png",
+   "bytes": 157678,
+   "sha256": "5281e422f9ae234a355db8dfd07cd04de8757b188458563437c1d944480de456"
+  },
+  {
+   "path": "evidence/ssim_maps/rx_synth_04__stroke_morph_removal.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/ssim_maps/rx_synth_04__stroke_morph_removal.png",
+   "bytes": 65519,
+   "sha256": "21cdf89e6058239d53d3284b0db9fa492d07da0f4b35c1f4582b1c62c6afc503"
+  },
+  {
+   "path": "evidence/ssim_maps/rx_synth_04__template_reconstruction.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/ssim_maps/rx_synth_04__template_reconstruction.png",
+   "bytes": 12411,
+   "sha256": "b6396110ea740ff9dd2146cbdedf21e0495a83d8f0809b77e3efcaa3df25418c"
+  },
+  {
+   "path": "evidence/ssim_maps/rx_synth_05__color_threshold_inpaint.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/ssim_maps/rx_synth_05__color_threshold_inpaint.png",
+   "bytes": 65750,
+   "sha256": "50e3d8eeb966a0387426c5dd837c8eb7784b97738753f10706bc4b9c72eb3ad5"
+  },
+  {
+   "path": "evidence/ssim_maps/rx_synth_05__inpaint_telea_ns__ns.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/ssim_maps/rx_synth_05__inpaint_telea_ns__ns.png",
+   "bytes": 76473,
+   "sha256": "c6340f40d0e61d599ad75d171b264c9a4b8bcca7b80fe8169d680f2f9ad01e1a"
+  },
+  {
+   "path": "evidence/ssim_maps/rx_synth_05__inpaint_telea_ns__telea.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/ssim_maps/rx_synth_05__inpaint_telea_ns__telea.png",
+   "bytes": 78647,
+   "sha256": "b5e9f361bc9926d2670e1d89e349a51edfd431df20fccbd24a8665862fd103f8"
+  },
+  {
+   "path": "evidence/ssim_maps/rx_synth_05__median_patch_baseline.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/ssim_maps/rx_synth_05__median_patch_baseline.png",
+   "bytes": 58994,
+   "sha256": "2a135977ecd51b07e63967389df0536e5ef2582dccc8aafa78bb87d634b9d8d9"
+  },
+  {
+   "path": "evidence/ssim_maps/rx_synth_05__solid_fill_box.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/ssim_maps/rx_synth_05__solid_fill_box.png",
+   "bytes": 122045,
+   "sha256": "6e597675e49fbc0bd6c77d7a3ce99fef7a605d32a51d0fc2abe62bb1ff6667a2"
+  },
+  {
+   "path": "evidence/ssim_maps/rx_synth_05__stroke_morph_removal.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/ssim_maps/rx_synth_05__stroke_morph_removal.png",
+   "bytes": 66630,
+   "sha256": "6b3ee1b32bcd8aaed99fb47305b14675a0f60ce5cee06da5b092bb8f1d4dfd8b"
+  },
+  {
+   "path": "evidence/ssim_maps/rx_synth_05__template_reconstruction.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/ssim_maps/rx_synth_05__template_reconstruction.png",
+   "bytes": 12411,
+   "sha256": "b6396110ea740ff9dd2146cbdedf21e0495a83d8f0809b77e3efcaa3df25418c"
+  },
+  {
+   "path": "evidence/ssim_maps/rx_synth_06__color_threshold_inpaint.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/ssim_maps/rx_synth_06__color_threshold_inpaint.png",
+   "bytes": 72618,
+   "sha256": "e0767d8ebfdbb4184304ce31020b44fc7165af61b2a61eb8be13d1b4a55adfa4"
+  },
+  {
+   "path": "evidence/ssim_maps/rx_synth_06__inpaint_telea_ns__ns.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/ssim_maps/rx_synth_06__inpaint_telea_ns__ns.png",
+   "bytes": 84912,
+   "sha256": "4d1dcf5a1b5ff91f97ea4ee1bf15df7b237f466fa6147f73737901b58c20544b"
+  },
+  {
+   "path": "evidence/ssim_maps/rx_synth_06__inpaint_telea_ns__telea.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/ssim_maps/rx_synth_06__inpaint_telea_ns__telea.png",
+   "bytes": 84698,
+   "sha256": "45d26e2c5d1080f19b5edf0be9619d11a50fb700fff6facdc00f6fb9c871e37e"
+  },
+  {
+   "path": "evidence/ssim_maps/rx_synth_06__median_patch_baseline.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/ssim_maps/rx_synth_06__median_patch_baseline.png",
+   "bytes": 69102,
+   "sha256": "c6afd738b6b3fdd122d0373bb4720eb3565cd1a9452616b7710c7c3a33cbd953"
+  },
+  {
+   "path": "evidence/ssim_maps/rx_synth_06__solid_fill_box.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/ssim_maps/rx_synth_06__solid_fill_box.png",
+   "bytes": 140887,
+   "sha256": "3087ec2fea0c40d2d5914095cba21f72352a0a9bc5e1c31db3afc9c318f6ffa7"
+  },
+  {
+   "path": "evidence/ssim_maps/rx_synth_06__stroke_morph_removal.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/ssim_maps/rx_synth_06__stroke_morph_removal.png",
+   "bytes": 71862,
+   "sha256": "ccf65fb81dc469cd61e2832f0db19204dc935b858ff5d75222129fd47faf4114"
+  },
+  {
+   "path": "evidence/ssim_maps/rx_synth_06__template_reconstruction.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/ssim_maps/rx_synth_06__template_reconstruction.png",
+   "bytes": 12411,
+   "sha256": "b6396110ea740ff9dd2146cbdedf21e0495a83d8f0809b77e3efcaa3df25418c"
+  },
+  {
+   "path": "evidence/ssim_maps/rx_synth_07__color_threshold_inpaint.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/ssim_maps/rx_synth_07__color_threshold_inpaint.png",
+   "bytes": 70408,
+   "sha256": "9767ebcb71bca0ca3ab7989284eaec3242c3439cb2f7af9f2feb7b72b3f52bfc"
+  },
+  {
+   "path": "evidence/ssim_maps/rx_synth_07__inpaint_telea_ns__ns.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/ssim_maps/rx_synth_07__inpaint_telea_ns__ns.png",
+   "bytes": 83890,
+   "sha256": "cdcbd4142747595c2ef1f5021b33efb6e5786d036fe2ac1defbff7e63a677877"
+  },
+  {
+   "path": "evidence/ssim_maps/rx_synth_07__inpaint_telea_ns__telea.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/ssim_maps/rx_synth_07__inpaint_telea_ns__telea.png",
+   "bytes": 85911,
+   "sha256": "f61a084f35eb3a247e09581694256011101fa6a8da29beba0847e4d1d4c199cf"
+  },
+  {
+   "path": "evidence/ssim_maps/rx_synth_07__median_patch_baseline.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/ssim_maps/rx_synth_07__median_patch_baseline.png",
+   "bytes": 65860,
+   "sha256": "3be021dd9dc2480d8716e1f9bbe79f259afa7a581aa18a96c953d9a7374884e3"
+  },
+  {
+   "path": "evidence/ssim_maps/rx_synth_07__solid_fill_box.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/ssim_maps/rx_synth_07__solid_fill_box.png",
+   "bytes": 124803,
+   "sha256": "1145bcd76f79b968c19a0e91c8ac48b357dd6ca77b9fa4e0f612fc763bc7b60c"
+  },
+  {
+   "path": "evidence/ssim_maps/rx_synth_07__stroke_morph_removal.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/ssim_maps/rx_synth_07__stroke_morph_removal.png",
+   "bytes": 73120,
+   "sha256": "3da3e999dd42badefa4eada608b2b0a8071cad115bb73f0eb6d6c69df7c53276"
+  },
+  {
+   "path": "evidence/ssim_maps/rx_synth_07__template_reconstruction.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/ssim_maps/rx_synth_07__template_reconstruction.png",
+   "bytes": 12411,
+   "sha256": "b6396110ea740ff9dd2146cbdedf21e0495a83d8f0809b77e3efcaa3df25418c"
+  },
+  {
+   "path": "evidence/ssim_maps/rx_synth_08__color_threshold_inpaint.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/ssim_maps/rx_synth_08__color_threshold_inpaint.png",
+   "bytes": 67649,
+   "sha256": "2b69e93509c26f56d0de63fb3599fefb195a6c9c73ecf8260bd8547cb84cde89"
+  },
+  {
+   "path": "evidence/ssim_maps/rx_synth_08__inpaint_telea_ns__ns.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/ssim_maps/rx_synth_08__inpaint_telea_ns__ns.png",
+   "bytes": 109638,
+   "sha256": "565848e125d8e5b805d29776c5231eb3be93d47a031de5befbd62e8261b6f93b"
+  },
+  {
+   "path": "evidence/ssim_maps/rx_synth_08__inpaint_telea_ns__telea.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/ssim_maps/rx_synth_08__inpaint_telea_ns__telea.png",
+   "bytes": 108903,
+   "sha256": "78702d330fc22e576523cb239b6749b4902e181d94db99842ff17808085e5a7b"
+  },
+  {
+   "path": "evidence/ssim_maps/rx_synth_08__median_patch_baseline.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/ssim_maps/rx_synth_08__median_patch_baseline.png",
+   "bytes": 71850,
+   "sha256": "d7292b7a822a7d66763c520a07a9efb49e82488a33be360e09ceeefad9c1969c"
+  },
+  {
+   "path": "evidence/ssim_maps/rx_synth_08__solid_fill_box.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/ssim_maps/rx_synth_08__solid_fill_box.png",
+   "bytes": 103034,
+   "sha256": "f9313e310a51a985820a5f13cb8ae9bf7cea0bab3ca34f59d64c7ff39635925c"
+  },
+  {
+   "path": "evidence/ssim_maps/rx_synth_08__stroke_morph_removal.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/ssim_maps/rx_synth_08__stroke_morph_removal.png",
+   "bytes": 61895,
+   "sha256": "345e88ad326095b1853a70b7b8717ee5b6e333651560fcb85d4c64ce9d23358e"
+  },
+  {
+   "path": "evidence/ssim_maps/rx_synth_08__template_reconstruction.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/ssim_maps/rx_synth_08__template_reconstruction.png",
+   "bytes": 12411,
+   "sha256": "b6396110ea740ff9dd2146cbdedf21e0495a83d8f0809b77e3efcaa3df25418c"
+  },
+  {
+   "path": "evidence/ssim_maps/rx_synth_09__color_threshold_inpaint.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/ssim_maps/rx_synth_09__color_threshold_inpaint.png",
+   "bytes": 78106,
+   "sha256": "b8935b58d9705516b1f5ee552b1da966bed46e6c67802e83681729351c814b77"
+  },
+  {
+   "path": "evidence/ssim_maps/rx_synth_09__inpaint_telea_ns__ns.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/ssim_maps/rx_synth_09__inpaint_telea_ns__ns.png",
+   "bytes": 93838,
+   "sha256": "7963cf995fb3f18be4ca64eededef2c5c9b0a4d60ef10b222189b244a929479a"
+  },
+  {
+   "path": "evidence/ssim_maps/rx_synth_09__inpaint_telea_ns__telea.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/ssim_maps/rx_synth_09__inpaint_telea_ns__telea.png",
+   "bytes": 92911,
+   "sha256": "4175d8dc37ecfd2a1ebb823d49825cb3baa511f38196fe8e6794bfdd8ca199ec"
+  },
+  {
+   "path": "evidence/ssim_maps/rx_synth_09__median_patch_baseline.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/ssim_maps/rx_synth_09__median_patch_baseline.png",
+   "bytes": 77696,
+   "sha256": "49faf928a41272ff7e30e05ea17756cedc423abd1c75d81a9d2397ce2be881e4"
+  },
+  {
+   "path": "evidence/ssim_maps/rx_synth_09__solid_fill_box.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/ssim_maps/rx_synth_09__solid_fill_box.png",
+   "bytes": 153289,
+   "sha256": "763e6a909d9eba39e0999e4e0948d7b1e34cdd7b547c07d8c9dae37243fa85ba"
+  },
+  {
+   "path": "evidence/ssim_maps/rx_synth_09__stroke_morph_removal.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/ssim_maps/rx_synth_09__stroke_morph_removal.png",
+   "bytes": 80681,
+   "sha256": "4e11b30f673cbb5480981b0cd48a3b83b51d467ab393c548ce5f0cec23d3deff"
+  },
+  {
+   "path": "evidence/ssim_maps/rx_synth_09__template_reconstruction.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/evidence/ssim_maps/rx_synth_09__template_reconstruction.png",
+   "bytes": 12411,
+   "sha256": "b6396110ea740ff9dd2146cbdedf21e0495a83d8f0809b77e3efcaa3df25418c"
+  },
+  {
+   "path": "fixtures/ground_truth.json",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/fixtures/ground_truth.json",
+   "bytes": 528092,
+   "sha256": "c5dd95bb32079195e262ab0befab8b055821be560b0bf4d0efcc2e27e1205578"
+  },
+  {
+   "path": "fixtures/rx_synth_01.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/fixtures/rx_synth_01.png",
+   "bytes": 1679402,
+   "sha256": "9f3c942fce51e6afbd4b18eb0cb9d63d552b104616d3fc1abddfcccad3bcb2cc"
+  },
+  {
+   "path": "fixtures/rx_synth_01_clean.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/fixtures/rx_synth_01_clean.png",
+   "bytes": 1665278,
+   "sha256": "4e86bf1e28560edb85bad8a1ea3f42352d4e9e1e24a084de2a3c7c785add67d6"
+  },
+  {
+   "path": "fixtures/rx_synth_01_clean_nontext_mask.npy",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/fixtures/rx_synth_01_clean_nontext_mask.npy",
+   "bytes": 2175088,
+   "sha256": "7a86e5c7fc89134d4766c062ca90176e9cf23a07364068576af091a6382e3925"
+  },
+  {
+   "path": "fixtures/rx_synth_01_nontext_mask.npy",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/fixtures/rx_synth_01_nontext_mask.npy",
+   "bytes": 2175088,
+   "sha256": "7a86e5c7fc89134d4766c062ca90176e9cf23a07364068576af091a6382e3925"
+  },
+  {
+   "path": "fixtures/rx_synth_01_target_halo.npy",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/fixtures/rx_synth_01_target_halo.npy",
+   "bytes": 2175088,
+   "sha256": "d27c92fa60250ddc3cdd2ac2221e7a9ab73f3a16ca31e511275e9015a07272cc"
+  },
+  {
+   "path": "fixtures/rx_synth_01_target_ink.npy",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/fixtures/rx_synth_01_target_ink.npy",
+   "bytes": 2175088,
+   "sha256": "4914df8bb3d406fdfda62834c98d5468ee9e9a3842d445782b5b9690107afe3d"
+  },
+  {
+   "path": "fixtures/rx_synth_01_target_mask.npy",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/fixtures/rx_synth_01_target_mask.npy",
+   "bytes": 2175088,
+   "sha256": "d27c92fa60250ddc3cdd2ac2221e7a9ab73f3a16ca31e511275e9015a07272cc"
+  },
+  {
+   "path": "fixtures/rx_synth_02.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/fixtures/rx_synth_02.png",
+   "bytes": 2286164,
+   "sha256": "4bd280f09a4dc1d2c01e0fbc150d15c1065cf6ff59c79cda80977a277da6c7d6"
+  },
+  {
+   "path": "fixtures/rx_synth_02_clean.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/fixtures/rx_synth_02_clean.png",
+   "bytes": 2274107,
+   "sha256": "aadcd0133dd722a243c9f1ffb931e8d29bdb0f5779c03556235dd7daa73c05d0"
+  },
+  {
+   "path": "fixtures/rx_synth_02_clean_nontext_mask.npy",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/fixtures/rx_synth_02_clean_nontext_mask.npy",
+   "bytes": 2175088,
+   "sha256": "b08ccfd5c5821a9047dc0b0508f6754692546b3716206e2855e3e93d33076ddb"
+  },
+  {
+   "path": "fixtures/rx_synth_02_nontext_mask.npy",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/fixtures/rx_synth_02_nontext_mask.npy",
+   "bytes": 2175088,
+   "sha256": "b08ccfd5c5821a9047dc0b0508f6754692546b3716206e2855e3e93d33076ddb"
+  },
+  {
+   "path": "fixtures/rx_synth_02_target_halo.npy",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/fixtures/rx_synth_02_target_halo.npy",
+   "bytes": 2175088,
+   "sha256": "15b45703bc1c43c250ac2c97ae2d688f9af47e62aa6667af80604278cb545b05"
+  },
+  {
+   "path": "fixtures/rx_synth_02_target_ink.npy",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/fixtures/rx_synth_02_target_ink.npy",
+   "bytes": 2175088,
+   "sha256": "3a94f55aac3b4278984eaf7d7368d2c8dcfa5f522dad474c26549723c6597f6c"
+  },
+  {
+   "path": "fixtures/rx_synth_02_target_mask.npy",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/fixtures/rx_synth_02_target_mask.npy",
+   "bytes": 2175088,
+   "sha256": "15b45703bc1c43c250ac2c97ae2d688f9af47e62aa6667af80604278cb545b05"
+  },
+  {
+   "path": "fixtures/rx_synth_03.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/fixtures/rx_synth_03.png",
+   "bytes": 2255181,
+   "sha256": "2ddbd5401ef9171506670389525217c52b5587467143756aaf59c3418eb0c6f6"
+  },
+  {
+   "path": "fixtures/rx_synth_03_clean.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/fixtures/rx_synth_03_clean.png",
+   "bytes": 2234958,
+   "sha256": "b779650146f8a0bf51657d032077ee47e8f87a7c8769a7b7558672f3bf030b5d"
+  },
+  {
+   "path": "fixtures/rx_synth_03_clean_nontext_mask.npy",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/fixtures/rx_synth_03_clean_nontext_mask.npy",
+   "bytes": 2175088,
+   "sha256": "3c54371513f590fde11a661d03dafd84e1d76e48151e092b5b61582a75ef397b"
+  },
+  {
+   "path": "fixtures/rx_synth_03_nontext_mask.npy",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/fixtures/rx_synth_03_nontext_mask.npy",
+   "bytes": 2175088,
+   "sha256": "3c54371513f590fde11a661d03dafd84e1d76e48151e092b5b61582a75ef397b"
+  },
+  {
+   "path": "fixtures/rx_synth_03_target_halo.npy",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/fixtures/rx_synth_03_target_halo.npy",
+   "bytes": 2175088,
+   "sha256": "5c55d4f57133a8dfd6cba61396229f1f76bc2ba5957a5ab24564d0dc67a32ccb"
+  },
+  {
+   "path": "fixtures/rx_synth_03_target_ink.npy",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/fixtures/rx_synth_03_target_ink.npy",
+   "bytes": 2175088,
+   "sha256": "1e2d5560c60d5ceeafee2f453f420dd722f10530843ddbb5c01ef6d951cae9cd"
+  },
+  {
+   "path": "fixtures/rx_synth_03_target_mask.npy",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/fixtures/rx_synth_03_target_mask.npy",
+   "bytes": 2175088,
+   "sha256": "5c55d4f57133a8dfd6cba61396229f1f76bc2ba5957a5ab24564d0dc67a32ccb"
+  },
+  {
+   "path": "fixtures/rx_synth_04.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/fixtures/rx_synth_04.png",
+   "bytes": 2056378,
+   "sha256": "5abf681f0843da0d9ab799d6435b31eb42bcb3418f9056f4baaedd88c58429af"
+  },
+  {
+   "path": "fixtures/rx_synth_04_clean.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/fixtures/rx_synth_04_clean.png",
+   "bytes": 2040479,
+   "sha256": "63406c94f210864d4b5fd43ff17748c313c8ba43d06dc75d920ae23aeb25477c"
+  },
+  {
+   "path": "fixtures/rx_synth_04_clean_nontext_mask.npy",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/fixtures/rx_synth_04_clean_nontext_mask.npy",
+   "bytes": 2175088,
+   "sha256": "11d63686ad2312442b99a725a9465af867be7c2ec7101a6c785273cd2b3340a1"
+  },
+  {
+   "path": "fixtures/rx_synth_04_nontext_mask.npy",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/fixtures/rx_synth_04_nontext_mask.npy",
+   "bytes": 2175088,
+   "sha256": "11d63686ad2312442b99a725a9465af867be7c2ec7101a6c785273cd2b3340a1"
+  },
+  {
+   "path": "fixtures/rx_synth_04_target_halo.npy",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/fixtures/rx_synth_04_target_halo.npy",
+   "bytes": 2175088,
+   "sha256": "ac09c6cc4c045a5368db7e6b0c6a1d89135cc98e595e0ded4773a43bdf50f3c7"
+  },
+  {
+   "path": "fixtures/rx_synth_04_target_ink.npy",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/fixtures/rx_synth_04_target_ink.npy",
+   "bytes": 2175088,
+   "sha256": "44c4dabc89c01e0b8849eac65c58a0ccc0043e1285adaaba80290a87316c6bc8"
+  },
+  {
+   "path": "fixtures/rx_synth_04_target_mask.npy",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/fixtures/rx_synth_04_target_mask.npy",
+   "bytes": 2175088,
+   "sha256": "ac09c6cc4c045a5368db7e6b0c6a1d89135cc98e595e0ded4773a43bdf50f3c7"
+  },
+  {
+   "path": "fixtures/rx_synth_05.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/fixtures/rx_synth_05.png",
+   "bytes": 1412736,
+   "sha256": "6edfcc41364c78f7e4aaa92b9cf8a72d006fd6ee09e197f0fa8c77ca27c01c8c"
+  },
+  {
+   "path": "fixtures/rx_synth_05_clean.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/fixtures/rx_synth_05_clean.png",
+   "bytes": 1395576,
+   "sha256": "a771e3f24db59bf7569ac8bd9572e588ea2d3cb99cf5a15323d38a448c70526f"
+  },
+  {
+   "path": "fixtures/rx_synth_05_clean_nontext_mask.npy",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/fixtures/rx_synth_05_clean_nontext_mask.npy",
+   "bytes": 2175088,
+   "sha256": "29a3c056843a2b9d1c8bf9b8c6d208836af73da74f36e90df0e3870abe212aba"
+  },
+  {
+   "path": "fixtures/rx_synth_05_nontext_mask.npy",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/fixtures/rx_synth_05_nontext_mask.npy",
+   "bytes": 2175088,
+   "sha256": "29a3c056843a2b9d1c8bf9b8c6d208836af73da74f36e90df0e3870abe212aba"
+  },
+  {
+   "path": "fixtures/rx_synth_05_target_halo.npy",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/fixtures/rx_synth_05_target_halo.npy",
+   "bytes": 2175088,
+   "sha256": "2cc2f328f5177a5cb657a1c79f22a2e95f93fed4441e1218fd48f8d62f4253dc"
+  },
+  {
+   "path": "fixtures/rx_synth_05_target_ink.npy",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/fixtures/rx_synth_05_target_ink.npy",
+   "bytes": 2175088,
+   "sha256": "6a8397cb3924610d33367fef9bbe5aeca718868d7715927e1fcb71812a064ab8"
+  },
+  {
+   "path": "fixtures/rx_synth_05_target_mask.npy",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/fixtures/rx_synth_05_target_mask.npy",
+   "bytes": 2175088,
+   "sha256": "2cc2f328f5177a5cb657a1c79f22a2e95f93fed4441e1218fd48f8d62f4253dc"
+  },
+  {
+   "path": "fixtures/rx_synth_06.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/fixtures/rx_synth_06.png",
+   "bytes": 2297295,
+   "sha256": "38c5ca5e7e7d1ef4c0089e7f5e9842a8626d9b0bf3923f61ed4676b31d84605c"
+  },
+  {
+   "path": "fixtures/rx_synth_06_clean.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/fixtures/rx_synth_06_clean.png",
+   "bytes": 2281073,
+   "sha256": "322694f315f1b7b91b20f695e4f45f02d5a8fa0aa4df4b0b510b01402784aeed"
+  },
+  {
+   "path": "fixtures/rx_synth_06_clean_nontext_mask.npy",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/fixtures/rx_synth_06_clean_nontext_mask.npy",
+   "bytes": 2175088,
+   "sha256": "9fc32c1f6bd692dbac87001c900d9244efff94337bfde444302e1863009aa599"
+  },
+  {
+   "path": "fixtures/rx_synth_06_nontext_mask.npy",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/fixtures/rx_synth_06_nontext_mask.npy",
+   "bytes": 2175088,
+   "sha256": "9fc32c1f6bd692dbac87001c900d9244efff94337bfde444302e1863009aa599"
+  },
+  {
+   "path": "fixtures/rx_synth_06_target_halo.npy",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/fixtures/rx_synth_06_target_halo.npy",
+   "bytes": 2175088,
+   "sha256": "3018de516f0dfb311042f7ab47bca8cec28996127ad2808ed1d5ff51d971d3c8"
+  },
+  {
+   "path": "fixtures/rx_synth_06_target_ink.npy",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/fixtures/rx_synth_06_target_ink.npy",
+   "bytes": 2175088,
+   "sha256": "5f94f19d82a0464af8ec4c20c9823269d13eda0581f07322976bf42a4783a422"
+  },
+  {
+   "path": "fixtures/rx_synth_06_target_mask.npy",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/fixtures/rx_synth_06_target_mask.npy",
+   "bytes": 2175088,
+   "sha256": "3018de516f0dfb311042f7ab47bca8cec28996127ad2808ed1d5ff51d971d3c8"
+  },
+  {
+   "path": "fixtures/rx_synth_07.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/fixtures/rx_synth_07.png",
+   "bytes": 1494718,
+   "sha256": "b5c2b6676d830f1b258aabd5e305f1400a0bbddb59aa5fa202ec2e61ff433a3e"
+  },
+  {
+   "path": "fixtures/rx_synth_07_clean.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/fixtures/rx_synth_07_clean.png",
+   "bytes": 1477067,
+   "sha256": "3d4ddc5ecb4a5c715ffbe1548cfb288a0f30840abe961445beb9070c471952f2"
+  },
+  {
+   "path": "fixtures/rx_synth_07_clean_nontext_mask.npy",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/fixtures/rx_synth_07_clean_nontext_mask.npy",
+   "bytes": 2175088,
+   "sha256": "5d3f58c48d98dedb813422af7044438522976678bf04fc7469ff2849d270ad0d"
+  },
+  {
+   "path": "fixtures/rx_synth_07_nontext_mask.npy",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/fixtures/rx_synth_07_nontext_mask.npy",
+   "bytes": 2175088,
+   "sha256": "5d3f58c48d98dedb813422af7044438522976678bf04fc7469ff2849d270ad0d"
+  },
+  {
+   "path": "fixtures/rx_synth_07_target_halo.npy",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/fixtures/rx_synth_07_target_halo.npy",
+   "bytes": 2175088,
+   "sha256": "8e8ef115b13a4727541d456132847bc46727ea84c00de684d32cf8c6a561eccb"
+  },
+  {
+   "path": "fixtures/rx_synth_07_target_ink.npy",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/fixtures/rx_synth_07_target_ink.npy",
+   "bytes": 2175088,
+   "sha256": "1648bc02c8ae9916418c960f837439d59a264c6eca0e7f128f48ed697fce75c0"
+  },
+  {
+   "path": "fixtures/rx_synth_07_target_mask.npy",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/fixtures/rx_synth_07_target_mask.npy",
+   "bytes": 2175088,
+   "sha256": "8e8ef115b13a4727541d456132847bc46727ea84c00de684d32cf8c6a561eccb"
+  },
+  {
+   "path": "fixtures/rx_synth_08.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/fixtures/rx_synth_08.png",
+   "bytes": 1716159,
+   "sha256": "36d7a782c7b3afb354cea84059c403d698389cee233d7dd27df04ca3faad0c97"
+  },
+  {
+   "path": "fixtures/rx_synth_08_clean.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/fixtures/rx_synth_08_clean.png",
+   "bytes": 1697439,
+   "sha256": "aafb91f7db6c77b3957c24d5c77c70871822f732a50f255bf825321899126b21"
+  },
+  {
+   "path": "fixtures/rx_synth_08_clean_nontext_mask.npy",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/fixtures/rx_synth_08_clean_nontext_mask.npy",
+   "bytes": 2175088,
+   "sha256": "29bd7ceb99dae4c26eaa48f4e2d52fa18b08ceb0f470201a8a83e6d85b4c3db7"
+  },
+  {
+   "path": "fixtures/rx_synth_08_nontext_mask.npy",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/fixtures/rx_synth_08_nontext_mask.npy",
+   "bytes": 2175088,
+   "sha256": "29bd7ceb99dae4c26eaa48f4e2d52fa18b08ceb0f470201a8a83e6d85b4c3db7"
+  },
+  {
+   "path": "fixtures/rx_synth_08_target_halo.npy",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/fixtures/rx_synth_08_target_halo.npy",
+   "bytes": 2175088,
+   "sha256": "16b777d45f72a219bd6d7d27f2b1537232b4738d3e5dd0e4f773e0b00246a201"
+  },
+  {
+   "path": "fixtures/rx_synth_08_target_ink.npy",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/fixtures/rx_synth_08_target_ink.npy",
+   "bytes": 2175088,
+   "sha256": "04f56fa75f7afa32387ba6ca04d2fab5d0ebb9c86f64ccb5b59427e2c850f53b"
+  },
+  {
+   "path": "fixtures/rx_synth_08_target_mask.npy",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/fixtures/rx_synth_08_target_mask.npy",
+   "bytes": 2175088,
+   "sha256": "16b777d45f72a219bd6d7d27f2b1537232b4738d3e5dd0e4f773e0b00246a201"
+  },
+  {
+   "path": "fixtures/rx_synth_09.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/fixtures/rx_synth_09.png",
+   "bytes": 1644222,
+   "sha256": "5d4c7f49553e0d4bd479b361f609d2844162a18d536c838947f67aa52e1bbd8c"
+  },
+  {
+   "path": "fixtures/rx_synth_09_clean.png",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/fixtures/rx_synth_09_clean.png",
+   "bytes": 1627990,
+   "sha256": "10ffceb222e8f6e84c7674712a61753126f8f1f723423c0c54b7d1fee0ae2174"
+  },
+  {
+   "path": "fixtures/rx_synth_09_clean_nontext_mask.npy",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/fixtures/rx_synth_09_clean_nontext_mask.npy",
+   "bytes": 2175088,
+   "sha256": "b01389e31f1a134030df7f50a7b604563a6514fecea48ceb04946061810d32a3"
+  },
+  {
+   "path": "fixtures/rx_synth_09_nontext_mask.npy",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/fixtures/rx_synth_09_nontext_mask.npy",
+   "bytes": 2175088,
+   "sha256": "b01389e31f1a134030df7f50a7b604563a6514fecea48ceb04946061810d32a3"
+  },
+  {
+   "path": "fixtures/rx_synth_09_target_halo.npy",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/fixtures/rx_synth_09_target_halo.npy",
+   "bytes": 2175088,
+   "sha256": "39de9dc5dd49ef82cdafd56182ced573c858a5413bcda71b2dd4898ada14f332"
+  },
+  {
+   "path": "fixtures/rx_synth_09_target_ink.npy",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/fixtures/rx_synth_09_target_ink.npy",
+   "bytes": 2175088,
+   "sha256": "bd7d1382f9b68d29418ac3aae2d8bcaf09178e1e7ff0846fe1430eb8cb906bf3"
+  },
+  {
+   "path": "fixtures/rx_synth_09_target_mask.npy",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/fixtures/rx_synth_09_target_mask.npy",
+   "bytes": 2175088,
+   "sha256": "39de9dc5dd49ef82cdafd56182ced573c858a5413bcda71b2dd4898ada14f332"
+  },
+  {
+   "path": "manifests/availability_check.json",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/manifests/availability_check.json",
+   "bytes": 2661,
+   "sha256": "f78cda13e3419fb2d0d5decc7a4710ac7ff2dec6321c8c488b2f31e357b1e56c"
+  },
+  {
+   "path": "manifests/environment.json",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/manifests/environment.json",
+   "bytes": 2420,
+   "sha256": "cb90fe3effb487bd07010ace9fd7481c07b1cf46868779b0dfb642b81edd612a"
+  },
+  {
+   "path": "manifests/run.log",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/manifests/run.log",
+   "bytes": 1679,
+   "sha256": "3b5f8e4e597a5ba279b3ff21cb39b3774146c706cdafe8923dd12b2c608490bf"
+  },
+  {
+   "path": "metrics/master_metrics.json",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/metrics/master_metrics.json",
+   "bytes": 189104,
+   "sha256": "270e748b24735361d8ee39c44a269d203880604a530b86ac7219269d53e436e7"
+  },
+  {
+   "path": "metrics/summary.csv",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/metrics/summary.csv",
+   "bytes": 2994,
+   "sha256": "435b54fd41e5ed318249ced76678c012928f06456312269853c65e93fbf07f22"
+  },
+  {
+   "path": "reports/BENCHMARK_REPORT.md",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/reports/BENCHMARK_REPORT.md",
+   "bytes": 28264,
+   "sha256": "c615a9999977b598e45b7d8f3557911912103f9ae847b935160c9e6bf1fa82c8"
+  },
+  {
+   "path": "reports/RECOMMENDATION_MEMO.md",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/reports/RECOMMENDATION_MEMO.md",
+   "bytes": 7290,
+   "sha256": "d2a9dd668e534de21e21ec1407a21974d1121fdb8100e1cc4f0b386de3d7c63c"
+  },
+  {
+   "path": "src/approaches.py",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/src/approaches.py",
+   "bytes": 16866,
+   "sha256": "8c1e6db717aba63970fe136c392bdfde6027ca91f74c84ad1d5616bf3fcc2caf"
+  },
+  {
+   "path": "src/check_availability.py",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/src/check_availability.py",
+   "bytes": 5887,
+   "sha256": "6d84e080ad387ab249a32b23ab6600b479f0e0097be033bdc78de1ebf2c5602e"
+  },
+  {
+   "path": "src/gen_corpus.py",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/src/gen_corpus.py",
+   "bytes": 30179,
+   "sha256": "d906b129dfc0e20fd81a4c61fe40dbae247f6b14c602dedf1e1ecefab0c61bb8"
+  },
+  {
+   "path": "src/gen_evidence.py",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/src/gen_evidence.py",
+   "bytes": 4582,
+   "sha256": "3518f7079bfd2f2eca189b4b0735a406f559d3b8b9d4bfd6fd9a4659db92072f"
+  },
+  {
+   "path": "src/gen_manifest.py",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/src/gen_manifest.py",
+   "bytes": 7412,
+   "sha256": "3ea94fc613d6bbbdbea54e13e8f19dc64d247b098d2784be4a5fb6958574ea21"
+  },
+  {
+   "path": "src/gen_reports.py",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/src/gen_reports.py",
+   "bytes": 36846,
+   "sha256": "6b7e44154c86efb4a684ae25e39fdadf6c5a76d6cc329e11020c7c7fd4d88acb"
+  },
+  {
+   "path": "src/gen_return.py",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/src/gen_return.py",
+   "bytes": 22334,
+   "sha256": "5f9ebac1b1de1fd745ce2f290621688b5a1b8184afaba72e046bb54000ae3669"
+  },
+  {
+   "path": "src/run_benchmark.py",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/src/run_benchmark.py",
+   "bytes": 23556,
+   "sha256": "55aaa2375cf4756314c3b94534d9ab49d184a47779a2014c982a2f32dc86af4d"
+  },
+  {
+   "path": "src/__pycache__/approaches.cpython-314.pyc",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/src/__pycache__/approaches.cpython-314.pyc",
+   "bytes": 24285,
+   "sha256": "1a88c0f55f28064abff0db7f7f456533189fde54efd05a40a83f4415fa467785"
+  },
+  {
+   "path": "src/__pycache__/run_benchmark.cpython-314.pyc",
+   "abs_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_redaction_benchmark_2026-12-22/src/__pycache__/run_benchmark.cpython-314.pyc",
+   "bytes": 29893,
+   "sha256": "0233b9952e4823a781368579d91abbfcb7ee2c94f3ca8d65819c2564ed52b26a"
+  }
+ ],
+ "deliverable_count": 369,
+ "deliverable_total_bytes": 379261440,
+ "real_prescription_reference_sha256_only": {
+  "note": "The real prescriptions were referenced by path and sha256 only; no content was read into this benchmark. Listed for provenance disclosure.",
+  "paths": [
+   "work/rx_fullpage_masked_2026-12-16/candidates/",
+   "work/rx_clean_redaction_2026-12-16/text/",
+   "work/rx_real_from_reviews_2026-12-17/"
+  ]
+ },
+ "never_fabricated": "Every number in this return file, in both reports, in metrics/summary.csv and in metrics/master_metrics.json was produced by src/run_benchmark.py on the synthetic corpus. The only items not run are approaches 3 and 7; they are explicitly NOT_AVAILABLE with no metrics."
+}

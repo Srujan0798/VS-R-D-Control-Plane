@@ -1,0 +1,45 @@
+{
+  "packet_id": "MD-2026-12-06-001",
+  "source_event_id": "2026-12-06_provider_recovery_001",
+  "created_at": "2026-12-06T02:30:16+05:30",
+  "target_project": "medical_dataset",
+  "target_agent_id": "43329fe5-ff6a-4c02-8597-19dbf9a24935",
+  "classification": "RECOVERY+SCOPE_CORRECTION",
+  "priority": "HIGH",
+  "summary": "Recover the existing Medical lead after NVIDIA 429 on the live-probed Perplexity route and continue only its currently authorized W3 block, correcting the earlier cross-window generator/corpus instruction.",
+  "source_evidence": [
+    "Paseo lastError at 2026-12-05T18:58:58Z: NVIDIA integrate.api.nvidia.com returned 429 Too Many Requests.",
+    "opencode run --agent notools --model pplx-orch-a/perplexity/glm-5.3-flash returned PPLX_GLM_OK.",
+    "The lead's own activity identified W3.6a as its ACTIVE block and generator/corpus edits as W1/out-of-lane work.",
+    "MD-2026-12-05-001_return.md and harness/PASTES.md in the Medical workspace."
+  ],
+  "instructions": [
+    "Skill block first.",
+    "Resume the current authorized ACTIVE W3 block from harness/PASTES.md exactly; if it differs from W3.6a, follow the current block and report the discrepancy.",
+    "Do not regenerate or edit l2_v3/l2_v6, generators, test_l2.py or existing corpora from this W3 session.",
+    "Do not revert earlier changes unilaterally; preserve them and disclose the drift in the return.",
+    "Complete the detector-only work with reproducible gate evidence and update STATUS.log plus the CP return."
+  ],
+  "acceptance_criteria": [
+    "The existing lead runs on pplx-orch-a/perplexity/glm-5.3-flash without changing sessions.",
+    "Only files authorized by the current W3 block are modified.",
+    "Every claimed improvement is reproduced by the block's gate command and logged with aggregate-only evidence.",
+    "Any earlier out-of-lane change is disclosed rather than hidden or silently reverted."
+  ],
+  "deadline": null,
+  "dependencies": [
+    "Current ACTIVE block in Medical harness/PASTES.md",
+    "Live pplx-orch-a route"
+  ],
+  "excluded_scope": [
+    "Synthetic/code/aggregate content only; G-PHI closed and no patient data leaves the Mac.",
+    "No generator or existing-corpus edits in this W3 session.",
+    "No virgin holdout_v3 scoring, downloads, git push, deletion or message to Vinay."
+  ],
+  "confidence": "high",
+  "approval_required": false,
+  "delivery_status": "delivered",
+  "message_id": "7b27389a-0c9f-48cd-b26b-b837fed483c2",
+  "latest_model": "nvidia/z-ai/glm-5.3-flash",
+  "latest_recovery_message_id": "dbe14357-e9d9-4c7b-9d2a-64a1a7a5cdec"
+}

@@ -1,0 +1,35 @@
+{
+  "event_id": "2026-12-07_whatsapp_delta_001",
+  "recorded_at": "2026-12-07T15:55:00+05:30",
+  "kind": "WHATSAPP_INCREMENTAL_INGESTION",
+  "source": {
+    "latest_zip": "_originals_received_2026-12-03/WhatsApp_Chat_with_Vinay_Gahlot_2026-12-07.zip",
+    "latest_zip_sha256": "87428827b6fb2ba9957441b6b19bc600123c918b8f969a0088c1d6dec14308eb",
+    "canonical_txt": "02_memory/sources/whatsapp/_chat_2026-12-07.txt",
+    "canonical_txt_sha256": "ff5acb8ff02f0077129e39d941270e4195d1ce5a33381365cf69411782b2c3cb",
+    "baseline_txt_sha256": "a9865dad2c909532fbf685effa477ea5555652b45d07f1535a2aa9c12ce97c07",
+    "coverage": "8 Sep 2026 11:00 am through 7 Dec 2026 1:14 pm"
+  },
+  "increment": {
+    "appended_messages": 13,
+    "appended_range": "6 Dec 5:25 pm through 7 Dec 1:14 pm",
+    "timestamp_corrections": 10,
+    "new_urls": 0,
+    "new_attachments": 0,
+    "unchanged_attachment_members": 15,
+    "facts": [
+      "6 Dec Srujan storage/model-usage message is historical operational status, not a current blocker; the 7 Dec call records the laptop issue resolved.",
+      "Srujan asked Vinay to send additional information in the community; no project/resource was supplied in this increment.",
+      "7 Dec quick-call coordination at 12:06-12:07 links to existing event 2026-12-07_call_vinay_003 and is not a second call.",
+      "7 Dec 1:14 pm entry is a deletion tombstone; deleted content is unavailable and must not be inferred."
+    ]
+  },
+  "routing": {
+    "RAG-RL": "NO_CHANGE",
+    "MEDICAL": "NO_CHANGE",
+    "VAULT_VISION": "NO_CHANGE",
+    "PORTFOLIO": "Register latest source/hashes, 13 appended messages and 10 timestamp corrections; link call coordination to existing call event"
+  },
+  "sensitivity": "Raw source remains access-controlled. Credential-bearing blocks and host/key material are excluded from derivative reports. No secrets are reproduced in this event.",
+  "confidence": "high"
+}

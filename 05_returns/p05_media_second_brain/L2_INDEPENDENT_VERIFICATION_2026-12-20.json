@@ -1,0 +1,250 @@
+{
+  "schema": "l2_independent_verification_v1",
+  "generated_at_local": "2026-12-20",
+  "verifier": "L2 independent verifier (this agent, read-only)",
+  "scope": "/Users/srujansai/Desktop/Media Second Brain/outputs/l2_1423/second_brain_final",
+  "constraints": {
+    "modified_package_files": false,
+    "created_files": [
+      "L1_VERIFICATION/L2_INDEPENDENT_VERIFICATION_2026-12-20.json",
+      "L1_VERIFICATION/L2_INDEPENDENT_VERIFICATION_2026-12-20.md"
+    ],
+    "note": "Verification only. No package artifacts/manifests/verifiers modified."
+  },
+  "observed_manifest_hashes": {
+    "ARTIFACT_MANIFEST.json": {
+      "bytes": 46639,
+      "sha256": "1836bb5d98ae39d00156f8f45036e4f65d9f486b4a474272f479dd978c4ad84c"
+    },
+    "FREEZE_MANIFEST.json": {
+      "bytes": 47498,
+      "sha256": "bd9047b50803ba52e4a95c66f7eabe5471d808add8adf8f982ef278f1e4ee4df"
+    },
+    "matches_prompt_claim": true
+  },
+  "population": {
+    "method": "Python Path.rglob(\"*\") over package root, counting is_file()==True; compared against manifest files[] paths as sets; also checked for duplicates, symlinks, dotfiles.",
+    "disk_file_count": 193,
+    "artifact_manifest_file_count_field": 191,
+    "artifact_manifest_entries": 191,
+    "artifact_manifest_unique_paths": 191,
+    "freeze_manifest_file_count_field": 192,
+    "freeze_manifest_entries": 192,
+    "freeze_manifest_unique_paths": 192,
+    "artifact_manifest_duplicates": [],
+    "freeze_manifest_duplicates": [],
+    "symlinks_found": [],
+    "dotfiles_found": [],
+    "disk_minus_artifact_manifest": [
+      "ARTIFACT_MANIFEST.json",
+      "FREEZE_MANIFEST.json"
+    ],
+    "artifact_manifest_minus_disk": [],
+    "disk_minus_freeze_manifest": [
+      "FREEZE_MANIFEST.json"
+    ],
+    "freeze_manifest_minus_disk": [],
+    "assessment": "Population is consistent. 193 files on disk = 191 artifact entries + ARTIFACT_MANIFEST.json(self) + FREEZE_MANIFEST.json(declared exclusion). Freeze manifest lists 192 = all disk files except itself. No unlisted files, no missing manifest entries, no duplicates, no symlinks/dotfiles."
+  },
+  "full_coverage_check": {
+    "artifact_manifest": {
+      "files_on_disk_not_in_manifest": [
+        "ARTIFACT_MANIFEST.json",
+        "FREEZE_MANIFEST.json"
+      ],
+      "manifest_entries_not_on_disk": [],
+      "declared_exclusions": [
+        {
+          "path": "FREEZE_MANIFEST.json",
+          "reason": "The independent final freeze is verified by verify_freeze.py; excluding it here avoids a circular hash dependency between the two manifests",
+          "verification": "python3 L1_VERIFICATION/verify_freeze.py"
+        }
+      ],
+      "self_exclusion_note": "ARTIFACT_MANIFEST.json is excluded from its own inventory to avoid a recursive self-hash; FREEZE_MANIFEST.json includes this manifest with actual bytes/hash/mtime",
+      "pass": true
+    },
+    "freeze_manifest": {
+      "files_on_disk_not_in_manifest": [
+        "FREEZE_MANIFEST.json"
+      ],
+      "manifest_entries_not_on_disk": [],
+      "pass": true
+    }
+  },
+  "every_entry_hash_check": {
+    "artifact_manifest": {
+      "entries_checked": 191,
+      "missing": [],
+      "hash_or_bytes_mismatches": [],
+      "mtime_mismatches": []
+    },
+    "freeze_manifest": {
+      "entries_checked": 192,
+      "missing": [],
+      "hash_or_bytes_mismatches": [],
+      "mtime_mismatches": []
+    },
+    "artifact_total_bytes_field": 1391909,
+    "artifact_total_bytes_recomputed": 1391909,
+    "freeze_total_bytes_field": 1438548,
+    "freeze_total_bytes_recomputed": 1438548,
+    "freeze_aggregate_sha256_field": "34bbc2c5f290bfd322cb734dd873a7faa839b7d3ec12447b16369d179f52a663",
+    "freeze_aggregate_sha256_recomputed": "34bbc2c5f290bfd322cb734dd873a7faa839b7d3ec12447b16369d179f52a663",
+    "freeze_aggregate_matches": true,
+    "overall_pass": true
+  },
+  "freeze_ordering": {
+    "freeze_manifest_mtime_utc": "2026-12-20T04:23:52.772221+00:00",
+    "freeze_manifest_mtime_ns": 1797740632772221086,
+    "artifact_manifest_mtime_utc": "2026-12-20T04:23:52.761849+00:00",
+    "artifact_manifest_mtime_ns": 1797740632761849403,
+    "artifact_before_freeze": true,
+    "delta_ns_artifact_before_freeze": 10371683,
+    "files_newer_than_freeze_manifest": [],
+    "files_same_mtime_as_freeze_manifest_excluding_self": [],
+    "max_listed_entry_mtime": {
+      "path": "ARTIFACT_MANIFEST.json",
+      "mtime_ns": 1797740632761849403,
+      "mtime_utc": "2026-12-20T04:23:52.761849+00:00"
+    },
+    "max_listed_newer_than_freeze": false,
+    "assessment": "PASS on observed mtimes. FREEZE_MANIFEST.json is the latest-mtime file on disk (no files newer, none same). ARTIFACT_MANIFEST.json is ~10.37ms earlier. The freeze manifest entry for ARTIFACT_MANIFEST.json matches actual bytes/sha256/mtime, consistent with freeze being generated after artifact manifest existed. Caveat: mtime is filesystem metadata and can be tampered; this is observational evidence, not tamper-proof provenance."
+  },
+  "verifier_weakness_assessment": {
+    "files_reviewed": [
+      "L1_VERIFICATION/verify_pre_freeze.py",
+      "L1_VERIFICATION/verify_freeze.py"
+    ],
+    "strengths": [
+      "Both verifiers check every listed manifest entry for bytes, sha256, and mtime (not a sample).",
+      "Both verifiers enumerate disk files with rglob and flag unlisted files (coverage check).",
+      "verify_pre_freeze enforces a narrow exclusion allowlist (only FREEZE_MANIFEST.json) and validates exclusion metadata/reason.",
+      "verify_freeze checks aggregate_sha256 over the files list and required file presence.",
+      "verify_pre_freeze includes roster UUID/count/parent/route/timestamp checks and selected chronology checks."
+    ],
+    "weaknesses_or_limits": [
+      "Neither verifier checks for duplicate paths in manifest files[] (duplicates could distort intent; none found independently).",
+      "verify_freeze.py does not verify file_count/total_bytes metadata fields match actual list (they do match).",
+      "verify_freeze.py does not verify generated_at chronology (verify_pre_freeze does).",
+      "Neither verifier detects dangling symlinks (a dangling symlink would not be is_file() and would be silently missed by both manifest and disk enumeration). No symlinks/dangling symlinks were found.",
+      "Path.rglob/is_file behavior on symlinked directories can be platform/version sensitive; no symlinks present so not triggered.",
+      "Mtime equality is strict and can be satisfied by tampered mtimes; verifiers do not use ctime/birthtime or external anchoring.",
+      "verify_pre_freeze selective chronology checks cover only 5 named files + route probes, not all internal timestamps.",
+      "ARTIFACT_MANIFEST.json has no aggregate hash field; integrity relies on per-entry hashes plus external freeze manifest binding.",
+      "Hardcoded ROOT path makes verifiers non-portable (minor).",
+      "A PASS means the checked invariants hold; it does not prove semantic correctness of artifact contents, reviewer independence, or absence of tampering."
+    ],
+    "exploitable_bypass_found": "No trivially exploitable bypass found in current on-disk state. The main theoretical gaps (dangling symlink, mtime tampering, duplicate entries) are not present in this package. The coverage property (disk-vs-manifest set difference) is real and would catch an unlisted regular file."
+  },
+  "four_previously_unlisted_files_binding": {
+    "all_bound": true,
+    "files": [
+      {
+        "path": "W5_INDEPENDENT_REVIEW.final.json",
+        "on_disk": true,
+        "in_artifact_manifest": true,
+        "in_freeze_manifest": true,
+        "actual": {
+          "bytes": 16915,
+          "sha256": "fef502a4d8ca070c94f6e88c9356c41258b6337fdcb2793c023d3a6d43054541",
+          "mtime_utc": "2026-12-18T20:36:13.581971+00:00"
+        },
+        "artifact_entry_matches": true,
+        "freeze_entry_matches": true
+      },
+      {
+        "path": "W5_OWNER_CAPABILITY_LIMITATIONS_NEXT_INTEGRATION.final.md",
+        "on_disk": true,
+        "in_artifact_manifest": true,
+        "in_freeze_manifest": true,
+        "actual": {
+          "bytes": 5497,
+          "sha256": "5334701c8fbdcf4c437261f9cbe4105246c943188d8c40d045c17203c25e60e5",
+          "mtime_utc": "2026-12-18T20:37:21.012962+00:00"
+        },
+        "artifact_entry_matches": true,
+        "freeze_entry_matches": true
+      },
+      {
+        "path": "superseded/w5_defective_2026-12-18/MTIME_DEFECT_HISTORY_656e4bd0574b534c.json",
+        "on_disk": true,
+        "in_artifact_manifest": true,
+        "in_freeze_manifest": true,
+        "actual": {
+          "bytes": 522,
+          "sha256": "e35bb277eff50222410d76cb3e89671f3ab60cdb5718f4b825e1e2ce452dd6f0",
+          "mtime_utc": "2026-12-18T20:27:42.477111+00:00"
+        },
+        "artifact_entry_matches": true,
+        "freeze_entry_matches": true
+      },
+      {
+        "path": "superseded/w5_defective_2026-12-18/W5_INDEPENDENT_REVIEW.final.mtime-defect-656e4bd0574b534c.json",
+        "on_disk": true,
+        "in_artifact_manifest": true,
+        "in_freeze_manifest": true,
+        "actual": {
+          "bytes": 17060,
+          "sha256": "656e4bd0574b534c90afda38016782efb907cc228f32c133d4521518670fac64",
+          "mtime_utc": "2026-12-18T20:27:42.476754+00:00"
+        },
+        "artifact_entry_matches": true,
+        "freeze_entry_matches": true
+      }
+    ]
+  },
+  "w5_timestamp_discrepancy": {
+    "target": "W5_INDEPENDENT_REVIEW.final.json",
+    "internal_reviewed_at": "2026-12-18T20:16:44.000Z",
+    "disk_mtime_utc": "2026-12-18T20:36:13.581971+00:00",
+    "disk_mtime_ns": 1797626173581971203,
+    "disk_ctime_utc": "2026-12-18T20:36:13.581971+00:00",
+    "disk_ctime_ns": 1797626173581971203,
+    "size_bytes": 16915,
+    "delta_mtime_minus_reviewed_at_seconds": 1169.581971,
+    "impossibility_assessment": "CONFIRMED as an inconsistency. The file content states reviewed_at=2026-12-18T20:16:44.000Z but the file's observed mtime/ctime are 2026-12-18T20:36:13.581971+00:00, ~1169.58 seconds later. A file cannot have been last-modified at 20:16:44Z if its filesystem mtime is 20:36:13Z. This means either the reviewed_at field is stale/wrong for this byte state, or the file was modified after the claimed review time without updating reviewed_at. Mtime can be forged, but no evidence of forgery was observed; the natural reading is post-review modification with stale reviewed_at.",
+    "context_evidence": {
+      "defective_superseded_copy": {
+        "path": "superseded/w5_defective_2026-12-18/W5_INDEPENDENT_REVIEW.final.mtime-defect-656e4bd0574b534c.json",
+        "reviewed_at": "2026-12-18T20:16:44.000Z",
+        "mtime_utc": "2026-12-18T20:27:42.476754+00:00",
+        "size_bytes": 17060,
+        "sha256": "656e4bd0574b534c90afda38016782efb907cc228f32c133d4521518670fac64",
+        "same_reviewed_at_as_final": true,
+        "same_bytes_as_final": false
+      },
+      "corrected_copy": {
+        "path": "W5_INDEPENDENT_REVIEW.corrected.json",
+        "reviewed_at": "2026-12-18T19:58:48.000Z",
+        "mtime_utc": "2026-12-18T20:09:01.358460+00:00",
+        "size_bytes": 15460
+      },
+      "defect_history": {
+        "schema": "w5_final_mtime_defect_history_v1",
+        "recorded_at": "2026-12-18T20:27:42.476776+00:00",
+        "source_path": "W5_INDEPENDENT_REVIEW.final.json",
+        "preserved_path": "superseded/w5_defective_2026-12-18/W5_INDEPENDENT_REVIEW.final.mtime-defect-656e4bd0574b534c.json",
+        "bytes": 17060,
+        "sha256": "656e4bd0574b534c90afda38016782efb907cc228f32c133d4521518670fac64",
+        "defect": "manifest and artifact mtimes written as IST values labeled UTC; correction requested from designated reviewer",
+        "deletion": false
+      },
+      "owner_final_review_date_line": "**Independent Review Date:** 2026-12-18T20:16:44.000Z",
+      "owner_final_mtime_utc": "2026-12-18T20:37:21.012962+00:00",
+      "content_diff_summary": "Defective and final share reviewed_at=2026-12-18T20:16:44.000Z but differ in bytes (17060 vs 16915) and differ in top-level fields: owner_facing_summary, independent_findings, final_manifest_evidence, live_roster_evidence, independent_hash_verification. This supports post-review content change while retaining the original reviewed_at."
+    },
+    "not_resolved": true,
+    "resolution": "NONE - recorded as evidence only per instructions."
+  },
+  "verifier_runs_observed": {
+    "verify_pre_freeze": "exit 0, PASS, artifact_files_checked=191, problem_count=0",
+    "verify_freeze": "exit 0, PASS, freeze_files_checked=192, problem_count=0",
+    "note": "Re-run observed for completeness; L2 already confirmed same result."
+  },
+  "overall_judgment": {
+    "manifest_correction_sound_on_coverage_and_hashes": "YES",
+    "details": "Independently derived disk population matches manifest claims (193 disk files; 191 artifact entries + self + declared FREEZE exclusion; 192 freeze entries + self). Every manifest entry (191+192) matches disk bytes/sha256/mtime. No unlisted files, no missing entries, no duplicates, no symlinks. Freeze ordering holds by mtime and by content binding. The 4 previously-unlisted files are genuinely bound in both manifests with matching hashes.",
+    "open_issue": "W5 timestamp discrepancy remains: W5_INDEPENDENT_REVIEW.final.json reviewed_at=2026-12-18T20:16:44.000Z predates file mtime 2026-12-18T20:36:13.581971+00:00 by ~1169.6s; content differs from superseded defective copy while retaining same reviewed_at. Not resolved here.",
+    "verifier_weakness": "No trivially exploitable bypass found in current state; theoretical limits noted (dangling symlinks, mtime tamperability, no duplicate-path check, freeze verifier omits metadata/chronology checks)."
+  }
+}

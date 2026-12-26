@@ -1,0 +1,91 @@
+{
+  "event_id": "2026-12-15_whatsapp_refresh_002",
+  "event_type": "source_arrival_counterparty_delta",
+  "created_at": "2026-12-15T23:05:00+05:30",
+  "created_by": "VS-L2-ORCHESTRATOR (scheduled L2-AUTO-EVOLVE run)",
+  "provenance": "owner_supplied_whatsapp_reexport_with_media",
+  "summary": "Fresh full-history WhatsApp re-exports (with media) of both governed chats arrived 15 Dec 22:42-22:55 IST and were found by the scheduled L2 run. Vinay delta: NEW unanswered asks (market research report for data companies; de-identify 5 doctor-prescription images; digitize handwriting with a local medgemma-class model). Nilesh delta: the 15 Dec evening thread now complete in source form — owner had already answered the pending 'regex or what' question himself, so the 18:00 draft is superseded; no pending Nilesh message.",
+  "sources": {
+    "vinay_zip": {
+      "path": "02_memory/sources/whatsapp/2026-12-15/WhatsApp Chat with Vinay Gahlot (1).zip",
+      "sha256": "40a9f95177ab395cef1cb6b08247d4b77fcd84cf4ab9eca0d8762f7deef65095",
+      "landed": "2026-12-15T22:42+05:30"
+    },
+    "nilesh_zip": {
+      "path": "02_memory/sources/whatsapp/2026-12-15/WhatsApp Chat with Nilesh.zip",
+      "sha256": "c614e98c03420bb527d7e52d2164db4346892d3d38f3dc66d60c778db92f497f",
+      "landed": "2026-12-15T22:42+05:30"
+    },
+    "vinay_txt": {
+      "path": "02_memory/sources/whatsapp/2026-12-15/WhatsApp Chat with Vinay Gahlot.txt",
+      "sha256": "f13ff5177718f72de4c885440a79edc80a069b903bf0274c0514055242598b5f",
+      "lines": 1523,
+      "previous_governed_version_lines": 1506
+    },
+    "nilesh_txt": {
+      "path": "02_memory/sources/whatsapp/2026-12-15/WhatsApp Chat with Nilesh.txt",
+      "sha256": "dbc24b52072358bdd804efe619677c4a7e32512b73c4786ebc0aa21701b14deb",
+      "lines": 152,
+      "previous_governed_version_lines": 106
+    }
+  },
+  "vinay_delta_15_dec": {
+    "verbatim": [
+      "15/12/26, 9:49 pm - Vinay Gahlot: ",
+      "15/12/26, 9:50 pm - no need: I'll call you later.",
+      "15/12/26, 9:50 pm - Vinay Gahlot: Okay",
+      "15/12/26, 9:50 pm - Vinay Gahlot: Please share the market research report for data companies you prepared",
+      "15/12/26, 9:51 pm - Vinay Gahlot: IMG-20261215-WA0006.jpg (file attached) [+WA0003, WA0002, WA0005, WA0004]",
+      "15/12/26, 9:51 pm - Vinay Gahlot: Also, share these images after removing the patient info from the top",
+      "15/12/26, 10:23 pm - no need: What is this Vinay",
+      "15/12/26, 10:24 pm - Vinay Gahlot: These are doctor prescription",
+      "15/12/26, 10:24 pm - Vinay Gahlot: Removing the name gender adress block would work",
+      "15/12/26, 10:24 pm - Vinay Gahlot: Also, run it through medgemma to digitalised the  handwritten text",
+      "15/12/26, 10:28 pm - no need: Ok"
+    ],
+    "classification": {
+      "market_research_report_request": "explicit_request_unanswered_by_owner",
+      "prescription_deidentify": "explicit_request_owner_accepted_ok_22_28",
+      "medgemma_digitization": "explicit_request_owner_accepted_ok_22_28"
+    },
+    "last_incoming": "15/12/26 10:24 pm",
+    "pending": true
+  },
+  "nilesh_delta_15_dec": {
+    "note": "Full thread 17:01-18:10 now in source form; supersedes the owner-pasted partial (event 2026-12-15_nilesh_chat_delta_001). Owner himself answered the 'regex or what' question at 18:02-18:03 (pymupdf blocks + label-proximity for direct text; paddleocr + qwen2.5vl geometry/quote matching for scanned; unprovable values stay open/not-present). Owner also committed: will re-check Nilesh's 8100 build and do the basic UI after the accuracy pass. Thread ends with owner's own 'ok' 18:10.",
+    "verbatim_key_lines": [
+      "15/12/26, 6:00 pm - Nilesh: so for contract ocr , after text is extracted what have you used for finding attributes",
+      "15/12/26, 6:00 pm - Nilesh: is it like regex based or what",
+      "15/12/26, 6:02 pm - no need: no not regex bro",
+      "15/12/26, 6:05 pm - Nilesh: yaa ya because for such legal agreements using regex or rag is risky so going in good direction",
+      "15/12/26, 6:10 pm - no need: ok"
+    ],
+    "last_incoming": "15/12/26 6:07 pm",
+    "pending": false,
+    "draft_superseded": "04_dispatch/central/DRAFT_REPLY_NILESH_2026-12-15_1800.md (question already answered by owner in-chat)"
+  },
+  "gphi_action": {
+    "issue": "5 doctor-prescription images (patient content) arrived inside the control-plane tree via the chat-media extraction",
+    "action": "moved 2026-12-15 ~23:00 IST to Med Dataset/_inbox_from_L1/vinay_prescriptions_2026-12-15/ with SHA256 manifest; zero residual copies in control plane; destination hashes byte-identical to pre-move hashes",
+    "images": {
+      "IMG-20261215-WA0002.jpg": "0888ff8266ba11c71fb6f7115bbe6c47e44bd4e5553f4493c8cc16abdf7ad259",
+      "IMG-20261215-WA0003.jpg": "4638a42921b35730612848e11222fcd935d781f72a6da4e4dacaf40b2c3c00ab",
+      "IMG-20261215-WA0004.jpg": "c4de5784387a8b4605118116a77e533782c396eea7ae332b39a9925f3fbc4c99",
+      "IMG-20261215-WA0005.jpg": "ce1d82786214b6a5923f92d3191ddd216da667c5abd6b6759da4cea1769b93d1",
+      "IMG-20261215-WA0006.jpg": "ac608224761279783b4dbcf59efa74dd7d1eccefaf6ce0efc3ddc715119c6e77"
+    },
+    "boundary_rule": "G-PHI remains closed: local-only processing, no hosted model, CP keeps hashes only"
+  },
+  "routing": {
+    "medical_dataset": {
+      "work_item": "Med Dataset/_inbox_from_L1/vinay_prescriptions_2026-12-15/VINAY_REQUEST_2026-12-15_LOCAL_ONLY.md",
+      "priority": "high — direct owner-visible Vinay deliverable; local-only MedGemma-class digitization"
+    },
+    "mediacell": {
+      "work_item": "mediaCell/_inbox_from_L1/VINAY_REQUEST_2026-12-15_MARKET_RESEARCH_REPORT.md",
+      "priority": "high — compile the data-companies market research report (Path 4); no outreach"
+    }
+  },
+  "confidence": "high — all quotes verbatim from the exported chat files with sha256 provenance",
+  "reconciliation_note": "The persistent L2 (2a3aa31c) independently created canonical events 2026-12-15_whatsapp_nilesh_delta_001 and 2026-12-15_whatsapp_vinay_delta_001 at 22:57 IST covering the same export delta; THIS event is the supplementary hash-manifest + routing record (created 23:20 IST). Read all three. Image-count correction vs this event's gphi_action: 8 files total now in Med Dataset/_inbox_from_L1/vinay_prescriptions_2026-12-15/ — the 5 canonical images plus 3 'WhatsApp Image 2026-12-15 at 21.51.3x.jpeg' files moved by the persistent L2 at 23:00-23:01, verified byte-identical (sha match) to WA0003/WA0002/WA0004; dedup of those duplicates is the Medical L1's call inside its own workspace. Post-run source-chain audit: 21 calls/meetings, 10 chats, 0 gaps."
+}

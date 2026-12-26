@@ -1,0 +1,32 @@
+{
+  "event": "ta_v14_verification_complete",
+  "recorded_ist": "2026-12-24 18:15 IST",
+  "recorded_by": "L2 2a3aa31c-bfa3-4bac-8c7e-f7277890d696",
+  "agent": "bdf8fe12-4701-40c7-81c0-895361fe3acf (L0-A)",
+  "claim": "TA-V1.4 verification complete: 5/5 verification workers PASS, G17 security PASS, gates 26/27 with G21 NOT_TESTED, not deployed, live TA-V1.3 untouched",
+  "independent_checks": {
+    "evidence/gate_checks.json": "exists; gates 0-2 PASS; e2e 11 passed / 0 failed; pytest 83 passed; g21_recovery_runbook failed = ['macOS: gate suite (21/21)']",
+    "evidence/v1.4/security_review.md": "exists; 'G17 Extended Verdict PASS. 0 key leaks.'",
+    "L0_COMPLETION_TA-V1.4.json": "exists, 19,798 B",
+    "citations": "report cited evidence/v1.4/gate_checks.json; actual path evidence/gate_checks.json (corrected in the nudge)"
+  },
+  "result": "verified_with_one_integrity_note",
+  "integrity_note": "G21 recovery evidence was overwritten by an uncoordinated macOS-only re-run of tools/recovery_macOS.sh. The live deployment was re-verified and TA-V1.4 is not deployed, but G21 remains NOT_TESTED by evidence loss, not by a passing test.",
+  "state": {
+    "branch": "ta-v1.4",
+    "head": "a46b86a",
+    "manifest_sha": "c54a14e6ded35fbc778517de0962b4b5a5471276732ada8bcedbd137508905ff",
+    "files": "150 content / 43,113,294 bytes",
+    "deployed": false,
+    "live": "TA-V1.3 untouched, release_version TA-V1.3, engine 1.1.0",
+    "correctness_vs_gold": "NOT MEASURED"
+  },
+  "owner_decision": "authorize cut-over to TA-V1.4, or keep TA-V1.3 as production",
+  "hard_limits_upheld": [
+    "no deployment",
+    "no live change",
+    "no external contact",
+    "no git push",
+    "no rm"
+  ]
+}

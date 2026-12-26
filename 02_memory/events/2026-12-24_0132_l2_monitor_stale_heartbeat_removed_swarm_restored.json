@@ -1,0 +1,58 @@
+{
+  "event": "l2_monitor_tick_stale_heartbeat_removed_and_swarm_restored",
+  "recorded_ist": "2026-12-24 01:32 IST",
+  "recorded_by": "L2 2a3aa31c-bfa3-4bac-8c7e-f7277890d696",
+  "trigger": "Stale heartbeat 9c2999d1 'L2 ecosystem monitor v2' fired 24 Dec 01:30 IST",
+  "defect_found": {
+    "what": "The stale heartbeat prompt asserted 'Theme B live is TB-V1.2'. That is the exact error L2 corrected at 23 Dec 22:05 IST. Left running, it would have re-injected a known-false production claim into L2 context every 30 minutes.",
+    "action": "Heartbeat 9c2999d1 DELETED via delete_heartbeat. It was a heartbeat, not a schedule (delete_schedule returned 'Schedule not found').",
+    "replacement": "Heartbeat 507016c9 'L2 ecosystem keep-alive v3' (*/20, Asia/Kolkata) carries the corrected TB-V1.3 truth.",
+    "class": "governance defect — stale automation carrying superseded facts"
+  },
+  "production_verified": {
+    "theme_a_ta_v1_3": {
+      "url": "https://8f0c-2401-4900-88e1-80b7-9ca9-34ba-36a3-5e31.ngrok-free.app",
+      "root": 200,
+      "api_health": 200,
+      "url_truth_file": "ZEE/outputs/l2_1423/theme_a_product/hosted/CURRENT_URL.txt matches",
+      "verdict": "HEALTHY"
+    },
+    "theme_b_tb_v1_3": {
+      "url": "https://ddf9-2401-4900-8ff9-3e83-91f7-a223-fe0f-6d7a.ngrok-free.app",
+      "root": 200,
+      "healthz": 200,
+      "api_health": 401,
+      "uptime_sec": 19992,
+      "independent_proof": "uptime 19992 s = 5.55 h, which from 01:30 IST places process start at ~19:56 IST 23 Dec — independently confirming the W8 cut-over and refuting the stale TB-V1.2 claim.",
+      "verdict": "HEALTHY, TB-V1.3 confirmed live"
+    }
+  },
+  "fleet_measured": {
+    "total_agents": 29,
+    "l1": "5 — L1-A idle, L1-B idle (waitingOn 1), L1-MC idle (waitingOn 1), L1-MED running, L1-SB running",
+    "l0": "5 — L0-A running (waitingOn 3), L0-B recovery idle (waitingOn 6), L0-MC idle (waitingOn 5), L0-MED running, L0-SB running",
+    "workers_live": {
+      "theme_a": 5,
+      "theme_b": 6,
+      "mediacell": 5,
+      "medical": 0,
+      "second_brain": 0,
+      "total": 16
+    },
+    "target": ">=5 per active project, >=25 total",
+    "gap": "Medical Dataset and Media Second Brain have not yet spawned workers; their L0s are running. L0 owns worker routing — L2 does not dispatch workers.",
+    "worker_errors": "none observed this tick",
+    "dead_route_used": "none observed; workers are on freellmapi/*, nvidia-nim/*, minimax-coding-plan"
+  },
+  "structure_note": "L1-B created a recovery L0-B (27d2e12e) rather than reviving the closed 9e872623; L2 archived the superseded closed L0-B so the visible fleet stays at one L0 per project.",
+  "hard_limits_upheld": [
+    "no external contact with Vinay, Nilesh or Harshil",
+    "no git push",
+    "no rm",
+    "no PHI in control plane",
+    "no project code written by L2",
+    "no worker dispatch by L2",
+    "no owner ping"
+  ],
+  "next": "Keep-alive heartbeat continues to wake any idle or closed L1. Owner is not contacted until something is directly sellable."
+}

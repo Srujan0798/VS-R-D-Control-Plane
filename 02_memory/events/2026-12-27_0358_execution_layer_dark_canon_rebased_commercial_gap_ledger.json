@@ -1,0 +1,108 @@
+{
+ "event_id": "2026-12-27_0358_execution_layer_dark_canon_rebased_commercial_gap_ledger",
+ "recorded_at": "2026-12-27T03:58:00+05:30",
+ "recorder": "VS-L2-ORCHESTRATOR (L2)",
+ "kind": "GOVERNANCE_REBASE",
+ "related_events": [
+  "2026-12-27_0305_execution_layer_dark_all_project_l0s_closed",
+  "2026-12-27_0310_l1a_non_answer_backend_up_no_l0_wake_mechanism"
+ ],
+ "trigger": "Owner directive 27 Dec: evolve and complete all projects, evolve the control-plane harness, clear up the mess, and reach clients and revenue — 'or else what all you are claiming is not completed.'",
+ "fleet_verified": {
+  "at_ist": "2026-12-27 03:57:20",
+  "method": "list_agents(statuses=running|idle|initializing) plus get_agent_status on each id",
+  "total_count": 3,
+  "has_more": false,
+  "live": [
+   {"id": "2a3aa31c-bfa3-4bac-8c7e-f7277890d696", "role": "L2", "status": "running", "provider": "minimax-code/m:minimax:MiniMax-M4:v:thinking"},
+   {"id": "0bb2c9ae-87e1-403b-aee4-b88c34b49f4e", "role": "L1-A", "status": "idle", "waitingOn": 1},
+   {"id": "d2b0e11f-1da6-4649-8781-02e7fd690ffb", "role": "owner-held long-chat exception", "status": "running", "note": "NOT a project agent; L2 does not touch it"}
+  ],
+  "closed_l1": [
+   {"id": "1e8cc17e-fe80-4391-850d-0336dc4969ae", "role": "L1-B", "closed_ist": "2026-12-27 02:03:34", "attention": "finished", "note": "NEW since the 03:05 snapshot, where it was still idle. Closed after delivering its corrected return."},
+   {"id": "e0aedde9-2195-485d-b43a-b8d10bd936c3", "role": "L1-SB", "closed_ist": "2026-12-27 01:42:30", "attention": "finished"},
+   {"id": "23cd346f-2ca0-4a04-8c2c-93c911a4920b", "role": "L1-MED", "note": "closing / owner-gated"},
+   {"id": "1daba984-44dd-4cbe-b89b-6f67b44ecf0e", "role": "L1-MC", "note": "closed for handoff"}
+  ],
+  "closed_l0": [
+   {"id": "bdf8fe12-4701-40c7-81c0-895361fe3acf", "role": "L0-A", "closed_ist": "2026-12-26 23:27:43", "attention": "error", "note": "point-in-time route exhaustion, 'soonest reset ~39s'"},
+   {"id": "27d2e12e-290f-41eb-97b6-16a336888e0b", "role": "L0-B", "closed_ist": "2026-12-25 15:02"},
+   {"id": "85760a12-e17c-4d91-a1f3-aad865003e5b", "role": "L0-SB", "closed_ist": "2026-12-25 15:01"}
+  ],
+  "workers_alive": 0,
+  "executors_alive": 0,
+  "conclusion": "The execution layer is DARK. Only 1 of 3 active-evolve L1s is even idle-alive. No project can make build progress, because every L1 is contract-only and L2 is forbidden from reviving, spawning or dispatching an executor."
+ },
+ "canon_corrections": {
+  "p05_verifier_claim_disproven": {
+   "old_claim": "VERIFIER_V2.VERIFY.py exits 1 with 6 passed and 7 warnings OPEN (asserted in L2_ACTIVE_ORDER section 0f item 4 and in the previous registry revision)",
+   "verified_truth": "exit 0, 13 checks passed, 0 warnings — CLEAN PASS (L2 ran it 2026-12-27; verifier file dated 25 Dec 10:42)",
+   "note": "L2's OWN earlier canon claim was wrong. Canonicalizers d4_canonicalize.py and d5_canonicalize.py exist; ledger complete at 190 lines."
+  },
+  "l2_provider_corrected": {
+   "old": "antigravity/gemini-pro-orchestrator",
+   "verified": "minimax-code / m:minimax:MiniMax-M4:v:thinking",
+   "method": "get_agent_status on 2a3aa31c"
+  },
+  "source_vault_mirror_resynced": {
+   "problem": "Header claimed byte-identity while the mirror had been stale since 24 Dec 23:11 (c6f21c1b…, 14,727 B vs registry bfccab36…, 16,637 B)",
+   "resolution": "Re-synced; both sides now be0e9136…; enforced by scripts/fleet_health_probe.py"
+  },
+  "registry_was_never_machine_readable": {
+   "finding": "The authoritative project registry has been INVALID YAML since at least 25 Dec. The Theme B current_state scalar carried four unescaped inner quotes ('90/90', '9 passed in 5.40s'). Any tool parsing the registry would have failed silently. Confirmed by testing the pre-edit archived copy, which is also broken.",
+   "resolution": "Inner quotes escaped in place; content preserved; parses clean. This was latent, not cosmetic — a registry that cannot be parsed cannot be diffed, validated or consumed by tooling."
+  },
+  "new_governing_section": "L2_ACTIVE_ORDER.md section 0g added (now d62eb0fe…), superseding 0f, which is relabelled HISTORICAL with a pointer to the correction."
+ },
+ "material_findings_recorded": {
+  "theme_a": [
+   "type_of_rights HAS NO SOURCE — absent from master data rights.xlsx (f5f01ee2…, 47 headers / 100 data rows, not present in its 324 shared strings); draft CSV (d22693b2…, 211 rows x 51 cols) has it empty 211/211. BLOCKED on Vinay, not on engineering.",
+   "MATERIAL: the scorecard reports 100% provenance compliance while the draft contains unsupported spans at rows 85 (Kshatriya) and 139 (Baal Shiv). Coverage is not evidence correctness.",
+   "Human-gold worksheet empty: correct_value 0/168, reviewer_verdict 0/168. Accuracy vs human gold NOT MEASURED.",
+   "Scorecard 9 contracts / 126 slots / 101 found / 80.2%; all 14 per-attribute rates confirmed; 3 hallucination-risk entries confirmed.",
+   "Theme A fixes NOT_STARTED — nothing was in flight when L0-A died, so no work was lost."
+  ],
+  "theme_b": [
+   "A5/A8 is UNRUN, not unmeasurable. run_tb_v13_eval.py EXISTS (7056df4f…, 28,829 B, 23 Dec) with tb_v1.3_frozen_query_set.json (80 queries, abeb2bf3…), tb_v1.3_judged_labels.json (af377d55…) and corpus_dump_v13.json (300 frames / 17 transcripts, 76744c16…). L1-B's 'script does not exist / NOT_MEASURABLE' claim was FALSE.",
+   "FIVE eval-integrity defects, all unresolved: judged labels carry 5 errata; 3-clip metrics' index sha d6b0aa45… matches the LOCAL instance only; raw ranking is 44% near-duplicates vs 0.0 collapsed; negatives.unseen_holdout.n = 0 despite a declared cosmos_laundromat holdout; cited n=108 unconfirmed (sampled counts = 106).",
+   "The 'uptime conflict' is two instances, not drift: local 127.0.0.1:8102 ungated vs PC tunnel 401-gated. Never present the local ungated instance as production posture.",
+   "Commercial consequence: with no unseen holdout and 44% near-duplicates, no Theme B retrieval-quality number is currently defensible to a client."
+  ]
+ },
+ "harness_evolution": {
+  "probe": "scripts/fleet_health_probe.py — read-only; covers production signatures and Theme B uptime drift, canon stale-claim markers, registry-mirror byte-identity and drop manifest integrity; writes 06_reports/FLEET_HEALTH_LATEST.json; exit 1 on any alert.",
+  "first_run": "exit 1 with exactly 3 expected alerts (canon drift x2, mirror mismatch) — proving the probe detects real drift.",
+  "final_run": "exit 0, no alerts, 03:57 IST — Theme A 200/200/401 TA-V1.3; Theme B 200/200/401 uptime_sec 288009.9 drift 1.2s, zero restarts; 0 live canon drift, 1 superseded-in-place; mirror identical; 92 protocol copies verified across 4 projects.",
+  "probe_improvement": "Taught the probe to distinguish a LIVE stale claim from one preserved inside a section explicitly labelled superseded (marker + supersession token). Without this, preserved immutable history would false-alarm forever and train the operator to ignore the probe."
+ },
+ "commercial_truth": "No lane is currently sellable. Theme A cannot claim provenance or accuracy; Theme B cannot claim retrieval quality; P05 has no executor; Medical and MediaCell are owner-gated; South and RAG-RL are on HOLD. The three highest-value gaps — a human gold set (Theme A), an unseen holdout (Theme B), and a rights vocabulary (Theme A) — are NOT engineering problems. Full ledger with a 9-item owner decision queue: 06_reports/2026-12-27_COMMERCIAL_READINESS_GAP_LEDGER.md",
+ "l2_boundary": {
+  "dispatched_or_spawned": "none",
+  "revived": "none",
+  "models_routed": "none",
+  "project_code_written": "none",
+  "l0_domain_scripts_run": "none — run_tb_v13_eval.py and test_records_against_schema.py deliberately NOT run",
+  "read_only_scripts_run": "VERIFIER_V2.VERIFY.py, fleet_health_probe.py (evidence monitoring only)",
+  "external_contact": "none — no contact with Vinay, Nilesh or Harshil",
+  "git_push": "none",
+  "production_change": "none — production healthy and untouched",
+  "credentials_printed": "none"
+ },
+ "owner_decisions_required": [
+  "Revive L0-A / L0-B / L0-SB? L2 cannot. This is the binding constraint on every 'complete the projects' instruction.",
+  "Executor keep-alive — without it, reviving executors buys hours, not weeks, and a fourth collapse follows.",
+  "Route capacity vs cooldown — 122 models skipped for no configured platform key, 37 lacking tool-calling. Backend itself is up.",
+  "Human gold labels for Theme A (168 rows) — the single highest-leverage item in the portfolio.",
+  "type_of_rights vocabulary from Vinay (owner-only contact).",
+  "Gate G3 — authorize live 5-clip A5/A8 prod evaluation.",
+  "Theme B priority arbitration — directive section 2 ranks Theme B P0; Nilesh said 23/12/26 2:50 pm 'don't focus on video rag much for now'. L2 escalated rather than inventing a ruling.",
+  "MediaCell rights-cleared asset — the nearest-to-revenue deliverable is blocked on rights, not code.",
+  "TA-V1.3 -> TA-V1.4 cut-over; MEDICAL_REVIEW_FINAL G-PHI ruling."
+ ],
+ "known_limits": [
+  "Route health is UNVERIFIED — verifying requires a credential L2 will not handle.",
+  "list_schedules returns 0 while the v7 monitor demonstrably fires; the discrepancy is recorded, not interpreted.",
+  "The gap ledger is built from L2's own read-only verification plus L1 returns; it cannot see work that exists only in an agent's context, and it cannot price the human-time items.",
+  "L1-A was deliberately not re-prompted after its 03:02 non-answer (no artifacts, ~75% context used, blocker owner-side)."
+ ]
+}

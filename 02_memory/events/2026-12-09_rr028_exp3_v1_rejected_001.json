@@ -1,0 +1,16 @@
+{
+  "event_id": "2026-12-09_rr028_exp3_v1_rejected_001",
+  "recorded_at": "2026-12-09T07:15:28+05:30",
+  "project": "rag_rl",
+  "packet": "RR-2026-12-08-028",
+  "status": "REJECTED_IMPLEMENTATION_NOT_EXP3",
+  "source_files": [
+    "RAGRL/private/tmp/rr028/exp3_pool_arms.py",
+    "RAGRL/private/tmp/rr028/exp3_results.json",
+    "RAGRL/private/tmp/rr028/PREREG.exp3-pool-arms.rr028.md"
+  ],
+  "finding": "The v1 indicator expression `1.0 if chosen in arms else 0.0` is true for every arm, so all four weights are multiplied by the same factor and probabilities remain uniform. The implementation also omits the EXP3 exploration floor gamma/K. It therefore does not implement EXP3 learning and its 9/18 outcome is not an accepted learning result.",
+  "required_correction": "Preserve v1 unchanged as rejected evidence. Use p_i=(1-gamma)*w_i/sum(w)+gamma/K and update only the chosen arm with the importance-weighted loss. Create separate v2 artefacts and independent formula tests for chosen-arm-only updates, non-uniform probabilities and the exploration floor.",
+  "claim_boundary": "No production adoption, company-disjoint claim, RL improvement claim or commercial differentiation is authorized from v1.",
+  "confidence": "high"
+}

@@ -1,0 +1,39 @@
+{
+  "schema": "l2_monitoring_event_v1",
+  "timestamp_ist": "2026-12-23T15:00:00+05:30",
+  "actor": "VS-L2-ORCHESTRATOR",
+  "session": "2a3aa31c-bfa3-4bac-8c7e-f7277890d696",
+  "event": "FULL_RESTART_COMPLETE",
+  "summary": {
+    "cleanup_done": [
+      "Removed 24 duplicate/variant .md files",
+      "Removed 10 duplicate content files",
+      "Archived 14 old protocol files",
+      "Updated raw_call_transcripts_refined.md source pointers",
+      "Verified raw call transcripts 26 records with meetings"
+    ],
+    "protocols_clean": [
+      "Single active set: CURRENT_PROTOCOLS_2026-12-22_UNIFIED_FINAL (10 files)",
+      "Old protocols archived, STANDING_ORDERS.md retained"
+    ],
+    "l1s_deployed_control_plane": [
+      {"role": "L1-A", "id": "bd8ab14b-97e1-4e9b-a504-dd1f78297759", "project": "zee_theme_a"},
+      {"role": "L1-B", "id": "bde94b22-b2f5-435d-833c-d3e803c548f8", "project": "zee_theme_b"},
+      {"role": "L1-MED", "id": "3e3c8e8d-635f-458f-ba85-d3d07456c37f", "project": "medical_dataset"},
+      {"role": "L1-MC", "id": "74ff5c40-c7f2-41d4-b418-7b86e71ded89", "project": "mediacell"}
+    ],
+    "l0s_active": [
+      {"role": "L0-B TB-V1.3", "id": "5aae433e-7361-4b1c-a24b-80cc97160e2f", "status": "running W1/W2"},
+      {"role": "L0-A TA-V1.3", "status": "COMPLETE (accepted, tagged ta-v1.3)"}
+    ],
+    "projects": {
+      "theme_a": "TA-V1.3 ACCEPTED (21/21), live afe7-...",
+      "theme_b": "TB-V1.2 ACCEPTED; TB-V1.3 L0-B running W1/W2",
+      "medical": "L1-MED closing 5 prescriptions",
+      "mediacell": "L1-MC closing delivery",
+      "others": "ON HOLD"
+    },
+    "memory_model_agnostic": "Control plane files as single source of truth",
+    "watchdog": "31f1c2d9 active (15-min cron, antigravity/gemini-4-neon full-access)"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "packet_id": "MD-2026-12-06-016",
+  "supersedes": null,
+  "source_event_id": "2026-12-06_md_015_verified_001",
+  "created_at": "2026-12-07T12:22:00+05:30",
+  "target_project": "medical_dataset",
+  "target_agent_id": "3ffa3808-b568-4401-8158-7415062ce21b",
+  "classification": "CENSUS_MEASUREMENT",
+  "priority": "MEDIUM",
+  "summary": "MD-015 (L1-verified PASS) classified all 8 W3.6a-allowed leaks and proved that 5 of them are no_span: no emitter proposes the gold range at all, and a 20-rule minus-one sweep is negative on every one. That means no existing rule can be tuned to fix them, and the H1-H5 rule-gap hypotheses in MD-015 are unestablished. MD-016 establishes what would actually be needed: a read-only emitter-coverage census for the no_span class, characterising what surface forms the gold spans have that no emitter currently matches, in counts/codepoints/token-shapes only. NO detector edit, no rule implementation, no simulation of candidate fixes, and no presumption about Srujan's pending MD-005 deviation decision. G-PHI closed: no transcript or patient text in any output.",
+  "source_evidence": {
+    "prior_packet": "MD-2026-12-06-015 (L1-verified PASS, return 691870ff...): 8 leaks classified no_span 5 / boundary_only 1 / wrong_category 2; minus-one attribution proved for 1 of 8 only (l2_v6 LOC, stubbing _name_spans clears it; LOCALITY_RE prio 68 suppressed by NAME_RE substring prio 76); the 5 no_span rows each show 'none — 0 emitters' or a negative 20-rule sweep",
+    "control_values": "MD-005 §5.4 dev-gate table, reproduced exactly in MD-015: l2_v5 pred 429 / leaks 7 (FAC 1, LOC 3, NAME_P 3); l2_v6 pred 756 / leaks 1 (LOC 1) on live detector dea4fa66",
+    "no_span_rows": "MD-015 §3 table rows MD015-v5-01 (l2_v5/64/0, NAME_P, 1 tok len 3), MD015-v5-03 (l2_v5/151/0, NAME_P, 1 tok len 4), MD015-v5-04 (l2_v5/171/0, NAME_P, 1 tok len 6), MD015-v5-05 (l2_v5/212/1, LOC, 1 tok len 6), plus the fifth no_span row — re-read the table in the return rather than trusting this summary, and state the row ids you actually used",
+    "method_precedent": "MD-015 probes work/scripts/_probe_md015_leakdiag.py and _probe_md015_context.py (counts-only output); MD-006 minus-one pattern; safe_run.sh + lockf heavy.lock replay etiquette",
+    "state_at_dispatch": "L1-verified 12:16 IST: five gate scripts dea4fa66/96168d18/bff07285/8ea10e28/335b821d unchanged; holdout_v3 stat-only (26621 B, 2026-12-04 22:03:45 +0530, inode 63176711); REAL_RUN_OPEN absent at root and harness/"
+  },
+  "instructions": [
+    "Step 0 (state check): confirm the five gate-script shas match (dea4fa66/96168d18/bff07285/8ea10e28/335b821d) and REAL_RUN_OPEN is absent at root and harness/; confirm holdout_v3 stat unchanged. Halt and report drift instead of measuring a moved state.",
+    "Task 1 — Control first. Reproduce l2_v5 pred 429 / leaks 7 (FAC 1, LOC 3, NAME_P 3) and l2_v6 pred 756 / leaks 1 (LOC 1) exactly, using the same read-only replay path MD-015 used (state which: dev_gate counting logic imported read-only, or live span_regions+recheck under safe_run.sh + lockf). If either set fails to reproduce, halt variant claims for that set and report the mismatch verbatim.",
+    "Task 2 — Re-derive the no_span population from the return table, not from this packet's summary. List the exact leak ids you treat as no_span and confirm each still classifies as no_span under your own replay. If your replay disagrees with MD-015's classification for any row, report the disagreement rather than silently adopting either side.",
+    "Task 3 — Emitter-coverage census (the actual new work). For each no_span gold span, characterise the surface form in counts/codepoints/token-shapes only: token count, per-token character-class composition (letter/digit/punct/space/other counts), script or codepoint-block distribution, casing pattern as counts, whether the span is token-internal or standalone, and the surrounding-context shape as counts (e.g. character-class of the N preceding and N following characters, delimiter presence). Then state, per item, which emitters were consulted and what each emitted near that range (including zero-emission cases), so the census distinguishes 'no emitter covers this shape' from 'an emitter covers it but a guard refused'.",
+    "Task 4 — Coverage-gap taxonomy. Group the no_span items by the surface-form feature(s) they share that no emitter matches, and state for each group what evidence would settle whether the gap is a missing cue form, a gazetteer absence, a boundary-guard refusal, or a genuine out-of-scope class. Label every such statement a hypothesis with its evidence line. Do NOT implement, simulate or score any candidate rule — MD-015's H1-H5 remain unestablished and this packet does not establish them either; it characterises the gap population so a future application packet can be designed against evidence.",
+    "Task 5 — State plainly what this packet does not license. No detector edit is authorised. Srujan's MD-005 deviation decision is pending and gates any detector change. Any future application packet must prove L3 gold 16/16 preserved and the W3.6a bars held before a detector edit.",
+    "Task 6 — Return to 05_returns/medical_dataset/MD-2026-12-06-016_return.md (CP) plus in-checkout work/reviews/ copy byte-identical (cmp clean, both shas quoted): Step 0 result, control reproduction table, the re-derived no_span list, the per-item surface-form census table, the coverage-gap taxonomy with hypotheses, and a sha256 ledger proving the five gate scripts, snapshots and l2_v5/l2_v6 corpora unchanged. STATUS row via harness/log_status.sh, counts only.",
+    "Boundaries: READ-ONLY replay only; new probe files under work/scripts/ permitted with counts-only output. NO edits to redact_text.py, blank.py, deid_pipeline.py, test_l3.py or _probe_w36a.py. holdout_v3 never opened — stat metadata only if needed to prove non-access. W3.4 closed. G-PHI closed: counts, codepoints, character classes, token shapes and categories only — no transcript quotations, no patient text in logs, probes, summaries or the return. No downloads, pip, GPU, training, rm, git push, or contact with Vinay. Heavy-lock etiquette for any replay execution."
+  ],
+  "acceptance_criteria": [
+    "Step 0 recorded (five shas + REAL_RUN_OPEN absent + holdout_v3 stat) or drift halted and reported.",
+    "Control reproduction exact per set (l2_v5 leaks 7 FAC1/LOC3/NAME_P3; l2_v6 leaks 1 LOC) before any census claim.",
+    "no_span population re-derived from the MD-015 table with explicit row ids, and any disagreement with MD-015's classification reported rather than reconciled silently.",
+    "Per-item surface-form census present for every no_span item in counts/codepoints/character-classes/token-shapes only, with per-emitter emission status distinguishing no-coverage from guard-refusal.",
+    "Coverage-gap taxonomy groups items by unmatched surface-form features; every gap statement labelled a hypothesis with its evidence line; zero candidate rules implemented or simulated.",
+    "Five gate scripts byte-unchanged (before/after sha ledger), snapshots untouched, holdout_v3 stat-only proof, counts-only STATUS row, and zero transcript or patient text anywhere in outputs."
+  ],
+  "deadline": null,
+  "dependencies": [
+    "MD-2026-12-06-015 return (691870ff...) for the classification table and the MD-015 probe pattern",
+    "Stored l2_v5 / l2_v6 lines.jsonl with gold spans (MD-014 inventory, VALIDATION-READY, read-only)",
+    "Live detector dea4fa66 imported read-only; safe_run.sh + lockf heavy.lock replay path",
+    "MD-005 §5.4 dev-gate values as control targets"
+  ],
+  "excluded_scope": [
+    "No detector edit, no rule implementation, no simulation or scoring of candidate fixes.",
+    "No presumption on Srujan's pending MD-005 deviation decision; dea4fa66 is treated as live state and that is stated.",
+    "The boundary_only and wrong_category items are context only — MD-016 is scoped to the no_span class.",
+    "No holdout_v3 access beyond stat metadata; no W3.4 activation steps; no L3 re-scoring.",
+    "No new gold annotation, no dataset modification, no new corpus generation."
+  ],
+  "confidence": "high",
+  "approval_required": false,
+  "delivery_status": "delivered",
+  "acknowledged": false,
+  "dispatched_at": "2026-12-07T12:32:00+05:30",
+  "dispatch_endpoint": "opencode/opencode/mimo-v2.6-flash-free"
+}

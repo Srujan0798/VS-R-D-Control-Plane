@@ -1,0 +1,51 @@
+{
+  "packet_id": "P05-2026-12-10-001",
+  "supersedes": null,
+  "source_event_id": "2026-12-10_call_vinay_007",
+  "created_at": "2026-12-10T23:25:00+05:30",
+  "target_project": "p05_media_second_brain",
+  "target_agent_id": null,
+  "classification": "SOURCE_RECOVERY_AND_CHARTER_DRAFT",
+  "priority": "HIGH",
+  "summary": "Srujan instructed on 2026-12-10 that project 5 is now the main priority and that the other projects must not be neglected. The 10 Dec 16:59 call establishes that Vinay needs a client proposal for a media company's 'second brain' for TV-serial creative decisions, that the client is confidential, that a previous vendor pilot failed on geography-level recommendations, and that Vinay will send a requirements PDF plus a video and synthesised material. This packet covers source recovery and a one-page charter draft only. It creates no workspace, repository, code or agent session, and it does not run the P05 research protocol.",
+  "source_evidence": {
+    "call_event": "02_memory/events/2026-12-10_call_vinay_007.json (items C15-F01..C16-C02)",
+    "recordings": "02_memory/sources/recordings/2026-12-10/Vinay Gahlot(00917976828201)_20261210165507.mp3 and Vinay Gahlot(07976828201)_20261210165932.mp3",
+    "transcripts": "02_memory/sources/transcripts/local_whisper/Vinay_Gahlot_00917976828201__20261210165507.{json,txt} and Vinay_Gahlot_07976828201__20261210165932.{json,txt} (local mlx-whisper, no diarization)",
+    "intake": "01_portfolio/P05_MEDIA_SECOND_BRAIN_INTAKE_2026-12-10.md",
+    "package_overlay": "02_memory/sources/control_plane_packs/VS-RDCP-FINAL-UPDATE-2026-12-10-R2/docs/07_PROJECT_05_MEDIA_SECOND_BRAIN_INTAKE.md",
+    "package_correction": "The package treats the 9 Dec 14:07 call as a P05 source; that call is Call 13 (RAG-RL/commercial/protocol) and contains no P05 requirement in the ingested record."
+  },
+  "instructions": [
+    "Read the call event and the intake record first. Every charter statement must cite an item id (C15-*/C16-*) or be marked unknown.",
+    "Task 1 — Source recovery. Check whether Vinay's requirements PDF, video and synthesised material have arrived. If they exist, preserve them as raw sources with sha256 and record receipt. If they have not arrived, record 'not received' with the date checked. Do not describe their contents from memory.",
+    "Task 2 — Charter draft (one page). Fields: problem, first user, buyer/approver, expected system output, data the client holds, access/rights/privacy limits, integrations, deployment, success criteria, non-goals, and owner/approver on the Vinay and Srujan sides. Anything not established by a source stays explicitly unknown.",
+    "Task 3 — Question list for Vinay. Cover client type (without asking him to break confidentiality), proposal format and deadline, audience detail beyond 'non-technical people', data rights, what the failed vendor pilot measured, and whether actors/talent are in scope.",
+    "Task 4 — Recommendation on how to start and integrate, in Srujan's own voice, as Vinay asked. This is advice, not a commitment, and must not promise delivery dates, scope or commercial terms."
+  ],
+  "acceptance_criteria": [
+    "Charter draft exists with every required field, and each statement is either cited to an event item id or marked unknown.",
+    "No client identity, vendor name, metric, deadline or requirement is invented; confidential items stay unstated.",
+    "Material receipt is recorded with hashes, or explicitly recorded as not received with the check date.",
+    "No workspace, repository, code, model run, dataset, agent session or external message is created by this packet."
+  ],
+  "deadline": null,
+  "dependencies": [
+    "Vinay's requirements PDF, video and synthesised material (committed in C16-C01 and C16-C02; receipt not evidenced)",
+    "Srujan's decision on whether to open a P05 lead session",
+    "P05 master-protocol archive (P05-MEDIAS-SECOND-BRAIN-MASTER-PROTOCOLS-2026-12-10.zip), which is referenced by the package but is not present in Downloads"
+  ],
+  "excluded_scope": [
+    "No implementation, repository, workspace or task DAG.",
+    "No research-protocol run: the protocol archive has not been supplied.",
+    "No contact with Vinay, the client, the previous vendor or any external party.",
+    "No merging with P04 mediaCell, and no change to RAG-RL, Medical Dataset or Vault Vision.",
+    "No change to ownership, employment, compensation, equity or contractual terms."
+  ],
+  "confidence": "medium",
+  "approval_required": true,
+  "delivery_status": "pending",
+  "acknowledged": false,
+  "delivery_note": "No P05 lead session exists. This packet stays in the outbox until Srujan decides whether to open one; nothing has been dispatched and no recipient has been notified.",
+  "return_path": "05_returns/p05_media_second_brain/P05-2026-12-10-001_return.md"
+}

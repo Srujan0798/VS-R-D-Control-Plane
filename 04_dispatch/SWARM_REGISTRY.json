@@ -1,0 +1,169 @@
+{
+  "registry_version": "2026-12-15T00:30:00+05:30",
+  "protocol": "01_portfolio/CONTINUOUS_AGENT_SWARM_PROTOCOL.md",
+  "integration_rule": "One lead per project; bounded non-overlapping roles per active phase. Workers never edit the same canonical file. L1 coordinates and independently verifies; L0 is the single execution authority for its theme. Agent count and status claims are not completion evidence.",
+  "current_owner_execution": {
+    "source_event": "2026-12-14_owner_final_output_consolidation_medical_zee_001",
+    "l2": "2a3aa31c-bfa3-4bac-8c7e-f7277890d696",
+    "active_build": {
+      "zee": {
+        "l1": "b0eedd8d-c199-4880-b653-508e785852be",
+        "theme_a_l1": "2d6530a5-998c-4110-86ea-0398f0baa4cd",
+        "theme_b_l1": "c0456061-9e43-42bf-96c9-debef3380a02",
+        "theme_a_l0": "42b767a3-8b97-4573-a566-22326bff981b",
+        "theme_b_l0": "be3deaf9-3163-4038-a4a0-02de5aa00a60",
+        "theme_b_state": "Bounded demo accepted with append-only metric correction: literal timestamp Hit@5=0.7857/MRR@5=0.6667; previous values are Hit@10/MRR@10. Hosting separately L1-accepted on loopback 127.0.0.1:8101 with 14/14 live ranks matching; service stays running. See THEME_B_HOSTING_L1_ACCEPTANCE_2026-12-15.md and THEME_B_METRIC_CORRECTION_2026-12-15.json",
+        "second_brain": "MAIN_CONTRACT_LATER_AFTER_INDEPENDENT_THEMES_AND_COMPATIBILITY_REVIEW",
+        "execution": "Theme A overnight packet ZEE-A-2026-12-14-OVERNIGHT-001 active on replacement Claude L0 after prior 429/Grok 402; preserve frozen runner and produce real provenance. Theme B hosting packet completed/L1-accepted; Nilesh repo not a prerequisite; no external send."
+      }
+    },
+    "active_final_delivery": {
+      "medical_dataset": {"l1": "828b2946-83bb-4bb3-8cfb-048273e9ee53", "l0": "71d89cd1-4db2-47ae-abd9-92fe4850cdd1", "audit_l0": "6349886a-8409-4ed6-b755-49b9b8a5b356", "packet": "MD-2026-12-14-023", "state": "Two bounded L0 lanes active; exact own-suite and aggregate-read permissions approved by L2 at ~00:25; baseline restoration + staged recheck + complete-project audit required before delivery"},
+      "mediacell": {"l1": "2f09c361-4dd1-452d-9d66-b26508cecc5e", "l0": "7a17527a-f0dd-4d45-8a5c-40db4d77e18f", "packet": "MC-2026-12-14-007", "state": "REJECTED inventory-only candidate; content-level consolidation and independent verification required"}
+    },
+    "stopped": ["rag_rl", "vault_vision"],
+    "post_delivery_hold": "Medical and mediaCell 4-5 days only after verified delivery",
+    "external_delivery": "No agent sends; Srujan reviews and sends actual outputs"
+  },
+  "historical_owner_execution_override_2026_12_11": {
+    "source_event": "2026-12-11_owner_p05_final_consolidation_001",
+    "hierarchy_2026_12_12": {
+      "l2": "2a3aa31c-bfa3-4bac-8c7e-f7277890d696",
+      "l2_name": "VS-L2-ORCHESTRATOR",
+      "l1_location": "VS R&D CP control plane, beside L2",
+      "l1": {
+        "P01": {"name": "VS-P01-L1-BOSS RAG-RL", "id": "60f50c5a-2852-491b-b0bd-9927e3912c6f", "state": "PAUSED"},
+        "P02": {"name": "VS-P02-L1-BOSS Medical", "id": "828b2946-83bb-4bb3-8cfb-048273e9ee53", "state": "PAUSED"},
+        "P03": {"name": "VS-P03-L1-BOSS Vision", "id": "2b6a8ae2-6b8f-4172-ad55-b15beee9ebee", "state": "PAUSED"},
+        "P04": {"name": "VS-P04-L1-BOSS mediaCell", "id": "2f09c361-4dd1-452d-9d66-b26508cecc5e", "state": "PAUSED"},
+        "P05": {"name": "VS-P05-L1-BOSS 2ndBrain", "id": "23f4e6c7-3188-4de9-ad2c-a84071f64a41", "provider": "grok/grok-4.7", "state": "ACTIVE"}
+      },
+      "reporting": "workers to P05-L0 only; P05-L0 to P05 L1 only; P05 L1 to L2 only on whole completion or an owner blocker",
+      "handoff": "04_dispatch/outbox/P05-2026-12-12-L1-BOSS-HANDOFF.md"
+    },
+    "only_active_project": "p05_media_second_brain",
+    "stopped_projects": ["rag_rl", "medical_dataset", "vault_vision", "mediacell"],
+    "p05_mode": "CONVERGENCE_FINAL_CONSOLIDATION_NO_NEW_RESEARCH_OR_VARIANTS",
+    "supersedes": "Prior P05 exploration/swarm/75-85-percent continuation behavior; sealed artifacts and raw history remain preserved"
+  },
+  "projects": {
+    "rag_rl": {
+      "lead_agent_id": "5951029d-ee05-4bf2-ae8d-ee30ca367673",
+      "lead_endpoint": "nvidia/minimaxai/minimax-m3.1-flash",
+      "active_packet": "RR-2026-12-10-032",
+      "roles": {
+        "A_source_candidate_census": "RR-A validates all four captured phase sources, inventories/deduplicates every candidate with exact source pointers and measures the claimed 100-candidate count without ranking",
+        "B_method_evaluation": "RR-B distinguishes generated claims from primary/sealed evidence and maps shortlisted candidates to independent ground truth, held-out evidence, abstention, cost/latency and stop conditions",
+        "C_independent_reality_check": "RR-C independently verifies hashes, candidate counts/deduplication, attribution, evidence quality, numerical boundaries and commercial claims after A/B/D stop",
+        "D_product_commercial": "RR-D selects at most three source-backed bank/product directions with buyer/workflow, fixed evaluation set, reviewer requirement, honest demonstration and unresolved gates"
+      },
+      "state": "RR-031 COMPLETE/INDEPENDENTLY VERIFIED at 20213df7 (84,405 bytes, private/experiment/CP cmp clean) after final fill; C seal review d7507ad6 + JSON 4cd5a8c4 + checker cb948861, final rerun 30/30/0; round-1/2 evidence unchanged. RR-2026-12-10-032 DISPATCHED at 6ddbadd2 after refreshed chat supplied all four Gemini phase links and public captures were preserved (manifest 87ec74ff); full census/dedup/count and at most three independently reviewed directions required; generated claims not validated; production 22/260 and sidecar 42/260 unchanged; no new demo, training, downloads, package or external contact"
+    },
+    "medical_dataset": {
+      "lead_agent_id": "de58a69b-0aca-48d7-9214-748207039e1f",
+      "lead_endpoint": "google/gemini-3.5-flash-lite",
+      "active_packet": "MD-2026-12-09-033",
+      "roles": {
+        "A_evidence_files_access": "MD-A preregisters synthetic tiers/arms, output invariants and resource commands with privacy fail-closed checks",
+        "B_intent_method_execution": "MD-B runs safe sequential and bounded-parallel synthetic blanking with authoritative per-arm resource evidence",
+        "C_independent_reality_check": "MD-C inspects raw return codes/stdout/stderr, bit identity, QC and resource values; L1 independently reproduces array identity",
+        "D_product_next_level": "MD-D recommends sequential versus parallel architecture only within measured synthetic tiers and preserves all release gates"
+      },
+      "state": "MD-033 COMPLETE/PASS at 2ddd765b after rejected failed evidence was preserved and safe-runner reruns passed; L1 independently verified 9/9 clean process records and bit identity on all tiers; sequential NumPy preferred at 6.5-120s; live baseline dea4fa66 unchanged"
+    },
+    "vault_vision": {
+      "lead_agent_id": "08362b8d-6be3-4d4c-addd-a65d22e6d703",
+      "lead_endpoint": "opencode/subq-savant-1.4-free",
+      "active_packet": "VV-2026-12-10-038",
+      "roles": {
+        "A_local_identity": "VV-A reproduces local Qwen availability/hashes without loading models or changing protected files",
+        "B_official_online_evidence": "VV-B reads current official Qwen/HF/GitHub identity and licence-tag versus actual LICENSE-file evidence",
+        "C_independent_evaluation": "VV-C independently checks official sources, local hashes, identity/licence boundaries and recommendation after writers stop",
+        "D_product_decision_support": "VV-D summarizes retain-specified versus revise-to-local-2B as owner decision support without adoption, quality/legal-clearance or readiness claims"
+      },
+      "state": "VV-2026-12-10-038 DISPATCHED at e3e9749a on fresh 08362b8d/subq ROUTE_OK: exact Qwen identity/licence evidence only, no downloads/GPU/training/CV.PILOT; VV-037 complete fd2e763f / STILL_BLOCKED with disk 94%/76GB and deps pass but NVML mismatch/no reboot; VV-036 order track stopped"
+    },
+    "control_plane_core_protocol": {
+      "review_agent_id": "5d03ef4a-e3fd-4baa-aa15-14d65541c042",
+      "review_endpoint": "opencode/subq-savant-1.4-free",
+      "active_packet": "CORE_INTENTIONS_EXECUTION_PROTOCOL_2026-12-10",
+      "state": "Content VERIFIED at reviewed bytes 313d33f2 after D1-D6/L1-L4; current protocol 17d6f51d carries later live-status/source updates with explicit addendum, not a fresh full-content review. RR-031 COMPLETE_VERIFIED and RR-032 ACTIVE; relationship/learning guide complete unsent; seven Word duplicates quarantined; Medical BLOCKED_OWNER, Vault Vision BLOCKED_ADMIN/OWNER, mediaCell COMPLETE_VERIFIED with outreach BLOCKED_OWNER on real asset/rights pack"
+    },
+    "control_plane_evals": {
+      "lead_agent_id": "cba75f2c-5fb8-4bd6-96f9-55ddd7fac170",
+      "lead_endpoint": "opencode/subq-savant-1.4-free",
+      "active_packet": "CP-2026-12-09-001",
+      "roles": {
+        "A_sources": "current primary eval and RL sources with exact citations and failed-search disclosure",
+        "B_identity_factcheck": "Microsoft FreeHand identity and benchmark/cost/security boundaries",
+        "C_independent_eval_design": "six portable rules with independent ground truth, leakage controls, cost/trials and human acceptance",
+        "D_owner_learning": "plain-language evals and RL-environment-versus-agent-harness learning map"
+      },
+      "state": "COMPLETE/L1-VERIFIED: research 56a029f5 + sources 558bbfc5; core primary citations independently fetched; canonical EVAL_AND_LEARNING_PROTOCOL active; Freehand research-only/not installed (49% vs 45% cost discrepancy and no sandbox/no approval)"
+    },
+    "mediacell": {
+      "workspace_id": "wks_d90968e3bafc9f67",
+      "lead_agent_id": "993de806-1b0f-49a4-9e04-5f17d3985040",
+      "lead_endpoint": "opencode/hy4-flash-free",
+      "active_protocol": "MEDIACELL_PROTOCOL.md",
+      "active_packet": "MC-2026-12-10-001",
+      "roles": {
+        "A_local_asset_rights": "Verify the canonical 196-row baseline and seven P1 identities; inventory real local assets/rights without inventing one",
+        "B_official_online_routes": "Refresh only material official procurement/data-licensing/vendor-onboarding evidence for the seven P1 routes; no forms/accounts",
+        "C_independent_verification": "Independently verify every new/changed route, asset claim, source date and rights/privacy boundary after writers stop",
+        "D_pilot_preparation": "Create one real-asset rights/provenance/pilot-preparation pack or BLOCKED_OWNER_ASSET; no outreach"
+      },
+      "state": "MC-2026-12-10-001 DISPATCHED at c3d33299 on fresh 993de806/hy4 ROUTE_OK as a bounded local+online side lane; canonical 196 rows = 165 active + 31 HOLD and 7 P1/99 P2/59 P3 preserved unless independently accepted material improvements; no generic contacts, external forms/messages or owner-asset substitution"
+    },
+    "p05_media_second_brain": {
+      "workspace_id": "wks_5409725ac8987ef6",
+      "project_l1_agent_id": "23f4e6c7-3188-4de9-ad2c-a84071f64a41",
+      "project_l1_name": "VS-P05-L1-BOSS 2ndBrain",
+      "project_l1_provider": "grok/grok-4.7",
+      "project_l1_status": "ACTIVE_ONLY_PROJECT",
+      "project_l1_supersedes": "91e3c52b-8fd5-48de-97a2-4a141ab73ffb archived",
+      "main_control_plane_level": "L2",
+      "lead_agent_id": "82f91759-f919-447e-9d6f-bd1bcabfe6f3",
+      "lead_endpoint": "opencode/nvidia/z-ai/glm-5.3-flash",
+      "active_packet": "P05-2026-12-11-005D-REPORTING-ISOLATION",
+      "packet_sha256": "3da5e436daf8eb370fe5c21b00c077736233ef81d47e40ee7f7dfa378ce17941",
+      "dispatch_message_id": "7d6f7542-46d4-43af-a4c6-350993681706",
+      "worker_management": "A4 is L0 manager for all L-1 workers and returns; L1 does not routinely direct workers. Eight current roles: R1 63dfd2b2, R2 6e50e2b4, R3 b500c2d7, R4 7de5025a, R5 a91f08f2, R6 7293482d, R7 b1ce5e8e, R8 f71f8aae",
+      "roles": {
+        "A_evidence_files_access": "Single-lead two-method inventory and provenance classification: A original-company immutable, B Vinay-cloud retained, C derived AI/external-agent; every source accounted for",
+        "B_intent_owner_output": "Single-lead sequential lossless integration into exactly three canonical final documents plus the internal source-consolidation register; no competing variants",
+        "C_independent_reality_check": "Two bounded final reviewers only after integration, deterministic verification and byte freeze; same hashes and both PASS required; not exploratory research",
+        "D_method_product_execution": "Existing methods/implementations are merge inputs only. L1 verifies and approves the exact C-only reversible retirement set before any archive move; no new implementation or research loop"
+      },
+      "state": "ROUND-2 REJECTED by L1 at 20:51 IST. Genuine improvement: canonical source-ledger verifier independently PASSes 79/79 at sha 4842fd5a. Consolidation remains invalid: 67 ONLINE_AGENT_OUTPUT rows mislabeled Vinay-cloud B, only two normalized call events processed as C, 127/129 rows pending/unvalidated, final verifier hardcodes those two IDs, claimed reviewers absent, future timestamps. Lead v6 archived; A4 is now sole integration writer under 005A. No freeze, reviewers, retirement, external delivery or completion approved.",
+      "independent_audit_agent_id": "1f3275e7-f487-4ef4-816c-8d5778c11f74",
+      "independent_audit_endpoint": "claude/claude-opus-5-5",
+      "independent_audit_role": "CLOSED qualitative pre-freeze audit; its findings are history and NOT the required final dual-C verdict on frozen consolidation bytes",
+      "active_worker_agent_id": null
+    }
+  },
+  "watchdog": {
+    "heartbeat_id": null,
+    "name": "deleted_under_owner_p05_convergence_directive",
+    "cron": null,
+    "timezone": "Asia/Kolkata",
+    "expires_at": null,
+    "superseded": "8b0f88d5 deleted 2026-12-11 19:16 IST; 2077bd3a late-fired a stale five-project prompt at 20:16 IST and was then successfully deleted from the heartbeat namespace; e4a210b1 previously replaced"
+  },
+  "route_health_2026_12_11": {
+    "proven_working": [
+      "claude/claude-sonnet-5-5",
+      "claude/claude-opus-5-5",
+      "opencode/pplx-orch-a/perplexity/deepseek-v4.1-flash (long-running sessions only)"
+    ],
+    "proven_failed": {
+      "glm-acp-agent": "no Z_AI_API_KEY; provider reports available but fails instantly",
+      "codex": "ChatGPT Plus usage limit exhausted until 2027-01-03",
+      "opencode/minimax-coding-plan": "no active token plan subscription",
+      "opencode free routes": "deepseek-v4.1-flash-free / gemini-3.6-flash / mimo hit usage limit, HTTP 429 or rate limit",
+      "opencode NEW sessions in P05 workspace": "two fresh agents hung at startup with an active turn and zero tool calls for 6-7 minutes (nvidia/z-ai/glm-5.3-flash and pplx deepseek); the long-running A3 worker on the same pplx route stayed healthy",
+      "minimax-code M3 lead sessions": "Session already has an active Turn send failures"
+    },
+    "note": "Provider 'available' status is not proof of a working route; probe before relying on it."
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "schema": "l2_dispatch_packet_v2",
+  "packet_id": "L2-THEME-A-2026-12-21-002",
+  "supersedes": "L2-THEME-A-PRODUCT-2026-12-21-001 (retained; that agent 0b5e4cb3 is closed and its finish notice was rejected)",
+  "written_at": "2026-12-21T10:10:00+05:30",
+  "written_by": "VS-PORTFOLIO-ORCHESTRATOR (VS-L2-ORCHESTRATOR session)",
+  "owner_authority": "02_memory/sources/owner_directives/2026-12-21/owner_intent_v3_nilesh_control/ — L2_MASTER_EXECUTION_CONTRACT_2026-12-19_OWNER_INTENT_V2_CALL_NILESH_CONTROL_UPDATED.md (sha256 7c9ffbd6ea9a7f9a44075327e1c5eaf88f84ae14da1df92600f903b83898454e) and PROJECT_CONTROL_PLAN_HANDOFF_TO_L2_2026-12-21.md (sha256 836397ad63227217575b8a9ebb7f624fcf5118cb2aa306571b1346357d702c0f)",
+  "project": "zee_theme_a",
+  "destination": "Theme A L1 agent (Paseo, workspace wks_b6bb33db51071719, cwd /Users/srujansai/Desktop/ZEE)",
+  "priority": "P0 — the owner's immediate focus",
+  "due_date": "No due date is stated in any source. The 21 Dec evening demo deadline stated by Vinay applies to Theme B, not to Theme A.",
+  "task": "Finish the Theme A contract-OCR product path end-to-end and prove it: upload a contract -> extract the agreed attributes and their typed values -> attach an exact, verifiable source locator to every field -> render a structured table with a yes/no indicator and per-row reference -> selecting a row opens the exact PDF location on the right-hand side and highlights the cited region. Inherit and continue the existing partial work. Do not restart the lane.",
+  "inherit_existing_work": {
+    "output_root": "/Users/srujansai/Desktop/ZEE/outputs/l2_1423/theme_a_product/",
+    "known_good": "product/contract_extractor/ contains docmodel.py, parse.py, extract.py, schema.py, typers.py, decide.py, result.py, validate.py, pipeline.py, cli.py. The segment-offset bug is already fixed at extract.py:269 (seg_text built from ln.text[s:e]) and _inline_label at lines 290-299 slices line-relative. Verify that fix still holds before building on it.",
+    "known_empty": "runs/, evidence/, docs/, tests/, benchmark/, tools/, synthetic_corpus/ and frontend/ are all empty. L1_RETURN_2026-12-21.json does not exist. Zero of the previous eight acceptance criteria were evidenced.",
+    "known_installs": ".venvs/w2ctx has contextgem 1.7.0; .venvs/w3lex has lexnlp 2.3.0 installed --no-deps. Installing a package is NOT authorization to call an external model."
+  },
+  "source_evidence": [
+    "Nilesh message, verbatim, quoted in L2_MASTER_EXECUTION_CONTRACT_..._CALL_NILESH_CONTROL_UPDATED.md:1013 — 'dont focus on ui part because we will do it later. for now just remembed that once contract is uploaded we should see the attributes and its values extracted and from where it is extracted like it should point to the exact location of pdf on right side of screen'. Owner-attested only; no Nilesh export on this Mac contains it.",
+    "Vinay call 20 Dec 20:04, transcript at 02_memory/sources/recordings/2026-12-20/vinay_20261220_2004_transcript.txt, segments at ..._segments.json. seg103-107: 'get into a proper table or a proper structure okay so that with the yes no button where and the reference also so that one can easily verify'. seg097-102: 'exactly we need to find out what's the clause in the contract'. Speaker attribution is inferred — single-stream ASR, no diarization.",
+    "The 21 Dec protocol states this call produced no transcript. That is stale: the local transcript and 110-segment JSON exist, are hashed and were read in full. Use the transcript; do not invent quotes beyond it.",
+    "Vinay WhatsApp export ending 18 Dec 22:09 (02_memory/sources/whatsapp/2026-12-18/vinay_reupload_2209/): OpenContracts shared 17 Dec 23:09; ContextGem and LexNLP rows 18 Dec 01:13. These are benchmark candidates, not assumed fixes.",
+    "Owner decisions 20 Dec (05_returns/control_plane/L2_OWNER_CONTINUE_ALL_SEVEN_2026-12-20.json): contextgem = INSTALLED_NOT_AUTHORIZED_EXTERNAL_LLM; lexnlp = isolated local probe only.",
+    "Source-to-requirement ledger: 06_reports/2026-12-21_SOURCE_TO_REQUIREMENT_LEDGER.md, rows R1-R6."
+  ],
+  "acceptance_criteria": [
+    "1. Recover and document the exact agreed field schema from stakeholder sources. Do not invent a 14-field schema if the sources show a different list. Record which source each field came from.",
+    "2. Working demo on representative contracts: at least one text PDF and one scanned contract, end-to-end. Per field: key, human label, typed value, exact source quote, page number, bounding box or exact text span locator, confidence/uncertainty, extraction method and model version, and a state.",
+    "3. Structured table view with a yes/no indicator and a per-row reference, per Vinay seg103-107, and a right-side PDF viewer where selecting a row scrolls to the exact page and highlights the exact cited region, per Nilesh's requirement. Loading, error and empty states exist. Functional and clean — no polish work.",
+    "4. One documented state vocabulary. The 21 Dec sources use two lists (PRESENT/ABSENT/UNCLEAR/UNREADABLE and FOUND/NOT_PRESENT/NOT_FOUND_IN_DOCUMENT/AMBIGUOUS/NEEDS_REVIEW). Choose one, write the mapping to the other, and use it consistently. Zero hallucinated values in the test set.",
+    "5. Machine-readable export: JSON with document identity (filename, sha256, pages, parser/OCR route, run id), schema, typed values, quotes, page, locator, confidence and state; plus CSV/table export. Deterministic for the same version and configuration.",
+    "6. Targeted tests pass for present, absent, ambiguous, malformed, multi-page, repeated/conflicting, scanned/image-only and OCR-error cases, reproducible by command with run IDs.",
+    "7. Benchmark table on a common test set: current system vs ContextGem (local only, no external call) vs LexNLP (isolated local probe). Report typed-field correctness, source-span/page/coordinate precision, missing-field handling, false extraction, schema validity, latency. Adopt only what improves values AND source evidence on the same corpus. The benchmark must positively prove no outbound model call and record the real command and exit code.",
+    "8. Install and run instructions for Vinay/Nilesh to start backend and frontend locally, plus an audit trail with hashes. Original PDF stays immutable.",
+    "9. Return file at /Users/srujansai/Desktop/ZEE/outputs/l2_1423/theme_a_product/L1_RETURN_2026-12-21.json with per-criterion status, evidence paths, run IDs, known defects and next action. A finish notice is not acceptance; the file on disk is."
+  ],
+  "dependencies": [
+    "Existing frozen Theme A evidence (frozen_evidence/, recovery_002/, accepted zips) is immutable input, not to be modified.",
+    "The 20 Dec call transcript is complete and on disk — no transcription dependency remains.",
+    "Vinay cannot be contacted on 21 Dec (call seg000). Do not block on any reply."
+  ],
+  "excluded_scope": [
+    "No external LLM call for extraction. ContextGem must run local-only; no API keys. The package being installed is not authorization.",
+    "No rebuild of the accepted Nilesh zips (hashes pinned in 01_portfolio/L2_ACTIVE_ORDER.md).",
+    "No edit to POST_FREEZE_12_ADJUDICATION.md (NEW_CORRECT 4, CONFLICT_W2 8, UNRESOLVED 0).",
+    "No external send to Vinay, Nilesh or Harshil. The owner sends.",
+    "No UI polish beyond the functional requirement.",
+    "No MED-RX-05 work in this lane. No cross-contamination with prescription data.",
+    "Do not report the on-call '90 percent' as a measured accuracy. It has no metric, denominator or test set. Never collapse it into 42/42 graded scanned accuracy or 131/168 FOUND coverage."
+  ],
+  "confidence": "high for the task and criteria (explicit in the owner's 21 Dec delta); medium for the exact field schema, which depends on what the stakeholder sources actually contain; medium for all Vinay speaker attribution (no diarization)"
+}

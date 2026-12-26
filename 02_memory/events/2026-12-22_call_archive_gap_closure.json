@@ -1,0 +1,90 @@
+{
+  "event": "L2_CALL_ARCHIVE_GAP_CLOSURE_2026-12-22",
+  "timestamp_ist": "2026-12-22T11:20:00+05:30",
+  "actor": "VS-L2-ORCHESTRATOR",
+  "trigger": "Owner instruction: fix all open gaps in the call archive, transcribe everything, keep it ready for agents to re-read repeatedly, and write the outputs / main findings.",
+  "scope": "Call archive only. No project repository, no project code, no external communication.",
+  "gaps_closed": {
+    "G1_closed": "21 Dec 16:29 call had audio, 160-segment transcript and a training decode but no canonical event. Created 02_memory/events/2026-12-21_call_vinay_1629.json (16 items, every item segment-cited).",
+    "G2_closed": "CALL_TRANSCRIPT_INDEX.md was stale (17 calls, stopped at 14 Dec). Wrote CALL_TRANSCRIPT_INDEX_v2_2026-12-22.md and appended a SUPERSEDED notice to v1 without altering its bytes.",
+    "G3_closed": "Copy-only sync of the 14, 16, 17, 20 and 21 Dec transcripts into _canonical/ (7 .txt) plus 5 segment JSONs into _canonical/segments/. Every copy verified sha256-identical to its source. Originals not moved.",
+    "G4_closed": "Eight November calls (11-04 x2, 11-11, 11-13, 11-14, 11-17 x2, 11-28) had no individual event. Generated 8 schema-valid events from their existing QC'd .checked.json records via 02_memory/knowledge/calls/build_november_call_events.py. No new analysis was invented; every item carries the timestamp and quote already QC'd.",
+    "G5_partially_closed": "Real acoustic speaker diarization now exists for the 20 Dec and 21 Dec calls. The other 22 recordings still have no diarization and remain inference-attributed.",
+    "G6_was_a_false_gap": "My earlier claim that no 006 event existed was WRONG. 02_memory/events/2026-12-09_meeting_vinay_006.json exists (15,554 B, 9 Dec). My search only matched filenames containing 'call', so it missed 'meeting_vinay_006'. Corrected in the index; no new event created.",
+    "G7_closed": "16 Dec call had a JSON transcript but no .txt. Rendered 02_memory/sources/recordings/2026-12-16/Vinay_Gahlot_20261216_132842_transcript.txt (57 segments, 133.0 s) from the existing JSON. Source JSON untouched."
+  },
+  "self_corrections": [
+    "My first version of 2026-12-21_call_vinay_1629.json had 21 schema violations: item types DIRECTIVE/COMMITMENT are not in the enum, projects zee_theme_a/zee_theme_b are not in the enum, routing had 5 keys with free-text values, and record_created was an additional top-level property. The file was rewritten and now validates against 03_call_ingestion/normalized_call_event.schema.json.",
+    "The 2026-12-20_call_vinay_2004.json event I used as reference is valid, which is how the violation was caught."
+  ],
+  "diarization": {
+    "script": "02_memory/sources/recordings/diarize_calls.py",
+    "method": "16 kHz mono; 1.0 s windows, 0.5 s hop, RMS silence gate at -45 dBFS; microsoft/wavlm-base-plus-sv x-vector embeddings; KMeans(k=2); assignment requires window-vote AND segment-embedding to agree, else MIXED.",
+    "rejected_attempts": [
+      "v1: one embedding per ASR segment with average-linkage cosine clustering. Produced silhouette 0.64 but a 107-vs-6 split whose minority cluster was only short filler words ('okay', 'so', 'yeah'). Rejected as an artifact, not speaker separation.",
+      "v2: 3.0 s windows + KMeans. Acoustic separation became real, but name mapping assumed KMeans cluster ids were meaningful and labelled the monologue cluster 'Srujan'. Rejected.",
+      "v3-first: primary range 40-125 assumed to be one speaker; it actually contains Srujan's interjections ('Yes, sir.' at seg 74, 'No, no, no.' at seg 119), so consistency fell to 0.770 and the run correctly refused to name anyone.",
+      "tuning artifact vinay_20261221_1629_diarized_win1s.{json,txt} was moved to recoverable trash after the final run."
+    ],
+    "final_results": {
+      "2026-12-21": {
+        "silhouette_cosine": 0.3174, "cluster_balance": 0.6992, "windows": 661,
+        "reliable": true,
+        "mapping": {"cluster_1": "Vinay Gahlot", "cluster_0": "Srujan", "confidence": "medium"},
+        "mapping_basis": "consensus across 7 content-unambiguous anchors (4 Vinay, 3 Srujan); all agreed",
+        "counts": {"Vinay Gahlot": 100, "Srujan": 32, "MIXED": 28, "short_turn_unreliable": 47},
+        "validation": "seg 69/110/150 -> Vinay; seg 74 'Yes, sir.' and seg 153 'ok I will do it' -> Srujan; seg 79 and seg 140 -> MIXED"
+      },
+      "2026-12-20": {
+        "silhouette_cosine": 0.2676, "cluster_balance": 0.5797, "windows": 981,
+        "reliable": true,
+        "mapping": {"cluster_1": "Vinay Gahlot", "cluster_0": "Srujan", "confidence": "medium"},
+        "mapping_basis": "consensus across 6 content-unambiguous anchors (3 per speaker); all agreed",
+        "counts": {"Srujan": 69, "Vinay Gahlot": 21, "MIXED": 20}
+      }
+    },
+    "known_limits": [
+      "Turns shorter than the 1.0 s analysis window are flagged short_turn_unreliable and forced to confidence=low.",
+      "MIXED means the window vote and the segment embedding disagreed; it is not a speaker.",
+      "Cluster separation is measured; cluster-to-name is a content-anchored INFERENCE, never a measurement.",
+      "The other 22 recordings were not diarized; that is out of scope for this closure and remains open."
+    ]
+  },
+  "new_artifacts": [
+    "02_memory/events/2026-12-21_call_vinay_1629.json (rewritten, schema-valid)",
+    "02_memory/events/2026-11-04_call_vinay_2107.json",
+    "02_memory/events/2026-11-04_call_vinay_2208.json",
+    "02_memory/events/2026-11-11_call_vinay_2306.json",
+    "02_memory/events/2026-11-13_call_vinay_1615.json",
+    "02_memory/events/2026-11-14_call_vinay_1847.json",
+    "02_memory/events/2026-11-17_call_vinay_0726.json",
+    "02_memory/events/2026-11-17_call_vinay_0743.json",
+    "02_memory/events/2026-11-28_call_vinay_2305.json",
+    "02_memory/sources/transcripts/_canonical/CALL_TRANSCRIPT_INDEX_v2_2026-12-22.md",
+    "02_memory/sources/transcripts/_canonical/segments/ (5 segment JSON copies)",
+    "02_memory/sources/recordings/2026-12-16/Vinay_Gahlot_20261216_132842_transcript.txt",
+    "02_memory/sources/recordings/2026-12-20/vinay_20261220_2004_diarized.{json,txt}",
+    "02_memory/sources/recordings/2026-12-21/vinay_20261221_1629_diarized.{json,txt}",
+    "02_memory/sources/recordings/diarize_calls.py",
+    "02_memory/knowledge/calls/CALLS_MAIN_FINDINGS_2026-12-22.md",
+    "02_memory/knowledge/calls/00_CALLS_READ_FIRST.md",
+    "02_memory/knowledge/calls/build_november_call_events.py",
+    "02_memory/knowledge/calls/build_main_findings.py"
+  ],
+  "verification": {
+    "source_integrity": "02_memory/sources/SOURCES_SHA256.txt re-verified with correct sha256sum parsing (paths containing spaces): 130 entries checked, 130 byte-identical, 0 mismatches, 0 missing. No source file was modified by this work.",
+    "canonical_transcripts": "24 .txt in _canonical/ + 5 segment JSONs = 24 recordings covered, 100%.",
+    "event_schema_validation": "12 call events VALID, 13 INVALID. All 13 invalid ones are PRE-EXISTING (12-04, 12-07, 12-09, 12-10, 12-11, 12-14 x2, 12-15, 12-16, 12-17 x3, 12-09 meeting). Every event created or rewritten in this session validates.",
+    "first_integrity_check_was_wrong": "An earlier check reported 43 manifest entries 'not found' and 1 mismatch. That was a parsing bug in the check itself: it split on whitespace, truncating every filename containing spaces, and resolved README.md to the wrong file. The corrected check shows 130/130 byte-identical."
+  },
+  "decisions_not_taken": [
+    "Did NOT rewrite the 13 pre-existing non-conforming events. They are history with richer content than the current schema allows; rewriting would destroy information. Recorded as known schema drift instead.",
+    "Did NOT diarize the remaining 22 recordings. Explicitly out of scope for this closure; left documented as open.",
+    "Did NOT move or delete any source audio, transcript or segment file. All sync was copy-only and hash-verified."
+  ],
+  "residuals_for_owner": [
+    "Schema drift: 13 pre-existing call events do not validate against 03_call_ingestion/normalized_call_event.schema.json. Decide whether to migrate them (lossy) or leave them as history (current state).",
+    "22 of 24 recordings still have no speaker diarization; attribution there remains analyst inference.",
+    "The 20/21 Dec diarization labels turns, not words. Short turns are unreliable and MIXED spans are unresolved."
+  ]
+}

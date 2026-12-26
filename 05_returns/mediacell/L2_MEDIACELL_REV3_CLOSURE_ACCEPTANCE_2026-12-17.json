@@ -1,0 +1,52 @@
+{
+  "task_id": "MC-REV3-CLOSURE-02",
+  "verdict": "COMPLETED_VERIFIED_MECHANICAL_STRUCTURED_PACKAGE",
+  "verified_at": "2026-12-17T17:42:50+05:30",
+  "final_package": {
+    "path": "/Users/srujansai/Desktop/mediaCell/work/mc007/packaging/delivery_backup/MEDIACELL_DELIVERABLE_2026-12-17.zip",
+    "sha256": "516843ab23d54877b1525a1027147fa12ec1e7c9c7765887dde859e523e55c49",
+    "bytes": 1384688,
+    "members": 18,
+    "testzip": null,
+    "zip_members_byte_equal_to_SEND_TO_VINAY": true
+  },
+  "independent_checks": {
+    "deterministic_battery": {
+      "command": "cd '/Users/srujansai/Desktop/mediaCell' && python3 work/mc007/verify_final_package.py --skip-emit",
+      "result": {"total": 79, "failed": 0, "failed_names": [], "receipt": "not written (skip-emit)"}
+    },
+    "fresh_crc": {
+      "command": "python3 work/mc007/packaging/mc7pack_zip_crc.py --zip work/mc007/packaging/delivery_backup/MEDIACELL_DELIVERABLE_2026-12-17.zip --manifest work/mc007/packaging/delivery_backup/MANIFEST.json --expect-count 18 --out-report work/mc007/packaging/delivery_backup/L2_INDEPENDENT_CRC_2026-12-17.json --l1-authorized",
+      "passed": 9,
+      "failed": 0,
+      "report_sha256": "423c90848a9cf5fc5f1807c1a055fa64a875d5a9d6e611b1237d12554a1c7df0"
+    },
+    "fresh_restore": {
+      "command": "python3 work/mc007/packaging/mc7pack_restore_verify.py --zip work/mc007/packaging/delivery_backup/MEDIACELL_DELIVERABLE_2026-12-17.zip --manifest work/mc007/packaging/delivery_backup/MANIFEST.json --source SEND_TO_VINAY --out-report work/mc007/packaging/delivery_backup/L2_INDEPENDENT_RESTORE_2026-12-17.json --l1-authorized",
+      "passed": 8,
+      "failed": 0,
+      "read_proof_files_ok": 18,
+      "report_sha256": "19608806f961a2af99494154de734ad2179ee97c3a8ab739e1eedbf28ea1cf1c"
+    }
+  },
+  "canonical_reconciliation": {
+    "canonical_contacts": 196,
+    "active_routes": 165,
+    "hold": 31,
+    "active_tiers": {"P1": 7, "P2": 99, "P3": 59},
+    "workbook_sha256": "7616f63c91607e7ea14263e4f81d00e90fbf3df4847a2035677bdc039386d5ae"
+  },
+  "evidence_corrections": [
+    "L1's supplied CRC_REPORT.json and RESTORE_VERIFY_REPORT.json referenced the older Dec-16 ZIP and were not accepted for the Dec-17 candidate",
+    "Fresh L2 reports were generated against the Dec-17 ZIP and are the authoritative CRC/restore evidence",
+    "The prior Dec-16 ZIP remains preserved at SHA-256 510393decfe444e61bf2726daf780010662d093668829ade5daf266b17785a93",
+    "Rollback directory work/mc007/repair/rollback_2026-12-17/SEND_TO_VINAY contains 18 files"
+  ],
+  "external_delivery": {
+    "status": "BLOCKED_OWNER_ASSET_AND_OWNER_SEND",
+    "rights_dimensions_missing": "10/10",
+    "rights_readiness_artifact_present": false,
+    "external_messages_sent": 0,
+    "note": "Mechanical/structured-package closure does not establish asset rights, outreach authorization or commercial readiness"
+  }
+}

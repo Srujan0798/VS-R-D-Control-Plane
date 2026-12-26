@@ -1,0 +1,33 @@
+{
+  "packet_id": "ZEE-A-2026-12-14-OVERNIGHT-001",
+  "created_at": "2026-12-14T23:45:00+05:30",
+  "target_project": "zee_theme_a_contract_ocr",
+  "target_l1": "b0eedd8d-c199-4880-b653-508e785852be",
+  "failed_l0_to_replace_without_deleting_history": "a2e11020-6814-4e99-83a2-36b587917269",
+  "priority": "CRITICAL_ACTIVE",
+  "source_evidence": [
+    "01_portfolio/CURRENT_LIVE_STATE.md",
+    "02_memory/sources/recordings/2026-12-14/nilesh_20261214_1252_transcript.txt",
+    "02_memory/sources/whatsapp/2026-12-14/overnight_ingest/nilesh/WhatsApp Chat with Nilesh.txt",
+    "Remote frozen runner SHA-256 52734dee2d4c5f7008b83fec88fe288cf1901c22550e9c3c45d848fd42346156",
+    "Remote smoke output ~/zee-ocr-finder/results/adwise_recovery_smoke_120dpi.json and run2 log",
+    "L1 preliminary smoke read: 6.35 seconds/page mechanically, but all 14 attributes UNCERTAIN because returned attribute values were strings rather than required provenance objects"
+  ],
+  "required_execution": [
+    "ZEE L1 returns to supervision and assigns one replacement Theme-A L0 on a live non-Claude route where practical. Preserve the failed L0 and every prior artifact; do not start a duplicate boss or duplicate GPU run.",
+    "Freeze the original runner and smoke bytes. Independently reproduce the smoke summary and direct-v2 canonical/reproduce hashes before accepting the preliminary 101/126 direct-v2 statement. The last L2-accepted direct baseline remains 99/126 until fresh evidence passes.",
+    "Create an attempt-unique scanned candidate rather than modifying the frozen runner. Capture raw model responses on schema/normalization failure. Iterate on prompt/schema adherence using the actual qwen2.5vl behavior; never wrap string answers with fabricated confidence/evidence/bbox or count them as FOUND.",
+    "A value may be accepted only with auditable source evidence and supported page/location provenance. Missing, malformed or unsupported values remain UNCERTAIN/ERROR/NOT_PRESENT with explicit reasons and raw evidence.",
+    "Run the one-page Adwise smoke first with single-stage GPU discipline and measured seconds/page. Only if schema and provenance gates pass, run the bounded three-contract scanned evaluation. If it fails, preserve the failure and continue bounded method correction without forcing a full run.",
+    "For direct text, verify the v2 delta against the 99/126 baseline, byte-identical rerun, unusable fragment cleanup and auditable evidence for NOT_PRESENT records. Do not tune on or invent ground truth.",
+    "Use non-overlapping workers for execution and independent provenance review. Stop candidate writers before independent review. Return exact files, commands, hashes, metrics, limitations and remaining defects to L1; L1 writes the acceptance verdict only after different-context review."
+  ],
+  "acceptance_for_a_measured_stage": [
+    "Frozen baseline and smoke preserved; no duplicate jobs and Nilesh processes untouched",
+    "One-page smoke has real raw-response evidence, correct explicit statuses, valid provenance for every accepted value and measured latency",
+    "Direct-v2 claim is reproduced from actual JSON and canonical/reproduce bytes rather than quoted from an agent",
+    "Independent reviewer can reproduce every reported count and no unsupported FOUND values are included"
+  ],
+  "excluded_scope": "No UI polish, no public deployment, no external message, no Nilesh process changes, no deleting/overwriting history, no forced 100% claim, no Second Brain integration before acceptance.",
+  "delivery": "L0 candidate return to ZEE L1; L1/independent review evidence copied to VS R&D CP/05_returns/zee/."
+}

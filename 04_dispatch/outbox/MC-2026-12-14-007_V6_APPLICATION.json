@@ -1,0 +1,44 @@
+{
+  "packet_id": "MC-2026-12-14-007_V6_APPLICATION",
+  "parent_packet_id": "MC-2026-12-14-007",
+  "created_date_ist": "2026-12-15",
+  "target_project": "mediacell",
+  "target_l0_agent_id": "2b49fea4-648e-42a1-a04d-01a4b6810688",
+  "source": "/Users/srujansai/Desktop/VS R&D CP/00_governance/MASTER_OPERATING_CONTRACT_V6_2026-12-15.md",
+  "source_sha256": "e2300c4017865aa0ed9d848aa11dc226215b89363fce5b74a2df56150487b691",
+  "mandatory": true,
+  "summary": "V6 supersedes V4 for project execution. Apply it from the current MC-007 checkpoint with actual agents and outputs, preserving the round-one REJECT and all independent-content, containment and packaging gates.",
+  "current_gate": {
+    "state": "Round-one IR REJECT stands; MC-REPAIR2 and MC7-H7R recovered on nvidia/z-ai/glm-5.3-flash from checkpoints",
+    "required_sequence": "REPAIR completion -> deterministic QA -> SV strict containment 438/386/0 -> zero-P05 -> two-run determinism -> CEO re-review -> fresh independent reviewer -> pin-bound packaging authorization -> ZIP + independent restored-backup proof",
+    "packaging": "UNAUTHORIZED"
+  },
+  "baseline_explanation_required": {
+    "route_rows": 196,
+    "normalized_company_keys": 194,
+    "unique_exact_source_url_strings": 467,
+    "source_url_occurrences": 471,
+    "duplicate_company_keys": "Hugging Face and Suno require explicit legitimate-distinct-route evidence; 196 is not a unique-company count and 467 is not automatically a verified-URL count"
+  },
+  "binding_v6_rules": [
+    "L1 owns mediaCell end to end: read the main/project raw records and relevant calls directly, identify remaining requirements, plan complete work packages, review results and prepare the next meaningful round. Do not wait passively for L0.",
+    "While workers execute, L1 will examine remaining requirements and product/commercial direction only within existing owner scope. No generic contact research, backlog adoption, unsupported commercial claim or new project direction is authorized.",
+    "L0 continuously decomposes, dispatches, inspects, corrects, integrates and re-dispatches until the entire assigned package is verified. Every worker return is checked for correctness and remaining work, never accepted as a finish signal by itself.",
+    "Maintain at least 3–4 real non-overlapping Paseo workers where supported, with actual IDs/models/assignments/checkpoints/recovery history. Report real runtime limits rather than cosmetic concurrency.",
+    "Worker -> L0 -> L1 reporting only. L1 reports to L2 only on whole verified completion or a genuine owner-level blocker.",
+    "Model failover follows level ownership: L0 recovers workers, L1 recovers L0, L2 recovers L1. Preserve checkpoints and test recovery rather than claiming fallback names alone.",
+    "Round-two independent reviewer is created only after repaired bytes stabilize and all trigger checks pass, with availability verified before creation. The reviewer must independently issue a fresh verdict on the repaired bytes.",
+    "After content approval, create the pin-bound delivery ZIP and independent backup; prove CRC, all manifest hashes, source-byte equality and independent restore/read before final acceptance.",
+    "Update raw records only at safe checkpoints via deterministic append-only build/verify, disclosing deferred classification/P05 failures instead of silently rewriting history. No repository reorganization, deletion, external send or premature hold."
+  ],
+  "current_agents": {
+    "L0": "2b49fea4-648e-42a1-a04d-01a4b6810688",
+    "MC7_IR": "afb9a038-d659-42bb-bd8a-cc4a72e2af91",
+    "MC7_SV": "6b545717-d274-4685-869f-ecbec98b13eb",
+    "MC7_REPAIR2": "761351e1-c436-443e-934d-9764b26b1ec2",
+    "MC7_PACK": "bcea2e41-61c8-4997-bbe6-498efa374765",
+    "MC7_CEO": "7ccf2bfd-4bb0-4d61-bf23-339422c34f88",
+    "MC7_H7R": "e3c9472b-406c-4dba-a095-67d7dd3ae753"
+  },
+  "completion_definition": "Whole verified MC-007 content/independent-representation approval plus deterministic source/CEO checks, authorized packaging and restored-backup verification, followed by L1's final return and owner hold. Any major/blocker returns to repair; no premature completion."
+}

@@ -1,0 +1,50 @@
+{
+  "event": "l1a_route_unrecoverable_recovery_agent_created",
+  "recorded_ist": "2026-12-24 14:50 IST",
+  "recorded_by": "L2 2a3aa31c-bfa3-4bac-8c7e-f7277890d696",
+  "trigger": "L2 keep-alive resume attempt on L1-A failed twice with the same HTTP 404",
+  "defect": {
+    "agent": "5a63a4ab-fc1d-41cc-91ae-963cd9aea4e3 — L1-A — Theme A Contract OCR",
+    "provider": "nvidia-nim",
+    "model": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+    "error": "Function '8c5526a6-7ce6-4d65-b5d6-62c72144cf15': Not found for account 'u8FRx2-9hbuBsxFk795rIMKnzvXNq2AIo--FwO1t-WE'",
+    "code": 404,
+    "diagnosis": "Account-level function/tool registry defect on the nvidia-nim provider, not a transient failure. The agent is hard-bound to that provider, so the session cannot be resumed on it. L2 delivered a resume message at 14:17 IST; it was accepted and immediately died on the identical 404.",
+    "repair_attempted": "update_agent with settings.model = 'freellmapi/claude-opus-4-5' (the route the other four L1s run on). Rejected: 'OpenCode model unavailable: freellmapi/claude-opus-4-5'. The provider binding could not be repointed, so the route could not be repaired.",
+    "class": "infrastructure defect — unrecoverable session, no project fault"
+  },
+  "action_taken": {
+    "archived": "5a63a4ab-fc1d-41cc-91ae-963cd9aea4e3 archived 14:48 IST (soft-delete, recoverable). It could never execute again, and the owner requires one visible L1 per project.",
+    "created": "0bb2c9ae-87e1-403b-aee4-b88c34b49f4e — 'L1-A — Theme A Contract OCR (recovery)'",
+    "provider": "opencode/freellmapi/claude-opus-4-5",
+    "workspace": "wks_5ea7ef57c382815c (control plane, beside L2)",
+    "status_at_creation": "running, subscribed true",
+    "briefed_with": [
+      "canonical order §0 and active order §0e",
+      "inherited reports: 04_dispatch/outbox/L1-A-THEME-A-TA-V1.4-COMPLETION-REPORT.json and L1-A-THEME-A-TA-V1.4-VERIFICATION-FIXES-COMPLETE.json",
+      "the full TA-V1.4 claim set recovered from the predecessor's activity log, explicitly marked unverified",
+      "role boundaries, honesty lock, hard limits, and the fact that the predecessor is archived and must not be messaged"
+    ],
+    "precedent": "L1-B created a recovery L0-B (27d2e12e) rather than reviving the closed 9e872623; the same pattern is applied here at L1 level."
+  },
+  "l2_self_correction": {
+    "what": "At 14:20 IST L2 wrote the TA-V1.4 manifest hash ac8a893d... into the canonical order as the current manifest. That hash is stale.",
+    "truth": "The current release manifest is c54a14e6ded35fbc778517de0962b4b5a5471276732ada8bcedbd137508905ff at HEAD a46b86a (log a46b86a -> de26dd5 -> a5a0c15), 150 content files / 43,113,294 bytes. It supersedes ac8a893d... after a README stamp defect fix committed as a46b86a.",
+    "action": "Corrected in order §0.0, in the active order §0e, and in keep-alive v6. L2 corrected its own error rather than leaving a stale hash in canon."
+  },
+  "keepalive": {
+    "v5": "b62d3eb9 created 14:20 IST, deleted 14:49 IST after v6 existed — coverage never dropped to zero",
+    "v6": "929b3275 'L2 ecosystem keep-alive v6', */20 Asia/Kolkata, created 14:48 IST with the corrected id map and the manifest correction"
+  },
+  "route_rule_change": "nvidia-nim/* is now forbidden for ALL agents, not only workers. It was already worker-forbidden after 6 MediaCell workers died on it; it is now also account-broken (404 Function not found).",
+  "hard_limits_upheld": [
+    "no external contact with Vinay, Nilesh or Harshil",
+    "no git push",
+    "no rm",
+    "no project code written by L2",
+    "no worker dispatch or model routing by L2 — L1-A's own broken session was infrastructure repair, not project routing",
+    "no production restart, cut-over or rollback",
+    "no owner ping"
+  ],
+  "next": "Recovery L1-A re-verifies TA-V1.4 on disk and either confirms with evidence paths or retracts. Four other L1s running. Keep-alive v6 active."
+}

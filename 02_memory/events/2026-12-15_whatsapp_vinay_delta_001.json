@@ -1,0 +1,70 @@
+{
+  "event_id": "2026-12-15_whatsapp_vinay_delta_001",
+  "recorded_at": "2026-12-15T23:00:00+05:30",
+  "recording_date": "2026-12-15",
+  "kind": "counterparty_chat_delta",
+  "source": {
+    "filename": "2026-12-15/WhatsApp Chat with Vinay Gahlot.txt",
+    "sha256": "f13ff5177718f72de4c885440a79edc80a069b903bf0274c0514055242598b5f",
+    "format": "WhatsApp full-history export (today's messages appended)",
+    "immutable_copy": "02_memory/sources/whatsapp/2026-12-15/"
+  },
+  "summary": "Dec 15 WhatsApp exchange with Vinay. Key items: (1) Vinay asked for market research report on data companies with 5 images (IMG-20261215-WA0002..WA0006). (2) Images are doctor prescriptions; Vinay wants patient info (name/gender/address) removed from top, then run through MedGemma to digitize handwritten text. (3) This is a medical sub-task: install MedGemma on VaultStack server/laptop and output digitized text to a folder. (4) Earlier today (14 Dec): audio samples + company list still owed; Nilesh connection confirmed; OCR at 99/126, Video Finder 100% video Hit@5, 92.9% timestamp Hit@5 (later corrected to 78.57% Hit@5).",
+  "items": [
+    {
+      "id": "V15-R01",
+      "class": "REQUEST",
+      "speaker": "Vinay",
+      "statement": "Share market research report for data companies (5 images attached).",
+      "evidence": {
+        "source": "2026-12-15/WhatsApp Chat with Vinay Gahlot.txt",
+        "pointer": "15/12/26 21:50-21:51",
+        "short_quote": "Please share the market research report for data companies you prepared... IMG-20261215-WA0006.jpg ..."
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "V15-R02",
+      "class": "REQUEST",
+      "speaker": "Vinay",
+      "statement": "Process 5 doctor prescription images: remove patient info (name/gender/address) from top, then run through MedGemma to digitize handwritten text; output to folder.",
+      "evidence": {
+        "source": "2026-12-15/WhatsApp Chat with Vinay Gahlot.txt",
+        "pointer": "15/12/26 22:23-22:28",
+        "short_quote": "These are doctor prescription... Removing the name gender adress block would work. Also, run it through medgemma to digitalised the handwritten text"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "V15-F03",
+      "class": "FACT",
+      "speaker": "Vinay",
+      "statement": "Still waiting for audio samples (variant 2) and company lists from Srujan (owed since 14 Dec).",
+      "evidence": {
+        "source": "2026-12-15/WhatsApp Chat with Vinay Gahlot.txt",
+        "pointer": "14/12/26 17:34-17:37",
+        "short_quote": "Please share the audio samples... Also the list of companies"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "V15-F04",
+      "class": "FACT",
+      "speaker": "Vinay",
+      "statement": "Confirmed Nilesh connection established; Srujan working on OCR.",
+      "evidence": {
+        "source": "2026-12-15/WhatsApp Chat with Vinay Gahlot.txt",
+        "pointer": "14/12/26 17:37",
+        "short_quote": "And have you connected with Nilesh ? ... ha i have"
+      },
+      "confidence": "high"
+    }
+  ],
+  "routing": {
+    "medical_dataset": "MedGemma OCR task added \u2014 install on VaultStack server/laptop, process 5 prescription images, output to folder",
+    "zee_theme_a": "NO_CHANGE",
+    "zee_theme_b": "NO_CHANGE",
+    "mediacell": "NO_CHANGE"
+  },
+  "external_action": "none"
+}

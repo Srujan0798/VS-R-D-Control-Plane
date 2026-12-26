@@ -1,0 +1,50 @@
+{
+  "packet_id": "MD-2026-12-06-010",
+  "supersedes": null,
+  "source_event_id": "2026-12-06_md_009_verified_001",
+  "created_at": "2026-12-06T23:50:00+05:30",
+  "target_project": "medical_dataset",
+  "target_agent_id": "bead717c-32dc-4caf-8c88-6575d05e2b79",
+  "classification": "REPLICATION_RUN",
+  "priority": "MEDIUM",
+  "summary": "Srujan directed 2026-12-06 ~20:45 IST: do not stop, keep leads working (route change if a model runs out); and 2026-12-07 08:46 IST placed the control plane on 24-hour autonomous revision (hourly revision passes, keep assigning and completing tasks without new prompts). MD-010 is a pure replication measurement: re-run the MD-005 final confirming test_l3.py protocol on the unchanged final state (detector dea4fa66, blank.py 96168d18, deid_pipeline.py bff07285, test_l3.py 8ea10e28) to measure run-to-run stability of the W3.3 PASS verdict (all seven clauses + detector_miss/half_words extras). No file edits of any kind; outputs to a NEW directory so the MD-005 final-run artefacts (work/synth/l3_out) are preserved untouched for comparison. Any clause flip vs the 22:17 line is reported verbatim as instability evidence.",
+  "source_evidence": {
+    "prior_packet": "MD-2026-12-06-009 (L1-verified PASS): AGE-cap census measured zero 120+ cue-adjacent values; detector dea4fa66 unchanged",
+    "final_state": "Detector dea4fa66f1d21ff919f73507d71f235a2e44a71d214d85a5eee92a51d80e45e9 live; blank.py 96168d18..., deid_pipeline.py bff07285..., test_l3.py 8ea10e28..., _probe_w36a.py 335b821d... (all L1-shasum-verified through MD-009); snapshots candidate_4b06953d/ff49c9a7/dea4fa66 intact",
+    "baseline_line": "MD-005 final confirm STATUS 22:17: detector_found=16 detector_miss=0 blanked=16 residual_hits=0 res_in_blank=0 res_outside=3 res_overlap=6 hits_on_silence=3 blank_qc_bad=0 half_words=0 spans=36 keep_ratio=0.2710 elapsed_s=347.2 threads=4 RESULT=PASS (json_sha=55fe975c per return §6)",
+    "protocol": "bash harness/safe_run.sh .venv-med/bin/python work/scripts/test_l3.py --threads 4 under /usr/bin/lockf -k ~/.vs-rdcp/heavy.lock, int8 CPU, synthetic WAVs in work/synth/l3/ only (MD-005 Step 5 protocol, L1-verified executed 22:17)"
+  },
+  "instructions": [
+    "Step 0 (state check): confirm all five gate-script shas match the MD-009 close ledger (dea4fa66/96168d18/bff07285/8ea10e28/335b821d) and REAL_RUN_OPEN absent; halt and report drift instead of replicating on a moved state.",
+    "Task 1 — Output isolation: before running, snapshot the current work/synth/l3_out/ listing + hashes of its summary JSON if present (MD-005 final artefacts must survive untouched). Configure/do the run so outputs land in a NEW directory (e.g. work/synth/_probe/md010_replicate/) — if test_l3.py hardcodes l3_out as output, STOP and report that constraint instead of overwriting MD-005 evidence; do not edit test_l3.py to redirect (gate script byte-unchanged requirement).",
+    "Task 2 — Replicate run: execute the exact MD-005 final protocol (safe_run.sh + lockf heavy.lock + test_l3.py --threads 4, free-memory check before start, counts-only logging). Capture the exact measured line. Then clause-by-clause diff vs the 22:17 baseline line: every field (gold_recognised, matched/mismatch/miss, unverifiable, detector_found/miss, blanked/not_blanked, survivors, partial, residual family, qc_bad, half_words, spans, keep_ratio, rtf/elapsed as timing-only fields noted separately). Timing fields (elapsed/rtf) are reported but never counted as instability; any gate-field difference is verbatim instability evidence.",
+    "Task 3 — Return to 05_returns/medical_dataset/MD-2026-12-06-010_return.md (CP) + in-checkout work/reviews/ copy byte-identical: Step 0 result, output-isolation proof (MD-005 l3_out hashes before/after unchanged), replicate measured line verbatim, clause diff table vs 22:17, sha256 ledger (five gate scripts unchanged), STATUS row via harness/log_status.sh (counts only).",
+    "Boundaries: NO edits to any gate script, detector, corpus or generator; synthetic work/synth/l3/ inputs only; l2_holdout_v3 never opened (stat metadata only if needed to prove non-access); W3.4 closed; G-PHI closed (counts/codepoints only, no transcript text in logs/return); heavy-lock-serialised execution only."
+  ],
+  "acceptance_criteria": [
+    "Step 0 recorded (five shas + REAL_RUN_OPEN absent) or drift halted/reported; MD-005 final artefacts (l3_out) hash-proven untouched after replication (new output dir used).",
+    "Replicate measured line reported verbatim with clause-by-clause diff vs 22:17 baseline (gate fields); any flip reported as instability with the differing values — no averaging, no cherry-picked rerun.",
+    "Timing fields (elapsed/rtf) reported separately and not counted as verdict instability; verdict stability judged only on gate fields.",
+    "Five gate scripts byte-unchanged at close (shas match MD-009 ledger); snapshots untouched; holdout_v3 stat-only; counts/codepoints only; no downloads/pip/GPU/training/rm/push/Vinay contact."
+  ],
+  "deadline": null,
+  "dependencies": [
+    "Final-state gate scripts exactly as MD-009 verified them (read-only execution)",
+    "MD-005 final-run artefacts in work/synth/l3_out/ preserved untouched (output isolation in Task 1)",
+    "heavy.lock free at run start (check; serialise if another lead holds it — MD is sole heavy user today)"
+  ],
+  "excluded_scope": [
+    "Replication only: no fix, no tuning, no second chances — one run, reported as measured.",
+    "No output-path edits to test_l3.py; if isolation is impossible without editing, halt and report constraint instead.",
+    "No detector/blanking changes of any kind; MD-005 deviation decision not presumed anywhere.",
+    "No W3.4, no real audio, no holdout_v3 access, no corpus/generator edits."
+  ],
+  "confidence": "medium",
+  "approval_required": false,
+  "delivery_status": "completed",
+  "acknowledged": true,
+  "delivery_endpoint": "opencode/opencode/deepseek-v4.1-flash-free",
+  "l1_verification_event": "02_memory/events/2026-12-06_md_010_verified_001.json",
+  "return_path": "05_returns/medical_dataset/MD-2026-12-06-010_return.md",
+  "return_sha256": "82989b654f19a23839b8190d821505fb602fa6aded85eeb67b6106eb4cb066f3"
+}

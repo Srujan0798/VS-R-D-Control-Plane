@@ -1,0 +1,57 @@
+{
+  "packet_id": "RR-2026-12-06-006",
+  "supersedes": null,
+  "source_event_id": "2026-12-06_rr_005_verified_001",
+  "created_at": "2026-12-06T17:20:00+05:30",
+  "target_project": "rag_rl",
+  "target_agent_id": "4eb8bbd3-f7bc-4400-b0a6-accd1d5c2ea5",
+  "classification": "REGISTERED_MEASUREMENT_COMPLETION",
+  "priority": "LOW",
+  "summary": "RR-2026-12-06-005 is closed and L1-verified. Your own return names one loose end on the certifier v2 lane: the RR-003 pre-registration registered a third measurement, a 100 percent bounded rate on emitted proofs, and the RR-003 return does not record it separately. You correctly refused to assert a number the source does not carry. This packet closes it by measuring it from the artefact.",
+  "source_evidence": {
+    "source_return": "05_returns/rag_rl/RR-2026-12-06-005_return.md",
+    "l1_verification_event": "02_memory/events/2026-12-06_rr_005_verified_001.json",
+    "the_gap_as_stated_by_the_lead": "RR-005 return, Task 1: 'the pre-registration registered a third measurement, a 100 percent bounded rate on emitted proofs, and the RR-003 return does not record it separately. The row says so rather than asserting a number the source does not carry.'",
+    "v2_lane_sources": [
+      "experiment/PREREG.rr-l11-certifier-v2.2026-12-06.md",
+      "05_returns/rag_rl/RR-2026-12-06-003_return.md",
+      "engine/certify_v2.py (sha256 0cb7ed3cf3f5e305efb4362a4e93855ae59af0657b82c5110dcd92f27664d911, unchanged)"
+    ],
+    "known_v2_numbers": "19 v18 rooms: 165 clean bound figures, 158 certified, 7 false alarms all in Grasim (P3_SCOPE_NOT_ON_PAGE on continuation page p31), false-alarm bar <= 1 per room NOT MET; 316 of 316 held-out mutations caught (1.0000), catch bar >= 0.95 MET; fixtures experiment/tests_rr_l11_v2.py 11/11."
+  },
+  "instructions": [
+    "Skill block first, then read this packet and 05_returns/rag_rl/RR-2026-12-06-005_return.md.",
+    "Task 1 — Read experiment/PREREG.rr-l11-certifier-v2.2026-12-06.md and establish exactly what the third registered measurement is: the definition of the bounded rate on emitted proofs, its denominator, and the bar it was registered against. Quote the registered wording rather than paraphrasing it, so the measurement matches what was actually registered.",
+    "Task 2 — Measure it from the artefact. Run engine/certify_v2.py over all 19 v18 rooms and report the bounded rate on emitted proofs exactly as registered. If the pre-registration's definition cannot be evaluated from what certify_v2.py emits today, say so plainly and report which part is missing, rather than substituting a nearby metric.",
+    "Task 3 — Record the result. Append one row or amend the existing RR-L11 Figure Certifier v2 (E11r) row in harness/EXPERIMENTS.md to carry the third measurement, append-only, with no earlier line removed. If the measurement was never actually run in RR-003, state that it is being reported now for the first time and give the date.",
+    "Task 4 — Write the return to experiment/RETURN.rr-2026-12-06-006.md and copy it to /Users/srujansai/Desktop/VS R&D CP/05_returns/rag_rl/RR-2026-12-06-006_return.md, with sha256 for every artefact touched or created, the freeze check before and after, and the exact reproducing command with the interpreter it needs."
+  ],
+  "acceptance_criteria": [
+    "The registered wording of the third measurement is quoted from the pre-registration, not paraphrased.",
+    "The bounded rate on emitted proofs is reported for all 19 v18 rooms with its denominator stated, or the return states plainly which part of the registered definition cannot be evaluated and why.",
+    "harness/EXPERIMENTS.md carries the third measurement append-only, with git diff showing insertions and zero removals.",
+    "Engine v18 freeze verified before and after (9/9 OK); keys freeze verified (12/12 OK); engine/certify_v2.py sha256 unchanged at 0cb7ed3cf3f5e305efb4362a4e93855ae59af0657b82c5110dcd92f27664d911.",
+    "No frozen engine file, scorer, key, room output or corpus edited; no Ollama pull; no training, GPU/MPS, download, git push, deletion or Vinay contact; nothing in reports/ touched or sent."
+  ],
+  "deadline": null,
+  "dependencies": [
+    "Frozen engine v18 and the 19 v18 rooms as RR-2026-12-06-005 left them",
+    "experiment/PREREG.rr-l11-certifier-v2.2026-12-06.md and engine/certify_v2.py",
+    "certify_v2.py runs under either interpreter; note that md_to_docx.py and the retrieval runner still need /usr/local/bin/python3"
+  ],
+  "excluded_scope": [
+    "No change to the false-alarm or catch-rate numbers already recorded for the v2 lane, and no change to the v3 row.",
+    "No new certifier version, no engine change, no key or scorer edit, no corpus edit, no room output edit.",
+    "No continuation-page scope inheritance added to v2: RR-003 recorded that it was deliberately not added after the 7 Grasim alarms were seen, because that would be tuning on the measured set, and that reasoning stands.",
+    "No re-litigation of SBILIFE, COALINDIA or ULTRACEMCO. No Ollama pull. No training, no GPU/MPS, no download, no git push, no deletion, no contact with Vinay.",
+    "No cost or ranker work: the RR-005 finding that a cheaper ranker is the real lever is a direction change for Srujan to decide, not part of this packet."
+  ],
+  "confidence": "high",
+  "approval_required": false,
+  "delivery_status": "completed",
+  "acknowledged": true,
+  "delivery_endpoint": "opencode/opencode/subq-savant-1.4-free",
+  "l1_verification_event": "02_memory/events/2026-12-06_rr_006_verified_001.json",
+  "return_path": "05_returns/rag_rl/RR-2026-12-06-006_return.md",
+  "return_sha256": "eb9926310e00df0513aa5050dfbe1c17815e390c58f01dcdeafbc0a771605c10"
+}

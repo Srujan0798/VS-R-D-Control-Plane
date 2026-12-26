@@ -1,0 +1,26 @@
+{
+  "event_id": "2026-12-15_nilesh_chat_delta_001",
+  "recorded_at": "2026-12-15T18:20:00+05:30",
+  "recording_date": "2026-12-15",
+  "kind": "counterparty_chat_delta",
+  "source": {
+    "filename": "owner-pasted Nilesh chat excerpt, 15/12/26 17:01-18:00",
+    "format": "WhatsApp exchange pasted into L2 session by Srujan",
+    "provenance": "owner_typed_in_L2_session (paste of his own chat with Nilesh)"
+  },
+  "summary": "Evening 15 Dec Nilesh exchange after Srujan sent the status reply (Nilesh: 'Nice bro'). Nilesh is also improving video-finder accuracy on his 8100 build and invites Srujan to check it. He accepts that some contracts genuinely lack all 14 attributes (validating the OPEN/NOT_PRESENT design). SCOPE CHANGE: he now requests a basic UI ('It would be better if you could build a basic ui also'), refining his 14 Dec 'don't focus on UI' — basic UI is now wanted, after accuracy. He declines additional specifications for now ('firstly things can be done... first is the things we have implemented has to be accurate'). He asks the direct technical question: after text extraction in Contract OCR, what is used for finding attributes — regex or what.",
+  "items": [
+    {"id":"ND15-R01","class":"REQUEST","speaker":"Nilesh","statement":"Build a basic UI for the contract OCR flow — refines his 14 Dec 'don't focus on ui' instruction: basic UI is now requested, after accuracy work.","evidence":{"source":"owner-pasted chat 15/12/26","pointer":"5:50:35 PM","short_quote":"It would be better if you could build a basic ui also"},"confidence":"high"},
+    {"id":"ND15-F02","class":"FACT","speaker":"Nilesh","statement":"Nilesh is also trying to improve video-finder accuracy on his own build and invites Srujan to check it.","evidence":{"source":"owner-pasted chat 15/12/26","pointer":"5:47:40-5:47:45 PM","short_quote":"I am also trying to improve accuracy in video finder. You can check that also"},"confidence":"high"},
+    {"id":"ND15-F03","class":"FACT","speaker":"Nilesh","statement":"Nilesh accepts some contracts may not contain all 14 attributes, so some attributes may be genuinely unextractable — validates the OPEN/NOT_PRESENT handling rather than forcing values.","evidence":{"source":"owner-pasted chat 15/12/26","pointer":"5:48:06-5:48:17 PM","short_quote":"It may be possible that in some contract all 14 attributes are not there. So that's why may not be extracted"},"confidence":"high"},
+    {"id":"ND15-D04","class":"DECISION","speaker":"Nilesh","statement":"No new specifications for now; first priority is making the already-implemented things accurate; remaining features come later.","evidence":{"source":"owner-pasted chat 15/12/26","pointer":"5:58:19-5:58:44 PM","short_quote":"firstly things can be done which we will do later but first is the things we have implemented has to be accurate"},"confidence":"high"},
+    {"id":"ND15-Q05","class":"OPEN_QUESTION","speaker":"Nilesh","statement":"Direct technical question: after text is extracted in Contract OCR, what is used for finding attributes — regex-based or what? (Srujan's reply draft ready at 04_dispatch/central/DRAFT_REPLY_NILESH_2026-12-15_1800.md)","evidence":{"source":"owner-pasted chat 15/12/26","pointer":"6:00:13-6:00:20 PM","short_quote":"so for contract ocr , after text is extracted what have you used for finding attributes. is it like regex based or what"},"confidence":"high"}
+  ],
+  "routing": {
+    "zee_theme_a": "BASIC UI now requested by Nilesh (after accuracy pass) — Theme A acceptance scope update; packet in ZEE inbox. Answer to his extraction-method question must stay honest: PyMuPDF spatial/label-proximity for direct text; PaddleOCR geometry + Qwen evidence quotes with collision guards for scans; OPEN/NOT_PRESENT for unproven fields.",
+    "zee_theme_b": "NO_CHANGE (his accuracy improvements on 8100 are a comparison target; check his build again per his invite).",
+    "medical_dataset": "NO_CHANGE",
+    "mediacell": "NO_CHANGE"
+  },
+  "external_action": "none"
+}

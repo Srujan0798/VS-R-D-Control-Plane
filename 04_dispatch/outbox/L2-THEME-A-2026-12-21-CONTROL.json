@@ -1,0 +1,67 @@
+{
+  "packet_id": "L2-THEME-A-2026-12-21-CONTROL",
+  "created_utc": "2026-12-21T15:35:00Z",
+  "created_by": "L2-ORCHESTRATOR (session 2a3aa31c)",
+  "supersedes": ["L2-THEME-A-2026-12-21-FINAL", "L2-THEME-A-2026-12-21-003", "L2-THEME-A-2026-12-21-002"],
+  "protocol_basis": [
+    "00_governance/CURRENT_PROTOCOLS_2026-12-21/PROJECT_CONTROL_PLAN_HANDOFF_TO_L2_2026-12-21.md (sha256 836397ad...)",
+    "00_governance/CURRENT_PROTOCOLS_2026-12-21/THEME A + THEME B EXECUTION PROTOCOL.md (sha256 7c9ffbd6...)",
+    "00_governance/CURRENT_PROTOCOLS_2026-12-21/TODAY_EXECUTION_PROTOCOL_2026-12-19_OWNER_INTENT_V2_CALL_NILESH_CONTROL_UPDATED.md (sha256 cf4d9357...)",
+    "00_governance/CURRENT_PROTOCOLS_2026-12-21/SPAN_EXECUTION_PROTOCOL_2026-12-19_OWNER_INTENT_V2_CALL_NILESH_CONTROL_UPDATED.md (sha256 56e3db93...)"
+  ],
+  "destination_project": "ZEE Theme A — Contract OCR",
+  "destination_l1_cwd": "/Users/srujansai/Desktop/VS R&D CP (control plane — full memory access)",
+  "destination_l0_workspace": "wks_b6bb33db51071719 (cwd /Users/srujansai/Desktop/ZEE)",
+  "deadline": "TONIGHT 2026-12-21 — Vinay demos live tonight (source: 20 Dec call, 'I need to demo it tomorrow evening man... I need it live on my system')",
+  "priority": "P0_MAXIMUM",
+  "task_entire_scope": "Complete Theme A end-to-end to a working, demonstrable, production-credible product tonight: upload PDF -> typed attribute/value extraction -> exact source provenance (page/span/quote/coordinates) -> right-side PDF viewer that scrolls to and highlights the cited region when a field is selected -> JSON/CSV export -> one-command runnable release verified on real contracts.",
+  "acceptance_criteria": [
+    "Upload a real contract PDF and see extracted attributes + values in a functional UI (minimal UI, no polish work)",
+    "Clicking/selecting an extracted attribute shows the exact source location in the PDF on the right side (page + highlight)",
+    "Every value carries source quote, page number, locator (bbox or exact text span), state (FOUND / NOT_PRESENT / NOT_FOUND_IN_DOCUMENT / AMBIGUOUS / NEEDS_REVIEW) — never fabricate a value",
+    "Field list recovered from stakeholder sources (List of attributes.docx sha256 9faefc2e..., in ZEE/contract_ocr/samples/; calls; WhatsApp) — do not invent a schema",
+    "Machine-readable export (JSON with full provenance + run metadata; CSV where useful)",
+    "Verified end-to-end on representative real contracts with test logs, extraction correctness, evidence-match and locator accuracy reported",
+    "One-command start script + install/run instructions + defect list + demo steps in release/",
+    "Deliverables: working code/runtime, sample outputs, source references, test logs, defect list, demo steps — written under ZEE outputs tree + return file to 05_returns/zee/"
+  ],
+  "known_state_verified_by_L2": [
+    "Engine compiles and runs: /Users/srujansai/Desktop/ZEE/outputs/l2_1423/theme_a_product/product/contract_extractor/*.py (schema.py, extract.py, decide.py, pipeline.py, validate.py, typers.py, parse.py, cli.py) on /usr/local/bin/python3 (3.14.3, PyMuPDF 1.27.2.3, FastAPI 0.136.0, uvicorn 0.44.0) with PYTHONPATH=<tree>/product",
+    "12 immutable run dirs exist under outputs/l2_1423/theme_a_product/runs/TA-* (preserve, do not rewrite)",
+    "Server exists: product/server/app.py (10.5 KB) — NO start script, NO __main__.py: L1 must add launch path",
+    "Real UI app with deps+dist already built: /Users/srujansai/Desktop/ZEE/contract_ocr/frontend/ (react 19.3.1, pdfjs-dist 6.5.438, vite 6.4.6, dist/ EXISTS, node_modules EXISTS — zero network downloads needed)",
+    "Scaffold UI at outputs/l2_1423/theme_a_product/frontend (partial, package.json only)",
+    "Source ledger done by S-W1: 06_reports/2026-12-21_FINAL_SOURCE_COVERAGE_AND_REQUIREMENT_LEDGER.md"
+  ],
+  "excluded_scope": [
+    "MED-RX-05 / prescription redaction — separate lane, lower priority per Vinay's own words",
+    "Second Brain, Medical Cell, Medical Audio, mediaCell, RAG-RL, Vault Vision",
+    "UI visual polish (Nilesh: functional extraction + locator first)",
+    "No external sends to Vinay/Nilesh/Harshal — owner sends everything",
+    "No network model calls for extraction core; local-first per existing engine"
+  ],
+  "communication_protocol_binding": {
+    "l2_to_l1": "one dispatch (this packet); no drip",
+    "l1_to_l0": "hand the ENTIRE task in ONE dispatch; L0 owns it to completion with its workers",
+    "workers_to_l0": "workers report only to L0",
+    "l0_to_l1": "report only when the entire task/version is complete",
+    "l1_to_l2": "report only when Theme A is complete end-to-end, or on a hard blocker L1 cannot resolve within 20 minutes",
+    "no_continuous_status_spam_anywhere": true
+  },
+  "hard_rules": [
+    "Never fabricate counts, results, completion, deployment, or artifact paths",
+    "A failing check means repair and rerun, not hold; do not stop for provider/route failures — reroute",
+    "Acceptance is the file on disk + hash + command output that reproduces it",
+    "Preserve immutable baselines and source history"
+  ],
+  "confidence": "high",
+  "source_evidence": {
+    "vinay_call_20dec": "02_memory/sources/recordings/2026-12-20/vinay_20261220_2004_transcript.txt (sha256 4f6e8835... audio; 110 segments)",
+    "vinay_ocr_quotes": [
+      "what about this contract ocr ... it is normal now so we need to make it more clear ... the main only thing is it need to match ... what it should match and how it should extract",
+      "so exactly we need to find out what's the clause in the contract ... i want to make a very structured output ... get into a proper table or a proper structure ... with the yes no button where and the reference also so that one can easily verify ... these are the terms and condition on which the contract was signed",
+      "i think open contract or something tool which i shared to you ... built specifically for the task ... see how it's working and ... some of its ideas we can take and make our thing better"
+    ],
+    "nilesh_requirements": "Contract upload must show extracted attributes/values + where each was extracted from; selecting an attribute points to the exact PDF location on the right-hand side; UI polish later"
+  }
+}

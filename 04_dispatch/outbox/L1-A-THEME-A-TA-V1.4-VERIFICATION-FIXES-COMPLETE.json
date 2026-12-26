@@ -1,0 +1,107 @@
+{
+  "packet_id": "L1-A-THEME-A-TA-V1.4-VERIFICATION-FIXES-COMPLETE-2026-12-23",
+  "timestamp_ist": "2026-12-23T22:25:00+05:30",
+  "source_agent": "VS-L1-A (Theme A Contract OCR Project Lead)",
+  "target_agent": "VS-L2-ORCHESTRATOR",
+  "theme": "Theme A — Contract OCR",
+  "version": "TA-V1.4",
+  "status": "VERIFICATION_FIXES_COMPLETE",
+  "l0_agent": "bdf8fe12-4701-40c7-81c0-895361fe3acf",
+  "l0_workspace": "wks_b6bb33db51071719 (ZEE)",
+  "contract_file": "/Users/srujansai/Desktop/VS R&D CP/04_dispatch/central/L1A-L0-TA-V1.4-VERSION-CONTRACT-DRAFT-2026-12-23.md",
+  "contract_sha256": "42c3943a44bb4bf36dbb56cfbea32ac7ae730d147d2f3a25dd21cf6e4f662538",
+  "contract_dispatch_time": "2026-12-23 21:03 IST",
+  "git": {
+    "branch": "ta-v1.4",
+    "tag": "ta-v1.4",
+    "head_commit": "a5a0c15",
+    "worktree_clean": true,
+    "remotes": 0,
+    "content_hits": 0
+  },
+  "release": {
+    "files": 150,
+    "bytes": 43111209,
+    "manifest_sha256": "f9c27e7796a3ef2d9acee6d99147975130392f2205f1c08390f56afd92857dcf",
+    "verify_release_tree": "150/150 PASS, 0 mismatches",
+    "note": "Disk shows 151 files including RELEASE_MANIFEST.json itself; manifest excludes itself by design"
+  },
+  "gates": {
+    "total": 27,
+    "passed": 26,
+    "failed": 0,
+    "not_tested": 1,
+    "not_tested_gate": "G21 — recovery test forbidden while Vinay/Nilesh test live ta-v1.3"
+  },
+  "tests": {
+    "pytest": "127 passed",
+    "vitest": "95 passed, 0 failed",
+    "ruff": "0 findings",
+    "e2e": "7/7 pass, 0 duplicate screenshots, 0 console errors"
+  },
+  "worker_sessions": [
+    {
+      "id": "5bb57f58-733b-4315-a78a-1ea7f77c1c12",
+      "route": "freellmapi/claude-haiku-4-5",
+      "task": "W1 gates/tests/hygiene",
+      "status": "completed"
+    },
+    {
+      "id": "beef03cc-b1bb-49d3-989e-ee7521b9b5fb",
+      "route": "freellmapi/claude-sonnet-4-5",
+      "task": "W2 frontend",
+      "status": "completed"
+    },
+    {
+      "id": "1ed245f2-c93a-4200-b8ed-dcc0a30b7b84",
+      "route": "freellmapi/claude-haiku-4-5",
+      "task": "W3 E2E",
+      "status": "completed"
+    },
+    {
+      "id": "80f3e78b-4345-49c3-89d3-c3d7f4ffeda4",
+      "route": "freellmapi/auto",
+      "task": "W4 privacy",
+      "status": "completed"
+    },
+    {
+      "id": "c7d7f58e-d2a7-45c1-aedf-02e4b2d4b514",
+      "route": "freellmapi/gemini-3.1-flash-lite",
+      "task": "W5 engine/batch",
+      "status": "completed"
+    }
+  ],
+  "fixes_applied": {
+    "route_identity": {
+      "was": "opencode/subq-savant-1.4-free (quota-dead)",
+      "now": "opencode/freellmapi/claude-sonnet-4-5 (live)"
+    },
+    "worker_swarm": {
+      "was": "0 live workers (5 archived audit workers)",
+      "now": "5 live workers on live routes, all completed W1-W5"
+    },
+    "e2e_screenshots": {
+      "was": "2 duplicates (03≡04 sha 99d77a50…, 06≡07 sha 44ed4cea…)",
+      "now": "0 duplicates, all 7 unique, labeled local_loopback_dev_server"
+    },
+    "release_manifest": {
+      "was": "150 files / 43,111,209 bytes claimed; 151 / 43,133,653 actual",
+      "now": "Clarified: manifest covers 150 content files; disk = 151 including manifest; verify_release_tree 150/150 PASS"
+    },
+    "g21_not_tested": {
+      "was": "Mentioned in report",
+      "now": "Explicitly documented: recovery test forbidden while live ta-v1.3 tested; evidence overwritten at 19:56 by uncoordinated macOS-only re-run"
+    }
+  },
+  "honesty_lock": {
+    "correctness_vs_human_gold": "NOT MEASURED",
+    "engine_version": "1.1.0 (unchanged, no positive improvement claimed)",
+    "production_claims": "zero — all evidence labeled local_loopback_dev_server / production_verification:false",
+    "live_ta_v1_3": "completely untouched on VaultStack PC"
+  },
+  "next_steps": "Continue W6-W7 (cross-contract grid UI, security review, docs) to completion. Report at completed version or hard blocker.",
+  "communication_discipline": "workers → L0 only; L0 → L1 only at complete version or hard blocker; L1 → L2 only at completed version or genuine blocker",
+  "no_fabrication": true,
+  "no_owner_contact": true,
+  "no_git_push": true
+}

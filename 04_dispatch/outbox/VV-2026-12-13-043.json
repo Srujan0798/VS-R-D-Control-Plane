@@ -1,0 +1,53 @@
+{
+  "packet_id": "VV-2026-12-13-043",
+  "source_event_id": "2026-12-13_owner_pin_vision_resume_002",
+  "created_at": "2026-12-13T11:35:00+05:30",
+  "target_project": "vault_vision",
+  "target_agent_id": "cfa69c15-b94d-43d9-b1a0-817dafc2987b",
+  "classification": "OWNER_RAW_RETRIEVAL_FOR_CP-2026-12-13-003_R10",
+  "priority": "HIGH",
+  "summary": "Retrieve Srujan's owner-typed text for the Vision lane from the session stores, extending the independently verified South raw.md Part I snapshot (main session base 08688782-7509-49d7-a98c-79e31cd10378, merged per R11). Produce a staging JSONL plus extraction summary; L1 assembles and reviews the CP raw.md/raw_refined.md. Owner raw only - never agent output.",
+  "source_evidence": {
+    "cp_packet": "04_dispatch/outbox/CP-2026-12-13-003_P03_vault_vision.md",
+    "rules": "00_governance/OWNER_CONCERNS_AS_RULES_2026-12-13.md (R1-R14)",
+    "defect": "00_governance/RAW_COLLECTION_DEFECT_2026-12-13.md",
+    "south_base": "South raw.md Part I (O-0001..O-1678) and raw_refined.md, built by 05_returns/vault_vision/workers/VV-039_run/build_raw_owner_inputs_south_2026-12-11.py and independently verified 26/26",
+    "stores": ["~/.paseo/paseo.db", "~/.local/share/opencode/opencode.db"]
+  },
+  "instructions": [
+    "Re-read the lane raw file 00_raw_collection/04_p03_vault_vision/raw.md before starting (R6) and record that you read it.",
+    "Read-only only: open ~/.paseo/paseo.db and ~/.local/share/opencode/opencode.db with sqlite3 mode=ro (or a read-only copy in your own work dir if a lock prevents it). Never write to those stores.",
+    "Base: reuse the VV-039 reconstruction in South. Confirm and record that the owner-named main session 08688782-7509-49d7-a98c-79e31cd10378 (VS-VAULT-VISION-LEAD, paseo scopes including 7-71) is covered by South raw.md Part I, and use its 1,678 O-entries as the base corpus in their existing order (R11 merge into the base, not an orphan file).",
+    "Live extension: find every Vision-lane session newer than the South snapshot (last O entry anchored 2026-12-10 14:37:49 IST): Paseo scopes whose agent_id belongs to the South workspace set (08688782..., 08362b8d..., 2b6a8ae2..., cfa69c15..., plus any other agent whose cwd is /Users/srujansai/Desktop/South) and OpenCode sessions whose directory is /Users/srujansai/Desktop/South. Extract user messages only.",
+    "Classify with positive evidence only, using the same rules as VV-039 (R1 subagent/child session, R2 L1 probe pattern, R3 wholly harness-injected, R4 cross-session message sent by an agent). Exclude harness wrappers, imported-session boilerplate, agent-delivered directives and summaries. Ambiguous rows go to the review queue, never into the owner raw stream (R1/R3).",
+    "The owner-typed entries in this L1 session must include the verbatim messages 'resume exicute now man' (twice), 'i am syaign reusme manonce contact l2 i sai dit to reusme ,, resume exicute now man' and 'Resume Vault Vision. VV-039 26/26 sealed, Paddle/Qwen documented, cleanup pending my approval. Execute continuously.' if they exist in the OpenCode store; if a message is not found in a store, declare it as a gap rather than inventing it.",
+    "Deduplicate against the base and across sources by normalized text hash and time proximity. Do not collapse text: keep one canonical entry and annotate duplicates.",
+    "Merge chronologically into one stream: base entries keep their recorded timestamp or source anchor; new entries use their real timestamp. Never invent a timestamp (R14).",
+    "Output staging/owner_entries.jsonl (fields: id, source, session, scope_or_session_id, timestamp, timestamp_kind, provenance, text verbatim, text_sha256, duplicate_of) and staging/extraction_summary.json (counts per source and session, new entries, duplicates, review queue, gaps with search scope). Also write staging/review_queue.jsonl.",
+    "Verify VV-039 sealed hash read-only (South and CP) and record it.",
+    "Do not write 00_raw_collection/04_p03_vault_vision/raw.md or raw_refined.md - L1 assembles and reviews them from your staging output. Do not modify South raw.md/raw_refined.md."
+  ],
+  "acceptance_criteria": [
+    "Owner-typed entries only in the staging stream; every entry has source session and timestamp or declared anchor (R1).",
+    "Main session 08688782 is confirmed as the base and merged per R11.",
+    "Every extraction rule and ambiguity is auditable; review queue and gaps are declared with search scope (R2).",
+    "No text is fabricated or attributed to the owner without provenance (R3).",
+    "Real entry count reported honestly against the 300-400+ target (R14).",
+    "VV-039 hash verified unchanged.",
+    "Stores opened read-only; no South source file modified."
+  ],
+  "excluded_scope": [
+    "No GPU/MPS/training/inference/model load",
+    "No process kill/signal/restart",
+    "No cleanup or deletion",
+    "No ingestion of WhatsApp/call/Drive personal channels (only the local session stores named above)",
+    "No external contact, git push or rm",
+    "No modification of South raw.md/raw_refined.md or any sealed return",
+    "No writes outside 00_raw_collection/04_p03_vault_vision/staging/, South 05_returns/vault_vision/workers/VV-043_run/ and the return files"
+  ],
+  "hard_gates": ["No process kill", "No new training without owner approval", "VV-039 stays frozen", "Cleanup pending owner approval", "Owner raw only - no agent output"],
+  "delivery_status": "ready_for_dispatch",
+  "acknowledged": false,
+  "confidence": "high for the South base; live stores extend it",
+  "return_path": "05_returns/vault_vision/VV-2026-12-13-043_return.md"
+}

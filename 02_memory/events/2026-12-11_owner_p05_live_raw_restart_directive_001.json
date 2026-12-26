@@ -1,0 +1,73 @@
+{
+  "event_id": "2026-12-11_owner_p05_live_raw_restart_directive_001",
+  "recorded_at": "2026-12-11T01:10:38+05:30",
+  "source": {
+    "type": "direct_owner_instruction",
+    "speaker": "Srujan Sai",
+    "session": "VS-PORTFOLIO-ORCHESTRATOR (L1)",
+    "confidence": "high"
+  },
+  "summary": "Srujan explicitly superseded P05's provisional intake-only state: Media's Second Brain is now a live main-priority project with its own workspace and implementation lead. He also required every project to reconstruct raw.md and raw_refined.md from its Claude/Grok/OpenCode/Paseo session history and to use those files plus standing orders to restart and continue whenever an agent becomes idle, without dropping privacy, evidence or owner gates.",
+  "directives": [
+    {
+      "id": "O121-P05-LIVE",
+      "type": "DECISION",
+      "statement": "Create the Media's Second Brain project folder and start development through a dedicated project lead. Use the 10 Dec 16:55 and 16:59 recordings and the supplied P05 complete handoff. Do not leave P05 as intake-only.",
+      "supersedes": "P05-2026-12-10-001's no-workspace/no-implementation pending-approval disposition",
+      "boundary": "Synthetic-first/local implementation and public research only; confidential client identity, real client data, external messages, commercial commitments and production deployment remain gated."
+    },
+    {
+      "id": "O122-SOURCE-CORRECTION",
+      "type": "DECISION",
+      "statement": "Read and use the recordings/transcripts, not merely store them. The supplied handoff incorrectly treats the 9 Dec 14:07 RAG-RL call as a P05 source; execution must use the 10 Dec calls for P05 requirements and keep the 9 Dec meeting as relationship/evals/commercial context.",
+      "evidence": "2026-12-10_call_vinay_007 and 2026-12-09_meeting_vinay_006"
+    },
+    {
+      "id": "O123-RAW-ALL-PROJECTS",
+      "type": "REQUEST",
+      "statement": "Each project must create and maintain raw.md and raw_refined.md from all available project-relevant Claude, Grok, OpenCode and Paseo sessions, preserving owner text separately from agent/harness messages with provenance, hashes, duplicate links, review queue and gaps.",
+      "medical_boundary": "Medical session contents and raw exports remain local to the Medical workspace. Hosted agents may adapt/run deterministic local extraction but must not read, print or return patient/session content; CP receives counts and hashes only."
+    },
+    {
+      "id": "O124-IDLE-RESTART",
+      "type": "DECISION",
+      "statement": "Before stopping or when found idle, an agent must incrementally refresh its raw/refined memory, reload raw.md, raw_refined.md, standing orders/current state and its active packet, then resume the highest-value unblocked method or product work. Provider failure triggers checkpoint + model failover, not abandonment.",
+      "boundary": "This is not permission for verification-only loops, repeated packaging, privacy bypass, unauthorized downloads/training, external contact or invented work. A genuine owner/privacy/admin gate remains blocked and is reported."
+    },
+    {
+      "id": "O125-ZIP-CONSOLIDATION",
+      "type": "REQUEST",
+      "statement": "Move supplied ZIPs out of Downloads, hash/open/read them and use them to update/adapt the control plane and relevant project work instead of leaving them unprocessed.",
+      "verified_actions": {
+        "r2_zip": "02_memory/sources/control_plane_packs/VS-RDCP-FINAL-UPDATE-2026-12-10-R2.zip sha256 0d718b26773e60cadaea35611aeb89342dea82267fd2262c9cb718d2e1878bed",
+        "airgapped_zip": "02_memory/sources/control_plane_packs/airgapped_ai_six_deliverables.zip sha256 07c2d85fac7c53425fc915a27c9603c80e093abc4152f1dc0a91a3f108153ff2",
+        "p05_zip": "/Users/srujansai/Desktop/Media Second Brain/_inbox_from_L1/sources/P05-MEDIAS-SECOND-BRAIN-COMPLETE-HANDOFF-2026-12-11.zip sha256 9aa25bfe2568113114270052ab38b788ae3fb9b48491e5750223e00ec373d231",
+        "downloads_top_level_zip_count_at_2026-12-11_00_45_IST": 0
+      }
+    },
+    {
+      "id": "O126-RELATIONSHIP-CONTEXT",
+      "type": "REQUEST",
+      "statement": "Use the last casual/knowledge meeting and relationship-growth evidence when preparing owner-voice communication and the P05 proposal: reliable personal verification, concise ownership, plain explanations and visible correction rather than agent noise.",
+      "canonical_guide": "06_reports/SRUJAN_RELATIONSHIP_AND_LEARNING_GUIDE_2026-12-10.md"
+    }
+  ],
+  "storage_contract": {
+    "raw_recordings": "02_memory/sources/recordings/<date>/",
+    "local_transcripts": "02_memory/sources/transcripts/local_whisper/",
+    "provided_transcripts": "02_memory/sources/transcripts/provided/<date>/",
+    "normalized_call_meaning": "02_memory/events/",
+    "control_plane_raw_timeline": "raw.md and raw_refined.md with research_notes/intention_review/RAW_INPUTS_EVIDENCE_2026-12-10.json",
+    "project_sources": "<project>/_inbox_from_L1/sources/",
+    "project_packets": "<project>/_inbox_from_L1/ and CP 04_dispatch/outbox/",
+    "returns": "CP 05_returns/<project>/"
+  },
+  "routing": {
+    "p05_media_second_brain": "P05-2026-12-11-002",
+    "rag_rl": "RR-2026-12-11-033",
+    "medical_dataset": "MD-2026-12-11-034",
+    "vault_vision": "VV-2026-12-11-039",
+    "mediacell": "MC-2026-12-11-002"
+  },
+  "external_action": "none"
+}

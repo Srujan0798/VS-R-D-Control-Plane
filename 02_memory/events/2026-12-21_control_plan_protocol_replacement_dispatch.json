@@ -1,0 +1,53 @@
+{
+  "event": "L2_CONTROL_PLAN_PROTOCOL_REPLACEMENT_AND_L1_DISPATCH",
+  "timestamp_ist": "2026-12-21T21:10:00+05:30",
+  "trigger": "Owner directive after disaster call: complete Theme A + Theme B entirely tonight; replace protocols with newest pack; new L2/L1/L0 control structure; L2 trains owner + monitors L1 only",
+  "protocol_replacement": {
+    "new_canonical": "00_governance/CURRENT_PROTOCOLS_2026-12-21/",
+    "pack": "VINAY_CALL_NILESH_PROJECT_CONTROL_PROTOCOLS_2026-12-21 (5 files)",
+    "hashes": {
+      "PROJECT_CONTROL_PLAN_HANDOFF_TO_L2_2026-12-21.md": "836397ad63227217575b8a9ebb7f624fcf5118cb2aa306571b1346357d702c0f",
+      "SPAN_EXECUTION_PROTOCOL_..._CALL_NILESH_CONTROL_UPDATED.md": "56e3db936337b24d1f64f3baf099c49d04d466a122bd6405802a805c43a8540c",
+      "TODAY_EXECUTION_PROTOCOL_..._CALL_NILESH_CONTROL_UPDATED.md": "cf4d93576327aae91d2aa48f9a2dee85f3be3da38bb7d721d137acd6c2e770dc",
+      "THEME A + THEME B EXECUTION PROTOCOL.md": "7c9ffbd6ea9a7f9a44075327e1c5eaf88f84ae14da1df92600f903b83898454e",
+      "MED_RX_05_..._CALL_PRIORITY_UPDATED.md": "b3144829650a0f5d9bb23172f8a170930ffd149c5483df3c7927f1d960215e8b"
+    },
+    "mirrored_to": "ZEE/_inbox_from_L2/2026-12-21_control_protocols/",
+    "superseded": ["_CALL_AMENDED pack (Downloads 22:07)", "base v2 pack (Downloads 19:51)", "21 Dec 01:35 seven-file set", "all older trios — retained on disk as immutable history"],
+    "owner_replacement_rule": "each future owner pack REPLACES the canonical set: copy in, re-point ledger, mark superseded; no re-ingestion from scratch"
+  },
+  "call_ingested": {
+    "recording": "02_memory/sources/recordings/2026-12-20/Vinay Gahlot(00917976828201)_20261220200429.mp3",
+    "sha256": "4f6e8835de29811a3a29152b04dfb148425ae08065cf8b054adf25e90a209268",
+    "transcript": "02_memory/sources/recordings/2026-12-20/vinay_20261220_2004_transcript.txt",
+    "demands": [
+      "Video RAG demo TONIGHT live on Vinay's system",
+      "Contract OCR: output must MATCH source; structured table + yes/no + references; study OpenContracts-style tool",
+      "MED-RX-05 redaction: lower priority, take time, not a blocker",
+      "90 percent = informal talk, not validated benchmark",
+      "Nilesh parallel implementation: keep boundaries, share updates, no overwrite"
+    ]
+  },
+  "new_control_structure": {
+    "l2": "train Srujan + monitor L1s only; no project code",
+    "l1": "lives in control plane (full memory access), cycles all sources, hands L0 the ENTIRE task in one dispatch, focus = executable/commercializable next version",
+    "l0_workers": "dedicated to project, loop to completion",
+    "comms": "workers->L0 only; L0->L1 at version completion; L1->L2 at project completion or hard blocker; no status spam"
+  },
+  "dispatch": {
+    "packets": [
+      "04_dispatch/outbox/L2-THEME-A-2026-12-21-CONTROL.json",
+      "04_dispatch/outbox/L2-THEME-B-2026-12-21-CONTROL.json"
+    ],
+    "l1_a": {"id": "a93bd4ce-aff9-42c1-b2c6-e473d246d203", "provider": "glm-acp-agent/glm-5.3", "mode": "bypass_permissions", "cwd": "control plane"},
+    "l1_b": {"id": "409acca0-75cc-4711-8cb1-79f14ef87b0b", "provider": "codex/gpt-6-luna", "mode": "full-access", "cwd": "control plane"},
+    "l0_destination": "wks_b6bb33db51071719 (ZEE)",
+    "watchdog": "31f1c2d9 updated to new tree IDs"
+  },
+  "verified_live_state_2045_IST": {
+    "theme_b_tunnel": "ssh pid 37757 on 127.0.0.1:18102 -> HTTP 200 (PC PID 3239419 build bcb21a57)",
+    "ngrok": "NOT running — L1-B starting it for public URL",
+    "theme_a": "engine compiles/runs; server app.py exists; NO start script yet; 12 immutable runs/TA-*; UI deps+dist prebuilt at ZEE/contract_ocr/frontend"
+  },
+  "governance_updates": ["01_portfolio/L2_ACTIVE_ORDER.md section 0", "00_governance/STANDING_ORDERS.md section AO"]
+}

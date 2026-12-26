@@ -1,0 +1,127 @@
+{
+  "schema": "vs_rdcp_runtime_feature_registry_v1",
+  "generated_at": "2026-12-17T05:56:00+00:00",
+  "state_model": "NOT_IMPLEMENTED -> IMPLEMENTED -> REGISTERED -> ENABLED -> TESTED -> VERIFIED",
+  "features": [
+    {
+      "feature_id": "F-01",
+      "owner_requirement": "Persistent hierarchical role roster (1 L2, 4 L1, 4 L0, 16 Workers) surviving session restarts",
+      "implementation_artifact": "04_dispatch/PERSISTENT_ROLE_ROSTER.json",
+      "registration_location": "04_dispatch/RUNTIME_FEATURE_REGISTRY.json",
+      "activation_mechanism": "Loaded by scripts/continuous_boss_runner.py and scripts/task_checkpoint_store.py",
+      "enforcement_point": "scripts/execution_gate.py & scripts/continuous_boss_runner.py",
+      "test_case": "G3_hierarchy_roster_reconciliation",
+      "test_result": "PASS (G3)",
+      "state": "VERIFIED",
+      "verified_at": "2026-12-17T06:30:12.924001+00:00"
+    },
+    {
+      "feature_id": "F-02",
+      "owner_requirement": "Mandatory pre-dispatch execution gate blocking missing rules/context, paused lanes, bad chains, or self-verification",
+      "implementation_artifact": "scripts/execution_gate.py",
+      "registration_location": "04_dispatch/RUNTIME_FEATURE_REGISTRY.json",
+      "activation_mechanism": "validate_dispatch() invoked prior to dispatch in continuous_boss_runner.py and CLI calls",
+      "enforcement_point": "scripts/execution_gate.py:validate_dispatch",
+      "test_case": "G2_negative_dispatch_blocks_and_repair_tasks",
+      "test_result": "PASS (G2)",
+      "state": "VERIFIED",
+      "verified_at": "2026-12-17T06:30:12.924001+00:00"
+    },
+    {
+      "feature_id": "F-03",
+      "owner_requirement": "Strict upward communication chain Worker -> L0 -> L1 -> L2 -> Owner",
+      "implementation_artifact": "scripts/continuous_boss_runner.py",
+      "registration_location": "04_dispatch/RUNTIME_FEATURE_REGISTRY.json",
+      "activation_mechanism": "validate_reporting_message() & execution_gate.py hierarchy check",
+      "enforcement_point": "scripts/continuous_boss_runner.py:validate_reporting_message",
+      "test_case": "G4_reporting_chain_isolation",
+      "test_result": "PASS (G4)",
+      "state": "VERIFIED",
+      "verified_at": "2026-12-17T06:30:12.924001+00:00"
+    },
+    {
+      "feature_id": "F-04",
+      "owner_requirement": "Durable atomic task & checkpoint store surviving model session replacement",
+      "implementation_artifact": "scripts/task_checkpoint_store.py",
+      "registration_location": "04_dispatch/TASK_CHECKPOINT_STORE.json",
+      "activation_mechanism": "flock-backed atomic JSON read/write with replace_session()",
+      "enforcement_point": "scripts/task_checkpoint_store.py:TaskCheckpointStore",
+      "test_case": "G5_session_replacement_persistence",
+      "test_result": "PASS (G5)",
+      "state": "VERIFIED",
+      "verified_at": "2026-12-17T06:30:12.924001+00:00"
+    },
+    {
+      "feature_id": "F-05",
+      "owner_requirement": "L0 worker crash recovery from last valid checkpoint without repeating completed steps",
+      "implementation_artifact": "scripts/task_checkpoint_store.py",
+      "registration_location": "04_dispatch/RUNTIME_FEATURE_REGISTRY.json",
+      "activation_mechanism": "recover_from_checkpoint() loads step_completed and resumes at step_completed + 1",
+      "enforcement_point": "scripts/task_checkpoint_store.py:recover_from_checkpoint",
+      "test_case": "G6_worker_sigterm_checkpoint_recovery",
+      "test_result": "PASS (G6)",
+      "state": "VERIFIED",
+      "verified_at": "2026-12-17T06:30:12.924001+00:00"
+    },
+    {
+      "feature_id": "F-06",
+      "owner_requirement": "OpenCode runtime health check, dynamic owned-port lifecycle, and 3-failure circuit breaker",
+      "implementation_artifact": "scripts/runtime_health_check.py",
+      "registration_location": "04_dispatch/RUNTIME_HEALTH_DASHBOARD.json",
+      "activation_mechanism": "handle_supervisor_or_harness_outage() & runtime_health_check.py single-instance flock",
+      "enforcement_point": "scripts/execution_gate.py:G2_CIRCUIT_OPEN",
+      "test_case": "G7_supervisor_harness_outage_circuit_breaker",
+      "test_result": "PASS (G7)",
+      "state": "VERIFIED",
+      "verified_at": "2026-12-17T06:30:12.924001+00:00"
+    },
+    {
+      "feature_id": "F-07",
+      "owner_requirement": "8-state provider classifier, cooldown preservation, mis-mapped alias block, Account 2 RBAC, G-PHI local-only",
+      "implementation_artifact": "scripts/provider_router.py",
+      "registration_location": "04_dispatch/PROVIDER_HEALTH_DASHBOARD.json",
+      "activation_mechanism": "classify_route(), check_policy(), and select_fallback()",
+      "enforcement_point": "scripts/provider_router.py:ProviderRouter",
+      "test_case": "G8_provider_failure_classification_and_isolation",
+      "test_result": "PASS (G8)",
+      "state": "VERIFIED",
+      "verified_at": "2026-12-17T06:30:12.924001+00:00"
+    },
+    {
+      "feature_id": "F-08",
+      "owner_requirement": "12-step continuous boss runner preparing and queuing next evolution work rounds automatically",
+      "implementation_artifact": "scripts/continuous_boss_runner.py",
+      "registration_location": "04_dispatch/RUNTIME_FEATURE_REGISTRY.json",
+      "activation_mechanism": "run_cycle() & queue_next_evolution_round()",
+      "enforcement_point": "scripts/continuous_boss_runner.py:run_cycle",
+      "test_case": "G9_continuous_evolution_next_round",
+      "test_result": "PASS (G9)",
+      "state": "VERIFIED",
+      "verified_at": "2026-12-17T06:30:12.924001+00:00"
+    },
+    {
+      "feature_id": "F-09",
+      "owner_requirement": "Chronological owner raw/refined memory and owner-concerns-as-rules enforcement",
+      "implementation_artifact": "scripts/append_raw_owner_inputs_dec9_to_dec17.py",
+      "registration_location": "02_memory/sources/RAW_OWNER_INPUTS_DEC9_TO_DEC17_MANIFEST.json",
+      "activation_mechanism": "Append-only extraction from ~/.paseo/paseo.db into raw.md and 00_raw_collection/*/raw.md",
+      "enforcement_point": "scripts/execution_gate.py:G2_RULES_MISSING",
+      "test_case": "G0_G1_memory_and_inventory_check",
+      "test_result": "PASS (G0)",
+      "state": "VERIFIED",
+      "verified_at": "2026-12-17T06:30:12.924001+00:00"
+    },
+    {
+      "feature_id": "F-10",
+      "owner_requirement": "SHA-256 execution evidence registry verifying every claimed artifact on disk",
+      "implementation_artifact": "04_dispatch/EXECUTION_EVIDENCE_REGISTRY.json",
+      "registration_location": "04_dispatch/RUNTIME_FEATURE_REGISTRY.json",
+      "activation_mechanism": "verify_evidence_registry() recomputes SHA-256 on disk",
+      "enforcement_point": "scripts/continuous_boss_runner.py:verify_evidence_registry",
+      "test_case": "G10_evidence_artifact_hash_verification",
+      "test_result": "PASS (G10)",
+      "state": "VERIFIED",
+      "verified_at": "2026-12-17T06:30:12.924001+00:00"
+    }
+  ]
+}

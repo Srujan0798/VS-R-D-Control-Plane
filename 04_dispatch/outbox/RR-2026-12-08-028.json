@@ -1,0 +1,43 @@
+{
+  "packet_id": "RR-2026-12-08-028",
+  "created_at": "2026-12-08T19:00:00+05:30",
+  "target_project": "rag_rl",
+  "target_workspace_id": "wks_fc22703d75b68f93",
+  "classification": "RETRIEVAL_POLICY_LEARNING_AND_PRODUCT_EVOLUTION",
+  "priority": "HIGH",
+  "summary": "After RR-027 is safely reviewed, advance method—not just presentation. Read recent call intent and existing RL/retrieval evidence, then preregister and test a genuine bounded retrieval-policy learning mechanism using existing verified rewards/features on local CPU. Compare against the frozen baseline on company-disjoint untouched evidence. No production adoption or RL/commercial claim without independent improvement.",
+  "source_evidence": {
+    "recent_intent": "Vinay expects actual new RAG+RL methodology and a commercial differentiator, not ordinary RAG or repeated packaging; Srujan requires new variants plus commercialization in parallel.",
+    "current_results": "verifier-RL and title expansion did not improve the frozen baseline; production 22/260, sidecar 42/260 unadopted",
+    "current_commercial_packet": "RR-2026-12-08-027 must first reach a genuine independent review verdict"
+  },
+  "fanout_required": {
+    "lead": "Existing RAG-RL lead accepts this only after RR-027 correction/review is complete; exactly four bounded workers and one integrated return.",
+    "workers": [
+      {"id": "RR-A", "scope": "History/research: reconstruct last 3-4 calls and prior RL/retrieval experiments; identify a genuine learning mechanism and why it may beat the baseline without changing the frozen engine."},
+      {"id": "RR-B", "scope": "Preregister and implement a bounded local-CPU retrieval-policy method (for example a contextual bandit or learned policy weighting using existing verified rewards/features), with company-disjoint development and untouched-test split before candidate evaluation."},
+      {"id": "RR-C", "scope": "Independent evaluation: reproduce baseline/candidate on untouched companies, verify the learning mechanism, metrics, leakage controls and every regression; reject ordinary reranking mislabeled as RL."},
+      {"id": "RR-D", "scope": "Product/commercial review: map only independent improvement to the existing client workflow and bounded pilot; no production adoption, client/pricing/revenue/readiness invention or new package variant."}
+    ]
+  },
+  "instructions": [
+    "Do not start implementation until RR-027 is independently accepted. History/research may be prepared without altering current evidence.",
+    "Preregister baseline, learning mechanism, features/rewards, split, metrics and stop conditions before candidate evaluation. Use existing verified data/features only; no downloads, model training, new source acquisition or production edits.",
+    "The method must learn from feedback/reward in a documented update rule; ordinary scoring/reranking or prompt wording is not RL. Keep any experiment local CPU and bounded.",
+    "Evaluate baseline and candidate on company-disjoint untouched evidence with all regressions. No leakage from test companies into feature/reward tuning. If no valid learning dataset or improvement exists, mark BLOCKED/NO ADOPTION rather than manufacturing a claim.",
+    "Production coverage stays 22/260; 42/260 stays unadopted sidecar. Do not claim 60+, a trained commercial model or product differentiation without independent evidence.",
+    "Write method/evidence return and byte-identical CP copy RR-2026-12-08-028_return.md. No new delivery variant, external message, git push or rm."
+  ],
+  "acceptance_criteria": [
+    "A genuine learning update/mechanism is preregistered and implemented on local CPU, or the exact evidence blocker is recorded",
+    "Company-disjoint untouched evaluation independently compares frozen baseline and candidate with all regressions disclosed",
+    "No ordinary reranker is mislabeled as RL and no production/42 adoption occurs without owner decision",
+    "Commercial next step uses only validated improvement and creates no new package variant",
+    "Independent review and return copies cmp-clean"
+  ],
+  "excluded_scope": ["No implementation before RR-027 acceptance", "No downloads/new source acquisition/model training/production edits", "No 60+/coverage/RL/product claims without evidence", "No new delivery variants or external messages/git push/rm"],
+  "external_release_requires_owner": true,
+  "delivery_status": "pending_rr027_acceptance",
+  "acknowledged": false,
+  "confidence": "high"
+}

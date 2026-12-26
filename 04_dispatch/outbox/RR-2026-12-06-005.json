@@ -1,0 +1,70 @@
+{
+  "packet_id": "RR-2026-12-06-005",
+  "supersedes": null,
+  "source_event_id": "2026-12-06_rr_004_verified_001",
+  "created_at": "2026-12-06T17:00:00+05:30",
+  "target_project": "rag_rl",
+  "target_agent_id": "770ed8fd-75cd-44ef-a49a-5abacb5fef02",
+  "classification": "REGISTRY_HYGIENE_PLUS_COST_SIDE_MEASUREMENT",
+  "priority": "MEDIUM",
+  "summary": "RR-2026-12-06-004 is closed and L1-verified. Two items remain open on that lane. (1) The RR-003 Figure Certifier v2 lane left no row in harness/EXPERIMENTS.md, which SETUP.md names as the registry; you flagged it to L1 rather than editing another lane's record, and L1 does not edit project files, so the row is yours to write. (2) The N2 Part B ablation measured coverage but not cost, so its headline finding -- a BM25 top-20 pool is nearly enough -- cannot yet be weighed against what it saves. Measure the cost side, pre-registered.",
+  "source_evidence": {
+    "source_return": "05_returns/rag_rl/RR-2026-12-06-004_return.md",
+    "l1_verification_event": "02_memory/events/2026-12-06_rr_004_verified_001.json",
+    "registry_gap": "harness/EXPERIMENTS.md contains no row for the RR-L11 Figure Certifier v2 (E11r) lane. L1 grep on 2026-12-06 17:00 found exactly one occurrence of 'certify_v2' in the file, and it is the v3 row's note that engine/certify_v2.py was left untouched. SETUP.md names EXPERIMENTS.md as the registry.",
+    "v2_lane_sources": [
+      "experiment/PREREG.rr-l11-certifier-v2.2026-12-06.md",
+      "05_returns/rag_rl/RR-2026-12-06-003_return.md",
+      "engine/certify_v2.py (sha256 0cb7ed3c..., unchanged)"
+    ],
+    "v2_measured_result_for_the_row": "19 v18 rooms: 165 clean bound figures, 158 certified, 7 false alarms all in GRASIM (P3_SCOPE_NOT_ON_PAGE on continuation page p31), so the false-alarm bar (<= 1 per room) NOT MET honestly; 316 of 316 held-out wrong-year/wrong-scope mutations caught (1.0000), so the catch bar (>= 95%) MET; fixtures experiment/tests_rr_l11_v2.py 11/11.",
+    "ablation_result_to_be_weighed": "A full scan 39/54 bound, 136 known-key, 0 wrong, 15 pass; B BM25-20 37/54 (94.9%), 132 known-key (97.1%), 0 wrong, 14 pass, the whole loss being NTPC (3 bound / 10 known-key down to 1 / 6, PASS to FAIL); C registered recency-40 0/54; C2 folder-date-40 exploratory 5/54, 25 known-key, 0 pass. No arm produced a wrong figure.",
+    "ablation_sources": [
+      "experiment/PREREG.retrieval-pool-v18.2026-12-06.md",
+      "experiment/RESULTS.retrieval-pool-v18.2026-12-06.md"
+    ]
+  },
+  "instructions": [
+    "Skill block first, then read this packet, 05_returns/rag_rl/RR-2026-12-06-004_return.md and experiment/PREREG.retrieval-pool-v18.2026-12-06.md.",
+    "Task 1 — Registry row for the RR-003 certifier v2 lane (append-only, no history removed): add one row to harness/EXPERIMENTS.md for RR-L11 Figure Certifier v2 (E11r), in the same shape as the existing rows, naming the pre-registration, the result file, and the measured outcome including the honestly NOT MET false-alarm bar. Source it only from the RR-003 return and its PREREG; do not restate it from memory and do not edit the v3 row.",
+    "Task 2 — Cost side of the N2 Part B ablation. Write the pre-registration BEFORE any timing run: experiment/PREREG.retrieval-pool-cost-v18.2026-12-06.md, stating the rooms, the arms, the clock boundaries and what would make the result uninformative. Then measure the wall-clock cost of arm A (full scan) and arm B (BM25-20) per room on the same 18 keyed rooms, using the same frozen room JSON, the same frozen key and the same frozen scorer the registered ablation used, and the runner that already produced retrieval_pool_v18.json. Report per-room and aggregate seconds, and state where the time goes (pool construction versus downstream binding) as measured, not assumed.",
+    "Task 2 honesty clause: if the two arms share identical downstream work so that no meaningful cost difference exists, or if the timing is dominated by something that does not scale with pool size, report that plainly and say the coverage-versus-cost trade cannot be quantified on this runner. Do not manufacture a saving.",
+    "Task 3 — Register the new cost experiment in harness/EXPERIMENTS.md (append-only) and append dated rows to STATUS.log with the exact reproducing commands, including the interpreter. The RR-004 return established that the recorded commands need /usr/local/bin/python3 because the default python3 on this machine lacks python-docx and PyMuPDF; state which interpreter each command needs.",
+    "Task 4 — Write the return to experiment/RETURN.rr-2026-12-06-005.md and copy it to /Users/srujansai/Desktop/VS R&D CP/05_returns/rag_rl/RR-2026-12-06-005_return.md. Include the sha256 of every artefact you touched or created, the freeze check before and after, and the honest caveats."
+  ],
+  "acceptance_criteria": [
+    "harness/EXPERIMENTS.md carries a new append-only row for the RR-003 certifier v2 lane, sourced from the RR-003 return and its PREREG, with the NOT MET false-alarm bar stated rather than softened.",
+    "experiment/PREREG.retrieval-pool-cost-v18.2026-12-06.md exists and was written before any timing run.",
+    "Per-room and aggregate wall-clock cost for arm A and arm B on all 18 keyed rooms is reported, with the clock boundaries stated and the interpreter named.",
+    "The return states plainly where the time goes, or states plainly that no meaningful cost difference exists on this runner.",
+    "Engine v18 freeze verified before and after (the same check that reported 9/9 OK on RR-004); certify_v2.py sha256 unchanged at 0cb7ed3c...; no frozen engine file, scorer, key, room output or corpus edited.",
+    "No wrong figure introduced in any arm; no model pulled; ollama list still empty and the Ollama ranking arms still honestly unrun under the no-pull rule."
+  ],
+  "deadline": null,
+  "dependencies": [
+    "Frozen engine v18 and the 18 keyed rooms as RR-2026-12-06-004 left them",
+    "The registered ablation runner and retrieval_pool_v18.json (sha256 1f53c43a...) plus pools.sha256",
+    "/usr/local/bin/python3 for any command needing python-docx or PyMuPDF"
+  ],
+  "excluded_scope": [
+    "No edit to the v3 registry row, the RR-003 or RR-004 returns, or any pre-registration already written.",
+    "No Ollama pull and no Ollama ranking arm: the no-pull rule holds.",
+    "No new engine version, no key edit, no scorer edit, no corpus edit, no room output edit.",
+    "No re-litigation of SBILIFE, COALINDIA or ULTRACEMCO: they are diagnosed-blocked and binding them risks the zero-wrong gate.",
+    "No training, no GPU/MPS, no download, no git push, no deletion, no contact with Vinay. Nothing in reports/ is to be sent."
+  ],
+  "confidence": "high",
+  "approval_required": false,
+  "delivery_status": "completed",
+  "acknowledged": true,
+  "delivery_endpoint": "minimax-code/MiniMax-M3",
+  "delivered_at": "2026-12-06T17:05:00+05:30",
+  "workspace_local_copy": true,
+  "return_path": "05_returns/rag_rl/RR-2026-12-06-005_return.md",
+  "return_sha256": "c2b53d6d92111cd447abfa7191a3972800a18d7b70d404af55c0814b61165273",
+  "verification_event_id": "2026-12-06_rr_005_verified_001",
+  "l1_verified": true,
+  "l1_verified_at": "2026-12-06T17:20:00+05:30",
+  "l1_verification_note": "PASS. Engine freeze 9/9 OK, keys OK, zero engine/ files touched, registered pools 54/54, certify_v2.py unchanged, EXPERIMENTS.md diff 16 insertions / 0 deletions (append-only). Cost result is an honest modest negative: arm B 28.5% faster but 88.4% of its own time is pool construction, bought against NTPC PASS to FAIL. One low-severity mtime imprecision recorded.",
+  "successor_packet": "RR-2026-12-06-006"
+}

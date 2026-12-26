@@ -1,0 +1,199 @@
+# Project registry — Vault Stack portfolio
+# Current-state projection. Updated 2026-12-24 23:10 IST by L2 (VS-L2-ORCHESTRATOR).
+# Authority: 00_governance/CURRENT_PROTOCOLS_2026-12-23/00A_OWNER_DIRECTIVE_AND_RESTART_DELTA_2026-12-23.md,
+# 00_GOVERNING_FINAL_OPERATING_CONTRACT.md, 05_L2_OWNER_TRAINING_AND_L1_MONITORING.md,
+# 01_portfolio/L2_ACTIVE_ORDER.md §0f, and 06_reports/2026-12-24_L2_REFOUNDATION_FULL_CORPUS_SYNTHESIS.md.
+# Provenance: previous registry (SHA-256 687c341e980db99c9ac416195a2537afffa04c6bbcd306aa6fb39d7fad1a7720)
+# archived at _archive_2026-12-23/governance_bootstrap_pre_2026-12-24/01_portfolio/project_registry.yaml.
+# Mirrored byte-identically at 00_SOURCE_VAULT/05_PROJECT_REGISTRY.yaml.
+
+portfolio_name: Vault Stack
+control_plane: /Users/srujansai/Desktop/VS R&D CP
+updated_at: "2026-12-24T23:10:00+05:30"
+updated_by: VS-L2-ORCHESTRATOR (2a3aa31c-bfa3-4bac-8c7e-f7277890d696)
+authority:
+  protocol_pack: 00_governance/CURRENT_PROTOCOLS_2026-12-23/
+  source_file_map: 00_governance/CURRENT_PROTOCOLS_2026-12-23/11_SOURCE_FILE_MAP_2026-12-24.md
+  active_order: 01_portfolio/L2_ACTIVE_ORDER.md
+  source_vault: 00_SOURCE_VAULT/00_INDEX.md
+
+roles:
+  L2:
+    session: VS-L2-ORCHESTRATOR
+    agent_id: 2a3aa31c-bfa3-4bac-8c7e-f7277890d696
+    provider: antigravity/gemini-pro-orchestrator
+    duty: "owner mentor/trainer (DOMAIN | TASK | GOAL | PILLAR STATUS in 07_training/), L1 quality/evidence monitor, Source Vault custodian, portfolio governance; does NOT dispatch project workers, route models, write project code, or impersonate Srujan"
+  L1: "one per active project, lives in control plane beside L2; owns source-led product outcome, architecture, commercialization, contracts, evaluation; issues one cohesive complete-version contract to its L0"
+  L0: "one per active project in its project workspace; owns execution, worker swarm routing, token/model allocation, integration, tests, deployment, packaging, project-folder cleanup"
+  workers: "report to their L0 only; planning target ≥5 useful workers per active evolving project — never fabricate running counts or spin busywork on closed/owner-gated lanes"
+
+fleet_verified_2026_12_24_2305_ist:
+  pre_cleanup_non_archived: 230
+  canonical_keep: 13   # 1 L2 + 5 L1 + 5 L0 + 2 preserved long-chat exceptions
+  superseded_l0_sb_to_archive: "937cd0ea-bcd2-4b03-aa99-ba8e843cbb71"
+  dead_worker_clutter_to_archive: 216
+  exceptions_preserved:
+    - id: d2b0e11f-1da6-4649-8781-02e7fd690ffb
+      provider: grok/grok-4.7
+      note: "Preserved long-chat exception (running)"
+    - id: 43329fe5-ff6a-4c02-8597-19dbf9a24935
+      provider: nvidia-nim/nvidia/moonshotai/kimi-k3.1-pro
+      note: "Preserved old Med L0 exception (closed since 2026-12-16)"
+  note: "Actual post-cleanup count recorded in 02_memory/events/2026-12-24_2310_l2_refoundation_and_corpus_synthesis.json."
+
+portfolio_state:
+  active_evolving_projects: [zee_theme_a, zee_theme_b, p05_media_second_brain]
+  closing_owner_gated_projects: [medical_dataset, mediacell]
+  held_projects: [vault_vision, rag_rl]
+  priority_order:
+    - "1. ZEE Theme B (Video RAG) — Vinay R26 priority #1; TB-V1.3 live & healthy; close 5-clip eval/doc gaps"
+    - "2. ZEE Theme A (Contract OCR) — Vinay R26 priority #2 / Nilesh 23 Dec active focus; TA-V1.3 live, TA-V1.4 verified local"
+    - "3. Media Second Brain (P05) — active contract/adapter/verifier evolution"
+    - "4. Medical Dataset (Track 1 closed; Track 2 owner-gated) & MediaCell (manifest OK; rights/send owner-gated; 1 doc errata pass then stand down)"
+    - "5. South / Vault Vision & RAG-RL — HOLD, preserved intact, no swarm"
+
+projects:
+  - id: zee_theme_a
+    name: ZEE Theme A — Contract OCR
+    portfolio_parent: ZEE
+    status: active_evolve
+    level_1_session: L1-A — Theme A Contract OCR (recovery)
+    level_1_agent_id: 0bb2c9ae-87e1-403b-aee4-b88c34b49f4e
+    level_0_session: L0-A — Theme A TA-V1.3 Completion
+    level_0_agent_id: bdf8fe12-4701-40c7-81c0-895361fe3acf
+    workspace_id: wks_b6bb33db51071719
+    workspace_path: /Users/srujansai/Desktop/ZEE
+    current_state: "TA-V1.3 remains the live production version (L2 probe 25 Dec 05:30 IST: 200 /, 200 /api/health release TA-V1.3 engine 1.1.0, 401 /api/runs, asset index-BUDfHPUC.js). TA-V1.4 is local only. L2 re-ran verify_release_tree.py release: exit 0, 150/150, manifest sha 23f231b6…, 43114150 bytes, built_utc 2026-12-24T20:55:04Z, git_commit a46b86a00c6e…. pytest tests/test_upload_guards.py: exit 0, 5 passed. gate_checks.py: exit 1, gates 1-20 and 22-27 PASS, gate 21 NOT_TESTED, 0 FAIL. Human-gold worksheet 52946 B sha 600025ee… has 168 rows and 0 filled correct_value or reviewer_verdict. correctness vs human gold NOT MEASURED. Annotated tag ta-v1.4 peels to 43c5684d; branch ta-v1.4 and HEAD are a46b86a. The five defect-closure items are verified locally. Cut-over, G21 live recovery, and the tag move stay owner-gated."
+    live_urls:
+      canonical_pc: "https://afe7-2401-4900-8ff9-3e83-91f7-a223-fe0f-6d7a.ngrok-free.app"
+      transient_mac: "https://8f0c-2401-4900-88e1-80b79ca9-34ba-36a3-5e31.ngrok-free.app"
+    honest_gap: "correctness vs human gold NOT MEASURED (0 human labels; qwen2.5vl:7b hallucinated 82/238 reference-diff slots). Vinay 18 Dec WhatsApp OpenContracts/ContextGem/LexNLP question unanswered (docs-only review done). Nilesh 23 Dec told 'i am using qwen' vs actual deterministic PyMuPDF+RapidOCR 1.1.0."
+    owner_gates:
+      - "TA-V1.3 -> TA-V1.4 production cut-over"
+      - "G21 controlled stop/start maintenance window"
+      - "Isolated installs for ContextGem/LexNLP/OpenContracts benchmark + Vinay 18 Dec reply"
+      - "5 real uploaded contracts disposition on VaultStack PC + external ZIP send to Nilesh"
+    boundary: "no agent contacts Vinay/Nilesh/Harshil; owner sends. No git push. Never claim accuracy without human gold."
+    history:
+      - "Original L1-A 5a63a4ab-fc1d-41cc-91ae-963cd9aea4e3 archived 2026-12-24T08:48:53Z (nvidia-nim 404 Function not found)."
+      - "Earlier L1-A bd8ab14b-97e1-4e9b-a504-dd1f78297759 archived 2026-12-23."
+
+  - id: zee_theme_b
+    name: ZEE Theme B — Video RAG / Video Finder
+    portfolio_parent: ZEE
+    status: active_evolve
+    level_1_session: L1-B — Theme B Video RAG
+    level_1_agent_id: 1e8cc17e-fe80-4391-850d-0336dc4969ae
+    level_0_session: L0-B — Theme B TB-V1.3 Execution (recovery)
+    level_0_agent_id: 27d2e12e-290f-41eb-97b6-16a336888e0b
+    workspace_id: wks_b6bb33db51071719
+    workspace_path: /Users/srujansai/Desktop/ZEE
+    current_state: "TB-V1.3 LIVE (L2 probe 25 Dec 05:30 IST: 200 /, 200 /healthz uptime_sec 120792.5 consistent with the 2026-12-23 19:57:02 IST start, 401 /api/health, asset index-GtYOj3rx.js). G6 counted log: B15_full_rerun_vaultstackai-8102-20261223T142702Z-3210852.txt is 3393 B, sha d7ce6b09…, 104 lines start with PASS and 0 start with FAIL. Matching JSON is 30441 B, sha dd70a044…, 104 checks with pass true, all_passed true, utc 2026-12-24T23:06:22Z. Earlier B15_prod_hosting_app_check.txt (3257 B) remains on disk. G1–G5 and D2 stay owner-gated. A5/A8 NOT MEASURED. No new version claimed. Checked 25 Dec 05:04 IST: EVIDENCE_CONTRADICTION_SWEEP.md is present (6600 B; W-STAB-24 claims 0 contradictions; 44 rows not re-scored by L2). outputs/l1b/tb_v1.4/contract_draft.md exists and stays NOT DISPATCHED. The 36.7% emotion figure is already recorded (11/30). KNOWN_LIMITATIONS.md corrected on disk: 9552 B, sha e246dea61a6b890fb309fa80c27467384f1daba40899b52617cb34739e1d6e7e. Return L1_THEME_B_KNOWN_LIMITATIONS_2026-12-25.md is 5518 B, sha 9321a2bed3230d49c520507cc5e4168b0f0acd110613ace108526c2eaa29ac1d. L2 matched both hashes. The file has zero "90/90" strings; limitation 10 cites the pytest log as 9/9 PASS, matching "9 passed in 5.40s". Limitation 5 keeps the 4/4 as a cited static figure and marks the V1.3 remeasurement NOT MEASURED. Prior 9311 B / 738a813e… file is superseded. VINAY guide stays draft (cut-over queries remain owner-gated). V1.2 SUPERSEDED pointer is on disk: outputs/l1b/tb_v1.2/SUPERSEDED.md, 2446 B, sha eb9ff85da81b46a423e7be82dd65f98fe0bff2c5cf46a3b92293fbf28c2f8cf9. Return L1_THEME_B_SUPERSEDED_2026-12-25.md is 3129 B, sha 56bb416d5fedb7cfe3baa2ffbe1dc6040b128855869bc4e76c0ce8810ec93499. L2 matched both hashes. Named V1.2 and V1.3 paths exist. Cited sizes match: V1.3 limitations 9552 B, G6 log 3393 B, G6 JSON 30441 B, V1.2 limitations 5466 B, V1.2 matrix 8086 B, V1.2 completion report 11242 B. The 21 Dec demo-pack SUPERSEDED.md is a different file and was not overwritten. No closeout."
+    live_url_files:
+      - ZEE/outputs/l1b/tb_v1.2/CURRENT_URL.txt
+    live_urls:
+      canonical_pc: "https://ddf9-2401-4900-8ff9-3e83-91f7-a223-fe0f-6d7a.ngrok-free.app"
+    honest_gap: "Live 5-clip/80-query A5/A8 & public V1.3 latency NOT MEASURED; B2 audit PARTIAL (3 cross-split overlaps); blind emotion accuracy 36.7% (n=30, p=0.344 vs baseline); HSTS absent (G5); VINAY_TEST_GUIDE_V1.3_DRAFT.md still DRAFT."
+    owner_gates:
+      - "G1: ratify post-hoc or rollback the 23 Dec 19:56 IST TB-V1.3 cut-over"
+      - "G2: controlled <30s watchdog restart proof"
+      - "G3: authorize live 5-clip A5/A8 prod evaluation"
+      - "D2 ngrok token ratification / static domain & TLS"
+    boundary: "no agent contacts Vinay/Nilesh/Harshil; no git push; no prod restart/cut-over/rollback without owner approval."
+    history:
+      - "Prior L0-B 9e872623-1065-482e-b560-a9428d036dbe archived 2026-12-23T19:51:59Z."
+      - "Earlier L0-B 0db47920 / 03484078 and L1-B bde94b22 archived 2026-12-23."
+
+  - id: medical_dataset
+    name: Medical Dataset Intelligence (MED-RX-05)
+    status: closed_track1_owner_gated_track2
+    level_1_session: L1-MED — Medical Dataset (close)
+    level_1_agent_id: 23cd346f-2ca0-4a04-8c2c-93c911a4920b
+    level_0_session: L0-MED
+    level_0_agent_id: 437ba90f-d8f1-4784-b3b7-e95522175dc5
+    workspace_id: wks_72b93b7cd9670028
+    workspace_path: /Users/srujansai/Desktop/Med Dataset
+    current_state: "VERIFIED ON DISK (corrects stale §0e): 05_returns/medical_dataset/closure_return.md (7,236 B, 24 Dec 14:24), CLOSE_OUT_2026-12-24.md (1,309 B, 16:28), and root close_out_note.txt exist. Track 1 (Bengali audio) CLOSED & 4/4 WAV hashes verified. 13/13 quarantine orphans already copied to _promoted_from_control_plane_quarantine/2026-12-24/ (PROMOTION_PROVENANCE.md 6ccb9391…). Track 2 (MED-RX-05) NOT CLOSED / OWNER-GATED (pages_pass 3/5, approved_boxes=0, second_reader=null). DO NOT wake every 20 min to spin workers."
+    verified_wav_hashes_live:
+      SEND_TO_VINAY_VARIANT2/dp_S1.blank.wav: "3,943,908 B — 45e0f05a0334697a21a586360072ee529ed185118dfb4dbe83323d4a05306fde"
+      SEND_TO_VINAY_VARIANT2/dp_S2.blank.wav: "7,799,998 B — 2e6994b921ce950b1bac0ca20f5cdc16273029983073b2d84f8049bb7b872f1f"
+      SEND_TO_VINAY_VARIANT2/tc_S1.blank.wav: "13,077,548 B — 4b028fa1ebf719bf3d04c81402855788762afb590a6e3b53fa684b321d0dad14"
+      SEND_TO_VINAY_VARIANT2/tc_S2.blank.wav: "5,660,972 B — f7f6c74d045d527b748d870ad9c8e1d8800d71836eb0da2849fc0d6e9d133e92"
+    data_classification: sensitive-health-data
+    boundary: "G-PHI enforced: no patient data leaves Mac or enters CP docs/hosted models. MEDICAL_REVIEW_FINAL incident G-PHI status is NOT CLOSED (owner ruling pending). CP quarantine still holds copy-retained clinical review files pending owner disposition."
+    owner_gates:
+      - "5 RX prescriptions (IMG-20261215-WA0002..WA0006, OI-4): box approval, visual/clinical review, human reviewer"
+      - "A-vs-B canonical redaction decision & MEDICAL_REVIEW_FINAL ruling"
+      - "HF token rotation & CP quarantine copy disposition"
+      - "opencv-python 5.1.0.95 dependency incident disposition"
+    history:
+      - "Long-chat exception preserved untouched: 43329fe5-ff6a-4c02-8597-19dbf9a24935 (idle since 2026-12-16)."
+      - "Duplicate L0-MED 321890ce archived 2026-12-23 20:42 IST."
+
+  - id: mediacell
+    name: MediaCell
+    portfolio_id: P04
+    status: closed_for_handoff_one_doc_errata_pass
+    level_1_session: L1-MC — MediaCell (close)
+    level_1_agent_id: 1daba984-44dd-4cbe-b89b-6f67b44ecf0e
+    level_0_session: MediaCell L0-MC
+    level_0_agent_id: c1587e1c-343d-4f99-9a08-fce930838559
+    workspace_id: wks_d90968e3bafc9f67
+    workspace_path: /Users/srujansai/Desktop/mediaCell
+    current_state: "MECHANICALLY VERIFIED & CLOSED FOR OWNER HANDOFF: MANIFEST.sha256 (1,244 lines, 167,259 B, e2905a0c…) verifies 1,244/1,244 OK; MEDIACELL_DELIVERABLE_2026-12-17.zip (1,384,688 B, 516843ab…) passes unzip -t. One bounded L1-MC doc-only pass needed (mirror final_closure_return_2026-12-24.md to 05_returns/mediacell/, fix 3 false §6 claims in mediaCell/PROJECT_FILE_STRUCTURE_MANIFEST.md, update stale manifest hashes in CLOSURE_CONTRACT.md), then stand down. DO NOT wake every 20 min to spin workers."
+    accepted_baseline: "MEDIACELL_CONTACTS_CANONICAL_196.csv — 196 rows = 165 active + 31 HOLD"
+    owner_gates:
+      - "External send to Vinay (owner only; DO_NOT_SEND)"
+      - "10/10 rights dimensions MISSING — real rights-cleared media asset required"
+      - "S7 gaps V1–V8 & Vinay promised company list"
+    boundary: "do not merge with P05 Media Second Brain. No external outreach/send by agents."
+
+  - id: p05_media_second_brain
+    name: Media Second Brain (P05)
+    portfolio_id: P05
+    status: active_evolve
+    level_1_session: L1-SB — Media Second Brain (P05)
+    level_1_agent_id: e0aedde9-2195-485d-b43a-b8d10bd936c3
+    level_0_session: L0-SB — Media Second Brain Execution Lead (recovery 3)
+    level_0_agent_id: 85760a12-e17c-4d91-a1f3-aad865003e5b
+    workspace_id: wks_5409725ac8987ef6
+    workspace_path: /Users/srujansai/Desktop/Media Second Brain
+    current_state: "Active, not accepted. RESULTS_V3.md records frozen eval v3 PASS 17/17 and sha f7b0acd5… (that suite was not re-run on this check). L2 re-ran VERIFIER_V2.VERIFY.py on 25 Dec 2026: exit 1, 6 passed, 7 warnings OPEN (SEND_TO_VINAY.zip blueprint member 74f90791… vs live file 9cdb6c10…, plus 6 unregistered upstream docs). L2 re-ran test_records_against_schema.py: exit 0; D5 raw 0/16 and canonical 16/16; D4 raw 0/23 and canonical 23/23; schema sha 333dd642…. Return on disk: 05_returns/p05_media_second_brain/return_L2_re-foundation_2026-12-25.md (3035 B, sha 4381e169…). Open non-gated work: the 6 upstream warnings stay open; alias retirement; stray Brain/ and Second/ consolidation was reported not started."
+    open_l1_decisions:
+      - "Upstream-source registration for the 6 NO-REGISTERED-UPSTREAM-SOURCE warnings. Live 03_BLUEPRINT_AND_IMPLEMENTATION.md already hashes 9cdb6c10…; the verifier warning is the SEND_TO_VINAY.zip member."
+      - "Alias retirement for 3 duplicate doc pairs"
+    boundary: "Different project from MediaCell (P04). Do not merge. No git push/external send."
+    history:
+      - "Superseded L0-SB 937cd0ea-bcd2-4b03-aa99-ba8e843cbb71 queued for archival 2026-12-24."
+      - "Recovery 1 dbd6b849 and recovery 2 2b864750 archived 2026-12-24."
+
+  - id: vault_vision
+    name: Vault Vision (South / Vajrastra)
+    aliases: [South, Vajrastra]
+    status: hold
+    level_1_session: null
+    level_1_agent_id: null
+    live_agent_id: null
+    workspace_path: /Users/srujansai/Desktop/South
+    verified_2026_12_24: "Branch main HEAD b6b17a667; harness/hack7/core/core.sha256 verified 54/54 OK. Intact on HOLD."
+    boundary: "HOLD — preserve, no swarm. Canonical Hack7 source workspace."
+
+  - id: rag_rl
+    name: RAG-RL
+    status: hold
+    level_1_session: null
+    level_1_agent_id: null
+    live_agent_id: null
+    workspace_path: /Users/srujansai/Desktop/RAGRL
+    verified_2026_12_24: "Branch ragrl-2026-11-17 HEAD aac13c6; 34 root backup files intact; harness/hack7/ untouched. Intact on HOLD."
+    boundary: "HOLD — preserve, no swarm."
+
+change_log:
+  - at: "2026-12-24T23:10:00+05:30"
+    by: VS-L2-ORCHESTRATOR
+    what: "16-subagent L2 re-foundation: updated stale agent IDs (L1-A 0bb2c9ae, L0-B 27d2e12e, L0-SB 85760a12); verified Theme A dual URLs (afe7 PC prod + 8f0c Mac) and TA-V1.4 manifest c54a14e6… 150/150 OK; verified TB-V1.3 live 27.13h uptime; reclassified Medical & MediaCell to closing/owner-gated (verified returns on disk); logged P05 D4/D5->G5 gap; confirmed South/RAG-RL intact on HOLD."
+    previous_sha256: 687c341e980db99c9ac416195a2537afffa04c6bbcd306aa6fb39d7fad1a7720
+  - at: "2026-12-23T20:45:20+05:30"
+    by: VS-L2-ORCHESTRATOR
+    what: "Owner restart order applied (superseded by 2026-12-24 entry above)."
+    previous_sha256: 9ca69aed4b6cd31584ef7f7bebead481dfc81bfd52dc5101e6b188ecaafa489d

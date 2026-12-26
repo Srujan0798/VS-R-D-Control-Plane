@@ -1,0 +1,109 @@
+{
+  "report": "06_reports/2026-12-17_MEMORY_RECONCILE.md",
+  "generated_at": "2026-12-17T19:40:00+05:30",
+  "worker": "VS-L2 memory worker",
+  "owner_id_range_counted": "O-0001..O-1040",
+  "window_counted": "O-0569..O-1040",
+  "window_owner_entries": 472,
+  "id_continuity": {"min": "O-0001", "max": "O-1040", "unique": 1040, "missing_in_range": 0},
+  "files": [
+    {
+      "name": "raw.md (control plane)",
+      "path": "/Users/srujansai/Desktop/VS R&D CP/raw.md",
+      "bytes": 7288637,
+      "lines": 89282,
+      "sha256": "ad3ad1885facdae9d1a522fd502702d8cf7638833aaeb85dcbd5746cdf7a3546",
+      "owner_ids": 1040,
+      "agent_ids": 1098,
+      "summary_ids": 18,
+      "total_OAS": 2156,
+      "note": "multi-megabyte; verified locally; R2 claim of 267-line compact raw.md is false for this file"
+    },
+    {
+      "name": "raw_v1_backup_2026-12-10.md",
+      "path": "/Users/srujansai/Desktop/VS R&D CP/raw_v1_backup_2026-12-10.md",
+      "bytes": 1837562,
+      "lines": 28508,
+      "sha256": "4bc93ef650ab836748cecdc9775b0b581b3d678f953e0257d089079ddcc11112",
+      "owner_ids": 181,
+      "agent_ids": 606,
+      "summary_ids": 6,
+      "owner_range": "O-0001..O-0181",
+      "agent_range": "A-0001..A-0606",
+      "note": "partial snapshot; matches R2 claim exactly"
+    },
+    {
+      "name": "raw_refined.md",
+      "path": "/Users/srujansai/Desktop/VS R&D CP/raw_refined.md",
+      "bytes": 321054,
+      "lines": 1227,
+      "sha256": "bb4c08152044c9ce9fac5a3c47cd308fd60e0ea0514673361ebb2cdb3fa05ec8",
+      "owner_refs_span": "O-0001..O-1040"
+    },
+    {
+      "name": "raw_refined_v1_backup_2026-12-10.md",
+      "path": "/Users/srujansai/Desktop/VS R&D CP/raw_refined_v1_backup_2026-12-10.md",
+      "bytes": 61407,
+      "lines": 249,
+      "sha256": "9d6a2748651d56911b0901732ae5141e0c9c746fe031f75abaf16e45c4e679b9"
+    },
+    {
+      "name": "00_raw_collection/00_control_plane/raw.md",
+      "path": "/Users/srujansai/Desktop/VS R&D CP/00_raw_collection/00_control_plane/raw.md",
+      "bytes": 17495,
+      "lines": 306,
+      "owner_refs": 5,
+      "agent_refs": 0
+    },
+    {"name": "raw_source_archive_2026-12-10.md", "status": "MISSING", "r2_claim": {"owner": 568, "range": "O-0001..O-0568", "agent": 1098, "range_agent": "A-0001..A-1098"}},
+    {"name": "raw(2).md", "status": "MISSING", "r2_claim": {"owner": 1031, "range": "O-0001..O-1031", "agent": 1098, "range_agent": "A-0001..A-1098", "total": 2129}},
+    {"name": "raw_refined(1).md", "status": "MISSING", "r2_claim": {"lines": 1155}}
+  ],
+  "count_explanations": {
+    "2156": {"status": "VERIFIED_LOCAL", "breakdown": {"owner": 1040, "agent": 1098, "summary": 18}, "file": "raw.md (control plane)"},
+    "900": {"status": "UNRESOLVED", "note": "no local class equals 900; nearest candidate: cumulative owner-only through 15 Dec = 918 (568 + manifest counts_by_date sum through 15 Dec); likely earlier snapshot or IDE display filter; do not force a match"},
+    "1500_plus": {"status": "UNRESOLVED", "note": "no local class equals 1500; settling files (raw(2).md, raw_source_archive_2026-12-10.md) MISSING; R2 named totals are 1666 and 2129"},
+    "2129": {"status": "CLAIM_ONLY", "source": "R2 contract for raw(2).md (MISSING locally)"},
+    "1666": {"status": "CLAIM_ONLY", "source": "R2 contract for raw_source_archive_2026-12-10.md (MISSING locally)"}
+  },
+  "dec9_to_17_manifest": {
+    "source": "02_memory/sources/RAW_OWNER_INPUTS_DEC9_TO_DEC17_MANIFEST.json",
+    "appended_count": 463,
+    "first": "O-0569",
+    "last": "O-1031",
+    "by_date": {"2026-12-09": 15, "2026-12-10": 3, "2026-12-11": 64, "2026-12-12": 119, "2026-12-13": 52, "2026-12-14": 36, "2026-12-15": 61, "2026-12-16": 102, "2026-12-17": 11},
+    "by_cwd_bucket": {"control_plane": 351, "01_p05_media_second_brain": 49, "03_p02_medical_dataset": 28, "02_p01_rag_rl": 15, "05_p04_mediacell": 9, "06_zee": 8, "04_p03_vault_vision": 3}
+  },
+  "post_manifest_appends_17_dec": [
+    {"ids": ["O-1033", "O-1034", "O-1035", "O-1036", "O-1037"], "record": "RAW_OWNER_INPUTS_OPENCODE_APPEND_2026-12-17.json"},
+    {"ids": ["O-1038"], "record": "RAW_OWNER_INPUT_DAILY_PROTOCOL_REV3_APPEND.json"},
+    {"ids": ["O-1039", "O-1040"], "record": "RAW_OWNER_INPUTS_REV3_DUPLICATE_AND_STATUS_APPEND.json", "note": "O-1040 duplicate_of O-1038, retained"},
+    {"ids": ["O-1032"], "record": null, "gap": "NO_APPEND_RECORD_ON_DISK; confirmed present via 14:03 before-state owner_entries=1032 and gap-free ID continuity"}
+  ],
+  "classification_counts_note": "Classification is range-level per binding cited sources; per-entry text of all 472 not re-read, so no fabricated per-entry counts.",
+  "classification": {
+    "STANDING_RULE": "ranges cited by R15-R31 (e.g. O-0580..O-0582, O-0714..O-0764, O-0911..O-0916, O-0955, O-0966..O-1014, O-0989..O-1011, O-0998..O-1011, O-1023, O-1025..O-1026, O-1030..O-1031); ranges overlap",
+    "CURRENT_PRIORITY": "17 Dec entries: 11 (manifest) + 5 (O-1033..1037) + O-1038 + O-1039/1040",
+    "PROJECT_REQUIREMENT": "ranges cited by R22/R23/R29/R30",
+    "ONE_TIME_TASK": "e.g. O-0911..O-0916 downloads migration; package rebuilds; single-run sample scores",
+    "DECISION_REQUIRED": ["Harshil role (Vinay 18:06 WhatsApp)", "~900 and 1,500+ IDE-count referents"],
+    "HISTORICAL": "O-0001..O-0568 (outside 9-17 window); V5 NO-GO; prior protocol versions",
+    "SUPERSEDED": "morning closure-first order -> evening Nilesh-first order; V6 count wording -> R2 section 15"
+  },
+  "transcripts_present_no_blocked_call": [
+    {"call": "nilesh_2026-12-17_17:53", "path": "02_memory/sources/recordings/2026-12-17/nilesh_20261217_175322_transcript.txt", "bytes": 4412},
+    {"call": "vinay_2026-12-17_11:35", "path": "02_memory/sources/recordings/2026-12-17/vinay_20261217_1135_transcript.txt", "bytes": 4362},
+    {"call": "vinay_2026-12-16_13:28", "path": "02_memory/sources/recordings/2026-12-16/Vinay_Gahlot_20261216_132842_transcript.json", "bytes": 27213},
+    {"call": "vinay_2026-12-15_22:14", "path": "02_memory/sources/recordings/2026-12-15/vinay_20261215_2214_transcript.txt", "bytes": 13632},
+    {"call": "nilesh_2026-12-14_12:52", "path": "02_memory/sources/recordings/2026-12-14/nilesh_20261214_1252_transcript.txt", "bytes": 7995},
+    {"call": "vinay_2026-12-14_11:47", "path": "02_memory/sources/recordings/2026-12-14/vinay_20261214_1147_transcript.txt", "bytes": 9599}
+  ],
+  "harshil": {
+    "source": "TODAY_EXECUTION_PROTOCOL_2026-12-17_EVENING_R2.md line 73",
+    "line": "18:06 — Vinay: 'Harshil will reach out to you'.",
+    "classification": "DECISION_REQUIRED / expected technical contact for OCR and Video Finder",
+    "role": "UNKNOWN",
+    "action": "DRAFT_ONLY; no send; preserve exact message when he contacts the owner"
+  },
+  "integrity": "No raw file was rewritten, deleted, or appended to. Originals preserved; append-only chain documented in the three ingest JSONs."
+}

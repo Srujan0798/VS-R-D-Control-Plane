@@ -1,0 +1,39 @@
+{
+  "schema": "l2_dispatch_packet_v2",
+  "packet_id": "L2-THEME-B-HOSTING-2026-12-21-001",
+  "written_at": "2026-12-21T02:05:00+05:30",
+  "written_by": "VS-PORTFOLIO-ORCHESTRATOR (VS-L2-ORCHESTRATOR session)",
+  "owner_authority": "02_memory/sources/owner_directives/2026-12-21/owner_intent_v2_uploads/THEME_A_THEME_B_COMPLETE_ACCEPTANCE_AND_IMPLEMENTATION.md (sha256 cb3893436557af3e0589091fe299c3dc72f0568e7b2e82a4b7b74e6cc7eee8fb)",
+  "project": "zee_theme_b",
+  "destination": "Theme B hosting agent (Paseo, cwd /Users/srujansai/Desktop/ZEE)",
+  "priority": "P0 — today's owner focus",
+  "due_date": "none stated in source; today's delivery implied by the 21 Dec focus override",
+  "task": "Bring the Video RAG to a reachable hosted app with frontend for Vinay's manual testing. First make the full flow run locally in /Users/srujansai/Desktop/ZEE/video_finder (backend hosting_api.py + frontend: query -> ranked clips with timestamps -> playback). Then diagnose VaultStack PC reachability with real evidence and deploy there if reachable; otherwise deliver local-LAN hosting plus an exact deploy package and a concrete recovery task. Status stays ACTIVE_REPAIR_AND_RERUN or PARTIAL_DELIVERY_WITH_DISCLOSED_DEFECT — never a blanket hold.",
+  "source_evidence": [
+    "Nilesh WhatsApp 20 Dec 20:23:59 (quoted verbatim in TODAY_CALL_AND_NILESH_MESSAGE_SOURCE_STATUS.md): 'Please host your video rag on vaultstack pc so with frontend also so that vinay sir can test it manually'.",
+    "Existing implementation: /Users/srujansai/Desktop/ZEE/video_finder (backend/hosting_api.py, hosting_api_check.py, hosting_api_crosscheck.py, zee_pipeline.py, build_faiss_index.py, eval_theme_b.py, real_index_eval.py, ground_truth.json, whisper/visual/emotion/caption workers, frontend/, tests/test_theme_b.py).",
+    "Prior state (05_returns/zee/L2_THEME_B_FOLLOWUP_ACCEPTANCE_2026-12-21.json): W3 preregistered route configs are the live weights; pytest 15 passed locally; flair2/flair2.iitgn.ac.in SSH unreachable (BatchMode ConnectTimeout=5, exit 255); demo not run.",
+    "20 Dec Vinay call transcript (02_memory/sources/recordings/2026-12-20/vinay_20261220_2004_transcript.txt) — read it before finalizing feature/metric expectations attributed to Vinay.",
+    "Host diagnosis aids: /Users/srujansai/Desktop/ZEE/outputs/l2_1423/theme_b_execution/2026-12-19T0033_1e91e3c2/, L0_THEME_B_LOCAL_PORTS_2026-12-18.json, ~/.ssh/config (only flair2 alias found so far), hosting_api_check.py / hosting_api_crosscheck.py."
+  ],
+  "acceptance_criteria": [
+    "1. Backend+frontend run end-to-end locally: health endpoint, a text query returns ranked video/clip results with title, timestamps, rank, and an openable clip; loading/error/empty states in the frontend.",
+    "2. VaultStack PC diagnosis recorded with actual evidence: every configured access path tried (ssh aliases, IPs from repo docs, prior hosting scripts), each with command and exit code. No fabricated access.",
+    "3. If VaultStack reachable: app deployed there with frontend, health check passes from this Mac, startup command + logs + run IDs recorded. If unreachable: local-LAN serving (bound so Vinay's device can reach it on the network where applicable) plus a deploy package (scripts, requirements, index data, README) and a named recovery task.",
+    "4. Manual tester path written: URL, startup/health instructions, 5+ test queries with expected behavior, known limits, bug-report path, restart procedure.",
+    "5. Evaluation on the existing corpus: Recall@K, Precision@K, MRR or nDCG, timestamp/segment localization behavior, latency; at least one ablation showing whether each fusion/model component adds value. No invented scores.",
+    "6. Return file at /Users/srujansai/Desktop/ZEE/outputs/l2_1423/theme_b_hosting/L1_RETURN_2026-12-21.json with per-criterion status, evidence paths, run IDs."
+  ],
+  "dependencies": [
+    "W3 preregistered route configs stay the live weights (20 Dec acceptance) unless a measured ablation justifies a change.",
+    "20 Dec call transcript completes transcription (in progress); steer with it when it lands."
+  ],
+  "excluded_scope": [
+    "Do not rerun sealed Theme B V5 (NO-GO preserved).",
+    "Do not score the consumed holdout or launch NEXT_HYPOTHESIS.txt (holdout files absent).",
+    "No external send to Vinay, Nilesh, or Harshil.",
+    "No fabricated host access, no credential invention, no destructive remote changes.",
+    "Medical content stays out of any Theme B package."
+  ],
+  "confidence": "high — requirement is explicit and verbatim from Nilesh; VaultStack PC identity/access is unknown and must be established from evidence (medium)"
+}

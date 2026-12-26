@@ -1,0 +1,50 @@
+{
+  "packet_id": "RR-2026-12-06-010",
+  "supersedes": null,
+  "source_event_id": "2026-12-06_rr_008_verified_001",
+  "created_at": "2026-12-06T21:52:00+05:30",
+  "target_project": "rag_rl",
+  "target_agent_id": "8f38057f-87e8-4610-96c6-3bda548ce61c",
+  "classification": "CANDIDATE_MEASUREMENT",
+  "priority": "MEDIUM",
+  "summary": "Srujan directed 2026-12-06 ~20:45 IST: do not stop, keep leads working (route change if a model runs out). RR-010 measures the COALINDIA corpus-rebuild candidate that RR-2026-12-06-008's census identified: 2024/2023 facts sit on page b5a9cedb5787::p5 whose stored header/years are empty (stage c, unbound columns), and 2025 facts sit on damaged-caption/empty-cell pages (stage b+d). Build a rebuilt COALINDIA corpus CANDIDATE as a sidecar copy (registered corpus untouched), re-extracting headers/years/captions for the affected pages from the room's source PDFs with the existing build path, then measure bound/correct/wrong through the frozen scorer's resolve path (RR-008 simulation pattern) against the frozen baseline. Adoption into the registered corpus remains a separate Srujan-approved packet with re-freeze discipline.",
+  "source_evidence": {
+    "census": "RR-2026-12-06-008 (L1-verified PASS): COALINDIA 2024/2023 stage c on 20240502_acctsfinal_02052024181305--b5a9cedb5787::p5 (four columns, years []), TOTALEQUITY col values equal key but unbound; 2025 stage b+d on b13f2fcc1979::p12 (damaged captions, cells equal key) and 3e423c21ede4::p10 (empty cells); identity_ok None on all three pages",
+    "simulation_pattern": "RR-008 private/tmp/rr008/simulate.json harness imports frozen scorer resolve path over corpus copies; baseline reproduced frozen 41/136/0 exactly (L1-verified)",
+    "frozen_baseline": "COALINDIA frozen scores: bound 0 of 3, wrong 0 (private/experiment/issuers-20261203/scores.json verdict arithmetic, L1-checked); registered room corpus coalindia-pages.jsonl sha256 b206d895635a722fd84fb743a51ee952b053b56472b28e18d74807adb3223943 (RR-008/RR-009 verified state)",
+    "build_path": "experiment/build_corpus.py + PyMuPDF available via /usr/local/bin/python3 (RR-005/007/009 interpreter note); room source PDFs are the corpus inputs on disk"
+  },
+  "instructions": [
+    "Skill block first, then read this packet, experiment/CENSUS.blocked-rooms.2026-12-06.md COALINDIA section, and RR-008 return Task 2 risk framing for COALINDIA.",
+    "Task 1 — Candidate rebuild (sidecar only). Copy the registered COALINDIA corpus to a NEW candidate directory under private/tmp/rr010/ (or private/experiment/n2/coalindia_rebuild_candidate/ — state the path). For the affected pages named in the census (b5a9cedb5787::p5 for 2024/2023; b13f2fcc1979::p12 and 3e423c21ede4::p10 for 2025), re-extract header row, years list and caption text from the room's source PDFs using the existing build_corpus extraction logic (import it; do not edit it). Write ONLY the candidate copy; the registered coalindia-pages.jsonl must remain byte-identical (prove by sha256 before/after). Record per affected page: field rebuilt, old value, new value, extraction evidence (PDF page identifier).",
+    "Task 2 — Measure through the frozen resolve path. Using the RR-008 simulation pattern (import frozen scorer resolve; no engine/scorer edit), score the candidate corpus for COALINDIA's 9 fact-rows (3 periods x 3 facts) and report bound/correct/wrong per fact vs the frozen baseline (0 bound, 0 wrong). Also run the identical simulation pointed at the UNMODIFIED registered corpus copy as the control (must reproduce 0 bound / 0 wrong for COALINDIA) so the delta is attributable to the rebuild alone.",
+    "Task 3 — Blast-radius statement. The candidate touches only COALINDIA's corpus copy by construction; state nevertheless which other rooms' corpora were read (none written), hash-verify the registered COALINDIA corpus + key + pools manifest entries are unchanged, and name what a real adoption would require (registered-corpus replacement + re-freeze + full 19-room re-verification packet) without doing it.",
+    "Task 4 — Return to experiment/RETURN.rr-2026-12-06-010.md + byte-identical CP copy 05_returns/rag_rl/RR-2026-12-06-010_return.md, sha256 ledger for candidate corpus + rebuild script + simulation outputs, freeze checks 9/12/54 before/after, exact reproducing commands with interpreters, one append-only EXPERIMENTS.md row, STATUS.log lines."
+  ],
+  "acceptance_criteria": [
+    "Candidate corpus exists only in the new sidecar directory; registered coalindia-pages.jsonl sha256 b206d895... unchanged before/after (proven), pools 54/54 OK, engine freeze 9/9, keys 12/12.",
+    "Per affected page: rebuilt fields with old/new values and extraction evidence; pages that cannot be rebuilt from source PDFs are named plainly (no hand-invented headers/years).",
+    "Control simulation on unmodified corpus reproduces frozen COALINDIA (0 bound / 0 wrong); candidate simulation reports bound/correct/wrong per fact (9 rows) with delta attributed.",
+    "Any wrong bind in candidate simulation is reported as a bar failure verbatim (fact, value, key, page) — adoption evidence must not round wrongs away; a 0-wrong result is reported with the same prominence.",
+    "No registered corpus/key/scorer/engine/vocabulary edit; no model call/pull/download, training, GPU, push, deletion or Vinay contact; reports/ untouched; EXPERIMENTS.md append-only."
+  ],
+  "deadline": null,
+  "dependencies": [
+    "RR-008 census COALINDIA section + simulation harness pattern (private/tmp/rr008/)",
+    "Room source PDFs on disk (corpus inputs) read-only; PyMuPDF via /usr/local/bin/python3",
+    "Frozen scorer resolve path importable as in RR-008; registered corpora/pools read-only"
+  ],
+  "excluded_scope": [
+    "No registered-corpus overwrite or adoption; candidate sidecar + simulation only.",
+    "No SBILIFE scope work and no ULTRACEMCO title work in this packet (separate future packets if Srujan directs).",
+    "No hand-authored header/year values: every rebuilt field must trace to PDF extraction evidence or be reported unrebuilt.",
+    "No D1 adoption action (RR-009 evidence stands; decision is Srujan's)."
+  ],
+  "confidence": "medium",
+  "approval_required": false,
+  "delivery_status": "completed",
+  "acknowledged": true,
+  "l1_verification_event": "02_memory/events/2026-12-06_rr_010_verified_001.json",
+  "return_path": "05_returns/rag_rl/RR-2026-12-06-010_return.md",
+  "return_sha256": "d420e814be46345268f1fbf430faafbfea45d5c0bc7c5ed63abf672cf9054c27"
+}

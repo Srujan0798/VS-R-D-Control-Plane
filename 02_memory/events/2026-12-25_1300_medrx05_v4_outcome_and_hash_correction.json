@@ -1,0 +1,19 @@
+{
+  "event_id": "2026-12-25_1300_medrx05_v4_outcome_and_hash_correction",
+  "date": "2026-12-25T13:00Z",
+  "actor": "VS-L2-ORCHESTRATOR (2a3aa31c)",
+  "lane": "medical_dataset — Track 2 MED-RX-05",
+  "supersedes_note": "Corrects the hash-delta defect claim in event 2026-12-25_1220_medrx05_v3_delivered_coverage_fix_running.",
+  "v4_outcome": {
+    "vision_coverage": "100% achieved via incremental batch inspection (prior 215/598 uninspected gap closed)",
+    "visual_fails": "8 regions FAIL (halos/artifacts): RX-01: 26,37; RX-02: 21,32; RX-03: 63; RX-04: 82; RX-05: 92,99 — escalated honestly per ladder R3(c); agent declined further feathering/thresholding iterations citing texture-degradation risk",
+    "gates": "v1 black-fill outputs untouched; boxes PROPOSED_NOT_APPROVED; release BLOCKED_PENDING_OWNER_VISUAL_AND_CLINICAL_REVIEW"
+  },
+  "hash_correction": {
+    "resolution": "FALSE POSITIVE — confirmed by L2's own recomputation 25 Dec: work/MED-RX-05_v2/RX-04_lama.png = 7c8d283e8f66ace828dd2328acd8c963ec5801f3960fc63a5216863cd43ef46b and v2/RX-05_lama.png = 42e6442ca9614a1e73236a7033b216fc321b0aa6539d5bf0cd2dacb6e6c4261a, byte-identical to v3 files. v2 ≡ v3 for all five images.",
+    "root_cause": "The v2 agent report quoted stale pre-final hashes (c8c8e2b9…, 9294143010…); L2's 12:20 check trusted the report text over disk and recorded an unexplained delta. Lesson recorded: recompute hashes on disk before accepting report-quoted hashes, in both directions.",
+    "accountability": "L2 owns the false-positive; the L0/L1 correction was accurate."
+  },
+  "l2_order_issued": "Fallback ladder step (b) was skipped (grep: zero mentions of color_threshold_inpaint in v3 tree). L2 ordered: run the Dec-22 benchmark winner color_threshold_inpaint on exactly the 8 FAIL regions, vision-inspect, return per-region LaMa-vs-CT verdict table. This also executes RECOMMENDATION_MEMO's flagged real-page check of its one open risk (ink chromatic distinctness). If CT also fails a region, owner disposition proceeds with both variants' evidence.",
+  "privacy_purity": "All local; loopback models only; region IDs only, no clinical content; no external contact; no release claim."
+}

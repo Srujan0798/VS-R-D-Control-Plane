@@ -1,0 +1,59 @@
+{
+  "packet_id": "VV-2026-12-06-008",
+  "supersedes": null,
+  "source_event_id": "2026-12-06_vv_007_verified_001",
+  "created_at": "2026-12-06T17:36:00+05:30",
+  "target_project": "vault_vision",
+  "target_agent_id": "694bcc5c-cfac-4f02-8da4-0538c305878e",
+  "classification": "L1_RECOMMENDED_DESIGN_ANALYSIS",
+  "priority": "MEDIUM",
+  "summary": "L1-recommended, not owner-requested — decline freely. VV-2026-12-06-007 (L1-verified PASS) closed the VV-006 truncation question: the 68 hard-negative candidates cover 6.15% / 0.00% / 15.65% / 21.28% of substitution edit mass (PARSeq_bn / Tesseract_ben / PARSeq_ext / Bodhan) on the complete 15,268-class table. This packet designs, on paper only, what an expansion would have to look like to reach 50% substitution coverage per engine, using the ranked gap list VV-007 already produced. No candidate is generated, rendered or synthesised; no config is replaced. Any actual expansion remains an owner decision.",
+  "source_evidence": {
+    "source_return": "05_returns/vault_vision/VV-2026-12-06-007_return.md",
+    "l1_verification_event": "02_memory/events/2026-12-06_vv_007_verified_001.json",
+    "complete_table": "harness/hack7/analysis/VV-L21/full_coverage_20261206/confusion_classes_full.csv (15,268 rows, sha256 9035cb0c5d44f989c85f7f9ba8bb74505f76d1704b0812457f7f2063cd5d4d0f)",
+    "ranked_gap_list": "harness/hack7/analysis/VV-L21/full_coverage_20261206/coverage_gap_ranked_full.csv (sha256 b483235bd23e7e6993c2cc4a546c423fe61150151dfbc7cf286a9f887b580423)",
+    "coverage_report": "harness/hack7/analysis/VV-L21/full_coverage_20261206/coverage_report_full.json (sha256 61bc98ff1603f81d0f03aaaaf2bd7c25eaf15bd3442733f024790c25841bd32d)",
+    "measured_candidate_coverage": "PARSeq_bn 663/10,776 = 6.15%; Tesseract_ben 0/8,185 = 0.00%; PARSeq_ext 149/952 = 15.65%; Bodhan 700/3,290 = 21.28% (exact raw tuple match, no family match, no normalization)",
+    "all_class_thresholds": "Substitution classes needed for 50/80/90/95% of edit mass: PARSeq_bn 854/3,618/4,696/5,235; Tesseract_ben 1,101/3,455/4,274/4,683; PARSeq_ext 240/526/621/669; Bodhan 276/1,127/1,456/1,621",
+    "top_unhit_matra_conjunct_gaps": "PARSeq_bn: ম→মা (24), তে→␠ (23), র→রু (23); Tesseract_ben: বা→␠ (13), কে→e (12), লে→e (11); PARSeq_ext: কি→ফি (3), ন্ড→ণ্ড (3), রা→রো (3); Bodhan: জে→ডো (8), প্র→প (8), ল→লা (8)"
+  },
+  "instructions": [
+    "Task 0 — Named WT block first (board rule). harness/PASTES.md (ACTIVE Phase 1 block) authorises only dispatched Hack7 workers running named WT blocks from harness/hack7/tasks/WT-*.md. Before any analysis, create harness/hack7/tasks/WT-VV-L21-EXPAND-20261206.md with Status: ACTIVE, this packet id (VV-2026-12-06-008), scope, hard limits and closeout mirroring the VV-007 WT file pattern, then work only under that block and close it (Status: CLOSED with result) in the return. If you judge even this insufficient authority, decline again plainly and stop — do not touch VV-007 artefacts either way.",
+    "Skill block first, then read this packet, 05_returns/vault_vision/VV-2026-12-06-007_return.md and the VV-007 coverage artefacts listed in source_evidence.",
+    "Task 1 — Expansion sizing. From confusion_classes_full.csv, for each engine compute the minimal set of additional matra/conjunct substitution classes (taken from the ranked gap list, highest count first) that, added to the existing 68 candidates, reaches 50% of that engine's substitution edit mass. Report: number of added classes, resulting candidate-set size per engine and as a union across engines, and the exact edit-mass numerator/denominator. Repeat for 80% as a reference point only.",
+    "Task 2 — Diminishing returns. Report the marginal coverage gain of the 1st, 10th, 50th and 100th added class (per engine, or state plainly if an engine needs fewer), so the cost of the long tail is visible rather than hidden behind a single threshold number.",
+    "Task 3 — Cross-engine overlap. State how many of the proposed additional classes are shared between engines (same ref→pred tuple) versus engine-specific, and whether one union set or per-engine sets better match the candidate config's existing structure in harness/hack7/pilot/hard_negatives_v1.json. Do not restructure that config.",
+    "Task 4 — Proposal artefact only. Write the proposed expansion as a new sidecar file (e.g. harness/hack7/analysis/VV-L21/expansion_design_20261206/) clearly labelled PROPOSAL_NOT_APPROVED, with the same tuple schema as hard_negatives_v1.json. Do not edit, replace or extend hard_negatives_v1.json itself. No generation, rendering, synthesis or transcription of any candidate.",
+    "Task 5 — Write the return to 05_returns/vault_vision/VV-2026-12-06-008_return.md (copy into the CP from your workspace if permitted, otherwise state so and give the in-repo path), with sha256 for every artefact touched or created, inputs hashed, and the exact reproducing command. Append PASS lines to harness/STATUS.log and update harness/hack7/BACKLOG.md VV-L21 row with the measured expansion sizes."
+  ],
+  "acceptance_criteria": [
+    "Per-engine minimal additional-class counts to reach 50% substitution coverage are reported with exact numerators/denominators, recomputable from confusion_classes_full.csv.",
+    "Marginal-gain figures for the 1st/10th/50th/100th added classes are reported (or the smaller set size stated plainly).",
+    "Cross-engine overlap of proposed classes is quantified; the union-vs-per-engine recommendation is stated as a recommendation, not a decision.",
+    "hard_negatives_v1.json is byte-unchanged (sha256 03c90b7d8eab9a55783dfd24b5c2f0dbfd38b407bc4296f25c1e88923ea6fc4d); the proposal lives only in a new sidecar labelled PROPOSAL_NOT_APPROVED.",
+    "No candidate generation/render/synthesis, no weights/torch/GPU/MPS/training/inference/download/Sarvam call, no tokenizer vocabulary change; CV.PILOT and OCR_PAUSED untouched; VV-005/006/007 artefacts not rewritten; no git push, no deletion, no Vinay contact.",
+    "R-LEAK 78.9% (4,218/5,344) and M2 Picker summary-only disclosures restated in the return; no VV-L22(c) freeze claimed."
+  ],
+  "deadline": null,
+  "dependencies": [
+    "VV-2026-12-06-007 artefacts in harness/hack7/analysis/VV-L21/full_coverage_20261206/ exactly as L1-verified",
+    "harness/hack7/pilot/hard_negatives_v1.json read-only (68 candidates, PREPARATION_ONLY_NOT_RENDERED)",
+    "CPU-only, local files only"
+  ],
+  "excluded_scope": [
+    "No approval, generation, rendering or synthesis of any expanded candidate set — design and arithmetic only.",
+    "No change to hard_negatives_v1.json, the confusion table, or any VV-005/006/007 artefact.",
+    "No VV-L15 pilot-base decision, no VV-L23 scope (30-row check / dhash eyeballs remain UNROUTED awaiting Srujan), no CV.PILOT, no OCR_PAUSED change.",
+    "No product/, docs/canon/, data/ or level2/ edits."
+  ],
+  "confidence": "high",
+  "approval_required": false,
+  "delivery_status": "completed",
+  "acknowledged": true,
+  "delivery_endpoint": "codex/gpt-6-luna",
+  "amendment_note": "Amended 17:39 IST after first assigned lead (694bcc5c) declined on the PASTES.md board rule (no named WT block). Task 0 added: create WT-VV-L21-EXPAND-20261206.md first. Scope, boundaries and acceptance criteria otherwise unchanged.",
+  "l1_verification_event": "02_memory/events/2026-12-06_vv_008_verified_001.json",
+  "return_path": "05_returns/vault_vision/VV-2026-12-06-008_return.md (L1-copied byte-identical from South workspace)",
+  "return_sha256": "15a59ee222dfbce7ecb0ca897c617de5f5f966da681d91cc5f19f30f32e081b5"
+}

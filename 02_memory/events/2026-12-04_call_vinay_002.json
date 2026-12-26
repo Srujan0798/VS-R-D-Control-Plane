@@ -1,0 +1,118 @@
+{
+  "event_id": "2026-12-04_call_vinay_002",
+  "recorded_at": "2026-12-04T23:10:00+05:30",
+  "recorder": "VS-PORTFOLIO-ORCHESTRATOR (L1, opencode)",
+  "kind": "CALL_INGESTION",
+  "source": {
+    "audio": "02_memory/sources/audio/Vinay Gahlot(00917976828201)_20261204134750.mp3",
+    "sha256": "be768dd47986b171716f48b44bc3f13c2adba3060e5a89c0e632975b5b0814ad",
+    "transcript": "02_memory/sources/transcripts/local_whisper/Vinay_Gahlot_20261204134750.txt",
+    "call_date": "2026-12-04 13:47 IST",
+    "duration_min": 17,
+    "segments": 298,
+    "tool": "mlx-whisper large-v3-turbo (local, reinstalled per standing orders B7/B16)"
+  },
+  "extractions": [
+    {
+      "id": "C10-1",
+      "class": "FRICTION",
+      "t": "0-19s",
+      "text": "Vinay saw Srujan's update text: 'these are agent generated things... where is your thinking, what's next to do'",
+      "impact": "PORTFOLIO",
+      "note": "Reinforces PF-L01 with urgency: every update must open with Srujan's own next-step thinking, not agent prose. Reporting rule upgraded."
+    },
+    {
+      "id": "C10-2",
+      "class": "REQUEST",
+      "t": "57-81s",
+      "text": "'we should complete the next 12 companies... from where you got the data... you created the proper data sets for them? Can you share those data with me'",
+      "impact": "RAG-RL",
+      "note": "Vinay asks for the 12-company datasets/filings. Matches the send package offer (3,194 files). RR-L15."
+    },
+    {
+      "id": "C10-3",
+      "class": "STATUS",
+      "t": "81-146s",
+      "text": "A folder previously shared via WhatsApp would not reopen for Vinay; access fixed during the call ('are you able to access them now' -> 'Yes, I got it')",
+      "impact": "RAG-RL",
+      "note": "Verify which folder was re-shared; note Drive/WhatsApp share fragility. RR-L15b."
+    },
+    {
+      "id": "C10-4",
+      "class": "QUESTION",
+      "t": "96-105s",
+      "text": "Vinay: which method exactly are we experimenting - not clear from the text. Srujan: the long timing experiment, 300 calls, 32 minutes",
+      "impact": "RAG-RL",
+      "note": "Method clarity in reports still insufficient; short note now says checker-not-STAIR. RR-L16a."
+    },
+    {
+      "id": "C10-5",
+      "class": "FACT",
+      "t": "242-330s",
+      "text": "Nailesh messaged Vinay about agents/models; Vinay directed him to chat with Srujan about agent setup. Srujan's stack: X CLI + one cloud subscription + mainly free models; Grok sub via pricing glitch (Rs.3000 tier for Rs.700)",
+      "impact": "PORTFOLIO",
+      "note": "PF-L10: intro to Nailesh pending Srujan's own chat. Stack disclosure to Vinay is fine (paid/free mix)."
+    },
+    {
+      "id": "C10-6",
+      "class": "ASSIGNMENT",
+      "t": "391-421s",
+      "text": "Srujan: Medical 'completed... got some results and some output' but 'I haven't reviewed it... kept in hold'. Vinay: 'just review it and share it with me'",
+      "impact": "MEDICAL",
+      "note": "MD-L04: review Medical results and share aggregates with Vinay. Patient data stays local; aggregates only."
+    },
+    {
+      "id": "C10-7",
+      "class": "FACT",
+      "t": "436-601s",
+      "text": "Vinay shared his own Hugging Face fine-tuning experiment to find which page holds financial figures (2.1 CR, 11 CR, 30 CR); ChatGPT (even with plugins) misread crore figures into wrong zero counts; Srujan explained plugins/Deep Research and why local IDE/ADE agents outperform online agents",
+      "impact": "RAG-RL",
+      "note": "RR-L16 verified against transcript (`07:16-10:01`): Vinay ran the HF/ChatGPT crore experiment; Srujan answered with plugin/local-agent advice."
+    },
+    {
+      "id": "C10-8",
+      "class": "DECISION",
+      "t": "601-917s",
+      "text": "Srujan pitched ADE (Agent Development Environment) harnesses after IDEs (Orca orca.dev, T3, Paradev, sending @alexmichael chart IMG-20261203-WA0008.jpg at 13:59 IST) as 'the harness and the OS' running free/open locally with own/on-prem providers, and suggested developers set them up on the server side; Vinay confirmed deleting Claude Desktop for privacy concerns and backed the direction",
+      "impact": "PORTFOLIO",
+      "note": "PF-L11 verified against transcript (`10:01-15:17`): ADE pitch + developer/server setup suggestion = Srujan; privacy constraint + buy-in = Vinay."
+    },
+    {
+      "id": "C10-9",
+      "class": "RESOURCE",
+      "t": "918-948s",
+      "text": "Vinay offered an extra MacBook, to be repaired at an Apple center first and kept free of proprietary information for ADE experiments",
+      "impact": "PORTFOLIO",
+      "note": "PF-L11b: Vinay's spare laptop offer for clean ADE testing."
+    },
+    {
+      "id": "C10-10",
+      "class": "RELATIONSHIP",
+      "t": "422-436s",
+      "text": "'if we are able to do these things, we can build a business around that'",
+      "impact": "PORTFOLIO",
+      "note": "Positive; ties the three pipelines to the business case."
+    },
+    {
+      "id": "C10-11",
+      "class": "FACT",
+      "t": "949-289s",
+      "text": "Srujan's method shared with Vinay: read who COMMENTS on posts, then their followers, to find top AI people; Vinay asked for Srujan's follower list",
+      "impact": "PORTFOLIO",
+      "note": "PF-L05 follow-up: X following method defined by Vinay himself."
+    }
+  ],
+  "routing": {
+    "RAG-RL": "RR-L15 (share datasets - send package ready), RR-L16 (page-finder fine-tune hypothesis; await Vinay's samples), RR-L16a (method clarity). NO new run; Reliance ruling stands.",
+    "MEDICAL": "MD-L04: review results and prepare Vinay-shareable aggregate summary (no patient data). New paste packet required.",
+    "VAULT_VISION": "NO_CHANGE",
+    "PORTFOLIO": "Reporting friction C10-1 (upgrade PF-L01 practice), Vinay directive: developers to set up ADEs + server side (PF-L11 corrected), Nailesh PF-L10, spare MacBook PF-L11b (attribution to verify)."
+  },
+  "conflicts": "None with prior decisions. C10-6 Medical 'completed' is Srujan's call statement; actual state: W3.6a repair rerunning, W4.4 verified - so 'review then share' is consistent with the honest path.",
+  "unresolved": [
+    "Which shared folder broke and was fixed (ask Srujan only if it recurs)",
+    "Vinay's fine-tune data samples not yet arrived",
+    "Nailesh chat timing (Srujan's personal action)"
+  ],
+  "revised": "2026-12-05T16:25 IST v3 - verified directly against timestamped transcript call_2026-12-04_1347.ts.txt and WhatsApp export _chat_2026-12-05.txt: 07:16-08:33 HF/ChatGPT crore experiment is Vinay's; 08:44-15:17 plugins + ADE pitch (Orca, T3, Paradev, IMG-20261203-WA0008.jpg) + developer/server setup suggestion is Srujan's; 15:19-15:44 spare MacBook offer is Vinay's."
+}

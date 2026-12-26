@@ -1,0 +1,88 @@
+{
+  "event": "FREELLMAPI_ROUTE_VERIFICATION_AND_L1A_RECOVERY_2026-12-22",
+  "timestamp_ist": "2026-12-22T21:45:00+05:30",
+  "actor": "VS-L2-ORCHESTRATOR",
+  "trigger": "Owner instruction: use the freellmapi key and every other available key, check what the backend actually serves, and complete both themes; read all protocol MDs and the latest Vinay calls.",
+  "scope": "Route verification, lane recovery, standing-order route table, watchdog retarget. No project code, no project repository edits, no external communication, no ownership or commitment changes.",
+  "backend_discovery": {
+    "freellmapi": {
+      "configured_in": "~/.config/opencode/opencode.json (provider id 'freellmapi')",
+      "base_url": "http://127.0.0.1:31415/v1",
+      "app": "/Applications/FreeLLMAPI.app (pid 35117, up 1h08m at check time)",
+      "api_key": "present in opencode config and opencode auth.json; value never printed or logged",
+      "models_served": 325,
+      "upstream_keys": 12 (nvidia, google, groq, ovh, kilo, zhipu and others per proxy log)",
+      "models_exposed_to_paseo": 27,
+      "log": "~/Library/Application Support/FreeLLMAPI/logs/freeapi.log"
+    },
+    "other_keys_found": {
+      "perplexity": "two org keys in ~/.config/opencode/keys-backup-local.txt wired to providers pplx-orch-a / pplx-orch-b (orchestrator endpoint, 2 models each)",
+      "opencode_auth_json": "providers 'minimax-coding-plan' and 'freellmapi' (api type)",
+      "paseo_providers_available": "claude, codex, copilot, opencode, antigravity, glm-acp-agent, minimax-code, grok, nvidia-nim; hermes reports internal error; pi/omp/muse disabled"
+    }
+  },
+  "measured_routes": {
+    "method": "one short chat completion per model against the freellmapi endpoint, HTTP status and total time recorded; no long agent turn was benchmarked",
+    "working": [
+      {"model": "freellmapi/gemini-3.5-flash-lite", "http": 200, "seconds": 1.48, "context": 800000},
+      {"model": "freellmapi/nemotron-3-ultra-550b", "http": 200, "seconds": 0.84, "context": 800000},
+      {"model": "freellmapi/nemotron-3.5-lightning", "http": 200, "seconds": 1.79, "context": 838860},
+      {"model": "freellmapi/qwen3.8-27b", "http": 200, "seconds": 0.94, "context": 209600},
+      {"model": "freellmapi/llama-3.3-70b", "http": 200, "seconds": 0.71, "context": 104857},
+      {"model": "freellmapi/auto", "http": 200, "seconds": 0.51, "context": 209715},
+      {"model": "freellmapi/kilo-auto", "http": 200, "seconds": 1.11, "context": 204800},
+      {"model": "freellmapi/free-router", "http": 200, "seconds": 1.44, "context": 160000},
+      {"model": "freellmapi/gemini-3.6-flash", "http": 200, "seconds": 29.3, "context": 838860, "note": "works but too slow for lane duty"}
+    ],
+    "failing": [
+      {"model": "freellmapi/glm-5.3-flash", "result": "no response in 70 s (nvidia upstream header timeout)"},
+      {"model": "freellmapi/gemini-3.5-flash", "result": "no response in 40 s"},
+      {"model": "freellmapi/gemini-3.8-flash", "result": "HTTP 502 upstream_error"},
+      {"model": "freellmapi/glm-4.7-flash", "result": "HTTP 502 timeout (zhipu)"},
+      {"model": "freellmapi/glyph-cluster", "result": "HTTP 502"},
+      {"model": "freellmapi/nemotron-3-super-120b", "result": "HTTP 503 no provider key configured"},
+      {"model": "freellmapi/minimax-m3.1-flash", "result": "HTTP 429 keys paused by provider free limits"},
+      {"model": "freellmapi/qwen3.5-397b", "result": "HTTP 429 keys paused by provider free limits"}
+    ],
+    "root_cause_of_lane_failures": "The proxy log shows nvidia/z-ai/glm-5.3-flash attempts ending in 'client disconnected mid-attempt' after ~60 s. The same model family is what the L1/L0 lanes were running on, which is why L1-A died at 21:22 IST with 'Timed out waiting for response headers'. groq-backed and gemini-3.5-flash-lite routes answer in about one second."
+  },
+  "actions_taken": [
+    "L1-A 139eff86-7f88-4cd0-b93b-0675b94e95f1: model switched IN PLACE from opencode/nvidia/z-ai/glm-5.3-flash to opencode/freellmapi/gemini-3.5-flash-lite. Session preserved (no respawn). Resume order sent naming its ledger and version contract and the verified route table. Confirmed RUNNING at 21:32 IST on the new model.",
+    "Rewrote section 6 (route discipline) of 04_dispatch/central/L1_STANDING_ORDER_UNIFIED_2026-12-22.md with the measured table, the context-window rule, the do-not-use list and the in-place-switch repair playbook.",
+    "Watchdog schedule 31f1c2d9 retargeted off the degraded nvidia route onto a verified freellmapi route with the same playbook."
+  ],
+  "lane_state_after": {
+    "THEME_A_L1": {"agent": "139eff86-7f88-4cd0-b93b-0675b94e95f1", "model": "freellmapi/gemini-3.5-flash-lite", "state": "running"},
+    "THEME_A_L0": {"agent": "ce8cef3c-e163-4934-947a-740b1b487134", "model": "nvidia/z-ai/glm-5.3-flash", "state": "running", "work": "TA-V1.3 Hosted & Closed in /Users/srujansai/Desktop/ZEE"},
+    "THEME_B_L1": {"agent": "868cabb0-50ac-403b-ba23-d3a86af89698", "model": "nvidia/z-ai/glm-5.3-flash", "state": "running"},
+    "THEME_B_L0": {"agent": "724137ad-b804-4695-ba2d-34b73fc73587", "model": "nvidia/z-ai/glm-5.3-flash", "state": "running", "work": "TB-V1.2 manual-test release"}
+  },
+  "sources_read_this_turn": {
+    "protocols": [
+      "00_governance/CURRENT_PROTOCOLS_2026-12-22_UNIFIED_FINAL/GOVERNING_FINAL_OPERATING_CONTRACT.md",
+      "00_governance/CURRENT_PROTOCOLS_2026-12-22_UNIFIED_FINAL/L1_L0_WORKER_EXECUTION_AND_COMMUNICATION.md",
+      "00_governance/CURRENT_PROTOCOLS_2026-12-22_UNIFIED_FINAL/THEME_A_CONTRACT_OCR_COMPLETE_PRODUCT_CONTRACT.md",
+      "00_governance/CURRENT_PROTOCOLS_2026-12-22_UNIFIED_FINAL/THEME_B_VIDEO_RAG_COMPLETE_PRODUCT_CONTRACT.md",
+      "00_governance/CURRENT_PROTOCOLS_2026-12-22_UNIFIED_FINAL/04_THEME_A_THEME_B_COMPLETE_PRODUCT_CONTRACT.md",
+      "00_governance/CURRENT_PROTOCOLS_2026-12-22_UNIFIED_FINAL/SOURCE_INVENTORY_AND_TRANSCRIPT_TRUTH.md",
+      "00_governance/CURRENT_PROTOCOLS_2026-12-22_UNIFIED_FINAL/PROTOCOL_UPDATE_SOURCE_RECONCILIATION_AND_CLEANUP.md",
+      "00_governance/CURRENT_PROTOCOLS_2026-12-22_UNIFIED_FINAL/L2_OWNER_TRAINING_AND_L1_MONITORING.md",
+      "04_dispatch/central/L1_STANDING_ORDER_UNIFIED_2026-12-22.md",
+      "04_dispatch/central/L1_LANE_STATE_2026-12-22.md"
+    ],
+    "calls": [
+      "02_memory/events/2026-12-21_call_vinay_1629.json (16 items, segment-cited)",
+      "02_memory/events/2026-12-20_call_vinay_2004.json (12 items, segment-cited)",
+      "02_memory/knowledge/calls/CALLS_MAIN_FINDINGS_2026-12-22.md"
+    ],
+    "note": "No 22 Dec call recording exists on this Mac: newest audio is 21 Dec 16:29, newest WhatsApp export ends 18 Dec 22:09. The protocol set's own source inventory flags the same gap."
+  },
+  "honest_limits": [
+    "Each route was verified with one short completion, not a long tool-using agent turn. A model that answers a 20-token prompt in 1 s may still degrade under a 200K-token agent turn.",
+    "Free upstream keys pause without warning (429 observed on two models). Route health must be re-checked, not assumed.",
+    "L1-B, L0-A and L0-B are still on the degraded nvidia glm-5.3-flash route. They are progressing, so they were not disturbed mid-turn; the standing order now tells them to switch in place if they error.",
+    "The 27 freellmapi models exposed to Paseo are a subset of the 325 the proxy serves; gpt-oss-120b answered in 0.34 s but is not in the Paseo-visible list."
+  ],
+  "external_sends": "none",
+  "ownership_or_commitment_changes": "none"
+}

@@ -1,0 +1,44 @@
+{
+  "always_on_skills": ["graphify", "catchup", "readchk", "nba", "factchk", "mandela", "ssotize", "laya-gate", "ecc:deep-research", "ecc:research-ops", "ecc:ecc-guide", "ecc:ecc-recipes", "ecc:market-research", "ecc:scientific-thinking-literature-review", "ecc:eval-harness", "ecc:benchmark-methodology", "ecc:pytorch-patterns", "ecc:mle-workflow", "ecc:verification-loop", "ecc:unified-memory", "ecc:terminal-ops", "ecc:council-multi-model", "ecc:living-docs-governance", "ecc:santa-method", "ecc:loop-design-check", "ecc:security-review", "ecc:product-lens", "ecc:operator-approval-loop", "ecc:cost-tracking", "superpowers:systematic-debugging", "superpowers:verification-before-completion", "superpowers:dispatching-parallel-agents", "workflow-authoring", "anthropic-skills:docs"],
+  "packet_id": "MD-2026-12-11-035",
+  "supersedes": "MD-2026-12-11-034",
+  "source_event_id": "2026-12-11_owner_p05_live_raw_restart_directive_001",
+  "created_at": "2026-12-11T03:05:00+05:30",
+  "target_project": "medical_dataset",
+  "target_agent_id": "de58a69b-0aca-48d7-9214-748207039e1f",
+  "classification": "MEDICAL_SPECIFIC_SNAPSHOT_RAW_RECONSTRUCTION_CORPUS_CORRECTION",
+  "priority": "HIGH",
+  "summary": "MD-034 is superseded: its verifier passed, but the reference builder used CP source selectors, so the resulting files are CP-derived rather than Medical session memory. Rebuild from Medical-specific sources using the RAG-style snapshot builder. G-PHI remains closed and no raw/session content may be exposed to hosted models or CP.",
+  "source_evidence": {
+    "owner_event": "02_memory/events/2026-12-11_owner_p05_live_raw_restart_directive_001",
+    "reference_snapshot_builder": "_inbox_from_L1/reference_session_reconstruction/session_snapshot.py",
+    "reference_raw_builder": "_inbox_from_L1/reference_session_reconstruction/build_raw_session_inputs.py",
+    "reference_verifier": "_inbox_from_L1/reference_session_reconstruction/verify_raw_session_inputs.py",
+    "invalid_cp_derived_files": "work/synth/md034_cp_derived_invalid/ (quarantined; not canonical Medical memory)",
+    "paseo_agents": "~/.paseo/agents/Users-srujansai-Desktop-Med Dataset (31 agent JSON files observed)",
+    "claude_dirs": "~/.claude/projects/-Users-srujansai-Desktop-Med-Dataset and -Users-srujansai-Desktop-Med-Dataset-harness (one JSONL each observed)",
+    "grok": "~/.grok/sessions/%2FUsers%2Fsrujansai%2FDesktop%2FMed%20Dataset (one matching summary observed)",
+    "opencode": "~/.local/share/opencode/opencode.db sessions where directory exactly equals /Users/srujansai/Desktop/Med Dataset"
+  },
+  "instructions": [
+    "Do not run the old CP reference builder again. It remains useful only for format concepts, not Medical source selection. Use the RAG-style session_snapshot/build/verify scripts as reference and adapt every project constant and every source query to Med Dataset.",
+    "Required selectors: PROJECT=/Users/srujansai/Desktop/Med Dataset; PASEO_AGENTS=~/.paseo/agents/Users-srujansai-Desktop-Med Dataset; CLAUDE_DIRS=the two Medical directories named in source_evidence; GROK_DIR=~/.grok/sessions/%2FUsers%2Fsrujansai%2FDesktop%2FMed%20Dataset; OpenCode session directory exactly /Users/srujansai/Desktop/Med Dataset. Do not include CP/RAGRL/South/mediaCell sessions except as explicitly labelled cross-project evidence with a documented reason.",
+    "Use deterministic local-only processing. Do not read, print, grep, quote or return session/patient content to the hosted agent. Adapt code from schemas and path metadata only; stdout and returns are counts, paths, hashes and non-content error types. No raw export or evidence entries with message bodies leave Medical.",
+    "Build Medical project-root raw.md and raw_refined.md plus research_notes/session_reconstruction/RAW_INPUTS_EVIDENCE.json and content-addressed snapshots. Preserve owner text separately from agent/harness input, source/text hashes, chronological order, duplicate links, review queue and declared gaps. Remove/replace RAG-specific sealed-return checks in the verifier with Medical gates (live detector dea4fa66, MD-031 sidecar-only, holdouts/protected files unchanged).",
+    "Run an independent project-local verifier that actually recomputes Medical source coverage and exits nonzero on failure. A PASS over CP-derived files is not acceptable. Confirm zero CP/RAGRL source paths unless explicitly labelled cross-project. Validate counts against live Medical sources and snapshot recounts.",
+    "Append STATUS with exact counts/hashes/gaps and keep MD-034 as a superseded historical return. Write a new MD-035 return to CP with a clear correction explaining why MD-034 was superseded, the exact Medical selectors, independent verification output and no patient/session content exposure.",
+    "After acceptance, use the incremental snapshot refresh for idle restart only when genuine unblocked work exists. Medical real-data, listening, adoption, remediation and release gates remain closed."
+  ],
+  "acceptance_criteria": [
+    "Medical raw.md/raw_refined.md/evidence are generated only from the required Medical selectors and quarantined CP-derived files are not used as canonical inputs.",
+    "Independent project-local verifier exits 0 and recomputes Medical source counts, provenance, hashes, owner/agent separation and refined coverage.",
+    "No CP/RAGRL source paths appear unless separately labelled and justified; no patient/session content is exposed to hosted providers or CP.",
+    "MD-034 is explicitly superseded in the MD-035 return and current STATUS; live detector and protected files are unchanged.",
+    "Incremental snapshot refresh and idle-restart procedure are executable without reopening real audio/ASR/remediation/adoption/release."
+  ],
+  "excluded_scope": ["No CP/RAGRL/South/mediaCell corpus substitution", "No patient/session content in prompts/tool results/CP", "No real audio/ASR/remediation/adoption/release", "No external contact, git push or rm"],
+  "delivery_status": "ready_for_dispatch",
+  "acknowledged": false,
+  "confidence": "high for source-selector defect and privacy boundary; unknown for true Medical coverage until rebuilt",
+  "return_path": "05_returns/medical_dataset/MD-2026-12-11-035_return.md"
+}

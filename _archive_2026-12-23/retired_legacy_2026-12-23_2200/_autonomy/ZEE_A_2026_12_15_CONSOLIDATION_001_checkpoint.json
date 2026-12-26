@@ -1,0 +1,41 @@
+{
+  "packet_id": "ZEE-A-2026-12-15-CONSOLIDATION-001",
+  "status": "COMPLETED_BY_WORKER",
+  "worker": "L0 execution worker (ZEE Theme A Contract OCR)",
+  "target_l1": "b0eedd8d-c199-4880-b653-508e785852be",
+  "timestamp": "2026-12-15T13:00:00+05:30",
+  "frozen_runner_sha256": "e33bd2c7571245349dabb08625716759f030de441f4179232bddcff0e381c91f",
+  "original_artifacts_integrity": {
+    "adwise_candidate_v3_final_audited.json": "808e5a299f68f9e161dff2ed79d642f98f8685b26d6e3cbcdf98ef41c9271997",
+    "dubuzz_candidate_v3_final_audited.json": "b12a070163ff649d875c3011c63b79431981296eede7a24fc085dd536482c15c",
+    "etisalat_candidate_v3_final_audited.json": "a139b0278b177641f9b5633210c468d78b416baca28f72e83ee0aba6c8602f7b"
+  },
+  "deliverables": {
+    "new_script": "contract_ocr/recovery_002/reselect_consolidated.py",
+    "new_outputs": [
+      "contract_ocr/recovery_002/scanned_remote/adwise_candidate_v3_consolidated_fixed.json",
+      "contract_ocr/recovery_002/scanned_remote/dubuzz_candidate_v3_consolidated_fixed.json",
+      "contract_ocr/recovery_002/scanned_remote/etisalat_candidate_v3_consolidated_fixed.json"
+    ],
+    "changed_attributes_count": {
+      "adwise": 8,
+      "dubuzz": 5,
+      "etisalat": 6
+    }
+  },
+  "adjudication": {
+    "watch_a_wrong_row": "Adwise p1 permitted_languages correctly re-selected to p2 'Hindi Language' (conf 1.0). Dubuzz and Etisalat findings reviewed against per-page OCR evidence; verified valid substantive candidates or correctly re-selected.",
+    "watch_b_duplicate_clauses": "Specific restrictions and territory attributes re-evaluated across contracts; fixed where junk tokens or overlapping text caused duplication."
+  },
+  "verification": {
+    "verifier_run": "PASS for all 3 newly consolidated outputs (14/14 FOUND each).",
+    "semantic_check": "Executed successfully (6 findings logged, including adjudicated items).",
+    "pytest": "45 passed, 5 warnings in 26.48s (local Python 3.14 environment collectable subset)."
+  },
+  "boundaries_preserved": {
+    "frozen_runner": "Byte-identical before and after (sha256 e33bd2c7571245349dabb08625716759f030de441f4179232bddcff0e381c91f).",
+    "gpu_jobs": "None started. Zero OCR re-runs.",
+    "nilesh_processes": "Untouched.",
+    "external_comms": "None."
+  }
+}

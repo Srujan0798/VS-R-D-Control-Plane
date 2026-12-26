@@ -1,0 +1,60 @@
+{
+  "event_id": "2026-12-06_vv_026_verified_001",
+  "ts": "2026-12-07T12:20:00+05:30",
+  "type": "L1_RETURN_VERIFICATION",
+  "project": "vault_vision",
+  "packet_id": "VV-2026-12-06-026",
+  "executing_agent_id": "fd00ab4a-0166-4163-a60e-9d81d3f986e3",
+  "agent_lifecycle_at_verification": "finished",
+  "return_path": "05_returns/vault_vision/VV-2026-12-06-026_return.md",
+  "return_sha256": "a5fd21a9dbb8fe670257a1ecdceec49c776f38fa0650cfb5ebae0ed263872ce1",
+  "verdict": "PASS, no defects in the work. One governance defect in L1's own dispatch note (wrong packet sha prefix), corrected here; the packet file itself is intact and byte-identical in both locations.",
+  "claims_confirmed": [
+    {
+      "claim": "Return a5fd21a9... now present in CP 05_returns/vault_vision/ and byte-identical to the South copy (L1 cp -p + cmp clean). The lead correctly flagged that the CP copy was missing and that L1 had to perform it — that gap is now closed",
+      "evidence": "L1 cp + shasum both paths + cmp",
+      "confidence": "high"
+    },
+    {
+      "claim": "Canon baseline unmoved: South/docs/canon/10_M1/01_DESIGN.md = ba6d2bf2c811dc1467c3811c0813cda5ee8d8f75c5d6a1f8415ac44f3ccb6989, 16923 bytes — matches the return's stated sha and size exactly",
+      "evidence": "L1 shasum -a 256 + wc -c at 12:16 IST",
+      "confidence": "high"
+    },
+    {
+      "claim": "Export search verdict NOT FOUND is honest and exhaustive across the classes claimed: docs/ (filename pass on *methodolog*/*architect*/*revised*/*m1*design*), harness/hack7/research/ (19 files, all OCR-model research cards — surya, LightOn, Sarvam, LlamaIndex, tokenizer), docs/campaign/ (only m2_sweep recovered copies, none a design export). Related captures exist but score 0/18 exact heading overlap against canon, with the metric self-check reported (18/18 vs itself, 7/18 vs M2 design). No URL guessed, no web access",
+      "evidence": "return §2 per-location verdict lines read by L1",
+      "confidence": "high"
+    },
+    {
+      "claim": "DIFF_PROTOCOL.md 73191de8... is correctly labelled PROPOSAL_NOT_APPROVED and CONDITIONAL, with the canon-wins conflict default flagged for owner confirmation rather than silently adopted",
+      "evidence": "return §4 read by L1",
+      "confidence": "high"
+    },
+    {
+      "claim": "Disclosures carried forward and not overstated: R-LEAK remains 78.9% (4,218/5,344) and is explicitly non-independent error evidence, not validation, and does not freeze VV-L22(c); M2 Picker remains summary-only aggregate (n=5,344, exact 4,067, WRR 0.761) excluded from row-wise counts; CV.PILOT unsigned (CV.PILOT.waiting empty, e3b0c442...); no live OCR_PAUSED file, only the untouched lifted marker",
+      "evidence": "return disclosures section read by L1",
+      "confidence": "high"
+    },
+    {
+      "claim": "Task 0 discipline held: WT-VV-L09-SPEC-20261206.md created Status: ACTIVE before any census, header now CLOSED with Result (dab29f60...)",
+      "evidence": "return Task 0 line read by L1",
+      "confidence": "high"
+    }
+  ],
+  "defects_found_in_the_return": [],
+  "governance_defect_in_l1_dispatch": {
+    "defect": "The MD/VV dispatch note for VV-026 claimed packet sha256 prefix 1e4f...; the packet file on disk actually hashes to 2f216057e9f6816f96d3c40d40d57f2255c0ea37fae03f14918fa56e2fc95736.",
+    "l1_resolution": "Verified at 12:17 IST that CP outbox VV-2026-12-06-026.json and South/_inbox_from_L1/VV-2026-12-06-026.json both hash to 2f216057... and are cmp-clean against each other. The packet content is intact and identical in both locations; only the sha string in L1's dispatch prose was wrong. No packet content was altered and no lead acted on a wrong artefact.",
+    "corrected_packet_sha256": "2f216057e9f6816f96d3c40d40d57f2255c0ea37fae03f14918fa56e2fc95736",
+    "lesson": "L1 must hash a packet file before quoting its sha in a dispatch message, rather than quoting a planned or remembered value."
+  },
+  "substantive_finding": "The M1 Council-of-Kangs design comparison cannot proceed on evidence currently in the workspace, and that is now established rather than assumed. The canon side is fully baselined and hashed (18 headings inventoried), but no text export of either Google doc exists in docs/, the research folder, the campaign folder, or git history, and the related architecture captures that do exist share 0/18 exact headings with canon — so they are not substitutes and must not be used as such. The comparison protocol is drafted and explicitly unapproved, with seven specific owner export requests (TBD-1..7) raised. VV-L09 is therefore blocked on owner input, not on engineering.",
+  "risks_carried_forward": [
+    "VV-L09 is blocked pending owner TBD-1..7 exports; no further VV-L09 progress is possible without them, and no substitute source may be used.",
+    "R-LEAK 78.9% is non-independent and must not be presented as validation or used to freeze VV-L22(c).",
+    "CV.PILOT remains unsigned, so all Vault Vision work stays CPU/read-only census; no GPU or MPS work is authorised.",
+    "The canon-wins conflict default in DIFF_PROTOCOL is flagged for owner confirmation, not settled."
+  ],
+  "next_dispatch": "VV-2026-12-06-027 (read-only consolidation of all outstanding Vault Vision owner-decision items into one ranked decision queue with evidence and blocking impact) — keep-working directive, fresh subq lead",
+  "confidence": "high"
+}

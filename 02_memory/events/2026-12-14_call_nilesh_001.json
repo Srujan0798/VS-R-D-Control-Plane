@@ -1,0 +1,44 @@
+{
+  "event_id": "2026-12-14_call_nilesh_001",
+  "recorded_at": "2026-12-15T02:35:00+05:30",
+  "recording_date": "2026-12-14",
+  "source": {
+    "type": "phone_call_recording_with_transcript",
+    "audio": "02_memory/sources/recordings/2026-12-14/Nilesh(08290290059)_20261214125211.mp3",
+    "audio_sha256": "8b0ab80337e52753d824d177e844ffdedd78ba2ff3071953df166a7aa5d04a86",
+    "transcript": "02_memory/sources/recordings/2026-12-14/nilesh_20261214_1252_transcript.txt",
+    "transcript_sha256": "0ee7c38e4d6161aa024a24a8f6437a52a06ef517cf4c3d69207ebff8eaacb01c",
+    "duration": "approximately 5 minutes (mp3 size 2.3 MB)",
+    "speakers": ["Choda Srujan Sai", "Nilesh"],
+    "attribution_limit": "Single-run ASR transcript with no speaker labels; attribution inferred from turn structure. Some words are corrupted ('contact' for 'contract', 'Gwenn' for Qwen)."
+  },
+  "summary": "First working call between Srujan and Nilesh (introduced by Vinay the same day) on the two ZEE projects. Nilesh scoped Contract OCR: signed movie contracts, 14 specified attributes, 10-12 sample PDFs of 15-20 pages with tables and paragraphs (needing wise extraction, possibly an LLM), to be built as a separate project with React+TypeScript frontend and Python backend, UI showing the 14 attributes with a click-through to the exact PDF page/location. He listed what is available on the VaultStack machine (Ollama Qwen2.5-VL 7B and PaddleOCR on CPU; upgrades allowed only if they fit on VaultStack because the demo runs there). For Video Finder he described his current pipeline: per-frame captions from Qwen 2.5-VL plus Google SigLIP2 embeddings, RRF fusion retrieving clips in under a second, and Whisper for dialogue queries. He asked Srujan to start with Contract OCR and said he would share the sample folder and the 14-attribute list.",
+  "items": [
+    {"id":"N01-F01","class":"FACT","speaker":"Nilesh","statement":"The two ZEE projects are the top priority for the next few days; Vinay told Nilesh that Srujan had prepared an OCR model and extracted videos, and both should work on these.","evidence":{"locator":"call transcript, opening segment","quote":"we are having most priority of these two projects in these few days ... you have prepared some OCR model and also extracted some videos."},"confidence":"high"},
+    {"id":"N01-F02","class":"FACT","speaker":"Nilesh","statement":"Contract OCR scope: signed contracts for movies; 14 specified attributes to extract; 10-12 sample PDFs supplied; documents are 15-20 pages, RFQ/BOQ-like, containing tables and paragraphs rather than simple invoice headers, so an LLM may be needed alongside OCR.","evidence":{"locator":"call transcript, early-middle segment","quote":"there are many signed contacts for movies ... we have to extract 14 specified attributes ... there are the 10-12 sample PDFs ... It contains tables, paragraphs and all. So, we have to extract wisely."},"confidence":"high"},
+    {"id":"N01-D03","class":"DECISION","speaker":"Nilesh","statement":"Build Contract OCR as a separate project; frontend in React and TypeScript only, backend in Python only, so merging later causes no conflicts.","evidence":{"locator":"call transcript, early segment","quote":"you have to make it a separate project now ... include the React and TypeScript only in FrankTend ... for backend use Python only."},"confidence":"high"},
+    {"id":"N01-R04","class":"REQUEST","speaker":"Nilesh","statement":"UI behavior: after a contract is uploaded and processed, all 14 attributes are shown; clicking an attribute (e.g. Territory) opens the exact page/location in the PDF on the right side so anyone can manually verify later. (In the evening chat he added: don't focus on UI now; remember the behavior for later.)","evidence":{"locator":"call transcript, middle segment","quote":"whenever we click TypeTree, then it should, on the right hand side ... it should refer to the original source where we got it from which page ... the exact location."},"confidence":"high"},
+    {"id":"N01-F05","class":"FACT","speaker":"Nilesh","statement":"Models currently installed on VaultStack: Qwen2.5-VL 7B via Ollama and PaddleOCR on CPU; higher versions are allowed only if they fit and run on VaultStack, because the demo must be shown on that machine; libraries like PyMuPDF and dockling may be used for structure.","evidence":{"locator":"call transcript, middle segment","quote":"In Ollama, QN 2.5 BL is there ... 7 billion parameters. And on CPU part, there is a Paddle OCR models ... it should work on Valtstack now ... we have to show to the client on this Valtstack PC."},"confidence":"medium-high","boundary":"Spoken inventory; a fresh on-machine inventory confirmed later found Qwen2.5-VL 7B, PaddleOCR, Whisper large-v3 and Qdrant with Nilesh's processes."},
+    {"id":"N01-F06","class":"FACT","speaker":"Nilesh","statement":"Nilesh's video RAG pipeline: each video split into frames; each frame captioned by Qwen 2.5-VL (content description) and separately embedded with Google SigLIP2; both embedding sets are fused with RRF; retrieval currently returns clips in under a second; Whisper is included so spoken-dialogue queries can find the exact clip.","evidence":{"locator":"call transcript, later segment","quote":"I am passing it in two ways ... it describe it ... SGLIP2 model is there of Google ... using RRF, we get the final clips ... it is done less than a second ... I have also included, whispers models."},"confidence":"high"},
+    {"id":"N01-A07","class":"ASSIGNMENT","speaker":"Nilesh","statement":"Srujan should start with the Contract OCR part; Nilesh will share the folder containing the 10-12 sample PDFs and the 14-attribute list.","evidence":{"locator":"call transcript, closing segment","quote":"So, you can start the contact part first ... I'll share the folder ... there are the 10-12 sample PDFs ... also the 14 attributes are written."},"confidence":"high","boundary":"Promise to share is not delivery proof; samples were delivered later on 14 Dec per the owner's messages."},
+    {"id":"N01-F08","class":"FACT","speaker":"Nilesh","statement":"Nilesh has implemented OCR before for invoices and event cards where information sits in headers; the contract case is harder because values sit in tables and paragraphs.","evidence":{"locator":"call transcript, middle segment","quote":"I have implemented the OCR part for like invoices ... the information is directly written ... In this, it contains tables, paragraphs and all."},"confidence":"medium-high"}
+  ],
+  "conflicts_and_reconciliation": [
+    "Nilesh's 'don't focus on UI' evening chat message refines this call's UI description: the attribute+provenance behavior is the acceptance target, UI polish is later. No conflict.",
+    "Model inventory is consistent with later independent tunnel observation of Nilesh's 8100 build (Qwen2.5-VL 7B, Whisper large-v3, Qdrant, 12 items)."
+  ],
+  "relationship_context": "First direct working introduction between Srujan and Nilesh, arranged by Vinay. Peer engineer collaboration; no management, employment or commercial relationship between Srujan and Nilesh is established by this call.",
+  "open_questions": [
+    "Exact 14-attribute list and sample set (to be shared by Nilesh).",
+    "Which structure libraries (dockling etc.) are adopted on the direct-text path?",
+    "How the two implementations (Srujan's and Nilesh's) will be compared on identical queries."
+  ],
+  "routing": {
+    "zee_theme_a": "Primary assignment source for Contract OCR (separate project, stack constraints, sample/attribute list, exact provenance requirement).",
+    "zee_theme_b": "Coordination and comparison context with Nilesh's existing video RAG build.",
+    "medical_dataset": "NO_CHANGE",
+    "rag_rl": "NO_CHANGE",
+    "mediacell": "NO_CHANGE"
+  },
+  "external_action": "none"
+}

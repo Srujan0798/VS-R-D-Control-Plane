@@ -1,0 +1,26 @@
+{
+  "id": "2026-12-26_0535_gate21_owner_gated_ssh_verified_all_blockers_diagnosed",
+  "timestamp": "2026-12-26T05:35:00+05:30",
+  "actor": "VS-L2-ORCHESTRATOR",
+  "type": "l1_return_verified_and_blocker_diagnosis_closed",
+  "l1_a_gate21_return": {
+    "status": "ACCEPTED (L2 disk-verified)",
+    "return": "05_returns/zee/L2A_RETURN_GATE21_RECOVERY_RUNBOOK_2026-12-26.md (6,726 B, 82917913c8ea06cf4c8ae132733f652e9be2c852c7e993ef30487c51982096fd - exact)",
+    "runbook_commands_json": "evidence/v1.3/hosted/runbook_commands.json 20b27768db59f1a56620a9e4e84d3317a08d78fbfbd39d47e0be280213df67a6 (exact)",
+    "gate_checks_json_fresh": "evidence/gate_checks.json a968b65b3dce891a248359cc88c6b70c430058c8e9fae7ff1621df04e1b98327 (exact; regenerated)",
+    "gate_tally_l2_read": "all_pass false; non-PASS = 9 FAIL, 13 FAIL, 21 NOT_TESTED",
+    "ssh_blocker_l2_independently_reproduced": "ssh -o BatchMode=yes vaultstackai -> Permission denied (publickey); blocker real",
+    "failed_command_diagnosis": "gate suite exit 1 is a test artifact of gates 9/13 FAIL (correct behaviour), not a runbook defect",
+    "recovery_drills": "passed 23 Dec: loopback 2.422s, public 0.208s, cold stop/start 2.897s, Theme B untouched; only command evidence incomplete",
+    "engine": "decide.py 22,161 B / 22:04:18 frozen; no engine changes"
+  },
+  "cut_over_blockers_fully_diagnosed": [
+    {"gate": 9, "status": "FAIL", "owner_action": "resolve via decide.py revert-vs-rebaseline decision"},
+    {"gate": 13, "status": "FAIL", "owner_action": "same engine decision; expected FAIL on frozen ta-engine-1.1.0; re-baselining = engine version change requiring owner sign-off"},
+    {"gate": 21, "status": "NOT_TESTED", "owner_action": "provision SSH key to vaultstackai (or run 3 PC commands directly); then re-run recovery_macOS.sh + gate_checks.py; drills already pass"}
+  ],
+  "separate_deploy_decision": "frontend redeploy ships viewer fix + accepted U1-U5 increment (index-ipB5RbU9.js a59fa950...); pin OCR engine in same pass",
+  "fleet": "2 agents: L1-A idle with zero remaining non-owner-gated work; L2 running; L1-MED closed pending owner review; L1-B/L1-SB/L1-MC absent per canon",
+  "probes": "Theme A 200/200/401; Theme B 200/200/401; uptime_sec 209294.7 monotonic, zero restarts",
+  "l2_purity": "no project code written, no worker dispatch, no model routing, no external contact, no git push, no prod changes"
+}

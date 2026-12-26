@@ -1,6 +1,6 @@
 #!/bin/bash
 set -u
-K="/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge"; cd "$K" || exit 1
+K="/Users/srujansai/Desktop/VS R&D CP/02_memory/knowledge"; cd "$K" || exit 1
 LANE_PID=${1:?usage: finish_k.sh <existing-K3-K6-lane-pid>}
 MODELS="nvidia/moonshotai/kimi-k3.1-pro,nvidia/nvidia/nemotron-3-ultra-550b-a55b,nvidia/mistralai/mistral-large-4-1t-a52b,zai-coding-plan/glm-5.4,minimax-coding-plan/MiniMax-M3.1-Flash"
 valid_jsonl() {

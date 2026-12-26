@@ -1,0 +1,52 @@
+{
+  "event": "L2_THEME_L1_R4_RESPAWN_ANTIGRAVITY",
+  "timestamp": "2026-12-23T00:45:00+05:30",
+  "actor": "VS-L2-ORCHESTRATOR (2a3aa31c-bfa3-4bac-8c7e-f7277890d696)",
+  "trigger": "r3 L1s on freellmapi/gemini-3.1-flash-lite had their google key hit 429 quota-exceeded at 18:31:10Z; r3 L0-B also died; free pool unreliable.",
+  "route_tests_ist": "2026-12-23 00:31-00:40",
+  "result": {
+    "working": "antigravity/gemini-4-neon (mode full-access) — route-test agent replied OK 18:31:59Z",
+    "failed": {
+      "opencode/freellmapi/gemini-3.1-flash-lite": "429 quota exceeded 18:31:10Z",
+      "opencode/freellmapi/qwen3.8-27b": "400 provider_bad_request / prompt too large",
+      "opencode/nvidia/z-ai/glm-5.3-flash": "70s hang",
+      "copilot/auto": "monthly quota exceeded",
+      "claude/claude-sonnet-5-5": "route test hung 60s+, canceled",
+      "glm-acp-agent/glm-5.3-flash": "internal error: no Z_AI_API_KEY",
+      "minimax-code": "quota exhausted",
+      "zai-coding-plan": "5h quota until 2026-12-23 03:35 IST"
+    }
+  },
+  "respawned_agents": {
+    "THEME-A-L1-r4": {
+      "agentId": "abacd93a-7d77-4b77-a078-7bd0a78957ae",
+      "provider": "antigravity/gemini-4-neon",
+      "mode": "full-access",
+      "title": "THEME-A-L1 — Contract OCR product owner (r4)",
+      "status_at_0045": "running; read standing order, ledger, governing contract, TA-V1.3 contract, PROGRESS.md; proceeding to respawn L0-A"
+    },
+    "THEME-B-L1-r4": {
+      "agentId": "88047fab-d0ef-4c29-9da8-49c736d90006",
+      "provider": "antigravity/gemini-4-neon",
+      "mode": "full-access",
+      "title": "THEME-B-L1 — Video RAG product owner (r4)",
+      "status_at_0045": "running; read standing order, roadmap, TB-V1.3 scope freeze, governing contract, TB-V1.2 contract; proceeding to respawn L0-B"
+    }
+  },
+  "superseded_agents": {
+    "L1-A-r3": "254e5543-85d0-4001-b985-1d7274cc335d (canceled)",
+    "L1-B-r3": "a7356d1c-053e-4b42-989d-6a262fc66c0c (canceled)",
+    "L0-B-r3": "299cc668-09ea-4c3c-bed8-dd0563f7227b (canceled)"
+  },
+  "schedule_31f1c2d9": {
+    "provider": "antigravity",
+    "model": "gemini-4-neon",
+    "modeId": "full-access",
+    "prompt_updated": "r4 L1 IDs, antigravity-only route truth, no route-test agents"
+  },
+  "standing_order_updated": "04_dispatch/central/L1_STANDING_ORDER_UNIFIED_2026-12-22.md section 6 -> VERIFIED 23 Dec 00:40 IST",
+  "state_truth": {
+    "TA-V1.3": "INCOMPLETE — PROGRESS.md last step 2b; no completion report",
+    "TB-V1.2": "INCOMPLETE — outputs/l1b/tb_v1.2/eval/ has dump_corpus.py + corpus_dump.json only; no completion report"
+  }
+}

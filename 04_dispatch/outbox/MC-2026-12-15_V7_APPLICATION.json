@@ -1,0 +1,24 @@
+{
+  "packet_id": "MC-2026-12-15_V7_APPLICATION",
+  "created_date_ist": "2026-12-15",
+  "target_project": "mediacell",
+  "target_l0_agent_id": "2b49fea4-648e-42a1-a04d-01a4b6810688",
+  "source": "/Users/srujansai/Desktop/mediaCell/_inbox_from_L1/V7_AUTONOMOUS_EXECUTION_AND_HARNESS_PROTOCOL.md",
+  "source_sha256": "84eed6eccac78439250c20788c81e1fde4a76f6c37ee1cddd37b0d1d389d109a",
+  "mandatory": true,
+  "summary": "Apply V7 to the current MC-007 and Market Research Report lanes from checkpoints, with hierarchical recovery, Hack7/South/RAG-RL mechanics reuse and §21 evidence format. Do not restart completed work or weaken packaging/content gates.",
+  "current_state": {
+    "mc007": "Round-one IR REJECT stands; repair and verification continue on recovered GLM routes; packaging unauthorized",
+    "hack7_reviewer": "MC7-H7-REV3 db02182f-1a45-4bd1-9939-ae6af9648160 on opencode/nvidia/nvidia/nemotron-3-ultra-550b-a55b is running independently",
+    "market_research_report": "New MC7-MRR lane required; no external send or rights-cleared dataset claim"
+  },
+  "binding_rules": [
+    "Apply §11 recovery through the existing hierarchy: L0 detects and recovers workers; L1 detects and recovers L0; L2 recovers L1. Preserve checkpoints, idempotent task IDs and recovery logs; never silently abandon or duplicate healthy work.",
+    "Use §13–14 Hack7 actively: reuse verified generic South mechanics and suitable RAG-RL engineering mechanics only after inspection. Never copy OCR/RWX/domain content, private configuration or assumptions across projects.",
+    "Use the smallest useful working slice, run tests early and integrate incrementally without unnecessary redesign. Reuse the existing mediaCell harness and MC-007 artifacts rather than creating parallel frameworks.",
+    "Apply §21 status format to every meaningful report: NOT STARTED, IN PROGRESS, COMPLETED—VERIFIED, BLOCKED, RECOVERING, QUEUED or PAUSED, with task/project ID, responsible L1/L0/worker, actual runtime state, change, exact output paths, tests, remaining dependency and next action owner.",
+    "Market Research Report must remain a separate non-overlapping MC7-MRR lane with a summary-first CEO-ready DOCX, per-fact evidence CSV, deterministic QA and structured content source. No external contact, unsupported demand/revenue/rights claim or implication that the contact/research asset is a rights-cleared dataset.",
+    "MC-007 sequence remains repair completion -> deterministic QA -> strict containment -> zero-P05 -> determinism -> CEO re-review -> fresh independent verdict -> pin-bound packaging -> restored-backup proof. Round-one IR REJECT and packaging UNAUTHORIZED remain until changed by evidence.",
+    "No external send, deletion, repository reorganization, inflated contacts or premature hold/completion."
+  ]
+}

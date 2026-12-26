@@ -1,0 +1,19 @@
+{
+  "event_id": "2026-12-22_zai_plan_quota_hit_and_nvidia_failover",
+  "date": "2026-12-22",
+  "actor": "VS-PORTFOLIO-ORCHESTRATOR (L2)",
+  "summary": "zai-coding-plan (glm-5.4) account hit its 5-hour usage limit at ~15:21 UTC, killing both lane L1s and (predictably) any next turn of L0-A. All three lane agents were switched in place to nvidia/z-ai/glm-5.3-flash (context preserved, no respawn) and nudged to resume.",
+  "affected_agents": [
+    {"id": "868cabb0-50ac-403b-ba23-d3a86af89698", "role": "THEME-B-L1", "error": "Usage limit reached for 5 hour (reset 2026-12-23 03:35:36)", "recovery": "model -> nvidia/z-ai/glm-5.3-flash, resume prompt sent"},
+    {"id": "139eff86-7f88-4cd0-b93b-0675b94e95f1", "role": "THEME-A-L1", "error": "same 429", "recovery": "model -> nvidia/z-ai/glm-5.3-flash, resume prompt sent"},
+    {"id": "ce8cef3c-e163-4934-947a-740b1b487134", "role": "L0-A", "state_at_failover": "idle (finished last turn 15:21:51, 3s before L1-A's 429)", "recovery": "model -> nvidia/z-ai/glm-5.3-flash, continue-TA-V1.3 prompt sent"}
+  ],
+  "work_preserved": [
+    "THEME-A-L1: 234K-token session (ledger, TA-V1.3 contract dispatch, findings)",
+    "L0-A: 242K-token session (TA-V1.3 execution state)",
+    "THEME-B-L1: 215K-token session (source review + partial version contract work)"
+  ],
+  "watchdog": "31f1c2d9 prompt updated with full route table (minimax-code dead, zai plan dead till 03:35 IST, nvidia glm-5.3-flash + minimax-m3.1-flash + antigravity + freellmapi fallbacks) and 429 recovery procedure (switch model in place, then nudge; respawn only if session closed).",
+  "confidence": "high",
+  "notes": "No work was discarded. The quota window resets 2026-12-23 03:35 IST; glm-5.4 can be reassigned afterwards if useful, but nvidia remains primary to avoid thrash."
+}

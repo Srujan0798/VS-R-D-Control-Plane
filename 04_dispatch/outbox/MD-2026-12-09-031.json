@@ -1,0 +1,59 @@
+{
+  "packet_id": "MD-2026-12-09-031",
+  "created_at": "2026-12-09T08:24:13+05:30",
+  "target_project": "medical_dataset",
+  "target_agent_id": "310bb0b0-c098-48f2-a8c5-242caa2454ce",
+  "target_workspace_id": "wks_72b93b7cd9670028",
+  "classification": "LOCALITY_PROPER_NOUN_AND_AGE90_BOUNDARY_MECHANISM_EVOLUTION",
+  "priority": "HIGH",
+  "summary": "Continue from sealed MD-030's one LOC leak and two AGE90 boundary misses. Build a fifth disjoint synthetic fixture family and preregister a cue/type-aware Latin locality classifier plus narrow AGE90 boundary/span-conflict handling. Compare five arms over 18 registered sets and update the owner-reviewable synthetic demonstration. No real patient content or release claim.",
+  "source_evidence": {
+    "md030_return": "05_returns/medical_dataset/MD-2026-12-09-030_return.md",
+    "md030_return_sha256": "1d35bc6aaf78b848aab92f95b073f6bf89631884afd0a958b06c0fd29c98f6e9",
+    "md030_result": "md030_test live 18 / MD-028 11 / MD-029 3 / MD-030 1 LOC leak; ID recall 1.000; zero regressions across 16 sets; NOT ADOPTED",
+    "remaining_defects": "one two-token Latin locality with no cue; AGE90 recall 9/11 with one NAME_P span stealing a spelled age and one digit age 117 after connector 'as'",
+    "live_baseline_sha256": "dea4fa66f1d21ff919f73507d71f235a2e44a71d214d85a5eee92a51d80e45e9",
+    "md028_sidecar_sha256": "c044d5f2afdcdc9659eab9a53f8c98932783c4b821c606e0567c63676cbf37ac",
+    "md029_sidecar_sha256": "fe3c98aff182c0b301eec670aa25951edc582fcffb48b4041ec05c380df68897",
+    "md030_sidecar_sha256": "6986aa2a8502ba636c63c4632c9d2f54ddac8f01f2913de5402e508578826fe7",
+    "swarm_protocol": "01_portfolio/CONTINUOUS_AGENT_SWARM_PROTOCOL.md"
+  },
+  "fanout_required": {
+    "lead": "The existing MD-030 lead coordinates exactly four bounded roles and does not restart the project or open patient evidence.",
+    "workers": [
+      {"id": "MD-A", "scope": "Evidence/files/access: verify MD-030 identities, 16 registered sets, protected evidence and exact LOC/AGE90 residual classes. Establish fifth-family disjointness and hard-negative contracts without patient content or moves/deletes."},
+      {"id": "MD-B", "scope": "Intent and main method execution: create disjoint md031_dev/md031_test, preregister cue/type-aware Latin locality classification and narrow AGE90 boundary/span-conflict rules before candidate code, implement only a sidecar derived from MD-030, and evaluate all five arms."},
+      {"id": "MD-C", "scope": "Independent reality check: independently reproduce all five arms, fixture/preregistration ordering, leakage/overfit controls, every regression and false positive. Reject adoption unless every gate passes."},
+      {"id": "MD-D", "scope": "Product/next-level execution: update the owner-reviewable synthetic mapping/counts/release-gate demonstration, decide measured improvement versus precise blocker/NO ADOPTION, and name the next method or human-owned gate."}
+    ]
+  },
+  "instructions": [
+    "Read MD-030 and the swarm protocol. Keep live work/scripts/redact_text.py unchanged at dea4fa66 and every MD-028/029/030/031 candidate sidecar-only.",
+    "Create md031_dev and md031_test as a fifth synthetic fixture family before candidate code. They must be disjoint from each other and all 16 registered sets under the documented checks, with all 10 categories, uncued Latin locality hard positives, AGE90 span-conflict and connector-digit cases, and name/place/facility/dose/quantity/date/ID/phone negatives. No holdout or patient reads.",
+    "Preregister the locality cue/type mechanism, AGE90 boundary and span-conflict rules, negatives, fixture hashes, comparisons and stop conditions before implementation. It must generalize by field/cue classes, not copy corpus values or fit a token from md030_test.",
+    "Evaluate five arms: live dea4fa66, MD-028 c044d5f2, MD-029 fe3c98af, MD-030 6986aa2a and the new MD-031 sidecar. Preserve all MD-030 gains and disclose every changed metric rather than comparing only against the live baseline.",
+    "Run the regression sweep over 18 sets: the 16 MD-030 registered sets plus md031_dev/md031_test. Report pre-existing failures separately and do not add historical holdout directories.",
+    "Adoption requires zero leaks on untouched md031_test, ID and AGE90 recall at least 0.98, zero new control failures or regressions across the sweep, and no NAME_P or LOC false-positive increase versus MD-030. Otherwise record NOT ADOPTED with exact residuals. No tuning after md031_test is viewed.",
+    "Update the owner-reviewable synthetic-only demonstration with category counts, mapping/release-gate status and resource/limitations. It is not a patient delivery, commercial package or release claim.",
+    "Restore/confirm the live baseline after measurement, preserve candidates with hashes, and write one integrated return plus byte-identical CP copy MD-2026-12-09-031_return.md. No real patient audio/text, ASR, listening, remediation, full-dataset run, external message, download, training, git push or rm."
+  ],
+  "acceptance_criteria": [
+    "Four roles produce distinct evidence/intent/review/execution outputs and address the actual LOC and AGE90 residual mechanisms",
+    "Fifth-family fixtures are synthetic, disjoint, hashed and fixed before candidate evaluation with hard negatives",
+    "All five arms and all 18 registered sets are independently compared with every regression and false-positive effect disclosed",
+    "No adoption unless every stated gate passes; live detector and protected evidence remain unchanged",
+    "Owner-reviewable synthetic product demonstration is updated without patient content or commercial claims",
+    "Independent review and integrated return copies are cmp-clean with next method and human/commercial boundaries explicit"
+  ],
+  "excluded_scope": [
+    "No real patient audio/text or derived patient content",
+    "No ASR/listening/remediation/full-dataset run or real-audio profiling",
+    "No release/anonymization/commercial-readiness/generalization claim",
+    "No canonical register/gate/stats/delivery edits",
+    "No external messages/downloads/training/git push/rm"
+  ],
+  "external_release_requires_owner": true,
+  "delivery_status": "pending",
+  "acknowledged": false,
+  "confidence": "high"
+}

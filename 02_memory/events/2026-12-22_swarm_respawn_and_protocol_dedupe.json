@@ -1,0 +1,43 @@
+{
+  "event_id": "2026-12-22_swarm_respawn_and_protocol_dedupe",
+  "date": "2026-12-22",
+  "type": "GOVERNANCE",
+  "confidence": "high",
+  "source": "Owner typed instruction in L2 session (2026-12-22, repeated): complete theme A and B, move Downloads protocol files in, remove protocol copies from projects, keep 4 L1 bosses running continuously",
+  "summary": "Protocols installed byte-exact and deduped from ZEE; all four L1 bosses respawned on working routes after minimax quota death; watchdog retargeted to hold the roster.",
+  "facts": [
+    {
+      "fact": "New governing protocols from ~/Downloads/VINAY_VAULT_NEW_CONTROL_PLANE_PROTOCOLS_2026-12-21/ are installed at 00_governance/CURRENT_PROTOCOLS_2026-12-21/ — sha256 of all 8 files byte-identical to the Downloads copy.",
+      "confidence": "high"
+    },
+    {
+      "fact": "Protocol copies removed from ZEE per owner instruction: _inbox_from_L2/2026-12-21_new_control_plane_protocols/ (byte-identical to canonical), 2026-12-21_control_protocols/ and 2026-12-21_final_protocols/ (superseded older sets) moved to ZEE/_inbox_from_L2/_superseded_protocols_2026-12-22/ with README pointing at the canonical control-plane location. No rm used; nothing destroyed.",
+      "confidence": "high"
+    },
+    {
+      "fact": "The 21 Dec 16:29 call (Vinay Gahlot 07976828201_20261221162900.mp3, 1,502,400 B) is fully processed: transcript, segments JSON, diarized JSON+TXT in 02_memory/sources/recordings/2026-12-21/, canonical transcript copy in 02_memory/sources/transcripts/_canonical/, and its asks are in CALLS_MAIN_FINDINGS_2026-12-22.md. No new unprocessed recording exists in Downloads.",
+      "confidence": "high"
+    },
+    {
+      "fact": "minimax-code route is DEAD: 'Token Plan usage limit reached (2056)' killed both priority-lane L1 spawns instantly (same quota that broke the L2 session on 21 Dec). Standing order updated by watchdog prompt: do not use minimax until quota resets.",
+      "confidence": "high"
+    },
+    {
+      "fact": "Final live L1 roster (ultra-thin bootstrap, nvidia-nim): THEME-A 4136a25a, THEME-B 08c04c45 (kimi-k3.1-pro); MEDICAL 7d4631d3, MEDIACELL 1929c48e (glm-5.3-flash). First spawn attempt with medium prompts timed out on NIM first response; lesson recorded in lane state.",
+      "confidence": "high"
+    },
+    {
+      "fact": "Watchdog schedule 31f1c2d9 (every 15 min) retargeted to the new roster, route state and respawn procedure, so the 4-boss swarm self-heals without L2 interaction.",
+      "confidence": "high"
+    }
+  ],
+  "routing": {
+    "RAG-RL": "NO_CHANGE — stopped by owner 14 Dec, not resurrected",
+    "Medical Dataset": "L1 respawned; local-only rule restated in lane prompt",
+    "Vault Vision": "NO_CHANGE — stopped by owner 14 Dec, not resurrected"
+  },
+  "owner_decisions_pending": [
+    "MiniMax quota is exhausted account-wide — if Srujan wants that route back for L1s, the plan must be upgraded or credits purchased; until then nvidia-nim carries all lanes",
+    "Theme B permanent hosting remains an owner decision (cost/exposure)"
+  ]
+}

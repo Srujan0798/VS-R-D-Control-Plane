@@ -1,0 +1,49 @@
+{
+  "packet_id": "VV-2026-12-06-014",
+  "supersedes": null,
+  "source_event_id": "2026-12-06_vv_013_verified_001",
+  "created_at": "2026-12-06T21:56:00+05:30",
+  "target_project": "vault_vision",
+  "target_agent_id": "e4ae0add-b02b-41b9-a333-cba07afbc4e4",
+  "classification": "READONLY_CODE_AUDIT",
+  "priority": "MEDIUM",
+  "summary": "Srujan directed 2026-12-06 ~20:45 IST: do not stop, keep leads working (route change if a model runs out). VV-014 executes VV-L22 item (b) from the backlog — enforce no silent LLM spell-correction rewrite — as a read-only code census: find every place in the OCR/recognition pipeline where recognizer output text is normalized, spell-corrected, LLM-rewritten, or otherwise silently transformed after recognition, classify each site (none / disclosed-normalization / silent-rewrite / uncertain), and report file:line evidence. No code is edited in this packet; any fix is a separate owner-approved packet. This audit protects the raw-grapheme contract that VV-L21's confusion work and VV-005's tokenizer study both depend on (no normalization, no spell rewrite).",
+  "source_evidence": {
+    "prior_packet": "VV-2026-12-06-013 (L1-verified PASS): realized added-token savings measured; raw-string equality (no normalization) was the measurement contract",
+    "vv_l22b": "BACKLOG VV-L22: '(b) enforce no silent LLM spell-correction rewrite' (from Vinay 1 Oct chats closed_loop_measurement.txt sections 9,31-32 per VV-L22 row); Exp B/C mocks already enforce no spell rewrite in their own paths",
+    "raw_contract_precedent": "confusion_matrix_report.json method: normalization NONE, spell_rewrite NONE (VV-007 L1-verified); corpus_tokenizer study likewise raw codepoints",
+    "scope_paths": "product/recognizers/, product/m1/, product/cli.py and harness OCR entry points that consume recognizer output (exact inventory is Task 1's job — search, don't assume this list is complete)"
+  },
+  "instructions": [
+    "Task 0 — Named WT block first (board rule). harness/PASTES.md (ACTIVE Phase 1 block) authorises only dispatched Hack7 workers running named WT blocks from harness/hack7/tasks/WT-*.md. Before any audit, create harness/hack7/tasks/WT-VV-L22B-REWRITEAUDIT-20261206.md with Status: ACTIVE, this packet id (VV-2026-12-06-014), scope, hard limits and closeout mirroring the VV-007-013 WT pattern (header Status updated to CLOSED at closeout, not only the Result section), then work only under that block. If you judge even this insufficient authority, decline again plainly and stop — do not touch product/ either way (it is read-only in this packet regardless).",
+    "Task 1 — Inventory every post-recognition text transformation. Search the OCR consumption paths (product/recognizers/**, product/m1/**, product/cli.py, harness entry points that call recognizers/dispatchers/pickers) for: unicodedata.normalize, NFC/NFD/NFKC/NFKD, .casefold()/.lower() applied to OCR output, spell/dictionary/autocorrect libraries or wordlists, LLM/chat/model calls whose output replaces or edits recognized text, regex substitutions on recognized strings, and grapheme/cluster re-segmentation that alters the string. For each hit: file:line, the exact transformation, what text it acts on (raw recognizer output vs display/storage copy), and whether the original string remains recoverable downstream.",
+    "Task 2 — Classification. Label each site: (1) NONE/explicitly raw (output passed through byte-identical — cite the line), (2) DISCLOSED normalization (transform exists and is documented/logged at the site or in its docs), (3) SILENT REWRITE (transform changes recognized text with no disclosure at site/output), (4) UNCERTAIN (cannot determine from code alone — say what runtime evidence would settle it). The picker/dispatcher merge logic counts: consensus selection between recognizers is selection, not rewrite — classify and justify separately from string edits.",
+    "Task 3 — Gap statement. Against the VV-L22(b) rule ('no silent LLM spell-correction rewrite'), state per site whether it complies, and list the minimal fix candidates (remove/guard/log) as proposals only — no edit made. If no silent rewrite exists anywhere in scope, say so with the search evidence (queries used, hit counts) rather than asserting from absence of memory.",
+    "Task 4 — Return to 05_returns/vault_vision/VV-2026-12-06-014_return.md in your workspace (state if CP copy needed L1 copying), with the site table (file:line, transform, classification, rationale), search commands reproduced, sha256 of every file:line cited checked at audit time (hash the files you cite), STATUS.log PASS lines, BACKLOG.md VV-L22 row appended. Close WT header + Result CLOSED."
+  ],
+  "acceptance_criteria": [
+    "WT-VV-L22B-REWRITEAUDIT-20261206.md ACTIVE before audit, header CLOSED at end; writes only harness/hack7/** + harness/STATUS.log + return; product/ and everything else read-only (zero writes outside harness — provable by find -newermt).",
+    "Every post-recognition transformation site in scope inventoried with file:line + exact transform + classification (1-4 above) with rationale; search queries and hit counts reported so absence claims are evidence-backed.",
+    "Picker/dispatcher selection logic classified separately from string rewriting, with justification.",
+    "Fix candidates listed as proposals only; no code edited anywhere; hard_negatives_v1.json byte-unchanged (03c90b7d...); CV.PILOT/OCR_PAUSED untouched; R-LEAK 78.9% + M2 Picker disclosures restated; no training/inference/GPU/download/Sarvam call (static audit; running existing unit tests read-only only if needed to resolve an UNCERTAIN and stated); no git push, deletion, or Vinay contact."
+  ],
+  "deadline": null,
+  "dependencies": [
+    "South working tree at VV-013 verified state (product/, harness/ read-only except harness/hack7 writes)",
+    "VV-L22 backlog row text and VV-007 method contract (normalization NONE, spell_rewrite NONE) as the compliance baseline",
+    "CPU/local, static analysis (search/read) only"
+  ],
+  "excluded_scope": [
+    "No code edit anywhere — audit and proposals only; fixes need their own owner-approved packet.",
+    "No runtime OCR execution beyond optionally a named existing read-only unit test to settle an UNCERTAIN site (disclose if run).",
+    "No changes to recognizer behaviour, dispatcher, picker, or CLI; level2/ out of scope unless a consumption path leads there (then report, don't edit).",
+    "No VV-L15 pilot-base or VV-L22(c) freeze actions; this packet is item (b) only."
+  ],
+  "confidence": "medium",
+  "approval_required": false,
+  "delivery_status": "completed",
+  "acknowledged": true,
+  "l1_verification_event": "02_memory/events/2026-12-06_vv_014_verified_001.json",
+  "return_path": "05_returns/vault_vision/VV-2026-12-06-014_return.md (L1-copied byte-identical from South workspace)",
+  "return_sha256": "ae14e3cbd2667eefe1a1df802ff466c28aebc244df5bc986af48d284aeea1a84"
+}

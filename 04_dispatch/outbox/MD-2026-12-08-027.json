@@ -1,0 +1,44 @@
+{
+  "packet_id": "MD-2026-12-08-027",
+  "created_at": "2026-12-08T18:50:00+05:30",
+  "target_project": "medical_dataset",
+  "target_workspace_id": "wks_72b93b7cd9670028",
+  "classification": "SYNTHETIC_DETECTOR_FAILURE_REPRODUCTION_AND_INDEPENDENT_GENERALIZATION",
+  "priority": "HIGH",
+  "summary": "Continue Medical through the direct quality bottleneck: reproduce the independent synthetic detector failure, understand its mechanism, and test any minimal generalizable fix on NEW independent synthetic cases before claiming improvement. No real patient audio/text, no ASR, no full-dataset run, no release or anonymization claim.",
+  "source_evidence": {
+    "current_return": "05_returns/medical_dataset/MD-2026-12-08-026_return.md",
+    "method_mapping": "/Users/srujansai/Desktop/Med Dataset/work/reviews/MD-2026-12-08-026_MD-A_method_mapping_return.md",
+    "gate": "work/synth/l2_holdout_v3: 150 lines, 206 gold spans, 288 predictions, 6 redacted leaks, FAIL",
+    "current_state": "Medical NOT COMPLETE/NOT RELEASED; human ear-check, corrected replacements and full-dataset consent remain open"
+  },
+  "fanout_required": {
+    "lead": "One fresh VS-MEDICAL-DATA-LEAD on a live-probed endpoint coordinates exactly three bounded synthetic-only workers and integrates one return.",
+    "workers": [
+      {"id": "MD-A", "scope": "Reproduce the baseline gate and classify failure mechanism using synthetic evidence only. Preserve baseline code/hashes and report counts/category patterns without patient content."},
+      {"id": "MD-B", "scope": "Before any edit, create independent non-patient synthetic development and test fixtures with disjoint seeds/entities/controls. If a fix is justified, make the smallest general detector change with backup and evaluate baseline versus candidate on development AND untouched test cases."},
+      {"id": "MD-C", "scope": "Independent privacy/overfit/evidence review: reproduce baseline and candidate metrics, verify test independence, control regressions, fixture provenance, no patient content and no release/completeness claim."}
+    ]
+  },
+  "instructions": [
+    "Read MD-026 and the current register first. Preserve original detector code, gate history and all evidence. Do not tune silently against the same holdout and then call it independent validation.",
+    "Reproduce the exact baseline 150 lines/206 gold/288 predictions/6 leaks before any code change. If reproduction differs, stop that branch and record UNRESOLVED rather than editing to match history.",
+    "Use only synthetic, non-patient text/fixtures and local CPU code. No real audio, patient transcript, real derived patient output, ASR, listening, remediation, real-audio profiling or full-dataset run.",
+    "Any candidate fix must be justified by a mechanism, not by reducing the count cosmetically. Build disjoint synthetic development and untouched test cases BEFORE editing. Include hard negatives and non-PII controls to catch over-prediction.",
+    "Preserve pre-edit code with hashes/backups. Evaluate baseline and candidate on the untouched suite; report leaks, false positives, unmapped spans and every regression. A pass requires zero leaks and zero new control failures on untouched synthetic evidence; otherwise mark BLOCKED/NOT ADOPTED.",
+    "Do not edit the canonical register, final-gate history, real audio, stats or delivery files. Do not claim anonymization, release, dataset completion, generalization to real speech or commercial readiness.",
+    "Write project return and byte-identical CP copy `/Users/srujansai/Desktop/VS R&D CP/05_returns/medical_dataset/MD-2026-12-08-027_return.md`. No external message/upload, downloads, training, git push or rm."
+  ],
+  "acceptance_criteria": [
+    "Baseline failure is independently reproduced with exact counts or discrepancy is explicitly unresolved",
+    "Development and untouched test fixtures are synthetic, disjoint, non-patient and created before any candidate edit",
+    "Candidate mechanism and all before/after metrics/regressions are independently reproduced on untouched test evidence",
+    "No patient content, real audio/ASR, full-dataset run, canonical gate/register edits or release/anonymization claim",
+    "Independent review and return copies cmp-clean; candidate remains NOT ADOPTED unless every acceptance gate passes"
+  ],
+  "excluded_scope": ["No real patient audio/text or derived content", "No ASR/listening/remediation/real-audio profiling", "No full-dataset run, release or anonymization claim", "No canonical register/gate/stats edits", "No external messages/uploads/downloads/training/git push/rm"],
+  "real_audio_requires_separate_owner_authorization": true,
+  "delivery_status": "running_baseline_reproduced",
+  "acknowledged": true,
+  "confidence": "high"
+}

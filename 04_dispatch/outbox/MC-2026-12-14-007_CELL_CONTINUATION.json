@@ -1,0 +1,53 @@
+{
+  "packet_id": "MC-2026-12-14-007_CELL_CONTINUATION",
+  "parent_packet_id": "MC-2026-12-14-007",
+  "created_date_ist": "2026-12-15",
+  "target_project": "mediacell",
+  "target_workspace_id": "wks_d90968e3bafc9f67",
+  "classification": "ACTIVE_CELL_INDEPENDENT_REVIEW_THEN_PACKAGING",
+  "mandatory": true,
+  "summary": "Continue from the frozen MC-007 candidate with one active replacement L0 and at least four non-overlapping workers. No packaging until L1 authorizes it after the independent content/independent-representation verdict.",
+  "frozen_candidate": {
+    "candidate_return": "/Users/srujansai/Desktop/mediaCell/work/mc007/L0_RETURN_CANDIDATE.md",
+    "candidate_return_sha256_at_L1_read": "f028f7ff91c52a66e08d16678830c12259bbf2c58d15be559453bf07c62ed6b7",
+    "delivery_directory": "/Users/srujansai/Desktop/mediaCell/SEND_TO_VINAY/",
+    "state": "CANDIDATE ONLY — not L1 accepted and not packaging authorized"
+  },
+  "hierarchy": {
+    "L1_agent_id": "2f09c361-4dd1-452d-9d66-b26508cecc5e",
+    "replacement_L0_reason": "Previous L0 7a17527a-f0dd-4d45-8a5c-40db4d77e18f is closed after candidate production; replacement is not a duplicate healthy boss",
+    "existing_independent_reviewer_to_adopt": "afb9a038-d659-42bb-bd8a-cc4a72e2af91",
+    "minimum_active_workers": 4,
+    "scheduled_recovery_supervisor_4a43af62": "backup only, never a second boss"
+  },
+  "worker_lanes": [
+    {
+      "lane": "MC7-IR",
+      "role": "Independent content and independent-representation review",
+      "scope": "Finish the actual content verdict using only final XLSX/CSVs and source evidence; identify every defect with sheet/row references and distinguish blockers/major/minor/pass. No packaging, no edits to candidate files, report to the active L0."
+    },
+    {
+      "lane": "MC7-SV",
+      "role": "Source, variant, duplicate and URL-metric verification",
+      "scope": "Deterministically verify 23 external + main = 24 workstreams, all source/variant mappings, 196/194/471/467 metrics, duplicate-company decisions and per-URL status/evidence coverage. Do not perform the independent-representation review or edit candidate files."
+    },
+    {
+      "lane": "MC7-PACK",
+      "role": "Deterministic packaging and restored-backup verifier preparation",
+      "scope": "Prepare a non-recursive ZIP/manifest/CRC/source-byte/restore verifier and packaging plan only. Do not create the delivery ZIP or backup and do not run packaging before written L1 authorization. After authorization, execute and independently restore/read the backup."
+    },
+    {
+      "lane": "MC7-CEO",
+      "role": "CEO-output, provenance and limitations review",
+      "scope": "Review workbook usability, CEO-summary correctness, provenance, limitations, pending gates, no-MD-handoff compliance and whether final files alone support the owner's whole-project representation test. Do not alter candidate files or run packaging."
+    }
+  ],
+  "execution_rules": [
+    "All workers report only to the active L0; the L0 reports only to L1. L2 is contacted only after whole verified completion or a genuine blocker.",
+    "Replace failed workers from checkpoints without duplicating healthy workers or restarting completed work. Keep at least four real workers active through final delivery.",
+    "Before packaging, L1 must issue explicit packaging authorization based on the independent verdict and deterministic source/CEO checks. Any content blocker or major defect requires correction and re-review first.",
+    "After authorization, create one compact non-recursive delivery ZIP and an independent backup with per-file SHA-256 manifests. Verify ZIP CRC, every manifest hash, source-byte equality and independent restore/read before final acceptance.",
+    "No external send, no deletion, no repository reorganization, no sealed-baseline edits, no inflated/unverified contacts, no premature hold or completion claim."
+  ],
+  "final_acceptance": "L1 writes the final return only after independent content/independent-representation approval, deterministic source/CEO approval, packaging authorization, ZIP CRC/manifest/source-byte verification and independent restored-backup proof all pass."
+}

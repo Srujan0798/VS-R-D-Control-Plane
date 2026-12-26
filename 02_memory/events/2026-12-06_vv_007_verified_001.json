@@ -1,0 +1,30 @@
+{
+  "event_id": "2026-12-06_vv_007_verified_001",
+  "ts": "2026-12-06T17:36:00+05:30",
+  "type": "L1_RETURN_VERIFICATION",
+  "project": "vault_vision",
+  "packet_id": "VV-2026-12-06-007",
+  "executing_agent_id": "c77e8832-6d20-48fb-856c-63cdd58648b4",
+  "agent_lifecycle_at_verification": "idle (finished)",
+  "return_path": "05_returns/vault_vision/VV-2026-12-06-007_return.md",
+  "return_sha256": "a149fe1cb9438795aa760d8e342e4a466970fad2268a5cd758105fea5ad60aff",
+  "verdict": "PASS. The full-table correction answers the VV-006 bounded question: candidate substitution coverage is now a complete-data measurement, and the earlier VV-006 figures are confirmed inside their L1 ceilings.",
+  "claims_confirmed": [
+    {"claim": "Return sha256 a149fe1c...", "evidence": "shasum -a 256 reproduces exactly", "confidence": "high"},
+    {"claim": "Artefact hashes match the return table", "evidence": "confusion_classes_full.csv 9035cb0c..., coverage_report_full.json 61bc98ff..., full_coverage_analysis.py c9db91a1..., hard_negatives_v1.json 03c90b7d..., confusion_matrix_report.json 3ef85f7c... all reproduce exactly", "confidence": "high"},
+    {"claim": "Full table has 15,268 per-engine class rows reconciling exactly", "evidence": "L1 recomputed from confusion_classes_full.csv: PARSeq_bn 6,533 classes / sub 10,776 / del 1,536 / ins 3,223; Tesseract_ben 5,930 / 8,185 / 11,754 / 1,668; PARSeq_ext 790 / 952 / 71 / 42; Bodhan 2,015 / 3,290 / 178 / 848. All 12 engine/kind sums and all 4 unique_confusion_types match the stored report and coverage denominators exactly.", "confidence": "high"},
+    {"claim": "Candidate coverage 6.15% PARSeq_bn, 0.00% Tesseract_ben, 15.65% PARSeq_ext, 21.28% Bodhan (substitution)", "evidence": "coverage_report_full.json matches return table, including matra_or_conjunct denominators 6.04% / 0.00% / 17.11% / 23.44%. All VV-006 figures fall inside L1 ceilings 24.52 / 7.33 / 20.59 / 23.92.", "confidence": "high"},
+    {"claim": "All-class 50/80/90/95% substitution class counts reached", "evidence": "PARSeq_bn 854/3,618/4,696/5,235; Tesseract_ben 1,101/3,455/4,274/4,683; PARSeq_ext 240/526/621/669; Bodhan 276/1,127/1,456/1,621. Candidate-only thresholds remain unreached because candidate coverage <50% on complete data — now a finding, not a truncation artifact.", "confidence": "high"},
+    {"claim": "Boundary disclosures retained", "evidence": "R-LEAK 78.9% (4,218/5,344) non-independent, does not freeze VV-L22(c); M2 Picker summary-only excluded; candidate config preparation-only; no weights/GPU/training/download; VV-005/VV-006 artefacts not rewritten; 20 unit tests PASS per return and STATUS.log 17:14.", "confidence": "high"}
+  ],
+  "defects_found_in_the_return": [],
+  "substantive_finding": "The 68-candidate set covers a minority of observed substitution edit mass on every engine (0.00% to 21.28%). VV-L21 68-candidate adequacy is now measured, not unknown: it is inadequate as a standalone cover of the observed matra/conjunct substitution mass, though adequacy for any downstream purpose still depends on what the candidate set is used for — a decision for Srujan, not L1. The all-class 'not reached' conclusion in VV-006 was a truncation artifact; the candidate-only 'not reached' is real.",
+  "risks_carried_forward": [
+    "R-LEAK 78.9% unchanged: all coverage numbers describe stored predictions, not independent validation.",
+    "Tesseract_ben 0.00% is exact-match only: no candidate tuple matches any Tesseract_ben class in the complete table.",
+    "matra_or_conjunct_edits exceeds the substitution total for PARSeq_bn (10,981 > 10,776) and Tesseract_ben (12,530 > 8,185) — not a like-for-like substitution denominator, correctly disclosed in the return.",
+    "VV-L15 owner decision (retain/source pilot bases or revise) still blocked on unsigned CV.PILOT. VV-L23 UNROUTED items (30-row second check, 3 dhash eyeballs) still awaiting Srujan."
+  ],
+  "next_dispatch": "VV-2026-12-06-008 (L1-recommended CPU-only expansion design: minimal additional matra/conjunct classes per engine to reach 50% substitution coverage from the ranked gap list; proposal artefact only, no generation/render, no owner decision taken)",
+  "confidence": "high"
+}

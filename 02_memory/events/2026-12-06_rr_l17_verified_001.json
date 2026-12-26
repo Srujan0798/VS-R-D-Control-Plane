@@ -1,0 +1,43 @@
+{
+  "event_id": "2026-12-06_rr_l17_verified_001",
+  "recorded_at": "2026-12-06T05:00:46+05:30",
+  "recorder": "VS-PORTFOLIO-ORCHESTRATOR (L1, opencode session)",
+  "kind": "RETURN_VERIFIED+MEASURED_IMPROVEMENT",
+  "confidence": "high",
+  "facts": [
+    {
+      "fact": "RR-2026-12-06-002 was accepted and completed. The control-plane return is byte-identical to the project return: sha256 499039983f2ccc9bbc999b90630f0486e3d4b8a5c4e1a73cc855c3dd4b3f64d8.",
+      "source": "shasum -a 256 on RAGRL/experiment/RETURN.rr-l17.2026-12-06.md and 05_returns/rag_rl/RR-2026-12-06-002_return.md",
+      "classification": "VERIFIED"
+    },
+    {
+      "fact": "L1 reran RR-L17 fixtures (7/7 PASS), RR-L16 fixtures (5/5 PASS), and v18 freeze checks (9/9 OK before and after). Both frozen scorers reproduced byte-identical outputs: benchmark sha256 6b9d2b539ac58dc78a259c4bcfcccdadf7ed41aa4c49f95829c2c439364498cf and development sha256 22baf9ee2a6a57aa5902107751afdec342be808d1cf7725acf79970c50f93875.",
+      "source": "python3 experiment/tests_rr_l17.py; python3 experiment/tests_rr_l16.py; shasum -a 256 -c private/boss/engine-freeze-v18-2026-12-06.sha256; score_twelve.py; score_v11.py",
+      "classification": "VERIFIED"
+    },
+    {
+      "fact": "Current measured result: 10/13 benchmark PASS, 25/39 balance sheets bound, 81/144 known-key bindings (56.25%), zero wrong in all 13 benchmark and six development rooms. TITAN and LICI joined the passing rooms; SBILIFE, COALINDIA and ULTRACEMCO remain honestly diagnosed-blocked.",
+      "source": "aggregate parsing of both frozen score files after rerun",
+      "classification": "VERIFIED"
+    },
+    {
+      "fact": "The independent baseline comparison found benchmark baseline_bindings=81 (73 known-key + 8 Reliance UNKNOWN), current_bindings=89, missing=0, changed=0, added=8. Additions are exactly LICI total_assets/total_equity/cash for 2024+2023 and TITAN total_assets for 2024+2023. Development baseline_bindings=55, current_bindings=55, missing=0, changed=0, added=0.",
+      "source": "L1 per-room/per-period/per-fact comparison of scores.rr-l16.baseline.json against current scores.json for benchmark and development",
+      "classification": "VERIFIED"
+    }
+  ],
+  "decisions": [
+    "Accept RR-L17 as a measured coverage improvement, not production readiness.",
+    "Do not force bindings in SBILIFE, COALINDIA or ULTRACEMCO while their pages are damaged or scope-indeterminate; zero wrong outranks coverage.",
+    "Update the Srujan draft to 10/13 PASS and 81 correct known-key bindings, preserving the three-room limitation."
+  ],
+  "requests": [],
+  "inferences": [],
+  "ambiguities": [
+    "The three remaining rooms need source evidence that can be parsed and scoped safely; no safe improvement is claimed for them."
+  ],
+  "actions": [
+    "RR packet marked acknowledged/completed and return logged VERIFIED.",
+    "05_returns/rag_rl/WHATSAPP_FOR_VINAY_2026-12-06.txt updated; nothing sent externally."
+  ]
+}

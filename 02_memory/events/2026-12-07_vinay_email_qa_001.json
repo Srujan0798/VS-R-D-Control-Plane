@@ -1,0 +1,70 @@
+{
+  "event_id": "2026-12-07_vinay_email_qa_001",
+  "recorded_at": "2026-12-07T22:35:00+05:30",
+  "kind": "CEO_EMAIL_QA_FINDINGS",
+  "scope": "Independent QA of the 2026-12-07 Vinay email/report package before any send. Nothing was sent, nothing in VINAY_EMAIL_PACKAGE/ was modified, no project workspace was edited.",
+  "reviewers": [
+    "CP-09 Dedup & Archive QA (MiniMax M4) — read-only, two passes",
+    "CP-14 Commercial & Executive QA (MiniMax M3) — read-only"
+  ],
+  "verdict": "NOT_SENDABLE. Three material accuracy defects plus packaging defects. Package internally consistent (manifest 11/11 OK, zip CRC clean) but its content is stale or understated.",
+  "material_findings": [
+    {
+      "id": "M1",
+      "project": "Medical Dataset",
+      "finding": "The email's 'about 700.2 seconds blanked' is a stale aggregate. stats.json blanked_s values (dp_S1 112.175, dp_S2 182.485, tc_S1 293.87, tc_S2 111.685; sum 700.215) are unchanged from pre-MD023 values. MD-023 set residual_hits to 0 but did not update blanked_s.",
+      "evidence": "work/deid/tc_S1/stats.json mtime 18:54:55 reports blanked_s=293.87, residual_hits=0; tc_S1.pre_md023.stats.json reports blanked_s=293.87, residual_hits=2",
+      "mitigating_fact": "The remediation IS present in the file to be sent. SEND_TO_VINAY/tc_S1.blank.wav sha256 4b028fa1ebf719bf3d04c81402855788762afb590a6e3b53fa684b321d0dad14 differs from tc_S1.pre_md023.blank.wav e5c7774528487a7543aa2c42b2d94a8f8ee0a150c78514b2c003930fe4908c3f. No unremediated file is staged.",
+      "also_undisclosed": "MD-023 blanked 12 whole segments in tc_S1 (segment-level closeout), which is broader than the email's 'detected person names were replaced with silence'.",
+      "confidence": "high"
+    },
+    {
+      "id": "M2",
+      "project": "Medical Dataset",
+      "finding": "The email credits the work with 'a concrete privacy-validation process' but omits that the boss's independent virgin final gate FAILED.",
+      "evidence": "Med Dataset/harness/STATUS.log:964 — 2026-12-07 18:36 | BOSS | FINAL-GATE detector=dea4fa66_v3_lines150_gold206_pred288_leaks6_gated_recall1.0_own7sets_PASS_virgin_leakFAIL | FAIL",
+      "note": "The zero-residual result on the four recordings came from a separate re-transcription recheck and stands. The detector's own measured miss rate on held-out data is 6 of 206 gold spans. Harness rules hold the real-audio block closed until this gate passes.",
+      "confidence": "high"
+    },
+    {
+      "id": "M3",
+      "project": "Vault Vision",
+      "finding": "The email compares 'specialist reader 85.4%' against 'aggregate picker 76.1%' without stating the re-read budget. 85.4% is PARSeq-ext at a 100% re-read budget (zero token saving), listed under Baselines in VV-2026-12-07-029_return.md and non-independent (R-LEAK 78.9%). The 76.1% picker figure is aggregate-only with no budget attached. The comparison is not two policies at equal cost.",
+      "evidence": "South/harness/hack7/analysis/VV-L22/exp_c_curve.csv — budget 0% → 8.42%; 30% → 32.26%; 50% → 48.99%; 100% → 85.40419162%",
+      "note": "The email does disclose the 78.9% overlap and calls it method-ranking evidence, which is honest. The omitted budget is what makes the sentence misleading, because the project's stated differentiator is selective second reads and no accuracy-versus-budget result exists for that policy.",
+      "confidence": "high"
+    }
+  ],
+  "packaging_findings": [
+    "VINAY_EMAIL_PACKAGE_2026-12-07.zip is 33 MB, exceeding the 25 MB Gmail attachment limit. VV_OCR_REPLAY_DEMO.pdf alone is 29,732,450 B; recompressed at 300 dpi it is 6,997,493 B with page images still legible (staged, not applied).",
+    "00_OFFICIAL_EMAIL/OFFICIAL_EMAIL.txt ships pre-fix text sha256 38d8c8eec5195093 (literal ** markdown on line 54 and the internal footer 'Local draft for Srujan review. No agent sends this email.' on line 101). Canonical corrected text is a195b7cb32d83bf0d20afbf270c166a8e4711fb00a1179ec5d01b61edbfda42d at 01_portfolio/OFFICIAL_EMAIL_DRAFT_2026-12-07.txt. The DOCX is already clean (0 asterisks, no internal footer).",
+    "The ZIP ships the RAG-RL pack built 22:15 (sha256 5f8eac22). RAG-RL rebuilt it at 22:21 (d6fdbc09, 41,552 B) and RAGRL/SEND_TO_VINAY/MANIFEST.txt marks d6fdbc09 CURRENT. RR-D STEP-2 verdicts were still outstanding at the time of this event, so the replacement may change again."
+  ],
+  "governance_findings": [
+    "Owner portfolio assessment contradicts itself on Medical release state (§C zero residual vs §E blocked at 4 residual hits); MD-023 closed at zero residual at 18:55, assessment written 19:40.",
+    "Owner assessment §D cites CEO DOCX hash 98c6a206, which matches no file on disk.",
+    "04_dispatch/outbox: seven packets (MD-020/021/022/023, VV-030/031, RR-023) still read delivery_status pending although their returns are verified in delivery_log.jsonl.",
+    "delivery_log.jsonl VINAY_PACKAGE_READY records package sha256 498ab92b, an earlier build than the ZIP on disk.",
+    "Schedule vs-rdcp-l1-loop hardcodes three agent IDs (08b68192, 43329fe5, 08688782), all closed. It will keep reporting a false picture every 15 minutes."
+  ],
+  "session_state": {
+    "rag_rl": "One live lead (487361cf-7dd0-4998-af2a-f5803b55a27f) finishing RR-024. RR-A finished; RR-B errored at 20:48 IST but its script was independently re-run by RR-D (exit 0, 11/13 and 10/13, regression 0/144); RR-C phase 2 finished 22:23; RR-D running on its third provider.",
+    "medical": "No live lead. 18 sessions, all closed; last activity 19:32 IST. Parked at Srujan's human ear-check with consent open and G-PHI closed.",
+    "vault_vision": "No live lead. 30 sessions, all closed; last activity 18:15 IST. Parked on unreachable GPU host with CV.PILOT unsigned.",
+    "note": "No lead was recreated for Medical or Vault Vision: neither has an authorized backlog, and creating one would either breach a gate or manufacture work."
+  },
+  "open_decisions_for_srujan": [
+    "Which RAG-RL pack ships: the sealed 22:15 pack, or d6fdbc09 once RR-D STEP-2 seals.",
+    "How the Medical section states word retention and the segment-level intervention.",
+    "Whether to disclose the detector's virgin final-gate failure to Vinay.",
+    "Whether the commercial milestone (ten quotes, >=1.5 lakh/folder, 30 Jan 2027, kill on zero paid pilots) goes in the email; it currently appears only in the pack.",
+    "Whether to reconcile the seven stale outbox statuses and re-log the package hash."
+  ],
+  "required_before_send": [
+    "Medical re-measures blanked seconds from the current staged files inside the Medical workspace; L1 will not run audio analysis on real recordings.",
+    "Vault Vision sentence gains the re-read budget and the non-equivalence of the two figures.",
+    "Medical section states the detector's independent-set result or the validation claim is softened."
+  ],
+  "privacy": "No patient audio or transcript was read, copied or analysed by L1. Only file hashes, sizes, mtimes and stats.json metadata were inspected.",
+  "confidence": "high"
+}

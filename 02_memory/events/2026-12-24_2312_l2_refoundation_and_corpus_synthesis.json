@@ -1,0 +1,81 @@
+{
+  "event": "l2_refoundation_and_corpus_synthesis",
+  "recorded_ist": "2026-12-24 23:12 IST",
+  "recorded_by": "VS-L2-ORCHESTRATOR (2a3aa31c-bfa3-4bac-8c7e-f7277890d696)",
+  "provider": "antigravity/gemini-pro-orchestrator",
+  "owner_directive": "02_memory/sources/owner_directives/2026-12-24_1948_OWNER_L2_REFOUNDATION_VERBATIM.md",
+  "subagent_audit": {
+    "count": 16,
+    "mode": "read_only_parallel_invoke_subagent",
+    "coverage": [
+      "raw.md lines 1-91192 (4 slices: 1-20k, 20k-45k, 45k-70k, 70k-91192)",
+      "raw_refined.md (100% bytes) + 3 24-Dec owner directives",
+      "00_SOURCE_VAULT/02_RAW_CALL_TRANSCRIPTS.md lines 1-4090 (R01-R26)",
+      "00_SOURCE_VAULT/03_RAW_REFINED_CALL_TRANSCRIPTS.md (100% bytes) + 00_CALLS_INDEX.md",
+      "raw_v1_backup_2026-12-10.md + refined baseline/archive lineage",
+      "4 WhatsApp export zips (14 Dec + 23 Dec Vinay & Nilesh) + 5 merged CHAT_HYBRID.md threads",
+      "CURRENT_PROTOCOLS_2026-12-23 (17 files) + bootstrap docs + L2_ACTIVE_ORDER + CURRENT_LIVE_STATE + 07_training",
+      "ZEE Theme A code/manifest/live endpoint + ZEE Theme B code/eval/live endpoint",
+      "Medical Dataset (zero PHI) & MediaCell closure verification",
+      "Media Second Brain (P05) + held South & RAGRL preservation",
+      "Control-plane scripts, registries, and live Paseo runtime inventory"
+    ],
+    "g_phi_preserved": true,
+    "secrets_echoed": 0
+  },
+  "pre_edit_snapshot": "_archive_2026-12-23/governance_bootstrap_pre_2026-12-24/",
+  "files_created_or_updated": [
+    "00_governance/CURRENT_PROTOCOLS_2026-12-23/11_SOURCE_FILE_MAP_2026-12-24.md",
+    "00_governance/CURRENT_PROTOCOLS_2026-12-23/10_OPERATIVE_PROTOCOL_SET_2026-12-24.md",
+    "00_SOURCE_VAULT/00_INDEX.md",
+    "00_SOURCE_VAULT/calls/00_CALLS_INDEX.md",
+    "00_SOURCE_VAULT/05_PROJECT_REGISTRY.yaml",
+    "00_START_HERE.md",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "README.md",
+    "01_portfolio/project_registry.yaml",
+    "01_portfolio/L2_ACTIVE_ORDER.md",
+    "01_portfolio/CURRENT_LIVE_STATE.md",
+    "06_reports/2026-12-24_L2_REFOUNDATION_FULL_CORPUS_SYNTHESIS.md",
+    "07_training/2026-12-24_L2_MASTER_ARCHITECTURE_AND_PORTFOLIO_TRUTH.md"
+  ],
+  "paseo_cleanup": {
+    "non_archived_before": 230,
+    "archived_dead_worker_clutter": 216,
+    "archived_superseded_l0_sb": "937cd0ea-bcd2-4b03-aa99-ba8e843cbb71",
+    "total_archived": 217,
+    "errors": 0,
+    "non_archived_after": 13,
+    "deleted_heartbeats": ["68927b64", "929b3275"],
+    "created_heartbeat": {
+      "id": "12035fcb",
+      "name": "L2 mentor & L1 quality monitor v7",
+      "cron": "*/30 * * * *",
+      "timezone": "Asia/Kolkata"
+    },
+    "l1_syncs_sent": {
+      "L1-A": "0bb2c9ae-87e1-403b-aee4-b88c34b49f4e (messageId 41ff0ab8-501a-4ae0-ba82-545b4dbcecf1)",
+      "L1-B": "1e8cc17e-fe80-4391-850d-0336dc4969ae (messageId 9df988db-b29c-47d0-9fbc-ed8a316b4dfd)",
+      "L1-SB": "e0aedde9-2195-485d-b43a-b8d10bd936c3 (messageId d46c6d3f-dabc-419d-9cfe-9fbd599bae51)",
+      "L1-MC": "1daba984-44dd-4cbe-b89b-6f67b44ecf0e (1-shot doc errata seal + stand down; messageId bdf49ca7-c320-4d82-8926-08d953d23185)",
+      "L1-MED": "not woken (Track 1 closed; Track 2 owner-gated)"
+    }
+  },
+  "owner_only_flags": [
+    "Rotate nvapi-* key (raw.md:77768,77978 + 00_raw_collection/03_p02_medical_dataset/raw.md:5304 + 3 _l2_staging files)",
+    "Rotate ngrok access keys, Tailscale password, and TOTP seed exposed in verbatim 23 Dec WhatsApp exports & CHAT_HYBRID.md §2 mirrors",
+    "Confirm prior Hugging Face token rotation",
+    "Check Trash/external backup for missing raw_refined_v1_backup_2026-12-10.md (61,407 B, 9d6a2748…)",
+    "Theme B G1 cut-over ratification, Theme A TA-V1.4 cut-over, Vinay 18 Dec OpenContracts/ContextGem/LexNLP reply, Nilesh TA-V1.3 engine clarification",
+    "MEDICAL_REVIEW_FINAL incident G-PHI NOT CLOSED ruling & CP quarantine copy disposition"
+  ],
+  "hard_limits_upheld": [
+    "no immutable raw source modified",
+    "no external contact with Vinay/Nilesh/Harshil",
+    "no git commit or push",
+    "no project code edited",
+    "no project worker spawned by L2",
+    "no API key values echoed or written"
+  ]
+}

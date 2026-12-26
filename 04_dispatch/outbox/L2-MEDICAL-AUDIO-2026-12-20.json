@@ -1,0 +1,52 @@
+{
+  "packet_id": "L2-MEDICAL-AUDIO-2026-12-20",
+  "source_event_id": "L2-WAKE-2026-12-20-DISK-CENSUS",
+  "created_at": "2026-12-20T09:52:00+05:30",
+  "target_project": "medical_audio",
+  "classification": "STATUS",
+  "priority": "P1",
+  "summary": "Resume the Medical Audio D-02 readiness determination. The prior L1 died on a Perplexity quota error mid-task. Real-file cleanliness remains unmeasured and Variant 2 is reported at 0/5 outputs; both claims need disk verification.",
+  "source_evidence": [
+    "medical_audio_d02/fixtures/ - active to Dec 20 01:38: reg_residual_true_positive.wav, generate_residual_true_positive.py, blanker_manifest_residual_tp.json",
+    "medical_audio_d02/sidecar/real_measurement_driver.py - Dec 20 01:38",
+    "medical_audio_d02/tests/test_d02_gap_fix.py - Dec 20 01:38",
+    "medical_audio_d02/reports/d02_regression_results.json and d02_l0_child_review.json",
+    "06_reports/2026-12-19_OWNER_DASHBOARD.md - 'Real-file cleanliness is UNMEASURED. Variant 2 remains incomplete (0/5 outputs); release blocked pending REAL_RUN_OPEN, W3.4, code review and consent.'",
+    "05_returns/medical/L2_MEDICAL_AUDIO_D01_ADJUDICATION_ACCEPTANCE_2026-12-19.json",
+    "05_returns/medical/L2_MEDICAL_AUDIO_D02_VALIDATOR_ACCEPTANCE_2026-12-19.json"
+  ],
+  "instructions": [
+    "Read d02_regression_results.json and d02_l0_child_review.json. Report what they actually assert, including any failure, and whether their claims match the code on disk.",
+    "Determine the exact status of REAL_RUN_OPEN - open, blocked, or unmeasured. Name the specific blocking condition and the file that records it.",
+    "Run tests/test_d02_gap_fix.py and capture the real exit code and stdout. Do not edit the test to make it pass.",
+    "Explain what sidecar/real_measurement_driver.py is for, whether it has ever produced a real measurement on a real audio file, and whether any real-file output exists anywhere.",
+    "Confirm or correct the 0/5 Variant 2 output claim by disk census.",
+    "State precisely what would have to happen for real-file cleanliness to become MEASURED, split into L1-actionable vs owner-only steps."
+  ],
+  "acceptance_criteria": [
+    "medical_audio_d02/reports/D02_REAL_RUN_READINESS_2026-12-20.json and .md on disk.",
+    "Real measured test exit code and reproducing command recorded.",
+    "Disk census of Variant 2 outputs with actual count, not the dashboard's claim.",
+    "REAL_RUN_OPEN determination with its evidence.",
+    "Remaining gates listed and split into L1-actionable vs owner-only.",
+    "One line appended to work/l2_1423/STATUS.log."
+  ],
+  "deadline": null,
+  "dependencies": [
+    "D-01 and D-02 accepted records remain unmodified",
+    "Consent is not established; G-TRAIN and G-PHI remain closed"
+  ],
+  "excluded_scope": [
+    "Do NOT run the real blanking pipeline on real patient audio.",
+    "Do not fabricate a measurement. If the real run is not authorized or not possible, say so and name the missing authorization.",
+    "G-PHI: no patient audio or transcript content to any hosted or external model. Mac-local only.",
+    "Do not modify the D-01 or D-02 accepted validators or their accepted records. If an accepted record is wrong, report it.",
+    "Do not claim anonymization. Automated QC is not anonymization.",
+    "Do not delete fixtures or reports.",
+    "A same-session test you wrote and ran is not independent verification - label it.",
+    "No external send, push, deploy, or destructive deletion."
+  ],
+  "confidence": "high",
+  "approval_required": false,
+  "delivery_status": "notified"
+}

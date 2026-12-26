@@ -1,0 +1,59 @@
+{
+  "packet_id": "MD-2026-12-09-030",
+  "created_at": "2026-12-09T04:45:50+05:30",
+  "target_project": "medical_dataset",
+  "target_agent_id": "310bb0b0-c098-48f2-a8c5-242caa2454ce",
+  "target_workspace_id": "wks_72b93b7cd9670028",
+  "classification": "AGE90_COMPOSITIONAL_WORD_NUMBER_GRAMMAR_AND_SYNTHETIC_PRODUCT_DEMO",
+  "priority": "HIGH",
+  "summary": "Continue from sealed MD-029's two remaining AGE90 leaks. Build a fourth disjoint synthetic fixture family and preregister a compositional English/Bengali number-word age grammar with range/boundary and hard-negative controls. Compare live baseline, MD-028, MD-029 and the new candidate while producing the owner-reviewable synthetic-only mapping/counts/release-gate demonstration in parallel. No real patient content or commercial release claim.",
+  "source_evidence": {
+    "md029_return": "05_returns/medical_dataset/MD-2026-12-09-029_return.md",
+    "md029_return_sha256": "c384337af46a6122b82efb1ddcb0b156e529a265b5ed70e88760a813647555dd",
+    "md029_result": "md029_test live 16 / MD-028 9 / MD-029 2 leaks, both AGE90; ID recall 1.000; zero regressions across 14 sets; NOT ADOPTED",
+    "live_baseline_sha256": "dea4fa66f1d21ff919f73507d71f235a2e44a71d214d85a5eee92a51d80e45e9",
+    "md028_sidecar_sha256": "c044d5f2afdcdc9659eab9a53f8c98932783c4b821c606e0567c63676cbf37ac",
+    "md029_sidecar_sha256": "fe3c98aff182c0b301eec670aa25951edc582fcffb48b4041ec05c380df68897",
+    "next_method": "compositional English/Bengali units/teens/tens/hundred/thousand grammar with AGE90-consistent range/boundary checks and hard negatives for doses, durations, quantities and adjacent ID/date/phone",
+    "product_step": "owner/CEO-reviewable synthetic-only mapping contract, counts-only demonstration and release-gate checklist; no patient run or commercial step",
+    "swarm_protocol": "01_portfolio/CONTINUOUS_AGENT_SWARM_PROTOCOL.md"
+  },
+  "fanout_required": {
+    "lead": "The existing MD-029 lead coordinates exactly four bounded roles and does not restart the project or open patient evidence.",
+    "workers": [
+      {"id": "MD-A", "scope": "Evidence/files/access: verify MD-029 identities, the registered 14 sets, protected evidence and the residual AGE90 class. Establish fourth-family fixture/disjointness and hard-negative contracts without patient content or moves/deletes."},
+      {"id": "MD-B", "scope": "Intent and main method execution: create disjoint md030_dev/md030_test, preregister the compositional AGE90 word-number grammar before candidate code, implement only a sidecar derived from the unchanged MD-029 sidecar, and evaluate all four arms with explicit dose/quantity/date/ID/phone controls."},
+      {"id": "MD-C", "scope": "Independent reality check: independently reproduce all four arms, fixture/preregistration ordering, leakage/overfit controls, all regressions and false positives. Reject any adoption claim unless all registered gates pass."},
+      {"id": "MD-D", "scope": "Product/next-level execution: produce the owner/CEO-reviewable synthetic-only mapping/counts demonstration and release-gate checklist, decide measured improvement versus precise blocker/NO ADOPTION, and name the next method or human-owned gate without commercial/readiness claims."}
+    ]
+  },
+  "instructions": [
+    "Read MD-029 and the swarm protocol. Keep live work/scripts/redact_text.py unchanged at dea4fa66 and keep MD-028/MD-029/MD-030 candidates sidecar-only.",
+    "Create md030_dev and md030_test as a fourth synthetic fixture family before candidate code. They must be disjoint from each other and all 14 registered sets under the documented checks, with all 10 categories, AGE90 hard positives, doses/durations/quantities/bare-count negatives and adjacent ID/date/phone controls. No holdout or patient reads.",
+    "Preregister the number-word grammar, range and boundary rules, optional age-unit/cue semantics, negatives, fixture hashes, comparisons and stop conditions before implementation. It must compose number words rather than copy corpus values. Bare quantities without justified age context must not fire, and the span must not swallow adjacent fields.",
+    "Evaluate four arms: live dea4fa66, MD-028 c044d5f2, MD-029 fe3c98af and the new MD-030 sidecar. Preserve all MD-029 N1/N2 gains and disclose every changed metric rather than comparing only against the live baseline.",
+    "Run the regression sweep over 16 sets: the 14 MD-029 registered sets plus md030_dev/md030_test. Report pre-existing failures separately. Do not open or add the historical holdout directories to this registered sweep.",
+    "Adoption requires zero leaks on untouched md030_test, ID recall at least 0.98, AGE90 target success with no dose/quantity false positives, zero new control failures or regressions across the sweep, and no NAME_P false-positive increase versus MD-029. Otherwise record NOT ADOPTED with exact residuals. No tuning after md030_test is viewed.",
+    "Produce the owner-reviewable synthetic-only product demonstration alongside the method result: mapping contract, category counts only, release-gate checklist and resource/limitations statement. It is not a patient delivery, commercial package or release claim.",
+    "Restore/confirm the live baseline after measurement, preserve candidates with hashes, and write one integrated return plus byte-identical CP copy MD-2026-12-09-030_return.md. No real patient audio/text, ASR, listening, remediation, full-dataset run, external message, download, training, git push or rm."
+  ],
+  "acceptance_criteria": [
+    "Four roles produce distinct evidence/intent/review/execution outputs and address AGE90 with a genuine compositional mechanism",
+    "Fourth-family fixtures are synthetic, disjoint, hashed and fixed before candidate evaluation with hard negatives",
+    "All four arms and all 16 registered sets are independently compared with every regression and false-positive effect disclosed",
+    "No adoption unless every stated gate passes; live detector and protected evidence remain unchanged",
+    "Owner-reviewable synthetic product demonstration is produced without patient content or commercial claims",
+    "Independent review and integrated return copies are cmp-clean with next method and human/commercial boundaries explicit"
+  ],
+  "excluded_scope": [
+    "No real patient audio/text or derived patient content",
+    "No ASR/listening/remediation/full-dataset run or real-audio profiling",
+    "No release/anonymization/commercial-readiness/generalization claim",
+    "No canonical register/gate/stats/delivery edits",
+    "No external messages/downloads/training/git push/rm"
+  ],
+  "external_release_requires_owner": true,
+  "delivery_status": "pending",
+  "acknowledged": false,
+  "confidence": "high"
+}

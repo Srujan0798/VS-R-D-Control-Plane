@@ -1,0 +1,70 @@
+{
+  "schema": "l2_verification_v1",
+  "record_id": "L2_THEME_B_HOSTING_VERIFICATION_2026-12-21",
+  "verified_at_ist": "2026-12-21T03:05:00+05:30",
+  "verified_by": "VS-PORTFOLIO-ORCHESTRATOR (VS-L2-ORCHESTRATOR session)",
+  "packet": "04_dispatch/outbox/L2-THEME-B-HOSTING-2026-12-21-001.json",
+  "agent": "c676155c-ce23-483d-9f7f-31a9f7dee4e4",
+  "agent_state": "idle after a short finish notice; no return file written",
+  "verdict": "PARTIAL_DELIVERY_WITH_DISCLOSED_DEFECT — not accepted as complete",
+  "independently_verified_by_L2": [
+    "Live process: Python pid 69847 listening on 127.0.0.1:8102; L2 curl of http://127.0.0.1:8102/healthz returned {\"status\":\"ok\",\"uptime_sec\":121.6}.",
+    "evidence/local_check_02.json (utc 2026-12-20T21:13:24Z, pid 69847): all_passed true, 29 checks, including index_is_accepted sha256 d6b0aa45c75ad764acff36e2841cb19573c46d0e749c1a1b83dece7aae8a6313, live_weights_verified, cpu_only, frontend assets served, 14-query search schema, clip range 206, thumbnail, error paths and path-traversal block.",
+    "evidence/local_check_01.json (utc 2026-12-20T21:11:26Z): all_passed false — emotion_filter_no_leaks, post_json_search and encode_visual_768_unit failed. Superseded by check_02, which fixed all three.",
+    "Tunnel live: ssh -f -N -M -S /tmp/zee-tunnel-18102.sock -i /Users/srujansai/.ssh/vinay_ocr_rsa -L 127.0.0.1:18102:127.0.0.1:8102 srujan@100.105.243.101, held by a keeper loop (pids 69831/69839).",
+    "Remote host evidence: curl to the tailnet IP on :8102 returns 200 on the host itself; ufw ENABLED=yes and active; iptables rule set unreadable without root; sudo -n requires a password; tailscale serve reports no config; tailscale debug netmap denied.",
+    "LAN serving is NOT running: nothing is bound to 192.168.1.15:8102 and a curl to it returns empty.",
+    "video_finder/NEXT_HYPOTHESIS.txt is still 2331 bytes, mtime 17 Dec 19:34 — not launched. No sealed V5 rerun and no holdout scoring appears in this wave's evidence."
+  ],
+  "criteria": [
+    {
+      "criterion": "1. Backend+frontend end-to-end locally with loading/error/empty states",
+      "status": "PARTIAL",
+      "evidence": "evidence/local_check_02.json all_passed true; frontend dist built at video_finder/frontend/dist",
+      "gap": "No evidence file shows the frontend loading, error and empty states were exercised in a browser. The agent planned Playwright evidence; none is on disk."
+    },
+    {
+      "criterion": "2. VaultStack PC diagnosis with real evidence, command and exit code per path",
+      "status": "PASS_WITH_GAP",
+      "evidence": "evidence/ssh_probe_01.jsonl, ssh_probe_02_lan.jsonl, ssh_probe_03_retry.jsonl, remote_survey_01.txt, remote_preflight_before_start.txt, remote_start_01..03.txt, remote_fw_diag_01.txt, remote_netmap_01.txt, remote_command_log.jsonl (40128 bytes)",
+      "gap": "evidence/mac_tailnet_health_01.txt is 0 bytes. The cause of the blocked tailnet path stays undetermined between host firewall and tailnet ACL; both are unreadable without root."
+    },
+    {
+      "criterion": "3. Deploy on VaultStack if reachable, else local-LAN serving + deploy package + named recovery task",
+      "status": "PARTIAL",
+      "evidence": "App runs on the host (host-side curl 200). deploy_package/app/scripts contains start.sh, stop.sh, status.sh, healthcheck.sh, preflight.sh, tunnel.sh, lan_bridge.sh.",
+      "gap": "Not reachable from this Mac over the tailnet, so the VaultStack deployment is not usable by Vinay. Local-LAN serving is not running. The deploy package has no README, no requirements file and no index data. No named recovery task exists."
+    },
+    {
+      "criterion": "4. Manual tester path: URL, startup/health, 5+ test queries, known limits, bug-report path, restart",
+      "status": "MISSING",
+      "evidence": "none",
+      "gap": "No tester document was written anywhere under outputs/l2_1423/theme_b_hosting/."
+    },
+    {
+      "criterion": "5. Evaluation on the existing corpus: Recall@K, Precision@K, MRR or nDCG, timestamp localization, latency, at least one ablation",
+      "status": "NOT_DONE_THIS_WAVE",
+      "evidence": "Latency only: local_check_02 latency block, 30 samples, p50 349.5 ms, p95 534.8 ms, max 565.8 ms; per-query 315-671 ms, dominated by visual_encode 270-661 ms over the tunnel.",
+      "gap": "The eval artifacts under evidence/remote_snapshot_2026-12-21 are dated 14-15 Dec and were copied from the PC, not produced by this wave. No new retrieval metrics, no timestamp-localization measurement and no ablation. accepted_compare is null in both checks."
+    },
+    {
+      "criterion": "6. Return file L1_RETURN_2026-12-21.json with per-criterion status, evidence paths, run IDs",
+      "status": "MISSING",
+      "evidence": "none",
+      "gap": "No return file exists."
+    }
+  ],
+  "evidence_integrity_flags": [
+    "local_check_01.json reports latency p50 5.2 ms / p95 7.5 ms while its own per_query timings are 277-378 ms. That block is inconsistent with its own data and must not be quoted as query latency. The usable number is check_02: about 350 ms p50, 535 ms p95.",
+    "local_check_01.json is a failed run. Only local_check_02.json may be cited as the passing check.",
+    "The host-side 200 on the tailnet IP proves the app works on the PC; it does not prove the Mac or Vinay can reach it."
+  ],
+  "live_state_at_verification": {
+    "local_app": "127.0.0.1:8102, run id macs-macbook-pro-8102-20261220T211258Z, healthy",
+    "tunnel_to_pc": "127.0.0.1:18102 -> 100.105.243.101:8102, keeper loop running",
+    "lan_bridge": "not started",
+    "vinay_reachable_url": "none exists yet"
+  },
+  "owner_decision_open": "Access path for Vinay's 21 Dec evening demo. Opening the port on the VaultStack PC, inviting a device to the tailnet, or starting LAN serving is an access-policy change reserved to Srujan.",
+  "external_send": false
+}

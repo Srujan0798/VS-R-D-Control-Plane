@@ -1,0 +1,373 @@
+{
+  "body_included": false,
+  "copies_created": [],
+  "counts": {
+    "A": 1098,
+    "O": 1156,
+    "S": 18,
+    "recognized_records": 2272,
+    "unique_ids": 2272
+  },
+  "deeper_hash_lines": {
+    "count": 415,
+    "heading_text_included": false,
+    "reason": "lines that start with more than two hash marks, or with hash marks and no space; excluded from the record count"
+  },
+  "duplicate_ids": [],
+  "entry_count_definitive": true,
+  "entry_count_definitive_reason": "strict headings are unique and no malformed O/A/S heading was found",
+  "fence_audit": {
+    "A": {
+      "ambiguous_records": 1098,
+      "embedded_absent": 1098,
+      "embedded_hash_line_absent": 0,
+      "embedded_match": 0,
+      "embedded_mismatch": 0,
+      "embedded_present_unverifiable": 1098,
+      "missing_fence": 1098,
+      "multiple_fences": 0,
+      "one_fence": 0,
+      "records": 1098
+    },
+    "O": {
+      "ambiguous_records": 0,
+      "embedded_absent": 4,
+      "embedded_hash_line_absent": 4,
+      "embedded_match": 1152,
+      "embedded_mismatch": 0,
+      "embedded_present_unverifiable": 0,
+      "missing_fence": 0,
+      "multiple_fences": 0,
+      "one_fence": 1156,
+      "records": 1156
+    },
+    "S": {
+      "ambiguous_records": 18,
+      "embedded_absent": 18,
+      "embedded_hash_line_absent": 0,
+      "embedded_match": 0,
+      "embedded_mismatch": 0,
+      "embedded_present_unverifiable": 18,
+      "missing_fence": 18,
+      "multiple_fences": 0,
+      "one_fence": 0,
+      "records": 18
+    }
+  },
+  "fence_audit_note": "hash-only; no body is stored. embedded_present_unverifiable separates an embedded hash that could not be checked from an absent one.",
+  "fixture": "LIVE",
+  "gap_counts": {
+    "A": 0,
+    "O": 0,
+    "S": 0
+  },
+  "gaps": {
+    "A": [],
+    "O": [],
+    "S": []
+  },
+  "hash_marks_not_at_line_start": {
+    "count": 175,
+    "heading_text_included": false,
+    "reason": "hash marks after the first column; the record rule requires the mark at the start of the line"
+  },
+  "heading_rule_source": "scripts/l2_owner_index/parse_raw.py HEADER_RE",
+  "line_count": 91260,
+  "malformed_record_headings": [],
+  "measurement_is_not_acceptance": true,
+  "o_fence_audit": {
+    "ambiguous_records": 0,
+    "embedded_absent": 4,
+    "embedded_hash_line_absent": 4,
+    "embedded_match": 1152,
+    "embedded_mismatch": 0,
+    "embedded_present_unverifiable": 0,
+    "missing_fence": 0,
+    "multiple_fences": 0,
+    "one_fence": 1156,
+    "records": 1156
+  },
+  "prior_claims": [
+    {
+      "fields": {
+        "A_count": {
+          "claimed": 1098,
+          "measured": 1098,
+          "status": "AGREES"
+        },
+        "A_first_id": {
+          "claimed": "A-0001",
+          "measured": "A-0001",
+          "status": "AGREES"
+        },
+        "A_last_id": {
+          "claimed": "A-1098",
+          "measured": "A-1098",
+          "status": "AGREES"
+        },
+        "O_count": {
+          "claimed": 1032,
+          "measured": 1156,
+          "status": "DISAGREES"
+        },
+        "O_first_id": {
+          "claimed": "O-0001",
+          "measured": "O-0001",
+          "status": "AGREES"
+        },
+        "O_last_id": {
+          "claimed": "O-1032",
+          "measured": "O-1156",
+          "status": "DISAGREES"
+        },
+        "S_count": {
+          "claimed": 18,
+          "measured": 18,
+          "status": "AGREES"
+        },
+        "S_first_id": {
+          "claimed": "S-0001",
+          "measured": "S-0001",
+          "status": "AGREES"
+        },
+        "S_last_id": {
+          "claimed": "S-0018",
+          "measured": "S-0018",
+          "status": "AGREES"
+        },
+        "total": {
+          "claimed": 2148,
+          "measured": 2272,
+          "status": "DISAGREES"
+        }
+      },
+      "forced_agreement": false,
+      "line_number": null,
+      "name": "raw_preamble",
+      "o_ids_after_claimed_last": [
+        "O-1033",
+        "O-1034",
+        "O-1035",
+        "O-1036",
+        "O-1037",
+        "O-1038",
+        "O-1039",
+        "O-1040",
+        "O-1041",
+        "O-1042",
+        "O-1043",
+        "O-1044",
+        "O-1045",
+        "O-1046",
+        "O-1047",
+        "O-1048",
+        "O-1049",
+        "O-1050",
+        "O-1051",
+        "O-1052",
+        "O-1053",
+        "O-1054",
+        "O-1055",
+        "O-1056",
+        "O-1057",
+        "O-1058",
+        "O-1059",
+        "O-1060",
+        "O-1061",
+        "O-1062",
+        "O-1063",
+        "O-1064",
+        "O-1065",
+        "O-1066",
+        "O-1067",
+        "O-1068",
+        "O-1069",
+        "O-1070",
+        "O-1071",
+        "O-1072",
+        "O-1073",
+        "O-1074",
+        "O-1075",
+        "O-1076",
+        "O-1077",
+        "O-1078",
+        "O-1079",
+        "O-1080",
+        "O-1081",
+        "O-1082"
+      ],
+      "o_ids_after_claimed_last_count": 124,
+      "parse_status": "parsed",
+      "reason": "cumulative sentence before the first strict record heading",
+      "sources_edited": false,
+      "status": "DISAGREES"
+    },
+    {
+      "fields": {
+        "A_count": {
+          "claimed": 1098,
+          "measured": 1098,
+          "status": "AGREES"
+        },
+        "O_count": {
+          "claimed": 1052,
+          "measured": 1156,
+          "status": "DISAGREES"
+        },
+        "O_last_id": {
+          "claimed": "O-1052",
+          "measured": "O-1156",
+          "status": "DISAGREES"
+        },
+        "S_count": {
+          "claimed": 18,
+          "measured": 18,
+          "status": "AGREES"
+        },
+        "byte_size": {
+          "claimed": 7305892,
+          "measured": 7602163,
+          "status": "DISAGREES"
+        },
+        "sha256": {
+          "claimed": "11366942437049a38035972ee4d72d5b26b442d3506dde1ed1324af7aa10400a",
+          "measured": "6936f339f06dda26814b4a16d5b9ef8eee0eb587eeed07c055df65d708d70def",
+          "status": "DISAGREES"
+        },
+        "total": {
+          "claimed": 2168,
+          "measured": 2272,
+          "status": "DISAGREES"
+        }
+      },
+      "forced_agreement": false,
+      "line_number": 1146,
+      "name": "active_order_pointer",
+      "o_ids_after_claimed_last": [
+        "O-1053",
+        "O-1054",
+        "O-1055",
+        "O-1056",
+        "O-1057",
+        "O-1058",
+        "O-1059",
+        "O-1060",
+        "O-1061",
+        "O-1062",
+        "O-1063",
+        "O-1064",
+        "O-1065",
+        "O-1066",
+        "O-1067",
+        "O-1068",
+        "O-1069",
+        "O-1070",
+        "O-1071",
+        "O-1072",
+        "O-1073",
+        "O-1074",
+        "O-1075",
+        "O-1076",
+        "O-1077",
+        "O-1078",
+        "O-1079",
+        "O-1080",
+        "O-1081",
+        "O-1082",
+        "O-1083",
+        "O-1084",
+        "O-1085",
+        "O-1086",
+        "O-1087",
+        "O-1088",
+        "O-1089",
+        "O-1090",
+        "O-1091",
+        "O-1092",
+        "O-1093",
+        "O-1094",
+        "O-1095",
+        "O-1096",
+        "O-1097",
+        "O-1098",
+        "O-1099",
+        "O-1100",
+        "O-1101",
+        "O-1102"
+      ],
+      "o_ids_after_claimed_last_count": 104,
+      "parse_status": "parsed",
+      "reason": "entry-count sentence parsed from the supplied pointer line",
+      "sources_edited": false,
+      "status": "DISAGREES"
+    }
+  ],
+  "ranges": {
+    "A": {
+      "duplicate_ids": [],
+      "file_order_matches_numeric_ends": true,
+      "first_id": "A-0001",
+      "first_line": 28493,
+      "gap_count": 0,
+      "gaps": [],
+      "heading_count": 1098,
+      "last_id": "A-1098",
+      "last_line": 62157,
+      "numeric_max": "A-1098",
+      "numeric_min": "A-0001",
+      "unique_id_count": 1098
+    },
+    "O": {
+      "duplicate_ids": [],
+      "file_order_matches_numeric_ends": true,
+      "first_id": "O-0001",
+      "first_line": 53,
+      "gap_count": 0,
+      "gaps": [],
+      "heading_count": 1156,
+      "last_id": "O-1156",
+      "last_line": 91248,
+      "numeric_max": "O-1156",
+      "numeric_min": "O-0001",
+      "unique_id_count": 1156
+    },
+    "S": {
+      "duplicate_ids": [],
+      "file_order_matches_numeric_ends": true,
+      "first_id": "S-0001",
+      "first_line": 62181,
+      "gap_count": 0,
+      "gaps": [],
+      "heading_count": 18,
+      "last_id": "S-0018",
+      "last_line": 62385,
+      "numeric_max": "S-0018",
+      "numeric_min": "S-0001",
+      "unique_id_count": 18
+    }
+  },
+  "read_only": true,
+  "schema": "raw-census-1",
+  "source": {
+    "byte_size": 7602163,
+    "path": "raw.md",
+    "sha256": "6936f339f06dda26814b4a16d5b9ef8eee0eb587eeed07c055df65d708d70def"
+  },
+  "strict_heading_count_definitive": true,
+  "unrecognized_h2": {
+    "count": 1027,
+    "heading_text_included": false,
+    "reason": "level-2 markdown headings that are not strict O/A/S record ids; excluded from the record count",
+    "sample_line_numbers": [
+      17,
+      962,
+      970,
+      978,
+      993,
+      1001,
+      1014,
+      1045
+    ]
+  },
+  "writes_sources": false
+}

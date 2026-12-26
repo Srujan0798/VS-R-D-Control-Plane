@@ -1,0 +1,28 @@
+{
+  "event_id": "2026-12-06_vv_012_verified_001",
+  "ts": "2026-12-06T21:42:00+05:30",
+  "type": "L1_RETURN_VERIFICATION",
+  "project": "vault_vision",
+  "packet_id": "VV-2026-12-06-012",
+  "executing_agent_id": "b7f8a5d9-6d19-41f1-9d47-954cf1c60ada",
+  "agent_lifecycle_at_verification": "idle/closed (finished)",
+  "return_path": "05_returns/vault_vision/VV-2026-12-06-012_return.md (L1-copied byte-identical from South workspace)",
+  "return_sha256": "c1575c0ea08e54ed91bd3d6a5f3659a7b5b4924655a9caad9c31b6389763f377",
+  "verdict": "PASS, no defects. Census reproduced independently by L1: the unittest aborts at Card 1, per-card dry_test enumeration confirms 12 failed checks across Cards 1/3/5/6/7.",
+  "claims_confirmed": [
+    {"claim": "Return sha c1575c0e...; WT 07934895...; BACKLOG c70f910a...", "evidence": "shasum -a 256 reproduces all three; WT header Status: CLOSED (header updated this time)", "confidence": "high"},
+    {"claim": "test_t1_all_cards_pass fails; Card 1 fails exactly on Bodhan merged adapter + SFT pairs v3 (existence-only)", "evidence": "L1 reproduced the unittest read-only (PYTHONDONTWRITEBYTECODE=1 LAUNCH_TRAINING=0 LAUNCH_INFERENCE=0): FAIL at level2/tests/test_m2_integrations.py:53 with Card 1 checks showing both failures and expected paths verbatim; adapter dir level2/models_bodhan/gpu/bodhan_lora_20261015_034627_merged/ absent on disk", "confidence": "high"},
+    {"claim": "12 failed checks total: Cards 1 (2), 3 (1), 5 (5), 6 (1), 7 (3); Cards 2/4/8 pass", "evidence": "L1 ran the return's per-card dry_test() enumeration (same env guards): identical per-card failures and TOTAL FAILED CHECKS: 12. Card 7 device introspection only, no weights loaded (consistent with return disclosure).", "confidence": "high"},
+    {"claim": "No v3 source located: live level2/training_assets/ has no v3/; archived _archive/cleanup_2026-10-28/level2/training_assets/v3/ exists but empty; git history shows no v3 payload", "evidence": "ls confirms live dir lacks v3/ (flat files + w6_sets only) and archived v3 contains only . and ..; return's git queries documented with commands", "confidence": "high"},
+    {"claim": "Boundaries held; recommendation labelled", "evidence": "hard_negatives_v1.json unchanged 03c90b7d...; no test/asset edited (L1 reproduction also wrote nothing: PYTHONDONTWRITEBYTECODE, dry guards); options A/B/C with recommendation C (known-fail baseline) presented as recommendation only; R-LEAK/M2 disclosures restated with exact wording", "confidence": "high"}
+  ],
+  "defects_found_in_the_return": [],
+  "substantive_finding": "The backlog's 'only remaining red caused by missing v3' understates the prerequisite set: restoring v3 alone cannot turn T1 green (Card 1 also lacks the merged Bodhan adapter; Cards 3/5/6/7 each lack their own prerequisites — Laya location, MLX-4bit/8bit dirs, M2_DECISION_LOG.md, Bodhan weights/tokenizer/license). No v3 source exists in reachable worktrees or git history; the archived v3 directory is empty. Owner options are now costed: A restore from owner-supplied source per prerequisite, B broad expected-missing allowlist (12 checks — a significant readiness weakening needing explicit acceptance), C keep T1 red as known-fail with updated baseline (lead's evidence-supported recommendation). Decision is Srujan's.",
+  "risks_carried_forward": [
+    "Existence-only checks mean a superficially compatible directory could turn T1 green without real integrations (return flags this under Option A) — any restore needs provenance/content validation beyond T1.",
+    "Card 3/5/7 prerequisites may need downloads/weights (Laya clone, MLX models, Bodhan weights) — each is a separate owner-gated acquisition, not authorised by this census.",
+    "BACKLOG VV-L27 row should now carry the 12-check scope (lead appended; verified BACKLOG sha c70f910a...)."
+  ],
+  "next_dispatch": "VV-2026-12-06-013 (VV-L15 realized token-savings measurement on VV-005 corpus sample, WT first) — keep-working directive",
+  "confidence": "high"
+}

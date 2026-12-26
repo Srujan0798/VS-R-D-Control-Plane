@@ -1,0 +1,48 @@
+{
+  "always_on_skills": ["graphify", "catchup", "readchk", "nba", "factchk", "mandela", "ssotize", "laya-gate", "ecc:deep-research", "ecc:research-ops", "ecc:ecc-guide", "ecc:ecc-recipes", "ecc:market-research", "ecc:scientific-thinking-literature-review", "ecc:eval-harness", "ecc:benchmark-methodology", "ecc:pytorch-patterns", "ecc:mle-workflow", "ecc:verification-loop", "ecc:unified-memory", "ecc:terminal-ops", "ecc:council-multi-model", "ecc:living-docs-governance", "ecc:santa-method", "ecc:loop-design-check", "ecc:security-review", "ecc:product-lens", "ecc:operator-approval-loop", "ecc:cost-tracking", "superpowers:systematic-debugging", "superpowers:verification-before-completion", "superpowers:dispatching-parallel-agents", "workflow-authoring", "anthropic-skills:docs"],
+  "packet_id": "MC-2026-12-14-006",
+  "created_date_ist": "2026-12-14",
+  "target_project": "mediacell",
+  "target_workspace_id": "wks_d90968e3bafc9f67",
+  "target_agent_id": "c8d7bd2b-c254-4aa4-80c5-9ab3bc5ce288",
+  "classification": "OWNER_FINAL_CONSOLIDATION_VINAY_HANDOFF_THEN_HOLD",
+  "priority": "HIGH_FINAL_OWNER_DIRECTIVE",
+  "summary": "Complete mediaCell's commercial deliverable by inventorying and consolidating every existing online-variant work product into one evidence-backed output and preparing a Vinay handoff for Srujan review only. After L1 accepts the handoff, L1 will write the STOP record and stop the lane for the owner-stated 4–5 day hold.",
+  "source_evidence": {
+    "owner_directive_verbatim_l2_2026-12-14": "aslo that ,, medial cell comeplte it and and finally merge all thsoe allonile varient work s wfinally igive the enire handoff we shoudl giivng to viany",
+    "vinay_call_relayed_by_l2": "2026-12-14 11:47 IST: We are having that, no? Media self-searching. I think I will send you the list. Yeah, yeah, yeah. You have not sent me the list. This media selling company, yeah? Mm-hmm. I will send the list.",
+    "call_evidence_limit": "Quote supplied by L2. Locate and cite any actual recording/transcript/event if present; do not claim independent audio verification if unavailable.",
+    "mc002_sealed_sha256": "5120f12d40c06e3c3e4cea27817cd1f4aa598a73a36461e7ca30ee7a2414c34e",
+    "mc003_sha256": "51ecf27612fd9f3df67d3b3291dfe6df76f2d466063ce0dd9116b4fd4eac58c6",
+    "mc005_accepted_return_sha256": "1d9682e10970dc4e58fea413e9fd00232551bb4b9644560fa52afa4bc75b3143",
+    "accepted_outputs": "196 rows = 165 active + 31 HOLD; accepted canonical files and MANIFEST are byte-frozen"
+  },
+  "instructions": [
+    "Read AGENTS.md, STATUS.md, this packet, the accepted outputs, work/FINAL_QA.md, work/FINAL_REJECTED.csv, variant_C_expansion/E4_expansion_verification.md and the existing MC-005 acceptance record. Do not modify accepted or sealed artifacts.",
+    "Recursively inventory every file under Online_work(varients)/, including nested directories and the top-level variant Markdown files. Record relative path, size, SHA-256, variant/provider, file type and whether it is source, duplicate, archive, accepted-input, rejected/superseded evidence or unrelated metadata. Exclude .DS_Store from deliverable content but declare its exclusion count. Do not use P05 agents or any P05-only file/body/metadata.",
+    "Consolidate all online-variant work into ONE readable Markdown deliverable under work/mc006/MEDIACELL_ONLINE_VARIANTS_CONSOLIDATED_2026-12-14.md. Map every inventoried source to its final disposition and explain precisely how the existing accepted 196-row canonical outputs already embody accepted new targets, materially better routes, HOLD/gaps and rejected/superseded work. Do not concatenate raw duplicates, invent a new row count, modify the canonical 196 rows or imply unreviewed variant content is accepted.",
+    "Include a deterministic source-manifest JSON/CSV under work/mc006 with every inventory hash and disposition. Duplicate content must be linked by hash with all locators retained; do not delete anything.",
+    "Prepare /Users/srujansai/Desktop/VS R&D CP/05_returns/mediacell/VINAY_HANDOFF_2026-12-14.md and a byte-identical local copy under work/mc006/. Address it from Srujan to Vinay in plain owner voice, for Srujan's review only. Include: the accepted media-selling company list and exact canonical file paths/hashes; Vinay's own list as PENDING if not actually received; MC-002 59/59 sealed status and hash; accepted manifest 6/6; MC-003 identity hash; MC-005 accepted repair status (D1 cache redaction, D2 Snorkel baseline-exact, D3 long-line-safe classifier); the single merged online-variant deliverable and manifest; explicit COMPLETE versus NOT/PENDING items; rights/asset and outreach gates; no send claim.",
+    "Verify every quoted hash and every source disposition, byte-identity of handoff copies, accepted manifest 6/6, sealed MC-002, MC-003 identity and MC-005 accepted return. Report actual recording/transcript evidence found or declare it unavailable. Return a concise L0 completion report with all output hashes and any genuine gaps for L1 review.",
+    "Do not stop schedules yourself and do not write the final lane STOP record. L1 will independently verify the handoff, then stop the lane and write the 4–5 day hold record as the owner directed."
+  ],
+  "acceptance_criteria": [
+    "Every Online_work(varients) file is inventoried with path, size, SHA-256 and final disposition; no silent omission or deletion.",
+    "One consolidated online-variant Markdown output and deterministic manifest exist under work/mc006 and map all variants without changing the accepted 196-row outputs.",
+    "VINAY_HANDOFF_2026-12-14.md contains every required status, the accepted company list, PENDING Vinay-list status if absent, and honest COMPLETE versus NOT/PENDING items.",
+    "Local and CP handoff copies are byte-identical; accepted manifest 6/6 and sealed MC-002/MC-003/MC-005 hashes verify.",
+    "No P05 content, patient content, external contact, form, message, procurement, rights claim, additional agent dispatch, git push, rm or deletion occurs."
+  ],
+  "excluded_scope": [
+    "No direct outreach or message to Vinay; handoff package only",
+    "No P05 verification agents or P05-only files, bodies or metadata",
+    "No new generic contact research or change to the 196 accepted rows",
+    "No rights-by-possession inference or rights-cleared-asset claim",
+    "No schedule stop or lane STOP record by L0",
+    "No additional agents, git push, rm or deletion"
+  ],
+  "delivery_status": "ready_for_final_L0_execution",
+  "acknowledged": false,
+  "confidence": "high for owner completion/handoff directive and accepted baselines; unknown for Vinay's own list and call source artifact until checked",
+  "handoff_path": "05_returns/mediacell/VINAY_HANDOFF_2026-12-14.md"
+}

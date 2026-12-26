@@ -1,0 +1,23 @@
+{
+  "packet_id": "MC-2026-12-14-007_V3_EXECUTION_ADDENDUM",
+  "parent_packet_id": "MC-2026-12-14-007",
+  "created_at": "2026-12-14T22:35:00+05:30",
+  "target_l1_agent_id": "2f09c361-4dd1-452d-9d66-b26508cecc5e",
+  "source": "Current owner execution instruction applied directly; no protocol text is made canonical",
+  "mandatory": true,
+  "requirements": {
+    "variant_count_reconciliation": [
+      "Do not arbitrarily choose 23 or 24. The current ONLINE_VARIANTS_MANIFEST inventories 23 external source files. The main implementation and A/B/C/D architecture are separate from those external sources.",
+      "Final QA must distinguish external source files, logical variants/workstreams, and the main implementation. State whether the defensible count is 23 external sources plus main = 24 total workstreams, or document why the mapping differs.",
+      "Every source file and every logical variant/workstream must have a source-to-output contribution/disposition mapping; no logical variant may disappear behind a file-only count."
+    ],
+    "independent_backup_and_delivery": [
+      "After the final candidate passes deterministic and independent content verification, create one compact delivery ZIP and an independent backup copy with SHA-256 manifests. Keep the ZIP outside the directory being zipped to avoid recursion.",
+      "Verify ZIP CRC, every manifest hash and source-byte equality for every packaged file. The backup must be independently restorable/readable, not merely present.",
+      "The delivery inventory must identify actual final outputs, consolidated manifests, verified URL metrics, evidence, supporting outputs and limitations. The CEO summary lives in the XLSX and is not a substitute for the data.",
+      "Preserve the original repository and all original variants. No destructive deletion is authorized by this addendum."
+    ],
+    "final_acceptance": "The independent reviewer must explicitly confirm the variant-count reconciliation, complete source-to-output mappings, independent-representation test and backup verification in addition to all prior MC-007 checks."
+  },
+  "excluded_scope": "No protocol storage, repository reorganization, original-source deletion, external send, inflated contacts or unverified completion claim."
+}

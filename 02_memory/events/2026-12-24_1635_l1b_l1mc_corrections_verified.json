@@ -1,0 +1,31 @@
+{
+  "event": "l1b_l1mc_corrections_verified_accepted",
+  "recorded_ist": "2026-12-24 16:35 IST",
+  "recorded_by": "L2 2a3aa31c-bfa3-4bac-8c7e-f7277890d696",
+  "l1b": {
+    "agent": "1e8cc17e-fe80-4391-850d-0336dc4969ae",
+    "file": "04_dispatch/central/theme_b_L1/L1B_MEASURED_CORRECTNESS_STATUS.md",
+    "bytes": 5386,
+    "line_74_before": "swarm idle (>=5 workers maintained on lane, awaiting owner decisions).",
+    "line_74_after": "swarm measured: 50 sessions total, 1 running (e4e9b128 W-STAB-37), 9 idle, 40 closed — idle does not count as working.",
+    "verified": "grep confirms the replacement text on line 74; old phrase gone; file grew 49 bytes.",
+    "result": "ACCEPTED"
+  },
+  "l1mc": {
+    "agent": "1daba984-44dd-4cbe-b89b-6f67b44ecf0e",
+    "file": "/Users/srujansai/Desktop/mediaCell/work/mc007/verification/final_closure_return_2026-12-24_1620.md",
+    "bytes": 563,
+    "lines": 11,
+    "content_check": "Carries the verified manifest anchor (1,244 lines, 167,259 B, sha e2905a0c28a92fb87df3e11c9523eb0773f3d5a743bd92edc8c466163516b2a5), states L0-MC idle / 70 closed / 0 live, and leaves owner items unchanged.",
+    "result": "ACCEPTED"
+  },
+  "clock_note": "Both superseding notes carry lead-clock timestamps about 45-55 minutes ahead of machine time. Not used as evidence; filesystem mtimes and command output are.",
+  "hard_limits_upheld": [
+    "no external contact",
+    "no git push",
+    "no rm",
+    "no project code by L2",
+    "no worker dispatch by L2"
+  ],
+  "next": "No further L1-MC or L1-B action. L1-MED close-out and L0 worker rosters remain open."
+}

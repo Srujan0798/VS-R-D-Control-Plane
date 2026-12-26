@@ -1,0 +1,66 @@
+{
+  "event_id": "2026-12-17_medical_rx05_combined_reviews_v6_dispatch_003",
+  "event_type": "OWNER_REVIEW_INGESTION_AND_IMPLEMENTATION_DISPATCH",
+  "recorded_at": "2026-12-17T13:26:10+05:30",
+  "owner_directive": "Use all Gemini/GPT, Claude and Kimi review material from Downloads, update the work, and execute improvements through the agents with clear instructions; continue rather than returning another audit-only plan.",
+  "task_id": "MED-RX-V6-REVIEWS-02",
+  "source_migration_manifest": "/Users/srujansai/Desktop/VS R&D CP/02_memory/sources/DOWNLOADS_MEDICAL_REVIEW_MIGRATION_2026-12-17.json",
+  "sources": [
+    {"name": "MED-RX-05_REVIEW_RESPONSE_v2.md", "sha256": "06a16402b797b65b4874083f902394dd7755895b8ea0dbb4505e99d98fe0b11c"},
+    {"name": "REVIEW_REPORT_v5.1.md", "sha256": "944c99221a2694e3cc5acdc207332b24ff15ddc48fb0ddab75be38d16599a087"},
+    {"name": "REVIEW_GUIDE_v2.md", "sha256": "e596cd808aa912e7091dfad83fb2de49a07589d97a9823d9e7cc497a037af9ec"},
+    {"name": "gemini_gpt_review.md", "sha256": "30d4cb163188c285cf8d42b81261545f33e31f5d6515425c70252a969dc1f102"}
+  ],
+  "source_handling": "Moved from Downloads into the Medical project inbox with before/after SHA-256 equality. Raw reviews and clinical material remain local; hosted agents receive the sanitized V6 synthesis and synthetic fixtures only.",
+  "protocol": {
+    "path": "/Users/srujansai/Desktop/Med Dataset/_inbox_from_L1/MED_RX_V6_REVIEW_SYNTHESIS_AND_EXECUTION_PROTOCOL_2026-12-17.md",
+    "sha256": "9fbe44bd979fa1515f4a5f1100939a6e53000686c0d2147ca0e9c22361843ac7",
+    "coverage": "F01-F15; TRACE + SCRIBE-GATE; synthetic T-A1-T-A6, T-B1-T-B8, T-G1-T-G2"
+  },
+  "packet": {
+    "path": "/Users/srujansai/Desktop/VS R&D CP/04_dispatch/outbox/L1-MEDICAL-2026-12-17-REVIEWS-V6-EXECUTION-002.md",
+    "sha256": "09fe95d424bb41dec9e97ae8b52b3c55cb0ded37f95d7ecef60b3e265376f67f"
+  },
+  "execution_gate": {
+    "allowed": true,
+    "touches_phi": false,
+    "route": "claude/claude-sonnet-5-5",
+    "verifier_route_expected_distinct": "opencode/opencode/subq-savant-1.4-free"
+  },
+  "dispatch": {
+    "recipient": "282772da-8e20-4dfb-9a1a-3551f28aea1b",
+    "initial_message_id": "3d4cf3c5-9076-49e1-9f05-fd7c24e88741",
+    "initial_delivery": "queued",
+    "initial_result": "Baseline directory inspection only; no implementation artifacts. Rejected as a stopping point.",
+    "continuation_message_id": "6b9b345b-c9ab-424d-81d1-6a76d0b0177a",
+    "continuation_delivery": "queued",
+    "status": "IN_PROGRESS_NOT_COMPLETE"
+  },
+  "recovery": {
+    "stalled_agent_archived": "282772da-8e20-4dfb-9a1a-3551f28aea1b",
+    "reason": "Repeated GateGuard preambles with zero required implementation files and zero pending permissions",
+    "checkpoint_index": 2,
+    "replacement_agent": "842e8641-2d94-4c22-99ae-3d85ff15ff37",
+    "replacement_route": "opencode/nvidia/z-ai/glm-5.3-flash",
+    "replacement_status_at_record": "running",
+    "resume_step": 1
+  },
+  "second_recovery": {
+    "closed_agent_archived": "842e8641-2d94-4c22-99ae-3d85ff15ff37",
+    "reason": "Closed mid-repair after four parse-PASS implementation artifacts; selftests, results and verdict still missing",
+    "checkpoint_index": 3,
+    "replacement_agent": "50df5bea-7859-42dd-b8b9-e3b970e8a6fb",
+    "replacement_route": "opencode/nvidia/moonshotai/kimi-k3.1-pro",
+    "replacement_status_at_record": "running",
+    "resume_step": 2,
+    "scope": "Finish selftests, execute/repair tests, independent W3 verification and final return; no architecture redesign"
+  },
+  "required_return": "/Users/srujansai/Desktop/VS R&D CP/05_returns/medical/L1_MEDICAL_V6_SYNTHETIC_EXECUTION_RETURN_2026-12-17.md",
+  "boundaries": [
+    "No real-RX processing or hosted clinical content",
+    "No dependency or model changes/downloads",
+    "No baseline/frozen/quarantined artifact mutation",
+    "No external send or release/accuracy claim",
+    "No completion claim from acknowledgement, directory inspection or plan alone"
+  ]
+}

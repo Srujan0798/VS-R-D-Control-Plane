@@ -1,0 +1,55 @@
+{
+  "info": {
+    "id": "ses_db5ec6561ffe6dezx9pdlZAk1R",
+    "projectID": "802d3c355ad3af433de72db980549e9f2afc72de",
+    "agent": "notools",
+    "model": {
+      "id": "perplexity/glm-5.3-flash",
+      "providerID": "pplx-orch-a",
+      "variant": "default"
+    },
+    "cost": 0,
+    "tokens": {
+      "input": 0,
+      "output": 0,
+      "reasoning": 0,
+      "cache": {
+        "read": 0,
+        "write": 0
+      }
+    },
+    "outcome": "failed",
+    "time": {
+      "created": 1796539128482,
+      "updated": 1796539128511,
+      "busy": 1796539128519,
+      "idle": 1796539128562
+    },
+    "location": {
+      "directory": "/Users/srujansai/Desktop/VS R&D CP"
+    }
+  },
+  "messages": [
+    {
+      "id": "msg_24a139ab3001CZkk001rAj90vF",
+      "time": {
+        "created": 1796539128553
+      },
+      "text": "Reply with exactly: PPLX_GLM_ROUTE_OK",
+      "files": [],
+      "type": "user"
+    },
+    {
+      "id": "msg_24a139af2001OGuDsUXPaV2yis",
+      "time": {
+        "created": 1796539128562
+      },
+      "type": "idle",
+      "outcome": "failed",
+      "error": {
+        "type": "provider.no-route",
+        "message": "Model unavailable: pplx-orch-a/perplexity/glm-5.3-flash"
+      }
+    }
+  ]
+}

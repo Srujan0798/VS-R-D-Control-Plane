@@ -1,0 +1,29 @@
+{
+  "event_id": "2026-12-06_vv_024_verified_001",
+  "ts": "2026-12-06T23:42:00+05:30",
+  "type": "L1_RETURN_VERIFICATION",
+  "project": "vault_vision",
+  "packet_id": "VV-2026-12-06-024",
+  "executing_agent_id": "96bc4f5f-a515-4f2e-8c2d-7d4834e35490",
+  "agent_lifecycle_at_verification": "idle/closed (finished)",
+  "return_path": "05_returns/vault_vision/VV-2026-12-06-024_return.md (L1-copied byte-identical from South workspace)",
+  "return_sha256": "99ad81dd3d67457ab3b629c6bdefba05f59676085835ca441fedb65bac1f050c",
+  "verdict": "PASS, no defects. Read-only deck audit complete; deck byte-unchanged; findings reproduce from extract artefacts.",
+  "claims_confirmed": [
+    {"claim": "Return 99ad81dd..., audit 014f4cbd..., extractor 36fe605e..., FINAL_extract 232fc40a..., WT 458eb8a9... header CLOSED", "evidence": "L1 shasum reproduces all; WT head Status: CLOSED", "confidence": "high"},
+    {"claim": "Deck byte-unchanged: sha256 0b84f08986e5b26d96ed48448f38594b1ca444d69a74a654ed0ff681908dda2a before/after (L1 shasum now matches census-time hash)", "evidence": "extract JSON carries sha256_before==sha256_after==0b84f089...; L1 direct shasum of the .pptx matches", "confidence": "high"},
+    {"claim": "13 slides in presentation order; no heading placeholders (headings are TextBox 3; slide 1 cover UNCLEAR with both title candidates quoted)", "evidence": "FINAL_extract.json slides[13] with media inventory per slide; audit MD table rows 2-13 quoted verbatim headings", "confidence": "high"},
+    {"claim": "Heading verdicts: PASS 3/13 (slides 7 'We benchmarked CER on existing OCR engines', 11 'We send a person only the lines we are unsure about', 13 'Our target is above 90 — this is how we cross Sarvam'); LABEL 9/13 noun-phrase/fragment headings; slide 1 UNCLEAR cover", "evidence": "L1 read audit table rows directly (lines 59-70): headings quoted verbatim match extract; classifications reasoned per L13_slide_rules.md:9/:26 (read by L1 in VV-023 verification)", "confidence": "high"},
+    {"claim": "Output/source-path rule: pic counts [4,3,0,0,0,0,0,0,0,2,0,0,0]; slides 1-2 icon-sized images beside labels; slide 10 pair (110241B + 419049B) plausible page+printed pair but NO source path in text layer (UNCLEAR without rendering, excluded); verifier-precedent path m2_demo_out/ta_01/page.txt absent; brand claims none (numbers quoted on-slide)", "evidence": "FINAL_extract.json media inventory read by L1: slide1 4 pics (5504/4695/4251/68440 B), slide2 3 pics (2456/4610/2809 B), slides 3-9 zero pics, slide10 image8 110241B + image14 419049B — exact match to audit claims; CORRECTED contrast (identical pic counts, headings identical except slide 6) per audit", "confidence": "high"},
+    {"claim": "Boundaries held: candidate 8cea6d0b + hard-negatives 03c90b7d unchanged (L1 shasum); no deck edit/render/convert; scratch inside harness only", "evidence": "shasums + audit method (zip/XML read-only, extractor asserts deck hash in/out)"}
+  ],
+  "defects_found_in_the_return": [],
+  "substantive_finding": "Against its own L13 rules the FINAL deck is mostly non-compliant on form: 9/13 headings are noun-phrase/fragment labels (the exact do-not at :26), zero slides embed a sample output with a source path (slide 10 plausibly shows page+printed pair but carries no path in its text layer, and neither image's content was rendered to confirm), and slides 1-2 images are icon-sized beside labels. No brand-claim violations found (comparative numbers are quoted on-slide). This is audit evidence for the owner, not a deck fix: which deck is next (FINAL vs CORRECTED, which differ only in body text while headings/pic counts match except slide 6) remains owner TBD-1 from VV-023. Headings on 7/11/13 show the compliant form is already in use on 3 slides.",
+  "risks_carried_forward": [
+    "Slide-10 pair identification rests on adjacent labels only (rendering excluded by packet) — content confirmation needs a future approved render/inspection packet.",
+    "CORRECTED contrast is heading/pic-count level only; body-text differences beyond slide 6 were not audited slide-by-slide.",
+    "R-LEAK/M2 disclosures retained; audit is text-layer only (native chart shapes vs embedded images distinguished in table)."
+  ],
+  "next_dispatch": "VV-2026-12-06-025 (VV-L01 labelling-package readiness census: SOP/queue/samples/recording artefacts hashed, send-checklist sidecar; no sends) — keep-working directive, fresh lead on tinsel-alpha-free (Codex quota dead)",
+  "confidence": "high"
+}

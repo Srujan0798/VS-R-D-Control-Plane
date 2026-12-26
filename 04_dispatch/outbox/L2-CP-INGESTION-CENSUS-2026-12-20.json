@@ -1,0 +1,49 @@
+{
+  "packet_id": "L2-CP-INGESTION-CENSUS-2026-12-20",
+  "source_event_id": "L2-WAKE-2026-12-20-DISK-CENSUS",
+  "created_at": "2026-12-20T09:52:00+05:30",
+  "target_project": "control_plane",
+  "classification": "ASSIGNMENT",
+  "priority": "P1",
+  "summary": "Read-only census of every raw source the owner has supplied, with per-source ingestion status. Call ingestion is far behind: only 3 manifests exist against 8 transcripts and roughly 107 raw files. L2 needs the exact backlog before it can ingest anything.",
+  "source_evidence": [
+    "03_call_ingestion/processed/ - only 3 real manifests: 2026-11-29_call_vinay_001, 2026-12-08_call_vinay_004, 2026-12-17_call_vinay_1135",
+    "03_call_ingestion/inbox/ - 2026-12-07_call_vinay_003.transcript_timed.txt and .whisper_raw.json sitting UNPROCESSED",
+    "Transcripts with no manifest: recordings/2026-12-14/nilesh_1252, recordings/2026-12-14/vinay_1147, recordings/2026-12-15/vinay_2214, recordings/2026-12-16/Vinay_132842 (JSON), recordings/2026-12-17/nilesh_175322 (txt+json)",
+    "02_memory/sources/recordings/ and whatsapp/ together hold approximately 107 files",
+    "whatsapp/2026-12-18/vinay_reupload_2209/ - ATTACHMENT_MANIFEST.json, 120865 B chat txt, 7 MB zip",
+    "meetings_vinay/ - dec9_meeting_transcript.md, dec9_summary.md",
+    "02_memory/sources/transcripts/ - _canonical, local_whisper, provided subdirs"
+  ],
+  "instructions": [
+    "Walk 02_memory/sources/ completely. Build a census of EVERY raw source file: path, bytes, SHA-256, type, date.",
+    "Classify each source as INGESTED, PARTIAL, NOT_INGESTED, or NOT_APPLICABLE. Evidence must be a hash/bytes match, not a filename match.",
+    "Verify the 3 existing manifests actually match the files they claim to describe. Flag any manifest naming a file whose bytes or SHA-256 no longer match.",
+    "Identify every transcript that exists but has no manifest. Give the exact count and the exact list - this is the ingestion backlog.",
+    "Check the 2026-12-07 inbox items and state what processing step they are waiting on.",
+    "Do NOT ingest, transcribe, or rewrite anything. This is read-only."
+  ],
+  "acceptance_criteria": [
+    "06_reports/2026-12-20_RAW_SOURCE_INGESTION_CENSUS.json and .md on disk.",
+    "Full source census table with path, bytes, SHA-256, type, date.",
+    "Per-source ingestion classification with hash-level evidence.",
+    "Verified-vs-mismatched manifest findings for all 3 existing manifests.",
+    "Exact ingestion backlog list with count.",
+    "Anything unverified marked UNVERIFIED with the reason."
+  ],
+  "deadline": null,
+  "dependencies": [
+    "03_call_ingestion/CALL_INGESTION_PROTOCOL.md and normalized_call_event.schema.json define the contract"
+  ],
+  "excluded_scope": [
+    "READ-ONLY. The only files you may create are the two census outputs. Nothing else in the tree may be created, modified, or deleted.",
+    "Do not create manifests. Do not modify processed/ or inbox/. Do not touch raw sources.",
+    "Preserve raw sources byte-for-byte. Never overwrite or silently transform a source.",
+    "Do not open patient-level medical data. Keep patient-level data out of the control plane. List medical snapshot paths by path and size only.",
+    "Do not contact any stakeholder. Do not send anything.",
+    "A count you did not measure is not a count."
+  ],
+  "confidence": "high",
+  "approval_required": false,
+  "delivery_status": "notified"
+}

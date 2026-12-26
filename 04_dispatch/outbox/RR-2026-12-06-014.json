@@ -1,0 +1,50 @@
+{
+  "packet_id": "RR-2026-12-06-014",
+  "supersedes": null,
+  "source_event_id": "2026-12-06_rr_013_verified_001",
+  "created_at": "2026-12-06T23:18:00+05:30",
+  "target_project": "rag_rl",
+  "target_agent_id": "9b4dfd15-30d9-4876-9689-1d9b79ac5c2a",
+  "classification": "CANDIDATE_MEASUREMENT",
+  "priority": "MEDIUM",
+  "summary": "Srujan directed 2026-12-06 ~20:45 IST: do not stop, keep leads working (route change if a model runs out). RR-014 simulates insurer-scope handling for SBILIFE over corpus copies: RR-008 census placed SBILIFE at stage (a)+(e) — 0 consolidated_bs pages, insurer standalone pages carrying near-key values that differ at paisa level (2024 total_assets page 39,278,299 vs key 39,278,298.88), borrowings components with no read path (INSURER_FACTS has borrowings branch, no borrowings_non_current/current branches; key records components UNKNOWN). RR-008 warned admitting insurer pages as-is binds 4 of 6 fact-years wrong. This packet preregisters key-blind scope-detection variants (standalone-scope signature detection from page/header shape only), censuses blast radius over all 19 rooms, and simulates bound/correct/wrong vs frozen baseline through the frozen scorer resolve path. Scope KEY decision (standalone vs consolidated keying) remains Srujan's — simulation measures what each detection rule would do, including wrongs, without adopting any.",
+  "source_evidence": {
+    "prior_packet": "RR-2026-12-06-013 (L1-verified PASS): ULTRACEMCO 2025 borrowings key arithmetic error proven (DERIVED total 23031.03 vs components sum 23030.99); 2024/2023 arithmetic correct",
+    "census": "RR-008 SBILIFE section: 1,090 pages, roles standalone_pl 6 / other 1,084, 0 consolidated_bs/continuations; 49 pages carry BS title or closing total, 10 carry insurer twin-total signature, 0 reach scored path; page values vs key per period/fact tabled (2025 assets equal, equity formatting-differs, borrowings dash vs key 0/UNKNOWN components)",
+    "key_scope": "experiment/keys/SBILIFE.json (frozen; sha256 ba2c0aa30ba2ef25c15f051725e0578f27a7406d669349d949dd4dd280e952aa per RR-008/009 L1-verified) — its scope/scope_note fields are Task 1 read-only inputs; engine must not read key at runtime in variants (key-blind detection from pages only)",
+    "simulation_pattern": "RR-008/011/012 harness pattern: baseline reproduction 41/136/0 halt condition, variants over corpus copies, wrong/lost verbatim"
+  },
+  "instructions": [
+    "Skill block first, then read this packet, RR-008 census SBILIFE section + return Task 2 risk framing, RR-012 return (scope-word discriminator lesson from LT), and the SBILIFE key file structure (scope fields only for Task 1 framing — variant rules must never read key values).",
+    "Task 1 — Key-scope statement (read-only). Quote from experiment/keys/SBILIFE.json exactly: scope value, scope_note/reading_note if present, borrowings component entries (values/labels/UNKNOWN status per period). State in the preregistration (Task 2) what scope the key demands, as framing only — variant rules themselves remain key-blind.",
+    "Task 2 — Pre-register before simulating. Write experiment/PREREG.sbilife-scope-v18.2026-12-06.md defining 2-3 key-blind scope-detection variants from page/header shape alone (e.g. standalone-scope word detection on/near statement pages, insurer twin-total signature promotion restricted to totals, scope-matched binding only when detected scope == statement scope class) with exact trigger shapes, predicted effects per SBILIFE fact/period, and the halt condition: baseline simulation must reproduce frozen 41/136/0 over 19 rooms before any variant runs. No variant may consult key values, room identity lists, or RR-008 M1 scope-inheritance (distinguish explicitly).",
+    "Task 3 — Census + simulate. Blast-radius census over all 19 rooms' corpus copies (pages/cells each variant promotes/reclassifies per room), then simulation through frozen scorer resolve path: per room bound/correct/wrong vs baseline, every wrong/lost bind verbatim (fact, value, key, page), SBILIFE per-fact table vs census values. Pais​a-level near-misses (value differs from key by <1.00) are WRONG binds — report them as wrong with the delta, never rounded into correct.",
+    "Task 4 — Return to experiment/RETURN.rr-2026-12-06-014.md + byte-identical CP copy 05_returns/rag_rl/RR-2026-12-06-014_return.md: prereg sha + mtime ordering proof, census + simulation tables, recommendation labelled recommendation only (including explicit statement that SBILIFE scope/key decision is Srujan's), freeze checks 9/12/54 before/after, sha256 ledger, exact reproducing commands (/usr/local/bin/python3 where needed), one append-only EXPERIMENTS.md row, STATUS.log lines."
+  ],
+  "acceptance_criteria": [
+    "Preregistration written before any variant simulation, key-blind shapes + 41/136/0 baseline halt declared; simulation outputs carry later mtimes.",
+    "Baseline reproduction exact (41/136/0, 19 rooms) in artefacts before variant results presented.",
+    "Per-variant blast census (all 19 rooms) + bound/correct/wrong with every wrong/lost bind verbatim; paisa-level near-misses counted wrong with deltas; >0 wrong = NOT MET, no post-hoc tuning without declared exploratory variant.",
+    "Engine v18 freeze 9/9, keys 12/12, pools 54/54 before/after; registered sbilife corpus + key byte-unchanged (shas recorded); no engine/scorer/vocab/key/corpus edit (copies/simulation only); EXPERIMENTS.md append-only.",
+    "No model call/pull/download, training, GPU/MPS, git push, deletion or Vinay contact; reports/ untouched; route-death contingency: if your endpoint errors mid-packet, state completed artefacts in STATUS and stop — L1 will re-route a continuation lead (prior RR-013 lead died on deepseek free limit after writing trace artefacts)."
+  ],
+  "deadline": null,
+  "dependencies": [
+    "Registered 19-room corpora (copies only) + frozen scorer resolve path (RR-008 pattern, imports read-only)",
+    "SBILIFE key file read-only for Task 1 framing (variants must not consume it at runtime)",
+    "RR-008 census SBILIFE table as positive-control expectations; CPU/local simulation only"
+  ],
+  "excluded_scope": [
+    "No scope/key decision taken: simulation measures detection variants; adopting any scope handling is Srujan's separate packet.",
+    "No engine/scorer/vocabulary/key/registered-corpus edit; no hardcoding SBILIFE room identity into rules.",
+    "No ULTRACEMCO/COALINDIA mechanism work (RR-012/013 stand); no key-arithmetic audit beyond SBILIFE scope fields needed for Task 1.",
+    "No tolerance-based correctness: near-miss values are wrong binds, reported with deltas."
+  ],
+  "confidence": "medium",
+  "approval_required": false,
+  "delivery_status": "completed",
+  "acknowledged": true,
+  "l1_verification_event": "02_memory/events/2026-12-06_rr_014_verified_001.json",
+  "return_path": "05_returns/rag_rl/RR-2026-12-06-014_return.md",
+  "return_sha256": "3e4b08cdecca26239fa41b629eed9f3c6b047aded99e86dc0b58ac039ad49bdc"
+}

@@ -1,0 +1,33 @@
+{
+  "event_id": "2026-12-13_owner_pin_medical_resume_001",
+  "recorded_ist": "2026-12-13 late evening, owner in-session directive",
+  "source": "Srujan, typed answer to the decisive pin question in the VS-P02-L1-BOSS Medical session",
+  "pin_question_as_asked": "Which Medical Dataset state is canonical as of right now, Sun 13 Dec? The control plane record says Medical Dataset is OPEN_PAUSED_NO_WORK. Your L2 has issued a directive claiming owner authority to resume all five projects. Your typed answer here settles it as the single atom of record for this lane, and I execute it exactly.",
+  "owner_answer": "Resume Medical Dataset. G-PHI closed, detector dea4fa66 preserved, MD-035/MD-034 sealed. Execute continuously.",
+  "decision": "EXECUTE NOW. Medical Dataset resume is authorized and pinned.",
+  "scope": "Medical Dataset lane only (VS-P02-L1-BOSS Medical).",
+  "execution_authorized": [
+    "Medical-specific snapshot raw reconstruction (continuous)",
+    "Independent coverage verification (continuous)",
+    "G-PHI closure maintained (zero patient-content exposure)",
+    "Live detector dea4fa66 active",
+    "Dispatch fresh Medical L0 lead (old 986a5ce0-609d-426e-8421-71d2d52c79af archived)",
+    "Hourly source ingestion (WhatsApp, calls, Drive, medical PDFs, transcripts)",
+    "6h progress reports to VS-L2-ORCHESTRATOR: progress on all items, G-PHI status, blockers, owner decisions needed"
+  ],
+  "boundaries_preserved": [
+    "Zero patient-content exposure (G-PHI absolute)",
+    "Sealed MD-035 (NOT COMPLETE NOT RELEASED) and MD-034 (superseded) stay byte-frozen",
+    "No agent send, freeze, retirement without owner approval",
+    "No patient data exposure"
+  ],
+  "poll_gated_items": [
+    "Owner inputs for data rights, consent, residency per source class",
+    "Source inventory: scripts, video, episode/scene IDs, timecodes, broadcast mapping"
+  ],
+  "supersedes_events": [
+    "13 Dec corrected L2 directive 'Medical stays OPEN_PAUSED_NO_WORK'",
+    "Prior pause orders"
+  ],
+  "recorded_by": "VS-P02-L1-BOSS Medical (828b2946-83bb-4bb3-8cfb-048273e9ee53) on owner directive"
+}

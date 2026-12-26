@@ -1,0 +1,97 @@
+{
+  "info": {
+    "id": "ses_db17f44e7ffe6oh0a40HV4RlPp",
+    "projectID": "802d3c355ad3af433de72db980549e9f2afc72de",
+    "agent": "notools",
+    "model": {
+      "id": "subq-savant-1.4-free",
+      "providerID": "opencode",
+      "variant": "default"
+    },
+    "cost": 0,
+    "tokens": {
+      "input": 5001,
+      "output": 15,
+      "reasoning": 76,
+      "cache": {
+        "read": 384,
+        "write": 0
+      }
+    },
+    "outcome": "succeeded",
+    "time": {
+      "created": 1796613389092,
+      "updated": 1796613403477,
+      "busy": 1796613389104,
+      "idle": 1796613403482
+    },
+    "title": "Exact ROUTE_OK token reply",
+    "location": {
+      "directory": "/Users/srujansai/Desktop/VS R&D CP"
+    }
+  },
+  "messages": [
+    {
+      "id": "msg_24e80bb2b001Kpc3JoelsMumf1",
+      "time": {
+        "created": 1796613389115
+      },
+      "text": "Reply with exact token ROUTE_OK only.",
+      "files": [],
+      "type": "user"
+    },
+    {
+      "id": "msg_24e80bb42001p073MWS57vWKqk",
+      "time": {
+        "created": 1796613389126,
+        "firstToken": 1796613403436,
+        "streamed": 1796613403459,
+        "completed": 1796613403477
+      },
+      "type": "assistant",
+      "agent": "notools",
+      "model": {
+        "id": "subq-savant-1.4-free",
+        "providerID": "opencode",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "ROUTE_OK",
+          "native": {
+            "itemId": "msg_01a24e80bcea77b0a952f4330ef8cc4c",
+            "phase": "final_answer"
+          }
+        }
+      ],
+      "snapshot": {
+        "start": "5a3e564158ef9c32ba534ccaade288d51f1c3853",
+        "end": "5a3e564158ef9c32ba534ccaade288d51f1c3853",
+        "files": []
+      },
+      "finish": "stop",
+      "native": {
+        "responseId": "resp_01a24e80bcea77b0a952f4325256b923"
+      },
+      "cost": 0,
+      "tokens": {
+        "input": 4910,
+        "output": 5,
+        "reasoning": 0,
+        "cache": {
+          "read": 0,
+          "write": 0
+        }
+      }
+    },
+    {
+      "id": "msg_24e80f35a001F8RLP6zbMKFEer",
+      "time": {
+        "created": 1796613403482
+      },
+      "type": "idle",
+      "outcome": "succeeded"
+    }
+  ]
+}

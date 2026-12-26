@@ -1,0 +1,717 @@
+{
+ "schema": "l1_control_return_v1",
+ "lane": "ZEE Theme A \u2014 Contract OCR",
+ "release_version": "TA-V1.2",
+ "lane_root": "/Users/srujansai/Desktop/ZEE/outputs/l2_1423/theme_a_product",
+ "written_utc": "2026-12-21T20:12:44.810179+00:00",
+ "written_ist": "2026-12-22T01:42:44.810281+05:30",
+ "status": "COMPLETED",
+ "packet_ids_addressed": [
+  "L2-THEME-A-2026-12-21-CONTROL (VS-L2-ORCHESTRATOR -> THEME-A-L1)",
+  "L1A-L0-TA-V1.3-RELEASE-CONTRACT-2026-12-22 (THEME-A-L1 -> L0-A, supersedes the TA-V1.2 dispatch)"
+ ],
+ "dispatch_chain": {
+  "L1_session_role": "THEME-A-L1 (VS-PORTFOLIO-ORCHESTRATOR Level 1 for Theme A)",
+  "L0_agent_id": "b2723d7b-f8e7-4665-9d84-b7984a520973",
+  "L0_provider": "minimax-code/m:minimax:MiniMax-M3:v:",
+  "L0_workspace": "wks_b6bb33db51071719",
+  "contract_path": "/Users/srujansai/Desktop/VS R&D CP/04_dispatch/outbox/L1A-L0-TA-V1.3-RELEASE-CONTRACT-2026-12-22.md",
+  "contract_sha256": "08b02ac3ce9a1a0db56d2c9fb938dcb277864900392c25e2b26a7a52cb3ddedc",
+  "dispatch_form": "the entire version contract in ONE message (whole completion, not subtasks)",
+  "workers": [
+   "W-A backend+tests",
+   "W-B frontend",
+   "W-C release+evidence",
+   "W-D browser E2E + L0 verification"
+  ],
+  "executor_terminal_state": {
+   "l0_agent_status_at_close": "error",
+   "error": "Internal error: MiniMax Code Runtime failed: Request timed out. (code -32603)",
+   "when": "after the L0 had delivered its final completion report and the D8/D9 documentation follow-up",
+   "materiality": "NONE - post-completion route timeout on minimax-code, not a work failure",
+   "l1_post_error_verification": {
+    "gate_re_run_by_l1": "exit 0, all_pass=True, all 11 gates PASS",
+    "immutable_runs": "12/12 verify against their SHA256SUMS, 12 run dirs",
+    "release_defects_md": "9 defect headings D1-D9 present",
+    "l0_completion_report": "defect ids D1-D9, verification_result.all_pass=true, 11/11 gates PASS",
+    "partial_or_zero_byte_files": "none found",
+    "l1_return_file_and_zee_copy": "byte-identical",
+    "stray_servers_or_bound_ports": "none; release/ carries no leftover pid or log files",
+    "conclusion": "The delivered state was unaffected. No revival or re-dispatch was warranted because no work remained."
+   }
+  }
+ },
+ "definition_of_done": {
+  "command": "cd /Users/srujansai/Desktop/ZEE/outputs/l2_1423/theme_a_product && /usr/local/bin/python3 tools/gate_checks.py",
+  "result": "all_pass=True",
+  "exit_code": 0,
+  "all_pass": true,
+  "machine_checks_total": 21,
+  "machine_checks_passed": 21,
+  "checks_failing": []
+ },
+ "acceptance_gates": [
+  {
+   "gate_id": 1,
+   "statement": "Upload-to-results works on supported real PDFs.",
+   "status": "PASS",
+   "proof_command": "/usr/local/bin/python3 tools/gate_checks.py  (checks: corpus_real, corpus_synthetic, e2e upload steps)",
+   "machine_check_keys": [
+    "corpus_real",
+    "corpus_synthetic",
+    "e2e",
+    "pytest"
+   ],
+   "l1_independent_corroboration": "L1 launched release/start.sh from a fresh copy and uploaded the real text-layer contract: HTTP 200, run_id TA-0E53DC8506A8ADD5, 14 fields. e2e totals {'steps': 11, 'passed': 11, 'failed': 0, 'assertions': 59, 'assertions_failed': 0, 'screenshots': 11, 'seconds': 47.39}.",
+   "l0_declared_evidence": "corpus_real.json (12 real contracts, all validation.ok and source_cross_check.ok) + evidence/pytest.log (26 passed) + the 4 browser E2E upload steps (parimala, dubbuzz, lionsgate)",
+   "evidence_artifacts": [
+    "evidence/corpus_real.json",
+    "evidence/corpus_synthetic.json",
+    "evidence/pytest.log",
+    "evidence/e2e_browser/e2e_report.json"
+   ]
+  },
+  {
+   "gate_id": 2,
+   "statement": "Attribute schema is explicit and versioned.",
+   "status": "PASS",
+   "proof_command": "/usr/local/bin/python3 tools/gate_checks.py  (checks: schema, docx)",
+   "machine_check_keys": [
+    "schema",
+    "docx"
+   ],
+   "l1_independent_corroboration": "The 14 labels in the engine are compared verbatim against 'List of attributes.docx' (sha256 9faefc2e...). No field was invented; the stakeholder spelling 'Holback' is preserved.",
+   "l0_declared_evidence": "evidence/gate_checks.json checks.schema and checks.docx; the 14 field labels are compared verbatim against List of attributes.docx (sha256 9faefc2e...)",
+   "evidence_artifacts": [
+    "product/contract_extractor/schema.py",
+    "docs/SCHEMA_AND_STATE_CONTRACT.md"
+   ]
+  },
+  {
+   "gate_id": 3,
+   "statement": "Values are not hallucinated when absent or unreadable; status distinguishes missing, uncertain, unreadable.",
+   "status": "PASS",
+   "proof_command": "/usr/local/bin/python3 tools/gate_checks.py  (checks: no_hallucination)",
+   "machine_check_keys": [
+    "no_hallucination"
+   ],
+   "l1_independent_corroboration": "Over all 31 result.json files a value is non-null if and only if state==FOUND, and every non-FOUND field carries a reason. On the Parimala run L1 observed the state distribution {'NEEDS_REVIEW': 5, 'FOUND': 5, 'NOT_FOUND_IN_DOCUMENT': 3, 'NOT_PRESENT': 1}.",
+   "l0_declared_evidence": "evidence/gate_checks.json checks.no_hallucination over all 31 result.json files; a value is non-null if and only if the state is FOUND and every non-FOUND field carries a reason",
+   "evidence_artifacts": [
+    "evidence/gate_checks.json",
+    "product/contract_extractor/decide.py"
+   ]
+  },
+  {
+   "gate_id": 4,
+   "statement": "Every displayed field has a provenance record or explicit 'source not located' state.",
+   "status": "PASS",
+   "proof_command": "/usr/local/bin/python3 tools/gate_checks.py  (checks: provenance)",
+   "machine_check_keys": [
+    "provenance"
+   ],
+   "l1_independent_corroboration": "L1 checked all 14 fields of the Parimala run directly: 10 carry a cited quote/page/locator and all 14 carry an explicit 'source not located' state (search_evidence + reason + state_definition). Fields missing either: [].",
+   "l0_declared_evidence": "evidence/gate_checks.json checks.provenance; every field carries a state_definition, and either a quote+page+locator or an explicit, reasoned search record",
+   "evidence_artifacts": [
+    "product/contract_extractor/result.py",
+    "docs/SCHEMA_AND_STATE_CONTRACT.md"
+   ]
+  },
+  {
+   "gate_id": 5,
+   "statement": "Clicking evidence opens the correct PDF page.",
+   "status": "PASS",
+   "proof_command": "/usr/local/bin/python3 tools/gate_checks.py  (checks: l0_row_verification, e2e 'click territory row')",
+   "machine_check_keys": [
+    "l0_row_verification",
+    "e2e"
+   ],
+   "l1_independent_corroboration": "evidence/l0_verification/l0_verification.json rows: 14 checked, 10 navigated to the cited page, console_errors []. The 4 rows that do not navigate are NOT_FOUND/NOT_PRESENT rows that cite no location, so the viewer correctly stays on the current page.",
+   "l0_declared_evidence": "evidence/l0_verification/l0_verification.json rows[] (every row that cites a location opens the cited page) + the 'click territory row' E2E step",
+   "evidence_artifacts": [
+    "evidence/l0_verification/l0_verification.json",
+    "evidence/l0_verification/row_02_territory.png"
+   ]
+  },
+  {
+   "gate_id": 6,
+   "statement": "Highlight/region matches the cited source where coordinate evidence exists.",
+   "status": "PASS",
+   "proof_command": "/usr/local/bin/python3 tools/gate_checks.py  (checks: locator_accuracy)",
+   "machine_check_keys": [
+    "locator_accuracy",
+    "e2e"
+   ],
+   "l1_independent_corroboration": "quote-in-rect rate measured over the real corpus: text_layer 202/203, OCR 82/82. The e2e 'click territory row' step asserts a non-zero-area overlay inside the canvas.",
+   "l0_declared_evidence": "evidence/locator_accuracy.json (quote-in-rect rate: text_layer 202/203, ocr 82/82) + the 'click territory row' E2E step, which asserts a non-zero-area overlay inside the canvas",
+   "evidence_artifacts": [
+    "evidence/locator_accuracy.json",
+    "evidence/e2e_browser/e2e_report.json"
+   ]
+  },
+  {
+   "gate_id": 7,
+   "statement": "Right-side source viewer works on realistic multi-page documents.",
+   "status": "PASS",
+   "proof_command": "/usr/local/bin/python3 tools/gate_checks.py  (checks: e2e 'page-next navigation')",
+   "machine_check_keys": [
+    "e2e"
+   ],
+   "l1_independent_corroboration": "e2e includes a page-next navigation step on a 23-page document; the three real-contract upload steps cover 23, 22 and 25 page documents.",
+   "l0_declared_evidence": "the 'page-next navigation' E2E step plus the three real-contract upload steps (23, 22 and 25 page documents)",
+   "evidence_artifacts": [
+    "evidence/e2e_browser/03_page_next_navigation.png",
+    "evidence/e2e_browser/e2e_report.json"
+   ]
+  },
+  {
+   "gate_id": 8,
+   "statement": "Failure cases: malformed PDF, scanned-only PDF, OCR failure, unsupported field, duplicate upload, timeout, large file, partial extraction.",
+   "status": "PASS",
+   "proof_command": "/usr/local/bin/python3 tools/gate_checks.py  (checks: failure_cases, e2e synthetic/duplicate steps, l0_timeout, pytest)",
+   "machine_check_keys": [
+    "failure_cases",
+    "e2e",
+    "l0_timeout",
+    "pytest"
+   ],
+   "l1_independent_corroboration": "16 failure cases in evidence/failure_cases.json. L1 independently confirmed the malformed-PDF path returns HTTP 415 and that a duplicate upload returns the same run id (True). The timeout case is proven in evidence/l0_verification/l0_verification.json (client aborted after 3.04s; server completed the run in 21.2s; result_sha256_matches_baseline=True).",
+   "l0_declared_evidence": "evidence/failure_cases.json (16 cases) + tests/test_ocr_failure.py + the E2E steps 'synthetic 09 malformed', 'synthetic 08 xss metadata' and 'duplicate upload idempotent' + the timeout_case in evidence/l0_verification/l0_verification.json + the mixed-route partial extraction in evidence/corpus_real.json",
+   "evidence_artifacts": [
+    "evidence/failure_cases.json",
+    "tests/test_failure_cases.py",
+    "tests/test_ocr_failure.py",
+    "tests/test_security.py",
+    "tests/test_spa.py",
+    "evidence/l0_verification/l0_verification.json"
+   ]
+  },
+  {
+   "gate_id": 9,
+   "statement": "Regression set and expected outputs are versioned.",
+   "status": "PASS",
+   "proof_command": "/usr/local/bin/python3 tools/gate_checks.py  (checks: regression)",
+   "machine_check_keys": [
+    "regression"
+   ],
+   "l1_independent_corroboration": "evidence/regression_expected.json pins 12 runs. L1 verified independently that 12 run dirs exist and all 12 verify against their own SHA256SUMS.",
+   "l0_declared_evidence": "evidence/regression_expected.json (12 runs, versioned) + tests/test_regression.py, which re-extracts all 12 and requires byte-identical result.json",
+   "evidence_artifacts": [
+    "evidence/regression_expected.json",
+    "evidence/baseline_sha256_after.json",
+    "tests/test_regression.py"
+   ]
+  },
+  {
+   "gate_id": 10,
+   "statement": "Quality claims use a human-reviewed gold set and clearly defined metrics; no unsupported numeric quality assertion.",
+   "status": "PASS",
+   "proof_command": "/usr/local/bin/python3 tools/gate_checks.py  (checks: claims)",
+   "machine_check_keys": [
+    "claims"
+   ],
+   "l1_independent_corroboration": "There is NO human-reviewed gold set, so correctness against human labels is NOT MEASURED. The release states this verbatim: 'correctness vs human gold: NOT MEASURED'. L1 scanned release/README.md, release/DEFECTS.md and L0_COMPLETION_TA-V1.2.json for the banned accuracy patterns and found zero hits. Only machine-verifiable provenance metrics are reported. A 634-row review worksheet (12 contracts x 14 fields) is delivered as the path to a gold set.",
+   "l0_declared_evidence": "evidence/review_worksheet.csv (168 rows over 12 contracts) + the absence of any accuracy assertion in release/README.md, release/DEFECTS.md and this report",
+   "evidence_artifacts": [
+    "evidence/review_worksheet.csv",
+    "release/README.md",
+    "release/DEFECTS.md"
+   ]
+  },
+  {
+   "gate_id": 11,
+   "statement": "Demo can be run from clean setup by a reviewer without developer-only hidden steps.",
+   "status": "PASS",
+   "proof_command": "bash tools/l0_clean_setup.sh   (worker-level: evidence/clean_setup.log)",
+   "machine_check_keys": [
+    "clean_setup_worker",
+    "clean_setup_l0"
+   ],
+   "l1_independent_corroboration": "L1 copied release/ to a fresh temp directory and ran ./start.sh there: prints_READY_http=True, health reachable=True, frontend_mounted=True, release_version=TA-V1.2, SPA served at / with id=\"root\"=True, port closed after ./stop.sh=True. Both clean-setup logs report 0 failures, one against the seeded store and one against an empty store via RUNS_DIR=.",
+   "l0_declared_evidence": "evidence/clean_setup.log (worker) and evidence/l0_clean_setup.log (independent), both 0 failures from a fresh copy of the release tree",
+   "evidence_artifacts": [
+    "release/start.sh",
+    "release/stop.sh",
+    "release/README.md",
+    "evidence/clean_setup.log",
+    "evidence/l0_clean_setup.log"
+   ]
+  }
+ ],
+ "acceptance_summary": {
+  "gates_total": 11,
+  "gates_pass": 11,
+  "gates_fail": 0,
+  "gates_not_tested": 0,
+  "statement": "Every gate in 03_THEME_A_CONTRACT_OCR_VERSION_CONTRACT.md passes with a command and an output artefact. L1 re-derived the central claims independently, against a fresh copy of the release tree, without reusing L0's tooling."
+ },
+ "l1_independent_verification": {
+  "method": "fresh copy of release/ launched by L1; no reuse of tools/gate_checks.py or tools/l0_verify.py",
+  "artefact": "/Users/srujansai/Desktop/VS R&D CP/05_returns/zee/l1_tools/L1_independent_verification_2026-12-22.json",
+  "script": "/Users/srujansai/Desktop/VS R&D CP/05_returns/zee/l1_tools/l1_independent_verify.py",
+  "launch": {
+   "prints_READY_http": true,
+   "health_reachable": true,
+   "health_ok": true,
+   "release_version": "TA-V1.2",
+   "frontend_mounted": true,
+   "runs_on_disk": 12,
+   "engine_version": "1.1.0",
+   "field_schema_version": "zee.theme_a.field_schema.v1",
+   "external_model_calls": "none - extraction is deterministic (labels, sentence patterns, typed parsers)",
+   "spa_status": 200,
+   "spa_has_root_div": true,
+   "port_closed_after_stop": true
+  },
+  "upload": {
+   "contract": "Executed Contract_Parimala & Co_Karuppu.pdf",
+   "http_status": 200,
+   "run_id": "TA-0E53DC8506A8ADD5",
+   "field_count": 14,
+   "state_distribution": {
+    "NEEDS_REVIEW": 5,
+    "FOUND": 5,
+    "NOT_FOUND_IN_DOCUMENT": 3,
+    "NOT_PRESENT": 1
+   },
+   "found_with_page_and_quote": true,
+   "found_with_locator": true,
+   "fields_with_cited_provenance": 10,
+   "fields_with_explicit_not_located_state": 14,
+   "fields_missing_state_or_provenance": []
+  },
+  "exports": {
+   "json_status": 200,
+   "json_bytes": 126227,
+   "csv_status": 200,
+   "csv_rows": 14,
+   "csv_has_provenance_columns": true
+  },
+  "idempotency_and_errors": {
+   "duplicate_upload_same_run_id": true,
+   "non_pdf_upload_status": 415
+  },
+  "immutable_baseline": {
+   "run_count": 12,
+   "expected_run_count": 12,
+   "sha256sums_verified": 12,
+   "all_sha256sums_ok": true,
+   "failures": [],
+   "l1_before_snapshot": "/Users/srujansai/Desktop/VS R&D CP/05_returns/zee/l1_tools/immutable_snapshot_before_L0.json",
+   "l1_after_snapshot": "/Users/srujansai/Desktop/VS R&D CP/05_returns/zee/l1_tools/l1_immutable_snapshot_after_L0.json",
+   "result_sha256_unchanged_vs_0022_snapshot": true
+  },
+  "release_manifest": {
+   "exists": true,
+   "release_version": "TA-V1.2",
+   "built_utc": "2026-12-21T20:06:39Z",
+   "engine_version": "ta-engine-1.1.0",
+   "schema_version": "1.2",
+   "file_count_declared": 141,
+   "file_entries_verified": 141,
+   "problems": [],
+   "all_hashes_match": true
+  },
+  "claims_hygiene": {
+   "release/README.md": {
+    "exists": true,
+    "banned_pattern_hits": [],
+    "states_gold_not_measured": true
+   },
+   "release/DEFECTS.md": {
+    "exists": true,
+    "banned_pattern_hits": [],
+    "states_gold_not_measured": true
+   },
+   "L0_COMPLETION_TA-V1.2.json": {
+    "exists": true,
+    "banned_pattern_hits": [],
+    "states_gold_not_measured": true
+   }
+  },
+  "review_worksheet": {
+   "header": [
+    "run_id",
+    "field_key",
+    "state",
+    "value",
+    "quote",
+    "page",
+    "correct_value",
+    "reviewer_verdict"
+   ],
+   "body_rows": 168,
+   "expected_body_rows": 168,
+   "body_rows_ok": true,
+   "has_required_columns": true
+  },
+  "e2e": {
+   "totals": {
+    "steps": 11,
+    "passed": 11,
+    "failed": 0,
+    "assertions": 59,
+    "assertions_failed": 0,
+    "screenshots": 11,
+    "seconds": 47.39
+   },
+   "steps": [
+    {
+     "name": "upload parimala",
+     "status": "PASS"
+    },
+    {
+     "name": "click territory row",
+     "status": "PASS"
+    },
+    {
+     "name": "page-next navigation",
+     "status": "PASS"
+    },
+    {
+     "name": "upload dubbuzz scanned",
+     "status": "PASS"
+    },
+    {
+     "name": "upload lionsgate mixed",
+     "status": "PASS"
+    },
+    {
+     "name": "click excluded rights not found",
+     "status": "PASS"
+    },
+    {
+     "name": "post review decision",
+     "status": "PASS"
+    },
+    {
+     "name": "download json export",
+     "status": "PASS"
+    },
+    {
+     "name": "synthetic 08 xss metadata",
+     "status": "PASS"
+    },
+    {
+     "name": "synthetic 09 malformed",
+     "status": "PASS"
+    },
+    {
+     "name": "duplicate upload idempotent",
+     "status": "PASS"
+    }
+   ],
+   "all_pass": true,
+   "console_errors": [],
+   "page_errors": [],
+   "screenshots_on_disk": 11
+  },
+  "l0_verification": {
+   "row_count": 14,
+   "all_rows_pass": true,
+   "all_rows_navigated": false,
+   "console_errors": [],
+   "timeout_case": {
+    "file": "Dubuzz Event - REV_Executed.pdf",
+    "client_timeout_seconds": 3.0,
+    "run_id": "TA-C1A12E9C9D313DD1",
+    "client_aborted": true,
+    "client_gave_up_after_seconds": 3.04,
+    "server_healthy_after_abort": true,
+    "health_note": "the health probe waits behind the single extraction lock while the abandoned OCR finishes",
+    "health_latency_seconds": 18.191,
+    "run_completed_server_side": true,
+    "server_side_seconds": 21.2,
+    "result_sha256": "75dea92a04c99e7b6747c7f308a8b3dc0e835660e020286e4d4e9228ce563e8d",
+    "result_sha256_matches_baseline": true
+   }
+  }
+ },
+ "code_quality_review": {
+  "performed_by": "THEME-A-L1 (the packet requires L1 to review code STRUCTURE and quality, not only function; Vinay 21 Dec seg 259-262: 'rubbish code ... production level code, how to structure it')",
+  "shipped_release_layer": "ruff check product/server -> 0 findings; ruff check tests -> 0 findings. Modules are small and single-purpose (app.py 237, runs.py 222, security.py 124, errors.py 66, __main__.py 6).",
+  "frontend": "2840 lines across single-purpose modules (App.tsx 310, PdfViewer.tsx 291, engineResult.ts 288, engineClient.ts 193, AttributeTable.tsx 182, highlights.ts 110, coordinates.ts 104) with co-located tests in 5 files, 64 vitest tests, tsc typecheck clean, vite build clean.",
+  "frozen_engine_lint_debt": {
+   "finding": "ruff check product -> 34 findings, all inside product/contract_extractor/ (19 E741 ambiguous one-letter name 'l', 10 F401 unused import, 3 E702, 2 F841). Every one of those files is dated 21 Dec, i.e. the frozen extraction engine untouched by this release.",
+   "disposition": "NOT fixed in TA-V1.2. The engine is frozen by contract: any engine edit bumps ENGINE_VERSION and invalidates the 12 immutable runs' baseline. Recorded as defect D9 in release/DEFECTS.md and carried to TA-V1.3."
+  },
+  "intentional_stdout": "The only print() calls in product/ are the server startup banner (product/server/app.py) and the CLI's own output (product/contract_extractor/cli.py). These are intended output, not debug prints.",
+  "dead_code_markers": "no TODO/FIXME/HACK markers found in product/, tests/, tools/, e2e/ or frontend/src (the single regex hit was the literal 'TA-XXXXXXXXXXXXXXXX' inside a run-id pattern).",
+  "disclosed_deliberate_edit": "Two pre-existing test functions were renamed to the literal top-level names the gate requires: test_geometry_matches_pdf_pages -> test_geometry and test_review_lifecycle_and_lineage -> test_review. Assertion bodies are unchanged and L1 inspected both files. Consequence: the pytest node-ids changed, so any external CI pinning the old node-ids must be updated."
+ },
+ "immutability": {
+  "immutable_runs": "12",
+  "all_runs_sha256sums_ok": true,
+  "engine_unchanged": true,
+  "runs_unchanged": true,
+  "rewritten_same_bytes": false,
+  "note": "product/server/*.py differ from the 18:53 baseline snapshot because the previous L0's workers were still building the server layer at 00:33-00:38, before this L0 session began. The extraction engine that produces values is byte-identical, and product/ and runs/ were not modified during this session."
+ },
+ "artefacts": [
+  {
+   "path": "release/start.sh",
+   "bytes": 3353,
+   "sha256": "ea87009b561fc6db99ef7d4d09ebf08fc7331a939503db7f812212dd4dd43e8c"
+  },
+  {
+   "path": "release/stop.sh",
+   "bytes": 959,
+   "sha256": "91cb512e7b32a12b794eb29b833fa1a66b8d9cdb32a38b94e3db06cabf3ed4bb"
+  },
+  {
+   "path": "release/run_tests.sh",
+   "bytes": 1450,
+   "sha256": "b69be7bdd0291c78c3e3ca1481d0ad65578f674ad532b7165279c02b2cf67c93"
+  },
+  {
+   "path": "release/README.md",
+   "bytes": 6425,
+   "sha256": "ed68113f5b320f8d2c564090478a7feb766ef33a22687d7dbedfa038e4e8ef3f"
+  },
+  {
+   "path": "release/DEFECTS.md",
+   "bytes": 8038,
+   "sha256": "4af1298cf777ad1a6b3ce90f51e2052667826f87845abd7a47bb342b4976cfe9"
+  },
+  {
+   "path": "release/requirements.txt",
+   "bytes": 160,
+   "sha256": "4c1de64b9479aa74f7779d80b8211d378e078f07b347ad9826022efadd6c724b"
+  },
+  {
+   "path": "release/RELEASE_MANIFEST.json",
+   "bytes": 21089,
+   "sha256": "57cc130ba6a8fd1249b5c16166de2f8d6950f6c72133bc0d0c2029a1234a1fdc"
+  },
+  {
+   "path": "L0_COMPLETION_TA-V1.2.json",
+   "bytes": 31198,
+   "sha256": "d29b61cc94a7bb38c55175a76b64cada06de088ed3f7765185fd2f3b045c873c"
+  },
+  {
+   "path": "evidence/gate_checks.json",
+   "bytes": 22078,
+   "sha256": "3879eb7ff90c8fd798e5fc94989d73d52c3f08ea345e5c2e1859448380e03482"
+  },
+  {
+   "path": "evidence/pytest.log",
+   "bytes": 3471,
+   "sha256": "6bb82611bdb5ec1bf7d7326ab5257e961d891e7d1c1819e01eb5f81f53e161f0"
+  },
+  {
+   "path": "evidence/vitest.log",
+   "bytes": 312,
+   "sha256": "7e83ee021bb70699514e7bbf3c89a9a8ce7f2c3586e072b2616403e39417bad8"
+  },
+  {
+   "path": "evidence/typecheck.log",
+   "bytes": 55,
+   "sha256": "5bb3ad040e699293f13f6c3c7920b26b18bd056caea96d2e95f811c15d266f22"
+  },
+  {
+   "path": "evidence/build.log",
+   "bytes": 814,
+   "sha256": "486358fd1068b427e8b82bbe032965053dc4ea1f21b1e1042553b170a17eead7"
+  },
+  {
+   "path": "evidence/clean_setup.log",
+   "bytes": 3536,
+   "sha256": "39c5275ed85dd39b5193a75753d951ccbe36d5684f04c41757552146dfeee3df"
+  },
+  {
+   "path": "evidence/l0_clean_setup.log",
+   "bytes": 4887,
+   "sha256": "27cd46ab211db5d45c5ef1eab3aa201f19c16c7ed928c937e6c12741e1f721d1"
+  },
+  {
+   "path": "evidence/review_worksheet.csv",
+   "bytes": 52946,
+   "sha256": "600025ee25bbeb7276b4ad902411826ee43db9d642be09b543208240626d1d02"
+  },
+  {
+   "path": "evidence/baseline_sha256_after.json",
+   "bytes": 21771,
+   "sha256": "ab79dcbd086562df5e4290d93770897d1c21a830b3056fb6012534817233c320"
+  },
+  {
+   "path": "evidence/locator_accuracy.json",
+   "bytes": 231647,
+   "sha256": "4b54c7c613cb99c86da7846af748f09727c357fad8878723bb2f2e6dea95f7ec"
+  },
+  {
+   "path": "evidence/corpus_real.json",
+   "bytes": 87072,
+   "sha256": "2de362678b3ffd6a5218e5bcf517770318598a14fcfaa84904789618fd0545a4"
+  },
+  {
+   "path": "evidence/corpus_synthetic.json",
+   "bytes": 42813,
+   "sha256": "4172ecf72bbcc2cf64e9e2c5d176441fd314828e2c34e87ed97bab1630edd0b8"
+  },
+  {
+   "path": "evidence/failure_cases.json",
+   "bytes": 5693,
+   "sha256": "69c52f7b2b29b95f196ceddb94c9745bf1502775037fd3e26438d02ac2ae7236"
+  },
+  {
+   "path": "evidence/e2e_browser/e2e_report.json",
+   "bytes": 18800,
+   "sha256": "264ef031befce034b43d5f9fc4611bdf34dbcf5750eb01fb391612fc9dee9c92"
+  },
+  {
+   "path": "evidence/l0_verification/l0_verification.json",
+   "bytes": 25644,
+   "sha256": "d2c8c8a1d43222579199bb1f3d510c1637c047cfdd8a4443315dd2fb2e03ac06"
+  },
+  {
+   "path": "tools/build_release.py",
+   "bytes": 34585,
+   "sha256": "cb382c6d932bfda2cc519d7280cc9e252437068ed5c0cd36d4c620a94968d8ff"
+  },
+  {
+   "path": "tools/gate_checks.py",
+   "bytes": 33607,
+   "sha256": "36eac7833c6ba73b83540e5ec934bd550d5f31c048d3f0471feb6023f9aa783f"
+  }
+ ],
+ "release_tree": {
+  "root": "/Users/srujansai/Desktop/ZEE/outputs/l2_1423/theme_a_product/release",
+  "file_count": 141,
+  "total_bytes": 42952772,
+  "built_utc": "2026-12-21T20:06:39Z",
+  "release_version": "TA-V1.2",
+  "engine_version": "ta-engine-1.1.0",
+  "schema_version": "1.2",
+  "manifest_hashes_verified_by_l1": true
+ },
+ "known_defects": [
+  {
+   "defect": "No server-side extraction time limit; a pathological PDF holds the single extraction lock.",
+   "id": "D1",
+   "impact": "/api/health and other endpoints block for the duration of that extraction.",
+   "mitigation": "Documented in release/DEFECTS.md; the client-side timeout behaviour is exercised by the timeout_case in the L0 verification.",
+   "severity": "medium",
+   "source": "release/DEFECTS.md D1"
+  },
+  {
+   "defect": "No human-reviewed gold set, so correctness against human labels is not measured.",
+   "id": "D2",
+   "impact": "No accuracy claim can be made; only provenance metrics are reported.",
+   "mitigation": "A 168-row review worksheet (12 contracts x 14 fields) is provided so a human can build the gold set.",
+   "severity": "medium",
+   "source": "release/DEFECTS.md D2; evidence/review_worksheet.csv"
+  },
+  {
+   "defect": "The release binds to 127.0.0.1 by default.",
+   "id": "D3",
+   "impact": "Not reachable from other machines on the LAN out of the box.",
+   "mitigation": "HOST=0.0.0.0 is supported and documented; performing it is an owner decision and was not done.",
+   "severity": "low",
+   "source": "release/DEFECTS.md D3"
+  },
+  {
+   "defect": "The release embeds the built frontend; a stale build ships as-is.",
+   "id": "D4",
+   "impact": "A UI change that is not rebuilt would not reach the release.",
+   "mitigation": "tools/build_release.py is idempotent and re-copies frontend/dist in one command; RELEASE_MANIFEST.json pins the source-tree hash of the embedded dist.",
+   "severity": "low",
+   "source": "release/DEFECTS.md D4"
+  },
+  {
+   "defect": "The seeded runs store the uploaded PDF bytes.",
+   "id": "D5",
+   "impact": "The release tree is ~43 MB and carries the sample contracts.",
+   "mitigation": "Documented; the runs store is required for the seeded-store clean-setup pass.",
+   "severity": "low",
+   "source": "release/DEFECTS.md D5"
+  },
+  {
+   "defect": "Run ids are derived from the input bytes, not from the upload event.",
+   "id": "D6",
+   "impact": "Re-uploading identical bytes returns the same run; this is deliberate (idempotent upload).",
+   "mitigation": "Documented; it is the property the duplicate-upload test asserts.",
+   "severity": "low",
+   "source": "release/DEFECTS.md D6"
+  },
+  {
+   "defect": "OCR-path results are bounded by OCR quality, not by the parser.",
+   "id": "D7",
+   "impact": "Scanned contracts carry more AMBIGUOUS / NEEDS_REVIEW states than text-layer ones.",
+   "mitigation": "Documented; the state machine distinguishes missing, uncertain and unreadable.",
+   "severity": "low",
+   "source": "release/DEFECTS.md D7"
+  },
+  {
+   "defect": "No SPA history fallback for deep links: StaticFiles(html=True) returns 404 for unknown non-API paths.",
+   "id": "D8",
+   "impact": "A deep link such as /runs/TA-... returns 404 instead of the SPA shell.",
+   "mitigation": "The frontend is a single page with no client-side router, so no deep link is ever generated; adding a fallback would require a product/server change, which is frozen in this version. Asserted explicitly by tests/test_spa.py.",
+   "severity": "low",
+   "source": "release/DEFECTS.md D8; tests/test_spa.py docstring"
+  },
+  {
+   "defect": "The frozen extraction engine carries lint debt: `ruff check product` reports 34 findings, all inside product/contract_extractor/ (parse.py 16, extract.py 4, docmodel.py 4, validate.py 3, result.py 2, and 1 each in typers.py, schema.py, pipeline.py, decide.py, cli.py). The rule breakdown is 19x E741 (ambiguous one-letter name `l`), 10x F401 (unused import), 3x E702 (multiple statements on one line) and 2x F841 (unused local variable). Every one of those files is dated 21 Dec. For contrast, `ruff check product/server` reports 0 findings, `ruff check tests` reports 0, `ruff check tools` reports 1 (F401 `subprocess` in tools/run_corpus.py) and `ruff check e2e` reports 3.",
+   "id": "D9",
+   "impact": "The engine's readability sits below the bar asked for on 21 Dec ('build production level code, how to structure the code') - 19 ambiguous `l` identifiers in the parsing hot path. Behaviour is unaffected.",
+   "mitigation": "The engine is frozen in TA-V1.2 because any engine edit bumps ENGINE_VERSION and invalidates the 12 immutable runs' baseline, so the debt is recorded rather than paid in this version. The release layer written for this version is lint-clean. The cleanup is carried to TA-V1.3.",
+   "severity": "low",
+   "source": "release/DEFECTS.md D9"
+  }
+ ],
+ "not_claimed": [
+  "No accuracy, precision, recall or F1 figure is claimed: there is no human-reviewed gold set. correctness vs human gold: NOT MEASURED.",
+  "No benchmark against another product or model is claimed.",
+  "No deployment, hosting, public URL or external access is claimed. The release binds 127.0.0.1; LAN binding is an owner decision that was not taken.",
+  "No stakeholder review, sign-off or approval is claimed. Nothing was sent to Vinay, Nilesh or Harshal.",
+  "The 20 Dec spoken '90 percent' remark is not an achieved accuracy: it has no corpus, denominator or metric, and it is not reported as one.",
+  "OCR-path quality is bounded by OCR quality, not by the parser; scanned contracts carry more AMBIGUOUS/NEEDS_REVIEW states."
+ ],
+ "risks_and_dependencies": [
+  {
+   "id": "R1",
+   "risk": "No server-side extraction time limit; a pathological PDF holds the single extraction lock and /api/health blocks behind it (measured 18.2s behind a 21s OCR).",
+   "severity": "medium",
+   "owner": "TA-V1.3"
+  },
+  {
+   "id": "R2",
+   "risk": "The release binds to 127.0.0.1, so it is not reachable from another machine without an owner decision (HOST=0.0.0.0 is supported and documented).",
+   "severity": "low",
+   "owner": "Srujan (owner decision)"
+  },
+  {
+   "id": "R3",
+   "risk": "No gold set exists, so gate 10 cannot be upgraded from 'provenance only' to a correctness claim until a human reviews the 168-row worksheet.",
+   "severity": "medium",
+   "owner": "Srujan / reviewer"
+  },
+  {
+   "id": "R4",
+   "risk": "The frozen extraction engine carries 34 lint findings, including 19 ambiguous one-letter identifiers in the parsing hot path. Readability does not yet meet the bar Vinay set on 21 Dec.",
+   "severity": "low",
+   "owner": "TA-V1.3"
+  },
+  {
+   "id": "R5",
+   "risk": "Theme A is the second priority behind Theme B (Vinay 21 Dec 16:29, seg 140-143). TA-V1.3 work must not compete with Theme B's hosting milestone for shared resources.",
+   "severity": "medium",
+   "owner": "L2"
+  }
+ ],
+ "recommended_next_version": {
+  "items": [
+   "Build the human-reviewed gold set from the delivered 168-row worksheet, then measure correctness against it with defined metrics (this is what unlocks the accuracy claim gate 10 asks for).",
+   "Move extraction off the request path into a job queue with a server-side time limit, so /api/health and other endpoints stay responsive during a long OCR (closes D1).",
+   "Add an SPA history fallback for deep links (closes D8).",
+   "Add the remaining real contracts from contract_ocr/samples that are not yet in the 12-run baseline, and widen the regression set.",
+   "Support batch upload of several contracts for one reviewer session."
+  ],
+  "suggestion": "TA-V1.3 - reviewer-verified correctness and concurrent extraction"
+ },
+ "next_actions_for_srujan": [
+  "Run the demo yourself: cd <lane>/release && ./start.sh  (expect 'READY http://127.0.0.1:8766  (pid N)'), then open that URL and upload 'Executed Contract_Parimala & Co_Karuppu.pdf'. Click the Territory row: the right pane must open page 1 with the cited words highlighted. This is the exact closure of the 'unable to connect' symptom Vinay heard on 21 Dec.",
+  "Decide the LAN binding question (R2): HOST=0.0.0.0 ./start.sh makes the demo reachable from another machine. That is a one-line owner decision and was deliberately not taken by the agent.",
+  "Commission the human gold set from evidence/review_worksheet.csv (168 rows, 12 contracts x 14 fields). Until that exists, no accuracy claim can be made, and Vinay's 'match' requirement stays partially open on judgement rather than on engineering.",
+  "Decide whether to fund TA-V1.3 (job queue + extraction time limit, SPA deep-link fallback, engine lint cleanup, batch upload) or to hold Theme A at TA-V1.2 while Theme B takes the remaining priority."
+ ]
+}

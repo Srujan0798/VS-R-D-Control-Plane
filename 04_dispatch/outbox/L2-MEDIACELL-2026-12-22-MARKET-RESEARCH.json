@@ -1,0 +1,27 @@
+{
+  "packet_id": "L2-MEDIACELL-2026-12-22-MARKET-RESEARCH",
+  "created_ist": "2026-12-22T01:55:00+05:30",
+  "created_by": "L2-ORCHESTRATOR",
+  "destination_project": "mediaCell",
+  "priority": "P1 — closes a pending Vinay ask from 15 Dec that has never been delivered",
+  "source_evidence": {
+    "vinay_whatsapp_15dec_2150_2228": "02_memory/sources/whatsapp/2026-12-15/ — Vinay asked for the market research report for data companies. VERIFY HIS EXACT WORDING FROM THE EXPORT before writing. Do not rely on this packet's paraphrase.",
+    "vinay_21dec_calls": ["02_memory/sources/recordings/2026-12-21/vinay_20261221_1629_transcript.txt (close one thing fully)", "02_memory/sources/recordings/2026-12-20/vinay_20261220_2004_transcript.txt"]
+  },
+  "task_entire_scope": "Compile the market research report on DATA COMPANIES that Vinay asked for — a real, structured, source-cited draft the owner can review and choose to send. Player categories to cover: data-annotation vendors, data marketplaces/crowdsourcing, synthetic-data companies, RLHF/preference-data specialists, domain-specific data companies (medical, Indic/multilingual, speech/OCR). For each category: representative companies, positioning, public pricing where available, strengths/gaps, moats. Include: market sizing where credible public sources exist (cite them), buying criteria of AI labs/enterprises, and where a Vault-Stack-like Indic/multilingual data + OCR/redaction capability fits and differentiates. Clearly separate VERIFIED PUBLIC FACTS vs INFERENCE vs GAPS needing Vinay's input. Every factual claim needs a cited source (websearch is available). A claim without a source is a gap, not a fact.",
+  "acceptance_criteria": [
+    "Report draft V1 complete: >= 8 sections, every factual claim carries a source citation",
+    "Verified vs inferred vs gaps separation is explicit",
+    "Vault-Stack fit/differentiation section grounded in the actual capability (Indic data, OCR, redaction — from portfolio memory, not invented)",
+    "NO outreach to any company, NO external sends — draft for owner only",
+    "Machine summary JSON + return file with per-section citations"
+  ],
+  "deliverables": [
+    "mediaCell project work area: work/market_research_data_companies_2026-12-22/MARKET_RESEARCH_DATA_COMPANIES_DRAFT_V1.md (locate the mediaCell root on Desktop; use its work/ area)",
+    "work/market_research_data_companies_2026-12-22/summary.json",
+    "Return file: 05_returns/mediacell/MEDIACELL_L1_MARKET_RESEARCH_COMPLETION_2026-12-22.json (+ byte-identical mediaCell copy) with per-section citation list and the command evidence"
+  ],
+  "excluded_scope": ["no outreach", "no external sends", "no contact with Vinay/Nilesh by agents", "no fabrication of market numbers"],
+  "communication_protocol_binding": "workers->L0 only; L0->L1 at completion; L1->L2 at lane completion or hard blocker; no status spam",
+  "hard_rules": "never fabricate facts, sources, or completion; preserve source history; failing check = repair + rerun; provider death = reroute immediately (dead routes: glm-5.4 to 07:44 IST, copilot, antigravity to ~23:45 22 Dec, codex, glm-acp, grok, claude); acceptance = file on disk + hash + command output"
+}

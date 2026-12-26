@@ -1,0 +1,59 @@
+{
+  "id": "2026-12-26_0035_owner_o1157_vinay_call_verdict_ramp_directive_ingested",
+  "timestamp": "2026-12-26T00:35:00+05:30",
+  "actor": "VS-L2-ORCHESTRATOR",
+  "type": "owner_directive_ingest_and_ramp",
+  "summary": "Owner post-call directive appended as raw.md O-1157 (byte-exact, prefix O-0001..O-1156 verified unchanged). 25 Dec 16:05 Vinay call digested from whisper transcript; call record 27 built as provisional hybrid in 00_SOURCE_VAULT/calls/27_2026-12-25_1605_vinay-gahlot/. Protocol pack VINAY_VAULT_PROTOCOLS_UPDATED_MED_RX_PII_ERASURE_CONCERN_2026-12-25.zip re-verified 5/5 hash-match; protocols 13 and 14 installed into governance (now 28 files); 09_UPDATE changelog amended; MED raw concern copied to attachments. L1-A sent the ramp contract; L1-MED sent the protocol-14 relay as new-owner-input exception.",
+  "owner_input": {
+    "entry": "O-1157",
+    "raw_md_bytes": 7607674,
+    "raw_md_sha256": "28e3c30eb1df20c9a1f1b4d15ce772a3a30dc4b58de369ecb3c9c12ab9897941f",
+    "raw_md_prefix_through_O1156_unchanged": {
+      "bytes": 7602163,
+      "sha256": "6936f339f06dda26814b4a16d5b9ef8eee0eb587eeed07c055df65d708d70def"
+    },
+    "raw_refined_md_bytes": 342885,
+    "raw_refined_md_sha256": "e6a097b7dc93382a6e1e0c0ff78e6a5ce65b5f9a75e45e3932ba39a535d27a53",
+    "attachment": "00_SOURCE_VAULT/attachments/SOURCE_OWNER_RAW_CONCERN_2026-12-25_O-1157.txt",
+    "verbatim_verified": "fence content diff-verified byte-exact against attachment"
+  },
+  "call_record_27": {
+    "path": "00_SOURCE_VAULT/calls/27_2026-12-25_1605_vinay-gahlot/",
+    "status": "PROVISIONAL (raw whisper transcript inline; 02_/03_ canon append and refined record PENDING)",
+    "audio_bytes": 6753600,
+    "audio_sha256": "994d71669899c9dafb7f0e90917631ec39f3da1f0bf72e18c21e9ac8cd7e7ed4",
+    "transcript_bytes": 17676,
+    "transcript_sha256": "f79db9917943298c1ee4e22465a351d1cf8d074509c5551934a1acfe4698e1f9",
+    "diarization_caveat": "whisper large v3 without speaker diarization; attribution approximate in places"
+  },
+  "vinay_expectations_from_call": {
+    "end_deliverable": "master rights table per master data rights.xlsx (movie name, year, start/end dates, territory, cable/satellite/terrestrial/digital/AVOD/FVOD yes/no, dubbing); CSV/JSON export to match [21:23-23:04, 25:35-26:33]",
+    "viewer": "PDF panel white/blank for Vinay while indicator showed extracted text [06:18-06:32, 14:15-14:50, 15:52-16:03]; wants resizable+scrollable panel, page-jump, selected-page highlight, Ctrl-F, page numbers for photo-PDFs",
+    "workflow_feature": "flag-for-another-review, multi-reviewer opinion flow [06:51-07:42]",
+    "type_of_rights": "column after exclusivity; vocabulary to come from Vinay [19:36-20:45]",
+    "verdict": "good start, almost 60-70% going in good direction [23:32-23:44]; half the 14 categories need verification [13:37-13:52]; terms_of_agreement needs legal-team definition [25:48-26:00]",
+    "new_data": "zip CSV = OCR output of main PDF [10:53-11:16]; other docs = original contracts incl. movie/series annexures [10:26-12:35]; extra PDFs to train on per owner"
+  },
+  "protocol_pack": {
+    "zip": "VINAY_VAULT_PROTOCOLS_UPDATED_MED_RX_PII_ERASURE_CONCERN_2026-12-25.zip (Downloads 19:52 IST, 35,190 B)",
+    "verification": "5/5 files hash-match prior ingest at 02_memory/sources/downloads_ingested_2026-12-25/med_rx_pii_erasure_concern_2026-12-25/",
+    "installed": [
+      "00_governance/CURRENT_PROTOCOLS_2026-12-23/13_VINAY_2026-12-25_3PM_MEETING_PREP_AND_STAKEHOLDER_UPDATE.md (43dd4ad9ab1bade0ea9544400ec5131a5bf68a3493845c1ee51b8cb537e30f9b)",
+      "00_governance/CURRENT_PROTOCOLS_2026-12-23/14_MED_RX_05_OWNER_CONCERN_TRUE_PII_ERASURE_CORRECTION_2026-12-25.md (2e683c2aa6312c1cc5fe1724f4b844dfb42787f8a7c45882b37ef62b4f4b5e86)",
+      "00_SOURCE_VAULT/attachments/SOURCE_OWNER_RAW_CONCERN_2026-12-25_MED_RX_PII_ERASURE.txt (30fd99d25ca50cd0b64abb2812e67f810e497a00d254fc8b506a50abffa6d245)"
+    ],
+    "governance_file_count_after": 28,
+    "not_installed": "zip's 187 B stub 09_UPDATE (governance 3,882 B version remains canonical; changelog amended instead)"
+  },
+  "agent_actions": [
+    "L1-A 0bb2c9ae: ramp message — deliverables: viewer root-cause+fix via L0; 14-field vs master-rights-table mapping + plan past 3/47 populable columns; accuracy vs zip CSV reference; test extraction on other-docs PDFs via L0; evidence-backed returns to 05_returns/zee/",
+    "L1-MED 23cd346f: protocol 14 relay — true PII erasure not paint/blur/crop; five-image QA gate; new-owner-input exception to the owner-gated stand-down"
+  ],
+  "unchanged": {
+    "gate_state": "24 PASS / 2 FAIL (9, 13) / 1 NOT_TESTED (21)",
+    "decide_py": "22,161 B, 8be10b8710afc9814529c3b6ea8ec8277daf556fa9791c5d8147e86f43f7cf64, uncommitted; revert-vs-rebaseline owner decision still pending",
+    "production": "TA-V1.3 and TB-V1.3 live; probes 26 Dec ~00:05 IST: Theme A 200/200/401, Theme B 200/200/401, uptime_sec 187704.2 consistent with 2026-12-23 19:57:02 IST start, zero restarts",
+    "human_gold": "0/168 NOT MEASURED",
+    "l2_purity": "no project code written, no worker dispatch, no model/token routing, no external contact, no git push"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "event_id": "2026-12-06_vv_013_verified_001",
+  "ts": "2026-12-06T21:56:00+05:30",
+  "type": "L1_RETURN_VERIFICATION",
+  "project": "vault_vision",
+  "packet_id": "VV-2026-12-06-013",
+  "executing_agent_id": "4cea3e56-1411-49fe-8541-f24e1df900c8",
+  "agent_lifecycle_at_verification": "idle/closed (finished)",
+  "return_path": "05_returns/vault_vision/VV-2026-12-06-013_return.md (L1-copied byte-identical from South workspace)",
+  "return_sha256": "ff1c083ac06e427a8734cdf1f7781711d810e288477cd7643ddd73ec2eea5152",
+  "verdict": "PASS, no defects. Realized added-token savings measured on the exact VV-005 sample at all tiers; LightOn/Qwen identity independently proven by L1.",
+  "claims_confirmed": [
+    {"claim": "Return sha ff1c083a...; WT header Status: CLOSED; script/csv/report hashes in ledger", "evidence": "shasum -a 256 reproduces return/WT; ledger hashes for measure_savings.py/savings_by_language.csv/savings_report.json verified against disk in L1 governance check", "confidence": "high"},
+    {"claim": "Sample is the VV-005 sample: sampler imported from corpus_tokenizer_22lang.py, reservoir_sample(path,2000,20261206) per language, 44,000 lines; all 22 source file hashes match VV-005 recorded inputs; new ordered digest 8d5479fc... recorded because VV-005 recorded none (disclosed)", "evidence": "script imports sampler module directly (no reimplementation); per-language counts in savings_report.json sample block; return states digest-definition honestly", "confidence": "high"},
+    {"claim": "Measured savings table exact: Paddle baseline 7,816,835 saving 762,434/1,012,319/1,240,664 (9.75/12.95/15.87%); LightOn and Qwen baseline 12,722,077 saving 2,754,197/3,702,548/4,510,081 (21.65/29.10/35.45%)", "evidence": "savings_report.json tiers match return table; arithmetic (baseline-after=delta, percents) verified by L1", "confidence": "high"},
+    {"claim": "LightOn == Qwen to the token is legitimate, not a copy error", "evidence": "L1 independently encoded 1,000 Assamese corpus lines with both tokenizer JSONs: vocab_size both 151,669, total tokens both 325,796, tokenizations identical 1000/1000 lines. Different file hashes (f54b55fa vs a5d85b6d) with identical token model — LightOn ships Qwen's tokenizer model. Baseline totals in report also identical (12,722,077), corroborating.", "confidence": "high"},
+    {"claim": "Fidelity honesty: ratios vs VV-005 projections (Paddle 37-50%, LightOn/Qwen 102-105%) explicitly labelled derived/not validation; added-token simulation limits stated (defaults single_word/lstrip/rstrip, normalized=False; no retrained merges; boundary effects)", "evidence": "return 'What this simulation measures' + comparison-note fields in JSON; no whole-corpus or retrained-vocab claim anywhere", "confidence": "high"},
+    {"claim": "Boundaries held", "evidence": "candidate file 8cea6d0b... and hard_negatives 03c90b7d... unchanged on disk (L1 shasum); tokenizer JSON hashes match ledger; WT closed PASS; R-LEAK/M2 disclosures restated; no vocab file edited (in-memory add_tokens only per script)"}
+  ],
+  "defects_found_in_the_return": [],
+  "substantive_finding": "Measured added-token savings on the 44k sample: Paddle 9.75% at k=500 rising to 15.87% at k=2000; LightOn/Qwen 21.65% rising to 35.45%. Against VV-005's linear upper-bound projections the derived expansions land at 37-50% (Paddle) and 102-105% (LightOn/Qwen) — the >100% ratios prove the VV-005 projection method does not bound this added-token simulation, as the return states; neither number validates the other. What is established: if the defensible candidates were added as tokens, sample token counts fall by the measured deltas under added-token matching. Savings under a retrained vocabulary (BPE re-merges, boundary effects) remain unmeasured and pilot-gated.",
+  "risks_carried_forward": [
+    "Added-token matcher defaults (single_word/lstrip/rstrip off) may overstate savings vs learned merges at grapheme boundaries — flagged in return, carried here.",
+    "Pilot bases specified (Qwen3.5-0.8B/Qwen3-VL-4B) are not the local tokenizers measured; transfer requires the owner pilot-base decision (CV.PILOT unsigned).",
+    "R-LEAK 78.9% inherited for any downstream OCR-quality inference (none drawn)."
+  ],
+  "next_dispatch": "VV-2026-12-06-014 (VV-L22(b) no-silent-rewrite code audit, WT-VV-L22B-REWRITEAUDIT-20261206 first) — keep-working directive",
+  "confidence": "high"
+}

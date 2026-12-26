@@ -1,0 +1,68 @@
+{
+  "schema": "l2_dispatch_packet_v2",
+  "packet_id": "L2-THEME-A-2026-12-21-003",
+  "supersedes": "L2-THEME-A-2026-12-21-002 (retained; its agent 0556ad19-166f-4360-8ce0-457b37809fe8 settled idle at 10:38 IST mid-repair, wrote no return file, and its two probe sub-agents 90081c2a and 5e76cb01 died on the same quota wall)",
+  "written_at": "2026-12-21T10:40:00+05:30",
+  "written_by": "VS-PORTFOLIO-ORCHESTRATOR (VS-L2-ORCHESTRATOR session)",
+  "owner_authority": "02_memory/sources/owner_directives/2026-12-21/owner_intent_v3_nilesh_control/ — manifest-verified set; the 21 Dec Vinay-call + Nilesh project-control delta in the master contract starts at line 1007.",
+  "project": "zee_theme_a",
+  "destination": "TWO agents with disjoint file ownership (see work_packages). Workspace wks_b6bb33db51071719, cwd /Users/srujansai/Desktop/ZEE.",
+  "route_change_reason": "opencode/zai-coding-plan/glm-5.4 and the whole zai-coding-plan pool are exhausted until 17:40:36 IST. Both agents run on opencode/nvidia/z-ai/glm-5.3-flash, the configured failover route.",
+  "split_reason": "Two single agents have now stopped mid-repair on this lane without producing a deliverable. A 9-criterion packet covering engine, benchmark, tests, frontend and docs does not fit one turn. The work splits cleanly into an engine track and a stakeholder-facing UI track with disjoint directories and a frozen interface between them.",
+  "priority": "P0 — the owner's immediate focus. No deadline is attached to Theme A; the 21 Dec evening demo deadline belongs to Theme B.",
+  "due_date": "None stated in any source.",
+  "task": "Deliver the contract-OCR product the stakeholders actually asked for: upload a contract, see extracted attributes and typed values, see exactly where each came from, and select a row to open that exact PDF location on the right-hand side. Finish the engine and build the interface. Do not restart the lane and do not redo finished work.",
+  "verified_inherited_state": {
+    "verified_by_l2_from_disk": true,
+    "note": "Read by L2 from the filesystem and logs, not taken from any agent claim.",
+    "product": "product/contract_extractor/ has 26 files. schema.py, result.py, typers.py, parse.py and cli.py are unchanged since 02:33-02:42 or 10:15 and are the stable record shape.",
+    "benchmark_harness": "benchmark/ has 44 files: common.py, guard.py, prepare_inputs.py, sandbox_netcheck.py, adapters/lexnlp_probe.py, inputs/ (8 documents), out/lexnlp_probe/ (6 results + _summary.json), lexnlp_probe/ (runner.py, api_matrix.py, api_matrix.json, run_log.json), contextgem_probe/ (diag/, run_log.raw.jsonl), sandbox_profiles/.",
+    "lexnlp_probe_complete": "benchmark/out/lexnlp_probe/_summary.json — 6 documents, every exit_code 0, latency 0.005-0.027 s, no schema errors. network.attempt_count 0, non_loopback_attempts 0, outbound_model_call_possible false, credential_like_env_names empty. Ran under sandbox_profiles/deny_all_network.sb which is (deny network*).",
+    "network_safety_proof": "evidence/network_sandbox_check.json (3431 bytes, 10:27 IST).",
+    "contextgem_probe_incomplete": "Ran under sandbox_profiles/loopback_ollama_11434.sb against a LOCAL Ollama model ollama/qwen2.5vl:7b. A sys.addaudithook NetworkGuard recorded 3 DNS lookups to raw.githubusercontent.com:443 from LiteLLM's model-cost-map fetch and BLOCKED all of them. No outbound model call completed. The probe died before producing a comparison result.",
+    "engine_half_edited": "decide.py, extract.py and pipeline.py were all modified at 10:38 IST as the agent's final actions, mid-way through a planned batch of eleven fixes it labelled E1-E11. The package may not import or run. THIS IS THE FIRST THING TO RECONCILE.",
+    "diagnoses_worth_keeping": "The agent correctly identified: (a) a false AMBIGUOUS where NOT_GRANTED and NOT_GRANTED_BY_DEFAULT were treated as conflicting when they agree in substance; (b) apply_validation re-validates after withholding, so the original failure reason is discarded and a reviewer sees VALIDATION_FAILED with an empty list; (c) a column header taken as a label, where HOLDBACK at x 415-480 took RIGHTS at x 106-149 from a different column as its value, because stacked-value collection has no horizontal-alignment constraint; (d) a yt_channels raw value that was a reconstruction with duplicated channel names rather than a verbatim page slice, which the provenance validation correctly withheld.",
+    "still_empty": "docs/, frontend/, runs/, synthetic_corpus/ and tests/ all have zero files. L1_RETURN_2026-12-21.json does not exist."
+  },
+  "work_packages": [
+    {
+      "id": "A-ENGINE",
+      "owns": ["product/", "tests/", "runs/", "benchmark/", "evidence/"],
+      "must_not_touch": ["frontend/", "docs/", "outputs/l2_1423/theme_b_hosting/"],
+      "job": "Reconcile the half-applied E1-E11 edits so the package imports and runs; finish or explicitly revert each of the eleven, and say which. Then tests, runs, the JSON and CSV export, the completed benchmark comparison, and the audit trail."
+    },
+    {
+      "id": "A-UI",
+      "owns": ["frontend/", "docs/"],
+      "must_not_touch": ["product/", "tests/", "runs/", "benchmark/", "evidence/", "outputs/l2_1423/theme_b_hosting/"],
+      "job": "Build the two stakeholder-visible features that do not exist yet: the structured table with a yes/no indicator and a per-row reference, and the right-side PDF viewer that scrolls to the exact page and highlights the exact cited region when a row is selected. Plus loading, error and empty states, and the install/run instructions."
+    }
+  ],
+  "interface_contract": "product/contract_extractor/schema.py and result.py define the record shape. A-ENGINE must not change that shape; if a change is unavoidable it must be written into its return file and mirrored in docs/ by A-UI. A-UI builds against the current shape and must tolerate unknown extra fields. Neither agent may edit the other's directories.",
+  "acceptance_criteria": [
+    "1. The package imports and runs end to end on at least one text PDF and one scanned contract. A-ENGINE reports which of E1-E11 were applied, which reverted, and why.",
+    "2. Per field: key, human label, typed value, exact source quote, page number, bounding box or exact text span locator, confidence, extraction method and model version, and a state. The locator must be exact enough to highlight, not approximate.",
+    "3. Structured table with a yes/no indicator and a per-row reference (Vinay, call seg103-107), and a right-side PDF viewer where selecting a row scrolls to the exact page and highlights the exact cited region (Nilesh). Loading, error and empty states exist. Functional and clean, no polish.",
+    "4. One documented state vocabulary. The 21 Dec sources use two lists — PRESENT/ABSENT/UNCLEAR/UNREADABLE and FOUND/NOT_PRESENT/NOT_FOUND_IN_DOCUMENT/AMBIGUOUS/NEEDS_REVIEW. Choose one, write the mapping, use it consistently. Zero hallucinated values in the test set.",
+    "5. Machine-readable export: JSON with document identity (filename, sha256, pages, parser/OCR route, run id), schema, typed values, quotes, page, locator, confidence and state; plus CSV/table export. Deterministic for the same version and configuration.",
+    "6. Targeted tests pass for present, absent, ambiguous, malformed, multi-page, repeated/conflicting, scanned/image-only and OCR-error cases, reproducible by command with run IDs.",
+    "7. Benchmark table on a common test set: current system vs ContextGem (local only) vs LexNLP (isolated local probe). Report typed-field correctness, source-span/page/coordinate precision, missing-field handling, false extraction, schema validity and latency. Adopt only what improves values AND source evidence on the same corpus. The benchmark must positively prove no outbound model call, with the real command and exit code.",
+    "8. Install and run instructions for Vinay and Nilesh to start backend and frontend locally, plus an audit trail with hashes. The original PDF stays immutable.",
+    "9. Return files at /Users/srujansai/Desktop/ZEE/outputs/l2_1423/theme_a_product/L1_RETURN_2026-12-21.json written by A-ENGINE and L1_RETURN_UI_2026-12-21.json written by A-UI, each with per-criterion status, evidence paths, run IDs, known defects and next action. WRITE THESE EARLY AND UPDATE INCREMENTALLY — two agents on this lane have already lost whole turns with no return file on disk."
+  ],
+  "dependencies": [
+    "A-UI depends on the record shape in schema.py and result.py, which is stable and must not change.",
+    "The 20 Dec call transcript is complete and on disk — no transcription dependency remains.",
+    "Vinay cannot be contacted on 21 Dec (call seg000). Do not block on any reply."
+  ],
+  "excluded_scope": [
+    "No external LLM call for extraction. No API keys. ContextGem may be exercised only against a local loopback model under a sandbox that denies outbound network, exactly as the previous wave did. Installing a package is not authorization to call an external model.",
+    "No rebuild of the accepted Nilesh zips (hashes pinned in 01_portfolio/L2_ACTIVE_ORDER.md).",
+    "No edit to POST_FREEZE_12_ADJUDICATION.md (NEW_CORRECT 4, CONFLICT_W2 8, UNRESOLVED 0).",
+    "No external send to Vinay, Nilesh or Harshil. The owner sends.",
+    "No UI polish beyond the functional requirement. No MED-RX-05 work. No prescription data in this lane.",
+    "Do not touch outputs/l2_1423/theme_b_hosting/ — Theme B agent 6ac09fa7 owns it and Vinay's demo depends on it.",
+    "Do not report the on-call 'already crossed 90 percent' as measured accuracy. It has no metric, denominator or test set. Never collapse it into 42/42 graded scanned accuracy or 131/168 FOUND coverage."
+  ],
+  "confidence": "high for the task, criteria and inherited file state (read directly from disk and logs); medium for the exact field schema, which depends on what the stakeholder sources contain; medium for all Vinay speaker attribution (single-stream ASR, no diarization)"
+}

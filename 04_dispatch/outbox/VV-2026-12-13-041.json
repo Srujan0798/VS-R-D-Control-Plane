@@ -1,0 +1,45 @@
+{
+  "packet_id": "VV-2026-12-13-041",
+  "source_event_id": "2026-12-13_owner_pin_vision_resume_002",
+  "created_at": "2026-12-13T10:05:00+05:30",
+  "target_project": "vault_vision",
+  "target_agent_id": "cfa69c15-b94d-43d9-b1a0-817dafc2987b",
+  "classification": "RERUN_READINESS_HARDENING_AND_INDEPENDENT_PATCH_REVIEW_CPU_ONLY",
+  "priority": "HIGH",
+  "summary": "Owner resumed Vault Vision with cleanup still pending approval. Without GPU/training/cleanup, continue the only unblocked work: independently re-verify the VV-040 wall-clock patch, extend the proposal with the results-path mismatch and fail-fast-after-rc fixes, and produce the exact re-run runbook plus a one-page owner decision brief. No harness modification, no GPU, no process signals, no cleanup.",
+  "source_evidence": {
+    "owner_message": "Resume Vault Vision. VV-039 26/26 sealed, Paddle/Qwen documented, cleanup pending my approval. Execute continuously.",
+    "vv040_return": "05_returns/vault_vision/VV-2026-12-13-040_return.md sha256 c8550289475358b6d0b2ab5ab987a3218f85896af98eef3354aace03002770a6",
+    "vv040_artifacts": "05_returns/vault_vision/workers/VV-040_run/ (patch, tests 18/18, readiness_checklist.md)",
+    "sealed_return": "05_returns/vault_vision/VV-2026-12-11-039_return.md sha256 80a0462bd20e1786e0c4db2e2eadd0e9404d56591cc7bf9edf4451cfc2a5a6d2"
+  },
+  "instructions": [
+    "Re-verify VV-039 sealed hashes (South and CP) read-only; never modify sealed returns.",
+    "Independently re-verify VV-040 rather than trusting it: re-run test_deadline_logic.sh, re-check `git apply --check` for total_wallclock_guard.patch, and adversarially review the patch logic (deadline computation, per-base cap, skip-second-base behaviour, exit codes, quoting, interaction with set -e and rc propagation). Record a verdict per finding.",
+    "Extend the proposal (still as unified diffs against recorded file hashes, NOT applied) with: (a) the results-path mismatch between pilot.sh:254 and pilot_train.py:846-848, and (b) fail-fast after a base returns non-zero so the next base never starts. Add or extend tests that simulate the logic without executing the real launcher or touching the GPU.",
+    "Write the exact re-run runbook: read-only preflight (torch CUDA/NVML state, disk headroom, manifests, approved marker, deadline configuration), the exact guarded command, monitoring commands, stop/abort conditions, evidence capture, and post-run reconciliation criteria that distinguish before-eval from training from a final result.",
+    "Write a one-page owner decision brief: the open gates (NVML/admin reboot, base identity/licence, explicit training approval, VV-029/031 cleanup approval, patch application) with exactly what each unlocks and what stays blocked until then.",
+    "Put all artifacts under 05_returns/vault_vision/workers/VV-041_run/ and return to South 05_returns/vault_vision/VV-2026-12-13-041_return.md plus a byte-identical CP copy."
+  ],
+  "acceptance_criteria": [
+    "VV-039 hashes verified unchanged in both locations.",
+    "Independent review verdict on the VV-040 patch with any defect explicitly listed.",
+    "Extended patch proposals apply cleanly to the recorded hashes and their tests pass.",
+    "Runbook is precise enough to execute the moment the owner/admin gates open, and every step is read-only or explicitly gated.",
+    "Owner decision brief names each gate, its unlock and its blocker in one page.",
+    "No harness file modified, no GPU/training/inference, no process signal, no cleanup, no personal-source ingestion, no external contact."
+  ],
+  "excluded_scope": [
+    "No GPU/MPS/training/inference/model load",
+    "No process kill/signal/restart",
+    "No cleanup or deletion (pending owner approval)",
+    "No personal-source ingestion",
+    "No external contact, git push or rm",
+    "No in-place harness modification and no sealed-return modification"
+  ],
+  "hard_gates": ["No process kill", "No new training without owner approval", "VV-039 stays frozen", "Cleanup pending owner approval"],
+  "delivery_status": "ready_for_dispatch",
+  "acknowledged": false,
+  "confidence": "high for local evidence",
+  "return_path": "05_returns/vault_vision/VV-2026-12-13-041_return.md"
+}

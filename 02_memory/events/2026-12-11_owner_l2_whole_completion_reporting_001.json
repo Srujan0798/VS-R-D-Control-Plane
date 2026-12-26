@@ -1,0 +1,19 @@
+{
+  "event_id": "2026-12-11_owner_l2_whole_completion_reporting_001",
+  "recorded_at": "2026-12-11T22:40:00+05:30",
+  "source": {
+    "type": "owner_typed_reporting_cadence_and_ownership_hierarchy_directive",
+    "raw_text": "02_memory/sources/owner_directives/2026-12-11/P05_L2_REPORT_ONLY_WHOLE_COMPLETION_DIRECTIVE.txt"
+  },
+  "summary": "Srujan clarifies that the hierarchy exists to prevent worker-level updates from consuming the ownership layer. L2 receives high-level calls/sources and divides complete specifications for project L1 bosses. Each project L1 owns execution through its L0 and does not contact L2 until the entire assigned project/specification/day is complete. L0 plans/dispatches workers, evaluates their results and reports completed segments to L1; L1 redirects L0 with improvements and next focus.",
+  "rules": [
+    "L2 is the ownership layer linked to Srujan, focused on high-level inputs, ownership, leverage and improvement, not worker telemetry",
+    "L1 is the boss of its project and receives a complete specification from L2",
+    "L0 is the project lead/manager that plans and dispatches L-1 workers and evaluates their returns",
+    "Workers report to L0; L0 reports completed segments to L1; L1 gives improved specs/next focus to L0",
+    "L1 does not contact L2 until the entire project, assigned specification, integral part or day's work is complete",
+    "Routine worker completion notifications must not drive L2 action or attention"
+  ],
+  "implementation": "P05 L1 91e3c52b receives all further P05 execution reporting and directs A4 as L0. L2 will not routinely process worker completions. Other project L1/L0 agents remain paused until explicit resume.",
+  "external_action": "none"
+}

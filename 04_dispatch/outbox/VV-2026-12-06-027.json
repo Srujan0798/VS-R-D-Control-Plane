@@ -1,0 +1,54 @@
+{
+  "packet_id": "VV-2026-12-06-027",
+  "supersedes": null,
+  "source_event_id": "2026-12-06_vv_026_verified_001",
+  "created_at": "2026-12-07T12:22:00+05:30",
+  "target_project": "vault_vision",
+  "target_agent_id": "2b69c555-b68e-4507-9a55-b8bc361682ff",
+  "classification": "GOVERNANCE_CONSOLIDATION",
+  "priority": "HIGH",
+  "summary": "Vault Vision has accumulated owner-decision items across many packets — VV-026 alone raised TBD-1..7 for the M1 design exports and flagged a canon-wins conflict default for owner confirmation, VV-024 raised an owner TBD-1 on the L13 deck designation, and earlier packets carry further open items. They are currently scattered across returns and backlog prose, which makes it hard for Srujan to take a single decision list into a conversation with Vinay. VV-027 consolidates them: a read-only pass over the existing returns, backlog and analysis artefacts that produces ONE ranked owner-decision queue, each item carrying its evidence, its blocking impact, what specifically is being asked, and what becomes unblocked if it is answered. No new measurement, no new census, no artefact edits — this is consolidation of what is already on disk. VV-L09 stays blocked; this packet does not attempt to unblock it.",
+  "source_evidence": {
+    "prior_packet": "VV-2026-12-06-026 (L1-verified PASS, return a5fd21a9...): canon docs/canon/10_M1/01_DESIGN.md ba6d2bf2... 16923 B, 18 headings inventoried; the two Google-doc exports NOT FOUND in docs/, harness/hack7/research/, docs/campaign/, plus root, M1_MASTER_LEDGER/, _inbox_from_L1/ and git history; related captures score 0/18 exact heading overlap with canon; DIFF_PROTOCOL.md 73191de8... PROPOSAL_NOT_APPROVED with canon-wins conflict default flagged for owner confirmation and owner TBD-1..7 export requests",
+    "other_open_items": "VV-2026-12-06-024 (L13 read-only slide audit) records 'no designation — owner TBD-1'; VV-2026-12-06-022 lineage extension sidecar is PROPOSAL_NOT_APPROVED; VV-2026-12-06-025 L01 labelling send-package readiness is 6/6 PRESENT but any send is an owner action; VV-2026-12-06-021 (VV-L06) and VV-2026-12-06-018 (VV-L15 local base census, WT closed FAIL on an out-of-authorised-path temp write) carry further open questions",
+    "standing_constraints": "CV.PILOT unsigned (harness/pre_lv5/program/state/CV.PILOT.waiting empty, e3b0c442...) so no GPU/MPS work is authorised; R-LEAK 78.9% (4,218/5,344) is non-independent error evidence, not validation, and does not freeze VV-L22(c); M2 Picker is summary-only (n=5,344, exact 4,067, WRR 0.761) and excluded from row-wise counts",
+    "state_at_dispatch": "L1-verified 12:16 IST: canon 01_DESIGN.md ba6d2bf2... unchanged at 16923 B; VV-026 return now present in CP at a5fd21a9... cmp-clean against the South copy"
+  },
+  "instructions": [
+    "Step 0 (state check): confirm docs/canon/10_M1/01_DESIGN.md is still ba6d2bf2... at 16923 B; confirm CV.PILOT.waiting is still empty (e3b0c442...) and that no live OCR_PAUSED file exists; confirm the VV-026 return is present at 05_returns/vault_vision/VV-2026-12-06-026_return.md with sha a5fd21a9.... Halt and report drift rather than consolidating against a moved state.",
+    "Task 1 — Inventory the source of truth for open items. Enumerate, read-only, where owner-decision items are currently recorded: 05_returns/vault_vision/*.md, harness/hack7/BACKLOG.md, harness/hack7/analysis/*/ artefacts, and any WT task files under harness/hack7/tasks/. State which locations you searched, which you found items in, and which you found none in. Do not read outside the Vault Vision / South workspace and the CP returns folder.",
+    "Task 2 — Extract every open owner-decision item. For each item record: a stable id, the packet or artefact it originates from (with that artefact's sha256 where you can compute it read-only), the verbatim or near-verbatim ask as stated in the source, and whether the source labels it as an owner decision, an owner TBD, an unapproved proposal, or an open question. Preserve the source's own labelling — do not upgrade an open question into a decision request, and do not treat a PROPOSAL_NOT_APPROVED artefact as approved.",
+    "Task 3 — Rank by blocking impact. For each item state: what is currently blocked, what would become unblocked if the owner answers it, whether anything else in the queue depends on it, and whether answering it requires an owner export/document (and if so, exactly what document and in what form), an owner ruling on a stated bar, or an owner signature/authorisation. Rank the queue by unblocking value, and state the ranking rule explicitly before presenting the ranked list. Where impact cannot be determined from disk evidence, mark it INDETERMINATE and say what evidence would settle it rather than guessing.",
+    "Task 4 — Separate the three ask types cleanly, because they need different handling: (a) document/export requests (e.g. the VV-026 TBD-1..7 Google-doc exports), (b) rulings on a stated bar or conflict default (e.g. the DIFF_PROTOCOL canon-wins default), and (c) authorisations or signatures (e.g. CV.PILOT). Do not merge them into a single undifferentiated list, and do not imply that any of them has been granted.",
+    "Task 5 — Produce the queue as a single artefact under harness/hack7/analysis/VV-L27/ (e.g. OWNER_DECISION_QUEUE.md), marked as a consolidation of existing evidence rather than a new finding. Include for each item a one-line 'what Srujan would say to Vinay' phrasing that is faithful to the source ask and adds no new claim. Do not send anything to anyone.",
+    "Task 6 — Return to 05_returns/vault_vision/VV-2026-12-06-027_return.md (CP) plus the in-checkout copy, byte-identical (cmp clean, both shas quoted): Step 0 result, the searched-locations inventory, the full extracted item list with source shas, the ranking rule, the ranked queue, the three-type separation, the sha256 ledger proving canon and prior artefacts unchanged, and a STATUS row via the project's own logging (counts only). Append a BACKLOG row for VV-L27.",
+    "Boundaries: READ-ONLY consolidation only. No new census, no new measurement, no re-scoring, no re-rendering, no model call, no OCR run, no GPU/MPS (CV.PILOT unsigned). No edits to canon, to prior returns, to prior analysis artefacts, to LINEAGE.csv, to any VV-005..VV-026 artefact, or to any product or harness code. No web access and no URL guessing — if an export is not on disk, it is recorded as not on disk. New files only under harness/hack7/analysis/VV-L27/ plus the return, its CP copy, STATUS.log and the BACKLOG append. No git push, no rm, no deletion, no contact with Vinay."
+  ],
+  "acceptance_criteria": [
+    "Step 0 recorded (canon ba6d2bf2... at 16923 B, CV.PILOT.waiting empty, no live OCR_PAUSED, VV-026 return present at a5fd21a9...) or drift halted and reported.",
+    "Searched-locations inventory states where items were looked for, found, and not found; no location outside the Vault Vision workspace and CP returns folder was read.",
+    "Every extracted item carries a stable id, its source artefact with sha256 where computable, the source's own ask wording, and the source's own labelling (owner decision / owner TBD / unapproved proposal / open question) preserved without upgrade.",
+    "Ranking rule stated before the ranked list; each item carries blocked-work, unblocked-work, dependencies, and ask type; INDETERMINATE impact items marked as such with settling evidence named.",
+    "The three ask types (document/export, ruling on a bar or default, authorisation/signature) are separated, and no item is implied to have been granted or approved.",
+    "Queue artefact written under harness/hack7/analysis/VV-L27/ and marked as consolidation, not new finding; canon and all prior artefacts proven unchanged by sha256 ledger; return present at both paths cmp-clean; STATUS and BACKLOG rows appended counts-only; nothing sent to anyone."
+  ],
+  "deadline": null,
+  "dependencies": [
+    "VV-2026-12-06-026 return (a5fd21a9...) and its DIFF_PROTOCOL.md (73191de8...) for the TBD-1..7 items and the canon-wins default",
+    "Prior Vault Vision returns 05_returns/vault_vision/VV-2026-12-06-0*.md, harness/hack7/BACKLOG.md, harness/hack7/analysis/*/ and harness/hack7/tasks/ as the item sources",
+    "Canon docs/canon/10_M1/01_DESIGN.md for the Step 0 state check"
+  ],
+  "excluded_scope": [
+    "No new census, measurement, benchmark, re-scoring or rendering — consolidation of existing on-disk evidence only.",
+    "No attempt to unblock VV-L09; the M1 design comparison stays blocked pending owner exports, and no substitute source may be used.",
+    "No approval, adoption or application of any PROPOSAL_NOT_APPROVED artefact, including DIFF_PROTOCOL.md and the VV-022 lineage sidecar.",
+    "No CV.PILOT signature or GPU/MPS work; no OCR run; no model call; no web access or URL guessing.",
+    "No edits to canon, prior returns, prior analysis artefacts, LINEAGE.csv, product code or harness code; no contact with Vinay."
+  ],
+  "confidence": "high",
+  "approval_required": false,
+  "delivery_status": "delivered",
+  "acknowledged": false,
+  "dispatched_at": "2026-12-07T12:32:00+05:30",
+  "dispatch_endpoint": "opencode/opencode/subq-savant-1.4-free"
+}

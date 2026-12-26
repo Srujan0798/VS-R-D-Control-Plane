@@ -1,0 +1,22 @@
+{
+  "event": "L2_MEDICAL_AUDIO_PARTIAL_ACCEPTANCE",
+  "accepted_at": "2026-12-19T00:30:32.870739+05:30",
+  "candidate": "/Users/srujansai/Desktop/Med Dataset/work/l2_1423/medical_audio/L1_RETURN_terminal_v2.json",
+  "acceptance_state": "PARTIAL",
+  "canonical_final_reviewer": "2a5b6dcc-55b8-4630-ad01-bf64de44d027",
+  "review_evidence": {
+    "w5_final_sha256": "fa1139187a0a78a37e4824f6303b4f7effcfe97a4f8463da9dbccbfcd41750c7",
+    "checks_total": 16,
+    "CHECK_AGREES": 11,
+    "CHECK_DIFFERS": 3,
+    "NOT_RE_RUN": 2
+  },
+  "accepted_facts": [
+    "Variant 2 incomplete: 0/5 required outputs",
+    "dp_S2 V2 lacks live work/deid provenance counterpart",
+    "release blocked and no package created",
+    "independent final reviewer resolved after duplicate history"
+  ],
+  "critical_warning": "D-01 proves residual=0 is not valid cleanliness evidence; secondary counters vary and are not an accuracy metric",
+  "next_packet": "04_dispatch/outbox/L2-MEDICAL-AUDIO-D01-SYNTHETIC-2026-12-19.md"
+}

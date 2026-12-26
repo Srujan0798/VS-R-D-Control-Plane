@@ -1,0 +1,45 @@
+{
+  "packet_id": "VV-2026-12-06-004",
+  "source_event_id": "2026-12-06_all_three_active_reroute_001",
+  "created_at": "2026-12-06T14:07:00+05:30",
+  "target_project": "vault_vision",
+  "target_agent_id": "08688782-7509-49d7-a98c-79e31cd10378",
+  "classification": "ASSIGNMENT",
+  "priority": "HIGH",
+  "summary": "Execute Tier-1 CPU-only VV-L21 empirical confusion-matrix & hard-negative extraction on the existing 5,344 aligned prediction JSONs, plus VV-L15/VV-L21 local tokenizer Indic coverage audit & base-reconciliation report across the 3 Apache-2.0 bake-off weight directories on disk.",
+  "source_evidence": [
+    "02_memory/events/2026-12-06_all_three_active_reroute_001.json: owner order to keep all 3 leads actively working on separate live endpoints.",
+    "South/harness/hack7/MERGED_INPUT_2026-12-05.md Section C.3 & Section D: Pilot vs bake-off model mismatch (Qwen3.5-0.8B / Qwen3-VL-4B in L21_methods_plan.md vs PaddleOCR-VL, LightOnOCR-2-1B, Qwen3-VL-2B-Instruct on disk) needs reconciliation before CV.PILOT; confusion-matrix hard negatives (ocr_architecture_critique.txt §19) feed VV-L21 synth generation.",
+    "Verified on-disk JSONs: docs/campaign/gold/hw1_official_5344.json, parseq_ext_alone_5344.json, m1_third_engine_bodhan_5344.json, m2_picker_r1_run3_5344.json.",
+    "Verified on-disk bake-off tokenizer configs under harness/hack7/bakeoff/weights/{PaddlePaddle__PaddleOCR-VL,lightonai__LightOnOCR-2-1B,Qwen__Qwen3-VL-2B-Instruct}/."
+  ],
+  "instructions": [
+    "Skill block first. Create one ACTIVE task file harness/hack7/tasks/WT-VV-L21-PREP-20261206.md before running analysis or writing code.",
+    "Task 1 — VV-L21 Empirical Confusion-Matrix & Hard-Negative Extraction (CPU-only): Build a deterministic script + unit tests under harness/hack7/analysis/VV-L21/ (reusing docs/campaign/gold/ aligned 5,344 prediction JSONs) to compute grapheme/character substitution, deletion, insertion, and matra/conjunct confusion pairs across PARSeq-ext, Bodhan, and M2 Picker outputs without any silent spell-rewrite or normalization hiding errors. Output harness/hack7/analysis/VV-L21/confusion_matrix_report.json, harness/hack7/analysis/VV-L21/top_confusions.csv, and a hard-negative synth spec harness/hack7/pilot/hard_negatives_v1.json ready for VV-L21 synth generation. Preserve R-LEAK/non-independence disclosure for 5,344 metrics.",
+    "Task 2 — VV-L15 / VV-L21 Local Tokenizer Indic Coverage & Base Reconciliation (CPU JSON/config inspection ONLY — NO model weight loading, NO torch model instantiation, NO GPU/MPS): Inspect tokenizer.json / tokenizer_config.json / vocab.json / tokenizer.model metadata of the 3 on-disk Apache-2.0 bake-off models (PaddlePaddle__PaddleOCR-VL, lightonai__LightOnOCR-2-1B, Qwen__Qwen3-VL-2B-Instruct) across Indic Unicode blocks (Devanagari, Bengali, Odia, Gurmukhi, Tamil, Telugu, Kannada, Malayalam, Gujarati, Perso-Arabic/Urdu): count native script vs byte-fallback tokens, measure tokens-per-character fertility on deterministic synthetic/public sample strings (disclosed as tokenizer-only proxy), and write harness/hack7/bakeoff/BASE_RECONCILIATION_2026-12-06.md + TOKENS_TO_ADD_CANDIDATES.json reconciling L21_methods_plan.md vs the 3 on-disk models for owner CV.PILOT review.",
+    "Task 3 — Sync & Return: Update harness/hack7/BACKLOG.md, append reproducing commands + PASS/FAIL lines to harness/STATUS.log, and write /Users/srujansai/Desktop/VS R&D CP/05_returns/vault_vision/VV-2026-12-06-004_return.md with exact sha256s and test outputs."
+  ],
+  "acceptance_criteria": [
+    "ACTIVE WT-VV-L21-PREP-20261206.md created before code/analysis.",
+    "Confusion-matrix script and unittest suite PASS cleanly; outputs confusion_matrix_report.json, top_confusions.csv, and hard_negatives_v1.json exist, are non-empty, reproducible, and disclose 5,344 R-LEAK status.",
+    "Tokenizer audit reads only local tokenizer/config files (zero model weight loading, zero GPU/MPS, zero downloads) across all 3 on-disk models and produces BASE_RECONCILIATION_2026-12-06.md + TOKENS_TO_ADD_CANDIDATES.json with exact file sizes/sha256s.",
+    "Write scope strictly limited to harness/hack7/**, harness/STATUS.log, and the CP return file; zero edits to product/, docs/canon/, or sealed dirs; no CV.PILOT signature or GPU claim; no Vinay contact."
+  ],
+  "deadline": null,
+  "dependencies": [
+    "Existing 5,344 JSONs in docs/campaign/gold/ and 3 weight dirs in harness/hack7/bakeoff/weights/",
+    "Codex service_tier=default and plan_mode=false"
+  ],
+  "excluded_scope": [
+    "No model weight loading, no GPU/MPS execution, no training, no OCR inference, no Hugging Face or web downloads, no Sarvam API calls.",
+    "No edits to product/, docs/canon/, level2/out/, or level2/reports/.",
+    "No VV-L22(c) exam freeze, no CV.PILOT approval, no git push, no deletion, no Vinay contact."
+  ],
+  "confidence": "high",
+  "approval_required": false,
+  "delivery_status": "completed",
+  "message_id": "154a9823-a7c9-4351-9fb9-5f2709bac0f2",
+  "acknowledged": true,
+  "return_path": "05_returns/vault_vision/VV-2026-12-06-004_return.md",
+  "verification_event_id": "2026-12-06_vv_004_verified_ragrl_reroute_001"
+}

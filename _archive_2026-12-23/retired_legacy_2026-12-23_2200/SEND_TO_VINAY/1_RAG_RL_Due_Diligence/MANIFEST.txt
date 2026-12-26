@@ -1,0 +1,45 @@
+SEND_TO_VINAY manifest - 2026-12-07 (RR-2026-12-07-021, RR-2026-12-07-022, RR-2026-12-07-023 and RR-2026-12-07-024)
+
+ATTACH THIS ONE for the client: "RAGRL - Client Evidence Pack - 2026-12-07.docx".
+Everything else is a source, a working table, or history. Nothing here has been sent.
+
+CURRENT
+661407600bfe59332bf7b7b3a1ed3ef020d0049b2d5e5517c1bfb2a69d033cd3  demo/engine_run.json
+5237f92d3e031ba7be86136f950ae3177149557324b37e68b7137729279e15ee  demo/engine_run-pages.jsonl
+189d02c0bb7d889b720385a383d74fee63dfe880ac0c80d234eef4df8d9ba878  demo/demo.out
+74034efda73c4365f1e8038cd005889c707254136d1d7f396037433d36350990  demo/assessment.json
+e8fffba626e6ecc3405d790cc111443152cc488a942cb53514c54993bf5e4b0a  demo/assessment.md
+b3a0eb065382a8c4e5bdeb52031bd40ceef0e024ff015ac72b9e971c469c97f4  RAGRL - Client Evidence Pack - 2026-12-07.docx
+02f4590cbb7ce979283022c89c3b4d5b8435dba6751d373a60340b6018269f81  RAGRL - Summary for Vinay - 2026-12-07.md
+2311ed1ca3b4ab3e42b3a47b172ebb384ba1de955f9845b7c6dcafc881c3dd59  RAGRL - Checklist coverage - 2026-12-07.csv
+ae185a93ba1d389bb665d185a27de616b6ffa94e380a5f76f241b05415da8f89  Twelve companies checklist - filled by our system - 2026-12-04.xlsx
+9a1eb1b740d3e4f6fa274e5c69b4535607d54993982314581a8f5fdd516c2fd4  Reliance due-diligence checklist - filled by our system.xlsx
+
+CURRENT SOURCE, not the pack to attach
+3325912d5e11a48c68b0936e9fb02cab3db959e62e0e8daf1a4e854448fcf347  RAGRL - Example results for Vinay - 2026-12-06.docx
+The 6 December examples are a source for the Client Evidence Pack. The pack is the
+one current client document; this file is kept for its examples and is not a second
+equally authoritative report.
+
+HISTORICAL, kept as context only
+2be6aa9f944a02eaf36a4b44ef2e5085969b8690c72d757e337bcf04961a4430  RAGRL - Example results for Vinay - 2026-12-03.docx
+d5b14bfb2a9568eeafbd91c250fa1664790123d1a2a7b09de2453a4ac5c8444f  findings-for-professor-2026-12-03.md
+
+QUARANTINED 2026-12-08, superseded generated Word, not current, do not attach
+quarantine/2026-12-08/ holds three 3 December Word renderings moved here by RR-2026-12-08-025.
+Their sha256 values and before/after paths are in CONSOLIDATION-MANIFEST-2026-12-08.md.
+
+WHAT EACH CURRENT FILE IS
+- Client Evidence Pack: the consolidated client DOCX. v18 numbers, the 7 December
+  verifier-RL, title-sidecar and RR-024 shareholding-sidecar results (sidecar-measured,
+  independently reviewed), the executable demo, provenance, next milestone.
+- Summary for Vinay: the short internal read of the same day.
+- Checklist coverage CSV: 13 companies x 20 points, plus the aggregate row.
+- Example results 6 Dec: the examples the pack draws on.
+- The two filled xlsx checklists: the engine's own rows for Reliance and the twelve companies.
+- demo/: the exact command, its structured JSON output, the corpus it built (166 pages),
+  the printed card, and the independent assessment (ratio rechecks, BM25 baseline,
+  milestone facts against the Reliance key).
+
+The five reports/ deliverables named in the packet are copied here byte-identically
+(three CURRENT, two HISTORICAL as listed). reports/ keeps the originals.

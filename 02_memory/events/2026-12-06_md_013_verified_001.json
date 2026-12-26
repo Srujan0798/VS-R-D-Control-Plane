@@ -1,0 +1,26 @@
+{
+  "event_id": "2026-12-06_md_013_verified_001",
+  "ts": "2026-12-07T09:12:00+05:30",
+  "type": "L1_RETURN_VERIFICATION",
+  "project": "medical_dataset",
+  "packet_id": "MD-2026-12-06-013",
+  "executing_agent_id": "5001679e-04c6-417b-b118-9282f280014d",
+  "agent_lifecycle_at_verification": "idle/closed (finished)",
+  "return_path": "05_returns/medical_dataset/MD-2026-12-06-013_return.md",
+  "return_sha256": "c0fc5123872a7537469d7db90f2d553b850ed7557a4e223425ce5873e02b4241",
+  "verdict": "PASS, no defects. GA1-GA7 fixes applied to bundle pages only; protected blocks byte-preserved; superseding ledger published.",
+  "claims_confirmed": [
+    {"claim": "Return c0fc5123... identical CP + in-checkout copies (cmp clean); MD-011 return f13f8e72... untouched", "evidence": "L1 shasum + cmp both copies; MD-011 return sha re-verified", "confidence": "high"},
+    {"claim": "New bundle shas: INDEX e52a9ca5..., EVIDENCE_MAP 8c1a8e77..., DEVIATIONS 6005117e... (superseding eb2dbab4/193883f0/ea6c78a6)", "evidence": "L1 shasum on all three pages matches agent-reported new shas exactly", "confidence": "high"},
+    {"claim": "GA spots verified: INDEX:5 names absolute CP root (/Users/srujansai/Desktop/VS R&D CP); EVIDENCE_MAP E2 row cites test_l3.py:138; DEVIATIONS ff49 git-object pathname .git/objects/be/dd22325cd42dff49e66407cb87b1ccb14281d3 exists on disk (85 B, Dec 3)", "evidence": "L1 sed/grep + ls on cited paths", "confidence": "high"},
+    {"claim": "Boundaries held: five gate scripts byte-unchanged (dea4fa66/96168d18/bff07285/8ea10e28/335b821d — L1 shasum matches MD-010/011/012 ledgers); bundle-only edits; no runs; REAL_RUN_OPEN absent", "evidence": "L1 shasum + ls"}
+  ],
+  "defects_found_in_the_return": [],
+  "substantive_finding": "Bundle is now boss-ready modulo the pending MD-005 deviation decision it presents without presuming: GA1 root named, GA2 anchor corrected, GA3 reconstruction path un-truncated (sha-prefix 4add3cdf MATCH per agent), GA4 per-set pred trace pointers added (MD-005 §5.4(c) + replicate row distinguished as W3.3-only), GA5 22:17 truncation annotated with JSON-pinned values, GA6 ff49 pathname corrected, GA7 E2 wording corrected (baseline has no half_words key; measured from 20:10). Protected §4.3 caveat blockquote (b5554ed7) and closing non-activation line (ebe66fd3) byte-identical before/after per agent excerpt cmp — L1 accepts traced preservation (bundle shas changed only via enumerated GA edits; gate scripts untouched).",
+  "risks_carried_forward": [
+    "Bundle shas superseded: MD-011 return ledger is now historical; MD-013 return carries the live ledger — future packets must cite new shas (e52a9ca5/8c1a8e77/6005117e).",
+    "GA fixes are presentational — they do not change any measured value or the pending MD-005 decision posture."
+  ],
+  "next_dispatch": "MD-2026-12-06-014 (stored-corpus inventory for future validation design, read-only census) — keep-working directive, fresh tinsel lead",
+  "confidence": "high"
+}

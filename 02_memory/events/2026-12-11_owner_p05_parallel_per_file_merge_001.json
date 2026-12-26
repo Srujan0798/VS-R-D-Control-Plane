@@ -1,0 +1,18 @@
+{
+  "event_id": "2026-12-11_owner_p05_parallel_per_file_merge_001",
+  "recorded_at": "2026-12-11T21:44:30+05:30",
+  "source": {
+    "type": "owner_typed_scope_and_completion_correction",
+    "raw_text": "02_memory/sources/owner_directives/2026-12-11/P05_PARALLEL_PER_FILE_MERGE_DIRECTIVE.txt",
+    "raw_sha256": "e304b82cf3d01a7fa27da30e8362c224eddd6171f6fa1eba44ef4f70bfdd472a"
+  },
+  "summary": "Srujan rejects the continued visibility of online-agent variants and demands actual completion of per-file merging and archival, explicitly directing the use of multiple agents to inspect every detail and file to the maximum rather than leaving work stalled. This authorizes bounded parallel consolidation workers, not new research or proposal variants.",
+  "items": [
+    {"id":"P05PAR-D01","class":"DECISION","speaker":"Srujan","statement":"Current merging/archival is not complete because online-agent variants remain visible in the project root and source directories.","confidence":"high"},
+    {"id":"P05PAR-D02","class":"DECISION","speaker":"Srujan","statement":"Use multiple agents to complete real per-file inspection, merging and cleanup to the maximum; do not leave the work stuck in a serial coordination loop.","confidence":"high"},
+    {"id":"P05PAR-B03","class":"BOUNDARY","speaker":"Srujan and standing hard limit","statement":"Archive or remove variants only after their useful content has been used/merged. Implement removal as reversible archival, never permanent deletion; original company sources, Vinay cloud reference, sealed baselines and raw history remain protected.","confidence":"high"}
+  ],
+  "reconciliation": "This supersedes the prior single-integration-worker bottleneck and the restriction against additional consolidation workers. One canonical integrator and disjoint per-family worker scopes remain mandatory to prevent conflicting writes. No exploratory research or new architectural variants are authorized.",
+  "routing": {"p05_media_second_brain":"P05-2026-12-11-005B-PARALLEL-PER-FILE-MERGE","rag_rl":"STOPPED_NO_CHANGE","medical_dataset":"STOPPED_NO_CHANGE","vault_vision":"STOPPED_NO_CHANGE","mediacell":"STOPPED_NO_CHANGE"},
+  "external_action": "none"
+}

@@ -1,0 +1,112 @@
+{
+  "event_id": "2026-12-15_call_vinay_010",
+  "recorded_at": "2026-12-15T23:20:00+05:30",
+  "recording_date": "2026-12-15",
+  "kind": "phone_call_recording",
+  "source": {
+    "type": "phone_call_recording_with_transcript",
+    "audio": "02_memory/sources/recordings/2026-12-15/Vinay Gahlot(07976828201)_20261215221425.mp3",
+    "audio_sha256": "b5985702065cf77ecc7fd6c60bfcb7d620bf0e1d3555361d3eaa0e22cb191618",
+    "transcript": "02_memory/sources/recordings/2026-12-15/vinay_20261215_2214_transcript.txt",
+    "canonical_transcript": "02_memory/sources/transcripts/_canonical/Vinay_Gahlot_07976828201__20261215221425.txt",
+    "transcript_sha256": "acd82057e82acb4b8158216264470549ddd3765f0a322800a6833174ad5432be",
+    "duration": "523.632 seconds (~8m44s, mp3 size 2.1 MB)",
+    "speakers": [
+      "Choda Srujan Sai",
+      "Vinay Gahlot"
+    ],
+    "attribution_limit": "Local offline mlx-whisper (large-v3-turbo) transcript without diarization; speaker attribution inferred from conversational turn structure. Segments 160-205 contain tail repetition/silence artifacts."
+  },
+  "summary": "15 Dec 22:14 IST call between Vinay Gahlot and Srujan. (1) mediaCell buyer-companies report: Vinay reminded Srujan twice; Srujan said he sent it 3-4 days earlier in the mediaCell group; Vinay acknowledged the group reference (while still requesting the report via WhatsApp at 21:50). (2) ZEE Contract OCR (Theme A): Srujan reported completing all 75 pages (~80% coverage) and estimated 2 days to max accuracy. Vinay requested 4-5 working sample outputs and 4-5 failing samples/PDFs to inspect, asked why OCR was taking so long and whether Regex/Docling/pdfplumber/PyMuPDF/Datalab/Surya OCR were tried, explicitly asked to test Surya OCR, set an aim of at least 90% accuracy, and directed Srujan to apply section/table verification logic and replicate the deterministic post-extraction logic that brought RAG-RL financial checklist docs to high/100% accuracy. (3) ZEE Video Finder (Theme B): Srujan reported sharing the backend server with Nilesh, progressing top-10 to top-15 and timestamp/aspect matching, and targeting stronger trained results in 1-2 days. (4) Personal check-in on family/vacation; call closed warmly. Doctor prescriptions/MedGemma were NOT discussed on this call (handled in WhatsApp 21:51 and 22:23-22:28).",
+  "items": [
+    {
+      "id": "V10-F01",
+      "class": "FACT",
+      "speaker": "Vinay",
+      "statement": "Vinay reminded Srujan twice about the report on companies where Vault Stack can sell media training data; Srujan said he sent it 3-4 days back in the mediaCell group, and Vinay acknowledged.",
+      "evidence": {
+        "locator": "segments 2-25 [00:06.000 --> 01:14.000]",
+        "quote": "You mentioned, you said about the company where we can sell the data... You have not sent that report yet. ... I have sent in the community no? ... MediaSelf [mediaCell]. ... Okay, you have already sent my name. I forgot to mention."
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "V10-S02",
+      "class": "STATUS_UPDATE",
+      "speaker": "Srujan",
+      "statement": "Srujan reported completing all 75 contract pages (~80% area) on Contract OCR and estimated 2 days to reach maximum accuracy.",
+      "evidence": {
+        "locator": "segments 31-35 [01:27.000 --> 01:48.000]",
+        "quote": "OCR, today we have completed all the 75 pages. So, today it's been like almost near to 80. So, today we have completed the full run. So, from now we can have the initial benchmarks and we can complete it in 2 days. To the maximum where we can get it to the most accuracy."
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "V10-R03",
+      "class": "REQUEST",
+      "speaker": "Vinay",
+      "statement": "Vinay requested 4-5 samples of Contract OCR outputs that are working right and 4-5 samples of PDFs/outputs where accuracy is not coming.",
+      "evidence": {
+        "locator": "segments 36-42 [01:48.000 --> 02:26.000]",
+        "quote": "No, no, I just wanted to see the samples like from what kind of PDF or what outputs were not coming. So, give me like 4-5 samples of what's going right. 4-5 samples of where the accuracy was not there. Okay. Just share those with me."
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "V10-S04",
+      "class": "STATUS_UPDATE",
+      "speaker": "Srujan",
+      "statement": "Srujan reported sending the Video Search backend server to Nilesh, advancing from top 10 yesterday to top 15 today with timestamp/aspect matching, and expecting stronger trained results in 1-2 days.",
+      "evidence": {
+        "locator": "segments 44-56 [02:30.000 --> 03:23.000]",
+        "quote": "I have also like Nilesh asked to keep in the server. So, I have also sent to him the videos back-end server... yesterday I have done on this top 10 results. Today we have also completed this top 15... But still it should be trained more... So, like in 1-2 days, you will be able to see the results."
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "V10-F05",
+      "class": "FACT",
+      "speaker": "Vinay & Srujan",
+      "statement": "Vinay expected OCR to be straightforward and asked if Regex was used; Srujan explained values sit inside tables/scans and both he and Nilesh consider Regex risky for contracts.",
+      "evidence": {
+        "locator": "segments 57-72 [03:23.000 --> 04:22.000]",
+        "quote": "I thought one, the OCR thing will be quite straightforward. ... have you tried it from Regex also? ... what happens if you use it is like it breaks on this contract. Like this value sits in the table... he said it will be risky, so that I also thought not to use."
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "V10-R06",
+      "class": "REQUEST",
+      "speaker": "Vinay",
+      "statement": "Vinay asked what tools were used (Docling, pdfplumber, PyMuPDF, Datalab, Surya OCR) and specifically asked Srujan to try Surya OCR and test 3-4 approaches, aiming for at least 90% accuracy.",
+      "evidence": {
+        "locator": "segments 73-101 [04:22.000 --> 06:01.000]",
+        "quote": "Surya OCR too. Can you try Surya OCR too? ... So, I think you need to try with three, four things. Then I think it could work. At least 90% we should aim. I think it should be easily manageable because the data is not that complex."
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "V10-R07",
+      "class": "REQUEST",
+      "speaker": "Vinay",
+      "statement": "Vinay directed Srujan to use deterministic table/section verification (if-else/template verification where OCR is not required) and replicate the intermediate verification/post-processing logic that pushed RAG-RL financial checklist accuracy to 100%.",
+      "evidence": {
+        "locator": "segments 102-131 [06:01.000 --> 08:07.000]",
+        "quote": "We can have some if-else condition to at least verify that what table or this portion is that. And then just take that input from that. ... We had like got a really good accuracy in this checklist point and all now for this financial docs. So, I think this is much easier than finance man. ... remember you put your some logic in that between and then after the accuracy went to 100%. So, you need to put that similar logic here."
+      },
+      "confidence": "high"
+    }
+  ],
+  "open_questions": [
+    "Which 4-5 passing and 4-5 failing Contract OCR samples should Srujan package and send Vinay once Theme A passes its accuracy/verification gate?",
+    "Does Surya OCR (or Datalab/Docling comparison) improve scanned-page extraction accuracy on the 75 contract pages toward Vinay's >= 90% target without breaking provenance?",
+    "Does Vinay still need the standalone mediaCell market research report DOCX requested on WhatsApp at 21:50 despite acknowledging the earlier mediaCell group reference in the 22:14 call? (Treat WhatsApp ask + Path 4 deliverable as still active for owner review.)"
+  ],
+  "routing": {
+    "zee_theme_a": "Vinay targets >= 90% accuracy, asks for 4-5 good + 4-5 failing Contract OCR samples, requests trying Surya OCR / 3-4 extraction methods, and directs applying deterministic table/section verification and RAG-RL-style post-extraction logic (2-day max-accuracy expectation).",
+    "zee_theme_b": "Srujan reported 8101 backend server shared with Nilesh and top-10->top-15/timestamp progress; 1-2 day expectation for stronger trained/next-stage results.",
+    "mediacell": "Vinay asked why the media buyer-companies report had not been sent; Srujan cited earlier mediaCell group send, and Vinay acknowledged — standalone shareable report remains tracked per 21:50 WhatsApp ask and Path 4.",
+    "medical_dataset": "NO_CHANGE from this call (MedGemma prescriptions were handled in WhatsApp 21:51 and 22:23-22:28, not in this call)."
+  },
+  "external_action": "none"
+}

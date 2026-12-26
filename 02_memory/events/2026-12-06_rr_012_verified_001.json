@@ -1,0 +1,27 @@
+{
+  "event_id": "2026-12-06_rr_012_verified_001",
+  "ts": "2026-12-06T22:58:00+05:30",
+  "type": "L1_RETURN_VERIFICATION",
+  "project": "rag_rl",
+  "packet_id": "RR-2026-12-06-012",
+  "executing_agent_id": "1d871fc1-72f9-425b-b60a-45d1ffb6fc6e",
+  "agent_lifecycle_at_verification": "idle/closed (finished)",
+  "return_path": "05_returns/rag_rl/RR-2026-12-06-012_return.md",
+  "return_sha256": "4acffa415f391771473e3ba41d873c5bd9d75e5cf36ec749054c40e44360f9b2",
+  "verdict": "PASS. All three signature variants NOT MET on measured wrong binds; baseline reproduced exactly; preregistration ordering held.",
+  "claims_confirmed": [
+    {"claim": "Return/CP sha 4acffa41... identical; prereg befe0122...; EXPERIMENTS sha 80ca2465...", "evidence": "shasum reproduces all; prereg mtime 22:44:49 precedes census outputs 22:49:45 and simulate outputs (freeze-after 22:48:18 in artefacts)", "confidence": "high"},
+    {"claim": "Freezes intact (9/12/54), diff 23/0, no engine edits in packet window, registered ultracemco corpus sha d7592ede... unchanged", "evidence": "L1 freeze greps 9/12/54; git numstat 23 0; find engine -newermt empty; shasum ultracemco-pages.jsonl == d7592ede...", "confidence": "high"},
+    {"claim": "Baseline exact: 41 bound / 136 correct / 0 wrong over 19 rooms", "evidence": "simulate.json baseline_totals {41,136,0} reproduced by L1 summation of baseline rooms; no HALT artefact (per return, consistent with baseline_totals present)", "confidence": "high"},
+    {"claim": "Variant outcomes: V1 41/144/1 wrong (ULTRACEMCO 2025 borrowings 23030.99 vs key 23031.03 verbatim in JSON); V2 42/138/9 (LT 8 wrong incl total_assets 186416.35 vs key 379524.1 + ULTRACEMCO 1); V3 42/133/8 (LT 8 wrong, ULTRACEMCO 0 wrong via resolver refusal on disagreeing reads)", "evidence": "L1 summed simulate.json variants directly and read wrong[] records verbatim — all totals and named wrongs match the return table exactly", "confidence": "high"},
+    {"claim": "Census surface 2 rooms only (ULTRACEMCO + LT promotions; other 17 rooms 0 pages promoted in spot-checked ADANIPOWER/COALINDIA records), positive controls recovered by all variants, Net Worth pages never promoted", "evidence": "census.json ultracemco_controls coverage map (consolidated p3 all variants; standalone p16 V1 standalone_bs / V2 not promoted / V3 consolidated_bs) + per-room variant promotion counts spot-verified"}
+  ],
+  "defects_found_in_the_return": [],
+  "substantive_finding": "ULTRACEMCO is not a page-detection problem alone: promotion delivers assets/cash correct but total_equity still has no exact captioned read (Net Worth off at 2nd decimal, never promoted/bound by any variant — correct behaviour), and borrowings binds wrong by 0.04 (23,030.99 vs key 23,031.03) under V1/V2. The decisive discriminator is one printed scope word: V1 (scope-reading) leaves LT untouched while V2/V3 (scope-blind/caption-first) type LT standalone statements as consolidated and bind 8 wrongs (LT correct 6->0). Two prereg predictions failed and are recorded as failed in the return. No variant is adoption-safe; recommendation correctly none. The borrowings near-miss (0.04) is now the sharpest open question — RR-013 traces it.",
+  "risks_carried_forward": [
+    "Scope-word reading (V1) is brittle to header distance (word up to 3 pages back per return) — any future title/signature rule needs wider-corpus wrong-risk measurement (surface here only 2 rooms/11 pages).",
+    "Near-miss binds (off-by-0.04) are still wrong binds for the zero-wrong gate — tolerance-based acceptance would be a bar change needing owner decision, not a lead-level fix."
+  ],
+  "next_dispatch": "RR-2026-12-06-013 (ULTRACEMCO borrowings near-miss root-cause trace, read-only) — keep-working directive, fresh lead on deepseek route",
+  "confidence": "high"
+}

@@ -1,0 +1,26 @@
+{
+  "event_id": "2026-12-06_vv_022_verified_001",
+  "ts": "2026-12-06T23:28:00+05:30",
+  "type": "L1_RETURN_VERIFICATION",
+  "project": "vault_vision",
+  "packet_id": "VV-2026-12-06-022",
+  "executing_agent_id": "6e33a445-ac8c-4892-8da2-9fec9653194f (continuation lead on tinsel-alpha-free after prior lead Codex quota death; inherited artefacts re-verified line-by-line)",
+  "agent_lifecycle_at_verification": "idle/closed (finished)",
+  "return_path": "05_returns/vault_vision/VV-2026-12-06-022_return.md (L1-copied byte-identical from South workspace)",
+  "return_sha256": "b75b9082405d491d69f3405e63478467d89312591ff602b72cff62b04269e9ac",
+  "verdict": "PASS, no defects. Lineage draft extension complete from disk facts only; canonical LINEAGE.csv byte-unchanged; no candidate chosen.",
+  "claims_confirmed": [
+    {"claim": "Return b75b9082...; WT 155ae8c6... header Status: CLOSED; canonical LINEAGE.csv f8a7be14988b4778a852cf470ddb4b8bdf07928884a712072de6ca7b4be79e5a unchanged", "evidence": "shasum reproduces return/WT/lineage; WT head shows CLOSED", "confidence": "high"},
+    {"claim": "Draft CSV schema byte-identical to canonical (candidate,part,upstream_repo,licence_quoted,clause_quoted,source_url,verdict), 6 rows x 7 cols parse clean", "evidence": "L1 head -1 compared both files identical; csv DictReader row/col counts 6x7 match agent schema check", "confidence": "high"},
+    {"claim": "Classifications grounded: Pixtral-12B-2409 (Apache tag-only, gated, 24GB gate NO), NVIDIA-Nemotron-Parse-2.0 (OpenMDW-1.1 CONDITIONAL), Nemotron-3.5-Parse (NEEDS OWNER per R1_LICENCE_LINEAGE.md:102, OpenMDW-1.1 recorded, third-party clearance left to user per card)", "evidence": "draft rows quote R1:102-105 + VV-L28 card:53,90 with licence/clause text; L1 grep confirmed R1:102 NEEDS OWNER citation and card URLs present at cited lines; resume fixes (Pixtral provenance citation correction, annex census note distinguishing mistral3-tag/Pixtral-ViT mentions as non-candidates) disclosed in return", "confidence": "high"},
+    {"claim": "Boundaries held: no web/download/sourcing, canonical lineage + candidate (8cea6d0b) + hard-negatives (03c90b7d) unchanged on disk (L1 shasum), CV.PILOT/OCR_PAUSED untouched, no /tmp scratch from continuation lead (ls /tmp/vv022* empty)", "evidence": "shasums + find scope check; continuation lead kept scratch inside harness/"}
+  ],
+  "defects_found_in_the_return": [],
+  "substantive_finding": "VV-L18 item 3 is now owner-decidable with recorded facts per candidate: Pixtral-12B-2409 (Apache tag-only evidence, gated, 24GB gate NO), Nemotron-Parse-2.0 (OpenMDW-1.1 CONDITIONAL), Nemotron-3.5-Parse (OpenMDW-1.1 recorded in R1/card, NEEDS OWNER, third-party-rights clearance explicitly left to user). No candidate weights exist locally for any of the three (census), and no fresh licence determination was made — draft rows preserve recorded status exactly, including NOT RECORDED LOCALLY gaps (decoder licence, conditional C-RADIO lineage resolution). Naming a candidate + authorising web-read verification/download remains Srujan's gate.",
+  "risks_carried_forward": [
+    "Licence facts are as-recorded notes (R1/card, read 2026-12-03 era), not fresh determinations — sign-off should re-verify at source.",
+    "Continuation-after-route-death pattern worked (inherited artefacts re-verified line-by-line, two citation fixes inside sidecar only, disclosed)."
+  ],
+  "next_dispatch": "VV-2026-12-06-023 (VV-L13 slide-rules readiness census + application spec draft, WT first) — keep-working directive",
+  "confidence": "high"
+}

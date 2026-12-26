@@ -95,13 +95,13 @@ Chunk 3 — the research notes (DEEP_LIVE_RESEARCH and the two Consensus reports
 Wrote file successfully.
 [0m
 Now I'll assemble the JSONL and verify every quote appears verbatim in its source:
-[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge" && cat /var/folders/yl/_kmwxk313kv6s44w10h5h4k40000gn/T/opencode/k8_c1.jsonl /var/folders/yl/_kmwxk313kv6s44w10h5h4k40000gn/T/opencode/k8_c2.jsonl /var/folders/yl/_kmwxk313kv6s44w10h5h4k40000gn/T/opencode/k8_c3.jsonl > raw/K8.jsonl && wc -l raw/K8.jsonl
+[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/02_memory/knowledge" && cat /var/folders/yl/_kmwxk313kv6s44w10h5h4k40000gn/T/opencode/k8_c1.jsonl /var/folders/yl/_kmwxk313kv6s44w10h5h4k40000gn/T/opencode/k8_c2.jsonl /var/folders/yl/_kmwxk313kv6s44w10h5h4k40000gn/T/opencode/k8_c3.jsonl > raw/K8.jsonl && wc -l raw/K8.jsonl
 198 raw/K8.jsonl
 [0m
 [0m← [0mWrite /var/folders/yl/_kmwxk313kv6s44w10h5h4k40000gn/T/opencode/k8_check.py
 Wrote file successfully.
 [0m
-[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge" && python3 /var/folders/yl/_kmwxk313kv6s44w10h5h4k40000gn/T/opencode/k8_check.py
+[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/02_memory/knowledge" && python3 /var/folders/yl/_kmwxk313kv6s44w10h5h4k40000gn/T/opencode/k8_check.py
 objects: 198 unique ids: 198 dups: []
 problems: 24
   line 3 | K8-003 | QUOTE NOT FOUND | The benchmark is Apache-2.0 and freely downloadable, which means we can produce our own
@@ -385,7 +385,7 @@ MATCH-FOLD lines 266-268
 MATCH-FOLD lines 267-269
   267: '| **Impact of Iterative Fine-Tuning on Historical Sanskrit Manuscripts** | (FLAME-CAI) | 2026-08-19 | arXiv:2608.18696 | GNN + CNN-BiLSTM-CTC iterative fine-tuning on Sanskrit historical MSS; benchmarks Sarvam Vision | — | ★★★ — direct comparison to Sarvam on old-script |'
 [0m
-[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge/inputs/docs" && rg -n "pretrained weights|Hindi-pretrained" "Which_OCR_methods_report_the_lowest_character_erro.pdf.txt" | head -5; echo "---"; rg -n "real scans expose gaps that" DEEP_LIVE_RESEARCH.md | head -3
+[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/02_memory/knowledge/inputs/docs" && rg -n "pretrained weights|Hindi-pretrained" "Which_OCR_methods_report_the_lowest_character_erro.pdf.txt" | head -5; echo "---"; rg -n "real scans expose gaps that" DEEP_LIVE_RESEARCH.md | head -3
 236:pretrained weights reached 92.35% WRR versus 51.93% for cross-lingual Punjabi initialization and 6.01% from
 ---
 342:8. **Can OCR-VLMs Read Devanagari?** (Jun 2026): real scans expose gaps that
@@ -393,26 +393,26 @@ MATCH-FOLD lines 267-269
 [0m← [0mWrite /var/folders/yl/_kmwxk313kv6s44w10h5h4k40000gn/T/opencode/k8_fix.py
 Wrote file successfully.
 [0m
-[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge" && python3 /var/folders/yl/_kmwxk313kv6s44w10h5h4k40000gn/T/opencode/k8_fix.py && python3 /var/folders/yl/_kmwxk313kv6s44w10h5h4k40000gn/T/opencode/k8_check.py
+[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/02_memory/knowledge" && python3 /var/folders/yl/_kmwxk313kv6s44w10h5h4k40000gn/T/opencode/k8_fix.py && python3 /var/folders/yl/_kmwxk313kv6s44w10h5h4k40000gn/T/opencode/k8_check.py
 rewrote 198 objects; applied 24 quote fixes
 objects: 198 unique ids: 198 dups: []
 problems: 2
   line 175 | K8-175 | quote word count 5 | sharply with IndicDLP, but reading-
   line 180 | K8-180 | QUOTE NOT FOUND | for Urdu, Devanagari, and degraded scans than for Kashmiri, Meetei Mayek, or Ol Chiki.
 [0m
-[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge/inputs/docs" && rg -n "Meetei Mayek, or Ol Chiki" "Which_OCR_methods_report_the_lowest_character_erro.pdf.txt" | cat -A | head -3 | cut -c1-220; echo "=== 366-370 multilingual ==="; rg -n "coverage is uneven across same-script|The strongest work covers printed" "For_multilingual_Indian_document_OCR_systems_what.pdf.txt" | cut -c1-200
+[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/02_memory/knowledge/inputs/docs" && rg -n "Meetei Mayek, or Ol Chiki" "Which_OCR_methods_report_the_lowest_character_erro.pdf.txt" | cat -A | head -3 | cut -c1-220; echo "=== 366-370 multilingual ==="; rg -n "coverage is uneven across same-script|The strongest work covers printed" "For_multilingual_Indian_document_OCR_systems_what.pdf.txt" | cut -c1-200
 cat: illegal option -- A
 usage: cat [-belnstuv] [file ...]
 === 366-370 multilingual ===
 368:The strongest work covers printed multilingual OCR, Devanagari post-correction, and broad script identification,
 369:but coverage is uneven across same-script language discrimination, reading-order evaluation on Indian pages, and
 [0m
-[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge/inputs/docs" && rg -n "Meetei Mayek, or Ol Chiki" "Which_OCR_methods_report_the_lowest_character_erro.pdf.txt" | od -c | head -20
+[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/02_memory/knowledge/inputs/docs" && rg -n "Meetei Mayek, or Ol Chiki" "Which_OCR_methods_report_the_lowest_character_erro.pdf.txt" | od -c | head -20
 (no output)
 [0m
 [0m→ [0mRead inputs/docs/Which_OCR_methods_report_the_lowest_character_erro.pdf.txt[90m [offset=15, limit=12][0m
 [0m
-[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge" && python3 - <<'PY'
+[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/02_memory/knowledge" && python3 - <<'PY'
 import json, os
 p = "raw/K8.jsonl"
 FIX = {
@@ -439,7 +439,7 @@ ok 198
 objects: 198 unique ids: 198 dups: []
 problems: 0
 [0m
-[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge" && python3 - <<'PY'
+[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/02_memory/knowledge" && python3 - <<'PY'
 import json, collections
 rows=[json.loads(l) for l in open("raw/K8.jsonl",encoding="utf-8") if l.strip()]
 print("total", len(rows))
@@ -479,7 +479,7 @@ All 198 objects verify clean. Now the digest:
 [0m← [0mWrite raw/K8_digest.md
 Wrote file successfully.
 [0m
-[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge" && wc -w raw/K8_digest.md && wc -l raw/K8.jsonl && python3 /var/folders/yl/_kmwxk313kv6s44w10h5h4k40000gn/T/opencode/k8_check.py && git status --short && rm -f /var/folders/yl/_kmwxk313kv6s44w10h5h4k40000gn/T/opencode/k8_c1.jsonl /var/folders/yl/_kmwxk313kv6s44w10h5h4k40000gn/T/opencode/k8_c2.jsonl /var/folders/yl/_kmwxk313kv6s44w10h5h4k40000gn/T/opencode/k8_c3.jsonl
+[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/02_memory/knowledge" && wc -w raw/K8_digest.md && wc -l raw/K8.jsonl && python3 /var/folders/yl/_kmwxk313kv6s44w10h5h4k40000gn/T/opencode/k8_check.py && git status --short && rm -f /var/folders/yl/_kmwxk313kv6s44w10h5h4k40000gn/T/opencode/k8_c1.jsonl /var/folders/yl/_kmwxk313kv6s44w10h5h4k40000gn/T/opencode/k8_c2.jsonl /var/folders/yl/_kmwxk313kv6s44w10h5h4k40000gn/T/opencode/k8_c3.jsonl
 812 raw/K8_digest.md
      198 raw/K8.jsonl
 objects: 198 unique ids: 198 dups: []
@@ -499,7 +499,7 @@ The digest is over the 600-word limit — trimming it:
 [0m← [0mWrite raw/K8_digest.md
 Wrote file successfully.
 [0m
-[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge" && wc -w raw/K8_digest.md && python3 /var/folders/yl/_kmwxk313kv6s44w10h5h4k40000gn/T/opencode/k8_check.py && ls -la raw/
+[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/02_memory/knowledge" && wc -w raw/K8_digest.md && python3 /var/folders/yl/_kmwxk313kv6s44w10h5h4k40000gn/T/opencode/k8_check.py && ls -la raw/
 715 raw/K8_digest.md
 objects: 198 unique ids: 198 dups: []
 problems: 0
@@ -512,7 +512,7 @@ drwxr-xr-x@ 7 srujansai  staff     224 Dec  3 11:09 ..
 [0m← [0mWrite raw/K8_digest.md
 Wrote file successfully.
 [0m
-[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge" && wc -w raw/K8_digest.md && python3 /var/folders/yl/_kmwxk313kv6s44w10h5h4k40000gn/T/opencode/k8_check.py && python3 -c "
+[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/02_memory/knowledge" && wc -w raw/K8_digest.md && python3 /var/folders/yl/_kmwxk313kv6s44w10h5h4k40000gn/T/opencode/k8_check.py && python3 -c "
 import json
 rows=[json.loads(l) for l in open('raw/K8.jsonl',encoding='utf-8') if l.strip()]
 print('objects:',len(rows))
@@ -531,7 +531,7 @@ ids cited in digest: 62 | unknown ids cited: []
 [0m← [0mWrite raw/K8_digest.md
 Wrote file successfully.
 [0m
-[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge" && wc -w raw/K8_digest.md && python3 /var/folders/yl/_kmwxk313kv6s44w10h5h4k40000gn/T/opencode/k8_check.py && python3 -c "
+[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/02_memory/knowledge" && wc -w raw/K8_digest.md && python3 /var/folders/yl/_kmwxk313kv6s44w10h5h4k40000gn/T/opencode/k8_check.py && python3 -c "
 import json,re
 rows=[json.loads(l) for l in open('raw/K8.jsonl',encoding='utf-8') if l.strip()]
 ids={r['id'] for r in rows}
@@ -549,7 +549,7 @@ digest words (wc -w): 629
 [0m← [0mWrite raw/K8_digest.md
 Wrote file successfully.
 [0m
-[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge" && wc -w raw/K8_digest.md && python3 /var/folders/yl/_kmwxk313kv6s44w10h5h4k40000gn/T/opencode/k8_check.py && python3 -c "
+[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/02_memory/knowledge" && wc -w raw/K8_digest.md && python3 /var/folders/yl/_kmwxk313kv6s44w10h5h4k40000gn/T/opencode/k8_check.py && python3 -c "
 import json,re
 rows=[json.loads(l) for l in open('raw/K8.jsonl',encoding='utf-8') if l.strip()]
 ids={r['id'] for r in rows}
@@ -563,7 +563,7 @@ problems: 0
 objects: 198 | cited: 26 | unknown: []
 [0m
 Two final refinements — linking supersessions explicitly and recording what the later deck changed:
-[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge" && python3 - <<'PY'
+[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/02_memory/knowledge" && python3 - <<'PY'
 import json
 p="raw/K8.jsonl"
 rows=[json.loads(l) for l in open(p,encoding="utf-8") if l.strip()]
@@ -610,7 +610,7 @@ supersedes link: K8-061 -> K8-016
 supersedes link: K8-070 -> K8-001
 OK: all supersedes targets exist
 [0m
-[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge" && echo "=== files created ===" && ls -la raw/ && echo "=== digest words ===" && wc -w raw/K8_digest.md && echo "=== final validation ===" && python3 /var/folders/yl/_kmwxk313kv6s44w10h5h4k40000gn/T/opencode/k8_check.py && echo "=== git status (only raw/ should be new) ===" && git status --short && rm -f /var/folders/yl/_kmwxk313kv6s44w10h5h4k40000gn/T/opencode/k8_check.py /var/folders/yl/_kmwxk313kv6s44w10h5h4k40000gn/T/opencode/k8_fix.py /var/folders/yl/_kmwxk313kv6s44w10h5h4k40000gn/T/opencode/k8_find.py
+[0m$ [0mcd "/Users/srujansai/Desktop/VS R&D CP/02_memory/knowledge" && echo "=== files created ===" && ls -la raw/ && echo "=== digest words ===" && wc -w raw/K8_digest.md && echo "=== final validation ===" && python3 /var/folders/yl/_kmwxk313kv6s44w10h5h4k40000gn/T/opencode/k8_check.py && echo "=== git status (only raw/ should be new) ===" && git status --short && rm -f /var/folders/yl/_kmwxk313kv6s44w10h5h4k40000gn/T/opencode/k8_check.py /var/folders/yl/_kmwxk313kv6s44w10h5h4k40000gn/T/opencode/k8_fix.py /var/folders/yl/_kmwxk313kv6s44w10h5h4k40000gn/T/opencode/k8_find.py
 === files created ===
 total 216
 drwxr-xr-x@ 4 srujansai  staff     128 Dec  3 11:19 .

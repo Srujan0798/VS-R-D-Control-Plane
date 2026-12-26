@@ -1,0 +1,53 @@
+{
+  "event": "L2_THEME_L1_R3_RESPAWN_AND_ROUTE_FIX",
+  "timestamp": "2026-12-23T00:10:00+05:30",
+  "actor": "VS-L2-ORCHESTRATOR (2a3aa31c-bfa3-4bac-8c7e-f7277890d696)",
+  "trigger": "All L1/L0 lanes were closed; FreeLLMAPI gemini-3.5-flash-lite key paused ~21h; prior L0-A and L0-B died on the hanging nvidia glm-5.3-flash route.",
+  "route_verification_ist": "2026-12-23 00:00-00:10",
+  "verified_working_routes": {
+    "opencode/freellmapi/gemini-3.1-flash-lite": {"ctx": 838860, "latency_s": 0.7, "tool_calls": true},
+    "opencode/freellmapi/gemini-3-flash-preview": {"ctx": 838860, "latency_s": 1.9, "tool_calls": true},
+    "opencode/freellmapi/qwen3.8-27b": {"ctx": 209600, "latency_s": "0.2-1.2", "tool_calls": true}
+  },
+  "dead_routes": [
+    "opencode/nvidia/z-ai/glm-5.3-flash",
+    "freellmapi/gemini-3.5-flash-lite (429 paused ~21h)",
+    "freellmapi/gemini-3.8-flash",
+    "freellmapi/gemini-3.5-flash",
+    "freellmapi/nemotron-3-ultra-550b",
+    "freellmapi/nemotron-3.5-lightning",
+    "freellmapi/llama-3.3-70b",
+    "freellmapi/qwen3.6-27b",
+    "freellmapi/qwen3.5-397b",
+    "freellmapi/qwen3.5-9b",
+    "freellmapi/mistral-small-3.2-24b",
+    "opencode/zai-coding-plan/*",
+    "minimax-code"
+  ],
+  "config_change": {
+    "file": "/Users/srujansai/.config/opencode/opencode.json",
+    "change": "Added freellmapi models gemini-3.1-flash-lite, gemini-3-flash-preview, north-mini-code (additive only)",
+    "backup": "/private/var/folders/yl/_kmwxk313kv6s44w10h5h4k40000gn/T/opencode/opencode.json.bak_20261223",
+    "json_valid_after": true
+  },
+  "watchdog_schedule": {
+    "id": "31f1c2d9",
+    "model_changed_to": "freellmapi/gemini-3.1-flash-lite",
+    "prompt_updated": true
+  },
+  "respawned_agents": {
+    "THEME-A-L1": {"agentId": "254e5543-85d0-4001-b985-1d7274cc335d", "provider": "opencode/freellmapi/gemini-3.1-flash-lite", "title": "THEME-A-L1 — Contract OCR product owner (r3)"},
+    "THEME-B-L1": {"agentId": "a7356d1c-053e-4b42-989d-6a262fc66c0c", "provider": "opencode/freellmapi/gemini-3.1-flash-lite", "title": "THEME-B-L1 — Video RAG product owner (r3)"}
+  },
+  "closed_do_not_message": {
+    "L1-A-old": "139eff86-7f88-4cd0-b93b-0675b94e95f1",
+    "L1-B-old": "868cabb0-50ac-403b-ba23-d3a86af89698",
+    "L0-A-old": "ce8cef3c-e163-4934-947a-740b1b487134",
+    "L0-B-old": "724137ad-b804-4695-ba2d-34b73fc73587",
+    "W1-old": "899ac1de-e1aa-4eba-ba62-8c1196ed3ac6"
+  },
+  "state_truth": {
+    "TA-V1.3": "INCOMPLETE — PROGRESS.md last step 2b; W1 errored before git baseline/.gitignore; no completion report",
+    "TB-V1.2": "INCOMPLETE — outputs/l1b/tb_v1.2/eval/corpus_dump.py and corpus_dump.json only; no completion report"
+  }
+}

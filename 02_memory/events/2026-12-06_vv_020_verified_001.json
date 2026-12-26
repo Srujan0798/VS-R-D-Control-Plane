@@ -1,0 +1,26 @@
+{
+  "event_id": "2026-12-06_vv_020_verified_001",
+  "ts": "2026-12-06T23:05:00+05:30",
+  "type": "L1_RETURN_VERIFICATION",
+  "project": "vault_vision",
+  "packet_id": "VV-2026-12-06-020",
+  "executing_agent_id": "cbce7613-b652-4ea1-ade7-e993d37fb091",
+  "agent_lifecycle_at_verification": "idle/closed (finished after clarification)",
+  "return_path": "05_returns/vault_vision/VV-2026-12-06-020_return.md (L1-copied byte-identical from South workspace)",
+  "return_sha256": "4f29d8bf3a21562795bb17ff798a579345d5e6e843f7cb691a35c02802137d06",
+  "verdict": "PASS, no defects. All five VV-L08 items grounded on disk; draft rows schema-exact sidecars; radar.csv untouched.",
+  "claims_confirmed": [
+    {"claim": "Return sha 4f29d8bf...; WT header Status: CLOSED — PASS; radar.csv sha c2e363c0a495774dcb454b7aed0a7f34ffdf6b2dfa53770969ab04422285b832 unchanged", "evidence": "shasum reproduces return/WT/radar; radar full hash matches agent-reported retained hash", "confidence": "high"},
+    {"claim": "Draft rows schema-identical to radar.csv (8 columns), 5 rows, all GROUNDED with disk citations", "evidence": "headers byte-identical (item,type,source_class,priority,why,status,label,trigger); radar_rows_20261206.csv has 5 data rows", "confidence": "high"},
+    {"claim": "X data grounded at WhatsApp log line 155 (schemeless x.com/kingofknowwhere/status/2105634831866732808 as recorded); LlamaIndex URL at card line 13; Surya/Datalab URLs at surya card line 13; LightOn HF URLs at lightonocr-2 card lines 7/13 per census", "evidence": "L1 read cited lines directly: WhatsApp log line 155 shows the X post bullet with URL; llamaindex-agentic-ocr.md:13 carries the blog URL; surya-datalab.md:13 carries datalab.to + both GitHub URLs — all byte-exact as quoted in draft rows", "confidence": "high"},
+    {"claim": "Boundaries held: radar.csv NOT edited, no web access (disk-only census), config/candidate unchanged, WT closed PASS, disclosures retained", "evidence": "radar sha unchanged (above); hard_negatives 03c90b7d + candidate 8cea6d0b verified; census method registers search commands; no MISSING-LINK items remain — backlog note ('ledger gives no URLs for X and LlamaIndex') is superseded by disk evidence, correctly surfaced"}
+  ],
+  "defects_found_in_the_return": [],
+  "substantive_finding": "The VV-L08 blocker ('ledger gives no URLs') no longer exists: all five named items have disk-recorded URLs — X data via the Vinay WhatsApp log (schemeless status URL as recorded), LlamaIndex/Surya/Datalab/LightOn via existing research cards. Draft radar rows are ready for owner sign-off into radar.csv (separate edit packet); nothing was published. Note the X item's URL as recorded lacks scheme (x.com/...) — draft row preserves it byte-exactly rather than normalising to https, which is the correct census behaviour; owner may normalise at sign-off.",
+  "risks_carried_forward": [
+    "URLs are as-recorded citations, not freshly fetched/verified live links (packet forbade web access) — sign-off should spot-check resolution.",
+    "R-LEAK 78.9% + M2 aggregate-only disclosures retained."
+  ],
+  "next_dispatch": "VV-2026-12-06-021 (VV-L06 font-alignment readiness census + spec draft, WT first) — keep-working directive",
+  "confidence": "high"
+}

@@ -1,0 +1,167 @@
+{
+  "event_id": "2026-11-04_call_vinay_2107",
+  "source": {
+    "filename": "Vinay Gahlot(00917976828201)_20261104210731.mp3",
+    "sha256": "6b3e3cb11e57bd75b7b0ae365c58209c9674308c190df50caa7af9864d809d03",
+    "format": "mp3",
+    "immutable_copy": "_originals_received_2026-12-03/Vinay/Vinay Gahlot(00917976828201)_20261104210731.mp3"
+  },
+  "recording_date": "2026-11-04T21:07:00+05:30",
+  "speakers": [
+    "Vinay Gahlot",
+    "Srujan (attribution from call analysis; no diarization)"
+  ],
+  "items": [
+    {
+      "type": "FACT",
+      "statement": "COMMITMENT (Srujan): Add both to the benchmark list on slide 7",
+      "speaker": "Srujan",
+      "confidence": "medium",
+      "evidence": {
+        "source": "02_memory/sources/transcripts/local_whisper/Vinay_Gahlot_00917976828201__20261104210731.json",
+        "pointer": "ts 00:42",
+        "short_quote": "okay so just add both in here"
+      },
+      "projects": [
+        "portfolio"
+      ],
+      "deadline": "immediate",
+      "requires_user_approval": false
+    },
+    {
+      "type": "FACT",
+      "statement": "COMMITMENT (Srujan): Send the updated deck after making both changes",
+      "speaker": "Srujan",
+      "confidence": "medium",
+      "evidence": {
+        "source": "02_memory/sources/transcripts/local_whisper/Vinay_Gahlot_00917976828201__20261104210731.json",
+        "pointer": "ts 01:21",
+        "short_quote": "Just make those two changes and send"
+      },
+      "projects": [
+        "portfolio"
+      ],
+      "deadline": "immediate",
+      "requires_user_approval": false
+    },
+    {
+      "type": "DECISION",
+      "statement": "Update presentation deck with two specific changes before sending (decided by Srujan)",
+      "speaker": "Vinay Gahlot",
+      "confidence": "medium",
+      "evidence": {
+        "source": "02_memory/sources/transcripts/local_whisper/Vinay_Gahlot_00917976828201__20261104210731.json",
+        "pointer": "ts 01:21",
+        "short_quote": "Just make those two changes and send"
+      },
+      "projects": [
+        "portfolio"
+      ],
+      "deadline": null,
+      "requires_user_approval": false
+    },
+    {
+      "type": "INFERENCE",
+      "statement": "RELATIONSHIP SIGNAL (trust): Vinay trusts Srujan to execute precise edits quickly without micromanagement",
+      "speaker": "analyst inference from call",
+      "confidence": "medium",
+      "evidence": {
+        "source": "02_memory/sources/transcripts/local_whisper/Vinay_Gahlot_00917976828201__20261104210731.json",
+        "pointer": "ts 01:21",
+        "short_quote": "Just make those two changes and send"
+      },
+      "projects": [
+        "portfolio"
+      ],
+      "deadline": null,
+      "requires_user_approval": false
+    },
+    {
+      "type": "FACT",
+      "statement": "Vinay's stated expectation: Direct, concise edits - just make those two changes and send",
+      "speaker": "Vinay Gahlot",
+      "confidence": "medium",
+      "evidence": {
+        "source": "02_memory/sources/transcripts/local_whisper/Vinay_Gahlot_00917976828201__20261104210731.json",
+        "pointer": "ts 01:21",
+        "short_quote": "Just make those two changes and send"
+      },
+      "projects": [
+        "portfolio"
+      ],
+      "deadline": null,
+      "requires_user_approval": false
+    },
+    {
+      "type": "INFERENCE",
+      "statement": "IDEA: Include a specific accuracy target number (e.g., 1.3 or 95%+) on the final slide rather than vague better than server | RATIONALE: Vinay explicitly asked what accuracy we want to achieve - a concrete number makes the goal measurable",
+      "speaker": "analyst inference from call",
+      "confidence": "low",
+      "evidence": {
+        "source": "02_memory/sources/transcripts/local_whisper/Vinay_Gahlot_00917976828201__20261104210731.json",
+        "pointer": "ts 01:06",
+        "short_quote": "what accuracy we want to achieve maybe mention that better accuracy than server"
+      },
+      "projects": [
+        "portfolio"
+      ],
+      "deadline": null,
+      "requires_user_approval": false
+    },
+    {
+      "type": "OPEN_QUESTION",
+      "statement": "What is the current server baseline accuracy number for comparison?",
+      "speaker": "unresolved",
+      "confidence": "medium",
+      "evidence": {
+        "source": "02_memory/sources/transcripts/local_whisper/Vinay_Gahlot_00917976828201__20261104210731.json",
+        "pointer": "ts 01:06",
+        "short_quote": "why are we just aiming for server"
+      },
+      "projects": [
+        "portfolio"
+      ],
+      "deadline": null,
+      "requires_user_approval": false
+    },
+    {
+      "type": "AMBIGUITY",
+      "statement": "ASR/analyst note: Whisper recognition: both at 00:24 and 00:28 may be a model name (could be PaddleOCR, Tesseract, DocTR, or similar). 1.2 at 01:01 is ambiguous - could be version, CER/WER score, or milestone. server at 01:06 likely refers to a server-side OCR API baseline (e.g., Google Vision, AWS Textract).",
+      "speaker": "transcription/analyst note",
+      "confidence": "medium",
+      "evidence": {
+        "source": "02_memory/sources/transcripts/local_whisper/Vinay_Gahlot_00917976828201__20261104210731.json",
+        "pointer": "record-level (no timestamp in checked record)"
+      },
+      "projects": [
+        "portfolio"
+      ],
+      "deadline": null,
+      "requires_user_approval": false
+    },
+    {
+      "type": "AMBIGUITY",
+      "statement": "This transcript has no speaker diarization. Speaker labels in this event come from the call analysis record, not from acoustic separation, and are not proven attributions.",
+      "speaker": "transcription engine note",
+      "confidence": "high",
+      "evidence": {
+        "source": "02_memory/sources/transcripts/local_whisper/Vinay_Gahlot_00917976828201__20261104210731.json",
+        "pointer": "record-level (no timestamp in checked record)"
+      },
+      "projects": [
+        "portfolio"
+      ],
+      "deadline": null,
+      "requires_user_approval": false
+    }
+  ],
+  "routing": {
+    "rag_rl": "NO_CHANGE",
+    "medical_dataset": "NO_CHANGE",
+    "vault_vision": "NO_CHANGE"
+  },
+  "conflicts": [],
+  "unresolved_questions": [
+    "What is the current server baseline accuracy number for comparison?"
+  ]
+}

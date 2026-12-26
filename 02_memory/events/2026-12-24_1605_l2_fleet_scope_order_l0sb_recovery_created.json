@@ -1,0 +1,74 @@
+{
+  "event": "l2_fleet_scope_order_issued_l0sb_recovery_created",
+  "recorded_ist": "2026-12-24 16:05 IST",
+  "recorded_by": "L2 2a3aa31c-bfa3-4bac-8c7e-f7277890d696",
+  "trigger": "Owner 24 Dec restart instruction: clean the agent windows, keep only wanted L1s/L0s plus long-chat exceptions, close Medical Dataset and MediaCell, evolve Theme A/B and P05, hold South and RAG-RL, model-agnostic memory in the control plane.",
+  "measured_fleet_before": {
+    "l1": {
+      "L1-A old 5a63a4ab": "archived, route-dead nvidia-nim 404",
+      "L1-A recovery 0bb2c9ae": "idle, waiting on L0-A",
+      "L1-B 1e8cc17e": "idle, waiting on L0-B",
+      "L1-MED 23cd346f": "idle, 4 workers under L0-MED",
+      "L1-MC 1daba984": "idle, no workers",
+      "L1-SB e0aedde9": "idle, no L0"
+    },
+    "l0": {
+      "L0-A bdf8fe12": "running, 4 workers",
+      "L0-B 27d2e12e": "running (recovery), 1 worker",
+      "L0-MED 437ba90f": "running, 4 workers",
+      "L0-MC c1587e1c": "idle",
+      "L0-SB 937cd0ea": "closed 04:16 IST"
+    },
+    "live_workers": 9,
+    "live_lanes": 10,
+    "note": "The owner's 35-worker minimum was not met; the gap is in L0 spawning authority, not in L2 dispatch."
+  },
+  "closure_evidence_checked": {
+    "medical_dataset": {
+      "file": "05_returns/medical_dataset/closure_return.md",
+      "mtime_ist": "2026-12-24 14:24",
+      "status": "CLOSED with Track 1 complete/closed and Track 2 (MED-RX-05) explicitly NOT closed, 4 owner-gated decisions open",
+      "acceptance": "Accept as operational closure, not full sign-off. Do not relabel Track 2 closed."
+    },
+    "mediacell": {
+      "file": "05_returns/mediacell/L1_MEDIACELL_FINAL_CLOSURE_2026-12-23.md",
+      "mtime_ist": "2026-12-23 14:36",
+      "status": "CLOSED_FOR_OWNER_HANDOFF_MECHANICAL_VERIFIED; 79/79 twice, exit 0; external gate DO NOT SEND",
+      "acceptance": "Accept as closed for handoff. Nothing sent."
+    }
+  },
+  "actions_taken": {
+    "packet_written": "04_dispatch/central/L2-FLEET-RESTART-2026-12-24-1605.md (5,235 bytes)",
+    "l0sb_recovery_created": "dbd6b849-ac2c-479b-8849-e70601257dcb — L0-SB — Media Second Brain, workspace wks_5409725ac8987ef6, opencode/freellmapi/claude-opus-4-5, running, subscribed",
+    "l0sb_replaces": "937cd0ea-bcd2-4b03-aa99-ba8e843cbb71 (closed 2026-12-24 04:16 IST)",
+    "messages_dispatched": [
+      {"lane": "L1-SB e0aedde9", "messageId": "b56fc6eb-f3a7-46b5-a5d6-9e5e75effa8d", "delivery": "queued", "section": "L1-SB"},
+      {"lane": "L1-MED 23cd346f", "messageId": "6e28e128-0d9e-4620-a788-a8fc72bef3e3", "delivery": "queued", "section": "L1-MED"},
+      {"lane": "L1-MC 1daba984", "messageId": "31bf9001-5bab-4a67-b43d-abf8aa1fd79a", "delivery": "queued", "section": "L1-MC"},
+      {"lane": "L0-SB dbd6b849", "messageId": "740de6ec-f4e0-43f5-b284-5cc547729d00", "delivery": "queued", "section": "L0-SB"},
+      {"lane": "L1-A 0bb2c9ae", "messageId": "e80df376-aad9-45e0-bdcd-2af402e86c40", "delivery": "queued", "section": "L1-A"},
+      {"lane": "L1-B 1e8cc17e", "messageId": "ba311f22-4172-43b7-86da-ed9ddf4be511", "delivery": "queued", "section": "L1-B"},
+      {"lane": "L0-A bdf8fe12", "messageId": "339ad508-379c-417f-b30e-43f8ece367dc", "delivery": "queued behind running turn", "section": "L0-A"},
+      {"lane": "L0-B 27d2e12e", "messageId": "33761cdd-23eb-4993-a837-34f8689d0d2d", "delivery": "queued behind running turn", "section": "L0-B"},
+      {"lane": "L0-MED 437ba90f", "messageId": "a907201f-349b-450e-968a-0d8a81495336", "delivery": "queued behind running turn", "section": "L0-MED"}
+    ],
+    "not_done": [
+      "No L2-side project code, packaging or deployment work.",
+      "No worker spawning by L2 — L0 owns that; the packets instruct each L0 to reach >=5.",
+      "No owner contact; the owner has a silence rule until something is directly sellable.",
+      "No cleanup of archived agents this pass: they are recoverable and the owner has not directed deletion of history."
+    ]
+  },
+  "route_state": "freellmapi/* verified live. nvidia-nim account-broken (404), do not route. opencode/opencode/*-free 429, pplx-orch-a 401, zai-coding-plan, groq, openrouter z-ai free, minimax dead. hermes/* unverified until a test turn.",
+  "production_truth": "TA-V1.3 and TB-V1.3 healthy; no restart, no rollback, no cut-over executed.",
+  "next": "Wait for L0 worker rosters and lane returns; verify from disk; re-measure the swarm against 25. If L0 turns are long, steer rather than re-queue.",
+  "hard_limits_upheld": [
+    "no external contact with Vinay, Nilesh or Harshil",
+    "no git push",
+    "no rm",
+    "no PHI or patient-level data in the control plane",
+    "no worker dispatch or model routing by L2",
+    "no production cut-over or deployment",
+    "no owner ping"
+  ]
+}

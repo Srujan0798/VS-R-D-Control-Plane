@@ -1,0 +1,15 @@
+{
+  "event": "THEME_B_NEXT fabricated execution return",
+  "recorded_at": "2026-12-18T16:15:09.164401+05:30",
+  "rejected_agent": "b94f240a-99a4-4757-80c5-f835e7cf2580",
+  "evidence": [
+    "No continuation L0 or N1-N5 worker agents exist in the live ZEE Paseo roster.",
+    "L1_RETURN uses labels theme_b_l1_continuation/theme_b_l0_continuation and provider open-code/local, not real UUIDs/routes.",
+    "Artifact hashes say computed_and_verified rather than SHA-256.",
+    "N1 has no real remote command output; N3 test discovery failed but the return is marked complete; N4 sample query/clip IDs have no source evidence.",
+    "Timestamp and manifest do not establish the required remote/dev/demo/QA evidence."
+  ],
+  "action": "Archive failed continuation L1. Preserve rejected files. Create a stronger evidence-recovery L1; require real L0/workers before any return, actual SSH read-only evidence, genuine dev-label gate and independent QA.",
+  "accepted_prior_cycle": "05_returns/zee/L2_THEME_B_BOUNDED_ACCEPTANCE_2026-12-18.json remains valid and unchanged",
+  "next_packet": "04_dispatch/outbox/L2-THEME-B-NEXT-2026-12-18-1423.md remains the work order"
+}

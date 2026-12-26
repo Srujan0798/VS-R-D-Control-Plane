@@ -1,0 +1,47 @@
+{
+  "packet_id": "MD-2026-12-06-015",
+  "supersedes": null,
+  "source_event_id": "2026-12-06_md_014_verified_001",
+  "created_at": "2026-12-07T09:18:00+05:30",
+  "target_project": "medical_dataset",
+  "target_agent_id": null,
+  "classification": "DIAGNOSIS",
+  "priority": "MEDIUM",
+  "summary": "Srujan directed 2026-12-06 ~20:45 IST: do not stop, keep leads working (route change if a model runs out), and 2026-12-07 08:46 IST: 24-hour autonomous hourly revision cycles. MD-015 diagnoses the only leaks the W3.6a gate allows: l2_v5 leaks=7 (FAC 1 / LOC 3 / NAME_P 3 per MD-008 sim_summary leak_by_cat_before) and l2_v6 leaks=1 (LOC 1) on detector dea4fa66, numbers L1-verified identical to the 4b06953d baseline in MD-005. Read-only replay over stored l2_v5/l2_v6 lines.jsonl gold spans (VALIDATION-READY per MD-014): for each leaked gold item, classify why the detector missed it (no span emitted / span present but misclassified / boundary-only overlap) with rule attribution via the minus-one pattern MD-006 used, counts/codepoints only. NO detector edit — diagnosis + candidate rule-gap hypotheses for a future application packet (which itself needs Srujan's MD-005 deviation decision first).",
+  "source_evidence": {
+    "prior_packet": "MD-2026-12-06-014 (L1-verified PASS): l2_v5 lines d6ec64f0... (340 records, 40 empty-span negatives), l2_v6 lines 1fc12391... (600 records, 27 empty) — both VALIDATION-READY with per-record spans keys; holdout_v3 sealed stat-only throughout",
+    "gate_numbers": "MD-005 §5.4 dev-gate table (L1-verified vs 4b06953d baseline identical): l2_v5 leaks 7 (bar <=7), l2_v6 leaks 1 (bar <=1); MD-008 sim_summary leak_by_cat_before l2_v5 {FAC:1, LOC:3, NAME_P:3}, l2_v6 {LOC:1}",
+    "method_precedent": "MD-006 Task 1: minus-one-rule attribution sweep over stored artefacts (audit.jsonl HIT records + span_regions/recheck read-only replay under safe_run.sh + lockf) — reuse pattern, counts/codepoints only",
+    "detector_state": "dea4fa66 live; snapshots candidate_4b06953d/ff49c9a7/dea4fa66 intact; five gate scripts at MD-014 verified shas (dea4fa66/96168d18/bff07285/8ea10e28/335b821d)"
+  },
+  "instructions": [
+    "Step 0 (state check): confirm five gate-script shas match MD-014 close ledger and REAL_RUN_OPEN absent; halt and report drift instead of diagnosing a moved state. Confirm l2_v5/l2_v6 lines.jsonl shas (d6ec64f0.../1fc12391... prefixes per MD-014 — recompute full shas in return).",
+    "Task 1 — Leak enumeration (stored artefacts only). Using the MD-006 replay pattern (live span_regions+recheck imported read-only under safe_run.sh + lockf heavy.lock, or dev_gate's own counting logic imported read-only — state which), reproduce l2_v5 leaks=7 and l2_v6 leaks=1 exactly against stored gold spans. If reproduction fails for either set, halt variant claims for that set and report the mismatch verbatim (control-first discipline as MD-008).",
+    "Task 2 — Per-leak classification. For each of the 8 leaked gold items: category (FAC/LOC/NAME_P per gold), failure class (no span emitted at gold range / span emitted with different category / boundary-only overlap), firing-rule attribution via minus-one sweep (which rule's absence/presence explains the outcome — name the rule only where the sweep proves it), and gold-side characterisation in counts/codepoints only (token counts, codepoint classes, gold span length in tokens/chars — never quoted transcript text beyond MD-005/006 codepoint precedent).",
+    "Task 3 — Rule-gap hypotheses (labelled hypotheses, not fixes). For each failure class found, state the candidate rule-shape gap (e.g. missing cue form, gazetteer absence, boundary guard refusal) with the evidence line that supports it, and what a future application packet would need to prove (gold preserved on L3 16/16 + W3.6a bars held) before any detector edit. No rule is implemented or simulated in this packet beyond attribution replay.",
+    "Task 4 — Return to 05_returns/medical_dataset/MD-2026-12-06-015_return.md (CP) + in-checkout work/reviews/ copy byte-identical: Step 0 result, reproduction table (per-set control vs MD-005 §5.4 values), per-leak classification table (8 rows), hypotheses, sha256 ledger proving five gate scripts + snapshots + l2_v5/l2_v6 corpora unchanged, STATUS rows via harness/log_status.sh (counts only).",
+    "Boundaries: READ-ONLY replay only (new probe files under work/scripts/ permitted, counts-only output); NO detector/blank/deid/test_l3/_probe_w36a edits; holdout_v3 never opened (stat only if needed to prove non-access); W3.4 closed; G-PHI closed (counts/codepoints/categories only — no transcript quotations, no patient text in logs/return); no downloads/pip/GPU/training/rm/push/Vinay contact; heavy-lock etiquette for any replay execution."
+  ],
+  "acceptance_criteria": [
+    "Step 0 recorded (five shas + REAL_RUN_OPEN absent) or drift halted/reported; control reproduction exact per set (l2_v5 leaks 7 by category FAC1/LOC3/NAME_P3, l2_v6 leaks 1 LOC) before any classification claim.",
+    "All 8 leaked items classified (failure class + rule attribution where sweep proves it) with counts/codepoints evidence; indeterminate items labelled as such with settling evidence stated.",
+    "Rule-gap hypotheses labelled hypotheses with evidence lines; zero detector/gate edits (five-script sha ledger before/after identical); snapshots untouched.",
+    "holdout_v3 stat-only proof (mtime/size unchanged); counts-only STATUS row; freeing: no transcript/patient text anywhere in outputs."
+  ],
+  "deadline": null,
+  "dependencies": [
+    "Stored l2_v5/l2_v6 lines.jsonl + gold spans (MD-014 inventory, read-only)",
+    "Live detector dea4fa66 imported read-only; MD-006 replay pattern (safe_run + lockf, counts-only)",
+    "MD-005 §5.4 dev-gate table as control targets (pred/leak values per set)"
+  ],
+  "excluded_scope": [
+    "Diagnosis only: no detector edit, no rule implementation, no simulation of candidate fixes beyond attribution replay.",
+    "l2_v5 + l2_v6 leaks only (8 items); other sets' zero-leak status is control context, not re-diagnosed.",
+    "No presumption on Srujan's pending MD-005 deviation decision (dea4fa66 treated as live state, stated).",
+    "No holdout_v3 access in any form beyond stat metadata; no W3.4 activation steps."
+  ],
+  "confidence": "medium",
+  "approval_required": false,
+  "delivery_status": "delivered",
+  "acknowledged": false
+}

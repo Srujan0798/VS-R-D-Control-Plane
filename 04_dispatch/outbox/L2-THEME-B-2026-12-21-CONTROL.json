@@ -1,0 +1,64 @@
+{
+  "packet_id": "L2-THEME-B-2026-12-21-CONTROL",
+  "created_utc": "2026-12-21T15:35:00Z",
+  "created_by": "L2-ORCHESTRATOR (session 2a3aa31c)",
+  "supersedes": ["L2-THEME-B-2026-12-21-FINAL", "L2-THEME-B-2026-12-21-002", "L2-THEME-B-HOSTING-2026-12-21-001"],
+  "protocol_basis": [
+    "00_governance/CURRENT_PROTOCOLS_2026-12-21/PROJECT_CONTROL_PLAN_HANDOFF_TO_L2_2026-12-21.md (sha256 836397ad...)",
+    "00_governance/CURRENT_PROTOCOLS_2026-12-21/THEME A + THEME B EXECUTION PROTOCOL.md (sha256 7c9ffbd6...)",
+    "00_governance/CURRENT_PROTOCOLS_2026-12-21/TODAY_EXECUTION_PROTOCOL_2026-12-19_OWNER_INTENT_V2_CALL_NILESH_CONTROL_UPDATED.md (sha256 cf4d9357...)"
+  ],
+  "destination_project": "ZEE Theme B — Video RAG / Video Finder",
+  "destination_l1_cwd": "/Users/srujansai/Desktop/VS R&D CP (control plane — full memory access)",
+  "destination_l0_workspace": "wks_b6bb33db51071719 (cwd /Users/srujansai/Desktop/ZEE)",
+  "deadline": "TONIGHT 2026-12-21 — Vinay demos live tonight from his own system (source: 20 Dec call, 'I need to demo it tomorrow evening man... no no I need it live on my system so that I show from my system'; Nilesh 20 Dec 20:23: 'Please host your video rag on vaultstack pc so with frontend also so that vinay sir can test it manually')",
+  "priority": "P0_MAXIMUM — DEMO IS TONIGHT",
+  "task_entire_scope": "Make the deployed Video RAG build publicly reachable and demo-ready for Vinay tonight: start the public HTTPS tunnel, verify real end-to-end access (URL returns 200 and a test query returns ranked video/segment results with timestamps), produce the manual-test demo pack, and keep the deployed PC build alive and healthy.",
+  "acceptance_criteria": [
+    "Public HTTPS URL live and verified with actual HTTP 200 + a real test query returning ranked results (deployment proof = actual access, NOT 'code copied to host')",
+    "Frontend reachable at the URL; tester can enter a query, see ranked video/clip results with timestamps, open/play a clip",
+    "Test query -> relevant video/segment -> timestamp/evidence -> repeatable result (demonstrated with >= 3 recorded queries and outputs)",
+    "Health check + restart procedure documented; deployed build PID/build-id recorded with host evidence",
+    "Demo pack for Vinay: access URL, 5+ ready test queries with expected behavior, demo script, known limits, bug-report path — written to ZEE outputs tree + return file to 05_returns/zee/",
+    "Baseline preserved — no unnecessary rewrite of the working deployed build"
+  ],
+  "known_state_verified_by_L2_at_dispatch": [
+    "Deployed build on VaultStack PC: PID 3239419, build bcb21a57, frontend live",
+    "SSH tunnel ACTIVE right now: local port 127.0.0.1:18102 (ssh pid 37757) -> verified HTTP 200 at 20:45 IST 21 Dec",
+    "Regression evidence: ranking_regression_deployed_bcb21a57_vs_baseline.json 14/14 top-50 identical (Mac + via tunnel); latency_deployed_build_2026-12-21.json: server_total_ms p50=119.4 / p95=194.5, wall_ms p50=358.6 / p95=673.7",
+    "ngrok v3.18.4 installed and configured locally to expose 127.0.0.1:18102 — NOT currently running (no 4040 api). Start it and verify public URL",
+    "LAN bridge option on port 8103 exists as alternate access path",
+    "deploy_package/app/video_finder/{backend,frontend_dist} was re-synced to the live build by earlier B-W2 (verify, do not blindly trust)"
+  ],
+  "excluded_scope": [
+    "Theme A / Contract OCR — separate lane (L1-A owns it)",
+    "MED-RX-05 — separate lane",
+    "Never expose Theme A (contracts) through any tunnel — Video Finder public CC only",
+    "No external sends to Vinay/Nilesh — owner sends the URL",
+    "No rewrite of the sealed/working baseline; no V5 rerun"
+  ],
+  "communication_protocol_binding": {
+    "l2_to_l1": "one dispatch (this packet); no drip",
+    "l1_to_l0": "hand the ENTIRE task in ONE dispatch; L0 owns it to completion with its workers",
+    "workers_to_l0": "workers report only to L0",
+    "l0_to_l1": "report only when the entire task/version is complete",
+    "l1_to_l2": "report only when Theme B demo path is verified end-to-end, or on a hard blocker L1 cannot resolve within 20 minutes",
+    "no_continuous_status_spam_anywhere": true
+  },
+  "hard_rules": [
+    "Never fabricate access, health, results, or completion — verify with curl/output every time",
+    "If remote host fails: log exact blocker, attempt approved recovery, keep local demo path working, keep deployment task open",
+    "A failing check means repair and rerun, not hold; never stop for provider/route failures — reroute",
+    "Acceptance is the file on disk + hash + command output that reproduces it"
+  ],
+  "confidence": "high",
+  "source_evidence": {
+    "vinay_call_20dec": "02_memory/sources/recordings/2026-12-20/vinay_20261220_2004_transcript.txt",
+    "vinay_video_quotes": [
+      "what is the status in that video uh this uh video rag type of thing where scene and all we were getting so what's the speed for that",
+      "I need to demo it tomorrow evening man ... no no I need it live on my system so that I show from my system",
+      "the video finding part is working good, yeah? Yes."
+    ],
+    "nilesh_message_20dec_2023": "Please host your video rag on vaultstack pc so with frontend also so that vinay sir can test it manually"
+  }
+}

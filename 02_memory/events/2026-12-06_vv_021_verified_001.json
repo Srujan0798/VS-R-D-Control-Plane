@@ -1,0 +1,27 @@
+{
+  "event_id": "2026-12-06_vv_021_verified_001",
+  "ts": "2026-12-06T23:16:00+05:30",
+  "type": "L1_RETURN_VERIFICATION",
+  "project": "vault_vision",
+  "packet_id": "VV-2026-12-06-021",
+  "executing_agent_id": "396ebd58-0d4d-4001-83f0-5020325c2c6b",
+  "agent_lifecycle_at_verification": "idle/closed (finished)",
+  "return_path": "05_returns/vault_vision/VV-2026-12-06-021_return.md (L1-copied byte-identical from South workspace)",
+  "return_sha256": "a149d726ff1b9cfc9f7a602b4dc155fb91fb002f0641705ff22af25e9c92ffd3",
+  "verdict": "PASS, no defects. Readiness census + spec complete; run correctly remains blocked on crops + owner decisions.",
+  "claims_confirmed": [
+    {"claim": "Return a149d726..., spec 714a986c..., WT 06a71796...; WT header Status: CLOSED — PASS", "evidence": "shasum reproduces all three; WT head shows CLOSED header", "confidence": "high"},
+    {"claim": "font_align.py with default missing weight performs deterministic geometric scoring only (ink mass middle-third + margin symmetry), returns metadata/score, no transformed image/OCR output; expected weight weights/m1/font_matcher.pt absent on disk", "evidence": "L1 read font_align.py lines 22/39/80-92 (status blocked when weight missing, EXPECTED_FONT_MATCHER_WEIGHT path) and ls confirms weight file absent; spec §1 states candidate_text does not affect score", "confidence": "high"},
+    {"claim": "COMPONENTS.md Deep-Feature Font Alignment row BLOCKED (font_align.py:FontAligner.align cited)", "evidence": "L1 read docs/canon/10_M1/02_COMPONENTS.md lines 14-20 directly: row 3 BLOCKED with that citation", "confidence": "high"},
+    {"claim": "20 Hindi CLEAN smoke image/GT pairs exist (GT_CORRUPTION.csv filter list=smoke language=Hindi verdict=CLEAN, manifest sha d4966cfa...); zero font_align-ready crops assemblable today (renders 0 Hindi-named, layout dir absent, paddle crops ledger failed pre-inference)", "evidence": "spec §2 table lists 20 pairs with per-file SHA-256; manifest sha spot-verified by L1 in governance check; crop-readiness verdict lines corroborated by spec's own artefact inventory", "confidence": "high"},
+    {"claim": "Boundaries held: no run/CER/crop/alignment occurred; candidate+config unchanged (8cea6d0b/03c90b7d L1 shasum); disclosures retained", "evidence": "return boundary record + spec status line (draft for owner decisions; no experiment run and no CER computed); L1 hashes"}
+  ],
+  "defects_found_in_the_return": [],
+  "substantive_finding": "VV-L06 cannot run as backlog-worded today for two independent reasons, now evidence-separated: (1) artefacts — 20 Hindi page/GT pairs exist but zero font_align-ready crops (no layout run, no hand-cut set); (2) component semantics — FontAligner.align with its default weight absent returns a deterministic geometric score + metadata only, no aligned image or OCR text, so a 'CER with and without alignment' comparison is undefined until the owner decides crop source, weight provenance, and what alignment output would even feed CER (spec Q1-Q7). The spec converts vague blocked-by into decidable owner questions with the exact candidate crop set already hashed.",
+  "risks_carried_forward": [
+    "Geometric fallback score must not be cited as deep-feature alignment evidence in any future packet (spec states this; carried here).",
+    "Paddle crops ledger (334 records) failed pre-inference CUDA/BF16 — not usable as crop artefacts; layout path remains VV-L05/GPU-gated."
+  ],
+  "next_dispatch": "VV-2026-12-06-022 (VV-L18 item 3 non-Chinese-base lineage DRAFT extension from disk-recorded facts, no web/no download) — keep-working directive",
+  "confidence": "high"
+}

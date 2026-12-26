@@ -1,0 +1,91 @@
+{
+  "info": {
+    "id": "ses_db4dfde74ffef7gqUsB4BFwPol",
+    "projectID": "802d3c355ad3af433de72db980549e9f2afc72de",
+    "agent": "notools",
+    "model": {
+      "id": "minimaxai/minimax-m3.1-flash",
+      "providerID": "nvidia",
+      "variant": "default"
+    },
+    "cost": 0,
+    "tokens": {
+      "input": 4675,
+      "output": 12,
+      "reasoning": 107,
+      "cache": {
+        "read": 670,
+        "write": 0
+      }
+    },
+    "outcome": "succeeded",
+    "time": {
+      "created": 1796556726670,
+      "updated": 1796556729074,
+      "busy": 1796556726685,
+      "idle": 1796556729017
+    },
+    "title": "ROUTE_OK token instruction",
+    "location": {
+      "directory": "/Users/srujansai/Desktop/VS R&D CP"
+    }
+  },
+  "messages": [
+    {
+      "id": "msg_24b202198001CXUC6UVQxGHqNU",
+      "time": {
+        "created": 1796556726694
+      },
+      "text": "Reply with exact token ROUTE_OK only.",
+      "files": [],
+      "type": "user"
+    },
+    {
+      "id": "msg_24b2021ad001mJUA6Ul4EnlwB9",
+      "time": {
+        "created": 1796556726704,
+        "firstToken": 1796556728935,
+        "streamed": 1796556728985,
+        "completed": 1796556729014
+      },
+      "type": "assistant",
+      "agent": "notools",
+      "model": {
+        "id": "minimaxai/minimax-m3.1-flash",
+        "providerID": "nvidia",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "ROUTE_OK"
+        }
+      ],
+      "snapshot": {
+        "start": "ccd73c5e3a221dac1ab80297ee2c3cb734d2fb52",
+        "end": "ccd73c5e3a221dac1ab80297ee2c3cb734d2fb52",
+        "files": []
+      },
+      "finish": "stop",
+      "rawFinish": "stop",
+      "cost": 0,
+      "tokens": {
+        "input": 4584,
+        "output": 5,
+        "reasoning": 0,
+        "cache": {
+          "read": 286,
+          "write": 0
+        }
+      }
+    },
+    {
+      "id": "msg_24b202ab9001FF3g8ofLEg4kzR",
+      "time": {
+        "created": 1796556729017
+      },
+      "type": "idle",
+      "outcome": "succeeded"
+    }
+  ]
+}

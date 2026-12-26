@@ -1,0 +1,50 @@
+{
+  "packet_id": "L2-SECOND-BRAIN-2026-12-20",
+  "source_event_id": "L2-WAKE-2026-12-20-DISK-CENSUS",
+  "created_at": "2026-12-20T09:52:00+05:30",
+  "target_project": "second_brain",
+  "classification": "ASSIGNMENT",
+  "priority": "P1",
+  "summary": "Resume the Second Brain manifest fix and freeze verification. Three consecutive L1s died on this lane (two errors, one ECONNRESET). Pre-freeze and freeze verification fails on unlisted artifacts and an EVIDENCE_REGISTER mtime mismatch.",
+  "source_evidence": [
+    "second_brain_final/ARTIFACT_MANIFEST.json - 45384 B, Dec 19 01:42",
+    "second_brain_final/FREEZE_MANIFEST.json - 46243 B, Dec 19 01:42",
+    "second_brain_final/EVIDENCE_REGISTER.json - 7614 B, Dec 19 01:07 - older than both manifests",
+    "second_brain_final/L1_VERIFICATION/verify_pre_freeze.py - Dec 19 01:18",
+    "second_brain_final/L1_VERIFICATION/verify_freeze.py - Dec 19 00:41",
+    "06_reports/2026-12-19_OWNER_DASHBOARD.md - 'Pre-freeze and freeze verification currently fails on unlisted W4/W5/probe/history artifacts and an EVIDENCE_REGISTER mtime mismatch. L1 is correcting the manifests; no acceptance.'",
+    "second_brain_final/W5_OWNER_CAPABILITY_LIMITATIONS_NEXT_INTEGRATION.final.md - Dec 19 02:07"
+  ],
+  "instructions": [
+    "Run verify_pre_freeze.py and verify_freeze.py as they exist. Capture real exit codes and full stdout/stderr. Do not edit them to make them pass.",
+    "Enumerate precisely which artifacts are unlisted in ARTIFACT_MANIFEST.json and FREEZE_MANIFEST.json. The prior report said 4; confirm or correct by disk census.",
+    "Determine whether the EVIDENCE_REGISTER mtime mismatch is a real integrity problem or a manifest-ordering artifact. State which, with evidence.",
+    "Fix the manifests so every artifact is bound with disk-measured bytes and SHA-256. Write corrected manifests LAST so their mtime is the final write.",
+    "Re-run both verifiers and report the new exit codes.",
+    "Read W5_OWNER_CAPABILITY_LIMITATIONS_NEXT_INTEGRATION.final.md and report what the lane can and cannot do, for L2 routing."
+  ],
+  "acceptance_criteria": [
+    "Corrected ARTIFACT_MANIFEST.json and FREEZE_MANIFEST.json on disk with byte sizes and SHA-256.",
+    "A written verification record under L1_VERIFICATION/ with real exit codes and reproducing commands.",
+    "Unlisted-artifact count measured by disk census, not restated from the prior report.",
+    "EVIDENCE_REGISTER finding stated with evidence as either real integrity problem or ordering artifact.",
+    "Final pre-freeze/freeze verdict stated plainly. If it does not pass, state exactly what remains failing and why.",
+    "Owner capability limits from the W5 final md reported verbatim in substance."
+  ],
+  "deadline": null,
+  "dependencies": [
+    "L1_SOURCE_BASELINE_353.json and W1_SOURCE_COVERAGE.json remain unmodified"
+  ],
+  "excluded_scope": [
+    "Span protocol restricts this lane to canonical contract/domain/compatibility work. NO cosmetic UI expansion.",
+    "Do not add UI, polish, or new feature surface.",
+    "Do not rewrite raw sources, W1_SOURCE_COVERAGE.json, L1_SOURCE_BASELINE_353.json, or any accepted/frozen artifact. If a file is wrong, report it.",
+    "Preserve superseded/ exactly as it is.",
+    "Do not claim freeze or acceptance on a failing gate.",
+    "A same-session verification you wrote and ran is not independent verification - label it as such.",
+    "No external send, push, deploy, or destructive deletion."
+  ],
+  "confidence": "high",
+  "approval_required": false,
+  "delivery_status": "notified"
+}

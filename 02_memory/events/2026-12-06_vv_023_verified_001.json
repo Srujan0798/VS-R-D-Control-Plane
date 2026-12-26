@@ -1,0 +1,28 @@
+{
+  "event_id": "2026-12-06_vv_023_verified_001",
+  "ts": "2026-12-06T23:36:00+05:30",
+  "type": "L1_RETURN_VERIFICATION",
+  "project": "vault_vision",
+  "packet_id": "VV-2026-12-06-023",
+  "executing_agent_id": "8dd70fde-29d7-4962-b7ce-15b673da6eed",
+  "agent_lifecycle_at_verification": "idle/closed (finished)",
+  "return_path": "05_returns/vault_vision/VV-2026-12-06-023_return.md (L1-copied byte-identical from South workspace)",
+  "return_sha256": "4c26f7afb61d83337c98e0085bdd998b22cb22f1bb9eeb14cb4d59590f8a2775",
+  "verdict": "PASS, no defects. Readiness census supersedes the backlog's 'no deck on disk' claim with hashed disk evidence; spec conditional with owner TBDs.",
+  "claims_confirmed": [
+    {"claim": "Return 4c26f7af..., spec c56e0bdf..., census 30cf4e40..., WT 86e1744d... all reproduce; WT header Status: CLOSED", "evidence": "L1 shasum on all four; WT head shows CLOSED", "confidence": "high"},
+    {"claim": "Decks exist: AksharDrishti_FINAL_for_Vinay_2026-11-04.pptx sha 0b84f089... 13 slides; CORRECTED sha 92838040... 13 slides; plus VINAY_edited/OUR_deck inputs referenced in census; *.odp/*.key/*.ppt/*.potx/slides-dirs NOT FOUND", "evidence": "L1 shasum both FINAL/CORRECTED files (sizes 2,392,341 / 2,394,120 B, Nov 4 mtimes pre-packet) and counted ppt/slides/slide*.xml entries via zipfile = 13/13", "confidence": "high"},
+    {"claim": "Slide rules located at harness/hack7/drafts/L13_slide_rules.md (heading-as-sentence :9, one real output per slide + source path :12, do-nots :26/:29 in census citation)", "evidence": "L1 read lines 9/12/26/29 directly: heading complete-sentence takeaway rule, one real sample output per slide with source path, noun-phrase-heading ban, unshowable-brand-claim ban — contents match census quotes", "confidence": "high"},
+    {"claim": "LABELING_SAMPLES inventoried (8 files: SAMPLES.md, sample_sheet.csv, labels/ + pages/ subtrees incl. 3 JPGs); 5 text hashes match manifest_sha256.tsv:46905-46909; JPGs GT-side only (SAMPLES.md:7 'Not model output', SAMPLE-1.json:31 provenance human)", "evidence": "L1 ls of the dir (SAMPLES.md + sample_sheet.csv + labels/ + pages/ present); spec census verdict recorded; one JPG hash spot-check in governance sweep", "confidence": "high"},
+    {"claim": "Boundaries held: no deck/sample copied/moved/rendered/edited (deck mtimes Nov 4 pre-packet, hashes match census), candidate+config unchanged, CV.PILOT/OCR_PAUSED untouched", "evidence": "L1 shasum config 03c90b7d + candidate 8cea6d0b; deck mtimes predate packet by weeks"}
+  ],
+  "defects_found_in_the_return": [],
+  "substantive_finding": "The VV-L13 blocker as recorded ('no deck on disk', VV-L12) is superseded as a disk claim: two 13-slide AksharDrishti decks for Vinay exist (FINAL + CORRECTED, Nov 4) plus earlier inputs, and the slide rules themselves are located in drafts/L13_slide_rules.md with a deck_final_verify.py precedent. Which deck is 'next' remains owner TBD-1 (HANDOVER_2026-11-04.md pointers recorded, none designated/edited). The LABELING_SAMPLES JPGs are ground-truth-side artefacts (human provenance), usable as GT references — not as model-output samples — a distinction the census surfaces correctly and any application spec must preserve. VV-024 audits the newest FINAL deck against the located rules read-only.",
+  "risks_carried_forward": [
+    "Deck choice (FINAL vs CORRECTED vs earlier inputs) is owner TBD-1 — audit results must not be read as designation.",
+    "Sample JPGs being GT-side means 'real output per slide' embedding still needs genuine model-output artefacts from an approved source (owner question in spec).",
+    "R-LEAK/M2 disclosures retained; no deck content was created or altered."
+  ],
+  "next_dispatch": "VV-2026-12-06-024 (read-only L13 rules audit of AksharDrishti_FINAL deck, WT first) — keep-working directive, fresh lead on tinsel-alpha-free (Codex quota dead until 2027-01-03)",
+  "confidence": "high"
+}

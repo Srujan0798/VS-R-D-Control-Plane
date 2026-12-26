@@ -1,4 +1,4 @@
-Srujan reads this. It has not been sent. Written 3 Dec 2026, evening. The earlier six lines are withdrawn. The Asian Paints fix they described as still running is done. The note below is the one to read.
+Srujan reads this. It has not been sent. Written 3 Dec 2026, evening; final measured results added 4 Dec. The earlier six lines are withdrawn. The Asian Paints fix they described as still running is done. The note below is the one to read.
 
 1. Vinay asked at 1:35pm on 3 Dec whether there are experiment results. He did not say which of the three pieces comes first. This is the RAG-RL result.
 
@@ -14,7 +14,9 @@ Srujan reads this. It has not been sent. Written 3 Dec 2026, evening. The earlie
 
 7. A table-of-contents first pass, on the filings we already have, ties keyword search. Only 3 of 230 Reliance filings and 0 of 292 TCS filings contain a table of contents.
 
-8. Still open. The twelve companies are on disk: the manifest lists 3,194 files, 4.32 GB, and 0 missing, counted at 17:50. The answer keys are not frozen yet, and the test on them has not started. The paper's own student model has finished only the keyword stage and is fixing the runner. A second extractor on the damaged rows has not been run. We do not have the other written methods, so we cannot score them yet.
+8. The twelve-unseen-company test is now finished. The frozen engine produced 24 of the 828 key values, or 2.90 percent coverage. All 24 produced values matched the key. Only Dixon passed the per-company rule, with 2 of 3 balance sheets; JSW Steel bound 1 of 3 and the other ten bound 0 of 3. This is a reading-coverage failure. Because only 24 values were produced, below the registered floor of 150, we do not claim a wrong-number rate or accuracy percentage.
 
-9. Next on our side is the twelve-company download, then that test, with wrong numbers counted before coverage.
+9. The faithful test of the paper's student is also finished. On Reliance, transfer evidence recall at 20 was 0.0000 against the registered 0.5000 bar, so the registered kill fires and that student track stops on our corpus. On TCS it was 0.5952 against 0.5476, so it passes on that room. We did not retune the run or move either bar. The result is about our local-teacher/paper-student pair, not a universal claim about the paper.
+
+10. Still open: we need the other team's 56 questions and answer key for a like-for-like comparison. The second extractor on damaged rows and the multi-room timing measurement have not been run. Nothing in this note has been sent by an agent.
 

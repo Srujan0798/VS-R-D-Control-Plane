@@ -1,0 +1,70 @@
+{
+  "event_id": "2026-12-15_whatsapp_nilesh_delta_001",
+  "recorded_at": "2026-12-15T23:00:00+05:30",
+  "recording_date": "2026-12-15",
+  "kind": "counterparty_chat_delta",
+  "source": {
+    "filename": "2026-12-15/WhatsApp Chat with Nilesh.txt",
+    "sha256": "dbc24b52072358bdd804efe619677c4a7e32512b73c4786ebc0aa21701b14deb",
+    "format": "WhatsApp full-history export (today's messages appended)",
+    "immutable_copy": "02_memory/sources/whatsapp/2026-12-15/"
+  },
+  "summary": "Dec 15 Nilesh exchange after Srujan's status reply. Nilesh: 'Nice bro', also improving video finder accuracy on his 8100 build; invites Srujan to check it. Accepts OPEN/NOT_PRESENT for missing attributes (some contracts may not have all 14). Requests BASIC UI after accuracy pass. No new specs. Asks technical question: 'after text extracted, what used for finding attributes \u2014 regex or what?' Srujan replied: PyMuPDF label-proximity for direct text; PaddleOCR+Qwen geometry+quotes with collision guards for scans; OPEN/NOT_PRESENT for unproven. Nilesh agrees: 'yaa ya because for such legal agreements using regex or rag is risky so going in good direction'.",
+  "items": [
+    {
+      "id": "N15-F01",
+      "class": "FACT",
+      "speaker": "Nilesh",
+      "statement": "Also improving video finder accuracy on his 8100 build; invites Srujan to check it.",
+      "evidence": {
+        "source": "2026-12-15/WhatsApp Chat with Nilesh.txt",
+        "pointer": "15/12/26 17:47-17:47",
+        "short_quote": "I am also trying to improve accuracy in video finder. You can check that also"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "N15-F02",
+      "class": "FACT",
+      "speaker": "Nilesh",
+      "statement": "Accepts that some contracts may not have all 14 attributes, so OPEN/NOT_PRESENT is correct.",
+      "evidence": {
+        "source": "2026-12-15/WhatsApp Chat with Nilesh.txt",
+        "pointer": "15/12/26 17:48-17:48",
+        "short_quote": "It may be possible that in some contract all 14 attributes are not there. So that's why may not be extracted"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "N15-R03",
+      "class": "REQUEST",
+      "speaker": "Nilesh",
+      "statement": "Build a basic UI after the current accuracy pass (refines 14 Dec 'don't focus on UI').",
+      "evidence": {
+        "source": "2026-12-15/WhatsApp Chat with Nilesh.txt",
+        "pointer": "15/12/26 17:50",
+        "short_quote": "It would be better if you could build a basic ui also"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "N15-Q04",
+      "class": "OPEN_QUESTION",
+      "speaker": "Nilesh",
+      "statement": "Technical question: after text extraction, what is used for finding attributes \u2014 regex or what? (Srujan answered: PyMuPDF label-proximity for direct text; PaddleOCR+Qwen geometry+quotes with collision guards for scans; OPEN/NOT_PRESENT for unproven.)",
+      "evidence": {
+        "source": "2026-12-15/WhatsApp Chat with Nilesh.txt",
+        "pointer": "15/12/26 18:00-18:03",
+        "short_quote": "so for contract ocr , after text is extracted what have you used for finding attributes. is it like regex based or what"
+      },
+      "confidence": "high"
+    }
+  ],
+  "routing": {
+    "zee_theme_a": "Basic UI scope confirmed (after accuracy gate). Extraction method clarified \u2014 no regex, label-proximity + geometry+quotes with collision guards.",
+    "zee_theme_b": "Nilesh invites Srujan to check his 8100 build for video finder accuracy improvements.",
+    "medical_dataset": "NO_CHANGE",
+    "mediacell": "NO_CHANGE"
+  },
+  "external_action": "none"
+}

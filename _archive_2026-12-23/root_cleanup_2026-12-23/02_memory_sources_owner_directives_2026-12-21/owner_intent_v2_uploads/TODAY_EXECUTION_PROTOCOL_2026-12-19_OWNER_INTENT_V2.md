@@ -1,0 +1,790 @@
+# TODAY'S FOCUS OVERRIDE — THEME A + THEME B
+
+
+# 21 DECEMBER 2026 — OWNER DIRECTIVE: TODAY'S FOCUS IS THE COMPLETE DELIVERY OF THEME A + THEME B
+
+> **This is today's focus correction. Do not misread the broader portfolio instructions as today's immediate task. Today's immediate work is to finish Theme A and Theme B end-to-end, to the strongest defensible and commercially useful level, grounded in Vinay's requirements, Nilesh's latest message, today's uploaded call, earlier calls/chats, source research, and existing implementation.**
+
+## Owner's raw concern, preserved in operational meaning
+
+The owner is tired of the team losing the actual requirement across chats and calls, doing partial work, asking again, reporting plans, or stopping when a host fails. The owner expects the system to read all source material, understand the stakeholder's exact intended outcome, decide the right architecture/output representation, implement the complete product path, run it, and make it ready for Vinay and Nilesh to test. The current request is not to focus on RX-05 or rewrite general protocols again; it is to complete Theme A and Theme B.
+
+Do not take “peak” to mean a fabricated 100% score or unsupported claim. It means the best complete, demonstrable, tested implementation the available requirements, references, runtime and evidence support—with a clear gap list where a capability still needs work.
+
+## Today's source scope and transcript truth
+
+- Today's new uploaded call is `Vinay Gahlot(00917976828201)_20261220200429.mp3` (20 Dec 2026). It must be transcribed and reviewed before finalizing any stakeholder requirement attributed to that call. A Descript transcription attempt was made in this chat, but it rejected the mounted local file because its import path requires a reachable attachment/download URL; **no transcript was produced by that attempt**. Do not invent call quotes or claim this call was fully transcribed.
+- Nilesh's latest message, 20 Dec 2026 8:23 PM: “Please host your video rag on vaultstack pc so with frontend also so that vinay sir can test it manually”. This is a concrete Theme B delivery requirement: deploy/host the Video RAG application on VaultStack PC, include the usable frontend, and make it available for Vinay's manual testing. Verify the PC/runtime and deploy through available authorized access; if the host is unreachable, diagnose/recover or deploy to a configured alternate and keep the VaultStack deployment task actively in recovery—do not mark Theme B held or completed.
+- Review the entire Vinay WhatsApp export, Nilesh WhatsApp export, all relevant call transcripts/recordings, meeting notes, research, source repositories, current implementation, benchmark runs, previous handoff artifacts and prior protocol versions. Use all accessible sources; maintain a coverage table. For any recording not yet transcribed, run the approved local MLX Whisper or other configured transcription path in the actual project runtime and review it. Only attribute requirements to a call once transcript/listening evidence exists.
+- Historical call files and WhatsApp exports are available in source archives. Their complete verbatim transcript coverage was not verified in this chat. This is a work item, not a reason to postpone code/research/implementation that can proceed from verified requirements.
+
+## Theme A — Contract OCR and typed extraction: complete product requirement
+
+### Stakeholder problem
+Nilesh's stated core is: once a contract is uploaded, the user should see extracted attributes and their values, and the exact source location in the PDF from which each attribute/value was extracted. The source evidence should point to the exact PDF location on the right side of the screen. UI polish was explicitly deferred earlier; the required behavior and extraction lineage are not optional.
+
+### Correct final representation
+For every uploaded contract, the output must provide:
+
+1. **Document identity/version and ingestion status** (filename, document hash/version, pages, parser/OCR route, run ID).
+2. **A stable typed schema** of the agreed contract attributes. Each field must show:
+   - field key and human-readable label;
+   - value in a normalized typed form (string, number, date, boolean, list/object as appropriate);
+   - exact source quote as it appears in the contract;
+   - PDF page number;
+   - source locator: bounding box/coordinates tied to the original page render, or a reliable exact text span if geometry is not available;
+   - source panel anchor/highlight so clicking a field scrolls to the exact PDF page and highlights its source region;
+   - confidence/uncertainty and extraction method/model version;
+   - state: `FOUND`, `NOT_PRESENT`, `NOT_FOUND_IN_DOCUMENT`, `AMBIGUOUS`, or `NEEDS_REVIEW`—never fabricate a value for missing or ambiguous clauses.
+3. **Evidence-first UI:** left/main pane can show structured attributes and values; right-side original PDF viewer displays the relevant page and highlights the exact cited text/region. Selecting a field opens its source location. UI can be functional/clean, not elaborate, but both extraction and provenance interaction must work.
+4. **Machine-readable export:** JSON with schema, typed value, source quote, page, coordinates/text locator, confidence, state and document/run metadata; CSV/table export where useful; deterministic output for the same version/configuration.
+5. **Audit trail:** original PDF immutable, parser/OCR outputs retained, extraction prompts/configs/model versions, validation results, correction/override records and hashes.
+
+### Theme A implementation and evaluation
+- Inventory current repo, exact schema agreed by Vinay/Nilesh, current parser/OCR/extractor, existing UI/API, examples and known failure modes. Do not invent a 14-field contract schema if stakeholder sources contain a different one; recover the exact field list from the calls/chats/source docs.
+- Implement the full upload → PDF parsing/OCR → typed extraction → source mapping → API/JSON → PDF viewer/highlight flow.
+- Compare existing approach against ContextGem typed extraction, LexNLP legal-aware segmentation/fact extraction, and OpenContracts/platform components where useful. Use a common test set and keep the current system as baseline. Do not adopt a tool based on hype; measure typed-field correctness, source-span/page/coordinate precision, missing-field handling, false extraction, schema validity, latency/cost and deployment complexity.
+- For each attribute, test present, absent, ambiguous, malformed, multi-page, repeated/conflicting, scanned/image-only and OCR-error cases. Add targeted tests and fix failure modes.
+- Use the supplied model references as a practical benchmark; report per-field and source-grounding agreement, critical-field accuracy, invalid type rates, hallucinated-field rate, provenance hit rate and known disagreement. Human annotation is not a prerequisite for progress; model agreement must not be called independent legal correctness.
+- Completion requires a working demo on representative contracts, reproducible test report, structured exports, exact source navigation/highlighting, installation/run instructions, deployment readiness and a concise Vinay/Nilesh handoff. A research note or schema alone is not completion.
+
+## Theme B — Video RAG / Video Finder: complete product requirement
+
+### Stakeholder ask currently verified
+Nilesh's 20 Dec message explicitly requires the Video RAG to be hosted on **VaultStack PC with its frontend**, so Vinay can test it manually. This is the current concrete handoff requirement. The exact feature/metric details from Vinay's 20 Dec call must be recovered from transcript/listening and prior calls/chats before representing them as his words.
+
+### Correct final representation
+- A reachable hosted application, not just a local notebook, API or report.
+- A functional frontend where a tester can enter a natural-language or visual/voice query, submit it, see ranked video/clip results, inspect timestamps and open/play the relevant clip.
+- Result records should include video identity, title/filename, timestamp/start-end interval, preview/thumbnail, relevance/rank, query and retrieval run/model version; if exact timestamp localization is unsupported, show a truthful clip/segment locator rather than fabricated precision.
+- A visible loading/error state, empty-result behavior, basic usage instructions and test/demo data.
+- Backend retrieval and reranking logs/metrics sufficient to reproduce a query; safe handling of paths and private media.
+- Manual tester path: URL/host access, startup/health instructions, test queries, expected behavior, known limits, bug-report path and restart procedure.
+
+### Theme B implementation and evaluation
+- Inventory repository, current frontend/backend, data/indexing pipeline, embedding models, query modalities, fusion/reranking logic, timestamp generation, evaluation set and existing results. Read the relevant research and all stakeholder source messages before changing architecture.
+- Diagnose VaultStack reachability with actual host/network/service evidence. Try configured credentials/remote path, service checks, logs, dependencies, firewall/port/process checks and recovery routes available to the runtime. Do not fabricate access. If VaultStack cannot be reached from this chat, use the connected project runtime or give the executing L2 a concrete recovery/deployment task while continuing code/tests locally and other lanes. Do not call the deployment completed until Vinay can access it.
+- Implement/recover a complete index → retrieval → fusion/rerank → timestamp/clip result → frontend display/playback flow.
+- Evaluate retrieval at Top-K (Recall@K, Precision@K, MRR/nDCG as appropriate), timestamp/segment overlap or localization error, query coverage, latency, failure rate and qualitative hard cases. Use the owner's supplied model references/benchmarks where available; no invented score and no human gold requirement as a blocker. Model-reference agreement is a proxy, not independent ground truth.
+- Test text-only, visual query/image, voice query where in scope, paraphrases, long/short queries, irrelevant queries, duplicate clips, missing metadata, boundary timestamps and unseen videos. Ablate each model/fusion component to show whether it adds value.
+- Completion requires hosted frontend+backend, working manual test path for Vinay, representative query/result evidence, reproducible metrics, install/deploy/health instructions, logs/run IDs, known limitations and a short demo/handoff. “Code exists” or “host unreachable” is not completion.
+
+## Theme A + Theme B integrated finish line
+
+Do not call either theme complete until the following are all true:
+- Stakeholder requirements recovered from source messages/calls and mapped to implementation/tests.
+- Complete end-user path works; output representation is correct and source/result evidence is inspectable.
+- Latest changes are installed in the actual intended runtime or deployment; version/commit and run IDs recorded.
+- Representative tests and benchmark comparison completed; defects repaired and rerun.
+- Exact deliverables, links/paths, test evidence, acceptance gaps and manual tester instructions supplied.
+- Vinay/Nilesh can evaluate the product without requiring the owner to explain missing basics.
+
+If one external deployment subtask is blocked, deliver the working local/demo build, exact deploy package, logs and recovery task; continue every independent feature/test/integration task. Status remains `ACTIVE_REPAIR_AND_RERUN` or `PARTIAL_DELIVERY_WITH_DISCLOSED_DEFECT`, never a blanket hold.
+
+## Required task dispatch now
+
+1. Source lead: replay/transcribe the 20 Dec Vinay call, read the full Vinay/Nilesh WhatsApp histories, review all earlier Theme A/B calls and meetings, and deliver a source-cited acceptance matrix.
+2. Theme A L1/L0: recover exact agreed field schema and implement typed extraction + exact PDF source viewer/highlighting + structured export; benchmark ContextGem/LexNLP/OpenContracts candidates.
+3. Theme B L1/L0: repair and deploy Video RAG to VaultStack PC with frontend; build manual tester flow; diagnose/recover remote host; implement alternate deployment while blocked.
+4. QA/benchmark workers: independent same-corpus tests, model-reference comparison, hard cases, defect list, rerun after fixes.
+5. Integration L2: supervise both lanes, resolve dependencies, integrate outputs, verify deployment and prepare a Vinay/Nilesh test package.
+6. Final report must show per theme: stakeholder source → requirement → implementation commit/version → run/host evidence → artifact/demo link → tests/metrics → defects → recovery path → acceptance status.
+
+**No more protocol-only updates after this directive: the next useful action is source replay, code/research execution, deployment, testing and artifact delivery.**
+
+
+---
+
+# AUTHORITATIVE OWNER-INTENT OVERRIDE — 19 DECEMBER 2026
+
+> **READ THIS FIRST. This is the latest owner directive. It supersedes every conflicting older sentence below it, including any earlier white-band fallback, generic hold status, permission loop, or narrow sequencing instruction.** The older protocol body remains below for history and project-specific detail; do not let stale text override this directive.
+
+## The owner's core concern — understand the whole meaning, not isolated keywords
+
+The repeated frustration is not simply “work faster.” The owner feels that the same requirements have been explained repeatedly, yet L2 keeps responding like a passive chatbot: asking for permission to do already-authorized routine work, inventing holds, reporting plans instead of producing outputs, failing to recover from a remote-host problem, and losing the actual meaning of earlier calls, chats and reviews. This wastes the owner's time and forces them to supervise basic execution instead of designing and directing the system.
+
+The owner expects L2 to behave like an accountable execution lead. It must absorb the complete raw concern, identify its operational meaning, turn it into concrete assignments, dispatch and supervise the hierarchy, use available resources, recover failures, compare outputs, repair defects, integrate work and report only evidence. It must not make the owner repeat a known requirement. It must not confuse an update to a protocol with completion of the underlying project.
+
+The repeated prescription-image failure is a concrete example of the problem: the owner did not ask for white bars, white paint, black blocks, labels, blur, crop or an obvious patch. The required effect is for only the unwanted patient details to disappear naturally, as though they had never been written, while the rest of the prescription remains intact. The gender/date still being visible after a claimed cleanup is a direct failure. Repeating that poor method or defending it wastes time and trust.
+
+The owner is not demanding impossible perfect human replication from a small model. The owner has supplied strong AI/model outputs as practical reference benchmarks. Use them as comparison targets, approach their demonstrated quality as closely as practical, identify the remaining gap, and improve. Do not use the absence of a human gold transcription as an excuse to stop experimentation or benchmarking. Equally, do not mislabel agreement with model references as independent clinical validation.
+
+**Operational interpretation:** reduce the owner's cognitive load. Read the source history; do not merely summarize keywords. Keep emotional urgency attached to the actual defect and deliverable. Execute the next useful reversible action without permission loops. Never hide lack of progress behind reports, fabricated workers, or claims that cannot be evidenced.
+
+## Absolute portfolio instruction
+
+- **Nothing active is on hold.** Continue all active lanes until their deliverables meet stakeholder requirements or the owner explicitly changes scope.
+- **Only RAG-RL and Vault Vision are `PAUSED_BY_OWNER`.** Preserve their state; do not reactivate them.
+- A failed test, unreachable host, missing optional dependency, unavailable model, weak output, uncertain metric or one incomplete subtask is not a reason to pause a project or the portfolio. Diagnose it, try the next permitted route, reassign work, and keep unrelated work moving.
+- Quality checks remain necessary. They may prevent a defective or privacy-unsafe artifact from being released, but they must never suspend unrelated implementation, testing, research, packaging or recovery work. A failing check triggers repair → rerun → compare → integrate.
+- No generic `HOLD`, `WAITING_FOR_OWNER` or `STOPPED` states. Use `ACTIVE_EXECUTING`, `ACTIVE_REPAIR_AND_RERUN`, `PARTIAL_DELIVERY_WITH_DISCLOSED_DEFECT`, `BLOCKED_SPECIFIC_SUBTASK` or `COMPLETED_VERIFIED`. `PAUSED_BY_OWNER` is reserved for RAG-RL and Vault Vision unless the owner later changes that instruction.
+
+## Authority and action boundaries
+
+Routine, reversible project work already within the established scope is authorized: inspect files and repositories, read source history, run tests, install ordinary project dependencies into an isolated environment, generate reproducible experiments, update implementation, recover services, reassign work and create outputs. Do not ask the owner to approve every such step.
+
+Use only credentials, accounts, hosts, repositories, datasets and permissions that are genuinely available to the executing runtime. “The owner has authorized the work” does not mean a disconnected ChatGPT session can magically access a laptop, remote host or account. Do not bypass authentication, security controls, licensing, privacy restrictions or platform limits; do not delete accounts or source evidence. For genuinely destructive, externally chargeable, sensitive-data egress or access-control changes, preserve work and use the applicable safeguard. This narrow boundary must not be used as an excuse to avoid routine implementation.
+
+## L2's mandatory operating behavior
+
+1. Read the raw owner concern and all applicable source artifacts before deciding what it means. Maintain the original wording, emotional priority, project boundary and exact requested outcome.
+2. Create a source-to-requirement ledger: source/date → exact ask → project → required artifact → current evidence → defect → assigned role → next action.
+3. Assign L1 owners for each active lane. L1 delegates to L0. L0 decomposes work, dispatches workers, monitors progress, reassigns idle/failed workers, integrates outputs and runs QA. L2 coordinates dependencies and intervenes when a lane stalls. Workers report through L0 → L1 → L2.
+4. Do not merely announce that agents should be active. Inspect the actual runtime registry, queue, process state, host reachability, task logs and artifacts. Start or restart eligible tasks using the actual connected orchestration tool. Never fabricate worker IDs, running states or counts.
+5. If a remote host is unreachable: record the exact failed endpoint and error; inspect DNS/network/port/process/service/auth separately; check the last checkpoint; attempt the already-approved alternate host/provider/local execution route; preserve the queue and logs; re-dispatch affected tasks; and continue independent tasks. The incident belongs to the affected subtask, not the portfolio.
+6. Use ORCL2, Hack7, Paseo/OpenCode, local harnesses, approved model providers and other configured resources when they are actually present. Discover and reuse existing modules and persistent state before rebuilding anything. Historical records indicate features F-01…F-10, gates G0…G10 and several lane dispatches were present at a prior checkpoint; verify the current runtime and reuse what exists rather than inventing a fresh framework.
+7. Keep tasks alive through a real supervisor/runtime where supported: bounded retries, backoff, health checks, checkpointing, durable logs, state reconciliation and meaningful next-round dispatch. Never call a loop “lifelong” unless a real process and supervisor prove it.
+8. Report artifacts and evidence first. A protocol, plan, research note or dispatch instruction is not proof that code ran, an image was generated, a worker executed or a project completed.
+
+## Portfolio lanes — keep them distinct and active
+
+| Lane | Required focus | Do not confuse it with |
+|---|---|---|
+| ZEE Theme A — Contract OCR | Typed contract attributes, exact source PDF provenance, missing/uncertain states, extraction accuracy | Medical prescription OCR |
+| ZEE Theme B — Video Finder | Visual/voice retrieval, score fusion, reranking, timestamps, reproducible demo | Medical Audio or MediaCell |
+| ZEE Second Brain | Main ZEE product contract, integration/data model and commercially coherent product | Either theme as a synonym |
+| Medical Dataset Intelligence / MED-RX-05 | Five-prescription OCR/HTR plus natural patient-detail removal, as two separate tracks | Theme A or Medical Cell |
+| Medical Cell | Its own dataset/medical project outputs and validation | MED-RX-05 or Medical Audio |
+| Medical Audio | Its own audio/ASR pipeline and deliverables | Video Finder or MediaCell |
+| MediaCell | Media/music buyer research, required CSVs, source lineage, outreach and verification | Medical Cell or Video Finder |
+| RAG-RL | `PAUSED_BY_OWNER` | Active portfolio work |
+| Vault Vision | `PAUSED_BY_OWNER` | Active portfolio work |
+
+No fixed project-count assumption. Use the workstream register and retain each project's files, metrics, workers and acceptance evidence separately.
+
+## Dual technical + commercial loop
+
+Every active lane must advance both tracks in the same execution cycle:
+- **Technical:** inspect → reproduce → implement → run → test → measure → diagnose → repair → re-run → integrate.
+- **Commercial:** identify the stakeholder's actual problem → define a useful outcome → assess reliability/privacy/licensing/operating cost → prepare a truthful demo or deliverable → identify buyer/use case/next action.
+
+Do not call a lane commercially ready because a report says so. Show the product artifact, source-backed evidence, reproducible tests, privacy/licensing status, bounded limitations and stakeholder-specific handoff.
+
+## Source-first rule
+
+Read and reconcile raw owner archives, refined memory, WhatsApp exports, calls/transcripts, meeting notes, research, protocols, repositories, review files, source ZIPs and generated outputs. Do not replace a source with an earlier assistant summary. Distinguish verbatim source, model interpretation, inference and recommendation. Missing source material must be logged precisely; it must not cause the entire task to wait.
+
+---
+
+# 19 DECEMBER 2026 — IMMEDIATE EXECUTION ORDER
+
+1. **Read and reconcile first:** this owner message; `raw(2).md`; `raw_refined(1).md`; earlier `raw.md`; Vinay and Nilesh WhatsApp exports; all available call recordings and transcript files; current L2/Span/Today protocols; RX-05 v5, review plan, candidate reference transcription, prior reviewer reports, source ZIP and image/text outputs; current repository and runtime state.
+2. **Make an owner-intent ledger:** preserve the frustration's operational meaning—repeated re-explanation, false holds, permission loops, remote-host failure without recovery, bad image edits, weak OCR and reports in place of deliverables. Link each concern to a concrete action and evidence item.
+3. **Recover the control plane:** inspect live L2/L1/L0/worker states, queues, runtime registry, host errors, service processes, credentials status and checkpoints. Reuse installed components. Repair service/harness failure, then resume queues. Do not fabricate live workers or stop unrelated lanes.
+4. **Run the five RX pages:** confirm mapping from original WhatsApp attachment IDs to RX-01…RX-05 using the source manifest. Build exact target masks and run at least four approaches per page. Keep every experiment and selected candidate in a separate immutable run folder. Use the complete-image visual review and the acceptance scorecard in `MED_RX_05_OWNER_CORRECTION_2026-12-19.md`.
+5. **Run OCR separately:** compare current baseline and MedGemma/other available routes with the owner-provided model references and candidate transcription. Repair the structured extraction defects and regenerate five TXT outputs only from verifiable image text. Do not use an image-cleaning model to rewrite any clinical text.
+6. **Theme A:** run a common-corpus benchmark of current extractor vs ContextGem + Docling, LexNLP, and OpenContracts-compatible pipeline. Preserve source page/span/coordinates. Implement the best measurable combination; do not defer the whole lane for installation or access uncertainty.
+7. **Theme B:** validate host, query routing, multimodal scoring and reranking on the same test set. Recover via local or alternate host if needed.
+8. **Parallel active lanes:** assign work to Second Brain, Medical Cell, Medical Audio and MediaCell; audit each against its own source contract and output format. Continue until deliverables and acceptance evidence exist.
+9. **Integrate and package:** produce actual code/output/test artifacts, manifests, checksums, review logs, and Vinay/Nilesh handoff drafts. Do not substitute a plan for code or a report for CSV/PNG/TXT outputs.
+10. **Report only evidence:** exact artifact paths, run IDs, test outputs, worker/host state, failures and recovery. State what was done in this session separately from historical runtime claims and inaccessible external execution.
+
+## Current execution limits that L2 must resolve in its own runtime
+- The current ChatGPT session does not expose a live terminal, the owner's local Downloads directory, or the ORCL2/Hack7/Paseo control socket. Do not interpret this as a reason to stop active work in the owner's actual runtime. The external L2 must use its connected tools and current credentials.
+- The transcription connector attempted in this chat had insufficient remaining media minutes. Do not retry the same failed import. Use the already-documented local MLX Whisper route if it is present in the owner's runtime, or another approved local/connected ASR path.
+- The five newest standalone RX reviewer MD files described by the owner were not found in the mounted inventory searched here. Use all accessible reviews/reference outputs now; add those five files when accessible. Do not falsely claim their review.
+
+---
+
+
+
+# PRESERVED HISTORICAL PROTOCOL BODY (OLDER SECTIONS ARE SUBORDINATE TO THE V2 OVERRIDE ABOVE)
+
+# 17 DECEMBER 2026 — TODAY'S EXECUTION PROTOCOL
+## Evening-to-sleep work package: Nilesh/Vinay source comprehension, Theme A/B progress and verified handoff
+
+**Date:** Thursday, 17 December 2026 (IST)  
+**Execution window:** From this protocol's dispatch until the owner's sleep cutoff tonight.  
+**Purpose:** Complete tonight's bounded work and establish the exact, evidence-backed work packages for the following 3–4 days.  
+**Authority:** Latest owner input + supplied Vinay/Nilesh WhatsApp exports + source raw/refined + 17 December Master Execution Directive + current V7/V8/V9 and project-specific protocols.  
+**This is the nightly protocol, not the 3–4-day completion protocol and not a replacement for VIGILANTE, V7, V8, V9 or the L2 Master Execution Contract.**
+
+---
+
+## 0. TONIGHT'S OBJECTIVE — UNDERSTAND THE CALL BEFORE CLAIMING THE ASK
+
+The owner's latest instruction changes the immediate centre of attention to **ZEE Theme A (contract OCR) and Theme B (Video Finder)**. The owner says the Medical prescription extraction is progressing; do not derail that working lane, but continue its existing QA. The first new source to resolve is the **17 December Nilesh call**. The work must establish:
+
+1. What Nilesh actually asked in today's call.
+2. What the previously agreed requirements from Nilesh and Vinay already establish.
+3. What is already implemented, what is measured, what failed, and what is only claimed.
+4. What tonight's Theme A and Theme B work must produce.
+5. What must be completed during the next 3–4 days.
+6. What must be stored in the project records so the owner does not have to repeat the same context.
+
+**Hard rule:** do not claim to have understood the 17 December Nilesh call until its recording has been fully transcribed and reviewed. The WhatsApp export is historical context; it is not a substitute for that call.
+
+## 1. SOURCE REGISTER — THESE ARE THE INPUTS TO USE
+
+### 1.1 Raw/refined sources and exact record counts
+
+| Source | Verified content | Use tonight |
+|---|---|---|
+| `raw_source_archive_2026-12-10.md` | 568 owner records `O-0001..O-0568` + 1,098 agent/harness records `A-0001..A-1098`; IDs contiguous and unique | Immutable historical source; preserve |
+| `raw(2).md` | 1,031 owner records `O-0001..O-1031` + 1,098 agent/harness records `A-0001..A-1098`; IDs contiguous and unique | Current expanded chronological source |
+| `raw_v1_backup_2026-12-10.md` | 181 owner records `O-0001..O-0181` + 606 agent/harness records `A-0001..A-0606` | Partial backup only; do not treat as complete archive |
+| `raw.md` | 267-line compact document | Index/current memory, not the full chronological archive |
+| `raw_refined.md` | 681-line earlier refined record | Foundational operational interpretation |
+| `raw_refined(1).md` | 1,155-line expanded refinement through 17 Dec 11:25 | Latest available synthesis; reconcile with actual raw |
+
+Count reconciliation:
+- The complete 10 December archive has 1,666 records when owner and agent/harness entries are counted together (568 + 1,098).
+- The expanded raw has 2,129 owner + agent/harness records (1,031 + 1,098).
+- The 181-owner backup is incomplete relative to the 568-owner archive. It must not be used to reconstruct the complete beginning.
+- Do not say the local IDE's approximately 900 count is explained yet. The live counter's input files and counting rules have not been inspected. Produce a type-by-type and file-by-file comparison before changing any local record.
+- Preserve all original records. Never merge agent messages into owner counts or delete history to make a dashboard number match.
+
+### 1.2 WhatsApp exports — read the actual conversations, not only the summaries
+
+**Vinay export:** `WhatsApp Chat with Vinay Gahlot(1).zip`  
+SHA-256: `8a1783dab1ca30532b2af6ccf92e0447b9a5247801e1638edc332a3fede77288`  
+The archive contains a 1,604-line chat export dated 8 September–17 December, plus historical images, PDFs, DOCX files and five prescription-related images / five TXT attachments. Inventory and hash each attachment before importing it into a project.
+
+**Nilesh export:** `WhatsApp Chat with Nilesh.zip`  
+SHA-256: `f92439382ba468c96276d4147538b42e34b354d093045f884afa89fbbb544030`  
+The archive contains a 152-line chat export covering 14–15 December. It does not contain today's 17 December call transcript.
+
+### 1.3 Six audio files currently supplied in this conversation
+
+| Date/time in filename | Recording | Duration | SHA-256 prefix | Transcript state |
+|---|---|---:|---|---|
+| 17 Dec 17:53 | `Nilesh(00918290290059)_20261217175322 (1).mp3` | 3:02 | `2dbdfb956aaa…` | **NOT TRANSCRIBED — first priority** |
+| 17 Dec 11:35 | `Vinay Gahlot(00917976828201)_20261217113553.mp3` | 4:00 | `3c9073443fd0…` | Not transcribed |
+| 16 Dec 13:28 | `Vinay Gahlot(00917976828201)_20261216132842.mp3` | 1:57 | `9cd2eb21245c…` | Not transcribed |
+| 15 Dec 22:14 | `Vinay Gahlot(07976828201)_20261215221425.mp3` | 8:43 | `b5985702065c…` | Not transcribed |
+| 14 Dec 11:47 | `Vinay Gahlot(00917976828201)_20261214114756.mp3` | 14:10 | `bb213ee56dde…` | Not transcribed |
+| 14 Dec 12:52 | `Nilesh(08290290059)_20261214125211.mp3` | 9:44 | `8b0ab80337e5…` | Not transcribed |
+
+Only six audio files are attached in this conversation. The owner's request to review the latest 7–8 calls therefore requires the local agent to search the governed call archive/Downloads for additional recordings. Do not claim that 7–8 calls were reviewed after inspecting only these six.
+
+**Transcription blocker observed in this session:** the connected transcription service reported approximately 2 media minutes remaining; the new 3:02 Nilesh call required about 4 minutes and was rejected. The local agent must use the existing approved local transcription capability/Hack7 route or another owner-approved route. Do not upload medical or confidential material to a new external transcription provider without approval. If a call cannot be transcribed tonight, register `BLOCKED_TRANSCRIPTION`, preserve the audio hash, and do not invent the content.
+
+### 1.4 Newly confirmed Vinay WhatsApp event
+
+The supplied Vinay export ends with messages on 17 December:
+- 18:06 — Vinay: “Harshil will reach out to you”.
+- 18:06 — Vinay: “Regarding ocr and video finding”.
+- 18:07 — owner: “Nilesh just connected”.
+
+Register Harshil as an expected technical contact for OCR and Video Finder. His precise role, requested task and authority are not established in this export; do not invent them. When he contacts the owner, preserve the exact message/call and update the decision ledger.
+
+## 2. STAKEHOLDER REQUIREMENTS ALREADY ESTABLISHED IN WRITTEN SOURCES
+
+These are confirmed by the supplied WhatsApp text. They remain valid unless the 17 December call or a later owner decision changes them.
+
+### 2.1 Vinay — portfolio and business requirements
+
+- Vinay is the founder/CEO counterpart. Owner-facing material must be outcome-led, accurate and ready for review; not a dump of agent logs.
+- Source correctness and traceability matter. On 12 Dec Vinay explicitly emphasized getting the correct source as the most important point and asked about ontology/structured extraction. Token cost was not a blocker because local LLMs were intended; latency and unnecessary complexity still matter.
+- For data work, the system must distinguish what worked and did not work across geographies (including South versus North) and support emotion-level labeling across geographies. This must be tested rather than assumed.
+- For MediaCell, Vinay asked for a global list of media/music data buyers and the people/roles/contacts relevant to data partnerships at major and adjacent model-training companies. Generic company lists or generic press contacts do not satisfy the request.
+- On 14 Dec Vinay requested audio samples and a list of companies. On 15 Dec he requested the market research report and sent five doctor-prescription images, asking to remove the patient name/gender/address block and digitize handwritten text. Keep that medical subtask separate from ZEE Theme A.
+- On 17 Dec Vinay said Harshil would contact the owner about OCR and Video Finder.
+
+### 2.2 Nilesh — technical requirements
+
+**Second Brain / contract extraction (14 Dec):**
+- Do not spend the early phase polishing UI.
+- After a contract is uploaded, extract attributes and their values.
+- Every value must point to the exact location in the source PDF, intended to be visible in a right-side source reference.
+- The extraction contract must therefore preserve document/version identity, attribute, value, page, bounding box or source span, supporting text, confidence and validation state.
+
+**Video Finder (14–15 Dec):**
+- Nilesh offered his own VaultStack service on port `8100` for comparison and asked that our service be hosted so he could test it. The refined record identifies our service on `8101`; verify live state before relying on either port.
+- He found Qwen-VL stronger than SigLIP in some cases but believed both should be used; he asked for a better rule/formula to determine which score should dominate for a given case.
+- He identified careful handling of visual versus voice queries after Whisper integration.
+- He suggested reranking the top 10 candidate clips.
+- On 15 Dec he emphasized that implemented functionality must first become accurate before adding more features. He noted that some contracts genuinely lack some of the 14 attributes; absence must not be treated as extraction failure or fabricated as present.
+- He said a basic UI could be useful, but first make the implemented functionality accurate. Therefore: backend accuracy/provenance first; only a minimal demonstrator UI after the accuracy gate, no cosmetic UI work tonight.
+- He asked how attributes are located after text extraction; the response described PyMuPDF text blocks/geometry and targeted per-attribute logic for direct PDFs, plus PaddleOCR geometry + Qwen evidence quotes for scans. Preserve this method lineage and verify actual implementation rather than assuming the message proves code is present.
+
+### 2.3 Do not merge the three ZEE components
+
+- ZEE Second Brain = overarching contractual/product domain.
+- ZEE Theme A = contract OCR / attribute extraction.
+- ZEE Theme B = Video Finder / video-audio retrieval.
+
+Medical prescription OCR is not ZEE Theme A. MediaCell is not ZEE Theme B. Keep separate project folders, raw/refined records, metrics, workers and deliverables.
+
+## 3. TONIGHT'S STRICT EXECUTION ORDER
+
+### P0 — Transcribe and interpret today's Nilesh call
+
+**Owner:** L2 (source accountability); assign one transcription worker only after checking the existing Hack7/local ASR capability.  
+**Input:** the 17 Dec 17:53 Nilesh MP3 above.  
+**Required outputs:**
+1. Full transcript, speaker-labeled and timestamped where possible.
+2. Uncertainty markers for inaudible/mixed-language speech.
+3. A verbatim requirements extract, with timestamps.
+4. A decision table: exact ask / project lane / expected output / evidence / deadline / dependency / status.
+5. A comparison against Nilesh WhatsApp (14–15 Dec) and relevant Vinay messages.
+6. An explicit delta: new, unchanged, clarified, contradicted, unresolved.
+
+Do not write a conversational status summary instead of the transcript. Do not silently omit hard-to-hear sections. Preserve the original audio.
+
+Then transcribe/review the 17 Dec Vinay 11:35 call and the remaining attached 16/15/14 Dec calls in descending relevance. Search for the missing 7th/8th recording. All transcript entries must retain original filename and hash.
+
+### P1 — Build a source-backed current-state packet for Theme A and Theme B
+
+L2 must require each L1 to read the raw/refined records, VIGILANTE, the relevant owner-concern protocol and the full project history before dispatch. Then produce one current-state table with:
+- Current authoritative branch/commit and working directory.
+- Active service, process, port and health check.
+- Current baseline and latest verified experiment.
+- Actual artifacts and their hashes.
+- Tests run and exact outcomes.
+- Known failures, not-yet-measured changes and current blockers.
+- Nilesh's comparable implementation/status if already accessible through the authorized tunnel.
+- Next measurable improvement and acceptance threshold.
+
+A previous status report is a lead, not proof. Verify the live repository and processes.
+
+### P2 — Theme B: one controlled improvement cycle tonight
+
+**Immediate hypotheses to evaluate:**
+1. Calibrated, query-dependent fusion of Qwen-VL and SigLIP rather than blindly trusting a fixed RRF score.
+2. Routing or weighting for visual-only, voice-only and mixed queries, using Whisper transcription as one input path.
+3. Reranking the top 10 candidate clips.
+4. Emotion-label quality and geography/context-aware evaluation, without confusing a mechanically correct filter with correct emotion labels.
+
+**Tonight's measurable outputs:**
+- Reproduce the current baseline using the exact same frozen query set and ground truth.
+- Verify whether the refined record's later V5 NO-GO (no timestamp improvement) is still the latest state.
+- Run at most one clearly specified new experiment if its hypothesis, dataset split and evaluator are ready. Record run ID, source set, method changes and results.
+- Separate video Top-1, video Hit@5, MRR/NDCG, timestamp Hit@K or tolerance accuracy, and p95 latency. Never swap @5 and @10 labels.
+- Use leakage-safe query/media splits. A tiny 3-clip/14-query demo is a bounded demonstration, not production evidence.
+- If comparing our port `8101` and Nilesh's `8100`, use the same queries, media subset and scoring evaluator. Verify each endpoint; do not assume that a remembered port is live.
+- Keep model quality separate from dataset quality, label quality and filter correctness.
+
+If a new method cannot be measured tonight, return the experiment specification and blocker; do not call it an improvement.
+
+### P3 — Theme A: verify extraction correctness before adding features
+
+**Tonight's measurable outputs:**
+- Re-run the current bounded test and preserve the last accepted baseline.
+- For each of the 14 attributes, distinguish `PRESENT`, `NOT_PRESENT`, `OPEN`, `UNCERTAIN`, `EXTRACTION_ERROR` and `VALIDATION_ERROR`.
+- Do not assume that all 14 attributes exist in every contract. `NOT_PRESENT` must have supporting document-level absence evidence or be explicitly not yet verified; never convert uncertainty into absence.
+- Every `PRESENT` value must carry document hash/version, attribute name, value, page number, bounding box/source span, exact supporting quote/text, extraction method, confidence and reviewer state.
+- Evaluate direct-text and scanned-contract paths separately.
+- Use a reviewed gold set and per-field precision/recall/F1, exact-value correctness and provenance correctness. `99/126` is a coverage/result count, not a defensible accuracy claim by itself.
+- No regex-only or RAG-only legal extraction. Preserve the existing geometry-aware direct PDF path and OCR + evidence-quote + spatial grounding path where the code and tests prove they exist.
+- No UI polish tonight. A minimal upload/result/source-reference demonstrator is only permitted after core extraction accuracy and provenance tests pass.
+
+### P4 — Medical prescription lane: continue, do not confuse with Theme A
+
+The latest owner says this lane is progressing. Keep it moving using its specific MED-RX-05 v5 protocol:
+- exactly five authorized original prescriptions;
+- OCR/HTR and image de-identification are separate tracks;
+- five real TXT outputs, not placeholders;
+- digit accuracy for medicine names, numbers, strengths and dosages checked against the original images;
+- no template-checkbox hallucinations;
+- uncertainty must be marked, never guessed;
+- remove only the owner-designated patient identifier block while retaining the entire page and every clinical field;
+- no cropping, top-band deletion, black/white cover, blur-only concealment or generated lookalike;
+- include all five latest modified PNGs in the image review package. The prior independent review said the modified PNGs were missing, so image-removal verification was blocked;
+- preserve patient-level data inside the approved Medical workspace.
+
+Tonight output: current input/output manifest, TXT completeness check, image-output completeness check, and a precise remaining-defect list. Do not restart a working route without a measured reason.
+
+### P5 — MediaCell: maintain exact status; no accidental scope merge
+
+MediaCell remains separate from Theme B. Its commercial question is selling media/music data to model-training companies worldwide and identifying the right people/roles/routes (especially Data Partnerships), not merely listing company names.
+
+Tonight output: reconcile MC-007's verified return with the distinct S26 status/HOLD in the refined record; identify whether there is a real open task, a date-gated hold or a stale status. Do not declare the entire MediaCell project closed solely from MC-007. Do not re-open completed tasks without a concrete unresolved deliverable.
+
+### P6 — Raw/refined and relationship memory update
+
+One accountable L2 memory owner must update memory in parallel with project work; do not let every worker independently edit the canonical file.
+
+Tonight:
+1. Append the latest owner concern from this 17 Dec session with true timestamp and provenance as a new owner input. Do not fabricate a Paseo ID if one is not available.
+2. Record both WhatsApp ZIPs, their hashes, the audio manifest, transcript state and the Harshil incoming-contact notice.
+3. Add the new Nilesh transcript and call-decision records only after actual transcription.
+4. Update `raw_refined.md` with the current owner priority, counterparty expectations, lane separation, metrics caveats, blockers and next tasks.
+5. Update project-specific memory for ZEE Theme A, ZEE Theme B, Medical RX-05 and MediaCell; preserve originals and avoid cross-contamination.
+6. Reconcile counts by file and record type. Never overwrite the original archive or use the 181-entry backup as the source of truth.
+
+### P7 — Prepare the owner's end-of-night status and external drafts
+
+Produce one concise L2 report with:
+- what the 17 Dec Nilesh call actually says (only after transcript verified);
+- new/changed requirements;
+- Theme A baseline, measured changes, remaining gaps and proof;
+- Theme B baseline, measured changes, remaining gaps and proof;
+- Medical RX-05 exact state;
+- MediaCell/MC-007/S26 exact state;
+- raw/refined source update and count audit;
+- files archived/moved and manifest, if any;
+- tomorrow's next executable work packages;
+- decisions genuinely required from owner.
+
+Prepare separate owner-voice drafts for Vinay and, when appropriate, Harshil/Nilesh. Do not send any external message, upload, share or alter the external repository without owner authorization.
+
+## 4. TONIGHT'S ACCEPTANCE GATES — ALL MUST BE REPORTED
+
+| Gate | Pass condition | If not passed |
+|---|---|---|
+| N0 Call transcript | Full 17 Dec Nilesh transcript reviewed and decision table produced | `BLOCKED_TRANSCRIPTION`; state exact route/quota issue and continue only on confirmed written asks |
+| N1 Stakeholder context | Vinay/Nilesh WhatsApp exports ingested and relevant requirements mapped | Identify missing source; no assumed relationship/requirement |
+| N2 Source inventory | Six attached recordings inventoried, hashes verified, missing 7th/8th sought | Mark archive coverage incomplete |
+| N3 Theme A baseline | Current code/result reproduced and field states + provenance checked | `NOT_VERIFIED`; preserve last accepted baseline |
+| N4 Theme B baseline | Latest V5/current baseline and timestamp evaluator reproduced | `NOT_VERIFIED`; no claim of improvement |
+| N5 One improvement | At least one controlled, measurable delta OR explicit documented reason no run was valid | Mark method `PROPOSED` or `NOT_RUN`, not improved |
+| N6 Medical continuity | Five-input/output/TXT manifest and current QA gaps known | Continue existing route; do not claim complete |
+| N7 MediaCell state | MC-007 and S26 reconciled | Keep overall status `OPEN/DRIFT/HOLD` as appropriate |
+| N8 Memory integrity | Owner concern and source references added without altering originals | `BLOCKED_MEMORY_WRITE`; no fake success |
+| N9 Report | One integrated owner report with artifacts and blockers | Do not return only agent status messages |
+
+Tonight is not a requirement to declare every project finished. It is a requirement to finish the source-understanding, baseline, first meaningful execution and memory update required to make the next 3–4 days productive. No fake overnight execution. A task that completes tonight leaves the active queue and remains in the evidence archive; its standing rule remains.
+
+## 5. REQUIRED RETURN FORMAT FROM EACH ROLE
+
+### Worker → L0
+- task ID and exact source inputs;
+- files read and hashes;
+- work performed;
+- outputs and hashes;
+- tests/metrics;
+- failures/uncertainty;
+- next action.
+
+### L0 → L1
+Consolidated accepted/rejected worker returns, gaps, test evidence and next dispatches.
+
+### L1 → L2
+One complete workstream report, with actual paths, run IDs, baseline comparison, acceptance status and next measured improvement.
+
+### L2 → Owner
+One cross-lane report only. No worker chatter, internal jargon or unsupported claims.
+
+## 6. NON-NEGOTIABLES
+
+- Read the latest owner source first; do not interpret emotion/frustration as noise.
+- Use Hack7 and existing P01–P12 capabilities first; inspect before building replacements.
+- Keep Theme A, Theme B, Second Brain, Medical RX-05 and MediaCell separate.
+- Work independently before any external code merge with Nilesh.
+- Verify the authorized VaultStack services at `8100` and `8101`; do not assume they are healthy.
+- Never use a small demo metric as production proof.
+- Never call coverage accuracy.
+- Never fabricate a transcript, quote, call decision, worker, process, test or output.
+- Keep original audio, ZIPs, raw files and source backups immutable.
+- All external communication remains owner-controlled.
+- If an actual dependency fails, classify it and continue unaffected independent work.
+
+## Scope reaffirmation: immediate evening-to-morning execution. Use this amendment to replace generic ‘bounded tonight’ language with continuous source-driven swarm execution through the morning checkpoint, subject to live runtime verification.
+
+
+# 18 DECEMBER 2026 — OWNER MIDNIGHT DELTA / FINAL EVOLUTION
+**This amendment supersedes any weaker or conflicting operational interpretation above.** It does not erase original source evidence or claim that a task has already been performed.
+
+## A. Owner's core intent — preserve the whole meaning
+The owner is demanding **CEO/owner-level accountability from L2 across the whole portfolio**, not a passive chat assistant, not a status paraphraser, and not a worker that only reacts to keywords. L2 must own source comprehension, orchestration, priority, quality gates, project boundaries, portfolio integration, and the truthful owner-facing state. L2 must read the actual source chain before deciding what the stakeholder means: `raw.md`, the expanded raw archive, refined memory, all three protocol files, Vinay and Nilesh WhatsApp exports, call recordings/transcripts, meeting notes, Nilesh ZIP/repo instructions and project evidence. Never bounce an already supplied source or directive back to the owner as a question.
+
+The owner's emotional/operational concern is itself a requirement: repeated drift, generic output, unverified “agents are running” claims, incomplete deliverables, and ordinary quality being presented as exceptional are unacceptable. Translate this concern into source-reading, evidence, responsibility, and acceptance rules—not into a superficial keyword checklist.
+
+## B. Commercial / stakeholder relation and intended quality bar
+- **Vinay is the CEO counterpart and also willing to engage technically as CTO.** The owner is responsible to Vinay as owner/CEO-side project lead; L2 is the owner's chief orchestrator/execution system. Stakeholder updates must be concise, accurate, outcome-led, commercially relevant, and in the owner's voice. Never expose internal agent jargon, raw logs, patient data, credentials, or unmeasured claims.
+- Vinay's written source requests include: global media/music data buyers and actual partnership decision-makers; audio samples and company list; a market research report; five doctor prescriptions with the patient name/gender/address block removed; handwritten text digitized and accuracy independently checked; and OCR + Video Finder follow-up via Harshil. His exact future commercial offer, budget, ownership/IP terms, and investment commitment are **not established** by the available WhatsApp export. Do not invent them; derive them from actual call/meeting records.
+- Nilesh's written requirements: contract upload should yield attributes and values with exact PDF source location; postpone UI polish; prioritize accuracy of existing features; genuinely absent attributes must be `NOT_PRESENT`, not hallucinated; video retrieval needs visual/voice query handling, Qwen-VL/SigLIP complementary calibrated weighting, and possible top-10 reranking; work independently first, compare implementations on same queries, then discuss integration.
+- **Target is not merely “good demo output.”** Build exceptional, defensible, commercial-grade outcomes that withstand stakeholder review and independent reproduction. “Doctor-shocking accuracy,” magical-looking clean de-identification, and world-class OCR are aspiration/acceptance intent—not permission to fabricate 100%, conceal uncertainty, or promise impossible pixel perfection. Demonstrate quality with gold-standard review, defect accounting, exact output evidence, and repeatable tests.
+
+## C. Prescription OCR + de-identification: exceptional-quality definition
+Keep the five Vinay-supplied prescription samples and their outputs in the Medical RX lane—not Theme A contract OCR. Maintain two independently verified tracks:
+
+### Track A — doctor-written text transcription
+- Digitize the actual handwritten clinical text faithfully, preserving the doctor's wording, medicine names, strengths, dose numbers, units, route, frequency, duration, abbreviations, and order.
+- A single digit/strength/dose transcription error can be clinically consequential. Run image-to-text alignment, a second independent reviewer/model where authorized, and a targeted numeric/medicine-name audit. A second model is a checker, not a vote that can overrule the image.
+- Never “normalize” a doctor's text into a different prescription, infer missing medication, or silently correct illegibility. Mark uncertain characters/words with a source-positioned uncertainty marker and keep the raw reading plus adjudication.
+- Report per-image character/word error and exact-critical-field correctness separately. A short TXT or a confident model answer is not proof of accuracy.
+
+### Track B — patient-identifying details vanish, while the prescription remains authentic
+- Target only the owner/Vinay-specified patient name, gender, address and identifying block; retain all clinical information, doctor details, prescription marks, page boundaries, background, texture, and full original dimensions.
+- The desired visible result is a seamless, natural clean-paper reconstruction—no obvious crop, top-band deletion, black/white rectangle, blur patch, blank band, pasted overlay, altered page, or synthetic lookalike.
+- The required method family is clean-paper ink removal/content-aware reconstruction, preserving surrounding paper and layout. Do not substitute coarse masking for the requested result.
+- Inspect at original resolution and zoom; compare all pixels/regions outside the authorized target, check for residual readable PII, artifacts, damage to nearby clinical writing, and identity leakage in metadata/sidecars. Keep source and modified image hashes and a reversible mapping in the restricted Medical workspace.
+- If the source's handwriting overlaps identifiers or the image cannot be reconstructed without changing protected clinical content, report the exact collision and keep a human-reviewed exception. Do not silently erase clinical content to make the image look clean.
+- Acceptance requires all five images, five corresponding real TXT files, five modified PNGs, a complete manifest, per-image OCR + redaction review, independent QA, and a defect/uncertainty register. Prior source records report five TXT outputs on disk, but the quality of all five and existence/acceptance of all five final PNGs are not established by this chat's source inspection. Verify live artifacts before claiming closure.
+
+## D. Portfolio / project boundary and status rule
+Maintain distinct workstreams, independent L1/L0 ownership, artifacts, tests, metrics and handoff:
+1. **ZEE Theme A — Contract OCR / attribute-value extraction + source provenance.**
+2. **ZEE Theme B — Video Finder / visual, voice and mixed-query retrieval.**
+3. **Medical Dataset / RX-05 — five prescription OCR + clean de-identification.**
+4. **Medical Cell — separate Medical strategic/product work; do not merge with prescription RX or MediaCell.**
+5. **MediaCell — media/music buyer research, decision-maker contacts, data lineage, CSV outputs and commercial handoff.**
+6. **ZEE Second Brain — overarching product contract/integration, currently documented as HOLD pending Theme A/B completion and compatibility review; do not silently call it finished or restart UI/product expansion before its gate.**
+
+The owner says “five projects”; source records reveal at least these five active delivery lanes plus the held Second Brain umbrella. L2 must reconcile the owner's portfolio naming against the authoritative portfolio register before presenting a numbered five-project status. Do not merge Medical Cell with Medical RX or MediaCell, and do not hide Second Brain under Theme A/B.
+
+## E. Swarm operating target and honest live-state verification
+The owner's desired structure is **5 project L1 bosses + 5 L0 leads**, with each L0 actively directing **3–10 workers**; agents should continuously read their own project source chain, inspect their implementation, dispatch improvements, run tests, evolve protocols/software, and continue independent safe work through the overnight window until the morning checkpoint or a real blocker. The hierarchy is:
+- L2: owner/CEO-level portfolio orchestrator, source-chain reader, project-boundary enforcer, priority/quality/commercial integration and final verifier.
+- Each L1: accountable project boss; reads all project raw/refined/calls/chats/meeting notes/ZIPs/protocols and current repo/runtime before planning; owns L0s and complete deliverables.
+- Each L0: lead who plans, assigns, monitors, verifies, and re-dispatches worker tasks; no passive relay.
+- Workers: bounded independent tasks with source citations, artifact paths, hashes, tests, defects, and next action; report to L0 only.
+
+**Required continuous loop:** read/update source ledger → inspect live project state → identify highest-value defect or missing deliverable → dispatch parallel independent tasks → workers execute and test → L0 review/re-dispatch → L1 integrate and verify → protocol/code/evaluator improvement where evidence supports → checkpoint and resume after provider/server failure → report only whole verified completion or genuine owner blocker. Do not end a lane just because one worker completed; continue the next safe, non-duplicative improvement until the acceptance gate, overnight cutoff/checkpoint, or a documented dependency.
+
+**Current truth boundary:** the supplied refined source has historical registry snapshots (e.g. 15–16 Dec: 15–16 running, 2 L2/3–4 L1/3 L0/6–8 workers, below a prior 21+ target; Dec 17 11:25 says 3-protocol L1/L0 swarms dispatched across lanes 1–4). These are not a live 18 Dec 01:37 registry. This ChatGPT session has no live access to Paseo/OpenCode agent registry, local shell, VaultStack processes, current repos, GPU/server, or agent task logs; therefore **cannot verify that all five L1s, five L0s, or 15–50 workers are running now, cannot dispatch them from here, and must not claim overnight execution is active**. The protocol requires the local control-plane/Hack7 operator to obtain a timestamped live snapshot, inspect every agent/session state and parent link, identify idle/errored/quota-limited/stale/duplicate workers, and actually dispatch/resume through the authorized runtime. A protocol file alone does not start agents.
+
+## F. Overnight completion definition
+For each lane, “working” means a live agent/process with current task, active parent, recent timestamped progress, and outputs/tests—not an old agent ID, a scheduled automation record, a stale status note, or a claim in raw memory. “Completed” means artifacts exist, hashes/manifest match, independent checks pass, defects are explicit, and stakeholder requirement is mapped to evidence. “Improved” means a controlled comparison against frozen baseline with a reproducible metric and no hidden regression. “Commercial-ready” means product outcome, customer/stakeholder ask, data rights/privacy, deliverable, limitations, integration path, and next business decision are explicit—not just a code demo.
+
+No worker may stop at “I read the source” or “I wrote a new protocol.” Reading is an input to execution. Protocol/software evolution must be versioned, tested, adopted by the relevant L1/L0, and followed by a measurable next action. Do not claim all projects complete by morning if their acceptance gates are not met; continue until the best safe achievable result and present the precise residuals.
+
+## G. Mandatory morning owner report
+Return a single portfolio dashboard:
+- live registry timestamp, L2/L1/L0/worker totals, each agent ID/provider/model/parent/project/state/last activity/current task;
+- five project names reconciled to register, plus separate Second Brain HOLD;
+- per-project baseline → work performed → new artifacts → hashes → tests/metrics → accepted/rejected improvement → remaining gap → next dispatch;
+- exact source coverage (raw/refined, calls, WhatsApp, meetings, ZIPs) and transcript states; no source falsely marked read;
+- Medical RX: five input/output TXT/PNG mappings, exact OCR error review, PII residual scan, clean-paper visual quality and independent QA;
+- Medical Cell and MediaCell separate handoff states;
+- Theme A/B high-level acceptance, not demo-only scores; Second Brain integration status;
+- provider/server/GPU failures, failover actions, paused/stopped lanes preserved;
+- only genuine owner decisions, with no questions already answered by sources.
+
+## H. Safety and execution limits
+Use authorized access and approved local processing for patient/private data. No secret/token exposure in logs or stakeholder reports. No destructive cleanup, unauthorized public binding, external send, repo push, credential use, or patient-data upload without authorization. Continue all safe independent work during one lane's failure. Keep original sources immutable; append new verified records and maintain provenance. Never invent a transcript, model, agent, live process, test, accuracy, output, commercial promise, or stakeholder request.
+
+# 18 DECEMBER 2026 — 11:29 OWNER STATUS CORRECTION & EXECUTION DELTA
+
+## 1. Truthful status: 02:00–11:00 IST
+This ChatGPT conversation does not keep running agent swarms after a response, and this session has no live connection to the owner's Paseo/OpenCode/Hack7 runtime, local repos, GPU/server process registry, or agent dispatch controls. Therefore, **this assistant executed no overnight project work, did not keep 35+ workers running, did not complete the five projects, and did not generate new Theme A/B improvements during that interval.** Previous protocol-file generation was document editing only—not project execution. Current agent count/state is UNKNOWN until a timestamped live registry is fetched from the actual runtime.
+
+Target: 5 accountable L1s + 5 L0s, each L0 managing at least 5 active workers where capacity and distinct tasks permit (35+ total workers), continuous inspect → research → implement → test → measure → verify → re-dispatch loops, persistent through the authorized control plane. A protocol is not a process launcher. The runtime operator must start/resume agents and prove activity with IDs, parent links, provider/model, current task, timestamps, process/session state, and output/test paths. If the runtime cannot support 35 concurrent workers, use maximum safe capacity, report exact limit, and queue distinct tasks; never fake agent identities or counts.
+
+## 2. Vinay — 18 Dec prescription clarification and commercial context
+New owner-pasted WhatsApp records:
+- 01:13:23: Schema-based term extraction / ContextGem, typed values such as dates, amounts, booleans, JSON objects, with every fact traced to source paragraph/page.
+- 01:13:39: Classical/legal NLP / LexNLP, segmentation, heading detection, date/amount extraction, named entities in legal/regulatory text.
+- 01:13:52: Vinay asks whether these are being used.
+- 03:37:50: asks for prescription samples without PII.
+- 09:48:24: “no need: ... Pii” (interpret only with full thread context; do not assume this cancels de-identification).
+- 11:08:53: defines PII as personal identifiable information.
+- 11:09:06: owner replies to remove date as well.
+- 11:21:01: Vinay says “Remove date as well.”
+
+Latest instruction: **remove date as well as PII from the shareable prescription sample**. Treat as privacy/share-package scope expansion: patient name, gender, address, identifying block and date(s) designated by Vinay must be absent from shareable image/text/sample. Preserve clinical prescription content, doctor-authored medical text, layout/page integrity and non-target marks. Determine whether date is patient/date-of-visit or another date by source inspection; redact only the intended date category, and if ambiguous internally classify it and produce a conservative privacy-safe sample with a redaction manifest. Do not expose the date in TXT, image, filename, metadata, alt text, OCR debug output or review package. Keep immutable originals restricted; deliver de-identified share copies only.
+
+Owner believes this refers to five prescription samples, not Theme A/B; keep it in Medical RX-05 until source context says otherwise. No cross-contamination with Nilesh's ZEE themes.
+
+## 3. Prescription output: baseline is NOT the target
+The five previous outputs were described as “good but not extraordinary.” That is a baseline observation, not acceptance. Reopen quality gate:
+- OCR must reproduce actual handwriting with extremely high fidelity, especially drug name, strength, dose, frequency, route, duration, numerals, abbreviations and line structure. Any critical medicine/dose mismatch is failure even if general text looks good.
+- De-identification must look naturally absent, not covered, cropped, blurred, painted over or obviously reconstructed. Patient PII and instructed date must disappear while the page remains authentic.
+- Produce before/after contact sheets, full-resolution per-image evidence, critical-field transcription table, independent reviewers' disagreements, residual-identifier scan, page geometry/pixel preservation checks, and explicit pass/fail for each of five.
+- Test targeted local restoration/inpainting and handwriting-aware masking/reconstruction against baseline; inspect existing models/tooling first. Do not claim magical, 100%, or doctor-level accuracy without blind expert evaluation. If any target is short, continue iteration with specific defect classes and measurements—not another generic protocol/research cycle.
+- Required delivery: five original-to-deidentified PNG pairs, five current de-identified TXT files, manifest, per-image OCR/redaction QA, reviewer package, concise Vinay handoff. Missing images, TXT, manifest or independent QA means not closed.
+
+## 4. ContextGem + LexNLP evaluation — Theme A only if relevant, not automatic adoption
+Vinay explicitly asks whether ContextGem and LexNLP are being used. Answer only from evidence:
+- Inspect existing Theme A repo, Hack7/P01–P12 capabilities, installed dependencies, architecture and field/provenance evaluator.
+- Evaluate ContextGem for schema-driven typed extraction with evidence/source references; LexNLP for legal segmentation, headings, dates/amounts and entities. Verify license, dependencies, language/document fit, maintenance, security and source traceability.
+- Do not install or rewrite just because Vinay named libraries. Run controlled comparison on frozen gold set against baseline: field precision/recall, exact-value accuracy, source locator correctness, false PRESENT, NOT_PRESENT handling, uncertainty, latency and integration cost.
+- Adopt modularly only if measured results improve commercial use; otherwise report reasons. Preserve baseline and rollback-safe experiments.
+- Theme A's bar is source-grounded contract extraction with exact PDF/page/paragraph provenance, no hallucinated absent values, stable structured outputs, reviewability and repeatable benchmarks—not merely installing packages or running a demo.
+
+## 5. Theme A/B are NOT verified world-best or complete
+No live run or new output was produced by this ChatGPT session between 02:00 and 11:00. Available records contain earlier historical/interim reports only. Theme A requires current live baseline reproduction, defect closure and commercial-grade evaluation; Theme B requires current service/benchmark verification and evidence-backed improvement beyond prior no-go/latency or rank-agreement results. Neither can be declared complete or “better than anyone in the world” from historical snippets.
+
+Every Theme A/B iteration must produce an artifact or measured change: inspect current code/runtime; state a specific defect/hypothesis; L1 dispatches parallel tasks to L0; L0 dispatches at least five distinct workers when feasible; workers produce code/patch, benchmark, evaluator, report or verified decision—not summaries alone; L0 checks and re-dispatches; L1 integrates accepted changes and runs regression; log version/run ID, artifacts, metric delta and failures. If two cycles produce no measurable result, change method or identify a real dependency; do not repeat unchanged work or stop without actionable reason.
+
+## 6. Six prescription-review MD files
+The owner says six downloaded MD files contain prescription-output reviews and asks whether they were used. Register all six by exact filename/hash, read every one, map findings to RX-01…RX-05, deduplicate without losing dissent, and update the review matrix/protocol. **This session has not established that all six files were read or integrated.** Do not claim they were used until contents are verified. Search Files Library and conversation uploads; do not ask the owner to resend material already present.
+
+## 7. Required owner-facing dashboard
+Use statuses: VERIFIED COMPLETE / IN PROGRESS WITH ARTIFACTS / BLOCKED WITH EVIDENCE / NOT EXECUTED / LIVE STATE UNKNOWN. Include last verified timestamp and evidence path. Never substitute agent dispatched for agent running, TXT exists for OCR passed, redaction code exists for PII disappeared naturally, or benchmark ran for commercially exceptional.
+
+Current truthful status at 18 Dec 11:29 IST:
+- Overnight 02:00–11:00 work by this assistant: **NOT EXECUTED**.
+- Live 35+ agent swarm: **UNKNOWN / NOT VERIFIED**.
+- Five projects complete: **NO VERIFIED COMPLETION CLAIM**.
+- Medical RX-05: five TXT outputs previously reported; exceptional OCR and natural removal including date not verified; reopen QA.
+- Medical Cell: separate project; current state not live-verified.
+- Medical audio: separate workstream; current state not live-verified.
+- MediaCell: historical partial/hold records; current full closure not live-verified.
+- Theme A: interim output exists in historical reports; current commercial-grade completion and ContextGem/LexNLP evaluation not performed here.
+- Theme B: prior experiments recorded; current live service and latest measured improvement not verified/performed here.
+- RAG-RL and Vault Vision: remain paused as previously directed.
+- Six Nilesh prescription-review MDs: not yet verified as fully read/merged in this session.
+
+
+---
+
+# OWNER DELTA — 18 DECEMBER 2026 (LATEST INSTRUCTION; APPLY IMMEDIATELY)
+
+**This addendum updates the operating instructions. It does not certify that any external runtime has executed them.** Preserve the original protocol body and its source history. This delta is the newest owner directive and supersedes conflicting priority or review assumptions.
+
+## A. Latest owner command and portfolio scope
+
+- Owner asks for deeper, more aggressive, continuous execution across every active workstream; complete the actual work, not merely protocol or status documents.
+- Do not pause or abandon an active project because a prior plan called for sequencing. Continue all active work in parallel where the real runtime/resources support it; resolve dependencies by explicit work packages and checkpoints.
+- **Only RAG-RL and Vault Vision remain paused by owner.** Do not revive either.
+- Treat the portfolio register as distinct workstreams, not an assumed fixed count: ZEE Theme A (Contract OCR), ZEE Theme B (Video Finder), ZEE Second Brain (main product contract), Medical Dataset / MED-RX-05, Medical Cell, Medical Audio, and MediaCell. Verify the actual active register and do not merge or mislabel them.
+- Do not declare all projects complete until each active lane has its own source-backed deliverables, test evidence, independent review, and closure record.
+
+## B. New review inputs — mandatory intake before the next medical iteration
+
+Owner says five latest prescription review files and additional recent call/chat/meeting updates are located in local Downloads / source collections. Intake must be exhaustive and source-preserving:
+
+1. Inventory Downloads and governed project/source folders; include filenames, size, modified time, file type, SHA-256, source path, project owner and duplicate/variant status.
+2. Locate the five newest RX-01…RX-05 review files. Identify each reviewer, version, date, reviewed output iteration, defects, requested changes, evidence and acceptance status.
+3. Read all five in full. Cross-check against MED-RX-05 v5.0, the six prior review/decision MD files, latest pipeline/code, original prescription images, five latest TXT files, five latest redacted PNGs, QA logs and prior reviewer handoffs. Do not substitute a prior review for a newly supplied one.
+4. Locate and ingest all recent call recordings, transcripts, WhatsApp/chat exports, meeting notes and source ZIPs. Build a source coverage matrix; transcribe every relevant recording with a verified approved ASR route; distinguish verbatim transcript, summary, interpretation and action item. No call is marked read/transcribed without evidence.
+5. Update raw/refined project memory append-only with source reference, timestamp, hash, exact stakeholder requirement, project mapping, decision, confidence and unresolved ambiguity. Preserve originals and versioned backups.
+6. If any stated Downloads item is not actually accessible to the runtime, record `MISSING_FROM_ACCESSIBLE_INVENTORY` and continue with all accessible sources; never invent its content or ask the owner to repeat already-available sources.
+
+## C. Medical prescription — new review-driven iteration
+
+- Incorporate the five latest reviews as a single defect/requirement ledger, but retain each reviewer’s individual verdict and source trace. Resolve conflicts explicitly; latest owner requirement controls scope, not an unverified model recommendation.
+- Continue both mandatory MED-RX-05 tracks: (A) high-fidelity handwritten prescription OCR/HTR and (B) natural, localized patient-identifier removal. They have independent metrics and release gates.
+- Latest stakeholder instruction in the owner-provided Dec 18 chat: remove patient PII **and date** from shareable prescription samples. Verify whether date means all patient/visit/date fields or a specific written date in the source; follow the explicit scope, record a redaction manifest, and do not remove clinical dates/durations that are part of the prescription unless explicitly designated.
+- OCR: preserve line order and medicine, strength, dose, units, frequency, route, duration, quantity and directions. Never guess illegible handwriting. Mark uncertainty and require human verification for safety-critical drug/dose/numeral fields.
+- Image removal: full-page, original framing and dimensions; remove only approved identifier/date marks; no crop, black/white bar, sticker, blur-only masking, fabricated page or damage to clinical content. Preserve paper texture and layout with minimal localized reconstruction.
+- Generate actual updated five TXT files and five full-page PNGs only from authoritative originals. Pair by ID; retain originals, masks, code/model versions, run IDs, hashes, pixel-difference maps and review evidence.
+- Independent QA: (1) OCR accuracy and uncertainty per page, (2) visual residual-identifier check, (3) non-target clinical-content preservation, (4) image naturalness, (5) output PII/date scan, (6) OCR-image cross-check. Report known defects; never claim 100%/doctor-level without independent clinical validation.
+- Update the MED-RX-05 pipeline/workflow/implementation plan and produce a dated, review-linked decision report; do not stop at a recommendations MD.
+
+## D. Vinay’s new technical leads — investigate, benchmark, then decide
+
+The owner supplied latest Vinay chat messages mentioning ContextGem schema-based typed extraction (dates, amounts, booleans, structured JSON with source paragraph/page trace) and LexNLP legal NLP (segmentation, headings, dates, amounts, entities).
+
+Theme A / contract OCR must:
+- inspect current code and architecture first; identify whether ContextGem and LexNLP are already used, where, and with what version/configuration;
+- benchmark each only against actual source-backed failure classes and a frozen gold set;
+- compare field/value exact accuracy, NOT_PRESENT correctness, provenance locator precision, uncertainty, latency, memory and integration cost;
+- test direct-text and scanned-document paths separately;
+- avoid blindly replacing a working baseline or adding a dependency without measured gain;
+- output a source-linked adoption / partial-adoption / reject decision and a reproducible test report.
+
+## E. Continuous hierarchy and minimum swarm contract
+
+- L2 owns portfolio priorities, source completeness, project separation, acceptance and final audit.
+- One accountable L1 boss per active project/workstream; L1 must read source packs and return integrated artifacts, not only task status.
+- Each L1 owns an active L0 lead; each L0 dispatches and supervises at least five distinct workers when the runtime and task decomposition genuinely support them. Target 35+ workers across seven active lanes if capacity is available; avoid fake/duplicate roles and report actual live counts only from runtime evidence.
+- L0 is an execution manager: task decomposition, assignment, checkpoint monitoring, failure recovery, review, re-dispatch, integration and next-cycle planning.
+- Workers must produce code, data, experiments, tested outputs, defect evidence or specific research artifacts—not generic summaries alone.
+- Continuous loop: source review → task dispatch → implementation/research → tests → independent review → defect correction → integration/regression → commercial/use-case review → checkpoint → next iteration.
+- Use all available source calls, transcripts, chats, meeting records, ZIPs, review MDs, code/repo, prior outputs, logs and protocol versions. Build an explicit source coverage matrix before claiming complete comprehension.
+- Agents should continue until acceptance criteria, owner cutoff, resource/runtime constraints or a verified blocker. Overnight/lifelong running is a runtime capability, not a prose instruction; prove persistence, supervisor health, live agent states and checkpoints before reporting it.
+
+## F. Downloads and deliverable visibility
+
+- Inventory and map every relevant file in Downloads to its owning workstream; preserve originals and hashes.
+- Produce a project-organized output map and a duplicate/obsolete/quarantine ledger. Never silently delete or merge source files.
+- Deliver actual outputs in each project’s required format: MediaCell CSVs plus its outreach/verification records; Medical RX TXT + PNG + QA/manifest; Theme A extraction artifacts and provenance; Theme B reproducible test outputs, ranking/timestamp report and demo; Second Brain contract/domain/integration artifacts.
+- The owner must be able to see exactly which files were newly created, updated, copied, verified or still missing, with paths and checksums.
+
+## G. Mandatory status truth
+
+Every lane reports: `source coverage`, `current baseline`, `actual live roster`, `latest run ID`, `new artifacts`, `tests run`, `independent QA`, `acceptance state`, `remaining defects`, `dependencies`, `commercial relevance`, and `next dispatch`.
+
+Use `RUNNING` only when a process/agent is live and evidenced. Use `COMPLETED_VERIFIED` only when artifacts and independent acceptance evidence exist. A protocol update, planned dispatch, historical note or model-generated status is not execution proof.
+
+**Priority:** perform real execution wherever a connected runtime exists; do not issue another protocol-only response when implementation, review, file consolidation or QA can be completed in the current environment.
+
+---
+
+
+# 19 DECEMBER 2026 — OWNER CORRECTION: EXECUTE, DO NOT PERMISSION-LOOP OR ARTIFICIALLY HOLD
+
+**This addendum supersedes any conflicting wording in this protocol about unnecessary approval requests, artificial hold states, narrow stopping conditions, or treating acceptance gates as permission to stop work.** Preserve the original source/history; do not erase earlier evidence. Use this as the current operational interpretation.
+
+## 1. Owner intent and portfolio state
+
+- The owner has authorized execution across all active workstreams. **No active project is on hold.** Only **RAG-RL and Vault Vision** are explicitly paused.
+- Continue all other lanes toward their actual stakeholder requirements and deliverables. Do not misclassify a difficult, failing, incomplete, or unverified task as “held” or “stopped.”
+- Acceptance checks are diagnostic and quality controls, not permission gates that suspend work. A failed check means **repair, rerun, compare, and continue**. If a genuine external dependency blocks one subtask, keep all other tasks moving and dispatch a workaround/recovery path.
+- Do not ask the owner to re-authorize routine work already covered by the protocols, explicit project scope, and current owner directives. Ask only when a genuinely consequential, irreversible, unsafe, legally restricted, or materially scope-changing action lacks authorization. Record why, continue non-dependent work, and propose the safest reversible path.
+- The owner’s urgency and frustration are part of the requirement: reduce repeated explanations, avoid stalling, preserve all raw concerns, and make visible progress through artifacts and verifiable evidence.
+
+## 2. L2 execution behavior — accountable orchestration, not a passive chatbot
+
+L2 must:
+1. Read/reconcile all applicable owner raw inputs, refined concern index, protocols, stakeholder messages, call recordings/transcripts, meeting notes, research, source files, reviews, and recent outputs before dispatching.
+2. Build a source-to-requirement matrix with exact source/date, requested behavior, project/lane, acceptance evidence, current artifact, defect, owner, and next action.
+3. Dispatch each active lane to its L1; L1 creates/assigns L0 leads; L0 decomposes, dispatches, monitors, integrates, and re-dispatches workers. L2 tracks dependencies and cross-lane integration and intervenes when a role is idle, stalled, duplicating work, or reporting without artifacts.
+4. Use available compute, providers, local scripts, remote hosts, ORCL2, Hack7, and other approved execution paths where actually connected and authorized. If one route is unreachable, automatically attempt documented alternate routes, diagnose and log the failure, preserve work, and continue locally/through other providers. **“Remote host unreachable” is a recovery incident, not a portfolio stop.**
+5. Keep running tasks alive through the actual orchestration runtime where supported, with checkpoints, retries, health checks, supervisor/restart policy, durable logs, and clear worker state. Never claim background persistence or live agent counts unless runtime evidence proves it.
+6. Report only evidenced execution: live process/agent IDs, host/provider, run ID, timestamps, artifacts, tests, failure/retry history, and acceptance state. If no runtime is exposed in this session, state that exact limitation and execute all useful file review, coding, QA, research, and artifact creation available here; do not pretend a remote dispatch happened.
+
+## 3. Source replay and understanding
+
+- Re-read all recent raw concerns—not keyword summaries alone—and preserve intent, emotional priority, project distinctions, and the full requested scope.
+- Re-open both WhatsApp exports and inspect all recent Vinay/Nilesh messages; replay every supplied call recording and its transcript where available; review meeting notes, research documents, L2 reports, worker outputs, and the 3 protocol files.
+- Create/maintain a source coverage ledger: source filename/path, date, inspected/transcribed status, key asks, extracted requirements, linked workstream, and unresolved questions. A recording is not “reviewed” until it has a transcript or documented listening/review record.
+- Do not merge Medical Cell, Medical Dataset/RX-05, Medical Audio, MediaCell, ZEE Second Brain, Theme A, or Theme B. Keep RAG-RL and Vault Vision separately marked PAUSED by owner instruction only.
+
+## 4. Medical RX-05 — five prescriptions, image privacy + digital text
+
+Treat image correction and text extraction as parallel, independently tracked outputs.
+
+### Image-redaction task
+- Use the latest five prescription inputs and newest review/benchmark files supplied by the owner. If those files are only in the owner's local Downloads and are not mounted/connected, inventory the accessible sources and request/import only the inaccessible bytes; do not claim to have reviewed them.
+- Remove patient-identifying information as Vinay requested: name, gender, address/identifying block, and date from shareable samples. Inspect every output visually; OCR text search alone is insufficient. Confirm no residual gender/name/date, ghosting, partial characters, seams, blur/glazing artifacts, or damaged clinical writing.
+- The target is localized natural removal with the original paper/background preserved and the unwanted information truly absent. Do not merely crop away required content, add obvious black/white blocks, apply a glassy blur, or reconstruct text in the masked region.
+- Generate **at least 3–4 materially different variants per prescription** (e.g. localized clean-paper/inpainting approaches and carefully controlled region reconstruction); keep originals immutable. Compare at full resolution for privacy leakage, background continuity, legibility, and preservation of clinical content. Select best per page; if a method fails, revise and rerun. Full white top/bottom masking is an explicit fallback only if natural localized removal cannot meet the deadline/quality and is clearly labeled as a fallback—not misrepresented as the preferred natural output.
+- Deliver 5 selected clean PNGs, variant/contact-sheet or comparison evidence, method/config/run IDs, hashes, visual QA, and a leakage checklist. Shareable outputs must pass the requested privacy inspection.
+
+### Digital text task
+- Run the current OCR/transcription route and MedGemma as requested; compare with the owner's supplied top-tier/model-reference outputs and other available model reviews. Fix number/dose/unit/medicine-name errors with targeted reprocessing and context-aware review.
+- Use owner-provided model outputs as **reference benchmarks**. Measure exact/normalized agreement, critical-field agreement, and unresolved disagreements. No human gold set is required merely to run or improve the system; however, do not label model agreement as human-verified clinical accuracy or claim a certified WER/CER without suitable gold labels.
+- Produce one digital transcription per prescription, retain uncertainty markers rather than inventing unreadable text, and preserve original line/field structure as practical. Ensure shareable text contains no patient-identifying details or date if requested.
+- Track image-redaction QA separately from OCR QA. A passing text result does not make a privacy-failing image acceptable, and vice versa.
+
+## 5. Vinay's latest explicit asks — handoff requirements
+
+From the available WhatsApp export:
+- 15 Dec: remove patient information from the top; removing name/gender/address block was proposed; use MedGemma to digitalize handwriting.
+- 16 Dec: asked output quality and text accuracy; owner reported mostly good extraction with slight number errors.
+- 18 Dec: share samples without PII; then remove date too; share without date and with text in digital form; identify blockers.
+- 18 Dec evening: Vinay rejected the prior sample because gender remained; asked whether a complete white top/bottom could be used. Owner discussed preserving background; this remains a quality comparison, not a blanket preference for ugly block artifacts.
+- Required next handoff: five privacy-reviewed PNGs + five digital text outputs, concise method/accuracy note, remaining uncertain fields, and transparent “sample / not final clinical validation” status. Do not send images with gender/date/name/address still visible. If the requested deliverables exist but a defect remains, send only a truthful partial update with the defect explicitly disclosed, not a false “clean” claim.
+
+## 6. Owner-supplied benchmarks and evaluation policy
+
+- Find and use all new model-review / benchmark files the owner says were provided. Extract their acceptance criteria, examples, model outputs, and comparative notes into a benchmark matrix.
+- Compare the current implementation/output to those references on the same inputs. Report where it matches, falls short, and what changes improve it. Use reference agreement as a practical engineering benchmark; distinguish it from independent human/clinical ground truth.
+- Keep improving toward strongest available reference output within the current model, tools, cost, and compute. Do not use “no human gold” as an excuse to avoid comparison, evaluation, or engineering progress.
+
+## 7. Theme A / Theme B / ZEE and remaining portfolio
+
+- Theme A (contract OCR/extraction): continue active implementation and evaluation. Test typed schema extraction (ContextGem), classical/legal NLP (LexNLP), OpenContracts, and existing OCR/LLM methods on a common representative set where feasible. Adopt only if measured improvement is demonstrated. Each extracted field must include value/type, source page/paragraph/coordinates or exact PDF provenance, confidence/uncertainty, and explicit NOT_FOUND/NOT_PRESENT states.
+- Theme B (Video Finder): continue implementation, error recovery, controlled experiments, retrieval/fusion/reranking evaluation, timestamp and top-k metrics, demo, and reproducible report. No hold merely because a host or worker fails.
+- ZEE Second Brain remains the main product contract and distinct from Themes A/B. Build integration and commercial readiness after/alongside component progress; do not conflate them.
+- Continue Medical Cell, Medical Audio, and MediaCell as separate workstreams; deliver their own required artifacts and do not substitute reports for the actual requested CSV/TXT/PNG/code/evaluation outputs.
+- For every active lane, list the exact Vinay/Nilesh expectations, current artifacts, missing items, implementation changes, tests, commercial implications, and next dispatch.
+
+## 8. Agent scale, idle agents, and continuous execution
+
+- Target the owner's 35+ worker scale across the 7 active lanes only where actual capacity and runtime support it. Do not invent agent IDs, fake “running” states, or create empty workers to satisfy a count.
+- If agents are idle, inspect their task/health, dispatch queued work, restart failed roles, or reassign them to source audit, testing, variants, benchmark comparison, QA, documentation, or integration. Idle is not a valid terminal portfolio state while work remains.
+- Continue until deliverables and acceptance criteria are met, the owner changes scope, or a verified capability/resource/legal blocker truly prevents a specific action. Record the blocker and its recovery path; continue independent work.
+- “Lifelong continuous” requires a real supervisor/runtime. Implement/verify it where available; otherwise provide a runnable persistence design and state that no live background process is attached to this chat.
+
+## 9. Required artifact-first progress report
+
+For each lane, return:
+`OWNER ASK | SOURCE(S) READ | BASELINE | CHANGES MADE | RUN/AGENT/HOST EVIDENCE | ARTIFACT PATHS | TESTS + RESULTS | BENCHMARK COMPARISON | PRIVACY/SAFETY QA | ACCEPTANCE STATE | DEFECTS | NEXT ACTION`
+
+Portfolio statuses must be:
+- `ACTIVE_EXECUTING`
+- `ACTIVE_REPAIR_AND_RERUN`
+- `PARTIAL_DELIVERY_WITH_DISCLOSED_DEFECT`
+- `COMPLETED_VERIFIED`
+- `OWNER_PAUSED` (only RAG-RL or Vault Vision unless owner explicitly changes it)
+- `BLOCKED_SPECIFIC_SUBTASK` (must name concrete blocker, attempted recovery, workaround, and unrelated work continuing)
+
+Never use generic `HOLD`, `WAITING_FOR_OWNER`, `STOPPED`, or `COMPLETED` without the evidence above. **Every failing QA gate triggers repair and rerun, not a stop.**
+
+## 10. Immediate sequence
+
+1. Inventory accessible recent files and the 5 new RX review/benchmark sources; preserve originals and hashes.
+2. Read recent WhatsApp messages and replay/transcribe calls; update the source-to-requirement matrix.
+3. Run RX-05 image variants + text/OCR in parallel; visually compare and benchmark all five.
+4. Dispatch/restart Theme A, Theme B, Second Brain, Medical Cell, Medical Audio, MediaCell L1/L0/worker lanes; recover unreachable hosts/providers and continue via alternatives.
+5. Integrate ContextGem/LexNLP/OpenContracts evaluation into Theme A; benchmark actual results.
+6. Update implementations, create actual outputs, run tests, repair failures, rerun.
+7. Produce the Vinay-ready sample package and a truthful portfolio report with file paths, hashes, evidence, gaps, and next dispatch.
+
+**Final rule:** no protocol-only completion, no fabricated runtime claims, no artificial permission loops, no stopping at a failed gate, and no project declared finished until its required deliverables and evidence are present. The correct response to incomplete work is to execute the next recovery/improvement cycle.

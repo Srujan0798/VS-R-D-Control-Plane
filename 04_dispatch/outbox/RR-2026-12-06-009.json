@@ -1,0 +1,50 @@
+{
+  "packet_id": "RR-2026-12-06-009",
+  "supersedes": null,
+  "source_event_id": "2026-12-06_rr_008_verified_001",
+  "created_at": "2026-12-06T21:38:00+05:30",
+  "target_project": "rag_rl",
+  "target_agent_id": "2b688a1f-b057-4c4b-8c8c-221cdbfe95b2",
+  "classification": "ADOPTION_EVIDENCE_MEASUREMENT",
+  "priority": "MEDIUM",
+  "summary": "Srujan directed 2026-12-06 ~20:45 IST: do not stop, keep leads working (route change if a model runs out). RR-009 builds the adoption evidence package for the D1 inverted-index BM25-20 ranker that RR-2026-12-06-007 measured (all bars MET: 3.261s vs 6.506s registered bar, coverage identical to BM25-20, 0 wrong — L1-verified). The one evidence leg not yet run over D1 is the certifier: run engine/certify_v3.py (read-only sidecar, RR-004) over the figures bound from D1 pools and report certified/false-alarm/mutation results against the v18 full-scan certifier baseline (165/165 certified, 0 false alarms, 330/330 mutations caught). Adoption itself remains Srujan's decision; this packet changes no engine, scorer, pool registry or default.",
+  "source_evidence": {
+    "d1_measurement": "RR-2026-12-06-007 (L1-verified PASS): D1 total 3.261s (range 3.202-3.332) vs R same-run 5.326s and registered bar 6.506s; ranking 2.895s->0.825s; coverage 37 bound / 132 known-key / 0 wrong / 14 passing identical to BM25-20; pool identical 18/18 rooms",
+    "d1_artefacts": "private/experiment/n2/retrieval_pool_cheaper_ranker_v18.json (sha256 2e0c6c20...), private/experiment/n2/cheaper_ranker_pools/ (54 corpora, manifest 528f9761...), runner private/experiment/n2/retrieval_pool_cheaper_ranker_v18.py (aa5c4fda...)",
+    "certifier_baseline": "RR-2026-12-06-004 (L1-verified): certify_v3 on 19 v18 rooms — 165 clean bound figures, 165 certified, 0 false alarms every room, 330/330 wrong-year/wrong-scope mutations caught, fixtures 9/9",
+    "certifier_source": "engine/certify_v3.py read-only sidecar (frozen engine v18 untouched by certifier work in RR-004); certify_v2.py sha256 0cb7ed3cf3f5e305efb4362a4e93855ae59af0657b82c5110dcd92f27664d911"
+  },
+  "instructions": [
+    "Skill block first, then read this packet, 05_returns/rag_rl/RR-2026-12-06-007_return.md and the certify_v3 interface in engine/certify_v3.py (input format it consumes).",
+    "Task 1 — Produce D1 bound-figure inputs without touching frozen artefacts. The certifier consumes bound-figure JSONs; RR-007's runner already scores D1 pools through the frozen scorer. Reuse that runner's D1 path (import, do not edit frozen files; write any new driver under private/tmp/ or private/experiment/n2/ as a new file) to emit, per room, the bound figures D1 produces over the 18 keyed rooms. State exactly which rooms produce bound figures (NTPC under D1/BM25-20 binds 1 of 3 — its bound figures are certifier inputs too) and confirm the emitted bound count reconciles with RR-007 (37 bound balance sheets; known-key 132) before certifying anything.",
+    "Task 2 — Certifier pass. Run engine/certify_v3.py over the D1 bound figures for all 18 rooms. Report per room and aggregate: bound figures presented, certified, false alarms (must be 0 for adoption evidence; report any alarm verbatim with page/fact), and the held-out fixture result (9/9 expected). If certify_v3 cannot consume D1 outputs without a format adapter, write the adapter as a new private file and disclose it; never edit certify_v3.py or the frozen scorer.",
+    "Task 3 — Adoption evidence memo (inside the return). One table: full-scan arm A vs BM25-20 (RR-007 reference R) vs D1 on time (cite RR-007 verified numbers; do not re-time unless needed for a same-day sanity check, and if you do, label it exploratory), coverage, wrong, certifier certified/false-alarms/mutations. Explicitly carry the NTPC caveat: D1 inherits BM25-20's NTPC PASS->FAIL pool loss exactly; this packet does not mitigate it. Close with a recommendation-shaped summary labelled as evidence summary, not a decision: adoption remains Srujan's.",
+    "Task 4 — Return to experiment/RETURN.rr-2026-12-06-009.md + byte-identical CP copy 05_returns/rag_rl/RR-2026-12-06-009_return.md, with sha256 for every artefact touched/created, freeze checks before/after, exact reproducing commands with interpreters, one append-only EXPERIMENTS.md row, STATUS.log lines."
+  ],
+  "acceptance_criteria": [
+    "D1 bound-figure inputs produced via the frozen scorer path with counts reconciled to RR-007 (37 bound / 132 known-key) before certification; any mismatch stated plainly and the certifier run halted or footnoted accordingly.",
+    "certify_v3 results reported per room + aggregate (presented/certified/false alarms) against the RR-004 baseline (165/165, 0 FA, 330/330, fixtures 9/9); any false alarm named with page/fact, not averaged away.",
+    "Adoption evidence table covers full-scan vs BM25-20 vs D1 on time/coverage/wrong/certifier, with NTPC pool-loss caveat carried verbatim; adoption stated as Srujan's decision.",
+    "Engine v18 freeze 9/9 OK, keys 12/12 OK, registered pools 54/54 OK before and after; certify_v2.py and certify_v3.py byte-unchanged; no frozen engine/scorer/key/corpus/registered-pool file edited; EXPERIMENTS.md append-only.",
+    "No model call/pull/download, training, GPU/MPS, git push, deletion or Vinay contact; nothing in reports/ touched or sent; Ollama arms remain excluded."
+  ],
+  "deadline": null,
+  "dependencies": [
+    "RR-007 D1 artefacts exactly as L1-verified (cheaper_ranker_pools corpora + manifest, runner, results JSON)",
+    "engine/certify_v3.py as RR-004 left it; frozen scorer and 18 keyed rooms read-only",
+    "Interpreters: scorer path needs /usr/local/bin/python3 (PyMuPDF via build_corpus) per RR-005/007; certifier sidecar per its own interface"
+  ],
+  "excluded_scope": [
+    "No adoption, registration or default change: D1 remains a measured candidate; switching any default is Srujan's separate decision.",
+    "No engine/scorer/certifier/vocabulary/key/corpus edit; adapters only as new private files, disclosed.",
+    "No re-timing claim beyond RR-007 verified numbers (any sanity re-time labelled exploratory).",
+    "No blocked-rooms fix work (RR-008 DRAFT stands unapproved); no SBILIFE scope decision."
+  ],
+  "confidence": "high",
+  "approval_required": false,
+  "delivery_status": "completed",
+  "acknowledged": true,
+  "l1_verification_event": "02_memory/events/2026-12-06_rr_009_verified_001.json",
+  "return_path": "05_returns/rag_rl/RR-2026-12-06-009_return.md",
+  "return_sha256": "ad67df302ee6e3e9ca7d5b9249433602fe376f7e900b6736608abbe824d36221"
+}

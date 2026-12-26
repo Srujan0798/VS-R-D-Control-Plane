@@ -1,0 +1,43 @@
+{
+  "packet_id": "MC-2026-12-14-007",
+  "status": "EXECUTING_FINAL_CONTENT_REBUILD_NOT_ACCEPTED",
+  "l0_agent_id": "7a17527a-f0dd-4d45-8a5c-40db4d77e18f",
+  "duplicate_boss_created": false,
+  "packet_sha256": "9c1dcb8bee610d67caa9b3d02d7cb2d85f08e3f7375fef5a48132d035b3bc6f9",
+  "initial_dispatch_message_id": "a7bc28e8-9e0d-4c36-9f40-e8a39c3254b0",
+  "resume_after_preliminary_stop_message_id": "f1b459ec-9b09-4eb0-b501-dd034ee85950",
+  "qa_addendum_sha256": "45b2b7886ad462b790e2846aa1a7c2dcf9379c715ccbe720c9f68b6bd0d1dd3a",
+  "qa_addendum_message_id": "90600cf3-e7fe-4ead-9fc7-bdbdb9da74df",
+  "protocol_addendum_sha256": "57e93a4956786e5548aae9b38da23270671ad62cf2fe4ddc7fdae64ff5c3e335",
+  "protocol_addendum_source_event": "2026-12-14_owner_final_output_consolidation_medical_zee_001",
+  "protocol_addendum_housekeeping_message_id": "d6e275e7-5b02-4452-a2bb-b57b0c8568c9",
+  "protocol_addendum_message_id": "29c81c46-8408-4361-b971-34812bd91dfc",
+  "independent_representation_test": "REQUIRED — final XLSX/CSVs alone must explain architecture, all useful variant contributions, evidence/URLs, supporting outputs, metrics, conflicts and pending gates with sheet/row references; Part IX tree reference-only",
+  "v3_execution_addendum_sha256": "cb562f748ceffab677a68308376472ca0c297275d922173b57656ce28844293a",
+  "v3_execution_addendum_message_id": "c9021571-d095-474b-85b5-0e26d836d059",
+  "variant_count_rule": "23 external source files + main implementation = 24 total workstreams unless a different mapping is explicitly evidenced; every source and logical workstream requires contribution/disposition mapping",
+  "delivery_backup_rule": "After deterministic and independent content review, create one non-recursive delivery ZIP plus independent backup with per-file SHA-256 manifests; verify CRC, all hashes, source-byte equality and independent restore/read before final acceptance",
+  "rejected_current_state": {
+    "placeholder_reconcile_logic": true,
+    "xlsx_sheets": ["Active_Routes", "HOLD_Routes"],
+    "send_to_vinay_has_xlsx": false,
+    "missing_layers": ["CEO_Summary", "Evidence", "Source_Lineage", "Variant_Content_Review", "Conflict_Decisions", "Insights", "QA_Receipts"]
+  },
+  "baseline_reproduced": {
+    "canonical_sha256": "de1cb7bbf404314d8c1b6960fbc01262122b67f0ba5107ee1df50a39d184923c",
+    "route_rows": 196,
+    "normalized_company_keys": 194,
+    "duplicate_company_keys": ["Hugging Face", "Suno"],
+    "source_url_occurrences": 471,
+    "unique_exact_url_strings": 467,
+    "unique_normalized_urls": 467,
+    "malformed_url_occurrences": 0
+  },
+  "required_worker_lanes": ["MC7-A", "MC7-B", "MC7-C", "MC7-D", "MC7-E"],
+  "independent_verifier_planned_provider": "opencode/nvidia/moonshotai/kimi-k3.1-pro",
+  "independent_verifier_status": "NOT_STARTED_WAITS_FOR_L0_CANDIDATE",
+  "external_send": false,
+  "sealed_baseline_edits": false,
+  "final_acceptance": "PENDING_CONTENT_BYTES_AND_CROSS_PROVIDER_VERIFICATION",
+  "owner_hold_after_acceptance": "4–5 days"
+}

@@ -1,0 +1,29 @@
+{
+  "event_id": "2026-12-06_rr_010_verified_001",
+  "ts": "2026-12-06T22:10:00+05:30",
+  "type": "L1_RETURN_VERIFICATION",
+  "project": "rag_rl",
+  "packet_id": "RR-2026-12-06-010",
+  "executing_agent_id": "8f38057f-87e8-4610-96c6-3bda548ce61c",
+  "agent_lifecycle_at_verification": "idle/closed (finished)",
+  "return_path": "05_returns/rag_rl/RR-2026-12-06-010_return.md",
+  "return_sha256": "d420e814be46345268f1fbf430faafbfea45d5c0bc7c5ed63abf672cf9054c27",
+  "verdict": "PASS. Honest negative measured cleanly: rebuild candidate changes no score; registered corpus proven identical to current build-path output; text layer identified as damaged source on the key row.",
+  "claims_confirmed": [
+    {"claim": "Return sha d420e814... identical both copies; EXPERIMENTS diff 21/0; freezes 9/12/54; freeze-before/after/final logs byte-identical (cmp clean)", "evidence": "shasum + freeze greps + cmp of the three freeze logs in private/tmp/rr010/", "confidence": "high"},
+    {"claim": "Candidate A (text-layer re-extract) byte-identical to registered corpus; registered coalindia-pages.jsonl sha b206d895... unchanged before/after", "evidence": "simulate.candidate_reextract.json corpus_sha256 == control corpus_sha256 == b206d895... (registered value from RR-008/009); registered-sha-before/after files identical; key sha b6c4fb30... matches", "confidence": "high"},
+    {"claim": "Control and both candidates: bound 0, correct 0, wrong 0 (COALINDIA 3 balance sheets)", "evidence": "simulate.control/candidate_reextract/candidate_ocr JSONs each bound 0 bound_of 3 correct 0 wrong_count 0 with engine/scorer shas recorded (87368b4d/94db3eed)", "confidence": "high"},
+    {"claim": "Fresh build path reproduces every cell/caption on all three affected pages (0 differing)", "evidence": "check_cells.json: p5 82v82 rows, p12 94v94, p10 122v122, rows_whose_cells_differ=0 and labels_differ=0 on all three — registered corpus is exactly current build output, not stale", "confidence": "high"},
+    {"claim": "Candidate B (OCR branch) recovers column dates with coordinates, one date named unrebuilt (asterisk), still binds nothing for three measured reasons (title misread srATEMENT losing consolidated_bs; fill-columns guard refusal on p10; split numeric tokens parser won't join)", "evidence": "rebuild_ocr.json + ocr_words.json artefacts present (21:54); diag.candidate_ocr.json present; return traces each blocker to page/token evidence; corpus candidate_ocr sha a75030da... differs from registered as expected", "confidence": "high"},
+    {"claim": "Text layer is damaged source for borrowings row (text 7,385.73/7,522.65 vs image 7.385.75/1,522.65 == key)", "evidence": "return traces both values to p12 text layer vs page image OCR words in ocr_words.json; L1 accepts as lead-traced evidence consistent with census cells (census recorded same text values vs key)"}
+  ],
+  "defects_found_in_the_return": [],
+  "substantive_finding": "Negative result, correctly reported as not-an-improvement with recommendation NOT to adopt. Three durable facts: (1) the registered COALINDIA corpus is byte-identical to fresh build-path output — the defect is upstream in the PDF embedded text layer, not corpus staleness; (2) OCR-branch rebuild recovers the missing column dates (with coordinates, one asterisk date honestly unrebuilt) yet binds nothing because classification (srATEMENT title), the fill-columns guard, and split numeric tokens each independently block; (3) on COALINDIA p12 borrowings the text layer itself carries wrong digits (7,522.65 vs key/image 1,522.65) — no read-time rule over the text layer can recover truth there. The numeric-token joining layer is the next measured frontier (packet RR-011), distinct from RR-008's unregistered split-cell join (42,499 cells rewritten).",
+  "risks_carried_forward": [
+    "Candidate B OCR extraction depends on OCR accuracy for headers (srATEMENT misread shows the classifier path is fragile) — any future rebuild adoption needs its own preregistered packet + full re-verification.",
+    "COALINDIA remains 0/3 bound under every measured arm (full scan, pools, rebuilds); SBILIFE/ULTRACEMCO likewise — coverage ceiling stands until a mechanism packet lands.",
+    "Freeze logs identical is strong evidence no drift occurred during this packet; git workspace remains dirty with pre-session changes (freeze shas, not git cleanliness, remain the control)."
+  ],
+  "next_dispatch": "RR-2026-12-06-011 (split-numeric-token census + key-blind join-rule simulation over corpus copies, all 19 rooms) — keep-working directive, fresh lead rotated to subq route",
+  "confidence": "high"
+}

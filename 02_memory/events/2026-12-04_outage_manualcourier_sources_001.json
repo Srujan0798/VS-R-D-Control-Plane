@@ -1,0 +1,53 @@
+{
+  "event_id": "2026-12-04_outage_manualcourier_sources_001",
+  "recorded_at": "2026-12-04T19:55:00+05:30",
+  "recorder": "VS-PORTFOLIO-ORCHESTRATOR (L1, opencode session)",
+  "kind": "STATUS+MODE_CHANGE+SOURCES",
+  "confidence": "high",
+  "facts": [
+    {
+      "fact": "Claude Code cross-session infra unusable: every executed prompt since 2026-12-03T15:17Z rejected with 'Your organization has disabled Claude subscription access for Claude Code'. Session d4523fc0 stopped mid-loop; /login interrupted 2026-12-04T14:22Z.",
+      "source": "~/.claude/projects/-Users-srujansai-Desktop-VS-R-D-CP/d4523fc0-949c-43ab-b24f-67e7a895aafb.jsonl tail; 35119150 and 846ab314 sessions same error",
+      "classification": "FACT"
+    },
+    {
+      "fact": "No Level-0 project execution via Claude after 2026-12-04 approx 10:30 local. Last independently verified work (delivery_log verifications) at 10:17-10:23: PROTOCOL K COMPLETE, P3b+F1b4 VERIFIED, VAULT VISION CORE 0.1.2 VERIFIED.",
+      "source": "04_dispatch/delivery_log.jsonl tail",
+      "classification": "FACT"
+    },
+    {
+      "fact": "Operating-mode change declared by Srujan (4 Dec, this chat): Level-0 sessions no longer query the control plane repeatedly for data. Data provisioning is one-shot at session start by explicit source pointers from the CP folder; after that only instructions flow. CP-to-project messages are delivered by Srujan manually as copy-paste packets; no cross-session messaging.",
+      "source": "VS R&D CP chat, 4 Dec 2026",
+      "classification": "DECISION"
+    },
+    {
+      "fact": "New external batch staged: /Users/srujansai/Downloads/new-20261204T140007Z-1-001.zip (255,835,347 bytes, 242 files) containing 'new/02_Board_Meetings, new/03_Financial_Results, new/04_Company_Updates' for Reliance Industries Ltd., dates 2024 through 2026-01. Reliance is NOT one of the frozen twelve issuers in RAGRL/private/datasets/issuers-20261203 (which holds 3,182 PDFs across 12 LIC companies, no Reliance folder). Treated as a separate new batch pending intake; not merged.",
+      "source": "unzip listing, sha check, find over issuers-20261203",
+      "classification": "FACT"
+    },
+    {
+      "fact": "Diligence-SOP.xlsx in Downloads is byte-identical to RAGRL private/datasets/Diligence-SOP.xlsx (sha256 df651512a7d97e3edba723491560d0d92992e539705018be1ece16cb1e3adfd4). Dedupe confirmed; no packet needed for it.",
+      "source": "shasum -a 256 on both copies",
+      "classification": "FACT"
+    },
+    {
+      "fact": "New call recording preserved: 'Vinay Gahlot(00917976828201)_20261204134750.mp3' (4,028,928 bytes), copied to 02_memory/sources/audio/ and 03_call_ingestion/inbox/. sha256 be768dd47986b171716f48b44bc3f13c2adba3060e5a89c0e632975b5b0814ad. Transcript not yet produced (no local STT tooling verified). Finance part of the call is already reflected in RAGRL reports/vinay-short-2026-12-03.md and vinay-detailed-2026-12-03.md (updated 19:43-19:44, 4 Dec).",
+      "source": "cp + shasum outputs; RAGRL reports",
+      "classification": "STATUS"
+    },
+    {
+      "fact": "Project state freeze timestamps: South STATUS.log frozen 10:27 (VV-L27 5/6 fixed, t1 external; owner items pending). Med Dataset STATUS.log frozen 10:27 (W3.6a repair worker killed as orphan; single bounded repair pending). RAGRL STATUS.log live until 19:44 (housekeeping + notes; nothing sent to Vinay).",
+      "source": "STATUS.log tails of each project",
+      "classification": "STATUS"
+    },
+    {
+      "fact": "RR-returnValue and packets: after mode change, this event's routing is RAGRL packet (reliance batch intake), VAULT VISION packet (owners-only hold + read-only L02 option), MEDICAL packet (W3.6a bounded repair). All delivered by Srujan manually.",
+      "source": "this event"
+    }
+  ],
+  "unresolved": [
+    "Transcript of 2026-12-04 call audio not yet ingested; Vinay's literal asks in the call not extracted from audio itself.",
+    "Reliance 242-file batch: add-vs-hold decision deferred to Srujan and RAGRL lead.",
+    "Claude subscription access for this org remains disabled; Level-0 sessions reduced to opencode/coding-plan harneses only."
+  ]
+}

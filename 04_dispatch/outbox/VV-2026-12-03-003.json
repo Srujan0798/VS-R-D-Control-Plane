@@ -13,7 +13,7 @@
     "Srujan approval 2026-12-03 ~00:25 IST in the L1 session: 'if you planned the best then its ok lets continue ... South to complete the harness ... the Claude will make the minimax agents to complete the hack 7 ... then say the other 2 Claudes to adopt the hack 7 harness ... automated and continuously going on'. Event 2026-12-03-approval-001.",
     "South/harness/hack7_phase0_2026-12-02/PHASE1_PLAN.md",
     "05_returns/vault_vision/VV-2026-12-02-001_return.md (verified by L1 2026-12-03 00:20)",
-    "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/09_hack7_adaptation/SOUTH_HACK7_ACCEPTANCE_GATE.md"
+    "/Users/srujansai/Desktop/VS R&D CP/09_hack7_adaptation/SOUTH_HACK7_ACCEPTANCE_GATE.md"
   ],
   "instructions": [
     "FIRST: run `python3 ~/Desktop/South/scripts/skill_catalog_guard.py --block` and load the always-on list plus the matching routing rows.",
@@ -21,7 +21,7 @@
     "Workers: Srujan names MiniMax for the OpenCode workers. WT-00 verifies MiniMax quota/rate limit first; when MiniMax returns 429 or a plan limit, fall back to NVIDIA and log it. Max 2-3 concurrent workers; claim shared files before parallel edits (~18 agent processes were live in the tree).",
     "You (Level 0) plan, write blocks and verify; workers do the build (WT-00..WT-15). Build: generic versioned core harness/hack7/core (M1-M7, F8, F9 as real components or justified minimal designs), adapters/vault_vision, dev-time vs product-time separation with a checker, task states/ownership/DAG, retries/timeouts/recovery, logs, integration gates, a research register (M3) demonstrated end to end, and the 30-plugin layer referenced as M4.",
     "Run continuously: loop block -> worker -> verify -> next block without waiting for L1. Message vs-r-d-cp-78 ONLY at (a) the gate return, (b) a real blocker that needs Srujan, or (c) a scope question. No progress pings.",
-    "Gate return: write /Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/05_returns/vault_vision/VV-2026-12-03-003_gate_return.md with one evidence line per gate item (path + command + output), core version tag and sha256 of the core tree, adapter sha256, smoke + one bounded end-to-end run, limitations. Then message vs-r-d-cp-78. L1 re-runs your verification commands before declaring the gate passed."
+    "Gate return: write /Users/srujansai/Desktop/VS R&D CP/05_returns/vault_vision/VV-2026-12-03-003_gate_return.md with one evidence line per gate item (path + command + output), core version tag and sha256 of the core tree, adapter sha256, smoke + one bounded end-to-end run, limitations. Then message vs-r-d-cp-78. L1 re-runs your verification commands before declaring the gate passed."
   ],
   "acceptance_criteria": [
     "Every item in SOUTH_HACK7_ACCEPTANCE_GATE.md has an evidence line with a command L1 can re-run.",

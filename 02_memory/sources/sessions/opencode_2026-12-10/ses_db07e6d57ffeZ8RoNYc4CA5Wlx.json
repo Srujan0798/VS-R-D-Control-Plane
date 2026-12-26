@@ -1,0 +1,97 @@
+{
+  "info": {
+    "id": "ses_db07e6d57ffeZ8RoNYc4CA5Wlx",
+    "projectID": "802d3c355ad3af433de72db980549e9f2afc72de",
+    "agent": "notools",
+    "model": {
+      "id": "subq-savant-1.4-free",
+      "providerID": "opencode",
+      "variant": "default"
+    },
+    "cost": 0,
+    "tokens": {
+      "input": 4494,
+      "output": 14,
+      "reasoning": 116,
+      "cache": {
+        "read": 896,
+        "write": 0
+      }
+    },
+    "outcome": "succeeded",
+    "time": {
+      "created": 1796630221481,
+      "updated": 1796630223869,
+      "busy": 1796630221491,
+      "idle": 1796630222452
+    },
+    "title": "Exact string ROUTE_OK",
+    "location": {
+      "directory": "/Users/srujansai/Desktop/VS R&D CP"
+    }
+  },
+  "messages": [
+    {
+      "id": "msg_24f8192ae001OQhjwOX6P3Uqho",
+      "time": {
+        "created": 1796630221496
+      },
+      "text": "Reply with exact string ROUTE_OK",
+      "files": [],
+      "type": "user"
+    },
+    {
+      "id": "msg_24f8192be001ynbRZio1h1XbdR",
+      "time": {
+        "created": 1796630221506,
+        "firstToken": 1796630222415,
+        "streamed": 1796630222441,
+        "completed": 1796630222450
+      },
+      "type": "assistant",
+      "agent": "notools",
+      "model": {
+        "id": "subq-savant-1.4-free",
+        "providerID": "opencode",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "ROUTE_OK",
+          "native": {
+            "itemId": "msg_01a24f8194657e0787d54d240a03106f",
+            "phase": "final_answer"
+          }
+        }
+      ],
+      "snapshot": {
+        "start": "1ffda2c0b42bd4f2676abd7d6cf60602b573c440",
+        "end": "1ffda2c0b42bd4f2676abd7d6cf60602b573c440",
+        "files": []
+      },
+      "finish": "stop",
+      "native": {
+        "responseId": "resp_01a24f8194647d99bce29b1527e7922d"
+      },
+      "cost": 0,
+      "tokens": {
+        "input": 4404,
+        "output": 5,
+        "reasoning": 0,
+        "cache": {
+          "read": 512,
+          "write": 0
+        }
+      }
+    },
+    {
+      "id": "msg_24f819674001du9v3sK1G2Djq8",
+      "time": {
+        "created": 1796630222452
+      },
+      "type": "idle",
+      "outcome": "succeeded"
+    }
+  ]
+}

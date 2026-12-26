@@ -1,0 +1,48 @@
+{
+  "always_on_skills": ["graphify", "catchup", "readchk", "nba", "factchk", "mandela", "ssotize", "laya-gate", "ecc:deep-research", "ecc:research-ops", "ecc:ecc-guide", "ecc:ecc-recipes", "ecc:market-research", "ecc:scientific-thinking-literature-review", "ecc:eval-harness", "ecc:benchmark-methodology", "ecc:verification-loop", "ecc:unified-memory", "ecc:terminal-ops", "ecc:living-docs-governance", "ecc:santa-method", "ecc:loop-design-check", "ecc:security-review", "ecc:product-lens", "ecc:cost-tracking", "superpowers:systematic-debugging", "superpowers:verification-before-completion", "superpowers:dispatching-parallel-agents", "workflow-authoring", "anthropic-skills:docs"],
+  "packet_id": "RR-2026-12-08-026",
+  "created_at": "2026-12-08T14:50:00+05:30",
+  "target_project": "rag_rl",
+  "target_agent_id": "487361cf-7dd0-4998-af2a-f5803b55a27f",
+  "target_workspace_id": "wks_fc22703d75b68f93",
+  "classification": "EVALUATION_SAMPLE_DATA_DRIVE_PACKAGE_PREPARATION",
+  "priority": "HIGH",
+  "summary": "Prepare an owner-review Drive-ready folder answering Vinay's 8 December request for the company sample/test datasets used in RAG-RL. Identify and copy the exact existing company-wise input/evaluation artefacts, distinguish them from results, and produce a verified manifest and plain README. No upload or send. Production coverage stays 22/260; 42/260 stays unadopted sidecar evidence.",
+  "source_evidence": {
+    "call_event": "02_memory/events/2026-12-08_call_vinay_004.json",
+    "call_transcript": "02_memory/sources/transcripts/local_whisper/Vinay_Gahlot_00917976828201__20261208140339.json",
+    "request_pointers": "segments 3-8, 15 and 110-117",
+    "current_consolidation_return": "05_returns/rag_rl/RR-2026-12-08-025_return.md",
+    "current_pack_sha256": "b3a0eb065382a8c4e5bdeb52031bd40ceef0e024ff015ac72b9e971c469c97f4",
+    "current_state": "production 22/260; 42/260 sidecar unadopted; no new RL training claim"
+  },
+  "fanout_required": {
+    "lead": "Existing VS-RAGRL-LEAD coordinates exactly three bounded workers and integrates one return. No second lead.",
+    "workers": [
+      {"id": "RR-A", "scope": "Read-only inventory/provenance: identify exact existing company input datasets, evaluation labels/keys and current output artefacts relevant to Vinay's request. Verify company counts and distinguish 20 checklist points from any company-count recollection."},
+      {"id": "RR-B", "scope": "Stage the approved local owner-review folder by copying only; include plain README and path/bytes/SHA-256 manifest separating inputs, evaluation data and outputs. Do not move sources or upload."},
+      {"id": "RR-C", "scope": "Independent review: reproduce inventory/staging hashes, archive integrity if zipped, company counts, provenance labels and 22/260 versus 42/260 wording; confirm no unrelated private material or source mutation."}
+    ]
+  },
+  "instructions": [
+    "Read the call event and RR-025 before selecting anything. Treat Vinay's '19-20' as an unresolved recollection, not an authoritative company count or the 20 checklist points.",
+    "Use existing local data only. Inventory provenance and existing share authority; no duplicate downloads and no new experiments. Preserve every original in place and stage copies only under the existing RAGRL SEND_TO_VINAY structure.",
+    "The folder must answer sample/test DATA, not merely another report. Include company-wise source inputs and existing evaluation labels/keys where they are part of the prepared evaluation and already appropriate for Vinay; include current outputs separately where useful.",
+    "Write a short README naming each included dataset, company count, input-versus-evaluation-versus-output role, provenance and limitations. State 22/260 production in force and 42/260 unadopted sidecar wherever coverage is mentioned; do not claim RL training or 60+ coverage.",
+    "Create a path/bytes/SHA-256 manifest for every staged file and a local ZIP only if useful for Srujan's Drive upload. Verify ZIP CRC and all manifest hashes. Nothing leaves the Mac and Srujan performs any upload/send.",
+    "Write project return and byte-identical CP copy /Users/srujansai/Desktop/VS R&D CP/05_returns/rag_rl/RR-2026-12-08-026_return.md. Include exact folder/ZIP paths, counts, open provenance questions and independent verdict. No Vinay contact, git push, rm or source moves."
+  ],
+  "acceptance_criteria": [
+    "Exact existing sample/evaluation inputs and company list are identified from disk evidence; 19-20 is not guessed",
+    "One owner-review folder clearly separates source inputs, evaluation data and outputs with README and complete hashes",
+    "All originals remain unchanged; staged hashes and any ZIP integrity are independently reproduced",
+    "Coverage and RL wording match sealed evidence: 22/260 production, 42/260 sidecar unadopted, no unsupported training claim",
+    "Nothing is uploaded or sent; return copies are cmp-clean"
+  ],
+  "excluded_scope": ["No external upload/share/message", "No downloads or new experiments/training", "No engine/key/corpus/coverage edits or 42/260 adoption", "No raw-source moves/deletes, git push or rm", "No unrelated private experiments, credentials or patient data"],
+  "approval_required": false,
+  "external_release_requires_owner": true,
+  "delivery_status": "superseded_by_026A_before_any_source_file_was_staged",
+  "acknowledged": true,
+  "confidence": "high"
+}

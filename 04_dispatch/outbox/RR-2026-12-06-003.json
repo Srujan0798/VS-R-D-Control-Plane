@@ -1,0 +1,49 @@
+{
+  "packet_id": "RR-2026-12-06-003",
+  "source_event_id": "2026-12-06_all_three_active_reroute_001",
+  "created_at": "2026-12-06T14:07:00+05:30",
+  "target_project": "rag_rl",
+  "target_agent_id": "08b68192-13c1-4288-add2-06d0ef6d305f",
+  "classification": "ASSIGNMENT",
+  "priority": "HIGH",
+  "summary": "Execute RR-L11 Figure Certifier v2 (E11r) as a standalone sidecar without modifying any of the 9 frozen engine v18 files, and refresh RAGRL workspace-local trackers plus dated 2026-12-06 local Vinay drafts (NOT SENT) to verified v18 and T3 timing numbers.",
+  "source_evidence": [
+    "02_memory/events/2026-12-06_all_three_active_reroute_001.json: owner order to keep all 3 leads actively working on probed endpoints.",
+    "experiment/RETURN.rr-l17.2026-12-06.md & STATUS.log (2026-12-06 05:05): Engine v18 verified at 10/13 benchmark PASS, 6/6 dev PASS, 0 wrong across all 19 rooms, 25/39 bound, 81/144 known-key bindings (56.25%), SBILIFE/COALINDIA/ULTRACEMCO honestly diagnosed-blocked.",
+    "experiment/RESULTS.timing3.2026-11-18.md: T3 multi-room timing completed 4 Dec at 32.32 min (1.295x pre-reg, under 1.5x bar; 69-min 10k-doc projection stands).",
+    "experiment/AUDIT.certify-figures.2026-12-03.md & STATUS.log (2026-12-03 18:42): E11 failed earlier registered bars (9 false alarms in one room vs <=1 bar; 86.7% wrong-year catch rate vs >=95% bar) and 0/10 arithmetic proofs named year+scope."
+  ],
+  "instructions": [
+    "Skill block first. Respect the external-directory rule: read and write strictly inside /Users/srujansai/Desktop/RAGRL/. Read this packet from _inbox_from_L1/RR-2026-12-06-003.json and write your return to experiment/RETURN.rr-2026-12-06-003.md (L1 will copy it to CP).",
+    "Before any certifier code edit, verify the 9-file engine v18 freeze checksums pass 9/9 and preserve them completely untouched throughout this packet.",
+    "Task 1 — RR-L11 Figure Certifier v2 (E11r): Read experiment/AUDIT.certify-figures.2026-12-03.md and the prior E11 protocol/results to diagnose why E11 produced 9 false alarms in one room and missed 13.3% (including 17 wrong-year hand-read mutations). Write dated pre-registration experiment/PREREG.rr-l11-certifier-v2.2026-12-06.md BEFORE coding. Implement standalone sidecar engine/certify_v2.py (do NOT edit frozen engine v18 files) plus focused fixture suite experiment/tests_rr_l11_v2.py enforcing all 5 certification parts (value, period, scope, arithmetic proof bound to year+scope, exact page) across existing v18 room outputs (6 dev + 13 benchmark rooms) and synthetic wrong-year/wrong-scope mutation fixtures (unseen/held-out split from calibration fixtures).",
+    "Measure and report honestly: false alarms per room on clean v18 bindings (target <= 1), wrong-year/wrong-scope catch rate on mutation fixtures (target >= 95%), and arithmetic proof year+scope completeness. If any target bar misses, report the honest negative/partial measurement rather than tuning on test mutations or relaxing the scorer.",
+    "Task 2 — Workspace Tracker & Dated 2026-12-06 Local Vinay Draft Refresh (NOT SENT): Sync RAGRL local status docs (e.g. README.md / DISCUSSED.md / raw_refined.md notes where stale on T3 and v17/v18) without altering historical records, and create refreshed dated drafts reports/vinay-results-draft-2026-12-06.md and reports/RAGRL - Example results for Vinay - 2026-12-06.docx reflecting verified v18 numbers (10/13 benchmark PASS, 6/6 dev PASS, 0 wrong, 81/144 known-key, T3 32.32 min / 69 min 10k-doc, and honest explanation of SBILIFE/COALINDIA/ULTRACEMCO). Preserve all earlier 2026-12-03/04 files untouched.",
+    "Re-verify engine v18 9-file freeze sha256 (9/9 OK), re-run experiment/tests_rr_l11_v2.py and frozen scorer sanity check, append STATUS.log, and write experiment/RETURN.rr-2026-12-06-003.md."
+  ],
+  "acceptance_criteria": [
+    "Engine v18 9-file freeze verifies 9/9 OK before and after; zero frozen engine files or scorer/answer keys edited.",
+    "experiment/PREREG.rr-l11-certifier-v2.2026-12-06.md predates engine/certify_v2.py and experiment/tests_rr_l11_v2.py.",
+    "Sidecar certifier v2 runs across all 19 v18 room outputs plus synthetic mutation fixtures with exact measured false-alarm counts and catch rate reported honestly.",
+    "Dated 2026-12-06 Vinay local drafts (.md and .docx) carry only verified v18/T3 numbers and are NOT SENT; earlier files preserved.",
+    "STATUS.log updated and experiment/RETURN.rr-2026-12-06-003.md written with reproducing commands and sha256s."
+  ],
+  "deadline": null,
+  "dependencies": [
+    "Verified engine v18 baseline and frozen room outputs in RAGRL",
+    "Workspace-local packet and source event in RAGRL/_inbox_from_L1/"
+  ],
+  "excluded_scope": [
+    "No edits to frozen v18 engine files, scorers, or answer keys; no new downloads; no git push; no deletion of tracked/historical files; no Vinay contact."
+  ],
+  "confidence": "high",
+  "approval_required": false,
+  "delivery_status": "completed",
+  "message_id": "568c4d4b-c5e3-44fc-a1a3-d8592719f523",
+  "workspace_packet_path": "/Users/srujansai/Desktop/RAGRL/_inbox_from_L1/RR-2026-12-06-003.json",
+  "workspace_source_event_path": "/Users/srujansai/Desktop/RAGRL/_inbox_from_L1/RR-2026-12-06-003.source_event.json",
+  "acknowledged": true,
+  "return_path": "05_returns/rag_rl/RR-2026-12-06-003_return.md",
+  "return_sha256": "c0548b1fdebd2cf587169f29bedf4ca0bfe3543440bc8e7a687677e644a51620",
+  "verification_event_id": "2026-12-06_rr_003_verified_001"
+}

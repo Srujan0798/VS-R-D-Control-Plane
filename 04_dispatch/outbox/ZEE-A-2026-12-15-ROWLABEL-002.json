@@ -1,0 +1,95 @@
+{
+  "packet_id": "ZEE-A-2026-12-15-ROWLABEL-002",
+  "created_at": "2026-12-15T12:30:00+05:30",
+  "created_by": "ZEE L1 supervisor (autonomous run 69da1f4a)",
+  "target_project": "zee_theme_a_contract_ocr",
+  "target_l1": "b0eedd8d-c199-4880-b653-508e785852be",
+  "predecessor_packet": "ZEE-A-2026-12-15-CONSOLIDATION-001",
+  "predecessor_l0": "28938d5b-e0b3-4f98-b1d4-d9a34c2b5548",
+  "scope_reason": "CONSOLIDATION-001 successfully eliminated all 19 bare junk tokens from the scanned consolidated layer with zero regressions and correct lineage. L1 independent verification found its rule remains ROW-BLIND: score_candidate = (not is_junk, confidence) has no notion of whether the winning value belongs to the attribute's row. That leaves a residual class of wrong-row selections, including 3 clearly-broken mid-sentence fragment values and confirmed wrong-row picks. This packet closes that residual class.",
+
+  "l1_verification_of_predecessor": {
+    "verdict": "PARTIALLY ACCEPTED - do not discard, extend it",
+    "confirmed_good": [
+      "All 19 bare junk tokens eliminated (adwise 8, etisalat 6, dubuzz 5); zero regressions (no good value replaced by a junk token).",
+      "All 4 original artifacts byte-identical; frozen runner sha256 e33bd2c7571245349dabb08625716759f030de441f4179232bddcff0e381c91f unchanged.",
+      "Per-record lineage (old winner / new winner / rule id / full competing list) present and well-formed.",
+      "Genuinely correct fixes include: adwise term_of_agreement -> '3 (three) years' (from the 'License Period' row), adwise license_fees_payment_tranches -> 'Pro-Rata Basis', adwise yt_channels -> '5 (five) YouTube Channels', etisalat exclusivity -> 'Non-exclusive', etisalat excluded_rights -> 'IPTV & OTT', dubuzz license_fees_payment_tranches -> 'Tranche 2 and Tranche 3', dubuzz exclusivity -> 'Exclusive AVOD & SVOD for Urduflix Non-exclusive'.",
+      "Boundary compliance verified by L1: no GPU job, no OCR re-run, frozen runner and 4 originals byte-identical, 8101 hosting alive on PID 2678357, Nilesh PIDs 1247768/1247765/2350575 untouched."
+    ],
+    "residual_defect": {
+      "mechanism": "reselect_consolidated.py score_candidate() ranks only on (not is_junk(value), confidence). It cannot tell a signatory-block word from a territory row, so a non-junk but wrong-row value can still win.",
+      "root_cause_location": "recovery_002/reselect_consolidated.py, score_candidate() lines 66-74",
+      "confirmed_wrong_row_cases": [
+        {"contract": "adwise", "attribute": "territory", "l0_chose": "Hindi", "l0_page": 18, "truth": "Worldwide subject to availability region wise", "truth_page": 1, "why_wrong": "OCR p2 line 3 reads 'a) Hindi Licensed Movie(s) - 5 (five) YouTube Channels'. 'Hindi' is a movie-language qualifier inside the Licensed Platform(s) list, not the territory. The real 'Licensed Territory' label is at p1 line 52 with value at line 53."},
+        {"contract": "adwise", "attribute": "kind_of_licensed_rights", "l0_chose": "Hindi Dub", "l0_page": 18, "truth": "Non-exclusive FVOD, AVOD rights", "truth_page": 1, "why_wrong": "OCR p1 line 35 reads 'Non-exclusive FVOD, AVOD rights for 5 (five) YouTube Channels'. 'Hindi Dub' is a platform qualifier, not the rights grant."},
+        {"contract": "etisalat", "attribute": "territory", "l0_chose": "UAE", "l0_page": 1, "truth": "MENA which shall mean the following countries: GCC (comprising of Bahrain, Kuwait, Oman, Qatar, Saudi Arabia, UAE), Algeria, ...", "truth_page": 2, "why_wrong": "OCR p1 line 8 is the Licensor's registered address ('... Dubai Media City, Dubai, UAE'). The 'Licensed Territory' label is at p2 line 24 with the MENA value at line 25."},
+        {"contract": "dubuzz", "attribute": "excluded_territory", "l0_chose": "in the", "l0_page": 8, "truth": null, "why_wrong": "Mid-sentence fragment from '...Youtube and Facebook only in the Licensed Territory.' Not a value at all."},
+        {"contract": "dubuzz", "attribute": "exclusivity", "l0_chose": "The Licensee shall not have the right to sub-license the Licensed Rights ...", "l0_page": 8, "truth": "Exclusive AVOD & SVOD for Urduflix Non-exclusive ...", "truth_page": 2, "why_wrong": "The chosen text is the sub-licensing prohibition clause, not the exclusivity grant."},
+        {"contract": "dubuzz", "attribute": "name_of_sub_licensee", "l0_chose": "Dubuzz Event Management ...", "l0_page": 1, "truth": "the sub-license agreement entered into by the ...", "truth_page": 17, "why_wrong": "Selected the Licensee name, not the sub-license agreement reference."},
+        {"contract": "adwise", "attribute": "subtitling_rights", "l0_chose": "the Licensor and/or the Licensee shall intimate the other immediately.", "l0_page": 10, "truth": "subtitling rights", "truth_page": 8, "why_wrong": "Mid-sentence fragment from a notice clause."},
+        {"contract": "dubuzz", "attribute": "term_of_agreement", "l0_chose": "to be recorded in writing and signed by both Parties.", "l0_page": 16, "truth": "three (3) years", "truth_page": 3, "why_wrong": "Mid-sentence fragment from a renewal clause."}
+      ],
+      "correctly_left_alone_examples": [
+        "dubuzz territory -> 'Pakistan only' (p2) IS correct: OCR p2 line 7 is the 'Licensed Territory' label, line 8 the value.",
+        "etisalat excluded_territory -> 'GCC' (p2) IS correct and label-adjacent: OCR p2 line 24 is 'Licensed Territory', line 25 'MENA which shall mean the following countries:', line 26 'GCC (comprising of ...)'. Here 'GCC' is a valid component of the territory definition."
+      ]
+    }
+  },
+
+  "key_enabler": {
+    "finding": "The per-page slots already carry ocr_line_indices that INCLUDE THE LABEL LINE, not just the value line. A label-aware rule is therefore fully deterministic and needs no model call and no GPU.",
+    "proof_examples": [
+      {"contract": "adwise", "page": 1, "attribute": "territory", "ocr_line_indices": [52, 53, 54], "lines": ["Licensed Territory", "Worldwide subject to availability region wise (which shall be", "intimated prior to execution of this Agreement)."]},
+      {"contract": "adwise", "page": 1, "attribute": "permitted_languages", "ocr_line_indices": [43, 44], "lines": ["Subtitling Rights", "English subject to availability"], "note": "This is the CONFIRMED WATCH-A wrong-row defect: the label is 'Subtitling Rights' but the slot attribute is permitted_languages. The correct value is p2 label 'Authorized Language' / 'Hindi Language'."},
+      {"contract": "dubuzz", "page": 2, "attribute": "territory", "lines_around": ["Licensed Territory", "Pakistan only", "Licensed Platform(s)/Licensed", "OTT - Urduflix"]},
+      {"contract": "etisalat", "page": 2, "attribute": "territory", "lines_around": ["Licensed Territory", "MENA which shall mean the following countries:", "GCC (comprising of Bahrain, Kuwait, Oman, Qatar, Saudi", "Arabia, UAE), Algeria, Djibouti, Egypt, ..."]}
+    ],
+    "l1_proof_of_determinism": "L1 re-ran a label-proximity rule over the per-page candidates for all three contracts. It resolves every confirmed wrong-row case to the correct value, e.g. adwise territory -> p1 'Worldwide subject to availability region wise' (conf 0.9923); adwise permitted_languages -> p2 'Hindi Language' (conf 1.0); adwise kind_of_licensed_rights -> p1 'Non-exclusive FVOD, AVOD rights' (conf 1.0); adwise subtitling_rights -> p8 'subtitling rights' (conf 0.9968); dubuzz exclusivity -> p2 'Exclusive AVOD & SVOD for Urduflix Non-exclusive' (conf 0.9945); dubuzz term_of_agreement -> p3 'three (3) years' (conf 0.9907); dubuzz license_fees_payment_tranches -> p2 'Tranche 2 and Tranche 3' (conf 1.0)."
+  },
+
+  "required_execution": [
+    "EXTEND the existing script's approach; do not discard its junk-token rule and lineage machinery. Keep recovery_002/reselect_consolidated.py as the predecessor - write a NEW versioned script and NEW separately-named output files.",
+    "Add a LABEL-ADJACENCY rule as the primary selector, not just a tie-breaker. For each attribute, find the per-page FOUND candidate whose cited ocr_line_indices include a line matching that attribute's label pattern (or the nearest preceding label line, i.e. the line immediately before the value line). Rank label-matched candidates above all others.",
+    "A label-matched candidate must BEAT a higher-confidence non-label-matched candidate. Example that must be honoured: adwise territory -> p1 conf 0.9923 'Worldwide subject to availability region wise' must beat p18 conf 1.0 'Hindi'.",
+    "Define an explicit per-attribute LABEL PATTERN TABLE covering all 14 attributes across adwise, dubuzz and etisalat. Use permissive patterns that match the real OCR labels, e.g. territory -> /licensed\\s+territor|territor(y|ies)\\b/, permitted_languages -> /authorized\\s+language|permitted\\s+language/, kind_of_licensed_rights -> /licensed\\s+rights/, name_of_sub_licensee -> /sub-?licen/, license_fees_payment_tranches -> /license\\s*fee|payment|tranche|pro-?rata/, subtitling_rights -> /subtitl/, dubbing_rights -> /dubb/, yt_channels -> /you\\s*tube\\s*channel/, exclusivity -> /exclusiv/, holdback -> /holdback/, excluded_rights -> /exclud/, term_of_agreement -> /license\\s+period|term\\s+of\\s+agreement/.",
+    "CRITICAL - label matching must be semantic, not just regex-string. A label pattern that matches the WRONG row is worse than no rule. For permitted_languages you must NOT accept a candidate whose cited label line is 'Subtitling Rights' - that is the confirmed WATCH-A wrong-row defect. Require the label line to match the attribute's own label concept.",
+    "Also reject mid-sentence fragment values. A value that begins with a lowercase function word or preposition, or is a clause fragment rather than a noun phrase or term, is not a valid answer for these attributes. Reject candidates matching /^(in the|the [A-Z][a-z]+|to be |which |and |for any |shall |that |or )/ AND whose cited lines contain a valid label candidate instead.",
+    "Where NO label-matched candidate exists for an attribute, do NOT fabricate. Leave the predecessor's chosen value and record the attribute as an OPEN value-quality item for L1, with the competing candidate list and the reason no label match was found. An honest unresolved item is required output, not a failure.",
+    "Keep the predecessor's junk-token rule as a SECONDARY filter (a bare YES/NA/Immediate must never win if any other candidate exists).",
+    "Preserve full per-record lineage for every changed attribute: old winner (page/conf/value), new winner (page/conf/value), rule id, and the complete competing candidate list with each candidate's label-match status.",
+    "NEVER change a status, invent a page, bbox, confidence or evidence. Never downgrade a FOUND to NOT_PRESENT to make output look clean. Keep the original evidence_text and bbox of the selected candidate.",
+    "Write NEW separately-named outputs. Do not overwrite adwise_candidate_v3_final_audited.json, adwise_candidate_v3_consolidated_fixed.json, or any other prior artifact.",
+    "Re-run the verifier (recovery_002/verify_scanned_candidate.py) and the semantic check (recovery_002/semantic_check_scanned.py) on your new outputs and report results.",
+    "Re-run pytest and report the EXACT numbers for the environment you run in. The predecessor reported '45 passed, 5 warnings in 26.48s' - report what YOU actually observe, and note that L1 observed 2 collection errors on docling for the local python3.12 environment.",
+    "Adjudicate the remaining WATCH-A and WATCH-B items that the label rule does not resolve: WATCH-A Dubuzz p3 and Dubuzz p17 (permitted_languages citing Subtitling rows) must be adjudicated on their merits and NOT asserted as defects without proof - they may be genuine language lists containing the word 'subtitles'. WATCH-B x3 (specific_restrictions evidence identical to territory evidence: adwise p1, adwise p15, etisalat p31) must each be resolved or explicitly left open with reasoning.",
+    "Write a checkpoint under _autonomy/ and return exact artifacts, commands, counts, hashes, every changed and unchanged record, and the list of remaining open items to ZEE L1. L1 alone grants acceptance - do not claim acceptance."
+  ],
+
+  "excluded_scope": "No OCR re-run, no GPU job, no model call for selection, no whole-scan rerun, no modification of the frozen runner or any prior artifact, no deletion (no rm), no git push, no UI, no external send, no touching Nilesh processes, no touching the Theme B service on 127.0.0.1:8101, no forced 14/14 or 101/126 acceptance claim, no unsupported accuracy/anonymization claim, no whole-ZEE completion claim.",
+
+  "boundaries_to_preserve": {
+    "theme_b_hosting": "127.0.0.1:8101 on vaultstackai, PID 2678357 - MUST remain alive, CPU-only, read-only, loopback-only. Do not restart, reconfigure or probe it.",
+    "nilesh_processes": "Never signal, kill or restart Nilesh's asr-venv (1247768), embed-venv (1247765) or sceneseek (2350575) on 8100.",
+    "gpu": "Do not start any GPU job. nvidia-smi should show only Nilesh's processes.",
+    "stopped_lanes": "RAG-RL and Vault Vision remain stopped. Do not revive them.",
+    "external_comms": "No agent messages to Vinay or Nilesh. No external send of any kind.",
+    "canonical_state": "Do NOT rewrite 01_portfolio/CURRENT_LIVE_STATE.md or any canonical CP state. L2 integrates verified checkpoints."
+  },
+
+  "acceptance_criteria": [
+    "Frozen runner sha256 still e33bd2c7571245349dabb08625716759f030de441f4179232bddcff0e381c91f",
+    "All 4 original artifacts still byte-identical (a5e386e7..., d4bd51ac..., aedd6979..., e33bd2c7...)",
+    "All 8 confirmed wrong-row cases in l1_verification_of_predecessor.residual_defect.confirmed_wrong_row_cases are either corrected to the stated truth value/page, or explicitly reported as OPEN with per-candidate label-match reasoning",
+    "The 2 correctly-left-alone examples remain correct (dubuzz territory 'Pakistan only', etisalat excluded_territory 'GCC')",
+    "No mid-sentence fragment value survives as a consolidated answer for any of the 42 FOUND attributes",
+    "No value is a bare generic token while a substantive candidate existed and was not explained",
+    "Every changed attribute carries full lineage including each competing candidate's label-match status",
+    "Attributes with no label-matched candidate are reported as OPEN, not fabricated",
+    "Verifier and semantic check re-run and reported on the new outputs",
+    "pytest reported with exact environment-appropriate numbers",
+    "8101 hosting still alive on PID 2678357 and Nilesh processes untouched at the end"
+  ],
+
+  "route": "Use a live non-Claude route where practical; do not let one provider failure stop the checkpoint. This task needs no GPU and should complete quickly. opencode/google/gemini-3.5-flash-lite worked for the predecessor."
+}

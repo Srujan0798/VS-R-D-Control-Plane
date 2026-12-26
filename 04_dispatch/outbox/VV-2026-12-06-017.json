@@ -1,0 +1,50 @@
+{
+  "packet_id": "VV-2026-12-06-017",
+  "supersedes": null,
+  "source_event_id": "2026-12-06_vv_016_verified_001",
+  "created_at": "2026-12-06T22:16:00+05:30",
+  "target_project": "vault_vision",
+  "target_agent_id": "617f080f-d01e-4b37-beda-9badb8c60cef",
+  "classification": "DRAFT_DECISION_RECORD",
+  "priority": "LOW",
+  "summary": "Srujan directed 2026-12-06 ~20:45 IST: do not stop, keep leads working (route change if a model runs out). VV-017 advances VV-L04 (JEV-like classifier layer) by its exact backlog next step: 'add one decision row (status: not used / reopen conditions D-L3) to harness/kb/decisions.csv or note in Plan v2 that script ID is a Unicode-range lookup (docs/canon/24_OPS.md:520). Needs: owner (confirm that the 30 Sep ruling still stands after Vinay's 1 Oct message). Blocked by: owner confirmation.' This packet re-verifies the ruling's artefacts from disk (30 Sep ruling source, 24_OPS.md:520 claim, current script-ID implementation behaviour) and drafts the decision row as a PROPOSAL sidecar for owner confirmation — decisions.csv itself is not edited in this packet, so no ruling is taken or presumed.",
+  "source_evidence": {
+    "prior_packet": "VV-2026-12-06-016 (L1-verified PASS): VV-L15 extension tiers measured; diminishing returns quantified",
+    "vv_l04_row": "BACKLOG VV-L04 (IN-PROGRESS): JEV-like classifier layer. Next: add one decision row (status: not used / reopen conditions D-L3) to harness/kb/decisions.csv or note in Plan v2 that script ID is a Unicode-range lookup (docs/canon/24_OPS.md:520). Needs: owner (confirm that the 30 Sep ruling still stands after Vinay's 1 Oct message). Blocked by: owner confirmation",
+    "ops_claim": "docs/canon/24_OPS.md:520 — script ID is a Unicode-range lookup (verify exact line/content from disk; line numbers may have drifted, quote what is actually there)",
+    "decisions_file": "harness/kb/decisions.csv — existing schema/rows are the format authority for the draft row (read-only in this packet)"
+  },
+  "instructions": [
+    "Task 0 — Named WT block first (board rule). harness/PASTES.md (ACTIVE Phase 1 block) authorises only dispatched Hack7 workers running named WT blocks from harness/hack7/tasks/WT-*.md. Before any drafting, create harness/hack7/tasks/WT-VV-L04-DRAFT-20261206.md with Status: ACTIVE, this packet id (VV-2026-12-06-017), scope, hard limits and closeout mirroring the VV-007-016 WT pattern (header Status updated to CLOSED at closeout, not only the Result section), then work only under that block. If you judge even this insufficient authority, decline again plainly and stop — do not touch decisions.csv either way (it is read-only in this packet regardless).",
+    "Task 1 — Ruling reconfirmation evidence (read-only). Locate from disk: (a) the 30 Sep ruling source (exact file:line, quoted); (b) docs/canon/24_OPS.md around line 520 (quote the script-ID/Unicode-range text actually present; if line drifted, give corrected line); (c) any 1 Oct Vinay message artefact in the repo that could affect the ruling (closed_loop_measurement.txt / ocr_architecture_critique.txt sections already used by VV-L22 — cite passages, do not re-interpret beyond what they say). If the 30 Sep ruling source cannot be located, report that plainly — the draft row then records NOT LOCATED instead of paraphrasing a ruling nobody can cite.",
+    "Task 2 — Current-behaviour check (read-only). Find where script/language ID currently happens for the JEV-like layer paths (search harness + product for the classifier/script-ID code the backlog references). State from code: does a JEV-like classifier exist on any live path, is script ID a Unicode-range lookup today, and is the layer used/unused/dead? file:line evidence per claim. No code edited, nothing executed beyond grep/read unless a named existing read-only unit test settles a point (disclose if run).",
+    "Task 3 — Draft decision row (proposal sidecar only). Under harness/hack7/analysis/VV-L04/ write the proposed decisions.csv row in the file's exact existing schema (copy column order/format from current rows), with status/reopen-conditions text grounded only in Task 1-2 evidence, plus a short evidence annex (quoted sources with hashes). Filename must carry PROPOSAL_NOT_APPROVED. harness/kb/decisions.csv itself is NOT edited.",
+    "Task 4 — Return to 05_returns/vault_vision/VV-2026-12-06-017_return.md in your workspace (state if CP copy needed L1 copying), sha256 ledger (inputs cited + draft row + WT), STATUS.log PASS lines, BACKLOG.md VV-L04 row appended (draft ready, owner confirmation pending). Close WT header + Result CLOSED."
+  ],
+  "acceptance_criteria": [
+    "WT-VV-L04-DRAFT-20261206.md ACTIVE before drafting, header CLOSED at end; writes only harness/hack7/** + harness/STATUS.log + return; decisions.csv, product/, docs/canon all read-only (zero writes provable by find).",
+    "30 Sep ruling + 24_OPS script-ID text quoted from actual disk lines (or NOT LOCATED reported plainly); 1 Oct Vinay artefacts cited without over-interpretation.",
+    "Current script-ID/JEV-layer behaviour stated from code with file:line evidence (exists/live/dead, Unicode-range lookup yes/no).",
+    "Draft row in exact decisions.csv schema as PROPOSAL sidecar; decisions.csv byte-unchanged (sha before/after in return); no ruling taken, no status asserted as decided.",
+    "hard_negatives_v1.json byte-unchanged (03c90b7d...); CV.PILOT/OCR_PAUSED untouched; R-LEAK 78.9% + M2 Picker disclosures restated; no training/inference/GPU/download/Sarvam call; no git push, deletion, or Vinay contact."
+  ],
+  "deadline": null,
+  "dependencies": [
+    "harness/kb/decisions.csv (read-only format/source), docs/canon/24_OPS.md (read-only), 30 Sep ruling artefact wherever it lives on disk (locate, don't assume)",
+    "product/ + harness classifier/script-ID code (read-only search)",
+    "CPU/local, static reading only"
+  ],
+  "excluded_scope": [
+    "No decisions.csv edit and no ruling confirmation — draft proposal for owner sign-off only.",
+    "No code change to classifier/script-ID paths; no runtime OCR execution.",
+    "No interpretation of Vinay's 1 Oct messages beyond quoting repo artefacts; owner confirmation remains Srujan's act.",
+    "No edits outside harness/hack7/**, harness/STATUS.log and the return path."
+  ],
+  "confidence": "medium",
+  "approval_required": false,
+  "delivery_status": "completed",
+  "acknowledged": true,
+  "l1_verification_event": "02_memory/events/2026-12-06_vv_017_verified_001.json",
+  "return_path": "05_returns/vault_vision/VV-2026-12-06-017_return.md (L1-copied byte-identical from South workspace)",
+  "return_sha256": "ac557a49e1ae6db681dadd16b3b8e48956e63f2fe2df4a43c5a72346963b1d7b"
+}

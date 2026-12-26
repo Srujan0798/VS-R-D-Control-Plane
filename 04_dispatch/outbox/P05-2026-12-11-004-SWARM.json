@@ -1,0 +1,46 @@
+{
+  "always_on_skills": ["graphify", "catchup", "readchk", "nba", "factchk", "mandela", "ssotize", "laya-gate", "ecc:deep-research", "ecc:research-ops", "ecc:ecc-guide", "ecc:ecc-recipes", "ecc:market-research", "ecc:scientific-thinking-literature-review", "ecc:eval-harness", "ecc:benchmark-methodology", "ecc:pytorch-patterns", "ecc:mle-workflow", "ecc:verification-loop", "ecc:unified-memory", "ecc:terminal-ops", "ecc:council-multi-model", "ecc:living-docs-governance", "ecc:santa-method", "ecc:loop-design-check", "ecc:security-review", "ecc:product-lens", "ecc:operator-approval-loop", "ecc:cost-tracking", "superpowers:systematic-debugging", "superpowers:verification-before-completion", "superpowers:dispatching-parallel-agents", "workflow-authoring", "anthropic-skills:docs"],
+  "packet_id": "P05-2026-12-11-004-SWARM",
+  "parent_packet": "P05-2026-12-11-003A",
+  "source_event_ids": ["2026-12-11_call_vinay_008", "2026-12-11_p05_client_source_batch_001", "2026-12-11_p05_online_agent_batch_001"],
+  "created_at": "2026-12-11T16:17:56+05:30",
+  "owner_instruction": "Use 10-20 agents/subagents in parallel, complete the protocol and implementation aggressively by EOD, merge online and offline work, preserve raw/refined evidence, update Vinay/relationship intelligence and reroute all relevant work to P05.",
+  "target_project": "p05_media_second_brain",
+  "target_workspace_id": "wks_5409725ac8987ef6",
+  "target_workspace_path": "/Users/srujansai/Desktop/Media Second Brain",
+  "integration_authority": "P05 lead e0143862-0156-4e0c-8396-d4f113f6f87e is the single integrator. Workers own only their assigned unique output paths and must not edit canonical files, other workers' outputs, sealed P05-002 bytes or supplied original sources.",
+  "shared_sources": {
+    "active_protocol": "_inbox_from_L1/P05-2026-12-11-003A.json and parent P05-2026-12-11-003.json",
+    "original_source_batch": "_inbox_from_L1/sources/2026-12-11/SOURCE_MANIFEST.json and derived_text/",
+    "online_protocol": "_inbox_from_L1/sources/2026-12-11/online_agent/originals/P05_PROJECT_GUT_CONTINUATION_ADDENDUM_2026-12-11.md",
+    "online_archives": "_inbox_from_L1/sources/2026-12-11/online_agent/originals/ and extracted/; SOURCE_MOVE_MANIFEST.json verifies five moved originals, 87 ZIP members, 57 unique extractions and 29 skipped exact duplicates",
+    "baseline": "P05-2026-12-11-002 sealed implementation/C review; do not mutate its code, frozen eval or results"
+  },
+  "workers": [
+    {"role":"P05-A1-VINAY","provider":"opencode/zai/glm-4.5-flash","scope":"Dec 11 Vinay meeting + C15/C16 + relationship/Vinay expectations. Extract explicit decisions/requests/commitments, verbatim quotes, technical ask, proposal stage/deadline, confidence, unknowns and owner-voice guidance.","output":"02_evidence/workpackages/vinay/","must_not":"No other source family, no canonical edits, no external message, no client/pricing commitment."},
+    {"role":"P05-A2-STAKEHOLDERS","provider":"opencode/google/gemini-3.5-flash-lite","scope":"Six stakeholder interviews. Build role/workflow/pain/data/decision-right maps and scoped gut rules with supporting/counterevidence and exact locators. Separate Run/Create/Invest/acquisition/production/generation.","output":"02_evidence/workpackages/stakeholders/","must_not":"No universal creative laws, no Vinay attribution from unlabeled interviewer turns, no canonical edits."},
+    {"role":"P05-A3-DATA","provider":"opencode/pplx-orch-a/perplexity/deepseek-v4.1-flash","scope":"Original XLSX/PPTX deterministic local audit: schemas, chart/drawing/native parts, episode/date/minute crosswalk, missing joins/methodology, exact quality flags and machine-readable profile. Use aggregate/schema output only in hosted context.","output":"02_evidence/workpackages/data_audit/","must_not":"No real minute/respondent rows in response, no real values in fixtures, no causal/prevalence/rights claims, no canonical edits."},
+    {"role":"P05-B1-ARCHITECTURE","provider":"opencode/nvidia/minimaxai/minimax-m3.1-flash","scope":"Compare lean relational+lexical, hybrid entity/event graph+SQL+vector and expanded agentic options against identical requirements; deterministic/ML/LLM/human boundaries, phased evolution and buy/partner/build.","output":"04_variants/workpackages/architecture/","must_not":"No arbitrary star totals, no framework choice without evidence, no wholesale Hack7/control-plane rebuild, no canonical edits."},
+    {"role":"P05-B2-SCHEMA","provider":"opencode/opencode/subq-savant-1.4-free","scope":"Design minimal canonical ontology, entity+event model, learning-ledger schema, source-span lineage, typed/time-aware relations, metric/claim distinction and query router for the first Show Memory/Scene Lab slice.","output":"04_variants/workpackages/schema/","must_not":"No overbroad enterprise ontology, no real rows, no shared implementation edits, no predictive probability."},
+    {"role":"P05-B3-PRIVACY-COST","provider":"opencode/google/gemini-3.5-flash-lite","scope":"On-prem/RBAC/consent/deal-room/data-flow controls and measured compute/storage scenario framework using only sourced or clearly assumed inputs; low-cost-first and no Vinay pricing.","output":"04_variants/workpackages/privacy_cost/","must_not":"No legal/rights clearance, no selected GPU/model, no external calls to client systems, no cost/price invention, no canonical edits."},
+    {"role":"P05-D1-SCENE-LAB","provider":"opencode/pplx-orch-a/perplexity/deepseek-v4.1-flash","scope":"Implement only the assigned fabricated scene/timecode/minute-rating alignment module and unit tests for v2; handle nonchronological rows, overlapping annotations, missing episode/scene IDs and abstention.","output":"05_prototype/v2/scene_lab/","must_not":"Do not edit eval, UI, Show Memory or other modules; no real data, no causal scene claims, no external dependencies."},
+    {"role":"P05-D2-SHOW-MEMORY","provider":"opencode/opencode/subq-savant-1.4-free","scope":"Implement assigned fabricated Show Memory and scoped learning-ledger module: show/episode/scene refs, worked/not-worked, evidence/counterevidence, owner/review/expiry/status, proposed-vs-human-confirmed and leave-as-is.","output":"05_prototype/v2/show_memory/","must_not":"Do not edit eval, Scene Lab, UI or other modules; no automatic learning/approval, no real content, no external calls."},
+    {"role":"P05-D3-UI","provider":"opencode/nvidia/moonshotai/kimi-k3.1-pro","scope":"Build assigned loopback-only non-technical-user workbench surface and replay hooks for the synthetic v2 contracts; evidence/counterevidence/unknowns, workflow selection, human confirmation and accessible interaction/screenshots.","output":"05_prototype/v2/ui/","must_not":"Do not edit Scene Lab, Show Memory, eval or canonical docs; no CDN/telemetry/external API/arbitrary upload/production deployment."},
+    {"role":"P05-D4-EVAL","provider":"opencode/opencode/hy4-flash-free","scope":"Preregister frozen v2 synthetic ground truth and deterministic verifier/replay, preserving P05-002 baseline bytes. Cover source fidelity, alignment, citations, scope, expiry, permissions, conflicts, no-single-spike causality, no-LLM-probability, unresolved-scene and human states.","output":"06_eval/v2/","must_not":"Do not edit implementation modules or tune cases after viewing candidate outputs; no real quotes/names/locations/rating vectors, no self-approval as independent C."},
+    {"role":"P05-R1-PROTOCOL-ADOPTION","provider":"opencode/opencode/deepseek-v4.1-flash-free","scope":"Replacement for failed 429 source-review lane. Read the continuation addendum and all six protocol-upgrade documents; compare with active 003A and newest Vinay meeting. Return sourced ADOPT/MERGE/REFERENCE/REJECT/DUPLICATE decisions and concrete minimal changes, not another protocol stack.","output":"03_research/workpackages/protocol_adoption/","must_not":"No canonical edits, no unsupported deadlines/accuracy/client-approval/framework selections, no external research with confidential text, no implementation stoppage for more documentation."}
+  ],
+  "dependencies": [
+    "D4 freezes evaluation before D1-D3 candidate output is scored. D1-D3 may inspect sources and design their assigned modules but must not claim evaluation until D4 contracts are available.",
+    "P05 lead supplies integration contracts and resolves interface mismatches; workers return exact files, commands, hashes and limitations.",
+    "Fresh independent C is commissioned by L1 only after all writers stop and integrated bytes freeze."
+  ],
+  "acceptance_criteria": [
+    "Eleven workers produce their assigned evidence/code/eval outputs or precise blockers with no shared-file conflicts.",
+    "P05 lead merges the useful results into the active 003A implementation/proposal and records adopted/rejected online-agent material with provenance.",
+    "End-to-end synthetic workbench and technical proposal are verified; raw/refined and Vinay/relationship ledgers are refreshed.",
+    "Independent C validates integrated final bytes; no external send, production, real-data runtime, git push, rm or commercial commitment."
+  ],
+  "deadline": "2026-12-11 EOD owner-directed completion target; not a client-approved deadline",
+  "delivery_status": "ready_for_dispatch",
+  "return_path": "05_returns/p05_media_second_brain/workpackages/"
+}

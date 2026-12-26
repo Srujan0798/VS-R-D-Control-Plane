@@ -1,0 +1,25 @@
+{
+  "event_id": "2026-12-06_md_009_verified_001",
+  "ts": "2026-12-06T23:50:00+05:30",
+  "type": "L1_RETURN_VERIFICATION",
+  "project": "medical_dataset",
+  "packet_id": "MD-2026-12-06-009",
+  "executing_agent_id": "9deff461-4db5-4764-be6a-2a2c88fe4c90",
+  "agent_lifecycle_at_verification": "idle/closed (finished)",
+  "return_path": "05_returns/medical_dataset/MD-2026-12-06-009_return.md",
+  "return_sha256": "660b4d594f8e601ebf4b79d6c134cdca236a8755b3097025264dfd2b69356ac0",
+  "verdict": "PASS, no defects. AGE-cap census complete: 120+ band is a measured zero across all stored corpora; cap question now priced for owner decision.",
+  "claims_confirmed": [
+    {"claim": "Return 660b4d59... identical CP + in-checkout copies (cmp clean); prereg ab0a03fd... mtime 23:38:37 before age-cap summary 23:43:37", "evidence": "L1 shasum + cmp + stat ordering", "confidence": "high"},
+    {"claim": "Census: 41/41 declared inputs countable (9 l2-family sets 2,887 lines + 26 L3 ASR texts + 6 MD-006 replays); cue-adjacent age values 319 total, ALL in band 90-119, ALL digit surface; <90 = 0, 120-199 = 0, 200+ = 0 on both surfaces; word surface 0/73 cue-adjacent; L3 group 0 adjacent of 7 items", "evidence": "agecap_summary.json read by L1 (detector_sha dea4fa66; groups l2 bands 90-119 digit 319/word 0, 120-199 0/0, 200+ 0/0; l3_out all-zero bands) + return §3 per-set table (holdout_v2 adj 8 in 90-119 digit)", "confidence": "high"},
+    {"claim": "Boundaries held: five gate scripts byte-unchanged (dea4fa66/96168d18/bff07285/8ea10e28/335b821d — L1 shasum matches MD-006/007 verified ledger); holdout_v3 stat-only untouched; REAL_RUN_OPEN absent; counts/codepoints only", "evidence": "L1 shasum all five + stat holdout_v3 dir"}
+  ],
+  "defects_found_in_the_return": [],
+  "substantive_finding": "The 119 cap binds nothing in local stored evidence: zero cue-adjacent age values >=120 across 2,887 l2 lines + L3/replay texts, while 319 cue-adjacent values sit in 90-119 (all digit surface; word-surface ages are never cue-adjacent in these corpora — 0/73). Raising the cap therefore has zero measured local effect today either way; the decision is purely about unseen real speech (W3.4 closed) and class-definition intent ('ages over 89'). Census cannot bound unseen speech — stated in return, carried here. No detector change made or recommended as decided.",
+  "risks_carried_forward": [
+    "Measured-zero is corpus-bounded: synthetic stored texts may under-represent elderly-age mentions vs real intake (W3.4 evidence does not exist yet).",
+    "MD-005 deviations still pending Srujan decision; MD-009 builds on dea4fa66 live state without presuming it (stated in return)."
+  ],
+  "next_dispatch": "MD-2026-12-06-010 (replicate final W3.3 confirming run on dea4fa66 for run-to-run stability evidence; no edits) — keep-working directive, fresh deepseek lead",
+  "confidence": "high"
+}

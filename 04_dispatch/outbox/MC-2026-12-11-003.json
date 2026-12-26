@@ -1,0 +1,47 @@
+{
+  "always_on_skills": ["graphify", "catchup", "readchk", "nba", "factchk", "mandela", "ssotize", "laya-gate", "ecc:deep-research", "ecc:research-ops", "ecc:ecc-guide", "ecc:ecc-recipes", "ecc:market-research", "ecc:scientific-thinking-literature-review", "ecc:eval-harness", "ecc:benchmark-methodology", "ecc:pytorch-patterns", "ecc:mle-workflow", "ecc:verification-loop", "ecc:unified-memory", "ecc:terminal-ops", "ecc:council-multi-model", "ecc:living-docs-governance", "ecc:santa-method", "ecc:loop-design-check", "ecc:security-review", "ecc:product-lens", "ecc:operator-approval-loop", "ecc:cost-tracking", "superpowers:systematic-debugging", "superpowers:verification-before-completion", "superpowers:dispatching-parallel-agents", "workflow-authoring", "anthropic-skills:docs"],
+  "packet_id": "MC-2026-12-11-003",
+  "source_event_id": "2026-12-11_owner_raw_source_triggers_and_mc_online_001",
+  "created_at": "2026-12-11T03:12:00+05:30",
+  "target_project": "mediacell",
+  "target_agent_id": "a11a784e-612a-44f3-84ec-3e74222747db",
+  "target_workspace_id": "wks_d90968e3bafc9f67",
+  "classification": "OWNER_AUTHORIZED_ONLINE_PUBLIC_EVIDENCE_AND_RIGHTS_PILOT_PREPARATION",
+  "priority": "MEDIUM_SIDE_LANE",
+  "summary": "Srujan explicitly allowed mediaCell online agents to start their next work. Refresh official procurement/data-licensing evidence for the seven accepted P1 routes, inventory any real local asset/rights evidence, and prepare an owner-review pilot/rights pack. Do not expand the accepted contact list or contact anyone.",
+  "source_evidence": {
+    "owner_event": "02_memory/events/2026-12-11_owner_raw_source_triggers_and_mc_online_001",
+    "accepted_outputs": "MEDIACELL_CONTACTS.md/.csv, MEDIACELL_OUTREACH.md, MEDIACELL_VERIFICATION.md and work/FINAL_QA.md; 196 rows = 165 active + 31 HOLD/gap; seven P1 = Arabic.ai, AudioShake, Mubert, Snorkel AI, SoundCloud, Stability AI and Toloka",
+    "rights_gate": "D_rights_provenance_pilot_pack.md remains a blank BLOCKED_OWNER_ASSET template with 35 owner fields and DO NOT SEND; public vendor evidence does not prove that Srujan owns or may sell any local asset",
+    "raw_memory": "MC-002 sealed 59/59; refreshed raw.md 32c6b355 and refined f9660f75 with declared first-sync/pruning gaps"
+  },
+  "fanout_required": {
+    "lead": "VS-MEDIACELL-LEAD integrates and does not self-approve",
+    "workers": [
+      {"id": "MC-A", "scope": "Official public procurement/data-partnership/data-license evidence refresh for the seven P1 routes only; primary URLs, dates, access status and limitations; no generic row expansion"},
+      {"id": "MC-B", "scope": "Local non-medical asset and rights/provenance inventory; exact paths/hashes/metadata only, no patient data and no assumption that possession implies sale rights"},
+      {"id": "MC-C", "scope": "Independent source and claim verification; check that current official sources support each evidence class and no consent/rights/procurement claim is invented"},
+      {"id": "MC-D", "scope": "Owner-review pilot/rights pack and next commercial action; distinguish public vendor evidence, local asset gaps, required owner decisions and a draft-only next step"}
+    ]
+  },
+  "instructions": [
+    "Read the owner event, accepted outputs and raw/refined restart index first. Keep the accepted 196-row files byte-identical; all new work goes to attempt-unique paths under `work/mc003/`.",
+    "MC-A: for each of the seven P1 companies, fetch current official procurement/data-partnership/data-licensing pages only. Record exact URL, publisher, publication/update/access dates, what the page actually offers, submission status, licence/consent implications and what remains unknown. Official page unavailable is a finding, not a reason to substitute marketing or invent an open route.",
+    "MC-B: inventory real local media/music/audio/video assets that may support a pilot, using file metadata and hashes. Exclude medical/patient content and personal/private material. Record current rights evidence separately from file existence; if no rights-cleared asset exists, keep BLOCKED_OWNER_ASSET rather than filling fields with guesses.",
+    "MC-C: independently open/check sampled official sources and every material claim class. Reject stale, secondary-only or unsupported procurement/consent/rights claims. Verify accepted files and MC-002 return remain unchanged.",
+    "MC-D: update `work/mc003/P05-free rights/pilot pack` (use a safe ASCII filename such as `RIGHTS_AND_PILOT_REVIEW.md`) with current evidence, all ten rights dimensions, local asset gaps, owner decisions and a draft-only next step. Public vendor evidence does not close Srujan's asset/consent gate.",
+    "Write a byte-identical CP return with sources, checks, accepted-output hashes, gaps and next actions. No message is sent and no contact list is changed. After return, reload raw/refined and continue only genuine unblocked public work; otherwise report the owner gate."
+  ],
+  "acceptance_criteria": [
+    "All seven P1 routes have current official-evidence records or explicit unavailable/unknown dispositions with primary URLs and dates.",
+    "Local asset inventory and every rights dimension are evidence-labelled; no sale/consent/anonymization/procurement claim is invented.",
+    "Independent C verifies claims and accepted 196-row outputs plus MC-002 return are byte-identical.",
+    "Owner-review rights/pilot pack exists under work/mc003 with explicit gaps and no external action.",
+    "No patient content, external contact, form submission, new outreach rows, git push or rm occurs."
+  ],
+  "excluded_scope": ["No P05 requirements or sources", "No external outreach or new contact expansion", "No patient/medical assets", "No rights-by-possession inference", "No production sale, commitment or external send"],
+  "delivery_status": "ready_for_dispatch",
+  "acknowledged": false,
+  "confidence": "high for owner authorization and current accepted state; unknown for current official procurement/local rights evidence",
+  "return_path": "05_returns/mediacell/MC-2026-12-11-003_return.md"
+}

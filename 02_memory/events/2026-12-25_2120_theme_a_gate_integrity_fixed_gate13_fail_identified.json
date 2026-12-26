@@ -1,0 +1,107 @@
+{
+  "event_id": "2026-12-25_2120_theme_a_gate_integrity_fixed_gate13_fail_identified",
+  "timestamp_ist": "2026-12-25T21:20:00+05:30",
+  "timestamp_utc": "2026-12-25T15:50:00Z",
+  "recorded_by": "VS-L2-ORCHESTRATOR",
+  "agent_id": "2a3aa31c-bfa3-4bac-8c7e-f7277890d696",
+  "lane": "THEME_A",
+  "project": "zee_theme_a",
+  "event_type": "gate_integrity_fix_and_newly_identified_gate_failure",
+  "severity": "P1",
+  "gaps_closed_and_l2_verified": {
+    "nilesh_delta_theme_a": {
+      "path": "ZEE/outputs/l2_1423/theme_a_product/evidence/v1.4/NILESH_DELTA_THEME_A_2026-12-25.md",
+      "bytes": 763,
+      "sha256": "23157d7ae5ca84335511ce00aaccd490398358720801cfdab3e3b24697625daa",
+      "sent_externally": false
+    },
+    "pairs_self_summary": {
+      "path": "ZEE/outputs/l2_1423/theme_a_product/evidence/v1.4/wrong_field_correction_pairs.json",
+      "bytes": 15795,
+      "sha256": "7f41e0c9073f79a0ad8031df6f606433827937cf2bdc0a19c824afe80451edb7",
+      "entries": 12,
+      "entries_unchanged": true
+    },
+    "vinay_contextgem_lexnlp_brief": {
+      "path": "ZEE/outputs/l2_1423/theme_a_product/evidence/v1.4/VINAY_CONTEXTGEM_LEXNLP_BRIEF.md",
+      "bytes": 1906,
+      "sha256": "994300719d85a13605c54cf7992fb79aba7b5e729731e4895f5c38f297a38b05",
+      "first_draft_blocked_by_l2": true,
+      "first_draft_errors": [
+        "called ContextGem and LexNLP 'proprietary' - both are open source (Apache-2.0 / AGPL-3.0)",
+        "described two different tools as one",
+        "claimed a sandbox access key was required - ContextGem runs locally via LiteLLM/Ollama with no vendor key",
+        "missed the AGPL-3.0 commercial licensing consideration entirely",
+        "claimed Theme A/B stability was 'achieved' - gate 21 NOT_TESTED and gold 0/168",
+        "gave an unmeasured 3-5 day integration estimate as fact"
+      ],
+      "corrected_and_l2_read": true,
+      "sent_externally": false,
+      "sources_cited": ["https://pypi.org/project/contextgem/", "https://github.com/LexPredict/lexpredict-lexnlp"]
+    }
+  },
+  "gate_integrity_fix": {
+    "defect": "tools/gate_checks.py preferred v1.4 logs but silently fell back to v1.3 logs (evidence/pytest.log 2026-12-23 00:44, evidence/vitest.log 2026-12-23 00:41) if a v1.4 log went missing, so a release gate could report PASS from the wrong version's evidence",
+    "fix": "both fallbacks removed; a missing v1.4 log now resolves to NOT_TESTED with a recorded reason",
+    "scope_held": "e2e preference logic at lines 389-422 NOT touched; no PASS criteria or threshold changed",
+    "file_bytes": 54223,
+    "file_sha256": "93ca701310d1f03de861c4a2e342a4ef9fab00ee0e04cdfa4c1846b65086df19",
+    "l2_verified_in_source": true,
+    "gate_status_before": "25 PASS, 1 FAIL, 1 NOT_TESTED",
+    "gate_status_after": "25 PASS, 1 FAIL, 1 NOT_TESTED",
+    "any_gate_changed_status": false
+  },
+  "newly_identified_blocker": {
+    "gate": 13,
+    "gate_definition": "Engine behaviour unchanged (12/12 real + N/N synthetic) and lint-clean (ruff = 0).",
+    "status": "FAIL",
+    "detail": "live_ruff_clean: False, median_regression_pct: 10.42",
+    "evidence": "ZEE/outputs/l2_1423/theme_a_product/evidence/gate_checks.json, 28583 bytes, 2026-12-25 21:19",
+    "was_in_canon_before": false,
+    "significance": "Canon recorded TA-V1.4 as manifest c54a14e6 150/150 OK with 127 pytest, 95 vitest, 7/7 e2e_grid and named only G21 NOT_TESTED. Gate 13 FAIL is a second, unrecorded blocker on the TA-V1.4 cut-over decision.",
+    "l1_a_did_not_adjust_it": true
+  },
+  "gate_21": {
+    "status": "NOT_TESTED",
+    "detail": "g21_recovery_runbook, skipped=3 failed=1",
+    "owner_held": true
+  },
+  "honesty_lock": {
+    "human_gold": "0/168",
+    "ai_generated_gold": "NOT PERMITTED",
+    "accuracy_percentage_claimed": false
+  },
+  "fleet_state_at_event": {
+    "L1-A_0bb2c9ae": "running",
+    "L1-MED_23cd346f": "idle, waitingOn 1",
+    "L0-MED_437ba90f": "running",
+    "L1-B_1e8cc17e": "CLOSED - was idle at 21:00 IST, absent at 21:20 IST; all open items owner-gated so no wake warranted",
+    "L1-SB_e0aedde9": "closed, lane complete",
+    "L1-MC_1daba984": "archived, stood down permanently",
+    "wakes_sent_this_tick": 0
+  },
+  "production_probes": {
+    "theme_a": {"/": 200, "/api/health": 200, "/api/runs": 401},
+    "theme_b": {"/": 200, "/healthz": 200, "/api/health": 401, "uptime_sec": 177791.1, "expected_uptime_sec": 177791.3, "drift_sec": 0.2, "restarts": 0}
+  },
+  "hard_limits_observed": {
+    "no_image_opened": true,
+    "no_clinical_text_copied": true,
+    "no_credentials_printed": true,
+    "no_external_contact": true,
+    "no_git_push": true,
+    "no_held_lane_touched": true,
+    "no_worker_dispatch_or_model_routing": true,
+    "no_production_change_or_restart_or_cutover": true
+  },
+  "owner_decisions_pending": [
+    "TA-V1.4 cut-over - now with TWO blockers, not one: gate 13 FAIL and gate 21 NOT_TESTED",
+    "Send the corrected ContextGem/LexNLP brief to Vinay (owner only)",
+    "Theme B G3 eval access key",
+    "Theme A gate 21 VaultStack PC commands plus live-restart authorization",
+    "168 gold labels",
+    "Token plan restoration (error 2056)",
+    "Credential rotation (nvapi key, ngrok keys, Tailscale password, TOTP seed, HF token)",
+    "Which medical candidate enters visual review first"
+  ]
+}

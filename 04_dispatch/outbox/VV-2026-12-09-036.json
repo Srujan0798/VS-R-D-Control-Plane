@@ -1,0 +1,53 @@
+{
+  "packet_id": "VV-2026-12-09-036",
+  "created_at": "2026-12-09T13:16:51+05:30",
+  "target_project": "vault_vision",
+  "target_agent_id": "d096ca38-6713-4cc3-bad2-4f975134b938",
+  "target_workspace_id": "wks_180bacfc49ead9a3",
+  "classification": "ORDER_HEADROOM_MEASUREMENT_AND_HUMAN_SAMPLE_SELECTION",
+  "priority": "HIGH",
+  "summary": "Execute VV-035's C7 next method: measure order-only oracle ceilings and content floors across the existing first-read units before attempting any further correction. Identify whether any existing page/document has enough genuine ordering headroom to justify a human-signed complex-layout sample. Do not build or tune another OCR/reorder variant and do not use new OCR inference.",
+  "source_evidence": {
+    "vv035_return": "05_returns/vault_vision/VV-2026-12-09-035_return.md",
+    "vv035_return_sha256": "8407f3533e70f6af8c376cdd2b5451887088edd62d924946ba95c389fc02ef65",
+    "vv035_result": "C6 FAIL/no adoption; exact content guard 374/374; on the clean 112-page subset order-only oracle ceiling -0.000203 above content floor 0.007651, ~1% of the -0.020 bar",
+    "next_method": "C7 order measurement before correction: compute exact or explicitly bounded order-only headroom per page/document and choose a human-signed sample only where the baseline order error is materially testable",
+    "commercial_gate": "future order claim needs human-signed complex-layout ground truth with mean B_V CER >=0.0400 and order-attributed gap >=0.0300; no order/layout capability may be priced without it",
+    "execution_boundary": "existing first-read flat units, references and PDFs only; no new OCR inference, duplicate-read scoring, GPU/training/downloads"
+  },
+  "fanout_required": {
+    "lead": "The VV-035 lead coordinates exactly four bounded roles and preserves every negative result and disclosed deviation.",
+    "workers": [
+      {"id": "VV-A", "scope": "History/evidence/preregistration: verify VV-035 and the first-read artefacts, define the order-only oracle/content-floor computation, exact-vs-bounded algorithm, headroom thresholds and sample-selection rules before results."},
+      {"id": "VV-B", "scope": "Main measurement execution: compute per-page/document order-only ceilings and content floors from existing units and references, with a declared exact algorithm or a clearly labelled upper/lower bound; measure CPU cost and no new inference."},
+      {"id": "VV-C", "scope": "Independent reality check: fresh provider/context; independently reproduce the 112-page ceiling and content floor, then verify the broader headroom map and sample selection. Reject pseudo-oracles, leakage and unsupported accuracy/layout claims."},
+      {"id": "VV-D", "scope": "Product/commercial execution: convert only real headroom into a bounded human-signed complex-layout sample plan and buyer/outreach decision; if no headroom exists, stop the order track instead of another variant."}
+    ]
+  },
+  "instructions": [
+    "Read VV-035 and preserve its return and C6 negative result. Do not run any new OCR read, run_reads.py, build_predictions_prereg.py, swiftc or duplicate-second-read scoring.",
+    "Preregister the oracle definition, content floor, exact algorithm or bounded approximation, thresholds and sample-selection rule before results. A greedy matcher must not be called an exact oracle.",
+    "Compute per-page and per-document order-only ceilings and content floors from existing first-read flat units and frozen references. Reproduce the known 112-page ceiling -0.000203 and floor 0.007651 before trusting the broader map, and disclose any page where exact computation is infeasible.",
+    "Identify whether any page/document meets the preregistered human-sample headroom criteria (target mean B_V CER >=0.0400 and order-attributed gap >=0.0300) without selecting by a preferred method outcome. Distinguish machine-derived indication from human-gold evidence.",
+    "Independent C must reproduce the known ceiling/floor and a nontrivial subset of the broader map, verify algorithm labels and selection, and reject any accuracy, adoption, layout or readiness claim.",
+    "D produces a bounded human-signed complex-layout sample plan with document/page IDs only if headroom exists, plus buyer/outreach-hold decision and six evidence gates. Otherwise stop the order track with a precise negative finding.",
+    "Write one integrated return plus byte-identical CP copy VV-2026-12-09-036_return.md with next method and commercial steps. No external messages, git push or rm."
+  ],
+  "acceptance_criteria": [
+    "The order-only oracle/content-floor computation is preregistered and honestly labelled exact or bounded",
+    "The known 112-page ceiling/floor is independently reproduced and the broader headroom map is checked with fresh context",
+    "Human-sample selection is based on real preregistered headroom, not preferred outcomes or convenience",
+    "No new OCR inference/GPU/training/downloads or accuracy/layout/readiness claims",
+    "Four roles, independent review and cmp-clean return copies; next method and commercial steps explicit"
+  ],
+  "excluded_scope": [
+    "No new OCR inference, GPU/MPS/training/downloads or duplicate-read scoring",
+    "No pseudo-oracle or exactness claim beyond the implemented algorithm",
+    "No new delivery variants, human-gold or independent-accuracy claims",
+    "No external messages, git push or rm"
+  ],
+  "external_release_requires_owner": true,
+  "delivery_status": "pending",
+  "acknowledged": false,
+  "confidence": "high"
+}

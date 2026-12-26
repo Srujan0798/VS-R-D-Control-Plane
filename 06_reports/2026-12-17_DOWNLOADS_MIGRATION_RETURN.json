@@ -1,0 +1,471 @@
+{
+  "event": "DOWNLOADS_DESKTOP_MIGRATION_REV3",
+  "run_at": "2026-12-17T17:10:21+05:30",
+  "authority": "Rev 3 owner authorization for one bounded Downloads/Desktop migration sweep; move-only, no deletion",
+  "read_understood_as": "One auditable sweep of Downloads plus Desktop root-level candidates; hash-resolve canonical destinations; migrate only verified project material; quarantine working copies non-destructively; preserve unrelated in place; disposition every candidate",
+  "scope": {
+    "downloads_files": 24,
+    "desktop_root_files": 29,
+    "desktop_root_directories": 26,
+    "canonical_roots_scanned_for_hash_resolution": [
+      "/Users/srujansai/Desktop/VS R&D CP",
+      "/Users/srujansai/Desktop/RAGRL",
+      "/Users/srujansai/Desktop/South",
+      "/Users/srujansai/Desktop/Med Dataset",
+      "/Users/srujansai/Desktop/MEDICAL_REVIEW_FINAL",
+      "/Users/srujansai/Desktop/ZEE",
+      "/Users/srujansai/Desktop/mediaCell",
+      "/Users/srujansai/Desktop/Media Second Brain",
+      "/Users/srujansai/Desktop/VS-RDCP-INCOMING",
+      "/Users/srujansai/Desktop/AirG.A.P",
+      "/Users/srujansai/Desktop/minus1rc_uni",
+      "/Users/srujansai/Desktop/Interview-Prep"
+    ]
+  },
+  "counts": {
+    "candidates_with_manifest_disposition": 79,
+    "files_covered": 53,
+    "directories_covered": 26,
+    "migrations": 11,
+    "exact_hash_links": 6,
+    "retained_in_place_files": 42,
+    "failures": 0,
+    "remaining_unknowns": 0
+  },
+  "migrations": [
+    {
+      "scope": "DOWNLOADS",
+      "before": "/Users/srujansai/Downloads/Vinay Gahlot(00917976828201)_20261216132842.mp3",
+      "after": "/Users/srujansai/Desktop/VS R&D CP/02_memory/sources/downloads_migration_quarantine/2026-12-17/downloads_exact_duplicates/Vinay Gahlot(00917976828201)_20261216132842.mp3",
+      "canonical_hash_link": "/Users/srujansai/Desktop/VS R&D CP/02_memory/sources/recordings/2026-12-16/Vinay_Gahlot_20261216_132842.mp3",
+      "before_sha256": "9cd2eb21245cf63dadc38e910d1228f5b6ea80e7db4eaf3c971f702dbefafa51",
+      "after_sha256": "9cd2eb21245cf63dadc38e910d1228f5b6ea80e7db4eaf3c971f702dbefafa51",
+      "hash_match": true,
+      "source_gone": true,
+      "canonical_still_verified": true
+    },
+    {
+      "scope": "DOWNLOADS",
+      "before": "/Users/srujansai/Downloads/MED_RX_METHOD_V6.md",
+      "canonical_after": "/Users/srujansai/Desktop/Med Dataset/_inbox_from_L1/reviews_2026-12-17/MED_RX_METHOD_V6.md",
+      "working_copy_after": "/Users/srujansai/Desktop/VS R&D CP/02_memory/sources/downloads_migration_quarantine/2026-12-17/downloads_exact_duplicates/MED_RX_METHOD_V6.md",
+      "before_sha256": "89c30a6d2c3fc67097557011013a180d3fc20145f1155162ffa172aa0e40c1d8",
+      "canonical_sha256": "89c30a6d2c3fc67097557011013a180d3fc20145f1155162ffa172aa0e40c1d8",
+      "working_copy_sha256": "89c30a6d2c3fc67097557011013a180d3fc20145f1155162ffa172aa0e40c1d8",
+      "hash_match": true,
+      "source_gone": true,
+      "archive_integrity": null
+    },
+    {
+      "scope": "DOWNLOADS",
+      "before": "/Users/srujansai/Downloads/Vinay Gahlot(07976828201)_20261215221425.mp3",
+      "after": "/Users/srujansai/Desktop/VS R&D CP/02_memory/sources/downloads_migration_quarantine/2026-12-17/downloads_exact_duplicates/Vinay Gahlot(07976828201)_20261215221425.mp3",
+      "canonical_hash_link": "/Users/srujansai/Desktop/VS R&D CP/02_memory/sources/recordings/2026-12-15/Vinay Gahlot(07976828201)_20261215221425.mp3",
+      "before_sha256": "b5985702065cf77ecc7fd6c60bfcb7d620bf0e1d3555361d3eaa0e22cb191618",
+      "after_sha256": "b5985702065cf77ecc7fd6c60bfcb7d620bf0e1d3555361d3eaa0e22cb191618",
+      "hash_match": true,
+      "source_gone": true,
+      "canonical_still_verified": true
+    },
+    {
+      "scope": "DOWNLOADS",
+      "before": "/Users/srujansai/Downloads/Vinay Gahlot(00917976828201)_20261217113553.mp3",
+      "after": "/Users/srujansai/Desktop/VS R&D CP/02_memory/sources/downloads_migration_quarantine/2026-12-17/downloads_exact_duplicates/Vinay Gahlot(00917976828201)_20261217113553.mp3",
+      "canonical_hash_link": "/Users/srujansai/Desktop/VS R&D CP/02_memory/sources/recordings/2026-12-17/Vinay Gahlot(00917976828201)_20261217113553.mp3",
+      "before_sha256": "3c9073443fd0c2db3617cbeae099c0b8805e42be4d990b12a03415175c8d7da1",
+      "after_sha256": "3c9073443fd0c2db3617cbeae099c0b8805e42be4d990b12a03415175c8d7da1",
+      "hash_match": true,
+      "source_gone": true,
+      "canonical_still_verified": true
+    },
+    {
+      "scope": "DOWNLOADS",
+      "before": "/Users/srujansai/Downloads/MED_RX_05_DUAL_TRACK_MASTER_EXECUTION_AND_REVIEW_PROTOCOL_v5_2026-12-16.md",
+      "after": "/Users/srujansai/Desktop/VS R&D CP/02_memory/sources/downloads_migration_quarantine/2026-12-17/downloads_truncated_stubs/MED_RX_05_DUAL_TRACK_MASTER_EXECUTION_AND_REVIEW_PROTOCOL_v5_2026-12-16.md",
+      "before_sha256": "5b47c4a3527a4c87fe73e3719b9dcb2a5e2027840664371efd4935bca339e3a1",
+      "after_sha256": "5b47c4a3527a4c87fe73e3719b9dcb2a5e2027840664371efd4935bca339e3a1",
+      "hash_match": true,
+      "source_gone": true,
+      "byte_content": "3 bytes '# \\n'"
+    },
+    {
+      "scope": "DOWNLOADS",
+      "before": "/Users/srujansai/Downloads/WhatsApp Chat with Nilesh.zip",
+      "after": "/Users/srujansai/Desktop/VS R&D CP/02_memory/sources/downloads_migration_quarantine/2026-12-17/downloads_exact_duplicates/WhatsApp Chat with Nilesh.zip",
+      "canonical_hash_link": "/Users/srujansai/Desktop/VS R&D CP/02_memory/sources/whatsapp/2026-12-17/WhatsApp Chat with Nilesh.zip",
+      "before_sha256": "002a4abe127b68cd6785687bb448622e64e48a66b1b1c525db334301623573eb",
+      "after_sha256": "002a4abe127b68cd6785687bb448622e64e48a66b1b1c525db334301623573eb",
+      "hash_match": true,
+      "source_gone": true,
+      "canonical_still_verified": true
+    },
+    {
+      "scope": "DOWNLOADS",
+      "before": "/Users/srujansai/Downloads/WhatsApp Chat with Vinay Gahlot.zip",
+      "after": "/Users/srujansai/Desktop/VS R&D CP/02_memory/sources/downloads_migration_quarantine/2026-12-17/downloads_exact_duplicates/WhatsApp Chat with Vinay Gahlot.zip",
+      "canonical_hash_link": "/Users/srujansai/Desktop/VS R&D CP/02_memory/sources/whatsapp/2026-12-17/WhatsApp Chat with Vinay Gahlot.zip",
+      "before_sha256": "403e2cf236fbb65143a2a21329f544ca5beb8239e5858ee391b04ead1f735d22",
+      "after_sha256": "403e2cf236fbb65143a2a21329f544ca5beb8239e5858ee391b04ead1f735d22",
+      "hash_match": true,
+      "source_gone": true,
+      "canonical_still_verified": true
+    },
+    {
+      "scope": "DOWNLOADS",
+      "before": "/Users/srujansai/Downloads/MED_RX_05_REVIEW_AND_PLAN.zip",
+      "canonical_after": "/Users/srujansai/Desktop/Med Dataset/_inbox_from_L1/reviews_2026-12-17/MED_RX_05_REVIEW_AND_PLAN.zip",
+      "working_copy_after": "/Users/srujansai/Desktop/VS R&D CP/02_memory/sources/downloads_migration_quarantine/2026-12-17/downloads_exact_duplicates/MED_RX_05_REVIEW_AND_PLAN.zip",
+      "before_sha256": "657a5ce874f276fcf083782cdfb57c280839145c5fc5db157039259bc5eb78bc",
+      "canonical_sha256": "657a5ce874f276fcf083782cdfb57c280839145c5fc5db157039259bc5eb78bc",
+      "working_copy_sha256": "657a5ce874f276fcf083782cdfb57c280839145c5fc5db157039259bc5eb78bc",
+      "hash_match": true,
+      "source_gone": true,
+      "archive_integrity": {
+        "file": "MED_RX_05_REVIEW_AND_PLAN.zip",
+        "open_ok": true,
+        "sha256": "657a5ce874f276fcf083782cdfb57c280839145c5fc5db157039259bc5eb78bc",
+        "member_count": 2,
+        "testzip": null,
+        "member_sha_MED_RX_05_REVIEW.md": "db51e7d19228bc0b43ed464a57d592161bda6567706aaee6ba3de13dc0e3e205",
+        "member_sha_MED_RX_METHOD_V6.md": "89c30a6d2c3fc67097557011013a180d3fc20145f1155162ffa172aa0e40c1d8"
+      }
+    },
+    {
+      "scope": "DOWNLOADS",
+      "before": "/Users/srujansai/Downloads/MED_RX_05_REVIEW.md",
+      "canonical_after": "/Users/srujansai/Desktop/Med Dataset/_inbox_from_L1/reviews_2026-12-17/MED_RX_05_REVIEW.md",
+      "working_copy_after": "/Users/srujansai/Desktop/VS R&D CP/02_memory/sources/downloads_migration_quarantine/2026-12-17/downloads_exact_duplicates/MED_RX_05_REVIEW.md",
+      "before_sha256": "db51e7d19228bc0b43ed464a57d592161bda6567706aaee6ba3de13dc0e3e205",
+      "canonical_sha256": "db51e7d19228bc0b43ed464a57d592161bda6567706aaee6ba3de13dc0e3e205",
+      "working_copy_sha256": "db51e7d19228bc0b43ed464a57d592161bda6567706aaee6ba3de13dc0e3e205",
+      "hash_match": true,
+      "source_gone": true,
+      "archive_integrity": null
+    },
+    {
+      "scope": "DOWNLOADS",
+      "before": "/Users/srujansai/Downloads/MED_RX_STANDING_ORDER.md",
+      "canonical_after": "/Users/srujansai/Desktop/Med Dataset/_inbox_from_L1/reviews_2026-12-17/MED_RX_STANDING_ORDER.md",
+      "working_copy_after": "/Users/srujansai/Desktop/VS R&D CP/02_memory/sources/downloads_migration_quarantine/2026-12-17/downloads_exact_duplicates/MED_RX_STANDING_ORDER.md",
+      "before_sha256": "60d32f13f45d9f66e4938aaab3571c6f1ef3b247696e637851e7f642da51b594",
+      "canonical_sha256": "60d32f13f45d9f66e4938aaab3571c6f1ef3b247696e637851e7f642da51b594",
+      "working_copy_sha256": "60d32f13f45d9f66e4938aaab3571c6f1ef3b247696e637851e7f642da51b594",
+      "hash_match": true,
+      "source_gone": true,
+      "archive_integrity": null
+    },
+    {
+      "scope": "DESKTOP_ROOT",
+      "before": "/Users/srujansai/Desktop/kimi-export-session_-20261206-070837.md",
+      "after": "/Users/srujansai/Desktop/VS R&D CP/02_memory/sources/downloads_migration_quarantine/2026-12-17/desktop_root_exact_duplicates/kimi-export-session_-20261206-070837.md",
+      "canonical_hash_link": "/Users/srujansai/Desktop/VS R&D CP/kimi-export-session_-20261206-070837.md",
+      "before_sha256": "d9b15ad0ac370c399c0b782a1c794eb4b1b85f7c61b1dced93a7de829e375b46",
+      "after_sha256": "d9b15ad0ac370c399c0b782a1c794eb4b1b85f7c61b1dced93a7de829e375b46",
+      "hash_match": true,
+      "source_gone": true,
+      "canonical_still_verified": true
+    }
+  ],
+  "exact_hash_links": [
+    {
+      "downloads_or_desktop_copy": "/Users/srujansai/Downloads/Vinay Gahlot(00917976828201)_20261216132842.mp3",
+      "canonical": "/Users/srujansai/Desktop/VS R&D CP/02_memory/sources/recordings/2026-12-16/Vinay_Gahlot_20261216_132842.mp3",
+      "sha256": "9cd2eb21245cf63dadc38e910d1228f5b6ea80e7db4eaf3c971f702dbefafa51",
+      "verified": true
+    },
+    {
+      "downloads_or_desktop_copy": "/Users/srujansai/Downloads/Vinay Gahlot(07976828201)_20261215221425.mp3",
+      "canonical": "/Users/srujansai/Desktop/VS R&D CP/02_memory/sources/recordings/2026-12-15/Vinay Gahlot(07976828201)_20261215221425.mp3",
+      "sha256": "b5985702065cf77ecc7fd6c60bfcb7d620bf0e1d3555361d3eaa0e22cb191618",
+      "verified": true
+    },
+    {
+      "downloads_or_desktop_copy": "/Users/srujansai/Downloads/Vinay Gahlot(00917976828201)_20261217113553.mp3",
+      "canonical": "/Users/srujansai/Desktop/VS R&D CP/02_memory/sources/recordings/2026-12-17/Vinay Gahlot(00917976828201)_20261217113553.mp3",
+      "sha256": "3c9073443fd0c2db3617cbeae099c0b8805e42be4d990b12a03415175c8d7da1",
+      "verified": true
+    },
+    {
+      "downloads_or_desktop_copy": "/Users/srujansai/Downloads/WhatsApp Chat with Nilesh.zip",
+      "canonical": "/Users/srujansai/Desktop/VS R&D CP/02_memory/sources/whatsapp/2026-12-17/WhatsApp Chat with Nilesh.zip",
+      "sha256": "002a4abe127b68cd6785687bb448622e64e48a66b1b1c525db334301623573eb",
+      "verified": true
+    },
+    {
+      "downloads_or_desktop_copy": "/Users/srujansai/Downloads/WhatsApp Chat with Vinay Gahlot.zip",
+      "canonical": "/Users/srujansai/Desktop/VS R&D CP/02_memory/sources/whatsapp/2026-12-17/WhatsApp Chat with Vinay Gahlot.zip",
+      "sha256": "403e2cf236fbb65143a2a21329f544ca5beb8239e5858ee391b04ead1f735d22",
+      "verified": true
+    },
+    {
+      "downloads_or_desktop_copy": "/Users/srujansai/Desktop/kimi-export-session_-20261206-070837.md",
+      "canonical": "/Users/srujansai/Desktop/VS R&D CP/kimi-export-session_-20261206-070837.md",
+      "sha256": "d9b15ad0ac370c399c0b782a1c794eb4b1b85f7c61b1dced93a7de829e375b46",
+      "verified": true
+    }
+  ],
+  "archive_integrity": [
+    {
+      "file": "MED_RX_05_REVIEW_AND_PLAN.zip",
+      "open_ok": true,
+      "sha256": "657a5ce874f276fcf083782cdfb57c280839145c5fc5db157039259bc5eb78bc",
+      "member_count": 2,
+      "testzip": null,
+      "member_sha_MED_RX_05_REVIEW.md": "db51e7d19228bc0b43ed464a57d592161bda6567706aaee6ba3de13dc0e3e205",
+      "member_sha_MED_RX_METHOD_V6.md": "89c30a6d2c3fc67097557011013a180d3fc20145f1155162ffa172aa0e40c1d8"
+    }
+  ],
+  "retained": [
+    {
+      "path": "/Users/srujansai/Downloads/1744244301966.jpeg",
+      "classification": "PERSONAL_UNRELATED",
+      "reason": "Personal/unrelated media, resume or OS metadata; retained in place per no-bulk-move rule"
+    },
+    {
+      "path": "/Users/srujansai/Downloads/Srujan_Sai_Choda_Resume.pdf",
+      "classification": "PERSONAL_UNRELATED",
+      "reason": "Personal/unrelated media, resume or OS metadata; retained in place per no-bulk-move rule"
+    },
+    {
+      "path": "/Users/srujansai/Downloads/.DS_Store",
+      "classification": "PERSONAL_UNRELATED",
+      "reason": "Personal/unrelated media, resume or OS metadata; retained in place per no-bulk-move rule"
+    },
+    {
+      "path": "/Users/srujansai/Downloads/images.jpeg",
+      "classification": "PERSONAL_UNRELATED",
+      "reason": "Personal/unrelated media, resume or OS metadata; retained in place per no-bulk-move rule"
+    },
+    {
+      "path": "/Users/srujansai/Downloads/Choda_Srujan_sai.pdf",
+      "classification": "PERSONAL_UNRELATED",
+      "reason": "Personal/unrelated media, resume or OS metadata; retained in place per no-bulk-move rule"
+    },
+    {
+      "path": "/Users/srujansai/Downloads/.localized",
+      "classification": "PERSONAL_UNRELATED",
+      "reason": "Personal/unrelated media, resume or OS metadata; retained in place per no-bulk-move rule"
+    },
+    {
+      "path": "/Users/srujansai/Downloads/rwx-dan-manges.mp4",
+      "classification": "PERSONAL_UNRELATED",
+      "reason": "Prior 8-Dec manifest decision: no demonstrated current-project relevance; preserved in place"
+    },
+    {
+      "path": "/Users/srujansai/Downloads/Srujan_Sai_Choda_Resume.docx",
+      "classification": "PERSONAL_UNRELATED",
+      "reason": "Personal/unrelated media, resume or OS metadata; retained in place per no-bulk-move rule"
+    },
+    {
+      "path": "/Users/srujansai/Downloads/CDS Resume Format.doc",
+      "classification": "PERSONAL_UNRELATED",
+      "reason": "Personal/unrelated media, resume or OS metadata; retained in place per no-bulk-move rule"
+    },
+    {
+      "path": "/Users/srujansai/Downloads/IMG_20250926_001003~2.jpg",
+      "classification": "PERSONAL_UNRELATED",
+      "reason": "Personal/unrelated media, resume or OS metadata; retained in place per no-bulk-move rule"
+    },
+    {
+      "path": "/Users/srujansai/Downloads/HAR0S_FINAL_HYBRID_PROMPT.md",
+      "classification": "PERSONAL_UNRELATED",
+      "reason": "Prior 8-Dec manifest decision: unrelated separate project; preserved in place"
+    },
+    {
+      "path": "/Users/srujansai/Downloads/676b8954-82ec-4298-a6dd-e2c5431c355b_1312x838.jpg",
+      "classification": "PERSONAL_UNRELATED",
+      "reason": "Personal/unrelated media, resume or OS metadata; retained in place per no-bulk-move rule"
+    },
+    {
+      "path": "/Users/srujansai/Downloads/evals.png",
+      "classification": "PERSONAL_UNRELATED",
+      "reason": "Personal/unrelated media, resume or OS metadata; retained in place per no-bulk-move rule"
+    },
+    {
+      "path": "/Users/srujansai/Downloads/AirG.A.P — IITGN IDE Pitch (2).pdf",
+      "classification": "PERSONAL_UNRELATED",
+      "reason": "Personal/unrelated media, resume or OS metadata; retained in place per no-bulk-move rule"
+    },
+    {
+      "path": "/Users/srujansai/Desktop/OmniTrace.md",
+      "classification": "PERSONAL_UNRELATED",
+      "reason": "Separate/non-current-workstream document at Desktop root; retained in place"
+    },
+    {
+      "path": "/Users/srujansai/Desktop/.DS_Store",
+      "classification": "PERSONAL_UNRELATED",
+      "reason": "Personal/unrelated media, resume or OS metadata; retained in place per no-bulk-move rule"
+    },
+    {
+      "path": "/Users/srujansai/Desktop/Gen 4.png",
+      "classification": "PERSONAL_UNRELATED",
+      "reason": "Personal/unrelated media, resume or OS metadata; retained in place per no-bulk-move rule"
+    },
+    {
+      "path": "/Users/srujansai/Desktop/4.webp",
+      "classification": "PERSONAL_UNRELATED",
+      "reason": "Personal/unrelated media, resume or OS metadata; retained in place per no-bulk-move rule"
+    },
+    {
+      "path": "/Users/srujansai/Desktop/.localized",
+      "classification": "PERSONAL_UNRELATED",
+      "reason": "Personal/unrelated media, resume or OS metadata; retained in place per no-bulk-move rule"
+    },
+    {
+      "path": "/Users/srujansai/Desktop/ARI-INSPIRED ADAPTIVE INTELLIGENCE.md",
+      "classification": "PERSONAL_UNRELATED",
+      "reason": "Separate/non-current-workstream document at Desktop root; retained in place"
+    },
+    {
+      "path": "/Users/srujansai/Desktop/ETERNITY-LITE.md",
+      "classification": "PERSONAL_UNRELATED",
+      "reason": "Separate/non-current-workstream document at Desktop root; retained in place"
+    },
+    {
+      "path": "/Users/srujansai/Desktop/Screenshot 2026-08-22 at 2.14.01 PM.png",
+      "classification": "PERSONAL_UNRELATED",
+      "reason": "Personal/unrelated media, resume or OS metadata; retained in place per no-bulk-move rule"
+    },
+    {
+      "path": "/Users/srujansai/Desktop/Live Research Findings (May 2026).ini",
+      "classification": "PERSONAL_UNRELATED",
+      "reason": "Separate/non-current-workstream document at Desktop root; retained in place"
+    },
+    {
+      "path": "/Users/srujansai/Desktop/business-web-en.webp",
+      "classification": "PERSONAL_UNRELATED",
+      "reason": "Personal/unrelated media, resume or OS metadata; retained in place per no-bulk-move rule"
+    },
+    {
+      "path": "/Users/srujansai/Desktop/1793191561711.jpeg",
+      "classification": "PERSONAL_UNRELATED",
+      "reason": "Personal/unrelated media, resume or OS metadata; retained in place per no-bulk-move rule"
+    },
+    {
+      "path": "/Users/srujansai/Desktop/my-agent-plan.txt",
+      "classification": "PERSONAL_UNRELATED",
+      "reason": "Separate/non-current-workstream document at Desktop root; retained in place"
+    },
+    {
+      "path": "/Users/srujansai/Desktop/Screenshot 2026-12-06 at 5.39.01 PM.png",
+      "classification": "PERSONAL_UNRELATED",
+      "reason": "Personal/unrelated media, resume or OS metadata; retained in place per no-bulk-move rule"
+    },
+    {
+      "path": "/Users/srujansai/Desktop/DAILY_CONTROL_PLANE_EXECUTION_PROTOCOL_2026-12-17.md",
+      "classification": "CONTROL_PLANE",
+      "reason": "3-byte '# \\n' stub; no verified canonical destination; retained to avoid a competing variant; owner review required"
+    },
+    {
+      "path": "/Users/srujansai/Desktop/KleenHand.md",
+      "classification": "PERSONAL_UNRELATED",
+      "reason": "Separate/non-current-workstream document at Desktop root; retained in place"
+    },
+    {
+      "path": "/Users/srujansai/Desktop/shs.png",
+      "classification": "PERSONAL_UNRELATED",
+      "reason": "Personal/unrelated media, resume or OS metadata; retained in place per no-bulk-move rule"
+    },
+    {
+      "path": "/Users/srujansai/Desktop/ADAPTOID-LITE.md",
+      "classification": "PERSONAL_UNRELATED",
+      "reason": "Separate/non-current-workstream document at Desktop root; retained in place"
+    },
+    {
+      "path": "/Users/srujansai/Desktop/srk.png",
+      "classification": "PERSONAL_UNRELATED",
+      "reason": "Personal/unrelated media, resume or OS metadata; retained in place per no-bulk-move rule"
+    },
+    {
+      "path": "/Users/srujansai/Desktop/Screenshot 2026-11-20 at 7.18.23 PM.png",
+      "classification": "PERSONAL_UNRELATED",
+      "reason": "Personal/unrelated media, resume or OS metadata; retained in place per no-bulk-move rule"
+    },
+    {
+      "path": "/Users/srujansai/Desktop/run_ocr_on_originals.py",
+      "classification": "MEDICAL_RX",
+      "reason": "Unique uncanonical OCR script; no exact canonical match and no verified destination; not executed, not routed; owner review required"
+    },
+    {
+      "path": "/Users/srujansai/Desktop/Screenshot 2026-12-06 at 4.44.55 PM.png",
+      "classification": "PERSONAL_UNRELATED",
+      "reason": "Personal/unrelated media, resume or OS metadata; retained in place per no-bulk-move rule"
+    },
+    {
+      "path": "/Users/srujansai/Desktop/Screenshot_2026-10-24-21-03-00-409_com.linkedin.android.jpg",
+      "classification": "PERSONAL_UNRELATED",
+      "reason": "Personal/unrelated media, resume or OS metadata; retained in place per no-bulk-move rule"
+    },
+    {
+      "path": "/Users/srujansai/Desktop/OS_SETUP.md",
+      "classification": "PERSONAL_UNRELATED",
+      "reason": "Separate/non-current-workstream document at Desktop root; retained in place"
+    },
+    {
+      "path": "/Users/srujansai/Desktop/shss.png",
+      "classification": "PERSONAL_UNRELATED",
+      "reason": "Personal/unrelated media, resume or OS metadata; retained in place per no-bulk-move rule"
+    },
+    {
+      "path": "/Users/srujansai/Desktop/salm.png",
+      "classification": "PERSONAL_UNRELATED",
+      "reason": "Personal/unrelated media, resume or OS metadata; retained in place per no-bulk-move rule"
+    },
+    {
+      "path": "/Users/srujansai/Desktop/Screenshot 2026-11-18 at 2.55.29 AM.png",
+      "classification": "PERSONAL_UNRELATED",
+      "reason": "Personal/unrelated media, resume or OS metadata; retained in place per no-bulk-move rule"
+    },
+    {
+      "path": "/Users/srujansai/Desktop/Screenshot 2026-10-22 at 4.35.44 AM.png",
+      "classification": "PERSONAL_UNRELATED",
+      "reason": "Personal/unrelated media, resume or OS metadata; retained in place per no-bulk-move rule"
+    },
+    {
+      "path": "/Users/srujansai/Desktop/Screenshot 2026-12-09 at 6.35.24 PM.png",
+      "classification": "PERSONAL_UNRELATED",
+      "reason": "Personal/unrelated media, resume or OS metadata; retained in place per no-bulk-move rule"
+    }
+  ],
+  "failures": [],
+  "remaining_unknowns": [],
+  "manifest_path": "/Users/srujansai/Desktop/VS R&D CP/02_memory/sources/DOWNLOADS_MIGRATION_MANIFEST.csv",
+  "manifest_header": [
+    "timestamp",
+    "scope",
+    "path_before",
+    "filename",
+    "extension",
+    "size_bytes",
+    "mtime_iso",
+    "sha256",
+    "source_application",
+    "archive_listing",
+    "classification",
+    "disposition",
+    "path_after",
+    "after_sha256",
+    "hash_link",
+    "reason",
+    "confidence"
+  ],
+  "verification": {
+    "source_hash_rechecked_before_every_operation": true,
+    "destination_hash_verified": true,
+    "working_copy_quarantine_hash_verified": true,
+    "source_absence_confirmed_after_move": true,
+    "canonical_byte_integrity_confirmed_after_move": true,
+    "no_deletion_no_rm": true,
+    "clinical_audio_and_prescription_content_opened_into_context": false,
+    "archive_listings": "metadata only (name/size/count); member bytes hashed only for MED_RX plan ZIP dedupe"
+  },
+  "boundaries": [
+    "No patient-level content opened or transcribed",
+    "No canonical deliverable or sealed package modified",
+    "No credential touched",
+    "No external service contacted",
+    "No hosted model inference",
+    "Unrelated personal files preserved in place",
+    "No deletion performed"
+  ]
+}

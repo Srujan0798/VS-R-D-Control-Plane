@@ -1,0 +1,54 @@
+{
+  "packet_id": "MD-2026-12-09-032",
+  "created_at": "2026-12-09T11:53:01+05:30",
+  "target_project": "medical_dataset",
+  "target_agent_id": "310bb0b0-c098-48f2-a8c5-242caa2454ce",
+  "target_workspace_id": "wks_72b93b7cd9670028",
+  "classification": "SYNTHETIC_AUDIO_TRANSCRIPT_SPAN_INTERVAL_MAPPING_DEMONSTRATION",
+  "priority": "HIGH",
+  "summary": "Execute the design-only transcript -> exact PII span -> audio-interval mapping contract on a tiny synthetic 16 kHz mono PCM16 fixture with manually constructed non-patient ASR timestamps. Use the independently eligible MD-031 sidecar only as an experimental detector, measure mapping/blanking correctness and resource cost, and produce the owner-reviewable counts-only demonstration. No real patient audio/text, ASR run, listening or release claim.",
+  "source_evidence": {
+    "md031_return": "05_returns/medical_dataset/MD-2026-12-09-031_return.md",
+    "md031_return_sha256": "3cfc6e96adaf318c8573761bcca980d88f983f382ad245a52dd84ee7c032a8c3",
+    "md031_result": "all six gates independently pass; sidecar 09b8806a eligible only, owner adoption pending, live detector dea4fa66 unchanged",
+    "mapping_contract": "MD-2026-12-09-029_MD-D_product_review_return.md section 4: word seconds -> character spans -> integer milliseconds -> samples, floor/ceil, 150 ms padding, 5 ms fade, whole-word/half-gap/merge, deterministic blank-QC",
+    "privacy_boundary": "synthetic manually constructed non-patient text/audio/timestamps only; no real ASR, no listening, no patient path, no full-dataset run",
+    "swarm_protocol": "01_portfolio/CONTINUOUS_AGENT_SWARM_PROTOCOL.md"
+  },
+  "fanout_required": {
+    "lead": "The existing Medical lead coordinates exactly four bounded roles and does not restart the project or open patient evidence.",
+    "workers": [
+      {"id": "MD-A", "scope": "Synthetic fixture and privacy/access: verify MD-031 eligibility and protected evidence; create tiny non-patient synthetic text, 16 kHz mono PCM16 tone/noise audio and manual timestamp JSON with Latin/Bengali spans, adjacency, overlaps and negative controls. Fail closed on any real patient path."},
+      {"id": "MD-B", "scope": "Main product execution: preregister the mapping/QC contract, use the eligible MD-031 sidecar experimentally, execute transcript spans -> word timestamps -> millisecond/sample intervals -> padded/faded blanking, and measure wall/CPU/RSS/disk and determinism without production edits."},
+      {"id": "MD-C", "scope": "Independent reality check: fresh provider/context; independently inspect fixture provenance, mapping arithmetic, sample integrity, output-region equality outside fade/padding, unmapped/half-word/blank-QC counts, determinism and all negative controls."},
+      {"id": "MD-D", "scope": "Owner product/commercial execution: produce the counts-only synthetic demonstration and exact release-gate/remaining-work statement; decide whether this proves the mapping mechanism or exposes a precise blocker, without patient delivery or commercial/readiness claims."}
+    ]
+  },
+  "instructions": [
+    "Read MD-031 and the MD-029 mapping contract. Keep live work/scripts/redact_text.py unchanged at dea4fa66 and treat MD-031 09b8806a only as an experimental sidecar, not an adopted production detector.",
+    "Use only a tiny synthetic fixture: non-patient transcript, manually authored word timestamps, and synthetic tone/noise audio at 16 kHz mono PCM16. Do not run ASR, listen to audio, use a human voice, or open any patient/holdout path.",
+    "Preregister fixture hashes, span/word mappings, arithmetic, negative controls, output invariants and stop conditions before execution. Include Latin and Bengali spans, inside-word boundaries, half gaps, overlapping/adjacent fields, unmapped and half-word negative cases, and Unicode normalization checks.",
+    "Implement mapping and blanking using existing local pipeline semantics: seconds -> integer ms -> floor(start_ms*sr/1000) / ceil(end_ms*sr/1000), 150 ms padding, 5 ms fade, whole-word/half-gap/merge rules. Preserve output sample count and sample rate and make non-target samples outside fade/padding byte-identical.",
+    "Required QC: unmapped spans=0, half words=0, blank-QC failures=0, category counts reconcile, target intervals blanked with 5 ms fades, non-target samples unchanged, deterministic rerun byte-identical, no real/patient path on any command line. Report every failure rather than relaxing a threshold.",
+    "Measure wall time, CPU time, authoritative peak RSS with /usr/bin/time -l and output bytes. Label per-stage values lower bounds where relevant. Do not edit production pipeline, register, gate, stats or delivery files.",
+    "Produce the owner-reviewable counts-only demonstration with fixture/mapping hashes, QC table, resource use, exact remaining human gates and no commercial/readiness claim. Write one integrated return plus byte-identical CP copy MD-2026-12-09-032_return.md with next product and method steps. No external messages/downloads/training/git push/rm."
+  ],
+  "acceptance_criteria": [
+    "Four roles produce distinct fixture/execution/review/product outputs and actually execute the mapping on synthetic audio",
+    "No real patient content, ASR, listening or full-dataset run; fixture provenance and hashes are independently verified",
+    "All mapping arithmetic, timing, blanking, output-integrity and deterministic QC requirements pass or exact defects block the demonstration",
+    "Resource use is measured and all negative controls/regressions are disclosed",
+    "Owner-reviewable counts-only demo and cmp-clean return copies; live detector/protected evidence unchanged"
+  ],
+  "excluded_scope": [
+    "No real patient audio/text or derived patient content",
+    "No ASR/listening/remediation/full-dataset run or real-audio profiling",
+    "No release/anonymization/commercial-readiness/generalization claim",
+    "No canonical register/gate/stats/delivery edits",
+    "No external messages/downloads/training/git push/rm"
+  ],
+  "external_release_requires_owner": true,
+  "delivery_status": "pending",
+  "acknowledged": false,
+  "confidence": "high"
+}

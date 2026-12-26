@@ -1,0 +1,748 @@
+{
+  "active_order": {
+    "bytes": 110728,
+    "path": "/Users/srujansai/Desktop/VS R&D CP/01_portfolio/L2_ACTIVE_ORDER.md",
+    "sha256": "b224dead8a6040ab93c760ad4b231c43fecfe75a199855200d8e6a3e7e0a938f"
+  },
+  "current_live_state": {
+    "bytes": 353623,
+    "path": "/Users/srujansai/Desktop/VS R&D CP/01_portfolio/CURRENT_LIVE_STATE.md",
+    "sha256": "fcc03da110ffa63c897374b2cedf1a3f9a29251058072b19e202e316beec0ac6"
+  },
+  "delivery_log_before_append": {
+    "bytes": 433761,
+    "invalid_lines": [],
+    "last_event": "L2_SCHEDULED_CYCLE_SWEEP_18DEC_1409",
+    "lines": 204,
+    "sha256": "4b3d1499901bc80ce5223375b8e5e56f395a30797db6e8e02fa044711dd69a30",
+    "trailing_newline": true,
+    "valid_lines": 204
+  },
+  "generated_at": "2026-12-18T15:08:28.875624+05:30",
+  "incoming_source_scan": {
+    "/Users/srujansai/Desktop/VS R&D CP/02_memory/sources/recordings": [],
+    "/Users/srujansai/Desktop/VS R&D CP/02_memory/sources/whatsapp": [],
+    "/Users/srujansai/Downloads": [
+      {
+        "bytes": 65122,
+        "mtime": "2026-12-18T14:23:22+05:30",
+        "path": "/Users/srujansai/Downloads/L2_MASTER_EXECUTION_CONTRACT_2026-12-17.md"
+      }
+    ]
+  },
+  "interactive_l2_agent_id": "2a3aa31c-bfa3-4bac-8c7e-f7277890d696",
+  "mediacell": {
+    "deterministic_battery": {
+      "command": "python3 work/mc007/verify_final_package.py --skip-emit",
+      "failed": 0,
+      "receipt_written": false,
+      "total": 79
+    },
+    "external_delivery_status": "BLOCKED_OWNER_ASSET_AND_OWNER_SEND",
+    "external_messages_sent": 0,
+    "final_zip": {
+      "all_members_byte_equal_to_SEND_TO_VINAY": true,
+      "bytes": 1384688,
+      "members": 18,
+      "mismatches": [],
+      "path": "/Users/srujansai/Desktop/mediaCell/work/mc007/packaging/delivery_backup/MEDIACELL_DELIVERABLE_2026-12-17.zip",
+      "sha256": "516843ab23d54877b1525a1027147fa12ec1e7c9c7765887dde859e523e55c49",
+      "testzip": null
+    },
+    "package_mutated_by_watchdog": false,
+    "rights_dimensions_missing": "10/10"
+  },
+  "medical": {
+    "clean_w5w6": {
+      "all_packaged_hashes_match": true,
+      "all_per_image_boolean_checks_pass": true,
+      "evidence": {
+        "mechanical_qa": {
+          "bytes": 3239,
+          "path": "/Users/srujansai/Desktop/Med Dataset/work/rx_clean_redaction_2026-12-16/MECHANICAL_QA.json",
+          "sha256": "8fed481dbc9aa523f2d9e2d75f6384b7994a6ffcc88340d559f958ccfb42f701"
+        },
+        "ocr_qa": {
+          "bytes": 3277,
+          "path": "/Users/srujansai/Desktop/Med Dataset/work/rx_clean_redaction_2026-12-16/OCR_QA.json",
+          "sha256": "79b1c518357cad5105018d179714fced3adebce44b353b308b74df38e0f45028"
+        }
+      },
+      "ocr_accuracy_proven": false,
+      "package": {
+        "bytes": 2823144,
+        "members": 20,
+        "path": "/Users/srujansai/Desktop/Med Dataset/MEDICAL_FINAL_CLOSED_2026-12-17/MED_RX_05_CANONICAL_W5W6_COMPACT.zip",
+        "per_image_packaged_hashes": [
+          {
+            "image": "IMG-20261215-WA0002",
+            "packaged_json_hash_matches": true,
+            "packaged_text_hash_matches": true
+          },
+          {
+            "image": "IMG-20261215-WA0003",
+            "packaged_json_hash_matches": true,
+            "packaged_text_hash_matches": true
+          },
+          {
+            "image": "IMG-20261215-WA0004",
+            "packaged_json_hash_matches": true,
+            "packaged_text_hash_matches": true
+          },
+          {
+            "image": "IMG-20261215-WA0005",
+            "packaged_json_hash_matches": true,
+            "packaged_text_hash_matches": true
+          },
+          {
+            "image": "IMG-20261215-WA0006",
+            "packaged_json_hash_matches": true,
+            "packaged_text_hash_matches": true
+          }
+        ],
+        "sha256": "39656d0692a2fbe56718c4d5a73ccc4d43493a8a475a28139f4b55d8b44aa770",
+        "testzip": null
+      },
+      "per_image": [
+        {
+          "candidate_hash_matches": true,
+          "candidate_is_ocr_input": true,
+          "change_mask_hash_matches": true,
+          "image": "IMG-20261215-WA0002",
+          "ocr_json_hash_matches": true,
+          "ocr_row_status": "PASS",
+          "ocr_text_hash_matches": true,
+          "original_hash_matches": true,
+          "schema_valid": true
+        },
+        {
+          "candidate_hash_matches": true,
+          "candidate_is_ocr_input": true,
+          "change_mask_hash_matches": true,
+          "image": "IMG-20261215-WA0003",
+          "ocr_json_hash_matches": true,
+          "ocr_row_status": "PASS",
+          "ocr_text_hash_matches": true,
+          "original_hash_matches": true,
+          "schema_valid": true
+        },
+        {
+          "candidate_hash_matches": true,
+          "candidate_is_ocr_input": true,
+          "change_mask_hash_matches": true,
+          "image": "IMG-20261215-WA0004",
+          "ocr_json_hash_matches": true,
+          "ocr_row_status": "PASS",
+          "ocr_text_hash_matches": true,
+          "original_hash_matches": true,
+          "schema_valid": true
+        },
+        {
+          "candidate_hash_matches": true,
+          "candidate_is_ocr_input": true,
+          "change_mask_hash_matches": true,
+          "image": "IMG-20261215-WA0005",
+          "ocr_json_hash_matches": true,
+          "ocr_row_status": "PASS",
+          "ocr_text_hash_matches": true,
+          "original_hash_matches": true,
+          "schema_valid": true
+        },
+        {
+          "candidate_hash_matches": true,
+          "candidate_is_ocr_input": true,
+          "change_mask_hash_matches": true,
+          "image": "IMG-20261215-WA0006",
+          "ocr_json_hash_matches": true,
+          "ocr_row_status": "PASS",
+          "ocr_text_hash_matches": true,
+          "original_hash_matches": true,
+          "schema_valid": true
+        }
+      ],
+      "privacy_sufficiency_proven": false,
+      "release_status": "BLOCKED_PENDING_OWNER_VISUAL_AND_CLINICAL_REVIEW",
+      "w5_images": "5/5",
+      "w5_mechanical_result": "PASS",
+      "w6_images": "5/5",
+      "w6_ocr_schema_provenance_result": "PASS"
+    },
+    "real_rx": {
+      "all_15_declared_hashes_match": true,
+      "execution_location": "Mac-local Ollama",
+      "hosted_patient_content": false,
+      "manifest": {
+        "bytes": 6253,
+        "path": "/Users/srujansai/Desktop/Med Dataset/work/rx_real_from_reviews_2026-12-17/ocr/manifest.json",
+        "sha256": "ad4b2c2120b2cb5012f096087a03613d542d73f26af9d9a842270e87d8965a8c"
+      },
+      "model_used": "qwen2.5vl:7b",
+      "ocr_accuracy_proven": false,
+      "outputs_called_medgemma": false,
+      "overall_schema_result": "PASS",
+      "per_image": [
+        {
+          "image": "IMG-20261215-WA0002",
+          "json_hash_matches": true,
+          "manifest_valid": true,
+          "passes_agree": true,
+          "redacted_png_hash_matches": true,
+          "schema_valid": true,
+          "text_hash_matches": true
+        },
+        {
+          "image": "IMG-20261215-WA0003",
+          "json_hash_matches": true,
+          "manifest_valid": true,
+          "passes_agree": true,
+          "redacted_png_hash_matches": true,
+          "schema_valid": true,
+          "text_hash_matches": true
+        },
+        {
+          "image": "IMG-20261215-WA0004",
+          "json_hash_matches": true,
+          "manifest_valid": true,
+          "passes_agree": true,
+          "redacted_png_hash_matches": true,
+          "schema_valid": true,
+          "text_hash_matches": true
+        },
+        {
+          "image": "IMG-20261215-WA0005",
+          "json_hash_matches": true,
+          "manifest_valid": true,
+          "passes_agree": null,
+          "redacted_png_hash_matches": true,
+          "schema_valid": false,
+          "text_hash_matches": true
+        },
+        {
+          "image": "IMG-20261215-WA0006",
+          "json_hash_matches": true,
+          "manifest_valid": true,
+          "passes_agree": true,
+          "redacted_png_hash_matches": true,
+          "schema_valid": true,
+          "text_hash_matches": true
+        }
+      ],
+      "release_status": "BLOCKED_PENDING_OWNER_VISUAL_AND_CLINICAL_REVIEW",
+      "rows": 5
+    }
+  },
+  "owner_delta_ist": "2026-12-18T14:23:22+05:30",
+  "runtime_census": {
+    "by_status": {
+      "error": 7,
+      "idle": 3,
+      "running": 13
+    },
+    "by_status_all": {
+      "closed": 151,
+      "error": 7,
+      "idle": 3,
+      "running": 13
+    },
+    "captured_at": "2026-12-18T15:08:28.998970+05:30",
+    "error_agents": [
+      {
+        "agent_id": "9e4a7e51-bf19-4106-8c81-06416e435136",
+        "parent_agent_id": "7e182d41-b953-48a4-852a-6863786a7efc",
+        "provider": "codex/gpt-4-turbo",
+        "title": "mediaCell L0 Supervisor",
+        "updated_at": "2026-12-18T09:37:09.298Z"
+      },
+      {
+        "agent_id": "d4e49433-18c6-45c7-8f59-6ea6c68ed76a",
+        "parent_agent_id": "c6d01e6a-b4f1-4dee-9ed0-52a796653473",
+        "provider": "claude/claude-sonnet-5-5",
+        "title": "SB-L0-Execution-Lead-Corrected",
+        "updated_at": "2026-12-18T09:32:46.193Z"
+      },
+      {
+        "agent_id": "c2c9b926-8f2a-464a-a1a8-06f081ec3e80",
+        "parent_agent_id": "668388cd-7239-4744-8c11-a4093ae1916a",
+        "provider": "codex/gpt-6-luna",
+        "title": "TB-L0 execution lead 14:23",
+        "updated_at": "2026-12-18T09:20:49.427Z"
+      },
+      {
+        "agent_id": "52dda151-7bdc-4e9f-963c-f0ed3ecffcbf",
+        "parent_agent_id": "c6d01e6a-b4f1-4dee-9ed0-52a796653473",
+        "provider": "claude/claude-sonnet-5-5",
+        "title": "SB-L0-Execution-Lead-Claude",
+        "updated_at": "2026-12-18T09:23:12.502Z"
+      },
+      {
+        "agent_id": "76f459f6-1986-4004-b0f7-154177b75533",
+        "parent_agent_id": "c6d01e6a-b4f1-4dee-9ed0-52a796653473",
+        "provider": "codex/gpt-6-luna",
+        "title": "SB-W2-DomainContract",
+        "updated_at": "2026-12-18T09:20:12.622Z"
+      },
+      {
+        "agent_id": "ef80487e-f9d3-4b35-8c29-319278da8422",
+        "parent_agent_id": "c6d01e6a-b4f1-4dee-9ed0-52a796653473",
+        "provider": "codex/gpt-6-luna",
+        "title": "SB-W1-SourceCoverage",
+        "updated_at": "2026-12-18T09:19:14.864Z"
+      },
+      {
+        "agent_id": "460c0251-4f29-438d-b86b-4b8742d989f8",
+        "parent_agent_id": "c6d01e6a-b4f1-4dee-9ed0-52a796653473",
+        "provider": "codex/gpt-6-luna",
+        "title": "SB-L0-Execution-Lead",
+        "updated_at": "2026-12-18T09:19:11.556Z"
+      }
+    ],
+    "idle_agents": [
+      {
+        "agent_id": "b966a5b6-a8c2-4351-85f3-c14da1981d31",
+        "parent_agent_id": "668388cd-7239-4744-8c11-a4093ae1916a",
+        "provider": "copilot/auto",
+        "title": "TB-L0 recovery lead 14:23"
+      },
+      {
+        "agent_id": "6177e208-c2d1-4031-9ff6-3acb499c56b3",
+        "parent_agent_id": "668388cd-7239-4744-8c11-a4093ae1916a",
+        "provider": "claude/claude-sonnet-5-5",
+        "title": "TB-L0 recovery lead 14:23"
+      },
+      {
+        "agent_id": "c98bd0b2-ccd2-4370-a93d-e70ceb514841",
+        "parent_agent_id": "be3deaf9-3163-4038-a4a0-02de5aa00a60",
+        "provider": "copilot/auto",
+        "title": "ZEE-B-W4-HOSTING — Leakage-Free Next-Stage Eval Design"
+      }
+    ],
+    "lanes": {
+      "mediacell": {
+        "l0_count": 1,
+        "l0_ids": [
+          "9e4a7e51-bf19-4106-8c81-06416e435136"
+        ],
+        "l0_statuses": {
+          "9e4a7e51-bf19-4106-8c81-06416e435136": "error"
+        },
+        "l0_worker_minimum_1_1_3_met": false,
+        "l1_agent_id": "7e182d41-b953-48a4-852a-6863786a7efc",
+        "l1_provider": "opencode/zai/glm-4.5-flash",
+        "l1_status": "running",
+        "l1_updated_at": "2026-12-18T09:37:57.699Z",
+        "worker_count": 0,
+        "worker_ids": [],
+        "worker_statuses": {}
+      },
+      "medical_audio": {
+        "l0_count": 1,
+        "l0_ids": [
+          "7df85d16-01b4-45de-99a6-db3033e93417"
+        ],
+        "l0_statuses": {
+          "7df85d16-01b4-45de-99a6-db3033e93417": "running"
+        },
+        "l0_worker_minimum_1_1_3_met": false,
+        "l1_agent_id": "a545bce5-43d1-4470-96cd-841838d99ed4",
+        "l1_provider": "opencode/nvidia/minimaxai/minimax-m3.1-flash",
+        "l1_status": "running",
+        "l1_updated_at": "2026-12-18T09:38:27.126Z",
+        "worker_count": 0,
+        "worker_ids": [],
+        "worker_statuses": {}
+      },
+      "medical_cell": {
+        "l0_count": 0,
+        "l0_ids": [],
+        "l0_statuses": {},
+        "l0_worker_minimum_1_1_3_met": false,
+        "l1_agent_id": "9f684fb8-8aeb-43cb-925b-6c1e77bde16f",
+        "l1_provider": "opencode/nvidia/z-ai/glm-5.3-flash",
+        "l1_status": "running",
+        "l1_updated_at": "2026-12-18T09:36:10.741Z",
+        "worker_count": 0,
+        "worker_ids": [],
+        "worker_statuses": {}
+      },
+      "medical_rx": {
+        "l0_count": 1,
+        "l0_ids": [
+          "1f3bdebd-559b-4158-9876-793c6bced7b9"
+        ],
+        "l0_statuses": {
+          "1f3bdebd-559b-4158-9876-793c6bced7b9": "running"
+        },
+        "l0_worker_minimum_1_1_3_met": false,
+        "l1_agent_id": "036e0754-06ab-4bfb-b652-68a9591c4b58",
+        "l1_provider": "opencode/nvidia/minimaxai/minimax-m3.1-flash",
+        "l1_status": "running",
+        "l1_updated_at": "2026-12-18T09:38:10.375Z",
+        "worker_count": 0,
+        "worker_ids": [],
+        "worker_statuses": {}
+      },
+      "second_brain": {
+        "l0_count": 3,
+        "l0_ids": [
+          "d4e49433-18c6-45c7-8f59-6ea6c68ed76a",
+          "52dda151-7bdc-4e9f-963c-f0ed3ecffcbf",
+          "460c0251-4f29-438d-b86b-4b8742d989f8"
+        ],
+        "l0_statuses": {
+          "460c0251-4f29-438d-b86b-4b8742d989f8": "error",
+          "52dda151-7bdc-4e9f-963c-f0ed3ecffcbf": "error",
+          "d4e49433-18c6-45c7-8f59-6ea6c68ed76a": "error"
+        },
+        "l0_worker_minimum_1_1_3_met": false,
+        "l1_agent_id": "c6d01e6a-b4f1-4dee-9ed0-52a796653473",
+        "l1_provider": "opencode/google/gemini-3.5-flash-lite",
+        "l1_status": "running",
+        "l1_updated_at": "2026-12-18T09:38:04.399Z",
+        "worker_count": 0,
+        "worker_ids": [],
+        "worker_statuses": {}
+      },
+      "theme_a": {
+        "l0_count": 0,
+        "l0_ids": [],
+        "l0_statuses": {},
+        "l0_worker_minimum_1_1_3_met": false,
+        "l1_agent_id": "418daf49-2f5a-4ef2-b1e6-2a4dc5ec0389",
+        "l1_provider": "opencode/nvidia/z-ai/glm-5.3-flash",
+        "l1_status": "running",
+        "l1_updated_at": "2026-12-18T09:35:20.939Z",
+        "worker_count": 0,
+        "worker_ids": [],
+        "worker_statuses": {}
+      },
+      "theme_b": {
+        "l0_count": 3,
+        "l0_ids": [
+          "b966a5b6-a8c2-4351-85f3-c14da1981d31",
+          "6177e208-c2d1-4031-9ff6-3acb499c56b3",
+          "c2c9b926-8f2a-464a-a1a8-06f081ec3e80"
+        ],
+        "l0_statuses": {
+          "6177e208-c2d1-4031-9ff6-3acb499c56b3": "idle",
+          "b966a5b6-a8c2-4351-85f3-c14da1981d31": "idle",
+          "c2c9b926-8f2a-464a-a1a8-06f081ec3e80": "error"
+        },
+        "l0_worker_minimum_1_1_3_met": false,
+        "l1_agent_id": "668388cd-7239-4744-8c11-a4093ae1916a",
+        "l1_provider": "copilot/auto",
+        "l1_status": "running",
+        "l1_updated_at": "2026-12-18T09:38:28.845Z",
+        "worker_count": 2,
+        "worker_ids": [
+          "32d96c63-f018-432f-a8ac-3f84f92b0854",
+          "e5402d33-469b-4c8f-8120-94a9e3d2593e"
+        ],
+        "worker_statuses": {
+          "32d96c63-f018-432f-a8ac-3f84f92b0854": "running",
+          "e5402d33-469b-4c8f-8120-94a9e3d2593e": "running"
+        }
+      }
+    },
+    "live_agent_detail": [
+      {
+        "agent_id": "7df85d16-01b4-45de-99a6-db3033e93417",
+        "level": "l0",
+        "parent_agent_id": "a545bce5-43d1-4470-96cd-841838d99ed4",
+        "provider": "claude/claude-opus-5-5",
+        "status": "running",
+        "task": "execution_lead",
+        "title": "MED-AUDIO L0 — five-worker variant completion lead",
+        "updated_at": "2026-12-18T09:36:07.135Z"
+      },
+      {
+        "agent_id": "32d96c63-f018-432f-a8ac-3f84f92b0854",
+        "level": "worker",
+        "parent_agent_id": "b966a5b6-a8c2-4351-85f3-c14da1981d31",
+        "provider": "copilot/auto",
+        "status": "running",
+        "task": "TB-W2-ROUTER-1423",
+        "title": "TB-W2 router fixtures",
+        "updated_at": "2026-12-18T09:38:29.012Z"
+      },
+      {
+        "agent_id": "e5402d33-469b-4c8f-8120-94a9e3d2593e",
+        "level": "worker",
+        "parent_agent_id": "b966a5b6-a8c2-4351-85f3-c14da1981d31",
+        "provider": "copilot/auto",
+        "status": "running",
+        "task": "TB-W1-DATA-EVAL-1423",
+        "title": "TB-W1 data eval inventory",
+        "updated_at": "2026-12-18T09:38:28.852Z"
+      },
+      {
+        "agent_id": "1f3bdebd-559b-4158-9876-793c6bced7b9",
+        "level": "l0",
+        "parent_agent_id": "036e0754-06ab-4bfb-b652-68a9591c4b58",
+        "provider": "opencode/opencode/mimo-v2.6-flash-free",
+        "status": "running",
+        "task": "execution_lead",
+        "title": "MED-RX05 L0 — five-worker local iteration",
+        "updated_at": "2026-12-18T09:38:14.095Z"
+      },
+      {
+        "agent_id": "668388cd-7239-4744-8c11-a4093ae1916a",
+        "level": "l1",
+        "parent_agent_id": "2a3aa31c-bfa3-4bac-8c7e-f7277890d696",
+        "provider": "copilot/auto",
+        "status": "running",
+        "task": null,
+        "title": "VS-THEME-B-L1 — 14:23 execution",
+        "updated_at": "2026-12-18T09:38:28.845Z"
+      },
+      {
+        "agent_id": "c6d01e6a-b4f1-4dee-9ed0-52a796653473",
+        "level": "l1",
+        "parent_agent_id": "2a3aa31c-bfa3-4bac-8c7e-f7277890d696",
+        "provider": "opencode/google/gemini-3.5-flash-lite",
+        "status": "running",
+        "task": null,
+        "title": "VS-SECOND-BRAIN-L1 — contract integration",
+        "updated_at": "2026-12-18T09:38:04.399Z"
+      },
+      {
+        "agent_id": "7e182d41-b953-48a4-852a-6863786a7efc",
+        "level": "l1",
+        "parent_agent_id": "2a3aa31c-bfa3-4bac-8c7e-f7277890d696",
+        "provider": "opencode/zai/glm-4.5-flash",
+        "status": "running",
+        "task": null,
+        "title": "VS-MEDIACELL-L1 — lineage rights buyer handoff",
+        "updated_at": "2026-12-18T09:37:57.699Z"
+      },
+      {
+        "agent_id": "a545bce5-43d1-4470-96cd-841838d99ed4",
+        "level": "l1",
+        "parent_agent_id": "2a3aa31c-bfa3-4bac-8c7e-f7277890d696",
+        "provider": "opencode/nvidia/minimaxai/minimax-m3.1-flash",
+        "status": "running",
+        "task": null,
+        "title": "VS-MEDICAL-AUDIO-L1 — variant completion",
+        "updated_at": "2026-12-18T09:38:27.126Z"
+      },
+      {
+        "agent_id": "036e0754-06ab-4bfb-b652-68a9591c4b58",
+        "level": "l1",
+        "parent_agent_id": "2a3aa31c-bfa3-4bac-8c7e-f7277890d696",
+        "provider": "opencode/nvidia/minimaxai/minimax-m3.1-flash",
+        "status": "running",
+        "task": null,
+        "title": "VS-MEDICAL-RX-L1 — local-only review iteration",
+        "updated_at": "2026-12-18T09:38:10.375Z"
+      },
+      {
+        "agent_id": "9f684fb8-8aeb-43cb-925b-6c1e77bde16f",
+        "level": "l1",
+        "parent_agent_id": "2a3aa31c-bfa3-4bac-8c7e-f7277890d696",
+        "provider": "opencode/nvidia/z-ai/glm-5.3-flash",
+        "status": "running",
+        "task": null,
+        "title": "VS-MEDICAL-CELL-L1 — dataset product completion",
+        "updated_at": "2026-12-18T09:36:10.741Z"
+      },
+      {
+        "agent_id": "418daf49-2f5a-4ef2-b1e6-2a4dc5ec0389",
+        "level": "l1",
+        "parent_agent_id": "2a3aa31c-bfa3-4bac-8c7e-f7277890d696",
+        "provider": "opencode/nvidia/z-ai/glm-5.3-flash",
+        "status": "running",
+        "task": null,
+        "title": "VS-THEME-A-L1 — 14:23 execution",
+        "updated_at": "2026-12-18T09:35:20.939Z"
+      },
+      {
+        "agent_id": "d4a6ddc1-3919-4c5a-a49d-18f6663e9d71",
+        "level": "l2",
+        "parent_agent_id": null,
+        "provider": "nvidia-nim/nvidia/minimaxai/minimax-m3.1-flash",
+        "status": "running",
+        "task": null,
+        "title": "You are VS-L2-ORCHESTRATOR in /Users/srujansai/Desktop/VS R&",
+        "updated_at": "2026-12-18T09:38:28.843Z"
+      },
+      {
+        "agent_id": "2a3aa31c-bfa3-4bac-8c7e-f7277890d696",
+        "level": "l2",
+        "parent_agent_id": null,
+        "provider": "opencode/nvidia/moonshotai/kimi-k3.1-pro",
+        "status": "running",
+        "task": null,
+        "title": "VS-L2-ORCHESTRATOR",
+        "updated_at": "2026-12-18T09:38:04.481Z"
+      },
+      {
+        "agent_id": "b966a5b6-a8c2-4351-85f3-c14da1981d31",
+        "level": "l0",
+        "parent_agent_id": "668388cd-7239-4744-8c11-a4093ae1916a",
+        "provider": "copilot/auto",
+        "status": "idle",
+        "task": "TB-L0-2026-12-18-1423",
+        "title": "TB-L0 recovery lead 14:23",
+        "updated_at": "2026-12-18T09:36:30.446Z"
+      },
+      {
+        "agent_id": "6177e208-c2d1-4031-9ff6-3acb499c56b3",
+        "level": "l0",
+        "parent_agent_id": "668388cd-7239-4744-8c11-a4093ae1916a",
+        "provider": "claude/claude-sonnet-5-5",
+        "status": "idle",
+        "task": "TB-L0-2026-12-18-1423",
+        "title": "TB-L0 recovery lead 14:23",
+        "updated_at": "2026-12-18T09:33:01.064Z"
+      },
+      {
+        "agent_id": "c98bd0b2-ccd2-4370-a93d-e70ceb514841",
+        "level": "worker",
+        "parent_agent_id": "be3deaf9-3163-4038-a4a0-02de5aa00a60",
+        "provider": "copilot/auto",
+        "status": "idle",
+        "task": "ZEE-B-NEXT-01",
+        "title": "ZEE-B-W4-HOSTING — Leakage-Free Next-Stage Eval Design",
+        "updated_at": "2026-12-17T07:59:50.497Z"
+      },
+      {
+        "agent_id": "9e4a7e51-bf19-4106-8c81-06416e435136",
+        "level": "l0",
+        "parent_agent_id": "7e182d41-b953-48a4-852a-6863786a7efc",
+        "provider": "codex/gpt-4-turbo",
+        "status": "error",
+        "task": null,
+        "title": "mediaCell L0 Supervisor",
+        "updated_at": "2026-12-18T09:37:09.298Z"
+      },
+      {
+        "agent_id": "d4e49433-18c6-45c7-8f59-6ea6c68ed76a",
+        "level": "l0",
+        "parent_agent_id": "c6d01e6a-b4f1-4dee-9ed0-52a796653473",
+        "provider": "claude/claude-sonnet-5-5",
+        "status": "error",
+        "task": null,
+        "title": "SB-L0-Execution-Lead-Corrected",
+        "updated_at": "2026-12-18T09:32:46.193Z"
+      },
+      {
+        "agent_id": "c2c9b926-8f2a-464a-a1a8-06f081ec3e80",
+        "level": "l0",
+        "parent_agent_id": "668388cd-7239-4744-8c11-a4093ae1916a",
+        "provider": "codex/gpt-6-luna",
+        "status": "error",
+        "task": "TB-L0-2026-12-18-1423",
+        "title": "TB-L0 execution lead 14:23",
+        "updated_at": "2026-12-18T09:20:49.427Z"
+      },
+      {
+        "agent_id": "52dda151-7bdc-4e9f-963c-f0ed3ecffcbf",
+        "level": "l0",
+        "parent_agent_id": "c6d01e6a-b4f1-4dee-9ed0-52a796653473",
+        "provider": "claude/claude-sonnet-5-5",
+        "status": "error",
+        "task": null,
+        "title": "SB-L0-Execution-Lead-Claude",
+        "updated_at": "2026-12-18T09:23:12.502Z"
+      },
+      {
+        "agent_id": "76f459f6-1986-4004-b0f7-154177b75533",
+        "level": "worker",
+        "parent_agent_id": "c6d01e6a-b4f1-4dee-9ed0-52a796653473",
+        "provider": "codex/gpt-6-luna",
+        "status": "error",
+        "task": null,
+        "title": "SB-W2-DomainContract",
+        "updated_at": "2026-12-18T09:20:12.622Z"
+      },
+      {
+        "agent_id": "ef80487e-f9d3-4b35-8c29-319278da8422",
+        "level": "worker",
+        "parent_agent_id": "c6d01e6a-b4f1-4dee-9ed0-52a796653473",
+        "provider": "codex/gpt-6-luna",
+        "status": "error",
+        "task": null,
+        "title": "SB-W1-SourceCoverage",
+        "updated_at": "2026-12-18T09:19:14.864Z"
+      },
+      {
+        "agent_id": "460c0251-4f29-438d-b86b-4b8742d989f8",
+        "level": "l0",
+        "parent_agent_id": "c6d01e6a-b4f1-4dee-9ed0-52a796653473",
+        "provider": "codex/gpt-6-luna",
+        "status": "error",
+        "task": null,
+        "title": "SB-L0-Execution-Lead",
+        "updated_at": "2026-12-18T09:19:11.556Z"
+      }
+    ],
+    "live_worker_count_any_status": 5,
+    "live_worker_ids": [
+      "32d96c63-f018-432f-a8ac-3f84f92b0854",
+      "e5402d33-469b-4c8f-8120-94a9e3d2593e",
+      "c98bd0b2-ccd2-4370-a93d-e70ceb514841",
+      "76f459f6-1986-4004-b0f7-154177b75533",
+      "ef80487e-f9d3-4b35-8c29-319278da8422"
+    ],
+    "running_level_counts": {
+      "l0": 2,
+      "l1": 7,
+      "l2": 1,
+      "watchdog_l2": 1,
+      "worker": 2
+    },
+    "total_agents_visible_to_cli": 174,
+    "visible_live_agents": 23
+  },
+  "schedule_id": "31f1c2d9",
+  "schedule_run_id": "a4b2c4bf-9632-48fb-b5c6-757567ba4efd",
+  "schema": "vs_rdcp.l2_watchdog_evidence.v1",
+  "watchdog_agent_id": "d4a6ddc1-3919-4c5a-a49d-18f6663e9d71",
+  "watchdog_route": "nvidia-nim/nvidia/minimaxai/minimax-m3.1-flash",
+  "watchdog_workspace_id": "wks_1fdc8f5f37352f3d",
+  "zee_theme_a": {
+    "direct_v4_matches_expected": true,
+    "extended_figure_caveat_present": true,
+    "found_coverage": "131/168",
+    "frozen_method_rerun_by_watchdog": false,
+    "hashes": {
+      "direct_v4": "b831ab56c2a40309491844fbdb183f3bff4e68e972bd91d20201bfa6cb30f53f",
+      "metrics": "bfbb1d23c37c506649009d4fd7e01dc340476528d85078ea98a1355955255efe",
+      "new_v2": "49a97a90d80b2a450cac49be7b2f608582f7a40e74c46486770767d89638a19a",
+      "old_v2": "7aa0e695a2c28fa656d326394691b41c5db2f0b72d511af59f70551754a1dda5",
+      "post_freeze_12": "cd4db80f157ab22cfef45e2e3c0cfe1dfdbbddf69e1443407a8d91709db39826"
+    },
+    "independently_ungraded_direct_slots": 126,
+    "new_v2_matches_expected": true,
+    "old_v2_matches_expected": true,
+    "single_168_slot_semantic_score_claimed": false,
+    "strict_semantic_graded": "42/42",
+    "strict_semantic_scope": "42 Scanned slots, W7 Phase 2 independent verdict, 0 failing"
+  },
+  "zee_theme_b": {
+    "frozen_method_rerun_by_watchdog": false,
+    "fusion_artifacts": {
+      "primary": {
+        "bytes": 21445,
+        "path": "/Users/srujansai/Desktop/ZEE/video_finder/next_stage/method/fusion_calibrator.py",
+        "sha256": "863b6e13fc19e0d3c4d2198221a8633a7cc65ea023014f7f42161eacbf185eda"
+      }
+    },
+    "named_holdouts": {
+      "ADJUDICATION_MANIFEST.json": "ABSENT",
+      "private_holdout_route_intent_rev3_v1.json": "ABSENT"
+    },
+    "next_run_authorized": false,
+    "verdict": {
+      "bytes": 8925,
+      "checks_pass": 15,
+      "checks_total": 15,
+      "integrity_verdict": "PASS",
+      "model_invocations_by_this_verdict": 0,
+      "path": "/Users/srujansai/Desktop/ZEE/video_finder/next_stage/release_integrity/L1_V5_BOUNDED_INDEPENDENT_VERDICT.json",
+      "release_decision": "NO-GO — preserve baseline",
+      "remote_calls_by_this_verdict": 0,
+      "sha256": "1e9f4047d192343ace21f915274b0fd202e7a13ac29e329f341ebc6609abcf54"
+    },
+    "verdict_sha256_expected": true
+  }
+}

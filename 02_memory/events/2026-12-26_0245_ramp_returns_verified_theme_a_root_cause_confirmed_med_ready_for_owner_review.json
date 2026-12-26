@@ -1,0 +1,48 @@
+{
+  "id": "2026-12-26_0245_ramp_returns_verified_theme_a_root_cause_confirmed_med_ready_for_owner_review",
+  "timestamp": "2026-12-26T02:45:00+05:30",
+  "actor": "VS-L2-ORCHESTRATOR",
+  "type": "ramp_returns_verified_and_accepted",
+  "theme_a": {
+    "return": "05_returns/zee/L2A_RETURN_ACCURACY_VIEWER_MAPPING_CORPUS_2026-12-26.md",
+    "return_bytes": 15410,
+    "return_sha256": "5232f2003589fe92f88f83766d26e7fdb35e33cecd03f9b1928d077bb7536469",
+    "accuracy": {
+      "naive": "7/14 (50.0%)",
+      "both_empty_agreements": 4,
+      "comparable": "5/12 (~41.7%)",
+      "engine_skew": "prod rapidocr 3.10.1/pymupdf 2.2 vs local tesseract 5.5.5/pymupdf 1.28.2; prod matched reference on several fields local missed; no number without engine+build pinned"
+    },
+    "viewer_root_cause_l2_verified": {
+      "method": "L2 fetched prod index.html and the referenced bundle itself",
+      "prod_serves": "assets/index-BUDfHPUC.js, sha256 c9332c4b18ac29883aef3861e8ac0ae6ad2d0d9d7bf43d2bc2e8190fd265f545, 760917 B (byte-exact to L1-A claim and local releases/TA-V1.3 copy)",
+      "current_build": "index-CKr1M2vg.js (8dbed4eb...) 404 on prod; exists locally in frontend/dist and release/app/frontend/dist",
+      "conclusion": "prod serves stale TA-V1.3 frontend; current build never deployed; plus OCR-engine skew and filename label skew",
+      "recommended_fix_owner_gated": "redeploy current frontend build, pin OCR engine, re-verify white/blank scenario on prod with same PDF",
+      "executed": false
+    },
+    "mapping": "3/47 columns populable; 44 blocked on Vinay type_of_rights vocabulary + legal terms_of_agreement definition",
+    "corpus": "14 other-docs PDFs extracted, validation ok; no reference CSVs -> accuracy NOT MEASURED for them",
+    "gates": "24 PASS / 2 FAIL (9,13) / 1 NOT_TESTED (21) unchanged; decide.py revert-vs-rebaseline still owner-gated"
+  },
+  "medical": {
+    "return_paths": [
+      "/Users/srujansai/Desktop/Med Dataset/05_returns/medical/04_DECISION_LEDGER_MED-RX-05.md",
+      "/Users/srujansai/Desktop/Med Dataset/05_returns/medical/08_EVIDENCE_PACKAGE_MED-RX-05.md"
+    ],
+    "ledger": { "bytes": 8495, "sha256": "5114d7570547827b996709e52d650ecc9bdd5be828d0601b7f285cb03ee42ff0", "decisions": "D1-D18 + CF-1..CF-4 with raw.md citations" },
+    "evidence_package": { "bytes": 12241, "sha256": "8d0e199b2287f5295a723959e0bacb718ee418463c31a9d031b48bcdef51b940" },
+    "l2_spot_check": "RX-01 original hash 0888ff8266ba11c71fb6f7115bbe6c47e44bd4e5553f4493c8cc16abdf7ad259 verified exact",
+    "gate": "BLOCKED_PENDING_OWNER_VISUAL_AND_CLINICAL_REVIEW unchanged; no image PASS; TRACE candidates recommended first for owner review",
+    "gphi": "zero image bytes copied into returns; metadata/hashes only; MEDICAL_REVIEW_FINAL untouched"
+  },
+  "fleet": "3 agents: L2 running; L1-A idle (owner-gated next); L1-MED idle (owner review gate); L1-B/L1-SB/L1-MC absent per canon",
+  "probes": "Theme A 200/200/401; Theme B 200/200/401; uptime_sec 197195.9 monotonic, zero restarts",
+  "owner_actionable": [
+    "Theme A: approve redeploy of current frontend build to prod (production change) or defer",
+    "Theme A: decide decide.py revert vs re-baseline (unchanged from 25 Dec)",
+    "MED: perform owner visual + clinical review of TRACE redacted_v2 candidates (five prescriptions)",
+    "Theme A stakeholder items: Vinay type_of_rights vocabulary + legal terms_of_agreement definition (owner relays)"
+  ],
+  "l2_purity": "no project code written, no worker dispatch, no model routing, no external contact, no git push, no prod changes"
+}

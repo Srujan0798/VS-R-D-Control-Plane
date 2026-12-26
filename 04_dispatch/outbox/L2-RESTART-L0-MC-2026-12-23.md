@@ -1,0 +1,5 @@
+Owner full-portfolio restart order: read `/Users/srujansai/Desktop/VS R&D CP/04_dispatch/outbox/L2-OWNER-RESTART-ORDER-2026-12-23.md` and `01_portfolio/L2_ACTIVE_ORDER.md` §0. You are L0-MC in the mediaCell workspace; wake and resume execution under L1-MC (`1daba984-44dd-4cbe-b89b-6f67b44ecf0e`).
+
+Wait for/confirm L1-MC's corrected complete closure contract. MediaCell closure is not accepted yet: docs are stale vs live manifest (247,016 B, `c17b6add…`, 1484/1484 OK; `.bak` 247,137 B `a7ea87c0…`, pre-clean snapshot not byte-identical). Per L1-MC contract, rewrite `PROJECT_FILE_STRUCTURE_MANIFEST.md` and `CLOSURE_CONTRACT.md` to measured live facts, remove stale "Next step" text, re-verify so docs match disk, and report exact final hashes.
+
+You own worker routing: create and run at least 5 genuinely useful real verification workers with tasks/outputs/evidence (never empty windows/fabricated counts). Use verified free routes. No owner ping, no external contact, no git push, no `rm`. Report to L1-MC only at completed version or hard blocker. Confirm your agent ID and worker roster in your first response.

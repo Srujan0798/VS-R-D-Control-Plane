@@ -1,0 +1,54 @@
+{
+  "event_id": "2026-12-06_rr_019_verified_001",
+  "ts": "2026-12-07T12:20:00+05:30",
+  "type": "L1_RETURN_VERIFICATION",
+  "project": "rag_rl",
+  "packet_id": "RR-2026-12-06-019",
+  "executing_agent_id": "fbe73248-be6e-41c6-80d7-0915073ab2e3",
+  "agent_lifecycle_at_verification": "finished",
+  "return_path": "05_returns/rag_rl/RR-2026-12-06-019_return.md",
+  "return_sha256": "b14dc84ef71a1f2ed952dd82a46346003821d8aed5ede43f92311dbd3184c179",
+  "verdict": "PASS, no defects. INDETERMINATE is the correct measured outcome on the packet's two-reading bar; the underlying page is not ambiguous and the corpus text-layer defect is now a measured fact.",
+  "claims_confirmed": [
+    {
+      "claim": "Return b14dc84e... identical in RAGRL/experiment/RETURN.rr-2026-12-06-019.md and CP 05_returns/rag_rl/ copy (L1 shasum both = b14dc84e...); final re-seal at 09:21 matches the on-disk artefact, so the two intermediate seals (c76323e3 at 09:16, re-seal 09:20) did not leave a stale copy anywhere",
+      "evidence": "L1 shasum -a 256 on all four RR-018/019 paths",
+      "confidence": "high"
+    },
+    {
+      "claim": "Engine v18 freeze intact: 9/9 OK (engine/bank_layout.py, booth.py, demo.py, hand_reads.json, run_checklist.py, vocabulary.json, vocabulary_sop.json, experiment/build_corpus.py, experiment/labels.py)",
+      "evidence": "L1 ran shasum -a 256 -c private/boss/engine-freeze-v18-2026-12-06.sha256 independently at 12:16 IST",
+      "confidence": "high"
+    },
+    {
+      "claim": "Three-reading table is internally consistent and correctly reasoned: PDF text layer carries 97,225 only (2024 column, zero occurrences of 106502 anywhere on p16); page-image OCR carries .106,502 (2025) and 97,225 (2024); stored corpus cells inherit the layer's column drop (columns[*].header empty, years [])",
+      "evidence": "return §1 verdict table + §3.1 read by L1; the layer's total absence of a 2025 column is what makes the two-reading bar unmet rather than the page being ambiguous",
+      "confidence": "high"
+    },
+    {
+      "claim": "97,225 must never be adopted as 2025 cash — proved by arithmetic in-return (2024 components sum to printed 470,100 = 2024 Total Current Assets; 2025 1,450,851 + 499,270 = 1,950,121 = printed Total Assets = Total Equity and Liabilities) and by the header line the image carries and the layer lost",
+      "evidence": "return §1/§3 read by L1",
+      "confidence": "high"
+    },
+    {
+      "claim": "GARBLED-ARTEFACT refuted at row level: 106,502 glyph top 317.7894 identical to the caption's own glyph top, right edge inside the 2025 run, reproduced at a second 300 dpi raster",
+      "evidence": "return §3 geometry lines read by L1",
+      "confidence": "high"
+    },
+    {
+      "claim": "Cross-filing corroboration correctly NOT counted as the second reading: 0fd4d2409fa8::p13 row 55 Opening Balance of Cash and Cash Equivalents 106,502 (106,502 + 4,998 = 111,500 closing) and ::p12 row 31 col 4 = 106,502 — different pages, stated as such",
+      "evidence": "return §3 read by L1",
+      "confidence": "high"
+    }
+  ],
+  "defects_found_in_the_return": [],
+  "substantive_finding": "The corpus has a silent source-document defect, not an extraction ambiguity. On Reliance 20250425 p16 the PDF text layer has dropped the entire 2025 value column and the whole second header line; the stored corpus inherits that drop faithfully, so it is silent about 2025 rather than disagreeing with the printed 106,502. RR-016's ambiguity is thereby explained at the mechanism level. Any future census that treats a page's text layer as complete will reproduce this class of error, so text-layer completeness cannot be assumed anywhere in the corpus — that is now a measured constraint, not an inference.",
+  "risks_carried_forward": [
+    "RR-019 leaves the two-reading bar unmet, so the packet's own verdict cannot be upgraded without owner action. Settling evidence named in-return: owner eyeball of private/tmp/rr019/crop_p16_cashrow_400dpi.png (e6c8d133...) or render_p16_200dpi.png (1f22a143...); or an owner ruling on the bar; or an approved packet with a second independent image reader.",
+    "Adoption of 97,225 as 2025 cash is explicitly forbidden; a future key packet reading 'two readings agree on 97,225' would be wrong.",
+    "Repairing the p16 text layer (or firing the OCR branch on it as RR-010 did for COALINDIA) is a separate packet and an owner decision — not done here.",
+    "The defect class may not be isolated to p16; no corpus-wide census of text-layer column completeness exists yet."
+  ],
+  "next_dispatch": "RR-2026-12-06-020 (corpus-wide read-only census of text-layer column/header completeness, to size the p16 defect class) — keep-working directive, fresh deepseek lead",
+  "confidence": "high"
+}

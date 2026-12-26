@@ -1,0 +1,79 @@
+{
+  "packet_id": "RR-2026-12-10-032",
+  "created_at": "2026-12-10T09:07:55+05:30",
+  "project": "RAG-RL",
+  "destination": "/Users/srujansai/Desktop/RAGRL",
+  "lead_agent_id": "5951029d-ee05-4bf2-ae8d-ee30ca367673",
+  "source_event": "2026-12-10_chat_exports_refresh_001",
+  "supersedes": null,
+  "depends_on": {
+    "sealed_packet": "RR-2026-12-09-031",
+    "sealed_return_sha256": "20213df75f4d2715c9f21bc85a1797c95b9541f3eafa87c370a3c493fea51dde",
+    "seal_time_review_sha256": "d7507ad68e1920e60bf315fecf9a85f9a01c91c1b4b77a5c027c265fdfc525aa"
+  },
+  "owner_instruction": "The re-uploaded chats now contain the four actual Gemini phase links. Preserve and review them, replace the older derived chat state with the new evidence while preserving raw history, and continue with evidence-backed prioritization.",
+  "source_evidence": {
+    "rag_chat_zip": "/Users/srujansai/Desktop/RAGRL/_inbox_from_L1/sources/whatsapp/2026-12-10/WhatsApp Chat with RAG RL 📥.zip",
+    "rag_chat_zip_sha256": "76d39bd93e8fff2d856011e9a7579ee01ae0a5349858fa003cefc8f6b8dca44b",
+    "rag_chat_text_sha256": "d37179c7d1b8048783cf3a5eb092f30d4c6b6134eca051f382448301a38294d8",
+    "rag_chat_lines": "41-48: phase 1-4 labels and Gemini links posted by Srujan on 9 Dec at 19:43-19:45",
+    "phase_manifest": "/Users/srujansai/Desktop/RAGRL/_inbox_from_L1/sources/phases/MANIFEST.json",
+    "phase_manifest_sha256": "87ec74ff8025c01d17fa73e78d2a04b54380ba758ffba8f9c1f44e656b35176d",
+    "phase_captures": [
+      {
+        "phase": 1,
+        "path": "/Users/srujansai/Desktop/RAGRL/_inbox_from_L1/sources/phases/phase_1_gemini_capture.json",
+        "sha256": "e89e0ededf62f20849c559fdcfbb7cfe37761ae0e1dfdb346f99fdf170e6a7f5",
+        "title": "Phase I Foundational Reconstruction of the Amortized Reasoning Index (Sessions 01-03)"
+      },
+      {
+        "phase": 2,
+        "path": "/Users/srujansai/Desktop/RAGRL/_inbox_from_L1/sources/phases/phase_2_gemini_capture.json",
+        "sha256": "4e63421fe3b24e2dc81f6218e57cc7a5546514772b9581083b98cae0925ad5ca",
+        "title": "Phase II Global Related-Research Investigation: Adaptive Retrieval, Reasoning, and Persistent Memory Around the Amortized Reasoning Index"
+      },
+      {
+        "phase": 3,
+        "path": "/Users/srujansai/Desktop/RAGRL/_inbox_from_L1/sources/phases/phase_3_gemini_capture.json",
+        "sha256": "c3670b6fb5cfa823924693a5dbeb6efca344fcb42c77b1fc0f339b8dcb17e371",
+        "title": "Phase III Commercial Discovery Package: Problem Mapping, Buyer Economics, and Empirical Competitor Audit (Sessions 11-15)"
+      },
+      {
+        "phase": 4,
+        "path": "/Users/srujansai/Desktop/RAGRL/_inbox_from_L1/sources/phases/phase_4_gemini_capture.json",
+        "sha256": "a6b0e53212dc7e9dab7c85df5ff2a5fd6226431c25833360cada25e1dcb592d0",
+        "title": "Phase IV Execution Report: Initial 100-Candidate Commercial Opportunity Catalogue (Sessions 16-19)"
+      }
+    ],
+    "evidence_boundary": "These are generated Gemini research documents captured from public share pages. They are source material for review, not independently validated methods, experimental results, client readiness or proof of their own citations."
+  },
+  "task": "Parse and preserve all four phase captures; verify their source integrity and session/candidate structure; inventory and deduplicate every candidate with exact phase/session/text/citation pointers; measure rather than assume the claimed 100-candidate count; check the strongest candidates against primary sources and sealed RAG-RL evidence; return at most three source-backed bank/product directions with independent evaluation and commercial boundaries.",
+  "roles": {
+    "A_source_and_candidate_census": "Validate all four JSON captures and hashes; extract every idea/candidate with exact phase/session/source pointers; identify duplicates and incomplete phase merging; measure candidate counts; do not rank.",
+    "B_method_and_independent_evaluation": "For the strongest source-backed candidates, distinguish generated claims from primary evidence and map each to baseline, task/environment, independent ground truth, held-out data, outcome predicates, abstention, cost/latency and stop conditions under E1-E6 and RR-031 B01-B15. No tuning or RL claim.",
+    "C_independent_reality_check": "After A/B/D writers stop, independently verify source hashes, candidate counts/deduplication, attribution, evidence quality, numerical boundaries, leakage/self-grading and commercial claims. Return VERIFIED or exact defects.",
+    "D_product_and_commercial_selection": "Select at most three deduplicated, source-backed directions only after the census. For each name buyer/workflow, fixed evaluation set, named-reviewer requirement, smallest honest demonstration, commercial value and unresolved gates. If evidence is insufficient, return a precise blocker rather than inflate readiness."
+  },
+  "acceptance_criteria": [
+    "All four capture JSON files parse and match MANIFEST.json hashes; titles, resolved URLs and session coverage are recorded.",
+    "A machine-readable census covers every candidate found, with exact phase/session/text/source pointers and explicit duplicate/merge decisions.",
+    "The Phase IV 100-candidate statement is independently counted and either reproduced or corrected with evidence; no count is assumed from the title.",
+    "At most three directions are recommended, each traceable to the census and primary/sealed evidence; generated claims are labelled unverified until checked.",
+    "Each recommended direction has next method/eval and next commercial/product actions, independent ground truth, held-out evidence, abstention, cost and stop conditions.",
+    "Independent C accepts the final bytes with no open defects; the lead integrates one return with byte-identical private/experiment/CP copies and append-only STATUS evidence.",
+    "Production remains 22/260 in force and 42/260 unadopted sidecar unless separately measured and adopted; no 60+, client, revenue, scheduled-demo, trained-model or readiness claim."
+  ],
+  "excluded_scope": [
+    "No model training, RL run, GPU work or production adoption.",
+    "No model/dataset downloads or new company acquisition.",
+    "No client, bank, professor, Vinay or other external contact; no forms or messages.",
+    "No new DOCX, ZIP, delivery package or presentation variant.",
+    "No alteration of sealed RR-027 through RR-031 evidence or historical SOURCE_MISSING result.",
+    "No patient data, git push, rm, credential exposure or irreversible action.",
+    "No ranking before the complete source census and no substitution of older research for these four captures."
+  ],
+  "due": null,
+  "priority": "NEXT_GENUINELY_UNBLOCKED_RAG_RL_WORK",
+  "confidence": "high for source links and capture bytes; generated claims remain unverified",
+  "delivery": "One integrated Markdown return plus machine-readable census/evaluation artifacts and independent C review; no external package."
+}

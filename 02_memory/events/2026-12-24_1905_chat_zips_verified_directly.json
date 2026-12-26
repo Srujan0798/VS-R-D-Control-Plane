@@ -1,0 +1,38 @@
+{
+  "event": "chat_zips_verified_directly",
+  "recorded_ist": "2026-12-24 19:05 IST",
+  "recorded_by": "L2 2a3aa31c-bfa3-4bac-8c7e-f7277890d696",
+  "context": "subagent task 1 failed with HTTP 429; L2 inspected the two zips directly instead",
+  "vinay_original_zip": {
+    "path": "02_memory/sources/whatsapp/2026-12-14/overnight_ingest/vinay_original.zip",
+    "files": 20,
+    "chat_file": "WhatsApp Chat with Vinay Gahlot.txt",
+    "chat_lines": 1506,
+    "chat_bytes": 116093,
+    "conversation_start": "08/09/26 11:00",
+    "conversation_end": "last message reports interim measurements",
+    "content_notes": "long-running thread covering both themes; ends with a candid interim status: Video Finder 92.9% first-result on 13/14 searches, 100% Hit@5 on 14/14, but only three public videos and 14 queries; contract OCR flags uncertain fields instead of inventing values; scanned-contract testing still underway; explicitly says numbers are a baseline, not a promised capability."
+  },
+  "nilesh_original_zip": {
+    "path": "02_memory/sources/whatsapp/2026-12-14/overnight_ingest/nilesh_original.zip",
+    "files": 1,
+    "chat_file": "WhatsApp Chat with Nilesh.txt",
+    "chat_lines": 106,
+    "chat_bytes": 7668,
+    "conversation_start": "03/12/26 18:50",
+    "content_notes": "opens with a model stack question; answer lists claude, grok, minimax, glm, kimi. Short thread."
+  },
+  "inventory_discrepancies": [
+    "01_SOURCE_INVENTORY says the Vinay export is about 1,604 lines / 116.7k chars; actual is 1,506 lines / 116,093 bytes.",
+    "01_SOURCE_INVENTORY says the Nilesh export is about 152 lines / 12.5k chars; actual is 106 lines / 7,668 bytes.",
+    "Both zip mtimes are 14 Dec 2026, but the conversations are dated 08/09/26 and 03/12/26. The ingest date is not the conversation date."
+  ],
+  "conclusion": "The zips are the 14 Dec overnight ingest of two older chats. The substantive content is the interim metrics and uncertainty language in the Vinay tail, plus Nilesh's model-stack answer. The inventory's line and character counts are wrong and should be corrected before any source-coverage claim relies on them.",
+  "hard_limits_upheld": [
+    "no files modified",
+    "no external contact",
+    "no PHI created",
+    "no git push",
+    "no rm"
+  ]
+}

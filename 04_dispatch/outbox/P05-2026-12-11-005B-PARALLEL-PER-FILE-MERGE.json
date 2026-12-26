@@ -1,0 +1,44 @@
+{
+  "always_on_skills": ["graphify", "catchup", "readchk", "nba", "factchk", "mandela", "ssotize", "laya-gate", "ecc:deep-research", "ecc:research-ops", "ecc:ecc-guide", "ecc:ecc-recipes", "ecc:market-research", "ecc:scientific-thinking-literature-review", "ecc:eval-harness", "ecc:benchmark-methodology", "ecc:pytorch-patterns", "ecc:mle-workflow", "ecc:verification-loop", "ecc:unified-memory", "ecc:terminal-ops", "ecc:council-multi-model", "ecc:living-docs-governance", "ecc:santa-method", "ecc:loop-design-check", "ecc:security-review", "ecc:product-lens", "ecc:operator-approval-loop", "ecc:cost-tracking", "superpowers:systematic-debugging", "superpowers:verification-before-completion", "superpowers:dispatching-parallel-agents", "workflow-authoring", "anthropic-skills:docs"],
+  "packet_id": "P05-2026-12-11-005B-PARALLEL-PER-FILE-MERGE",
+  "amends": "P05-2026-12-11-005A-INTEGRATION-RECOVERY to authorize bounded parallel per-file merge workers at the owner's explicit instruction; canonical output and evidence gates unchanged",
+  "source_event_id": "2026-12-11_owner_p05_parallel_per_file_merge_001",
+  "created_at": "2026-12-11T21:44:30+05:30",
+  "target_project": "p05_media_second_brain",
+  "target_workspace_id": "wks_5409725ac8987ef6",
+  "target_workspace_path": "/Users/srujansai/Desktop/Media Second Brain",
+  "integration_authority": "A4 82f91759-f919-447e-9d6f-bd1bcabfe6f3 remains the only canonical writer for the three final documents and internal register. Workers write only their assigned workpackage and never move/archive sources.",
+  "priority": "ONLY_ACTIVE_PROJECT_MAIN_URGENT_COMPLETION",
+  "classification": "PARALLEL_PER_FILE_INSPECTION_MERGE_AND_FAMILY_ARCHIVAL_NO_NEW_RESEARCH",
+  "workers": [
+    {"role":"R1_ROOT_AI_VARIANTS","provider":"claude/claude-sonnet-5-5","scope":["deepseek.md","mistral.md","mistral_agnt.md","alice.md","xaoimi.md"],"output":"02_evidence/workpackages/final_consolidation/R1_ROOT_AI_VARIANTS/","priority":1},
+    {"role":"R2_GPT_GROK","provider":"claude/claude-opus-5-5","scope":["gpt/**","grok/** including every ZIP/TAR member"],"output":"02_evidence/workpackages/final_consolidation/R2_GPT_GROK/","priority":2},
+    {"role":"R3_KIMI_QWEN","provider":"opencode/nvidia/minimaxai/minimax-m3.1-flash","scope":["kimi/** including duplicate ZIPs and members","qwen/chat-export-1796990395176.json complete content"],"output":"02_evidence/workpackages/final_consolidation/R3_KIMI_QWEN/","priority":2},
+    {"role":"R4_SARVAM","provider":"opencode/google/gemini-3.5-flash-lite","scope":["sarvam/** all MD/DOCX/PDF/XLSX/ZIP content and archive members"],"output":"02_evidence/workpackages/final_consolidation/R4_SARVAM/","priority":2},
+    {"role":"R5_META","provider":"opencode/zai/glm-4.5-flash","scope":["meta/** all 51 files, duplicates, SQL/scripts/JSON/MD/PDF/images and archive members"],"output":"02_evidence/workpackages/final_consolidation/R5_META/","priority":2},
+    {"role":"R6_ONLINE_ORIGINALS_HANDOFF","provider":"opencode/cloudflare-workers-ai/@cf/openai/gpt-oss-120b","scope":["_inbox_from_L1/sources/2026-12-11/online_agent/originals/** all 7 originals and members","_inbox_from_L1/sources/P05-MEDIAS-SECOND-BRAIN-COMPLETE-HANDOFF-2026-12-11.zip and extracted handoff content including five MDs/two meeting audio provenance"],"output":"02_evidence/workpackages/final_consolidation/R6_ONLINE_ORIGINALS_HANDOFF/","priority":2},
+    {"role":"R7_ONLINE_EXTRACTED_01_30","provider":"opencode/groq/openai/gpt-oss-120b","scope":["Canonical ledger ONLINE_EXTRACTED_01 through ONLINE_EXTRACTED_30, full content and duplicate relationships"],"output":"02_evidence/workpackages/final_consolidation/R7_ONLINE_EXTRACTED_01_30/","priority":2},
+    {"role":"R8_ONLINE_EXTRACTED_31_60","provider":"opencode/pplx-orch-a/perplexity/deepseek-v4.1-flash","scope":["Canonical ledger ONLINE_EXTRACTED_31 through ONLINE_EXTRACTED_60, full content and duplicate relationships"],"output":"02_evidence/workpackages/final_consolidation/R8_ONLINE_EXTRACTED_31_60/","priority":2}
+  ],
+  "required_outputs_per_worker": {
+    "SOURCE_RECORDS.json": "One record per assigned file AND per archive member: container/member path, sha256/bytes/type, provenance evidence and class recommendation, exact inspected content locators, unique business/technical contributions, duplicates/overlaps/contradictions/complements, integrate/duplicate/reject/preserve decision, exact canonical document+section anchor or specific rejection reason, validation evidence, retirement eligibility/reason. No pending/template/uninspected item.",
+    "MERGE_CONTENT.md": "Only actual unique content to integrate, organized by the existing three canonical documents and exact section anchors; include source citations and unresolved conflicts. No new alternative proposal.",
+    "VALIDATION.json": "Mechanical totals for assigned files/members, inspected, integrated, duplicate, rejected, preserved and pending; pending must be zero. Include commands/results and negative checks proving no assigned file/member is omitted.",
+    "RETURN.md": "Exact counts, output hashes, limitations and readiness for A4 integration; no completion/archive claim."
+  },
+  "integrator_tasks": [
+    "A4 continues original-company/Vinay-cloud provenance and canonical integration. Prioritize R1 when returned so root-level variants can complete the family archive gate first.",
+    "Review every worker SOURCE_RECORDS and MERGE_CONTENT package, integrate unique content sequentially into the same three canonical documents, update the internal register, and run family verification. Do not accept filenames or template claims as inspection.",
+    "For each accepted family, present exact source/archive-member coverage, final document changes and C-only retirement list to L1. After L1 approval, move eligible redundant derived sources into history/derived_retired_2026-12-11/ preserving relative paths and before/after hashes. Never move originals, Vinay cloud, sealed/governance/raw history or unprocessed items."
+  ],
+  "acceptance_criteria": [
+    "Every assigned file and compressed member has a content-specific inspected record and a disposition; zero pending/unexamined items.",
+    "Every unique contribution is integrated into an exact canonical section or explicitly rejected/duplicated with evidence and reason.",
+    "A4 integrates each family and L1 approves its exact retirement set before any source move; family archival is reversible and hash-verified.",
+    "Root-level AI variants are processed first, followed by all remaining families, without new research or competing proposals.",
+    "Original company sources, Vinay cloud, sealed baselines and raw history remain intact; canonical ledger remains 79/79; final dual-C occurs only after all families and L1 review."
+  ],
+  "excluded_scope": ["No new research/BND/variants", "no worker canonical edits or source moves", "no permanent deletion", "no external send/pricing/real-data runtime/production/git push"],
+  "deadline": "Immediate owner completion priority; today/tomorrow internal target",
+  "delivery_status": "ready_for_parallel_dispatch"
+}

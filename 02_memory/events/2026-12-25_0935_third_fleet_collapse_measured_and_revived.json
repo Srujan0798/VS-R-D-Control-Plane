@@ -1,0 +1,99 @@
+{
+  "event": "third_fleet_collapse_measured_and_revived",
+  "recorded_ist": "2026-12-25 09:35 IST",
+  "recorded_by": "VS-L2-ORCHESTRATOR (2a3aa31c-bfa3-4bac-8c7e-f7277890d696)",
+  "provider": "minimax-code/m:minimax:MiniMax-M4:v:thinking",
+  "owner_directive": "In-session owner order 2026-12-25 ~09:32 IST: every L1 must read the full official source set continuously, contract real work to its own L0, drive to sellable output, and not sit idle.",
+  "measured_collapse": {
+    "probe_ist": "2026-12-25 09:27 IST",
+    "list_agents_running_idle_initializing": {
+      "totalCount": 2,
+      "hasMore": false,
+      "present": [
+        "2a3aa31c-bfa3-4bac-8c7e-f7277890d696 (VS-L2-ORCHESTRATOR, running)",
+        "d2b0e11f-1da6-4649-8781-02e7fd690ffb (preserved long-chat exception, grok/grok-4.7, running)"
+      ]
+    },
+    "list_schedules": 0,
+    "all_five_l1_closed": true,
+    "all_five_l0_closed": true,
+    "live_workers": 0
+  },
+  "root_cause": "The keep-alive cadence was deleted again. This is the THIRD occurrence of the identical defect (24 Dec 01:14 IST and 24 Dec 14:15 IST are recorded in 01_portfolio/L2_ACTIVE_ORDER.md sections 0d and 0e). A finished agent turn is never woken without a cadence, so the entire fleet goes closed while production keeps serving.",
+  "remediation": {
+    "l1s_resumed": [
+      {"role": "L1-A", "agent_id": "0bb2c9ae-87e1-403b-aee4-b88c34b49f4e", "project": "zee_theme_a", "message_id": "0c4074ff-eb19-4236-9ad4-41eda665c371"},
+      {"role": "L1-B", "agent_id": "1e8cc17e-fe80-4391-850d-0336dc4969ae", "project": "zee_theme_b", "message_id": "9fa4bdb7-4734-4ab6-bf2b-473d5b0eaf20"},
+      {"role": "L1-SB", "agent_id": "e0aedde9-2195-485d-b43a-b8d10bd936c3", "project": "p05_media_second_brain", "message_id": "abd9d513-142e-48fc-abf6-20f184df19b7"},
+      {"role": "L1-MED", "agent_id": "23cd346f-2ca0-4a04-8c2c-93c911a4920b", "project": "medical_dataset", "message_id": "7245c143-2723-44ba-a582-d57b79edad2e"},
+      {"role": "L1-MC", "agent_id": "1daba984-44dd-4cbe-b89b-6f67b44ecf0e", "project": "mediacell", "message_id": "71547f45-e0d4-4fce-b044-46a68da1876b"}
+    ],
+    "resumed_not_rebuilt": true,
+    "keep_alive_created": {
+      "id": "17e6b2b3",
+      "name": "L2 ecosystem keep-alive v8",
+      "cron": "*/20 * * * *",
+      "timezone": "Asia/Kolkata",
+      "target_agent_id": "2a3aa31c-bfa3-4bac-8c7e-f7277890d696",
+      "status": "active",
+      "next_run_utc": "2026-12-25T04:10:00.000Z"
+    },
+    "post_remediation_verification": {
+      "probe_ist": "2026-12-25 09:34 IST",
+      "list_agents_totalCount": 7,
+      "all_five_l1_status": "running",
+      "l2_waitingOn": 5
+    }
+  },
+  "role_purity_respected": {
+    "l2_dispatched_project_workers": false,
+    "l2_routed_models_or_tokens": false,
+    "l2_wrote_project_code": false,
+    "l2_touched_held_lanes_south_or_ragrl": false,
+    "mechanism": "L2 woke each L1 with one bounded message; each L1 contracts its own L0; each L0 owns execution, worker routing and model/token allocation."
+  },
+  "downloads_protocol_pack_verification": {
+    "folder": "~/Downloads/VINAY_VAULT_PROTOCOLS_UPDATED_2026-12-23",
+    "files_compared": 14,
+    "byte_identical_to_canon": 14,
+    "conclusion": "No install work remained. The pack was already installed 2026-12-25 02:27 IST and logged in 10_OPERATIVE_PROTOCOL_SET_2026-12-24.md. Workspace canon is a superset (17 files vs 14).",
+    "install_log_claims_verified": [
+      "raw.md 7,568,092 B sha 52deca68aab3 OK",
+      "raw_call_transcripts.md sha 4d1ef16cba60 OK",
+      "raw_call_transcripts_refined.md sha bf6c604e0c6b OK",
+      "SOURCE_OWNER_RAW_CONCERN_2026-12-24.txt sha ff931ed914b1 in governance and vault attachment OK",
+      "_archive_2026-12-23/root_pointers_replaced_2026-12-25/ present with REASON.md and SHA256SUMS.txt",
+      "_archive_2026-12-23/protocol_05_replaced_2026-12-25/ present, superseded 05 is 1,443 B sha efe595d1a4d5 OK",
+      "O-1151, O-1152, O-1153 all present in raw.md"
+    ],
+    "still_absent": "raw_refined_v1_backup_2026-12-10.md (was 61,407 B, sha 9d6a2748). Absent from CP root and archive. Documented integrity gap; owner check of Trash/external backup advised."
+  },
+  "transcript_integrity_reverification": {
+    "file": "00_SOURCE_VAULT/02_RAW_CALL_TRANSCRIPTS.md",
+    "method": "Bodies re-extracted between <<<BEGIN_VERBATIM record=N>>> and <<<END_VERBATIM record=N>>> markers and SHA-256 compared against the claimed source hash in each record header.",
+    "records_found": 26,
+    "matched": 26,
+    "failed": 0,
+    "separator_newline_records": [10, 14, 19, 20],
+    "record_17_note": "Header carries two hashes; body matches the .txt source 9a7015bd73c5fa63, consistent with 09_TRANSCRIPT_SOURCE_CANONICAL_2026-12-24.md.",
+    "body_bytes_total": 306662,
+    "body_bytes_explanation": "Documented 306,658 source bytes plus the 4 appended separator newlines."
+  },
+  "hack7_harness": {
+    "path": "/Users/srujansai/Desktop/South/harness/hack7",
+    "dist_releases_present": ["0.1.0", "0.1.1", "0.1.2"],
+    "core_manifest": "harness/hack7/core/core.sha256 verified 54/54 OK (24 Dec)",
+    "use": "Pointed all five L1s at this path as a read-only reference. South / Vault Vision remains on HOLD; no swarm was started there."
+  },
+  "g_phi_preserved": true,
+  "secrets_echoed": 0,
+  "external_contact_made": false,
+  "git_push_performed": false,
+  "not_done": [
+    "No production probe was run in this turn; production was not touched.",
+    "No owner-gated decision was taken or simulated.",
+    "No worker was dispatched and no model was routed by L2.",
+    "South / Vault Vision and RAG-RL were not reactivated.",
+    "No claim of revenue, client, stakeholder approval or sellable status is made."
+  ]
+}

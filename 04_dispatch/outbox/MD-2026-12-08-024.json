@@ -1,0 +1,63 @@
+{
+  "always_on_skills": ["graphify", "catchup", "readchk", "nba", "factchk", "mandela", "ssotize", "laya-gate", "ecc:deep-research", "ecc:research-ops", "ecc:ecc-guide", "ecc:ecc-recipes", "ecc:market-research", "ecc:scientific-thinking-literature-review", "ecc:eval-harness", "ecc:benchmark-methodology", "ecc:pytorch-patterns", "ecc:mle-workflow", "ecc:verification-loop", "ecc:unified-memory", "ecc:terminal-ops", "ecc:council-multi-model", "ecc:living-docs-governance", "ecc:santa-method", "ecc:loop-design-check", "ecc:security-review", "ecc:product-lens", "ecc:operator-approval-loop", "ecc:cost-tracking", "superpowers:systematic-debugging", "superpowers:verification-before-completion", "superpowers:dispatching-parallel-agents", "workflow-authoring", "anthropic-skills:docs"],
+  "packet_id": "MD-2026-12-08-024",
+  "created_at": "2026-12-08T01:23:39+05:30",
+  "target_project": "medical_dataset",
+  "target_workspace_id": "wks_72b93b7cd9670028",
+  "classification": "CURRENT_STAGED_AUDIO_SILENCE_REMEASUREMENT_ONLY",
+  "priority": "HIGH",
+  "summary": "Close the CEO-package accuracy blocker from 2026-12-07_vinay_email_qa_001: re-measure silence and remediation-added silence from the current four staged WAVs entirely inside the Medical workspace. Do not alter audio, run ASR, transcribe, listen, remediate, or expose patient content. Preserve the first-pass 700.215 s metric as a historical padded-span-region measurement, not as the final current-audio silence total.",
+  "source_evidence": {
+    "qa_event": "VS R&D CP/02_memory/events/2026-12-07_vinay_email_qa_001.json findings M1 and required_before_send item 1",
+    "latest_verified_return": "05_returns/medical_dataset/MD-2026-12-07_023_return.md",
+    "release_register": "Med Dataset/work/reviews/MEDICAL_CLEANED_DATASET_RELEASE_2026-12-07.md sections 9-12",
+    "baseline": "First-pass padded span regions total 700.215 s; MD-022 and MD-023 subsequently added silence. Current stats.json blanked_s remains the first-pass metric and must not be presented as a re-measured final total.",
+    "final_gate": "Med Dataset/harness/evidence/FINAL_GATE_HISTORY.log lines 53-59: independent holdout_v3 has 150 lines, 206 gold spans, 288 predictions and 6 redacted leaks; RESULT=FAIL. This measurement packet does not reopen or change that gate."
+  },
+  "fanout_required": {
+    "lead": "VS-MEDICAL-DATA-LEAD coordinates exactly four bounded workers and integrates one return; no duplicate bosses.",
+    "workers": [
+      {
+        "id": "MD-A",
+        "scope": "Preregister a counts-only local PCM measurement method. Verify current work/deid and SEND_TO_VINAY WAV pairs by hash/cmp. Measure per-stem current actual digital/near silence with an explicit threshold, and remediation-added silence by comparing current audio with the preserved pre-MD022/pre-MD023 backups where present. Keep natural silence distinct from redaction-added silence. No audio writes, ASR, transcription or listening."
+      },
+      {
+        "id": "MD-B",
+        "scope": "Independently reproduce MD-A hashes and silence totals with a separate implementation or independent decoder path. Validate alignment, durations, thresholds and delta calculations; reject any claim that total silence equals redaction. Output aggregates and hashes only."
+      },
+      {
+        "id": "MD-C",
+        "scope": "After MD-A/MD-B agree, write a machine-readable remeasurement_latest.json sidecar and update only the release register, current Medical release DOCX and package manifest so the first-pass 700.215 s baseline, later added silence, segment-level closeout and current measured state are distinguished. Do not rewrite historical stats.json blanked_s or prior returns."
+      },
+      {
+        "id": "MD-D",
+        "scope": "Independent privacy/reporting reviewer: verify no patient content appears in outputs, no audio changed, final-gate failure remains disclosed, zero-residual remains sample-specific and human review/consent gates remain open. Check the updated DOCX against the measured JSON."
+      }
+    ]
+  },
+  "instructions": [
+    "Work only inside /Users/srujansai/Desktop/Med Dataset. All audio reads and computation are local on this Mac. No patient audio, transcript, ASR output, patient text or derived patient content may be sent to any hosted provider or worker prompt. Workers receive file paths, hashes, thresholds and aggregate numbers only.",
+    "Use the existing local venv/tools under harness/safe_run.sh where appropriate. Do not install packages or download models. No ASR, re-transcription, listening, audio playback, remediation, detector change, pipeline change, training, GPU/MPS, network processing, external message, git push or rm.",
+    "Preserve every source and backup. Do not edit WAVs, historical stats.json, prior returns or FINAL_GATE evidence. Create new sidecars only. Use atomic writes for new JSON/document artefacts.",
+    "Measure actual current silence separately from remediation-added silence and from the historical first-pass blanked_s metric. State threshold, decoder, alignment and limitations. Do not claim that all silence was caused by redaction.",
+    "Verify four current work/deid versus SEND_TO_VINAY WAV pairs byte-identically before reporting. If any pair differs, stop document updates and return the exact mismatch.",
+    "Write the project return and a byte-identical CP copy at /Users/srujansai/Desktop/VS R&D CP/05_returns/medical_dataset/MD-2026-12-08-024_return.md. Append a counts-only STATUS row. Nothing is sent to Vinay."
+  ],
+  "acceptance_criteria": [
+    "Four current staged/work WAV pairs hash and cmp clean, or document updates are blocked with the mismatch stated",
+    "Per-stem current silence and remediation-added silence are measured locally with explicit method/threshold and independently reproduced",
+    "The historical 700.215 s first-pass figure is not mislabeled as the final total; natural silence is not claimed as redaction",
+    "Release register, current DOCX and manifest agree with the machine-readable measurements and retain the independent final-gate failure and human approval limitations",
+    "No audio/stats/history/gate edits, no patient content in outputs, and return copies cmp-clean"
+  ],
+  "excluded_scope": [
+    "No new remediation or repeated privacy-pass chasing",
+    "No W3.4 run, ASR, audio listening, transcription or raw patient-content access by L1",
+    "No detector/final-gate/holdout changes or re-scoring",
+    "No external communication, audio release, anonymization claim, production-readiness claim, git push or rm"
+  ],
+  "approval_required": false,
+  "delivery_status": "verified_with_open_findings",
+  "acknowledged": true,
+  "confidence": "high"
+}

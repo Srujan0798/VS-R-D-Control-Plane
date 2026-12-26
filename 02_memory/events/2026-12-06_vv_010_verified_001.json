@@ -1,0 +1,26 @@
+{
+  "event_id": "2026-12-06_vv_010_verified_001",
+  "ts": "2026-12-06T21:20:00+05:30",
+  "type": "L1_RETURN_VERIFICATION",
+  "project": "vault_vision",
+  "packet_id": "VV-2026-12-06-010",
+  "executing_agent_id": "0a7e0851-7f4f-4a04-bb31-0ab8e7fa5187",
+  "agent_lifecycle_at_verification": "idle/closed (finished)",
+  "return_path": "05_returns/vault_vision/VV-2026-12-06-010_return.md (L1-copied byte-identical from South workspace)",
+  "return_sha256": "19164a6ecc4bf3472a280edc2ea1233b57fedb4bdec6fca10fd8a7f5055734e0",
+  "verdict": "PASS. Round-trip candidacy measured with real tokenizer encode/decode at all three tiers; L1 independently reproduced the Qwen k=500 tier exactly.",
+  "claims_confirmed": [
+    {"claim": "Return sha 19164a6e...; verify script 26fa9b0d...; WT file ad175e34...", "evidence": "shasum -a 256 reproduces all; WT Status: CLOSED — PASS", "confidence": "high"},
+    {"claim": "Method is genuine tokenizer encode/decode, not simulation", "evidence": "verify_roundtrip.py loads Tokenizer.from_file(local tokenizer.json) per tokenizer, encode(add_special_tokens=False) then decode(skip_special_tokens=False)==text, single via token_to_id; defensible = not-single AND exact AND fragmented, matching packet conditions", "confidence": "high"},
+    {"claim": "All tiers: tested=fragmented=exact=defensible=k per tokenizer, already_single=0, failed=0", "evidence": "top500/1000/2000 CSVs hold 1500/3000/6000 rows, defensible=true count equals rows in each; summaries concur. L1 independently recomputed Qwen top-500 with tokenizers lib: single 0, fragmented 500, exact 500, defensible 500 — exact match.", "confidence": "high"},
+    {"claim": "Inputs unchanged; boundaries held", "evidence": "TOKENS_TO_ADD_CORPUS_V1.json sha 8cea6d0b... matches VV-005 L1-verified value; hard_negatives_v1.json unchanged 03c90b7d...; WT closed PASS; R-LEAK/M2 disclosures restated; return explicitly states savings remain upper-bound projections, not validated, and counts are candidacy not realized savings", "confidence": "high"}
+  ],
+  "defects_found_in_the_return": [],
+  "substantive_finding": "Every tested candidate (500/1,000/2,000 per tokenizer, all three tokenizers) is defensible by the packet's three conditions. Read correctly: VV-005 selected candidates as round-trip-safe fragmented graphemes by construction, so all-fragmented/all-exact confirms candidacy under current tokenizers rather than discovering it independently — the value is the measured confirmation across tiers and tokenizers, plus exact per-candidate tables. Realized corpus token savings remain unmeasured (VV-005 projections are upper bounds: Paddle 153.7M/202.3M/251.9M, LightOn and Qwen 472.5M/637.0M/794.1M at k=500/1000/2000); applying additions to any vocabulary remains an owner/pilot decision under unsigned CV.PILOT.",
+  "risks_carried_forward": [
+    "Defensible counts are candidacy measurements against today's local tokenizer JSONs; pilot bases (Qwen3.5-0.8B / Qwen3-VL-4B specified) are not in the local set, so transfer to pilot tokenizers is unmeasured.",
+    "R-LEAK 78.9% inherited (corpus/sample artefacts are stored evidence, not independent validation of downstream OCR quality)."
+  ],
+  "next_dispatch": "VV-2026-12-06-011 (VV-L26 clean-exam candidate preparation, WT-VV-L26-CLEAN-CANDIDATE-20261206 first) — keep-working directive",
+  "confidence": "high"
+}

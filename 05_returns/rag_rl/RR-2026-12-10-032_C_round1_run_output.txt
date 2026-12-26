@@ -1,0 +1,186 @@
+
+=== CHECK 1 — source integrity (7 input hashes + re-derived text sha256) ===
+[PASS] 1a seven input hashes: 7/7 re-hashed; mismatches: none
+        phase 1: text_sha256 b56593dddc8c66f6… match=True chars=59626 match=True
+        phase 2: text_sha256 38b5cbd10c6677b4… match=True chars=113627 match=True
+        phase 3: text_sha256 01bef3b864517a1c… match=True chars=96146 match=True
+        phase 4: text_sha256 20d7700cdd1558a8… match=True chars=130316 match=True
+[PASS] 1b four text_sha256 re-derived from parsed JSON: 4/4 re-derived; mismatches: none
+
+=== CHECK 2 — independent candidate count vs A and the phase claim ===
+        my count=100  A=100  phase title/body claim=100
+        phase L230: All 100 hypotheses below are deduplicated by workflow, document topology, reasoning preference signal, and buyer economi
+        id range 001..100  gaps=[]  repeats=[]
+        rows per session 16/17/18/19 = 25/25/25/25
+[PASS] 2 count + continuity: mine=100 A=100 claimed=100; gaps=[] repeats=[]; 25 rows/session=True
+
+=== CHECK 3 — nine-component score re-sum, every row ===
+        mine: rows_ok=100 unparseable=[] mismatches=[] component-count hist={9: 100}
+        A   : rows_checked=100 mismatches=[] all_match=True
+[PASS] 3 score sums: 100/100 re-summed by C, 0 mismatches; A reports 100 checked / 0 mismatch
+
+=== CHECK 4 — four self-reported distributions recounted by C ===
+        family  mine={'A': 15, 'Horiz': 10, 'B': 6, 'C': 8, 'E': 11, 'D': 8, 'F': 6, 'G': 6, 'H': 5, 'I': 7, 'J+WS': 18}
+        family  phase L1101 claim={'A': 15, 'Horiz': 10, 'B': 6, 'C': 8, 'E': 11, 'D': 8, 'F': 6, 'G': 6, 'H': 5, 'I': 7, 'J+WS': 18}  A={'A': 15, 'Horiz': 10, 'B': 6, 'C': 8, 'E': 11, 'D': 8, 'F': 6, 'G': 6, 'H': 5, 'I': 7, 'J+WS': 18}
+        ARI     mine={5: 39, 4: 50, 3: 7, 2: 2, 1: 2}  phase L1102 claim={5: 39, 4: 50, 3: 7, 2: 2, 1: 2}  A={'5': 39, '4': 50, '3': 7, '2': 2, '1': 2}
+        tiers   mine={'85-89': 16, '80-84': 32, '70-79': 46, '<70': 6}  phase L1103 claim={'85-89': 16, '80-84': 32, '70-79': 46, '<70': 6}
+        85-89 ids mine=['001', '003', '008', '016', '017', '020', '032', '044', '051', '053', '054', '056', '065', '071', '076', '083']  claim match=True
+        <70 ids   mine=['036', '060', '090', '097', '099', '100']  claim match=True
+        conf    mine={'A': 42, 'B': 41, 'C': 17}  phase L1104 claim={'A': 42, 'B': 41, 'C': 17}  A={'A': 42, 'B': 41, 'C': 17}
+[PASS] 41 distribution family: mine == phase claim == A's recount
+[PASS] 42 distribution ARI: mine == phase claim == A's recount
+[PASS] 43 distribution tiers: mine == phase claim == A's recount
+[PASS] 44 distribution confidence: mine == phase claim == A's recount
+[PASS] 4 all four distributions: 4/4 reproduce exactly
+
+=== CHECK 5 — run role A's extractor from a clean state ===
+        exit=0
+        | RR-2026-12-10-032 role A extractor
+        | 
+        |   [PASS] seven input file sha256: 7/7 match
+        |   [PASS] four capture text sha256 against MANIFEST: all match
+        |   [PASS] manifest text_chars: P1:59626, P2:113627, P3:96146, P4:130316
+        |   [PASS] Phase IV row starts: 100 rows
+        |   [PASS] id continuity 001-100: gaps=[] repeats=[]
+        |   [PASS] eight tab fields per row (explicit repair allowed): 99 clean, 1 repaired: 019 (11 tab fields, LaTeX artifact)
+        |   [PASS] score field parses: 100/100
+        |   [PASS] score sum equals stated total: 100/100 match, 0 mismatches
+        |   [PASS] ARI level is 0-5: all rows
+        |   [PASS] confidence is A/B/C: all rows
+        |   [PASS] distribution family_coverage: claimed {'A': 15, 'Horiz': 10, 'B': 6, 'C': 8, 'E': 11, 'D': 8, 'F': 6, 'G': 6, 'H': 5, 'I': 7, 'J+WS': 18} vs recounted {'A': 15, 'Horiz': 10, 'B': 6, 'C': 8, 'E': 11, 'D': 8, 'F': 6, 'G': 6, 'H': 5, 'I': 7, 'J+WS': 18}
+        |   [PASS] distribution ari_relevance: claimed {'5': 39, '4': 50, '3': 7, '2': 2, '1': 2} vs recounted {'5': 39, '4': 50, '3': 7, '2': 2, '1': 2}
+        |   [PASS] distribution provisional_score_tiers: claimed {'85-89': 16, '80-84': 32, '70-79': 46, '<70': 6} vs recounted {'85-89': 16, '80-84': 32, '70-79': 46, '<70': 6}
+        |   [PASS] distribution evidence_confidence: claimed {'A': 42, 'B': 41, 'C': 17} vs recounted {'A': 42, 'B': 41, 'C': 17}
+        |   [PASS] dedup at the strict four-axis test: 0 duplicate groups; 14 near-duplicate pairs recorded, none merged
+        |   [PASS] sessions 01-19 all captured: each session 01-19 covered exactly once: True; referenced but not captured: [20, 21, 22, 23]
+        |   [PASS] WhatsApp lines 41-48 links match MANIFEST share URLs: https://share.gemini.google/VcndKxy8GOzH / https://share.gemini.google/32PBy4EFDV97 / https://share.gemini.google/KpRCGvDMfJr2 / https://share.gemini.google/3asQqJgg1uY7
+        |   [PASS] candidate-level items in phases 1-3: 48 items scanned, 0 classified candidate
+        | 
+        | verdict: CENSUS_COMPLETE
+        | candidates measured: 100 (claimed 100, agrees=True)
+        | score-sum mismatches: 0
+        | distributions agreeing: 4/4
+        | duplicate groups: 0; near-duplicate pairs: 14
+        | sessions referenced but not captured: [20, 21, 22, 23]
+        | evidence classes: {'UNVERIFIED_EXTERNAL': 44, 'GENERATED_UNVERIFIED': 56}
+        | 
+        | wrote private/tmp/rr032/A_census.json  sha256=3e1bec1369bdf328a841500eebf81b94fadbc06e770991a42293e2318b70404a
+        | wrote private/tmp/rr032/A_census.md  sha256=361befab8ac315d02b2d89cd2473297562726b64c3a5a9724c3b28e7ce8bd62c
+[PASS] 5a A_extract.py exit 0 + byte-identical outputs: exit=0; A_census.json 3e1bec1369bdf328… -> 3e1bec1369bdf328… identical=True
+[PASS] 5b printed/JSON counts match my independent count: re-run JSON: count=100 candidates=100 mismatches=0 referenced_not_captured=[20, 21, 22, 23] vs C count=100
+
+=== CHECK 6 — dedup against the phase's four stated axes ===
+        phase L230: All 100 hypotheses below are deduplicated by workflow, document topology, reasoning preference signal, and buyer economic trigger. Every score sum matches its nine component criteria.
+        A duplicate_groups=0 decisions={'near_duplicate': 28, 'unique': 72}
+        A near_duplicates=14 all 'near_duplicate_not_merged'=True
+        canonical_id != own id: none  (no row merged away)
+        rows in census=100 (no drop)  near-dup member ids missing from census=none
+[PASS] 6 dedup: no drop, one canonical per group, near-dups recorded not merged: 4 axes present in L230=True; 0 duplicate groups; 14 near-dup pairs all recorded not merged; 0 canonical violations; 100/100 rows present
+
+=== CHECK 7 — pointer spot-checks (D selected + rejected, row 019, controls 099/100) ===
+        001: A L238-243 C L238-243 line_starts_with_id=True title_in_span=True spans_agree=True
+        002: A L246-251 C L246-251 line_starts_with_id=True title_in_span=True spans_agree=True
+        008: A L292-295 C L292-295 line_starts_with_id=True title_in_span=True spans_agree=True
+        006: A L280-285 C L280-285 line_starts_with_id=True title_in_span=True spans_agree=True
+        011: A L310-319 C L310-319 line_starts_with_id=True title_in_span=True spans_agree=True
+        014: A L329-337 C L329-337 line_starts_with_id=True title_in_span=True spans_agree=True
+        040: A L609-609 C L609-609 line_starts_with_id=True title_in_span=True spans_agree=True
+        070: A L853-866 C L853-866 line_starts_with_id=True title_in_span=True spans_agree=True
+        094: A L1068-1071 C L1068-1071 line_starts_with_id=True title_in_span=True spans_agree=True
+        019: A L382-409 C L382-409 line_starts_with_id=True title_in_span=True spans_agree=True
+        099: A L1078-1086 C L1078-1086 line_starts_with_id=True title_in_span=True spans_agree=True
+        100: A L1089-1092 C L1089-1092 line_starts_with_id=True title_in_span=True spans_agree=True
+        row 019 anomaly: C raw fields=11 A parse_note='raw split produced 11 tab fields (LaTeX rendering artifact: tab + zero-width space inside the mechanism cell); repaired as head/family/mechanism/tail-5'
+        controls 099/100 present=True raw fields 099=8 100=8
+[PASS] 7 pointers + row-019 anomaly + controls 099/100: 12/12 spot-checks agree (A span == C span, line begins with id, title inside span); 019 raw fields=11 disclosed=True; mismatched ids=none
+
+=== CHECK 8 — role B's map: 8 elements, B01-B15, string-exact quotes, E1-E6, verdicts ===
+        candidates=12  8-element gaps json=none md=none
+        b_checks=180 applies=133 not-applies=47
+        quoted-string mismatches vs private/tmp/rr031/B_method_eval.json: json=none md=0 (of 399 md strings)
+        b_checks missing a reason=none  'cannot yet' phrases in md=168
+        E1-E6 per candidate=True  e1_e6_binding keys=['E1', 'E2', 'E3', 'E4', 'E5', 'E6']
+        verdicts=['BLOCKED'] all BLOCKED-with-reason=True
+[PASS] 8a eight evaluation-design elements per candidate: 12 candidates x 8 elements present in json and md; gaps=none
+[PASS] 8b B01-B15 applies/does-not/cannot-yet with reason + string-exact quotes: 180 b_checks (133 applies / 47 not) each with a reason; 0 string mismatches across 399 md quotes and all json strings vs rr031; 168 'cannot yet' markers
+[PASS] 8c E1-E6 binding + BLOCKED verdicts with reasons: 6 e_checks x 12 candidates; e1_e6_binding=['E1', 'E2', 'E3', 'E4', 'E5', 'E6']; verdicts=['BLOCKED']
+
+=== CHECK 9 — role D's directions ===
+        directions=3 ids=['001', '002', '008'] (cap is 3)
+        traceable to census ids=True  selected-but-merged=none
+        per-direction element gaps=none  commercial evidence_class=['GENERATED_UNVERIFIED', 'GENERATED_UNVERIFIED', 'GENERATED_UNVERIFIED']
+        unresolved gates per direction={'001': 8, '002': 8, '008': 8}
+        rejected list=12 ids=['006', '011', '014', '040', '042', '049', '056', '069', '070', '032', '038', '094'] missing_reason=none not_in_census=none
+        selected ids appearing in rejected list=none  not_individually_considered count=85 (reason present)  accounted=3+12+85=100
+[PASS] 9 D directions: <=3, traceable, no merged row, full element set, rejected list with reasons: 3 directions (['001', '002', '008']), all traceable, 0 merged rows selected, 6/6 elements each, 8 gates each, 12 rejected with reasons, commercial values labelled GENERATED_UNVERIFIED, 3+12+85=100 candidates accounted for
+
+=== CHECK 10 — numerical and commercial boundary greps ===
+        coverage figures found across all 7 files: ['22', '42'] (only 22 and 42 allowed)
+        forbidden-phrase violations outside prohibition lists: none
+        wrong candidate counts (98/99/101-109 + candidate noun): none
+        named-bank hits: none
+[PASS] 10 boundaries: no wrong count, no wrong coverage figure, no named bank, no never-say claim: coverage numbers seen=['22', '42']; 0 phrase violations; 0 wrong counts; 0 named-bank hits
+
+=== CHECK 11 — leakage and self-grading ===
+        A/B/D files unchanged since C intake: all unchanged
+        self-approval language in role files (negation-aware): none
+        D census_input -> {'path': 'private/tmp/rr032/A_census.json', 'sha256': '3e1bec1369bdf328a841500eebf81b94fadbc06e770991a42293e2318b70404a', 'candidate_count_measured': 100, 'candidate_count_source': 'A_census.json candidate_count_measured; A_census.md line 36', 'md_path': 'private/tmp/rr032/A_census.md', 'md_sha256': '361befab8ac315d02b2d89cd2473297562726b64c3a5a9724c3b28e7ce8bd62c'}
+        B notes role-scope line (no census, no selection, no approval): True
+[PASS] 11 no role graded its own work; D rests on A's census; B selects nothing: 0 A/B/D byte changes during C's run; 0 self-approval hits; D's census_input references A's census=True; B notes state role scope=True
+
+=== CHECK 12 — sealed baseline, RR-031, coverage, SOURCE_MISSING ===
+        shasum -c LEAD.sealed-baseline.sha256 -> 8/8 OK, FAILED=none, exit=0
+        RR-031 three copies present=3/3 all==20213df75f4d2715… -> True (['20213df7', '20213df7', '20213df7'])
+        coverage CSV TOTAL row=['TOTAL (13 companies)', '0a/0p/0ne', '0a/0p/0ne', '0a/0p/0ne', '0a/0p/0ne', '0a/0p/0ne', '0a/0p/0ne', '1a/9p/3ne', '1a/9p/3ne', '0a/1p/12ne', '0a/0p/0ne', '0a/0p/0ne', '0a/0p/0ne', '0a/0p/0ne', '0a/0p/0ne', '0a/1p/12ne', '5a/6p/2ne', '7a/3p/3ne', '0a/0p/0ne', '8a/0p/5ne', '0a/0p/13ne', '22', '29', '53', '156'] -> in force=22/260, sum=260
+        '42/260 unadopted sidecar' in RAG_RL_METHODOLOGY.md: 42/260 unadopted sidecar
+        rr031 return SOURCE_MISSING at lines [54, 116, 118, 435, 452, 454, 553, 585, 656, 834, 921]; A_sources.md still says SOURCE_MISSING=True
+[PASS] 12a sealed baseline 8/8 + RR-031 byte-identical in three copies: 8/8 OK exit=0; 3/3 copies 20213df75f4d2715…
+[PASS] 12b coverage 22/260 in force + 42/260 unadopted sidecar + SOURCE_MISSING unrewritten: TOTAL ['TOTAL (13 companies)', '0a/0p/0ne', '0a/0p/0ne', '0a/0p/0ne', '0a/0p/0ne', '0a/0p/0ne', '0a/0p/0ne', '1a/9p/3ne', '1a/9p/3ne', '0a/1p/12ne', '0a/0p/0ne', '0a/0p/0ne', '0a/0p/0ne', '0a/0p/0ne', '0a/0p/0ne', '0a/1p/12ne', '5a/6p/2ne', '7a/3p/3ne', '0a/0p/0ne', '8a/0p/5ne', '0a/0p/13ne', '22', '29', '53', '156'] -> 22/260 in force; '42/260 unadopted sidecar'; SOURCE_MISSING present in rr031 return (11 lines) and A_sources.md
+
+=== CHECK 13 — integrated draft consistency ===
+        artefact-table rows with a literal sha256: 50  mismatches=none
+        draft numbers vs role outputs: {'100 candidate rows': True, '44 UNVERIFIED_EXTERNAL': True, '56 GENERATED_UNVERIFIED': True, '85 external citations': True, 'three directions 001/002/008': True, '14 near-duplicate pairs': True, '0 duplicate groups': True, '22 of 260 in force': True, '42 of 260 unadopted': True, '8/8 sealed baseline': True, '84,405 bytes RR-031': True, '18/18 A checks': True}
+        draft asserts rows 025/050/075/100 break the eight-field shape: True
+        C-measured raw tab-field counts on row content: {'025': 8, '050': 8, '075': 8, '100': 8, '019': 11}
+        A_census.md states: 99 clean + 1 repaired (019) -> True
+[PASS] 13a draft artefact hashes match disk: 50 literal-sha rows verified, mismatches=none
+[PASS] 13b draft numbers match role outputs: 12/12 numeric claims reconcile with A/B/D artefacts
+[FAIL] 13c draft makes no claim the roles did not deliver (row-shape claim): DRAFT §4 line ~155 claims 025/050/075/100 break the eight-field shape; C measures all four row-content blocks at exactly 8 fields ({'025': 8, '050': 8, '075': 8, '100': 8, '019': 11}) — DEFECT, see open defect D2
+
+=== LEAD CLAIMS — verified independently ===
+        LEAD.verifications.md §4.2 tuples and C's re-measurement:
+          row 025: lead span L492-504 = 15 fields; row content L492-497 = 8 fields
+          row 050: lead span L661-673 = 15 fields; row content L661-661 = 8 fields
+          row 075: lead span L915-938 = 15 fields; row content L915-929 = 8 fields
+          row 100: lead span L1089-1463 = 311 fields; row content L1089-1092 = 8 fields
+          row 019: lead span L382-411 = 11 fields; row content L382-409 = 11 fields
+        repeated table-header lines inside the lead's spans: [(504, 7), (673, 7), (938, 7)] (7 tabs each = the 15-field arithmetic)
+[FAIL] LEAD §4.2 'five rows break the eight-field shape / embedded tabs': rows 025/050/075/100 row-content = 8 fields each; 15 = 8+8-1 from the repeated header lines L504/L673/L938 swallowed by the lead's span-to-next-row-start rule; only 019 is 11 fields — DEFECT, see open defect D1
+        session heading lines found for 01-19: 19/19 missing=none
+        each session 01-19 headed in exactly one capture: True exceptions=none
+        heading lines matching 'Session 20-23': 0 (lead claims 0)
+        20-23 referenced (individual mention or 'Sessions 20-23' range) in phases: {20: [4], 21: [4], 22: [3, 4], 23: [4]}
+[PASS] LEAD §5 sessions 01-19 captured, 20-23 referenced not captured: 01-19 headings present=True each in exactly one capture=True (exceptions=none); 20-23 heading lines=0; 20-23 referenced in phases {20: [4], 21: [4], 22: [3, 4], 23: [4]}
+
+=== SUMMARY ===
+        checks PASS: 24
+        checks FAIL: 2 -> ['13c draft makes no claim the roles did not deliver (row-shape claim)', "LEAD §4.2 'five rows break the eight-field shape / embedded tabs'"]
+        artefact sha256 at review time:
+          3e1bec1369bdf328a841500eebf81b94fadbc06e770991a42293e2318b70404a  private/tmp/rr032/A_census.json
+          361befab8ac315d02b2d89cd2473297562726b64c3a5a9724c3b28e7ce8bd62c  private/tmp/rr032/A_census.md
+          a0bef0541e9ea20ba2dba0d00031737b612d0bb26d7b768b7918294ccfcae9ad  private/tmp/rr032/A_extract.py
+          a4819dd52028b6396a61d07dceaff4ef93475af2eeab1372217b003824a1dabe  private/tmp/rr032/B_method_eval.json
+          f0bd910a82553eff37451c063cb8a2e338e737cc0a0e824f5705502b79bb813e  private/tmp/rr032/B_method_eval.md
+          70ecf86f5b993d4fd8ec5eb8217e3d4b2b633b9b967d63464d46534e08b18668  private/tmp/rr032/D_product_directions.json
+          84d68012274bbb6e8ac49d5a83b2b6d0862ccbb01ca47604444ab2eb7a2b0486  private/tmp/rr032/D_product_directions.md
+          458be62586bcf0e86a311b65871dc636095052b18df1c7730ff940e465d14f08  private/tmp/rr032/LEAD.mental_model.md
+          fe8aca951f7291af9c07de9277375a0ffeb9c2b7fbbeaf69de4c3eeb0b65c11e  private/tmp/rr032/LEAD.verifications.md
+          24a3d3a7c0a5e3c0e3e4f41bfbee99b79c9507b1a03b7a4caedaa4b2324067b1  private/tmp/rr032/LEAD.sealed-baseline.sha256
+          658770c66a3cac638b25709c1d9fa932149518e61087ba532aba74a449d3d32a  private/tmp/rr032/DRAFT.integrated.md
+          53b539ee08a8a4a7c96127ef09245e2d4dc08983f0e441b7ea888deb54fd125d  private/tmp/rr032/STATUS.rr032.rows.txt
+          87ec74ff8025c01d17fa73e78d2a04b54380ba758ffba8f9c1f44e656b35176d  _inbox_from_L1/sources/phases/MANIFEST.json
+          6ddbadd2881acb571a2ea3023a501c19f2d8ae8859e6f820e1e532f26f341f0a  _inbox_from_L1/RR-2026-12-10-032.json
+          f9c96a01d62c7361782f1b798440bdb0049e81a0455d584a3981b70070c95283  private/tmp/rr031/B_method_eval.json
+          20213df75f4d2715c9f21bc85a1797c95b9541f3eafa87c370a3c493fea51dde  private/tmp/rr031/RR-2026-12-09-031_return.md
+
+C CHECKS DONE: 24 pass / 2 fail

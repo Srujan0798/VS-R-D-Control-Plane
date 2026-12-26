@@ -1,0 +1,23 @@
+{
+  "event": "L2_SECOND_BRAIN_RETURN_REJECTION_002",
+  "reviewed_at": "2026-12-18T15:18:55.476673+05:30",
+  "lane": "second_brain",
+  "candidate": "/Users/srujansai/Desktop/Media Second Brain/outputs/l2_1423/second_brain/L1_RETURN.json",
+  "verdict": "REJECTED_NOT_COMPLETED",
+  "positive_checks": {
+    "node_validate_native_exit": 0,
+    "node_validate_native_stdout": "Native contract verification passed successfully!",
+    "four_declared_artifact_hashes_match": true,
+    "four_declared_artifact_sizes_match": true,
+    "live_l0": "934c6ff7-2537-406a-80a8-baf80cb51360"
+  },
+  "defects": [
+    "Live workspace roster contains the L1 and one running L0 plus failed roles; no five actual worker agents. SB-W1-gemini-lead is a label, not a Paseo UUID.",
+    "W5 reviewer is the same L0 934c6ff7, not an independent worker/context/provider.",
+    "W1 covers only charter, source ledger and packet, then says missing_sources=[]; required raw/refined/calls/chats/meetings/ZIPs/prior final documents are not covered.",
+    "validate_native.js checks only schema.type and sample key presence; it does not validate the sample against the schema, negative cases, Theme A compatibility or Theme B boundary behavior.",
+    "W3 says NOT_PRESENT for conflicting annotations, conflating conflict with absence; conflicts require CONFLICT/UNCERTAIN adjudication, not NOT_PRESENT.",
+    "No executable integration acceptance suite or independent reviewer verdict exists for the packet requirements."
+  ],
+  "required_correction": "Real L0\u2192five UUID worker chain; exhaustive source coverage; correct absence/conflict semantics; real schema and compatibility tests with negative cases; separate independent reviewer after writers stop; exact IDs/hashes/commands/exit codes/timestamps; preserve rejected bytes."
+}

@@ -1,0 +1,73 @@
+{
+  "packet_id": "L1-MED-MEDICAL-RX-CLOSURE-2026-12-23",
+  "source_event_id": "owner-2026-12-23-l1med-mission-rx-closure",
+  "created_at": "2026-12-23T02:15:00+05:30",
+  "target_project": "medical_dataset",
+  "classification": "ASSIGNMENT",
+  "priority": "P0",
+  "summary": "Close the 5 prescription redaction pipeline end-to-end. Clean-paper ink removal / content-aware reconstruction only (no crop, no black rectangles, no solid fill). Complete visual/privacy/clinical review gates, designate independent reviewer, verify 2-3 medicine items per prescription. Produce playable WAVs + measured validation + release document for Vinay. Entire task in one dispatch; L0 + workers loop until done.",
+  "source_evidence": [
+    "Canonical W5/W6 ZIP: 2,823,144 bytes / 20 members / SHA-256 39656d06… — MECHANICAL_QA.json (PASS 5/5) and OCR_QA.json (PASS 5/5) at /Users/srujansai/Desktop/Med Dataset/work/rx_clean_redaction_2026-12-16/",
+    "Real-RX OCR manifest: 6,253 bytes / SHA-256 ad4b2c21… / 5/5 valid rows / qwen2.5vl:7b local / hosted_patient_content=false at /Users/srujansai/Desktop/Med Dataset/work/rx_real_from_reviews_2026-12-17/ocr/manifest.json",
+    "Owner review pack (17 Dec): 5 certified pages at /Users/srujansai/Desktop/Med Dataset/work/rx_real_from_reviews_2026-12-17/OWNER_REVIEW_PACK/ — privacy_sufficiency_proven=false, ocr_accuracy_proven=false, release=BLOCKED_PENDING_OWNER_VISUAL_AND_CLINICAL_REVIEW",
+    "Vinay call 20 Dec 20:04 (Record 25): Prescription selective redaction explicitly LOWER priority — \"you can work by taking time\" — not a blocker for OCR/Video. But must close properly.",
+    "Vinay call 16 Dec 13:28 (Record 22): \"Prescription handwriting unreadable; recruit brother and medical contacts, send samples by EOD\" — medicine-item verification required.",
+    "Vinay call 17 Dec 11:35 (Record 23): Medical lane is data product for brokers; commercial stakes explained.",
+    "L2 CURRENT_LIVE_STATE.md §5: Medical Dataset: RX work slow / not current priority per Vinay R25; release gates owner-blocked (visual/privacy/clinical review, independent reviewer designation, 2–3 medicine-item verification).",
+    "L2 CURRENT_LIVE_STATE.md §115: Canonical W5/W6 compact package verified; real-RX local schema/provenance 5/5 VERIFIED; synthetic V6 PARTIAL / NOT ACCEPTED FOR CURRENT BYTES; owner pack PARTIAL; release OWNER-BLOCKED.",
+    "L2 CURRENT_LIVE_STATE.md §124: Owner-resolved method is clean-paper ink removal / content-aware reconstruction only — no crop, no black rectangles, no solid fill. Hack7 gate 7/7 PASS at work/rx_theme/evidence/hack7_build_2026-12-16_rerun2_official/gate_run.json (build/contract/mechanical/schema/provenance only; does NOT establish privacy, clinical, transcription accuracy, owner approval, or release readiness).",
+    "L2 CURRENT_LIVE_STATE.md §124: Still open: (a) mark/approve identity-field boxes on five originals; (b) visual + aesthetic + privacy + clinical review of all five outputs; (c) independent gold transcription for five prescriptions, including 2–3 medicine-item verification. For (c), designate the independent clinician/reviewer and permitted masked representation explicitly; until that designation exists, no external reviewer or hosted model may receive unmasked prescription content.",
+    "L2 CURRENT_LIVE_STATE.md §126: MEDICAL_REVIEW_FINAL on Desktop is QUARANTINED (hosted-route exposure incident) — do not touch. Every artefact there is NON_AUTHORITATIVE / QUARANTINED.",
+    "REVIEW_REPORT_v5.1.md §9: Decisions needed — (2) Who is the pharmacist/clinician and what masked representation is approved? (Vinay); (3) Approve local-only route policy and remove hosted aliases from worker config. (Srujan); (6) Provide ≥25 additional pages of same form from other doctors through same G-PHI route. (Vinay).",
+    "MED_RX_STANDING_ORDER.md: Next MED-RX package must do (1) ink review on originals — printed identity, complaint, which boxes ticked, blue-ink lines as ink vs JSON with HIGH/MED/LOW; (2) method check against MED_RX_METHOD_V6.md — blue-ink mask, template registration, tick pixels, one crop per line, two different local readers, lexicon lock, numbers only from transcript, abstain on disagreement.",
+    "G-PHI CLOSED: Patient audio/text never leave this Mac. Returns carry aggregates and hashes only."
+  ],
+  "instructions": [
+    "READ ALL SOURCES FIRST. Do not start work until you have read the canonical clean lineage (rx_clean_redaction_2026-12-16/), real-RX from reviews (rx_real_from_reviews_2026-12-17/), OWNER_REVIEW_PACK, MECHANICAL_QA.json, OCR_QA.json, REVIEW_REPORT_v5.1.md, MED_RX_STANDING_ORDER.md, MED_RX_METHOD_V6.md, and the Hack7 gate evidence.",
+    "WORKSPACE: /Users/srujansai/Desktop/Med Dataset (wks_72b93b7cd9670028). Patient-level data NEVER leaves this workspace. Control plane reads aggregates/hashes only.",
+    "SPAWN 4 WORKERS in the Medical workspace (L0-MED coordinates):",
+    "  W1: INK REVIEW & GOLD PREPARATION. Read the five authoritative originals (IMG-20261215-WA0002 through WA0006). For each page: mark printed identity fields (Name, Gender, Age, Address, Alias No, Entry No), complaint text, which checkboxes are actually ticked, each blue-ink handwritten line — classify as HIGH (clear drug+strength+dose+freq+duration), MED (partial), LOW (illegible). Produce LOCAL_ONLY/W1_INK_LEDGER.json (full clinical detail) and CP_SAFE/W1_COUNTS.json (hashes, enums, counts only). Do NOT send clinical strings to control plane.",
+    "  W2: CLEAN-PAPER RECONSTRUCTION (TRACE). Using the V6 TRACE method (REVIEW_REPORT_v5.1.md §5.1): blank template = median of aligned scans; field ROIs = value boxes only (labels never masked); mask = pixels in ROI differing from illumination-normalized template; fill = template × local illumination ratio + matched sensor noise; 2px feather; residual sweep: OCR (2 engines) + dark-component scan on ROI; repeat ≤2× else fail-closed. Output 5 new full-page PNGs at work/rx_real_from_reviews_2026-12-17/redacted_v2/ with zero outside-diff, zero residual dark, identity hits = 0. Preserve dimensions, layout, clinical content, paper texture. NO crop, NO black rectangles, NO solid fill. Save originals/masks/method/run-IDs/diff-maps under LOCAL_ONLY/W3_IMAGES/.",
+    "  W3: TWO-READER LOCAL OCR + MEDICINE VERIFICATION. On the 5 new reconstructed PNGs: run TWO different local readers (e.g., qwen2.5vl:7b + olmOCR/GLM-OCR/PaddleOCR-VL via local Ollama). For each prescription line: agreed lines kept; disagreed lines = UNCERTAIN with no guessed drug/dose/route/freq/duration. Verify 2-3 medicine items per prescription against a local lexicon (Indian Medicine Dataset if licensed, else minimal closed-form set). Output LOCAL_ONLY/W2_OCR/ with full JSON; publish only file hashes, schema validity, medication counts, uncertain counts, verification results to CP_SAFE/.",
+    "  W4: DETERMINISTIC QA + PLAYABLE WAVs + RELEASE DOCUMENT. Run: (a) outside-target pixel checks (zero diff), (b) non-target clinical-region preservation (SSIM/PSNR on handwriting zones), (c) PII metadata scan (zero hits), (d) schema checks (enriched_schema_valid=true, identity_key_hits=0), (e) pairing checks (5 images ↔ 5 JSONs). For WAVs: use the existing cleaned audio samples (dp_S1.blank.wav, dp_S2.blank.wav, tc_S1.blank.wav, tc_S2.blank.wav) — verify they are playable, measure duration/SNR, document in release. Produce RELEASE_DOCUMENT.md for Vinay with: executive summary, method (TRACE + SCRIBE-GATE), measured results (tables), honest gaps (no 100% claim, privacy not proven without independent reviewer, clinical not proven without gold), 2-3 medicine verification results, WAV playability confirmation, independent reviewer designation status, owner action items. Output LOCAL_ONLY/W4_QA/ and CP_SAFE/W4_RELEASE_SUMMARY.json.",
+    "INDEPENDENT REVIEWER DESIGNATION: This packet REQUIRES L0-MED to produce a concrete designation artifact: INDEPENDENT_REVIEWER_DESIGNATION.md containing (1) named clinician/pharmacist (or explicit statement that Vinay must supply), (2) permitted masked representation (what they see — e.g., line crops with header removed, or certified redacted full pages), (3) review protocol (what they verify — medicine names, doses, frequencies, clinical completeness), (4) delivery method (local-only handoff, no hosted model). Until Vinay supplies the name, this artifact states \"PENDING_VINAY_DESIGNATION\" and the release document reflects this honestly.",
+    "COMMUNICATION DISCIPLINE: Workers → L0-MED only. L0-MED → L1-MED only when ENTIRE task complete. L1-MED → L2 only at project completion or hard blocker. NO continuous status spam.",
+    "PROVIDER: L0-MED and workers rotate across live-verified OpenCode/freellmapi routes. NO patient content to hosted models. Local Ollama (qwen2.5vl:7b, olmOCR/GLM-OCR/PaddleOCR-VL) only for prescription pixels/text.",
+    "DO NOT TOUCH: /Users/srujansai/Desktop/MEDICAL_REVIEW_FINAL/ (QUARANTINED). Do not modify the 16 Dec canonical bytes in rx_clean_redaction_2026-12-16/ in place. Write new outputs to rx_real_from_reviews_2026-12-17/redacted_v2/ and new OCR to rx_real_from_reviews_2026-12-17/ocr_v2/.",
+    "ACCEPTANCE IS FILE-ON-DISK WITH HASHES. L0-MED return must include: (1) 5 new reconstructed PNGs with sha256, (2) 5 new OCR JSONs with sha256, (3) W1 ink ledger + counts, (4) W4 QA summary + release document, (5) independent reviewer designation artifact, (6) WAV playability report, (7) complete manifest with all hashes. No patient text in any return to control plane."
+  ],
+  "acceptance_criteria": [
+    "5 new reconstructed full-page PNGs exist at work/rx_real_from_reviews_2026-12-17/redacted_v2/ — each with size, sha256, zero outside-diff, zero residual dark components, identity hits = 0 (local OCR sweep verified).",
+    "5 new OCR JSONs exist at work/rx_real_from_reviews_2026-12-17/ocr_v2/ — enriched_schema_valid=true, identity_key_hits=0, uncertain lines documented by count and line IDs (no guessed values), 2-3 medicine items verified per prescription against local lexicon.",
+    "W1_INK_LEDGER.json (LOCAL_ONLY) contains per-page: printed identity fields marked, complaint text, ticked checkboxes, blue-ink lines classified HIGH/MED/LOW. CP_SAFE/W1_COUNTS.json contains only hashes/enums/counts.",
+    "W4_QA_SUMMARY.json (CP_SAFE) shows: all 5/5 schema PASS, all 5/5 outside-diff=0, all 5/5 residual-dark=0, all 5/5 identity-hits=0, clinical-region SSIM/PSNR recorded, medicine verification results (2-3 per Rx, pass/fail).",
+    "RELEASE_DOCUMENT.md exists at work/rx_real_from_reviews_2026-12-17/RELEASE_DOCUMENT.md — executive summary, method, measured results tables, honest gaps, medicine verification, WAV playability, independent reviewer status, owner actions. No patient text, no clinical values.",
+    "INDEPENDENT_REVIEWER_DESIGNATION.md exists — named reviewer or PENDING_VINAY_DESIGNATION with permitted masked representation, review protocol, delivery method.",
+    "WAV playability report: dp_S1.blank.wav, dp_S2.blank.wav, tc_S1.blank.wav, tc_S2.blank.wav verified playable with duration/SNR measured.",
+    "16 Dec canonical files (rx_clean_redaction_2026-12-16/) and MEDICAL_REVIEW_FINAL/ are byte-identical to pre-run hashes.",
+    "Return file at /Users/srujansai/Desktop/VS R&D CP/05_returns/medical/L1_MEDICAL_RX_CLOSURE_2026-12-23.md contains NO patient text, NO clinical values — only aggregates, hashes, counts, and the release document path."
+  ],
+  "deadline": "2026-12-24T23:59:00+05:30",
+  "dependencies": [
+    "Local Ollama running with qwen2.5vl:7b and at least one additional OCR-specialised model (olmOCR/GLM-OCR/PaddleOCR-VL). If missing, report exact dependency and continue all independent code/QA/packaging work without downloading.",
+    "Clean-paper template (median of ≥5 aligned scans) available or clinic blank form requested from Vinay.",
+    "Local lexicon for medicine verification (Indian Medicine Dataset licence status per owner gate; fallback minimal closed-form set).",
+    "Vinay decision on independent reviewer identity and permitted masked representation (if not decided, artifact states PENDING_VINAY_DESIGNATION).",
+    "Hack7 gate 7/7 remains PASS (build/contract/mechanical/schema/provenance baseline)."
+  ],
+  "excluded_scope": [
+    "No crop, no black rectangles, no solid fill of any colour — clean-paper ink removal / content-aware reconstruction ONLY.",
+    "No hosted-model read of prescription pixels or text (G-PHI CLOSED).",
+    "No pip install, no weight download, no MedGemma label.",
+    "No edit of MEDICAL_REVIEW_FINAL/ (QUARANTINED).",
+    "No in-place rewrite of 16 Dec canonical images or text.",
+    "No Nilesh zip change, no external send, no message to Vinay or Nilesh.",
+    "No question back to Srujan — L0-MED decides and executes.",
+    "No synthetic verifier rerun (synthetic V6 PARTIAL, not accepted for current bytes).",
+    "No 100%, doctor-level, anonymized, or release claim without owner visual/clinical review and independent human gold.",
+    "No diffusion/text-aware generative inpainting for redaction (REJECTED per REVIEW_REPORT_v5.1.md R14)."
+  ],
+  "confidence": "high",
+  "approval_required": false,
+  "delivery_status": "pending"
+}

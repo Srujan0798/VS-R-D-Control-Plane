@@ -1,0 +1,50 @@
+{
+  "packet_id": "VV-2026-12-06-013",
+  "supersedes": null,
+  "source_event_id": "2026-12-06_vv_012_verified_001",
+  "created_at": "2026-12-06T21:42:00+05:30",
+  "target_project": "vault_vision",
+  "target_agent_id": "4cea3e56-1411-49fe-8541-f24e1df900c8",
+  "classification": "MEASUREMENT",
+  "priority": "MEDIUM",
+  "summary": "Srujan directed 2026-12-06 ~20:45 IST: do not stop, keep leads working (route change if a model runs out). VV-013 measures REALIZED token savings for the VV-010-verified defensible candidates: VV-005 stated savings only as upper-bound projections (Paddle 153.7M/202.3M/251.9M and LightOn/Qwen 472.5M/637.0M/794.1M at k=500/1000/2000) and VV-010 confirmed candidacy (not-single, fragmented, round-trip-exact) without measuring savings. This packet encodes the same VV-005 corpus sample with each local tokenizer before and after in-memory addition of the defensible candidates (tokenizers lib added-tokens, no file edited), reporting measured token-count deltas per tokenizer/tier. Simulation limits must be stated: added-token matching is not a retrained vocabulary, and realized savings under a retrained tokenizer remain unmeasured.",
+  "source_evidence": {
+    "prior_packet": "VV-2026-12-06-010 (L1-verified PASS): defensible = 500/1000/2000 per tokenizer at measured tiers, 0 failures; savings explicitly not validated",
+    "vv005_sample": "22 languages x 2,000 sampled lines = 44,000 lines, seed 20261206, from data/corpus/*_combined.txt via harness/hack7/analysis/VV-L21/corpus_tokenizer_22lang.py (VV-005 L1-verified); projections at k=500/1000/2000 stated as upper bounds",
+    "candidates": "harness/hack7/bakeoff/TOKENS_TO_ADD_CORPUS_V1.json (sha256 8cea6d0b507471d5774392798aba2ae3b595db7cf7602bcc6af768824fa2dc24, L1-verified unchanged through VV-010)",
+    "tokenizers": "Three local serialized tokenizer JSONs under harness/hack7/bakeoff/weights/ (PaddleOCR-VL, LightOnOCR-2-1B, Qwen3-VL-2B-Instruct) loaded via tokenizers.Tokenizer.from_file in VV-010"
+  },
+  "instructions": [
+    "Task 0 — Named WT block first (board rule). harness/PASTES.md (ACTIVE Phase 1 block) authorises only dispatched Hack7 workers running named WT blocks from harness/hack7/tasks/WT-*.md. Before any measurement, create harness/hack7/tasks/WT-VV-L15-SAVINGS-20261206.md with Status: ACTIVE, this packet id (VV-2026-12-06-013), scope, hard limits and closeout mirroring the VV-007-012 WT pattern (header Status updated to CLOSED at closeout, not only the Result section), then work only under that block. If you judge even this insufficient authority, decline again plainly and stop — do not touch VV-005 artefacts either way.",
+    "Task 1 — Reproduce the VV-005 sample exactly. Use corpus_tokenizer_22lang.py's own sampling path (same seed 20261206, same per-language line counts, same *_combined.txt sources) so the measured lines are the VV-005 sample, not a new sample. Hash the sampled line set (per language counts + aggregate sha256 of the ordered sample) and state it in the return. If the script's sampling cannot be reused programmatically, replicate its algorithm exactly and prove equivalence by matching the VV-005 recorded counts (44,000 lines; per-language 2,000) and candidate-independent fertility spot values.",
+    "Task 2 — Measured savings. For each tokenizer and tier k in {500, 1000, 2000}: encode every sampled line with the pristine tokenizer (add_special_tokens=False consistency with VV-010) for the baseline token count; then add that tier's defensible candidates in-memory only (tokenizers added-tokens API; no file written to any tokenizer/vocab path) and re-encode for the after count. Report per tokenizer/tier: baseline tokens, after tokens, absolute saving, saving percent. Per-language breakdown is required if compute allows within the run (state it if not, with the aggregate still measured). Any tier not measured is reported as not measured — never extrapolated.",
+    "Task 3 — Fidelity statement. In the return, state plainly what added-token simulation does and does not measure: pre-tokenizer added-token matching vs BPE/WordPiece merges in a retrained vocabulary, boundary effects, and why realized savings under retraining remain a separate (owner-gated pilot) measurement. Compare measured savings against VV-005 upper-bound projections tier by tier and name the ratio honestly.",
+    "Task 4 — Return to 05_returns/vault_vision/VV-2026-12-06-013_return.md in your workspace (state if CP copy needed L1 copying), with sha256 ledger (inputs incl. candidate file + tokenizer JSONs + sample hash; outputs tables/scripts), exact reproducing commands, STATUS.log PASS lines, BACKLOG.md VV-L15 row appended. Close WT header + Result CLOSED."
+  ],
+  "acceptance_criteria": [
+    "WT-VV-L15-SAVINGS-20261206.md ACTIVE before measurement, header CLOSED at end; writes only harness/hack7/** + harness/STATUS.log + return.",
+    "Sample equivalence proven (counts + aggregate hash vs VV-005 recorded sample); baseline token counts per tokenizer/tier measured on that sample.",
+    "Measured savings table per tokenizer x tier (baseline, after, delta, %) from in-memory added-token encoding; unmeasured tiers labelled not measured, never extrapolated.",
+    "Fidelity limits stated (added-token simulation vs retrained vocab; projections comparison with ratios); savings claims never exceed what was measured.",
+    "No vocabulary/tokenizer file edited on disk; TOKENS_TO_ADD_CORPUS_V1.json byte-unchanged (8cea6d0b...); hard_negatives_v1.json byte-unchanged (03c90b7d...); CV.PILOT unsigned and OCR_PAUSED untouched, no pilot-base decision; R-LEAK 78.9% + M2 Picker disclosures restated; no training/inference/GPU/download/Sarvam call; no git push, deletion, or Vinay contact."
+  ],
+  "deadline": null,
+  "dependencies": [
+    "VV-005 sample path (corpus_tokenizer_22lang.py, seed 20261206) and data/corpus/*_combined.txt read-only",
+    "TOKENS_TO_ADD_CORPUS_V1.json + three local tokenizer JSONs exactly as VV-010 verified them; tokenizers library already used by VV-010",
+    "CPU-only, local files only"
+  ],
+  "excluded_scope": [
+    "No vocabulary/tokenizer file modification anywhere — in-memory added tokens only, process-local.",
+    "No retrained-vocabulary claim: savings under retraining/BPE re-merge remain unmeasured and must be said so.",
+    "No pilot-base decision (specified bases not in local set), no CV.PILOT/OCR_PAUSED action.",
+    "No edits outside harness/hack7/**, harness/STATUS.log and the return path; data/corpus read-only."
+  ],
+  "confidence": "medium",
+  "approval_required": false,
+  "delivery_status": "completed",
+  "acknowledged": true,
+  "l1_verification_event": "02_memory/events/2026-12-06_vv_013_verified_001.json",
+  "return_path": "05_returns/vault_vision/VV-2026-12-06-013_return.md (L1-copied byte-identical from South workspace)",
+  "return_sha256": "ff1c083ac06e427a8734cdf1f7781711d810e288477cd7643ddd73ec2eea5152"
+}

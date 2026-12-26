@@ -1,0 +1,19 @@
+{
+  "event": "L2_MEDICAL_AUDIO_D02_VALIDATOR_ACCEPTANCE",
+  "accepted_at": "2026-12-19T01:07:51.919498+05:30",
+  "candidate": "/Users/srujansai/Desktop/Med Dataset/work/l2_1423/medical_audio_d02/sidecar/corrected_validator.py",
+  "acceptance_state": "D-02 CORRECTED VALIDATOR SIDECAR COMPLETE \u2014 all 7 regression tests and independent L0-child review PASS",
+  "independent_reproduction": {
+    "unit_error": "fixed with res_outside separation",
+    "circular_regions": "true-span manifest required, fail-closed",
+    "on_silence_semantics": "residual/res_outside/on_silence separated correctly",
+    "residual_positive_control": "pass",
+    "residual_zero_control": "pass",
+    "manifest_validation": "fail-closed on all invalid inputs",
+    "unit_conversion": "round-trip accurate, frame=320@16kHz",
+    "l0_child": "ALL CHECKS PASSED"
+  },
+  "real_file_cleanliness": "UNMEASURED \u2014 corrected validator NOT run on real audio; requires manifest + REAL_RUN_OPEN + W3.4 + code review + consent",
+  "lane_status": "PARTIAL; Variant 2 incomplete; release blocked",
+  "next_dispatch": "No real-file run until owner gates open; preserve corrected sidecar for authorized future measurement."
+}

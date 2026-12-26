@@ -1,0 +1,49 @@
+{
+  "packet_id": "VV-2026-12-06-015",
+  "supersedes": null,
+  "source_event_id": "2026-12-06_vv_014_verified_001",
+  "created_at": "2026-12-06T22:04:00+05:30",
+  "target_project": "vault_vision",
+  "target_agent_id": "0ba9df7e-e107-4125-b3db-fc75bde4e9d2",
+  "classification": "SPEC_DRAFT",
+  "priority": "LOW",
+  "summary": "Srujan directed 2026-12-06 ~20:45 IST: do not stop, keep leads working (route change if a model runs out). VV-015 advances the NOT-STARTED VV-L07 row (deterministic akshara-mapping experiment, Hindi + English, three arms: Vinay's, ours, hybrid) to its next preparatory step exactly as the backlog sequences it: 'write a one-page spec that fixes the test pages, the metric, and arm definitions; reuse product/m1/akshara.py split_unicode/compose for the akshara units. Needs: owner (approve arm definitions; get Vinay's version of \"map every akshara with its images\"), then a local run on CPU for the deterministic arms. Blocked by OCR pause and Vinay's description.' This packet drafts that spec for owner approval — it runs nothing, defines no arm by invention (Vinay-arm and approval items are explicit TBDs with exact questions), and respects OCR_PAUSED untouched (deterministic arms need no model provider, but the run itself stays a separate approved packet).",
+  "source_evidence": {
+    "prior_packet": "VV-2026-12-06-014 (L1-verified PASS): VV-L22(b) rewrite census complete; akshara.py split_unicode/compose classified as disclosed segmentation used for spans/property-check, final text unchanged in pipeline",
+    "vv_l07_row": "BACKLOG VV-L07 (NOT-STARTED): deterministic akshara-mapping experiment, Hindi + English, three arms (Vinay's, ours, hybrid); test pages from harness/pre_lv5/data/DEV_SPLIT_CLEAN.csv; metric = official calculate_cer used in harness/pre_lv5/smoke/BAKEOFF.md; reuse product/m1/akshara.py (split_unicode, compose); blocked by OCR pause + Vinay's arm description",
+    "akshara_code": "product/m1/akshara.py split_unicode/compose (read-only reference; VV-014 census rows akshara.py:43-91, pipeline.py:139-168)",
+    "metric_source": "harness/pre_lv5/smoke/BAKEOFF.md records the official calculate_cer usage to adopt verbatim (locate exact definition there or its referenced implementation)"
+  },
+  "instructions": [
+    "Task 0 — Named WT block first (board rule). harness/PASTES.md (ACTIVE Phase 1 block) authorises only dispatched Hack7 workers running named WT blocks from harness/hack7/tasks/WT-*.md. Before any drafting, create harness/hack7/tasks/WT-VV-L07-SPEC-20261206.md with Status: ACTIVE, this packet id (VV-2026-12-06-015), scope, hard limits and closeout mirroring the VV-007-014 WT pattern (header Status updated to CLOSED at closeout, not only the Result section), then work only under that block. If you judge even this insufficient authority, decline again plainly and stop — do not touch product/ or pre_lv5/ either way.",
+    "Task 1 — Ground the spec inputs (read-only). Verify from disk: (a) harness/pre_lv5/data/DEV_SPLIT_CLEAN.csv exists; count Hindi and English rows and state the exact selection rule the spec will fix (row ids are reproduced in the spec appendix or by hash+filter definition — do not invent a subsample); (b) the official calculate_cer definition as used in harness/pre_lv5/smoke/BAKEOFF.md (quote its location/formula/grapheme basis verbatim); (c) product/m1/akshara.py split_unicode/compose signatures and behaviour relevant to deterministic mapping arms. If DEV_SPLIT_CLEAN.csv or BAKEOFF.md metric definition cannot be located as the backlog describes, stop and report the discrepancy plainly instead of drafting around a guess.",
+    "Task 2 — Draft the one-page spec. Write the spec under harness/hack7/analysis/VV-L07/spec_20261206/ (markdown) fixing: objective in one paragraph; test pages (exact rule + counts from Task 1); metric (verbatim calculate_cer adoption); Arm OURS (deterministic akshara mapping defined from akshara.py primitives — inputs, outputs, no model); Arm VINAY (explicit TBD: the exact questions Srujan must get answered from Vinay's 'map every akshara with its images' description before this arm can be specified — list them as numbered questions, invent no definition); Arm HYBRID (composition rule stated only in terms of the other two arms' outputs, marked conditional on both); execution protocol for a FUTURE approved run (CPU-only, deterministic arms, no provider, OCR_PAUSED interaction stated honestly: spec-only now, run needs separate approval); success/failure reading rules (what result pattern would support/reject each arm, with no bar invented — bars are owner-fill TBDs).",
+    "Task 3 — Return to 05_returns/vault_vision/VV-2026-12-06-015_return.md in your workspace (state if CP copy needed L1 copying), with sha256 ledger (spec, inputs hashed, DEV_SPLIT counts), STATUS.log PASS lines, BACKLOG.md VV-L07 row appended (spec drafted, awaiting owner arm approval). Close WT header + Result CLOSED."
+  ],
+  "acceptance_criteria": [
+    "WT-VV-L07-SPEC-20261206.md ACTIVE before drafting, header CLOSED at end; writes only harness/hack7/** + harness/STATUS.log + return; product/ and pre_lv5/ read-only throughout.",
+    "Test-page rule grounded in the actual DEV_SPLIT_CLEAN.csv (existence, Hindi/English counts, selection rule stated; hash recorded) or discrepancy reported plainly with no spec built on a guess.",
+    "calculate_cer adopted verbatim with source location quoted; akshara.py primitives referenced by exact function behaviour.",
+    "Vinay arm and all approval/bar items are explicit TBDs with numbered owner questions — zero invented arm definitions; hybrid defined only compositional/conditional.",
+    "No experiment run, no metric computed, no OCR/model execution; OCR_PAUSED untouched; hard_negatives_v1.json byte-unchanged (03c90b7d...); VV-005-014 artefacts not rewritten; R-LEAK 78.9% + M2 Picker disclosures restated; no git push, deletion, or Vinay contact (absence of Vinay's description is recorded, not remedied by contacting him)."
+  ],
+  "deadline": null,
+  "dependencies": [
+    "harness/pre_lv5/data/DEV_SPLIT_CLEAN.csv and harness/pre_lv5/smoke/BAKEOFF.md (read-only grounding)",
+    "product/m1/akshara.py split_unicode/compose (read-only reference)",
+    "BACKLOG VV-L07 row text as the sequencing authority"
+  ],
+  "excluded_scope": [
+    "Spec draft only: no experiment run, no CER computed, no arm implemented.",
+    "No invention of Vinay's arm definition or owner approval bars — TBDs with questions only.",
+    "No OCR_PAUSED action, no CV.PILOT involvement, no model/provider calls of any kind.",
+    "No edits outside harness/hack7/**, harness/STATUS.log and the return path."
+  ],
+  "confidence": "medium",
+  "approval_required": false,
+  "delivery_status": "completed",
+  "acknowledged": true,
+  "l1_verification_event": "02_memory/events/2026-12-06_vv_015_verified_001.json",
+  "return_path": "05_returns/vault_vision/VV-2026-12-06-015_return.md (L1-copied byte-identical from South workspace)",
+  "return_sha256": "7d30d8149064f6c6e3bdf90e2e776276422e388a00d17e829bcd78b6ed1adebb"
+}

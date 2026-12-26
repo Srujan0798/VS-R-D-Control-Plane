@@ -1,0 +1,263 @@
+{
+ "checked_ist": "2026-12-22T01:42:35+0530",
+ "lane": "/Users/srujansai/Desktop/ZEE/outputs/l2_1423/theme_a_product",
+ "method": "fresh copy of release/ tree, launched independently of L0 tooling",
+ "immutable_baseline": {
+  "run_count": 12,
+  "expected_run_count": 12,
+  "run_count_ok": true,
+  "sha256sums_verified": 12,
+  "all_sha256sums_ok": true,
+  "failures": [],
+  "run_ids": [
+   "TA-0E53DC8506A8ADD5",
+   "TA-221D991BBA7F603C",
+   "TA-27984A1E715E0AD8",
+   "TA-3042A4DA185E2862",
+   "TA-630186D895768372",
+   "TA-908D3D99BBDFE2B4",
+   "TA-C1A12E9C9D313DD1",
+   "TA-C9D05D3D95449942",
+   "TA-CFFBF3AD13AAF6F1",
+   "TA-D00183ABB8844583",
+   "TA-EFD9906ACCF450B9",
+   "TA-FF26D6650A7F5825"
+  ]
+ },
+ "release_tree": {
+  "root": "/Users/srujansai/Desktop/ZEE/outputs/l2_1423/theme_a_product/release",
+  "exists": true,
+  "required_files": {
+   "start.sh": true,
+   "stop.sh": true,
+   "run_tests.sh": true,
+   "README.md": true,
+   "DEFECTS.md": true,
+   "requirements.txt": true,
+   "RELEASE_MANIFEST.json": true
+  },
+  "all_required_present": true,
+  "app_dir": true,
+  "spa_dist_index": true,
+  "demo_files": 28,
+  "tools_present": [
+   "locator_accuracy.py"
+  ]
+ },
+ "independent_launch": {
+  "copy": "/var/folders/yl/_kmwxk313kv6s44w10h5h4k40000gn/T/l1_rel_k3exj1hq/release",
+  "port": 63491,
+  "start_exit_code": 0,
+  "stdout_tail": "started pid 24068  host 127.0.0.1  port 63491  runs dir /private/var/folders/yl/_kmwxk313kv6s44w10h5h4k40000gn/T/l1_rel_k3exj1hq/release/runs  log .server.log\nREADY http://127.0.0.1:63491  (pid 24068)\n",
+  "prints_READY_http": true,
+  "health_reachable": true,
+  "health_seconds": 0.03,
+  "health": {
+   "ok": true,
+   "engine_version": "1.1.0",
+   "field_schema_version": "zee.theme_a.field_schema.v1",
+   "release_version": "TA-V1.2",
+   "frontend_mounted": true,
+   "ocr": {
+    "engine": "rapidocr",
+    "version": "3.10.1"
+   },
+   "ocr_models_sha256": {
+    "PP-OCRv6_det_small.onnx": "090f04abcd9d9a7498bc4ebf677e4cb9bdce1fe4197ddb7e529f1ef44e1ff94f",
+    "PP-OCRv6_rec_small.onnx": "6f327246b50388f3c176ae304bd95767ea6dc0c9ae92153ef8cbe210b3c14884",
+    "ch_ppocr_mobile_v2.0_cls_mobile.onnx": "e47acedf663230f8863ff1ab0e64dd2d82b838fceb5957146dab185a89d6215c"
+   },
+   "runs_on_disk": 12,
+   "external_model_calls": "none - extraction is deterministic (labels, sentence patterns, typed parsers)",
+   "started_utc": "2026-12-21T20:12:37Z"
+  },
+  "health_ok": true,
+  "release_version": "TA-V1.2",
+  "frontend_mounted": true,
+  "runs_on_disk": 12,
+  "engine_version": "1.1.0",
+  "field_schema_version": "zee.theme_a.field_schema.v1",
+  "external_model_calls": "none - extraction is deterministic (labels, sentence patterns, typed parsers)",
+  "spa_status": 200,
+  "spa_content_type": null,
+  "spa_has_root_div": true,
+  "spa_html_bytes": 497,
+  "upload_status": 200,
+  "upload_run_id": "TA-0E53DC8506A8ADD5",
+  "upload_field_count": 14,
+  "upload_14_fields": true,
+  "upload_schema_version": "zee.theme_a.field_schema.v1",
+  "upload_engine_version": "ta-engine-1.1.0",
+  "upload_pages": 23,
+  "state_distribution": {
+   "NEEDS_REVIEW": 5,
+   "FOUND": 5,
+   "NOT_FOUND_IN_DOCUMENT": 3,
+   "NOT_PRESENT": 1
+  },
+  "fields_with_cited_provenance": 10,
+  "fields_with_explicit_not_located_state": 14,
+  "fields_missing_state_or_provenance": [],
+  "all_fields_have_state_and_provenance": true,
+  "found_count": 5,
+  "found_with_page_and_quote": true,
+  "found_with_locator": true,
+  "export_json_status": 200,
+  "export_json_bytes": 126227,
+  "export_json_content_type": null,
+  "export_csv_status": 200,
+  "export_csv_bytes": 9986,
+  "export_csv_content_type": null,
+  "export_csv_rows": 14,
+  "export_csv_has_provenance_cols": true,
+  "duplicate_run_id_same": true,
+  "duplicate_status": 200,
+  "non_pdf_status": 415,
+  "port_closed_after_stop": true
+ },
+ "evidence_pack": {
+  "files": {
+   "gate_checks.json": true,
+   "pytest.log": true,
+   "vitest.log": true,
+   "typecheck.log": true,
+   "build.log": true,
+   "clean_setup.log": true,
+   "l0_clean_setup.log": true,
+   "review_worksheet.csv": true,
+   "baseline_sha256_after.json": true,
+   "locator_accuracy.json": true,
+   "corpus_real.json": true,
+   "corpus_synthetic.json": true,
+   "failure_cases.json": true,
+   "e2e_browser/e2e_report.json": true,
+   "l0_verification/l0_verification.json": true
+  },
+  "all_present": true
+ },
+ "review_worksheet": {
+  "header": [
+   "run_id",
+   "field_key",
+   "state",
+   "value",
+   "quote",
+   "page",
+   "correct_value",
+   "reviewer_verdict"
+  ],
+  "body_rows": 168,
+  "expected_body_rows": 168,
+  "body_rows_ok": true,
+  "has_required_columns": true
+ },
+ "e2e": {
+  "totals": {
+   "steps": 11,
+   "passed": 11,
+   "failed": 0,
+   "assertions": 59,
+   "assertions_failed": 0,
+   "screenshots": 11,
+   "seconds": 47.39
+  },
+  "steps": [
+   {
+    "name": "upload parimala",
+    "status": "PASS"
+   },
+   {
+    "name": "click territory row",
+    "status": "PASS"
+   },
+   {
+    "name": "page-next navigation",
+    "status": "PASS"
+   },
+   {
+    "name": "upload dubbuzz scanned",
+    "status": "PASS"
+   },
+   {
+    "name": "upload lionsgate mixed",
+    "status": "PASS"
+   },
+   {
+    "name": "click excluded rights not found",
+    "status": "PASS"
+   },
+   {
+    "name": "post review decision",
+    "status": "PASS"
+   },
+   {
+    "name": "download json export",
+    "status": "PASS"
+   },
+   {
+    "name": "synthetic 08 xss metadata",
+    "status": "PASS"
+   },
+   {
+    "name": "synthetic 09 malformed",
+    "status": "PASS"
+   },
+   {
+    "name": "duplicate upload idempotent",
+    "status": "PASS"
+   }
+  ],
+  "all_pass": true,
+  "console_errors": [],
+  "page_errors": [],
+  "screenshots_on_disk": 11
+ },
+ "l0_verification": {
+  "row_count": 14,
+  "all_rows_pass": true,
+  "all_rows_navigated": false,
+  "console_errors": [],
+  "timeout_case": {
+   "file": "Dubuzz Event - REV_Executed.pdf",
+   "client_timeout_seconds": 3.0,
+   "run_id": "TA-C1A12E9C9D313DD1",
+   "client_aborted": true,
+   "client_gave_up_after_seconds": 3.04,
+   "server_healthy_after_abort": true,
+   "health_note": "the health probe waits behind the single extraction lock while the abandoned OCR finishes",
+   "health_latency_seconds": 18.191,
+   "run_completed_server_side": true,
+   "server_side_seconds": 21.2,
+   "result_sha256": "75dea92a04c99e7b6747c7f308a8b3dc0e835660e020286e4d4e9228ce563e8d",
+   "result_sha256_matches_baseline": true
+  }
+ },
+ "claims_hygiene": {
+  "release/README.md": {
+   "exists": true,
+   "banned_pattern_hits": [],
+   "states_gold_not_measured": true
+  },
+  "release/DEFECTS.md": {
+   "exists": true,
+   "banned_pattern_hits": [],
+   "states_gold_not_measured": true
+  },
+  "L0_COMPLETION_TA-V1.2.json": {
+   "exists": true,
+   "banned_pattern_hits": [],
+   "states_gold_not_measured": true
+  }
+ },
+ "release_manifest": {
+  "exists": true,
+  "release_version": "TA-V1.2",
+  "built_utc": "2026-12-21T20:06:39Z",
+  "engine_version": "ta-engine-1.1.0",
+  "schema_version": "1.2",
+  "file_count_declared": 141,
+  "file_entries_verified": 141,
+  "problems": [],
+  "all_hashes_match": true
+ }
+}

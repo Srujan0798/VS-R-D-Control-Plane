@@ -1,0 +1,119 @@
+{
+  "packet_id": "CP-2026-12-18-SB-REC-001",
+  "packet_path": "04_dispatch/outbox/CP-2026-12-18-SB-REC-001_P05_media_second_brain.md",
+  "source_event_id": "L2_SCHEDULED_CYCLE_SWEEP_18DEC_1643",
+  "source_audit_session_id": "ses_d771a0ca7ffe9v8NDSY1P0W7uL",
+  "created_at": "2026-12-18T18:22:00+05:30",
+  "target_project": "zee_second_brain",
+  "target_project_schema_note": "04_dispatch/dispatch_packet.schema.json restricts target_project to rag_rl | medical_dataset | vault_vision; zee_second_brain is an owner-delta lane created after that schema and is recorded here as an explicit, documented deviation rather than mis-routed into an unrelated project.",
+  "destination_agent_id": "313395ca-6082-4c17-98b3-55b4fe10afbc",
+  "destination_role": "VS-SECOND-BRAIN-L1-FINAL-INTEGRATION",
+  "classification": "ASSIGNMENT",
+  "priority": "P1",
+  "summary": "Second Brain final package is not acceptable: W2/W3/W4 contract alignment unsettled (W3 robust suite exit 1 with 5 failures, W4 runner exit 1, fresh W4 manifest verify exit 1 with 10 failures), W2 harness exits 1 from the package root, two incompatible Draft-07 schemas both present with no $id, W1 coverage non-exhaustive (38 entries vs 129-ID ledger and 505 inventory) with inconsistent counters, W2_CHECKPOINT carries a prose worker id and a 2026-12-11 date, ROUTE_PROBE nemotron timestamp is future-dated, TEST_LOGS empty, ARTIFACT/EVIDENCE/FREEZE/TEST manifests absent, L0 blocked by a Google 429 and still parented to a closed L1, no valid post-freeze W5 review. Repair sequence: L0 route failover with probe -> one canonical W2 schema -> path-independent scripts -> W3/W4 green with honest determinism -> exhaustive W1 -> real checkpoints -> manifests and populated TEST_LOGS -> freeze -> post-freeze W5 by the existing reviewer e2da1ca4 -> bounded L1 return.",
+  "source_evidence": [
+    "Independent audit session ses_d771a0ca7ffe9v8NDSY1P0W7uL, verdict IN-FLIGHT-NOT-ACCEPTED, no target files modified, no messages sent, no agents created",
+    "Watchdog reproduction on a byte-identical temp copy (source and copy both 81 files / 287692 bytes, tree digest 5c5cd772ad83aed2ddee37043e27d3d7626655fb07d33d185daf6fa998be734b); live package untouched",
+    "W2 test_domain_contract.py from package root: exit 1, No such file or directory outputs/l2_1423/second_brain_final/W2_DOMAIN_CONTRACT/domain_contract_schema.json",
+    "W3 test_compatibility.py: exit 1, 5 failures (attributed PDF rejected by W2, positive_conflict_versions rejected by W3, positive_uncertain_collision rejected by W2, positive_not_present rejected by W3, non-PDF profile check rejected by W2)",
+    "W3 test_theme_a.py: exit 0 but only 2 hand-written assertions",
+    "W4 run_boundary_test.sh: exit 1, run1 exit 1 (stderr 1215 B), run2 exit 1, runner_overall_exit_code=1, determinism_exit_code=0 only because unchanged pre-existing outputs were compared after both runs failed",
+    "W4 verify_manifest.py: exit 1, 49 files checked, 10 failures (7 mismatches plus 3 unlisted results/final_run files)",
+    "W2_DOMAIN_CONTRACT/domain_contract_schema.json 4794 B sha 7590331f29bb8a64... and schema.json 4693 B sha 2afb9a4da9dfa41d..., both Draft-07, neither carries $id",
+    "W1_SOURCE_COVERAGE.json: source_entry_count 38, total_sources_inventory 505, ledger_129_sources 129, counters read=38/missing=1/unread=0 against 38 rows all READ",
+    "W2_CHECKPOINT.json: prose worker_id SB-W2-Canonical-Domain-Contract, completed_at 2026-12-11T16:35:00+05:30",
+    "ROUTE_PROBE.json: nemotron_probe.recorded_at 2026-12-18T17:01:21Z later than the file write",
+    "Absent: EVIDENCE_REGISTER.json, ARTIFACT_MANIFEST.json, FREEZE_MANIFEST.json, TEST_EVIDENCE.json; TEST_LOGS/ empty",
+    "Audit snapshot 13:08:57Z: L1 313395ca idle/finished, L0 c8834f7c 429-blocked and parented to closed L1 7b09fe95, W1 8aab2fca and W2 4f6cacef closed, W5 e2da1ca4 closed 11:24:43Z before the current bytes"
+  ],
+  "instructions": [
+    "Resume L0 c8834f7c on a working approved route with a fresh route-specific successful probe recorded with a real clock and real request/response ids; preserve the prior L0 checkpoint and failed-attempt history",
+    "Parent L0 to the current L1 313395ca, or record explicitly why Paseo cannot re-parent, with the create-response evidence",
+    "Establish exactly one canonical W2 schema with an $id; retire the other by moving it to a *_superseded path with its hash recorded, never rm; align W3, W4 and the test script to it",
+    "Canonical contract must require scalar-only attribute_value and structured source provenance (pdf_page_bbox with page, bbox and quote; plus source_version, effective_date, artifact_hash)",
+    "Make every package script path-independent so it runs green from the package root (test_domain_contract.py and the W4 runner both currently fail from there)",
+    "W3 robust suite must exit 0 with 0 failures; the 2-assertion toy suite may remain only as an extra smoke test and must not be presented as the acceptance suite",
+    "W4 runner must exit 0 and its determinism check must compare two fresh runs; verify_manifest.py must exit 0 with 0 mismatches and 0 unlisted files",
+    "W1 must cover the full 129-ID ledger and 224-ID consolidation register with real path/bytes/sha256/state/mtime, consistent counters, no duplicated VEENA_ORIGINAL id, and timestamps at or after the creating worker's createdAt 11:54:35Z",
+    "Every checkpoint must carry a real worker UUID and real completion time, preserving the superseded record rather than deleting it",
+    "Produce ARTIFACT_MANIFEST.json (path, bytes, sha256, mtime for every package file), EVIDENCE_REGISTER.json, FREEZE_MANIFEST.json, TEST_EVIDENCE.json and populate TEST_LOGS/ with raw stdout, stderr and exit codes",
+    "After the bytes are settled, freeze, then commission the existing W5 reviewer e2da1ca4-fbdf-4e10-801c-ff90133b686a for a post-freeze independent review; if that UUID cannot be resumed, state it as the blocker and do not substitute a self-review or invent a reviewer",
+    "Write outputs/l2_1423/second_brain_final/L1_RETURN.json and .md with real UUIDs, parent links, bytes and sha256 for every cited artifact, exact commands and exit codes, explicit BLOCKED/NOT_RUN statements and no acceptance inflation"
+  ],
+  "acceptance_criteria": [
+    "W2 test_domain_contract.py from package root exits 0 against the canonical schema",
+    "W3 test_compatibility.py exits 0 with 0 failures against the same canonical schema",
+    "W4 run_boundary_test.sh exits 0 with determinism from two fresh runs",
+    "W4 verify_manifest.py exits 0 with 0 mismatches and 0 unlisted files",
+    "One canonical W2 schema with $id; the retired schema preserved with hash",
+    "ARTIFACT_MANIFEST covers 100 percent of package files; FREEZE_MANIFEST, EVIDENCE_REGISTER, TEST_EVIDENCE present; TEST_LOGS populated",
+    "W1 exhaustive over the 129-ID ledger and 224-ID consolidation register with real hashes and post-creation timestamps; counters consistent",
+    "Every checkpoint and roster row carries a real UUID, parent link and terminal state; no prose worker ids; no future timestamps",
+    "Distinct post-freeze W5 review authored by e2da1ca4-fbdf-4e10-801c-ff90133b686a over the frozen bytes",
+    "L1_RETURN.json and .md written, hash-accurate, with no claim beyond the gate evidence"
+  ],
+  "deadline": null,
+  "dependencies": [
+    "L0 c8834f7c-aace-470d-8814-354cd7f56e60 resume on a working route with a fresh probe",
+    "W1 8aab2fca-664e-48b9-a858-6de82a2bc801 and W2 4f6cacef-5635-43ab-aa56-102907b422e3 closed and preserved; no restaff",
+    "W1 2d9e5c73-42e6-472f-8b56-b69dfaa03916 and W2 102366ef-338c-47db-ac0e-6cf69cab4917 preserved as prior attempts",
+    "W5 e2da1ca4-fbdf-4e10-801c-ff90133b686a resumed only after the freeze"
+  ],
+  "excluded_scope": [
+    "second_brain/ and second_brain_recovery/ stay REJECT and preserved; no byte rewriting and no promotion of rejected returns",
+    "Canonical contract, domain, compatibility and integration work only; no new product surface, no UI, no research expansion",
+    "No external send, no message to Vinay, no downloads, no uploads, no deployment, no git push, no rm, no provider or config edits, no credential action, no new schedules",
+    "No duplicate agents other than the L0 route failover and the post-freeze resumption of the named W5 reviewer",
+    "No transfer of source-document content into hosted context: paths, sizes, hashes, schema keys, enum values and counts only",
+    "No frozen, complete or Theme-A/Theme-B-compatible claim until the gate evidence says so"
+  ],
+  "confidence": "high",
+  "approval_required": false,
+  "delivery_status": "notified",
+  "delivery_attempts": [
+    {
+      "attempted_at": "2026-12-18T18:24:00+05:30",
+      "method": "paseo_send_agent_prompt",
+      "recipient_agent_id": "313395ca-6082-4c17-98b3-55b4fe10afbc",
+      "result": "failed_tool_unavailable",
+      "error": "Tool is not available for this request: paseo_send_agent_prompt",
+      "note": "The watchdog's Paseo surface became unavailable mid-cycle: paseo_get_agent_status, paseo_list_agents, paseo_list_pending_permissions and paseo_send_agent_prompt all return 'Tool is not available for this request'. Delivery is therefore NOT claimed. The packet was written to the shared filesystem first so the recipient can read it from the path regardless of messaging state. The recipient L1 was idle/finished at the audit snapshot 13:08:57Z, so it will not pick this up by itself. Available route to close the gap: the persistent interactive L2 2a3aa31c-bfa3-4bac-8c7e-f7277890d696 (running in the control plane) can resume the Second Brain L1 from this packet. Re-attempt delivery when the watchdog's Paseo tools return."
+    },
+    {
+      "attempted_at": "2026-12-18T18:59:00+05:30",
+      "method": "paseo_send_agent_prompt",
+      "recipient_agent_id": "313395ca-6082-4c17-98b3-55b4fe10afbc",
+      "result": "notified",
+      "message_id": "45a146f6-3a66-402f-8df0-f9e32f93c7ee",
+      "delivery_status": "queued",
+      "note": "Paseo messaging was available again. The packet path and delivery-record path were included; the L1 was idle, so the message starts a turn shortly. `notified` records successful message delivery only; acknowledgement remains pending until the L1 updates the delivery record or replies."
+    }
+  ],
+  "acknowledgement_status": "accepted_repair_in_progress",
+  "acknowledgement_path": "04_dispatch/outbox/CP-2026-12-18-SB-REC-001.delivery.json",
+  "acknowledgement": {
+    "received_at": "2026-12-18T13:29:32Z",
+    "acknowledged_by_agent_id": "313395ca-6082-4c17-98b3-55b4fe10afbc",
+    "decision": "ACCEPTED",
+    "ownership": "Existing L1 -> existing L0 c8834f7c-aace-470d-8814-354cd7f56e60 -> preserved W1/W2/W3/W4 workers -> existing post-freeze W5 reviewer e2da1ca4-fbdf-4e10-801c-ff90133b686a; no hierarchy duplication and no W1/W2 restaffing",
+    "output_root": "/Users/srujansai/Desktop/Media Second Brain/outputs/l2_1423/second_brain_final/",
+    "current_gate_status": {
+      "lane_acceptance": "NOT_ACCEPTED_REPAIR_IN_PROGRESS",
+      "w2_package_root_test": "PASS_EXIT_0 at 2026-12-18T17:21:17.407073+00:00; 2/2 positive + 10/10 expected negatives = 12/12; command python3 W2_DOMAIN_CONTRACT/test_domain_contract.py from package root; logs TEST_LOGS/W2_L1_PACKAGE_ROOT_2026-12-18.*",
+      "w3_robust_suite": "PASS_EXIT_0 at 2026-12-18T18:16:20.856308+00:00; 4 positive + 5 negative + W2 compatibility + collision/absence invariants; command python3 W3_THEME_A_COMPAT/test_compatibility.py from package root; logs TEST_LOGS/W3_L1_FINAL_PACKAGE_ROOT_2026-12-18.*; stage result W2_W3_STAGE_RESULT.json SHA-256 a1154f4e6fd90ba34c3173f12fa7714c3cf1be6d25a2d2ca249560663aa543d8",
+      "w4_runner": "PASS_EXIT_0 at 2026-12-18T18:42:10.118011+00:00; run1=0 run2=0 determinism=0 from two fresh outputs; 10/10 cases and 8/8 negative checks, zero network attempts; command bash W4_THEME_B_BOUNDARY/run_boundary_test.sh from package root",
+      "w4_manifest_verify": "PASS_EXIT_0 at 2026-12-18T18:42:10.330092+00:00; 59 files checked, 0 mismatches, 0 unlisted; manifest regenerated last after current final_run/run_output refresh; W4_STAGE_RESULT.json SHA-256 c065e3a893c63b4cafa5e81db24900121f7ace13d842261f6afbebfe7ed86616",
+      "w1_full_129_and_224_coverage": "NOT_MET; repair required",
+      "canonical_single_schema_with_id": "PASS: W2_DOMAIN_CONTRACT/domain_contract_schema.json, URN $id urn:p05:second-brain:domain-contract:1.0.0, SHA-256 e7e39b33e99976a0b7ee17f8c83b67dc7a7922cd3255df65078dcf2c67fcbd8b; alternate preserved under W2_DOMAIN_CONTRACT/_superseded/; scalar null/string/number/boolean allowed, arrays/objects rejected; required provenance and PDF conditionals independently verified",
+      "artifact_evidence_freeze_test_manifests_and_logs": "FINAL_VERIFIERS_PASS: ARTIFACT_MANIFEST 186 files SHA-256 818c601004a1566bae26f4740fc30fef235d7c0ac4b4b96c1f04d9a1a48c052f; FREEZE_MANIFEST 187 files SHA-256 31a7d28fcb150e1cadf7b9086e8f4c445ede60294b6629a5819a0ab090bb558a aggregate c79e409c6d7bdbe405c9bd7af78b26b1ad0663d5194156103dea67ff33738dc1; verify_pre_freeze exit 0 186/186 zero problems; verify_freeze exit 0 187/187 zero problems; external results outputs/l2_1423/second_brain_final_verification/FINAL_VERIFIER_RESULTS.json SHA-256 7e0118e6ebb96688566b5e9189f4a832e4a44d65adc8159d6c0063c88f392729",
+      "l0_route_failover": "FIRST_SUCCESS_ON_NEMOTRON request 429e2aa6-448d-4fe0-87e1-a6c5ac175c10 response 16455e2e-ba35-4f3b-8be6-f19614023100:final at 2026-12-18T13:36:50.507Z; subsequent focused repair failed with free-usage quota at 2026-12-18T14:05:43.030Z",
+      "l0_route_failover_002": "SUCCESS_EXISTING_L0_ON_opencode/zai/glm-4.5-flash; checkpoint outputs/l2_1423/second_brain_final/L0_ROUTE_FAILOVER_002_CHECKPOINT.json; request e16c8b12-4590-4eff-9003-544daacc855f; response 98303b24-47df-4220-9bbb-aff64b1e4e3b:final; finished 2026-12-18T14:18:31.269Z",
+      "replacement_l0": "AUTHORIZED_SINGLE_REPLACEMENT_FOR_CLOSED_UNHEALTHY_c8834f7c; new agent 51a7f0f7-fa9c-490a-b775-9c34ba48972d; actual parent 313395ca-6082-4c17-98b3-55b4fe10afbc; route opencode/zai/glm-4.5-flash; fresh probe response f66abbd8-bab5-41ce-a265-ecac458f8dd7:final at 2026-12-18T16:15:59.332Z; focused W2/W3 repair dispatch 776a2af0-640a-4213-bae5-c6b8ecb456fc",
+      "l0_parent_link": "ACTUAL_CREATION_PARENT_REMAINS_ARCHIVED_7b09fe95; no silent relabel; exact inability-to-reparent/create evidence will be recorded if Paseo offers no re-parent operation",
+      "post_freeze_w5": "FINAL_REVIEW_IN_PROGRESS: both final verifiers exit 0 with zero problems on 186/187 files; reviewer e2da1ca4-fbdf-4e10-801c-ff90133b686a route opencode/zai/glm-4.5-flash and clean probe 3a654219-3b38-442d-a074-16f152c289c3:final; final review dispatch a9cc88bb-d066-48df-ac75-3c6456329f89 bound to ARTIFACT 818c6010… and FREEZE 31a7d28f… / aggregate c79e409c…; rejected drafts preserved under superseded/; L1_RETURN NOT_WRITTEN",
+      "l1_return": "NOT_WRITTEN; awaiting real gates and independent W5"
+    },
+    "scope_and_safety": "Accepted in full: canonical contract/domain/compatibility only; rejected roots preserved; no source-content transfer into hosted context; no external send, download, upload, deployment, git push, rm, provider/config edit, credential action, new schedule, UI/research expansion, or unsupported completion claim",
+    "next_update": "After checkpointed L0 route recovery and package-gate reproduction, then after freeze/W5 and the bounded L1 return"
+  }
+}

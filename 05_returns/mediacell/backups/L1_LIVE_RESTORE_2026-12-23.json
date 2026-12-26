@@ -1,0 +1,146 @@
+{
+  "schema": "mc7pack.restore_verify.v3",
+  "tool": "mc7pack_restore_verify.py",
+  "zip": "/Users/srujansai/Desktop/VS R&D CP/05_returns/mediacell/backups/MEDIACELL_DELIVERABLE_2026-12-17.zip",
+  "manifest": "/Users/srujansai/Desktop/VS R&D CP/05_returns/mediacell/backups/MANIFEST.json",
+  "source": "SEND_TO_VINAY",
+  "restore_root": "/private/var/folders/yl/_kmwxk313kv6s44w10h5h4k40000gn/T/opencode/mc7pack_restore_ptch65d6",
+  "recursive_walk": true,
+  "checks": [
+    {
+      "id": "R1a",
+      "pass": true,
+      "detail": "ZIP member set == manifest set pre-extraction (18 members, nested included)"
+    },
+    {
+      "id": "R1b",
+      "pass": true,
+      "detail": "recursive restore tree == manifest set (18 files at all depths)"
+    },
+    {
+      "id": "R2",
+      "pass": true,
+      "detail": "every manifest entry restored as a regular file"
+    },
+    {
+      "id": "R3",
+      "pass": true,
+      "detail": "every restored file (any depth) matches manifest size + SHA-256"
+    },
+    {
+      "id": "R4",
+      "pass": true,
+      "detail": "every restored file byte-equal to source (18 files)"
+    },
+    {
+      "id": "R5",
+      "pass": true,
+      "detail": "every source file present in restore"
+    },
+    {
+      "id": "R6",
+      "pass": true,
+      "detail": "every restored file reads/parses as its type (18 files, any depth)"
+    },
+    {
+      "id": "R7",
+      "pass": true,
+      "detail": "manifest \u2286 source file set (18 entries)"
+    }
+  ],
+  "read_proof": [
+    {
+      "file": "MEDIACELL_ACTIVE_ROUTES_165.csv",
+      "ok": true,
+      "detail": "csv parsed, 166 rows"
+    },
+    {
+      "file": "MEDIACELL_COMPANY_VIEW.csv",
+      "ok": true,
+      "detail": "csv parsed, 195 rows"
+    },
+    {
+      "file": "MEDIACELL_CONFLICT_DECISIONS.csv",
+      "ok": true,
+      "detail": "csv parsed, 2416 rows"
+    },
+    {
+      "file": "MEDIACELL_CONTACTS_CANONICAL_196.csv",
+      "ok": true,
+      "detail": "csv parsed, 197 rows"
+    },
+    {
+      "file": "MEDIACELL_DELIVERABLE_2026-12-14.xlsx",
+      "ok": true,
+      "detail": "xlsx container valid, 23 entries"
+    },
+    {
+      "file": "MEDIACELL_DUPLICATE_COMPANY_DECISIONS.csv",
+      "ok": true,
+      "detail": "csv parsed, 5 rows"
+    },
+    {
+      "file": "MEDIACELL_EVIDENCE.csv",
+      "ok": true,
+      "detail": "csv parsed, 767 rows"
+    },
+    {
+      "file": "MEDIACELL_HOLD_ROUTES_31.csv",
+      "ok": true,
+      "detail": "csv parsed, 32 rows"
+    },
+    {
+      "file": "MEDIACELL_NON_CONTACT_INSIGHTS.csv",
+      "ok": true,
+      "detail": "csv parsed, 31 rows"
+    },
+    {
+      "file": "MEDIACELL_ONLINE_VARIANTS_INVENTORY.csv",
+      "ok": true,
+      "detail": "csv parsed, 24 rows"
+    },
+    {
+      "file": "MEDIACELL_PROJECT_ARCHITECTURE.csv",
+      "ok": true,
+      "detail": "csv parsed, 24 rows"
+    },
+    {
+      "file": "MEDIACELL_QA_RECEIPTS.json",
+      "ok": true,
+      "detail": "json parsed"
+    },
+    {
+      "file": "MEDIACELL_SOURCE_LINEAGE.csv",
+      "ok": true,
+      "detail": "csv parsed, 197 rows"
+    },
+    {
+      "file": "MEDIACELL_SUPPORTING_OUTPUTS.csv",
+      "ok": true,
+      "detail": "csv parsed, 276 rows"
+    },
+    {
+      "file": "MEDIACELL_URL_METRICS.json",
+      "ok": true,
+      "detail": "json parsed"
+    },
+    {
+      "file": "MEDIACELL_URL_VERIFICATION_STATUS.csv",
+      "ok": true,
+      "detail": "csv parsed, 468 rows"
+    },
+    {
+      "file": "MEDIACELL_URL_VERIFICATION_STATUS_SUMMARY.json",
+      "ok": true,
+      "detail": "json parsed"
+    },
+    {
+      "file": "MEDIACELL_VARIANT_CONTENT_REVIEW.csv",
+      "ok": true,
+      "detail": "csv parsed, 188 rows"
+    }
+  ],
+  "passed": 8,
+  "failed": 0,
+  "overall": "PASS"
+}

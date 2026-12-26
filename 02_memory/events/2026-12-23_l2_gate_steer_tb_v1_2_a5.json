@@ -1,0 +1,32 @@
+{
+  "schema": "l2_monitoring_event_v1",
+  "timestamp_ist": "2026-12-23T00:40:00+05:30",
+  "actor": "VS-L2-ORCHESTRATOR",
+  "session": "2a3aa31c-bfa3-4bac-8c7e-f7277890d696",
+  "event": "L2_GATE_STEER_TB_V1_2_A5_VALIDATION_NEGATIVES",
+  "project": "zee_theme_b",
+  "lane": "TB-V1.2",
+  "target_agent": "51464616-e5b6-46a2-b891-9a3a21afd230",
+  "evidence": [
+    "04_dispatch/central/L1B-L0B-TB-V1.2-VERSION-CONTRACT-2026-12-22.md (gate A5 P0: >=90% validation negatives no_match)",
+    "/Users/srujansai/Desktop/ZEE/outputs/l1b/tb_v1.2/eval/metrics_canary_8103.md",
+    "/Users/srujansai/Desktop/ZEE/outputs/l1b/tb_v1.2/eval/metrics_canary_8103.json"
+  ],
+  "observed": {
+    "validation_negatives_correct_no_match": 10,
+    "validation_negatives_total": 13,
+    "validation_negatives_rate": 0.769,
+    "validation_negative_misses": [
+      "hn_01",
+      "hn_03",
+      "hn_10"
+    ],
+    "calibration_negatives_correct_no_match": "13/13",
+    "positives_false_rejections": 0,
+    "unsupported_recall": "14/14",
+    "non_latin_refusal": "4/4",
+    "gate_A5_status": "NOT_MET_ON_CANARY_8103"
+  },
+  "action": "Sent one concrete steering message to L0-B before tag/release: fix the absolute relevance floor to reach >=12/13 validation negatives with zero false rejections and re-run frozen eval, or record A5 as NOT MET with the three misses listed in the completion report and let L1-B decide acceptance. Do not claim all checks passed.",
+  "boundaries": "No owner decision requested; no external send; no file modified in ZEE."
+}

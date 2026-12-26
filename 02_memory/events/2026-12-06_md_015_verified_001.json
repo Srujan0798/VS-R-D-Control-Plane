@@ -1,0 +1,59 @@
+{
+  "event_id": "2026-12-06_md_015_verified_001",
+  "ts": "2026-12-07T12:20:00+05:30",
+  "type": "L1_RETURN_VERIFICATION",
+  "project": "medical_dataset",
+  "packet_id": "MD-2026-12-06-015",
+  "executing_agent_id": "eaf3870d-32b0-4d24-80a9-b5dc23065616",
+  "agent_lifecycle_at_verification": "finished",
+  "return_path": "05_returns/medical_dataset/MD-2026-12-06-015_return.md",
+  "return_sha256": "691870ff1ddf8146ae46651922ff2b474ff816d5d186da61ccca207928ef2c59",
+  "verdict": "PASS, no defects. Diagnosis only, zero detector edits, all eight leaks classified with honest indeterminacy on attribution.",
+  "claims_confirmed": [
+    {
+      "claim": "Return 691870ff... identical CP + in-checkout copies (L1 cmp clean, shasum both = 691870ff...)",
+      "evidence": "L1 shasum + cmp",
+      "confidence": "high"
+    },
+    {
+      "claim": "Five gate scripts byte-unchanged at verification time: redact_text.py dea4fa66..., blank.py 96168d18..., deid_pipeline.py bff07285..., test_l3.py 8ea10e28..., _probe_w36a.py 335b821d...",
+      "evidence": "L1 shasum -a 256 at 12:16 IST, all five match the MD-014/MD-015 close ledger",
+      "confidence": "high"
+    },
+    {
+      "claim": "holdout_v3 stat-only and unmoved: work/synth/l2_holdout_v3/lines.jsonl = 26621 bytes, mtime 2026-12-04 22:03:45 +0530, inode 63176711 — byte-size, timestamp and inode all identical to the MD-012/MD-014 readings",
+      "evidence": "L1 stat -f at 12:16 IST",
+      "confidence": "high"
+    },
+    {
+      "claim": "REAL_RUN_OPEN absent at both Med Dataset root and harness/",
+      "evidence": "L1 ls (both paths: No such file or directory)",
+      "confidence": "high"
+    },
+    {
+      "claim": "Control reproduced exactly before any classification claim: l2_v5 pred 429 / leaks 7 (FAC 1, LOC 3, NAME_P 3); l2_v6 pred 756 / leaks 1 (LOC 1) — identical to MD-005 §5.4",
+      "evidence": "return §1 + STATUS 09:19 row read by L1",
+      "confidence": "high"
+    },
+    {
+      "claim": "All 8 leaks classified with mutually exclusive failure classes fixed in the probe header before the first run: no_span 5, boundary_only 1, wrong_category 2. Minus-one attribution proved for 1 of 8 only (l2_v6 LOC, where stubbing _name_spans clears the leak; LOCALITY_RE prio 68 suppressed by NAME_RE substring prio 76). Two further items have proved overlapping-pred owners that do NOT clear the leak, and five have no attribution proved — stated as such rather than overclaimed",
+      "evidence": "return §3 per-leak table (8 rows) read by L1, including the MD015-v5-02 row showing 'pred owner proved = loc, removal does not clear leak'",
+      "confidence": "high"
+    },
+    {
+      "claim": "G-PHI held: outputs are counts/codepoints/token-lengths/categories only, no transcript or patient text in return, probes or STATUS",
+      "evidence": "return §1 new-files line and per-leak table columns read by L1 (gold characterisation is 'core lens, all bn_letter' style, not quoted text)",
+      "confidence": "high"
+    }
+  ],
+  "defects_found_in_the_return": [],
+  "substantive_finding": "The leak population is now structurally understood without touching the detector. Five of eight leaks are no_span — no emitter proposes the gold range at all, and a 20-rule minus-one sweep is negative on every one of them, so these are rule-coverage gaps rather than priority or boundary bugs. One is a boundary-only case (token-internal landmark match of length 3 inside a 6-char gold). Two are wrong-category emissions under token-internal NAME_P. Only one leak in eight has a proved single-rule owner. That distribution means a future application packet cannot be a broad rule tweak: it would have to add coverage for the no_span class specifically, and the MD-005 deviation decision remains Srujan's before any detector edit is authorised.",
+  "risks_carried_forward": [
+    "Five no_span leaks have no proved emitter at all, so no existing rule can be tuned to fix them; the H1-H5 rule-gap hypotheses in the return are labelled hypotheses and are not established.",
+    "Minus-one attribution is proved for 1 of 8; two items have overlapping-pred owners that do not clear the leak, so 'the owner rule' is not identified for them.",
+    "Srujan's MD-005 deviation decision is still pending and gates any detector edit.",
+    "holdout_v3 stays sealed regardless of diagnosis completeness; W3.4 real audio stays closed."
+  ],
+  "next_dispatch": "MD-2026-12-06-016 (no_span emitter-gap census on the 5 no_span items, read-only, no detector edit) — keep-working directive, fresh tinsel lead",
+  "confidence": "high"
+}

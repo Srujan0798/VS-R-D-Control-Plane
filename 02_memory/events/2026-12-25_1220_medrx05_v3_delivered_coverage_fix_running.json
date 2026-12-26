@@ -1,0 +1,19 @@
+{
+  "event_id": "2026-12-25_1220_medrx05_v3_delivered_coverage_fix_running",
+  "date": "2026-12-25T12:20Z",
+  "actor": "VS-L2-ORCHESTRATOR (2a3aa31c)",
+  "lane": "medical_dataset — Track 2 MED-RX-05",
+  "event": "v3 visual-QA package delivered and L2-verified on disk; vision-coverage defect found; corrective contract issued to L1-MED (message 11d06d5b); L0-MED running the fix.",
+  "l2_on_disk_verification": {
+    "v3_dir": "Med Dataset/work/MED-RX-05_v3/ — RX-01..05_natural.png + _lama.png + inspection.txt, masks/, boxes/, crops/, sidebyside/ (5 sheets), qa/ (PER_CASE_QA_v3.json 425,241 B, per-region mech QA, vision_results.json, manifest_big_lama.json), worker_ledger.json (2 real workers)",
+    "hashes_match_l1_report": "All 5 RX-0N_natural.png SHA-256 recomputed by L2 — match L1-MED report (e82e9074…, e93e988b…, 82c26de1…, 7c8d283e…, 42e6442c…)",
+    "model_provenance": "big-lama.pt 205,803,670 B, SHA-256 7ba7aa7ac37a4d41fdbbeba3a2af7ead18058552997e3a3cd1a3b2210c9e6b4c, loader torch.jit cpu"
+  },
+  "defects_found": [
+    "Vision coverage incomplete: RX-01 95/106, RX-02 108/131, RX-03 18/117, RX-04 128/128, RX-05 34/116 — 215/598 regions uninspected (qwen2.5vl output truncation). Uninspected regions cannot pass on mechanical metrics alone.",
+    "Unexplained hash delta: RX-04/RX-05 outputs changed v2->v3 (c8c8e2b9->7c8d283e, 92941430->42e6442c) while fallback ladder reported NOT triggered — explanation with script/log evidence demanded."
+  ],
+  "corrective_contract": "100% batched vision coverage (<=20 regions/call, incremental persistence), mechanical-QA suspect regions first, fallback ladder on any FAIL (LaMa re-run -> color_threshold_inpaint), honest RX-04/05 delta explanation, updated NOT-verified list.",
+  "gates_unchanged": "Release BLOCKED_PENDING_OWNER_VISUAL_AND_CLINICAL_REVIEW; side-by-side sheets local-only for owner eyes; v1 black-fill outputs left in place pending owner sign-off; no external contact; no PHI in control plane.",
+  "not_measured": "Naturalness of uninspected 215 regions NOT MEASURED until coverage fix returns; owner visual sign-off pending."
+}

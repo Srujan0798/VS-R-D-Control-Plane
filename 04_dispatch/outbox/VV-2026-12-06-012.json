@@ -1,0 +1,50 @@
+{
+  "packet_id": "VV-2026-12-06-012",
+  "supersedes": null,
+  "source_event_id": "2026-12-06_vv_011_verified_001",
+  "created_at": "2026-12-06T21:28:00+05:30",
+  "target_project": "vault_vision",
+  "target_agent_id": "b7f8a5d9-6d19-41f1-9d47-954cf1c60ada",
+  "classification": "READONLY_CENSUS",
+  "priority": "LOW",
+  "summary": "Srujan directed 2026-12-06 ~20:45 IST: do not stop, keep leads working (route change if a model runs out). VV-012 takes the one remaining VV-L27 red: test_t1_all_cards_pass fails on external missing level2/training_assets/v3/ (BACKLOG VV-L27: 5 of 6 reds FIXED 4 Dec; only remaining red is this missing-assets check; diagnosis 3 Dec recorded 'a data folder is missing (moved or never restored). Needs the owner: restore, or mark the check as expected-missing'). This packet is a read-only census: exactly what the test/card expects, whether the assets exist anywhere on disk or in git history under any name, and a costed options list for the owner decision. No test edit, no asset creation, no restore action in this packet.",
+  "source_evidence": {
+    "prior_packet": "VV-2026-12-06-011 (L1-verified PASS): VV-L26 clean candidate sidecar built; canonical EXAM_PROPOSAL_CLEAN.csv pre-existing stale file flagged for owner freeze decision",
+    "vv_l27_record": "BACKLOG VV-L27: 5 of 6 reds FIXED (4 Dec). Only remaining red: test_t1_all_cards_pass (external missing level2/training_assets/v3/). 3 Dec diagnosis: card '1 GRPO+UTR on Bodhan LoRA' fails 'SFT pairs v3 present', expected level2/training_assets/v3/ which does not exist on disk; needs owner: restore, or mark check as expected-missing",
+    "test_location": "level2/tests/test_m2_integrations.py (test_t1_all_cards_pass) per BACKLOG diagnosis",
+    "verification_file": "harness/hack7/core/gates/run_gate.py / Phase 1 smoke tests start clean (BACKLOG gate note); product baseline 10 pass / 6 known fail at diagnosis, 5 fixed since"
+  },
+  "instructions": [
+    "Task 0 — Named WT block first (board rule). harness/PASTES.md (ACTIVE Phase 1 block) authorises only dispatched Hack7 workers running named WT blocks from harness/hack7/tasks/WT-*.md. Before any analysis, create harness/hack7/tasks/WT-VV-L27-CENSUS-20261206.md with Status: ACTIVE, this packet id (VV-2026-12-06-012), scope, hard limits and closeout mirroring the VV-007-011 WT pattern (header Status line updated to CLOSED at closeout, not only the Result section), then work only under that block. If you judge even this insufficient authority, decline again plainly and stop — do not touch level2/ either way.",
+    "Task 1 — Expectation census (read-only). Read test_t1_all_cards_pass and every helper/card definition it invokes. Report exactly: which card(s) fail, which paths/files each expects (starting with level2/training_assets/v3/ and 'SFT pairs v3'), the exact assertion text, and whether the check is existence-only or content-validating. Quote paths verbatim from the test source.",
+    "Task 2 — Existence search (read-only). Search the workspace for the expected assets under any variant name: level2/training_assets* (all versions), *sft_pairs*v3*, *training_assets* anywhere under the repo (excluding .git objects), and git history for the expected path (git log --all --oneline -- <path> and git log --all --diff-filter=D --summary for deletions touching training_assets), plus any archive/_archive/, backup or other-worktree copies on disk reachable without elevation. Report hits with paths+hashes or an explicit not-found per expected item. No file is created, moved, restored or edited by this search.",
+    "Task 3 — Options paper (in the return, not a new decision). Present the owner options with costs/risks: (A) restore assets from located source X (name it) — what would be validated after restore; (B) mark the check expected-missing (exact test change required, outside harness/hack7 so needs separate approval); (C) leave red as known-fail with baseline note updated. State which option the evidence supports, as a recommendation only.",
+    "Task 4 — Return to 05_returns/vault_vision/VV-2026-12-06-012_return.md in your workspace (state if CP copy needed L1 copying), with sha256 for census artefacts touched (inputs read), exact reproducing commands (test file/line refs, find commands, git log commands), STATUS.log PASS line, BACKLOG.md VV-L27 row updated append-only. Close WT block CLOSED in header + Result."
+  ],
+  "acceptance_criteria": [
+    "WT-VV-L27-CENSUS-20261206.md created ACTIVE before analysis; header Status updated to CLOSED with result at closeout; writes only harness/hack7/** + harness/STATUS.log + return (+ BACKLOG append).",
+    "Expected paths/assertions quoted verbatim from test source with file:line references; existence-only vs content-validating stated per expectation.",
+    "Disk + git-history search reported per expected item (found with path+sha256, or explicit not-found); no file created/moved/restored/edited anywhere, level2/ untouched.",
+    "Options A/B/C presented with evidence and a recommendation labelled as recommendation; no test edit made and none pre-decided.",
+    "hard_negatives_v1.json byte-unchanged (03c90b7d...); VV-005-011 artefacts not rewritten; CV.PILOT/OCR_PAUSED untouched; R-LEAK 78.9% + M2 Picker disclosures restated; no training/inference/GPU/download; no git push, deletion, or Vinay contact."
+  ],
+  "deadline": null,
+  "dependencies": [
+    "level2/tests/test_m2_integrations.py and harness/hack7/BACKLOG.md VV-L27 diagnosis (read-only)",
+    "Local git history of the South checkout (read-only git log queries)",
+    "CPU/local, read-only census"
+  ],
+  "excluded_scope": [
+    "No test edit, no asset restore/create/move, no card/verification logic change — census and options only.",
+    "No running of the full product test baseline beyond optionally the single named test read-only if needed to confirm the failure mode (state if run; product/ edits forbidden regardless).",
+    "No decisions taken for the owner: restore vs expected-missing remains Srujan's call.",
+    "No edits outside harness/hack7/**, harness/STATUS.log and the return path."
+  ],
+  "confidence": "high",
+  "approval_required": false,
+  "delivery_status": "completed",
+  "acknowledged": true,
+  "l1_verification_event": "02_memory/events/2026-12-06_vv_012_verified_001.json",
+  "return_path": "05_returns/vault_vision/VV-2026-12-06-012_return.md (L1-copied byte-identical from South workspace)",
+  "return_sha256": "c1575c0ea08e54ed91bd3d6a5f3659a7b5b4924655a9caad9c31b6389763f377"
+}

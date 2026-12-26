@@ -1,0 +1,35 @@
+{
+  "packet_id": "HACK7-2026-12-15-MEDIACELL-ADOPTION",
+  "parent_packet_id": "HACK7-2026-12-15-ALL-PROJECTS-ADOPTION",
+  "created_date_ist": "2026-12-15",
+  "target_project": "mediacell",
+  "target_workspace_id": "wks_d90968e3bafc9f67",
+  "target_l0_agent_id": "2b49fea4-648e-42a1-a04d-01a4b6810688",
+  "classification": "NON_INTERFERING_HACK7_ADOPTION_WITH_INDEPENDENT_GATE",
+  "mandatory": true,
+  "summary": "Adopt only the verified South generic Hack7 core into an isolated mediaCell development-time adapter while preserving the existing mediaCell harness, MC-007 candidate/repair/review state and all project boundaries. Continue MC-007 simultaneously; Hack7 adoption does not block or alter it.",
+  "canonical_sources": {
+    "adoption_packet_sha256": "71f1f025b60c712dd51ee7354bdcebaa12b47d7615bb7f2eaee3577cba5afdb2",
+    "master_spec": "09_hack7_adaptation/HACK7_MASTER_SPEC.md",
+    "master_spec_sha256": "7aa4504ca744499ac157aed4bcf1539ef3e267e7f4191cb0e2a1fc233cf996ac",
+    "south_core": "/Users/srujansai/Desktop/South/harness/hack7/dist/hack7-core-0.1.2.tar.gz",
+    "south_core_sha256": "d12825a7fa95f3b49e66f1fc66019a7c226a1f448cef93af1e2968937bf87e5e"
+  },
+  "worker_lane": {
+    "lane": "MC7-H7",
+    "output_root": "/Users/srujansai/Desktop/mediaCell/work/hack7_adoption/",
+    "non_overlap": "No writes to existing harness files, MC-007/SEND_TO_VINAY candidates, sealed baselines, South files, other review directories or external systems",
+    "reporting": "Worker reports only to L0; L0 reports only to L1"
+  },
+  "required_work": [
+    "Read the complete master spec and inspect the actual South tar/hash and current mediaCell harness before changing anything. Extract/copy only the verified generic core into the isolated adoption root; never copy OCR-specific prompts, data, models, benchmarks or RWX-specific rules.",
+    "Map M1–M7 operationally and implement or justify minimal F8/F9 using the generic core. Preserve actual A1–A7 identities only where they exist; mediaCell's current A/B/C/D lanes are not Hack7 A1–A7, so document any proposed project-specific mapping as pending approval rather than pretending they already exist.",
+    "Separate development-time adapter/harness from the product-time XLSX/CSV mediaCell deliverable. Do not embed the research/agent ecosystem into the final product or deploy a service.",
+    "Index P01–P12 lineage and quarantine RWX-specific content. Audit the original 30-item catalogue versus actually installed mediaCell tools/plugins; record gaps and do not invent a 30-plugin installation.",
+    "Demonstrate the execution loop, logs, controlled retries, recovery, validation gates and one deterministic sample end-to-end execution using only local mediaCell source metadata/hashes. Preserve the existing mediaCell harness and all MC-007 evidence.",
+    "Write source/build/configuration hashes, adapter boundaries, limitations, tests and a candidate acceptance report for all ten HACK7_MASTER_SPEC §8 items. Do not claim Hack7 completion from a folder, plugin list or seven-agent claim.",
+    "After the adoption writer stops, obtain independent review against all ten acceptance items before reporting whole Hack7 completion. Keep MC-007 repair/QA/re-review running in parallel."
+  ],
+  "acceptance": "All ten §8 items have executable evidence, current mediaCell harness and MC-007 candidates are preserved, no cross-project runtime/data linkage exists, project-specific tests and sample execution pass, and an independent reviewer from a different provider passes the same evidence.",
+  "excluded_scope": "No destructive replacement, provider-hide-list change, freellmapi modification, OCR/RWX content import, external send, public deployment, unsupported commercial/readiness claim, or delay to MC-007 delivery."
+}

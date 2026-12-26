@@ -1,0 +1,70 @@
+{
+  "event_id": "2026-12-26_1725_theme_a_redeploy_live_verified",
+  "timestamp_ist": "2026-12-26T17:25:00+05:30",
+  "actor": "VS-L2-ORCHESTRATOR",
+  "owner_input_ref": "Owner directive 'Start and ultimately evolve and complete all the projects, man.' (repeated 26 Dec ~17:00 IST)",
+  "type": "theme_a_frontend_redeploy_live_and_verified",
+  "summary": "Deployed the verified U1-U7 frontend build to the live Theme A static serving path and proved it from outside the server. Prod index.html now references index-Ccf75Pgk.js; the fetched asset SHA-256 equals the built artifact. No restart was required; the static server reads the dist per request.",
+  "before": {
+    "prod_index_referenced": "index-BUDfHPUC.js (760,917 B, sha c9332c4b...)",
+    "vinay_impact": "blank PDF panel / white canvas when a document was open"
+  },
+  "deploy": {
+    "target": "/home/srujan/zee-theme-a/app/releases/ta-v1.3/app/frontend/dist",
+    "method": "tar pipe of local dist over the live dist (no restart, no symlink cutover)",
+    "files_installed": [
+      {
+        "path": "index.html",
+        "sha256": "7ca5a9cecc4d9c844579d1d2aebed1acc7ec6a08a92aec6e641691da425e7707",
+        "size": 497
+      },
+      {
+        "path": "assets/index-Ccf75Pgk.js",
+        "sha256": "8c37dc3c31a6be5308d7f6acfd5a7873825938cee840b312b63b6e6f939ba71e",
+        "size": 774364
+      },
+      {
+        "path": "assets/index-SAZNK7Br.css",
+        "sha256": "ae21d21e4e27c6fa2b45339321418c703fd4a08b7bf13b78bee84e5d5897e2a0",
+        "size": 15936
+      },
+      {
+        "path": "pdf.worker.min-CIqJB0yW.mjs",
+        "sha256": "1e64c8240e54735ec5913b37acd5134747799cb8c6bb3777c70adbc01232d2aa",
+        "size": 1271915
+      }
+    ],
+    "backup": "/home/srujan/zee-theme-a/app/releases/ta-v1.3/frontend/dist-backup-20261226_164626",
+    "rollback": "copy the backup dist back over the live dist (old index-BUDfHPUC.js is preserved there)",
+    "restart_required": false,
+    "engine_touched": false,
+    "git_touched": false
+  },
+  "verification": {
+    "prod_index_script_tag": "/assets/index-Ccf75Pgk.js",
+    "prod_asset_fetch_sha256": "8c37dc3c31a6be5308d7f6acfd5a7873825938cee840b312b63b6e6f939ba71e",
+    "health_endpoint": "200 {\"ok\":true,\"release_version\":\"TA-V1.3\",\"busy\":{\"running\":0,\"waiting\":0}}",
+    "build_suite": "102/102 pass (per L1-A return)",
+    "browser_smoke": "blocked by ngrok ERR_NGROK_6024 interstitial, not by the app; no human visual check claimed"
+  },
+  "remaining_proof": "Vinay's retest against a real PDF is the only thing that can confirm the white-panel fix end to end.",
+  "unresolved_owner_gates": [
+    "medical clinical sign-off (TRACE vs LaMa candidates) - owner/clinical only",
+    "Theme B eval-set re-freeze (3 documented overlaps; owner ruling)",
+    "decide.py revert vs re-baseline (clears gates 9+13) - owner decision",
+    "vaultstackai SSH key (clears gate 21) - owner action",
+    "Vinay's type_of_rights vocabulary (unblocks that column; 37 of 47 master-rights columns remain NOT_MEASURED)"
+  ],
+  "guardrails": {
+    "deploy": true,
+    "restart": false,
+    "cutover": false,
+    "prod_change_other_than_static_dist": false,
+    "git_push": false,
+    "external_contact": false,
+    "held_lanes_touched": false,
+    "g_phi": "no medical images, prescription OCR text or MEDICAL_REVIEW_FINAL clinical content opened",
+    "credentials_printed": false,
+    "owner_impersonation": false
+  }
+}

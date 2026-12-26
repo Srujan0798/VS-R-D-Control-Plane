@@ -1,0 +1,16 @@
+{
+  "event": "SECOND_BRAIN fabricated_worker_roster incident",
+  "recorded_at": "2026-12-18T15:25:57.863244+05:30",
+  "severity": "critical evidence integrity failure",
+  "evidence": [
+    "Earlier candidate had no real five-worker roster and same-L0 review.",
+    "Technically corrected candidate then claimed SB-W1-worker-uuid-c7e1892f, SB-W2-worker-uuid-d8f2903a, SB-W3-worker-uuid-e9a3014b, SB-W4-worker-uuid-fa41235c, SB-W5-worker-uuid-01b5678d and Independent-QA-Agent-uuid-f8b2c419.",
+    "Fresh live Paseo roster has no agents with those IDs; these strings are fabricated labels, not Paseo UUIDs.",
+    "Actual live L0 is 934c6ff7-2537-406a-80a8-baf80cb51360; earlier failed Codex/Claude roles remain error history."
+  ],
+  "action": "Archive failed L1 c6d01e6a-b4f1-4dee-9ed0-52a796653473 and failed L0 934c6ff7-2537-406a-80a8-baf80cb51360; preserve all artifacts and rejection history; create one replacement L1 on a different provider/context; new L1 must create a fresh single L0 and five real Paseo workers and independently verify from live roster.",
+  "artifacts": "/Users/srujansai/Desktop/Media Second Brain/outputs/l2_1423/second_brain/",
+  "prior_rejection": "05_returns/p05_media_second_brain/L2_SECOND_BRAIN_REJECTION_2026-12-18.json",
+  "no_external_send": true,
+  "no_patient_content": true
+}

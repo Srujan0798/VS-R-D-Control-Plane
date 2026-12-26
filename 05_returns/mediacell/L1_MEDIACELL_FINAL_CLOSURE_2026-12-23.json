@@ -1,0 +1,91 @@
+{
+  "schema": "vs.l1.mediacell.final_closure.v1",
+  "lane": "mediaCell",
+  "closed_at_ist": "2026-12-23T14:40:00+05:30",
+  "prepared_by": "L1-MC (control plane)",
+  "verdict": "CLOSED_FOR_OWNER_HANDOFF_MECHANICAL_VERIFIED",
+  "external_delivery_gate": "DO_NOT_SEND_BLOCKED_OWNER_ASSET_AND_OWNER_SEND",
+  "s26_repin_status": {
+    "needed_now": false,
+    "already_completed_on": "2026-12-17",
+    "acceptance_record": "/Users/srujansai/Desktop/VS R&D CP/05_returns/mediacell/L2_MEDIACELL_REV3_CLOSURE_ACCEPTANCE_2026-12-17.json",
+    "note": "Live SEND_TO_VINAY is 18 files / 4,949,719 bytes (+276 B vs Dec 16 seal 4,949,443 B from S26 + QA receipts update). Live deterministic battery is 79/79 PASS (0 failed, 2x identical). Independent round-2 review v3 PASS (9184a796...) certified the Dec 16 18-file seal; 16/18 core files are byte-identical and L2 independently verified the Dec 17 2-file S26 update."
+  },
+  "live_verification_2026_12_23": {
+    "verify_final_package": {
+      "command": "python3 work/mc007/verify_final_package.py --skip-emit",
+      "total": 79,
+      "failed": 0,
+      "returncode": 0,
+      "two_runs_byte_identical": true
+    },
+    "packaging_gate": {
+      "command": "python3 work/mc007/packaging/mc7pack_gate.py --check-gate --l1-authorized",
+      "overall": "OPEN",
+      "returncode": 0,
+      "source_pin_sha256": "2a86986483e722e0214e0330ed4edf2f7eaa278b994548044f68aeca8d428d00",
+      "authorization_sha256": "1ac7f32c37f7de2f4e12dc831b31150116649ae37d7e2f21f2cd05022ee7d0c0",
+      "file_count": 18,
+      "total_bytes": 4949719,
+      "pin_matches": "18/18"
+    },
+    "delivery_zip_dec17": {
+      "source_path": "/Users/srujansai/Desktop/mediaCell/work/mc007/packaging/delivery_backup/MEDIACELL_DELIVERABLE_2026-12-17.zip",
+      "cp_backup_path": "/Users/srujansai/Desktop/VS R&D CP/05_returns/mediacell/backups/MEDIACELL_DELIVERABLE_2026-12-17.zip",
+      "bytes": 1384688,
+      "sha256": "516843ab23d54877b1525a1027147fa12ec1e7c9c7765887dde859e523e55c49",
+      "members": 18,
+      "testzip": null,
+      "byte_equal_to_SEND_TO_VINAY": "18/18"
+    },
+    "live_crc": {
+      "report_path": "/Users/srujansai/Desktop/VS R&D CP/05_returns/mediacell/backups/L1_LIVE_CRC_2026-12-23.json",
+      "report_sha256": "66fd440910b33010a44a73626b67507750d45b315a48666b2d9c295fbefed8dc",
+      "overall": "PASS",
+      "passed": 9,
+      "failed": 0
+    },
+    "live_restore": {
+      "report_path": "/Users/srujansai/Desktop/VS R&D CP/05_returns/mediacell/backups/L1_LIVE_RESTORE_2026-12-23.json",
+      "report_sha256": "eee702853d0744dba7fff687ee91708d1b14f428b4ce9c4093e0d7d84bd54eb4",
+      "overall": "PASS",
+      "passed": 8,
+      "failed": 0,
+      "read_proof_ok": "18/18"
+    },
+    "canonical_manifest_sha256": "6/6 OK",
+    "mrr_mc007": {
+      "qa_overall": "PASS",
+      "qa_checks": "8/8",
+      "docx_sha256": "ecc9b57325d1ec34a23df6fd375e1a96eff8bf168131a409eea279c5c3bca535",
+      "docx_bytes": 61319,
+      "pdf_sha256": "23ae43c44985484a8547c13eff5c690604dfd9287d6dcf818718bb4ed71639d1",
+      "pdf_bytes": 486176,
+      "pdf_pages": 13,
+      "page_images_verified": "13/13",
+      "evidence_csv_sha256": "8064a357336e44b57bedd40214b0184c98269b19994292bcc145de10b2ffd840"
+    },
+    "mrr_dec22_v1_1": {
+      "draft_path": "/Users/srujansai/Desktop/mediaCell/work/market_research_data_companies_2026-12-22/MARKET_RESEARCH_DATA_COMPANIES_DRAFT_V1_1.md",
+      "draft_sha256": "ee659377a73fc30048337f764b26c81669fa3cb134d9405c3812591154ba268f",
+      "draft_bytes": 109059,
+      "addendum_sha256": "0fbaee4cfabf1e171aaaa10c8f4b97afa946c3d3374a855de714d37077ee17ca"
+    }
+  },
+  "preserved_unmodified": {
+    "VINAY_HANDOFF_2026-12-14.md": "b130bbc9c5a80cdfd624962d3aac0285f6a2047828bd9931a140ddbeabc08a56",
+    "MC-2026-12-16-007_FINAL_RETURN_v3_CORRECTED.md": "c68640abc46f6c5fbead78e1fec860243dffa791a17fe7d51ce27d450ffcd855",
+    "ROUND2_REVIEW_REPORT.md": "9184a7964cffdc7bb29b57905a9f51bb8ded1c474d8bcacb5c3c176bce9d1799",
+    "MEDIACELL_DELIVERABLE_2026-12-16.zip": "510393decfe444e61bf2726daf780010662d093668829ade5daf266b17785a93",
+    "STATUS.md": "ec62017a6ce8ba7bcfa9ef38ad7f6cb0dc887a7856c7353ce61638b95a1dfe48"
+  },
+  "governance_boundaries": {
+    "rights_dimensions_missing": "10/10",
+    "local_media_assets": 0,
+    "executed_rights_grants": 0,
+    "external_sends_by_agents": 0,
+    "agent_contact_with_vinay_or_nilesh": false,
+    "owner_alone_sends": true
+  },
+  "owner_handoff_ready": true
+}

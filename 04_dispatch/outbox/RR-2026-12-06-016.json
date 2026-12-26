@@ -1,0 +1,51 @@
+{
+  "packet_id": "RR-2026-12-06-016",
+  "supersedes": null,
+  "source_event_id": "2026-12-06_rr_015_verified_001",
+  "created_at": "2026-12-07T08:52:00+05:30",
+  "target_project": "rag_rl",
+  "target_agent_id": "851d23a7-0d30-48ed-9db8-270c8a6afa8b",
+  "classification": "READONLY_CENSUS",
+  "priority": "MEDIUM",
+  "summary": "Srujan directed 2026-12-06 ~20:45 IST: do not stop, keep leads working (route change if a model runs out), and 2026-12-07 08:46 IST placed the control plane on 24-hour autonomous hourly revision cycles. RR-016 censuses the RELIANCE UNKNOWN-key gap that surfaced in RR-012/RR-014 baseline accounting: 144 non-null keyed values/pages matched stored scores (136 key-equal + 8 RELIANCE UNKNOWN-key reads, none counted correct). Read-only census over the frozen RELIANCE key + stored corpus: which facts/periods carry UNKNOWN (or equivalent no-value) labels in the canonical frozen key, whether the stored corpus pages contain candidate values for those facts (page-traced, counts/values-page evidence), and what a key-completion packet would need to decide — no key edit, no binding simulation beyond tracing page values against key structure. RR-015 just proved key arithmetic is otherwise clean (sole mismatch = ULTRACEMCO 2025 +0.04).",
+  "source_evidence": {
+    "prior_packet": "RR-2026-12-06-015 (L1-verified PASS): 1,140 key entries audited; sole primary mismatch ULTRACEMCO 2025 borrowings +0.04; 8 DERIVED comparative entries lack arithmetic strings (listed)",
+    "baseline_accounting": "RR-012/RR-014 L1-verified: baseline reproduction 41 bound / 136 key-equal / 0 wrong with 144 non-null keyed values+pages matching — 8 RELIANCE UNKNOWN-key reads preserved inside the 144 and not counted correct",
+    "key_file": "Canonical RELIANCE key per keys-freeze manifest (private/boss/keys-freeze-2026-12-03.sha256, 12 files — locate exact RELIANCE path from manifest; read-only)",
+    "corpus": "Registered RELIANCE room corpus *-pages.jsonl under private/experiment/n2/pools/ or issuers-20261203/ (locate from pools.sha256 manifest / RR-008 census paths — state exact path+sha in return)"
+  },
+  "instructions": [
+    "Skill block first, then read this packet, RR-015 return (audit method + mismatch table), and the RELIANCE key file structure.",
+    "Task 1 — UNKNOWN inventory (read-only). From the canonical frozen RELIANCE key: enumerate every fact/period entry whose label/value indicates UNKNOWN/no-value (exact label strings as stored — quote them), per period x fact (total_assets/total_equity/total_borrowings + components/cash if keyed). Reconcile the count against the 8 UNKNOWN-key reads in RR-012/014 baseline accounting (136 key-equal + 8 = 144): state which entries those 8 are, or report the discrepancy plainly if the count does not reconcile.",
+    "Task 2 — Page-value trace (read-only, stored corpus only). For each UNKNOWN fact/period: search the stored RELIANCE corpus pages (same period filing pages as the key's other facts use) for candidate printed values (caption-matched numeric cells with page unit_ids + values + row labels). Report per UNKNOWN fact: candidate found (value+page+row) / no candidate page / ambiguous candidates — values quoted from stored corpus cells only, never invented. No engine run; cell-level read over stored *-pages.jsonl copies.",
+    "Task 3 — Completion-gap table (in return). Per UNKNOWN fact: key current state (label verbatim), candidate page value(s) if any, what a key-completion amendment would need to decide (value source page, unit/scope confirmation, component decomposition if DERIVED) — labelled as owner-key-decision inputs only. Explicitly separate: (a) facts where page value unambiguously exists, (b) facts where pages are silent/ambiguous, (c) facts where key UNKNOWN appears deliberate (check key notes/reading_note/equity_note fields quoted verbatim).",
+    "Task 4 — Return to experiment/RETURN.rr-2026-12-06-016.md + byte-identical CP copy 05_returns/rag_rl/RR-2026-12-06-016_return.md: UNKNOWN inventory table, per-fact trace results, sha256 ledger (key+corpus unchanged proofs), freeze checks 9/12/54, exact reproducing commands (/usr/local/bin/python3 if PyMuPDF-path imports needed — stored-corpus reads should not need it), one append-only EXPERIMENTS.md row, STATUS.log lines."
+  ],
+  "acceptance_criteria": [
+    "UNKNOWN inventory complete from canonical frozen RELIANCE key (every fact/period label verbatim) and reconciled against the 8 UNKNOWN-key reads in RR-012/014 baseline accounting (or discrepancy stated plainly).",
+    "Per UNKNOWN fact: candidate page values traced in stored corpus with unit_ids/values/row labels, or explicit no-candidate/ambiguous verdict — no invented values, no engine run.",
+    "Completion-gap classification per fact (page value exists / pages silent-or-ambiguous / deliberate-UNKNOWN per key notes) with key note quotations; recommendation labelled recommendation only.",
+    "Engine freeze 9/9, keys 12/12, pools 54/54 before/after; RELIANCE key + corpus shas unchanged (recorded); no engine/scorer/vocab/key/corpus edit; EXPERIMENTS.md append-only.",
+    "No model call/pull/download, training, GPU/MPS, git push, deletion or Vinay contact; reports/ untouched. Route contingency: if endpoint errors mid-packet, leave artefacts + STATUS line stating state and stop — L1 re-routes continuation."
+  ],
+  "deadline": null,
+  "dependencies": [
+    "Canonical frozen RELIANCE key (keys-freeze manifest) read-only",
+    "Registered RELIANCE stored corpus *-pages.jsonl read-only (locate via pools manifest; state exact path+sha)",
+    "RR-012/RR-014 baseline accounting (144 = 136 key-equal + 8 UNKNOWN reads) as reconciliation target"
+  ],
+  "excluded_scope": [
+    "Read-only census: no key completion, no key edit, no re-freeze — evidence table for owner decision only.",
+    "No binding simulation beyond tracing stored cell values to pages (no scorer runs needed).",
+    "No other rooms' UNKNOWN entries unless needed for RELIANCE reconciliation context (state if touched).",
+    "No ULTRACEMCO key correction action (RR-013/015 evidence stands; owner packet separate)."
+  ],
+  "confidence": "medium",
+  "approval_required": false,
+  "delivery_status": "completed",
+  "acknowledged": true,
+  "delivery_endpoint": "opencode/opencode/tinsel-alpha-free",
+  "l1_verification_event": "02_memory/events/2026-12-06_rr_016_verified_001.json",
+  "return_path": "05_returns/rag_rl/RR-2026-12-06-016_return.md",
+  "return_sha256": "0f84a86cfd9d252d705148a457f603cb224f5725010173f8e0324fa123fc6874"
+}

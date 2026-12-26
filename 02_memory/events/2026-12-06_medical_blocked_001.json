@@ -1,0 +1,37 @@
+{
+  "event_id": "2026-12-06_medical_blocked_001",
+  "recorded_at": "2026-12-06T10:42:00+05:30",
+  "recorder": "VS-PORTFOLIO-ORCHESTRATOR (L1, opencode session)",
+  "kind": "BLOCKED_RETURN_VERIFIED+NEXT_DIAGNOSTIC",
+  "confidence": "high",
+  "facts": [
+    {
+      "fact": "The bare-pair length>=3 tightening with NAME_SET/KINSHIP exceptions increased l2_v5 leaks from 7 to 15 and removed zero holdout_v2 predictions. The agent reverted it to the last good rule state.",
+      "source": "VS-MEDICAL-DATA-LEAD final response",
+      "classification": "FACT"
+    },
+    {
+      "fact": "L1 independently reproduced the restored state: selftest RESULT=OK; core l2/selfcheck/stress/l2_v2/l2_v3/l2_v4 all zero leaks with PHONE/ID/CONTACT recall 1.0; l2_v5 has 7 leaks and 441 predictions; l2_v6 has 1; holdout_v2 has 1 leak and 138 predictions.",
+      "source": "python3 work/scripts/redact_text.py --selftest and bash harness/probes/dev_gate.sh rerun at 2026-12-06 10:42 IST",
+      "classification": "VERIFIED"
+    },
+    {
+      "fact": "Current hashes are redact_text.py de2285bc447cadad7ae496484e04bcb6ab3caee3e5db0670f220fc225f6242df and _probe_w36a.py 5387758a3bc6a48b895c16146505c796620edb185e92fccf839486bfb3e01b02.",
+      "source": "shasum -a 256 after the gate rerun",
+      "classification": "VERIFIED"
+    }
+  ],
+  "decisions": [
+    "Record W3.6a as BLOCKED, not complete. Do not update Vinay's Medical metrics.",
+    "Authorize one bounded diagnostic cycle with pre-registered revert conditions: guarded residual OTHER handling plus per-rule attribution before trimming. Stop and return blocked if every acceptance gate does not pass."
+  ],
+  "requests": [],
+  "inferences": [],
+  "ambiguities": [
+    "No evidence yet shows which existing predictions can be removed safely to fund the holdout ceiling."
+  ],
+  "actions": [
+    "Blocked return written to 05_returns/medical_dataset/MD-2026-12-06-001_return.md.",
+    "One bounded follow-up packet MD-2026-12-06-002 prepared."
+  ]
+}

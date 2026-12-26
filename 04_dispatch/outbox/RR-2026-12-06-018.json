@@ -1,0 +1,50 @@
+{
+  "packet_id": "RR-2026-12-06-018",
+  "supersedes": null,
+  "source_event_id": "2026-12-06_rr_017_verified_001",
+  "created_at": "2026-12-07T09:01:00+05:30",
+  "target_project": "rag_rl",
+  "target_agent_id": "03663c82-870b-4f32-a8d1-9b3a9be79cdf",
+  "classification": "CANDIDATE_MEASUREMENT",
+  "priority": "MEDIUM",
+  "summary": "Srujan directed 2026-12-06 ~20:45 IST: do not stop, keep leads working (route change if a model runs out), and 2026-12-07 08:46 IST: 24-hour autonomous hourly revision cycles. RR-018 scores the RR-017 draft RELIANCE key completion in simulation: run the frozen scorer resolve path over RELIANCE corpus copies with (a) canonical key (control — must reproduce frozen RELIANCE baseline: bound 2/3 in 2023 via missing_bindings reads, 8 UNKNOWN-read bindings in 2024/2025 accounting per RR-016, 0 wrong) and (b) draft key substituted in-memory/copied key dir only, reporting per-fact bound/correct/wrong vs draft values. This quantifies exactly what adoption (owner packet, incl. freeze-manifest decision) would change — no canonical key, corpus, engine or scorer file is edited; draft key file is read as data input to the simulation harness copy only.",
+  "source_evidence": {
+    "prior_packet": "RR-2026-12-06-017 (L1-verified PASS): draft sidecar private/tmp/rr017/RELIANCE.key-completion-DRAFT.json (sha256 46f207c16bc8f61eced1b99efe921e5158ab98f0fa701905fd0ae51f24d75ef1); 11/12 facts filled SOURCE/DERIVED with page evidence, 2025 cash UNKNOWN-pending; schema identical to canonical; canonical sha 147aacff... unchanged",
+    "rr016_traces": "RR-2026-12-06-016 (L1-verified): 12 UNKNOWN facts traced to pages (2025 p12 assets 1950121/equity 1009626/borrowings 236899+110631; 2024 p16 equity 925788/cash 97225/borrowings 324622/assets twin 1755986; 2023 comparative col3 values); 2025 cash ambiguous (106502 garbled I! row)",
+    "simulation_pattern": "RR-008/011/012 harness: baseline reproduction halt required (41 bound / 136 key-equal / 0 wrong over 19 rooms with canonical keys incl. RELIANCE-as-is), variants over copies only",
+    "frozen_baseline": "RELIANCE in stored scores: bound 2/3 (2023), 0 wrong; 8 UNKNOWN-key reads counted in 144 non-null keyed values (RR-012/014 L1-verified accounting)"
+  },
+  "instructions": [
+    "Skill block first, then read this packet, RR-017 return (draft diff + self-audit), RR-016 return (traces), and the simulation harness RR-012 used (private/tmp/rr012/simulate.py pattern — import read-only, write new rr018 driver files).",
+    "Task 1 — Pre-register before simulating (experiment/PREREG.reliance-draft-score-v18.2026-12-07.md): exact simulation arms (control canonical key; draft key), the halt condition (control must reproduce frozen baseline 41/136/0 over 19 rooms AND RELIANCE-as-is bound/correct/wrong per stored scores before any draft number is presented), and per-fact success reading (draft fact counts correct only if engine read equals draft value exactly at 2dp; UNKNOWN-pending cash counts as unbound, never correct).",
+    "Task 2 — Simulate RELIANCE only with draft key. Point the frozen scorer resolve path at a copied key directory containing ONLY the draft RELIANCE key substituted (all other keys canonical copies), over RELIANCE corpus copies: per period/fact report engine read value (or refusal reason class), draft key value, match/wrong/unbound verdict with page unit_id. Expected shape from RR-016 traces (assets/equity/cash SOURCE binds where classification reached them; borrowings DERIVED sums; cash 2025 unbound UNKNOWN-pending) — measure, don't assume: any deviation from trace expectation is reported as measured.",
+    "Task 3 — Blast-radius guard. Run the same draft-key substitution over the other 18 rooms as control-nochange proof (their scores must be identical arm-for-arm — draft key file only differs for RELIANCE, so any other-room delta indicates harness leakage and must be reported as harness failure, halting claims). Report 19-room totals under draft key vs canonical baseline (bound/correct/wrong deltas) with every wrong bind verbatim.",
+    "Task 4 — Return to experiment/RETURN.rr-2026-12-06-018.md + byte-identical CP copy 05_returns/rag_rl/RR-2026-12-06-018_return.md: preregistration ordering proof (mtime/sha before simulation outputs), control reproduction table, per-fact draft simulation results, adoption-evidence summary labelled recommendation only (incl. freeze-manifest inclusion decision for RELIANCE), sha256 ledger proving canonical key + corpus + all frozen artefacts unchanged, freeze checks 9/12/54, exact reproducing commands (/usr/local/bin/python3 where needed), one append-only EXPERIMENTS.md row, STATUS.log lines."
+  ],
+  "acceptance_criteria": [
+    "Preregistration written before simulation with halt condition (baseline 41/136/0 + RELIANCE-as-is reproduction) declared; mtime/sha ordering proven in return.",
+    "Control arm reproduces frozen RELIANCE baseline exactly (bound/correct/wrong per stored scores) before draft numbers presented; any mismatch halts draft claims for affected scope, reported plainly.",
+    "Draft arm per-fact results verbatim (value/page/verdict per fact-period; cash 2025 = unbound UNKNOWN-pending if still unread); every wrong bind named with delta — paisa near-misses count wrong.",
+    "19-room totals under draft key vs canonical with other-18-rooms-identical proof (no harness leakage); adoption stated as owner decision requiring canonical-key replacement + freeze-manifest inclusion packet.",
+    "Canonical RELIANCE key (147aacff...), corpus (d7592ede... is ULTRACEMCO — use RELIANCE corpus sha from RR-016 return), engine freeze 9/9, keys freeze 12/12, pools 54/54 all unchanged (proven); no engine/scorer/vocab/key/corpus edit (copies/simulation only); EXPERIMENTS.md append-only; no model call/pull/download/training/GPU/push/deletion/Vinay contact; reports/ untouched."
+  ],
+  "deadline": null,
+  "dependencies": [
+    "Draft key sidecar private/tmp/rr017/RELIANCE.key-completion-DRAFT.json (RR-017, L1-verified) as simulation input copy",
+    "Registered RELIANCE corpus + frozen scorer resolve path (RR-008 pattern, imports read-only)",
+    "Canonical keys for other 18 rooms read-only for blast-radius control"
+  ],
+  "excluded_scope": [
+    "Simulation only: no canonical key replacement, no freeze-manifest edit, no adoption.",
+    "RELIANCE only: no other room's key completion or scope work in this packet.",
+    "No tolerance-based correctness: exact 2dp equality only, near-misses are wrong binds with deltas.",
+    "No edits outside private/tmp/rr018/, experiment/RETURN.rr-2026-12-06-018.md, harness/EXPERIMENTS.md append and STATUS.log."
+  ],
+  "confidence": "medium",
+  "approval_required": false,
+  "delivery_status": "completed",
+  "acknowledged": true,
+  "l1_verification_event": "02_memory/events/2026-12-06_rr_018_verified_001.json",
+  "return_path": "05_returns/rag_rl/RR-2026-12-06-018_return.md",
+  "return_sha256": "6cfceda9edde57bb14c8c1e529281e0d798790dc3757c0ba9789a77e4b5b2619"
+}

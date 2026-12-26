@@ -1,0 +1,65 @@
+{
+  "observation_run": {
+    "target": "Nilesh SceneSeek implementation at http://127.0.0.1:8100 via authorized SSH tunnel",
+    "tunnel_command": "ssh -i ~/.ssh/vinay_ocr_rsa -o StrictHostKeyChecking=no -o ExitOnForwardFailure=yes -N -L 127.0.0.1:8100:127.0.0.1:8100 srujan@100.105.243.101",
+    "timestamp": "2026-12-15T00:15:00+05:30",
+    "status": "SUCCESSFULLY_INSPECTED_READ_ONLY"
+  },
+  "http_evidence": {
+    "health_endpoint": {
+      "url": "http://127.0.0.1:8100/health",
+      "status_code": 200,
+      "response_json": {
+        "status": "ok",
+        "qdrant": true,
+        "embed_server": true,
+        "ollama": true,
+        "vlm_model": "qwen2.5vl:7b",
+        "vlm_model_present": true,
+        "asr_enabled": true,
+        "asr": true,
+        "asr_model": "large-v3",
+        "asr_model_present": true,
+        "index_version": "v1-265c154facf4"
+      }
+    },
+    "videos_endpoint": {
+      "url": "http://127.0.0.1:8100/videos",
+      "status_code": 200,
+      "indexed_videos_count": 12,
+      "sample_videos": [
+        "16_Maa_Mummy_Aur_Achaar_Short_Film.mp4",
+        "05_Uniform_Emotional_Story_Poor_Girl.mp4",
+        "03_THE_BARBERSHOP.mp4",
+        "Jetha And Daya To Test / Taarak Mehta Ka Ooltah Chashmah"
+      ]
+    },
+    "search_endpoint": {
+      "url": "http://127.0.0.1:8100/search",
+      "method": "POST",
+      "payload_tested": {"query": "test", "top_k": 5},
+      "status_code": 200
+    }
+  },
+  "features_observed": [
+    "FastAPI backend with OpenAPI documentation (/docs, /openapi.json)",
+    "Qdrant vector storage integration",
+    "Ollama VLM integration (qwen2.5vl:7b)",
+    "Whisper ASR integration (large-v3 model)",
+    "Indexed video library with segment breakdowns and speech chunk statuses"
+  ],
+  "comparison_cases_and_limitations": {
+    "comparison_with_vaultstack_demo": "Nilesh's build indexes 12 production-scale short films and episodes (~1027s max duration, Qdrant-backed), whereas our bounded demo used 3 public clips (180 frames).",
+    "limitations": "Some video segments had failures/warnings during background processing, indicating robustness challenges on longer full-length episodes."
+  },
+  "chat_delta_integration": {
+    "timestamp_range": "2026-12-14T23:31 - 23:38",
+    "key_insights": [
+      "Nilesh observed Qwen-VL was significantly stronger than SigLIP in visual captioning accuracy during his benchmarks.",
+      "Proposed method: calibrated score fusion formula between SigLIP and Qwen outputs.",
+      "Recognized need for careful handling of multimodal query routing between speech (ASR) and visual search channels.",
+      "Proposed adding a top-10 reranker model over retrieved clips as a next-stage refinement."
+    ],
+    "status": "TREATED_AS_NEXT_STAGE_METHOD_INPUTS_NOT_ACCEPTED_IMPROVEMENTS"
+  }
+}

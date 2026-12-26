@@ -1,0 +1,95 @@
+{
+  "event_id": "2026-12-25_2040_medrx05_corrective_executed_trace_candidate_found_token_plan_exhausted",
+  "timestamp_ist": "2026-12-25T20:40:00+05:30",
+  "timestamp_utc": "2026-12-25T15:10:00Z",
+  "recorded_by": "VS-L2-ORCHESTRATOR",
+  "agent_id": "2a3aa31c-bfa3-4bac-8c7e-f7277890d696",
+  "lane": "MEDICAL_CLOSE",
+  "project": "medical_dataset",
+  "subtrack": "MED-RX-05",
+  "event_type": "corrective_executed_and_verified_plus_new_candidate",
+  "severity": "P1",
+  "r1_quarantine": {
+    "status": "DONE",
+    "path": "Med Dataset/work/MED-RX-05_QUARANTINED_2026-12-25/",
+    "files": 10,
+    "contents": ["5 v1 PNGs", "5 review-package PNGs (byte-identical pairs)", "quarantine_manifest.json", "MANIFEST.sha256", "POINTERS_TO_LAMA_LINE.md"],
+    "deleted_anything": false,
+    "originals_untouched": true
+  },
+  "r2_reemit": {
+    "status": "DONE_AND_L2_VERIFIED",
+    "path": "Med Dataset/work/MED-RX-05_reemitted_2026-12-25/",
+    "dimensions": {"RX-01": "1132x1600 EXACT", "RX-02": "1147x1600 EXACT", "RX-03": "1146x1600 EXACT", "RX-04": "1142x1600 EXACT", "RX-05": "1145x1600 EXACT"},
+    "geometry_defect_B_closed": true,
+    "black_fraction_percent": {"originals": [1.68, 1.66, 1.69, 1.60, 1.71], "reemitted": [1.24, 1.17, 1.13, 1.04, 1.19]},
+    "changed_pixels_percent": "1.31-1.51",
+    "verified_by": "L2 recomputation, no image opened"
+  },
+  "new_candidate_trace_23dec": {
+    "path": "Med Dataset/work/rx_real_from_reviews_2026-12-17/redacted_v2/",
+    "files": "RX-0{1..5}.png and IMG-20261215-WA000{2..6}.png (both naming conventions present)",
+    "dimensions": "EXACT original on all five",
+    "black_fraction_percent": [1.44, 1.52, 1.55, 1.47, 1.57],
+    "changed_pixels_outside_region_percent": 0.0,
+    "method": "V6 non-generative: aligned same-form median template + certified texture transfer",
+    "significance": "This is the V6 method of record. The LaMa line is generative and conflicts with review rule R14 and V6 section 4 A5, independent of the owner escalation.",
+    "verified_by": "L2 recomputation, no image opened",
+    "accepted": false
+  },
+  "open_items": {
+    "R3_mask_detection_evidence": "NOT CLOSED - machinery exists but deliverable line never re-QAed with per-mask detection evidence; hand-typed-coordinate admission not cured for every field",
+    "R4_true_size_reinspection": "NOT DONE - 8 FAIL regions were 4x4 to 30x15 px crops; verdicts withdrawn, regions marked NOT_INSPECTED",
+    "track_A_ocr": "NOT VERIFIED on any current candidate; no human gold; no accuracy claim permitted",
+    "v6_f01_f15_ledger": "STILL REQUIRED",
+    "rx_template_strip_script": "DOES NOT EXIST (plan only)",
+    "extraction_schema_validator": "NOT LOCATED",
+    "human_visual_review": "NEVER PERFORMED BY ANYONE",
+    "clinician_gold": "NONE EXISTS"
+  },
+  "infrastructure_blocker": {
+    "error": "2056 Token Plan usage limit reached",
+    "impact": "All three L2 read-only source sweeps failed on 25 Dec; one L2 turn errored mid-flight",
+    "blocks": "Deep corpus sweeps the owner requested",
+    "resolution": "OWNER BILLING ACTION - plan restoration"
+  },
+  "theme_a": {
+    "l1_a_caught_l0_a_miscount": "L0-A claimed '7 NEEDS_REVIEW, 4 FOUND, 1 unchanged'; actual disk FOUND x7, NEEDS_REVIEW x5",
+    "nilesh_delta_theme_a": "NOT DELIVERED - the only outbox Nilesh file is a Theme B delta",
+    "l2_queued_gaps": ["Theme A Nilesh delta produced locally, no send", "missing {path, byte_size, sha256} self-summary in wrong_field_correction_pairs.json", "factual brief on Vinay's unanswered 18 Dec ContextGem/LexNLP question for owner to send"],
+    "l1_a_status": "running"
+  },
+  "fleet_state_at_event": {
+    "L1-A_0bb2c9ae": "running",
+    "L1-MED_23cd346f": "idle, waitingOn 1",
+    "L0-MED_437ba90f": "running",
+    "L1-B_1e8cc17e": "idle, finished, all open items owner-gated",
+    "L1-SB_e0aedde9": "closed, lane complete",
+    "L1-MC_1daba984": "archived, stood down permanently",
+    "wakes_sent_this_tick": 0
+  },
+  "production_probes": {
+    "theme_a": {"/": 200, "/api/health": 200, "/api/runs": 401},
+    "theme_b": {"/": 200, "/healthz": 200, "/api/health": 401, "uptime_sec": 175389.6, "expected_uptime_sec": 175389.8, "drift_sec": 0.2, "restarts": 0},
+    "url_rotation": "none - both serving, no CURRENT_URL.txt"
+  },
+  "hard_limits_observed": {
+    "no_image_opened": true,
+    "no_clinical_text_copied": true,
+    "no_credentials_printed": true,
+    "no_external_contact": true,
+    "no_git_push": true,
+    "no_held_lane_touched": true,
+    "no_worker_dispatch_or_model_routing": true
+  },
+  "release_status": "BLOCKED_PENDING_OWNER_VISUAL_AND_CLINICAL_REVIEW",
+  "g_phi_incident_status": "NOT CLOSED (MEDICAL_REVIEW_FINAL owner ruling pending)",
+  "owner_decisions_pending": [
+    "Which candidate enters visual review first: 23 Dec non-generative TRACE (V6 method of record) vs today's LaMa re-emit",
+    "Visual sign-off at native resolution, per image",
+    "Independent clinician/pharmacist gold transcription",
+    "Quarantine disposition for the black-paint package",
+    "Token plan restoration",
+    "Credential rotation (nvapi key, ngrok keys, Tailscale password, TOTP seed, HF token) - still unrotated"
+  ]
+}

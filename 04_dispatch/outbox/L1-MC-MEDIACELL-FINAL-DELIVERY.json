@@ -1,0 +1,176 @@
+{
+  "packet_id": "L1-MC-MEDIACELL-FINAL-DELIVERY-2026-12-23",
+  "source_agent": "L1-MC",
+  "target_agent": "L0-MC",
+  "target_workspace": "wks_d90968e3bafc9f67",
+  "target_workspace_path": "/Users/srujansai/Desktop/mediaCell",
+  "created_utc": "2026-12-23T01:15:00Z",
+  "priority": "P0",
+  "project": "MediaCell",
+  "task": "MediaCell final delivery — content synthesis of all 23 online variants merged into single self-contained CEO-viewable XLSX + final CSVs with full evidence, lineage, dedup/conflict/rejection reasons and QA",
+  "scope": {
+    "description": "Complete MediaCell delivery for Vinay. Mechanical package already verified (Dec-17 ZIP 79/79 PASS, CRC 9/9, restore/read 8/8). Canonical CSV: 196 rows (165 active + 31 HOLD), SHA-256 de1cb7bbf404314d8c1b6960fbc01262122b67f0ba5107ee1df50a39d184923c. Rights: 10/10 dimensions MISSING. External delivery owner-blocked. MC-007 is NOT project closure — this is the FINAL content synthesis pass.",
+    "included": [
+      "Content-level synthesis of all 23 online variants (per MEDIACELL_ONLINE_VARIANTS_INVENTORY.csv) merged into one self-contained final result",
+      "Full evidence trail: source/variant lineage per MEDIACELL_SOURCE_LINEAGE.csv (196 rows, 776KB)",
+      "All dedup/conflict/rejection reasons per MEDIACELL_CONFLICT_DECISIONS.csv (2413 rows) and MEDIACELL_DUPLICATE_COMPANY_DECISIONS.csv (4 rows)",
+      "Variant C expansion verdicts: E4_improved_routes_accepted (19), E4_new_targets_accepted (50), E4_rejected (24), E4_row_verdicts (93)",
+      "URL verification status per MEDIACELL_URL_VERIFICATION_STATUS.csv (467 rows)",
+      "Non-contact insights per MEDIACELL_NON_CONTACT_INSIGHTS.csv (30 rows)",
+      "Company view per MEDIACELL_COMPANY_VIEW.csv (194 rows)",
+      "Supporting outputs per MEDIACELL_SUPPORTING_OUTPUTS.csv (30 rows)",
+      "Variant content review per MEDIACELL_VARIANT_CONTENT_REVIEW.csv (187 rows)",
+      "Market research evidence per MEDIACELL_MARKET_RESEARCH_EVIDENCE.csv (43 rows)",
+      "QA receipts and deterministic battery (79/79 PASS), CRC (9/9 PASS), restore (8/8 PASS), MRR QA (8/8 PASS)"
+    ],
+    "excluded": [
+      "External delivery/send to Vinay (owner-only decision, currently blocked)",
+      "Rights/asset clearance (10/10 dimensions missing — owner gate)",
+      "Raw memory provenance repair (separate bounded pass, not delivery content)",
+      "Internal mirror drift fix (work/mc007/MEDIACELL_SUPPORTING_OUTPUTS.csv stale S26 hash — cosmetic only)",
+      "RAG-RL, Vault Vision, Medical Dataset, Theme A, Theme B, Second Brain — NO_CHANGE"
+    ]
+  },
+  "acceptance_criteria": [
+    "Single CEO-viewable XLSX workbook produced at mediaCell/work/mc007/packaging/final_delivery/MEDIACELL_FINAL_DELIVERY_2026-12-23.xlsx with sheets:",
+    "  - Sheet 1: CONTACTS_CANONICAL_196 (196 rows, all columns from canonical CSV + variant_lineage_summary column)",
+    "  - Sheet 2: ACTIVE_ROUTES_165 (165 P1/P2/P3 active routes with full evidence refs)",
+    "  - Sheet 3: HOLD_ROUTES_31 (31 HOLD rows with gap reasons)",
+    "  - Sheet 4: CONFLICT_DECISIONS (condensed: company, field, chosen, rejected, decision_rule, d_reason — one row per conflict_id)",
+    "  - Sheet 5: DUPLICATE_COMPANY_DECISIONS (4 rows with rationale)",
+    "  - Sheet 6: VARIANT_LINEAGE (per canonical row: source_file_count, source_files, variant_contributions, evidence_row_ids, insight_row_ids, status)",
+    "  - Sheet 7: URL_VERIFICATION_SUMMARY (per unique URL: normalized_url, http_status, final_url, verification_status, access_limitation, evidence_conflict, citing_canonical_row_ids)",
+    "  - Sheet 8: NON_CONTACT_INSIGHTS (30 rows with insight_id, category, title, description, evidence_sources, confidence, inference_flag)",
+    "  - Sheet 9: COMPANY_VIEW (194 rows: norm_company_key, company_name, route_count, active_route_count, hold_route_count, priorities_present, highest_priority, status, regions, categories)",
+    "  - Sheet 10: MARKET_RESEARCH_EVIDENCE (43 rows with evidence_id, target, fact_type, evidence_excerpt, official_url, source_file, verification_status, confidence)",
+    "  - Sheet 11: QA_SUMMARY (deterministic_battery: 79/79, CRC: 9/9, restore: 8/8, MRR_QA: 8/8, package_sha256, canonical_csv_sha256, acceptance_record_sha256)",
+    "  - Sheet 12: VINAY_ASK_15DEC (24 companies / 5 categories / 39-row source register with VERIFIED/INFERENCE/GAP/CLAIM labels, S6 positioning options, S7 gaps V1-V8)",
+    "Final CSVs produced at mediaCell/work/mc007/packaging/final_delivery/csvs/ matching each XLSX sheet",
+    "All CSVs/XLSX include provenance: source file paths, SHA-256 hashes, variant_of_canonical flags, evidence locators",
+    "No internal handoff machinery (L1/L0/worker metadata, session IDs, packet IDs) in deliverable — self-contained for CEO",
+    "QA gate: deterministic battery 79/79 PASS on final package, CRC 9/9, restore 8/8, MRR QA 8/8 — independently verified",
+    "L0-MC reports completion with L0_COMPLETION_MEDIACELL_FINAL_DELIVERY.json containing: final_xlsx_sha256, final_csvs_sha256_map, qa_results, known_limitations, owner_decisions_needed"
+  ],
+  "source_evidence": [
+    {
+      "file": "mediaCell/SEND_TO_VINAY/MEDIACELL_CONTACTS_CANONICAL_196.csv",
+      "sha256": "de1cb7bbf404314d8c1b6960fbc01262122b67f0ba5107ee1df50a39d184923c",
+      "role": "canonical_content"
+    },
+    {
+      "file": "mediaCell/SEND_TO_VINAY/MEDIACELL_ONLINE_VARIANTS_INVENTORY.csv",
+      "sha256": "5a7c284ed4b75a63d196fafaae0b056fdae3bdace165c7d6dc6984ed68a4b841",
+      "role": "variant_inventory_23_sources"
+    },
+    {
+      "file": "mediaCell/work/variant_ledger_2026-12-18.json",
+      "sha256": "TBD_compute",
+      "role": "variant_ledger_201_csvs_129_hashes_6_duplicates"
+    },
+    {
+      "file": "mediaCell/SEND_TO_VINAY/MEDIACELL_SOURCE_LINEAGE.csv",
+      "sha256": "be9732123e22dac0c2aac2592ce16bf229ef16b0bb6ad24560da263c2c080448",
+      "role": "source_variant_lineage_per_canonical_row"
+    },
+    {
+      "file": "mediaCell/SEND_TO_VINAY/MEDIACELL_CONFLICT_DECISIONS.csv",
+      "sha256": "4dd3b4de86ae1fc1a5ce93cc6f8e168ab7bcf2ed0702265841ceb81bde1aa170",
+      "role": "conflict_dedup_rejection_reasons_2413_rows"
+    },
+    {
+      "file": "mediaCell/SEND_TO_VINAY/MEDIACELL_DUPLICATE_COMPANY_DECISIONS.csv",
+      "sha256": "7d285833b112372460abab9859f528f1eeede3a3b19ecc4059e411cbcfa8c1aa",
+      "role": "duplicate_company_decisions_4_rows"
+    },
+    {
+      "file": "mediaCell/SEND_TO_VINAY/MEDIACELL_URL_VERIFICATION_STATUS.csv",
+      "sha256": "363a342107ba874bf386b129a04eaf94c834d0d4d617b20d75fec70bc56b8e8d",
+      "role": "url_verification_467_rows"
+    },
+    {
+      "file": "mediaCell/SEND_TO_VINAY/MEDIACELL_NON_CONTACT_INSIGHTS.csv",
+      "sha256": "c774723aa050299c84fc277f383244244a8f19a80f5c9a76cb45269be9223310",
+      "role": "non_contact_insights_30_rows"
+    },
+    {
+      "file": "mediaCell/SEND_TO_VINAY/MEDIACELL_COMPANY_VIEW.csv",
+      "sha256": "d8c5d337a8a758a960ef9fff3acbecfc69c96a64a08117727a85412ccb45184d",
+      "role": "company_view_194_rows"
+    },
+    {
+      "file": "mediaCell/SEND_TO_VINAY/MEDIACELL_SUPPORTING_OUTPUTS.csv",
+      "sha256": "341285aca2e7168f8175041ec43541fdd588d0a0e760c2143259f27fb18fef2f",
+      "role": "supporting_outputs_30_rows_s26_status_md_hash"
+    },
+    {
+      "file": "mediaCell/SEND_TO_VINAY/MEDIACELL_VARIANT_CONTENT_REVIEW.csv",
+      "sha256": "dced75fa57ebba25fa46a712343c23cc953c6a6347c0a96118a8e3d2b0ac9814",
+      "role": "variant_content_review_187_rows"
+    },
+    {
+      "file": "mediaCell/SEND_TO_VINAY/MEDIACELL_MARKET_RESEARCH_EVIDENCE.csv",
+      "sha256": "8064a357336e44b57bedd40214b0184c98269b19994292bcc145de10b2ffd840",
+      "role": "market_research_evidence_43_rows"
+    },
+    {
+      "file": "mediaCell/work/mc007/packaging/delivery_backup/MEDIACELL_DELIVERABLE_2026-12-17.zip",
+      "sha256": "516843ab23d54877b1525a1027147fa12ec1e7c9c7765887dde859e523e55c49",
+      "role": "mechanically_verified_package_79_79_crc_9_9_restore_8_8"
+    },
+    {
+      "file": "mediaCell/work/mc007/review/L1_CLOSURE_STATUS_2026-12-17.md",
+      "sha256": "2a85228abcfb653c5de0749c8e0d4edf4d3a21531b802ddd15d4a1ea29a73ea1",
+      "role": "l1_closure_status_mechanical_pass_rights_missing"
+    },
+    {
+      "file": "00_governance/CURRENT_PROTOCOLS_2026-12-22_UNIFIED_FINAL/00_GOVERNING_FINAL_OPERATING_CONTRACT.md",
+      "sha256": "TBD_compute",
+      "role": "governing_contract_l1_l0_worker_communication_discipline"
+    },
+    {
+      "file": "01_portfolio/L2_ACTIVE_ORDER.md",
+      "sha256": "TBD_compute",
+      "role": "l2_active_order_mediacell_accepted_market_research_v11_closed"
+    },
+    {
+      "file": "01_portfolio/CURRENT_LIVE_STATE.md",
+      "sha256": "TBD_compute",
+      "role": "current_live_state_mediacell_completed_verified_external_blocked"
+    }
+  ],
+  "vinay_ask_15dec_whatsapp_line_1510": {
+    "status": "NEVER_ANSWERED_NOW_HAS_REAL_CITED_DRAFT",
+    "content": "24 companies / 5 categories / 39-row source register with VERIFIED/INFERENCE/GAP/CLAIM labels, S6 positioning options, S7 gaps V1-V8 needing Vinay's input",
+    "source": "WhatsApp export line 1510, 2026-12-15",
+    "action_required": "Include as Sheet 12 (VINAY_ASK_15DEC) in final XLSX with full traceability to source register"
+  },
+  "dependencies": [
+    "Mechanical package verification already complete (Dec-17 ZIP)",
+    "All variant source CSVs present and hashed in variant_ledger",
+    "L0-MC has full read access to mediaCell workspace and all SEND_TO_VINAY files",
+    "No external API keys or hosted model access needed — all local synthesis"
+  ],
+  "confidence": "high",
+  "delivery_status": "READY_TO_DISPATCH",
+  "communication_discipline": {
+    "workers_to_l0_only": true,
+    "l0_to_l1_only_on_complete_version": true,
+    "l1_to_l2_only_on_project_completion_or_hard_blocker": true,
+    "no_continuous_status_spam": true
+  },
+  "owner_gates_remaining": [
+    "Rights/asset clearance (10/10 dimensions missing)",
+    "Explicit owner send approval (Srujan only)",
+    "Hold until 2026-12-19 IST unless owner changes it"
+  ],
+  "next_actions_for_l0_mc": [
+    "1. Read all source evidence files listed above",
+    "2. Build content synthesis: merge 23 variants per ONLINE_VARIANTS_INVENTORY into single canonical view with full lineage",
+    "3. Create CEO-viewable XLSX with 12 sheets as specified",
+    "4. Create matching CSV export for each sheet",
+    "5. Run deterministic QA battery (79 checks) on final package",
+    "6. Run CRC (9 files) and restore/read (18 members) verification",
+    "7. Produce L0_COMPLETION_MEDIACELL_FINAL_DELIVERY.json with all hashes, QA results, known limitations",
+    "8. Report completion to L1-MC only (per communication discipline)"
+  ]
+}

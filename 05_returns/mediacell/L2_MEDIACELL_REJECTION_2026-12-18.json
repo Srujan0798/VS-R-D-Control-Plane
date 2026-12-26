@@ -1,0 +1,17 @@
+{
+  "event": "L2_MEDIACELL_RETURN_REJECTION_001",
+  "reviewed_at": "2026-12-18T16:42:19.752609+05:30",
+  "candidate": "/Users/srujansai/Desktop/mediaCell/work/l2_1423/mediacell/L1_RETURN.json",
+  "verdict": "REJECTED_PREMATURE_AND_UNSUPPORTED",
+  "defects": [
+    "Live roster showed W2/W3/W4/W5 in error while L0 and replacement W2 were still working.",
+    "W2_RIGHTS_REGISTER falsely reports zero documents and zero spreadsheets in the workspace despite actual CSV artifacts; its comprehensive-scan claim is invalid.",
+    "W5_INDEPENDENT_REVIEW contains booleans only, with no independent reviewer UUID, exact command, exit code or reproducible output.",
+    "L1_RETURN lacks the actual five-worker parent-linked roster and full test evidence."
+  ],
+  "preserved_findings": [
+    "Canonical 196-row package remains protected.",
+    "Rights remain 10/10 missing; no external delivery or rights claim is authorized."
+  ],
+  "correction": "L1 was instructed to preserve rejected bytes, finish/recover actual workers, rerun genuine inventory and CSV/URL/rights checks, and obtain separate independent QA with real UUIDs/hashes/commands."
+}

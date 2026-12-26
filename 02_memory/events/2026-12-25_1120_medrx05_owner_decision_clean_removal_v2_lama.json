@@ -1,0 +1,31 @@
+{
+  "event_id": "2026-12-25_1120_medrx05_owner_decision_clean_removal_v2_lama",
+  "date": "2026-12-25T11:20Z",
+  "actor": "VS-L2-ORCHESTRATOR (2a3aa31c)",
+  "trigger": "Direct owner message 25 Dec 2026 (furious) demanding natural clean PII removal on MED-RX-05; no black/white/blur fill of any kind",
+  "owner_decision": {
+    "status": "FINAL — recorded 25 Dec 2026",
+    "rule": "Track B image de-identification = natural clean ink removal only; target handwriting/PII must look like it was never on the paper. Banned: black fill, white paste, blur, colored bands, stickers, visible patches of any kind.",
+    "verbatim_backing": [
+      "raw.md O-0996 L84007: removed region must blend naturally with surrounding paper, without cropping, black blocks, obvious masks",
+      "raw.md O-1002 L84125: mark must disappear as though it were naturally absent; L84321 visible patch/overlay = FAIL",
+      "raw.md O-1013 L85525: No crop. No black cover. No white paste. No broad blur",
+      "raw.md O-1015 L85748: P0-A replace Telea with LaMa (big-lama) via IOPaint/lama-cleaner",
+      "raw.md O-1020 L86150-L86156: complete natural page, only unwanted info gone"
+    ]
+  },
+  "state_change": {
+    "v1_status": "SUPERSEDED — work/MED-RX-05/ outputs carried solid black fill [0,0,0] over 45 boxes (verified in boxes/*_extended.json top-level fill and by L1-MED on-disk audit 25 Dec). Not to be run again. Quarantine-with-manifest pending owner sign-off on v2.",
+    "v2_status": "VERIFIED ON DISK by L1-MED 25 Dec — Med Dataset/work/MED-RX-05_v2/: RX-01..05_lama.png (real LaMa big-lama inpainting, ink-tight per-word masks 1.78-2.14% page coverage, 0 near-black regions), RX-01..05.txt de-identified extracts, masks/, per-region QA reports. Weights: ~/.cache/torch/hub/checkpoints/big-lama.pt, 196MB, SHA-256 7ba7aa7ac37a4d41fdbbeba3a2af7ead18058552997e3a3cd1a3b2210c9e6b4c. Originals immutable (SHA-256 re-verified 5/5).",
+    "v3_status": "Visual-QA contract issued by L2 to L1-MED 25 Dec ~11:06Z (message fcb99917-132a-442d-ba04-26b995c75189): O-1002 full-res inspection per region, local qwen2.5vl loopback-only vision QA, fallback ladder (LaMa re-run -> color_threshold_inpaint benchmark winner), local-only side-by-side sheet for owner eyes, canonical pointer update + v1 quarantine after owner sign-off. L0-MED running 11:14Z.",
+    "benchmark_context": "Dec 22 benchmark: clean-removal winner 99.90% removal / 6px collateral vs solid-fill 95.74% / 7123px collateral; RECOMMENDATION_MEMO 'owner decision pending' state closed by owner decision."
+  },
+  "gates_unchanged": [
+    "Owner visual sign-off on v2 = acceptance gate; nothing ships or is sent externally without it",
+    "Privacy/clinical review and independent reviewer designation remain owner-held",
+    "MEDICAL_REVIEW_FINAL incident G-PHI NOT CLOSED",
+    "No external contact with Vinay/Nilesh/Harshil"
+  ],
+  "privacy": "No patient images, no prescription OCR text, no clinical content copied into this event or any control-plane doc. Region counts and hashes only.",
+  "not_measured": "Naturalness/visual quality of v2 outputs NOT MEASURED until v3 QA and owner eyes return."
+}

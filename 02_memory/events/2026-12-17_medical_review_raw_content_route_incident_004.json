@@ -1,0 +1,33 @@
+{
+  "event_id": "2026-12-17_medical_review_raw_content_route_incident_004",
+  "event_type": "HOSTED_CONTEXT_REVIEW_CONTENT_EXPOSURE",
+  "recorded_at": "2026-12-17T17:25:00+05:30",
+  "status": "OPEN_OWNER_DISPOSITION_REQUIRED",
+  "summary": "Interactive L2 inspected owner-supplied raw medical review documents before recognizing that they contained patient-identifying values. The content entered hosted model context through the Read tool. No clinical values are reproduced in this event.",
+  "sources": [
+    {
+      "path": "/Users/srujansai/Desktop/Med Dataset/_inbox_from_L1/reviews_2026-12-17/MED-RX-05_REVIEW_RESPONSE_v2.md",
+      "sha256": "06a16402b797b65b4874083f902394dd7755895b8ea0dbb4505e99d98fe0b11c",
+      "issue": "Contained patient-linked field values in reviewer findings"
+    },
+    {
+      "path": "/Users/srujansai/Desktop/Med Dataset/_inbox_from_L1/reviews_2026-12-17/MED_RX_05_REVIEW.md",
+      "sha256": "db51e7d19228bc0b43ed464a57d592161bda6567706aaee6ba3de13dc0e3e205",
+      "issue": "Contained direct patient identifiers and clinical line review content"
+    }
+  ],
+  "not_observed": [
+    "No original prescription image was opened by this interactive L2 session",
+    "No external message or upload was sent",
+    "No model-derived gold was created",
+    "No clinical values are included in this event record"
+  ],
+  "containment": [
+    "Stopped further raw review-content reads by hosted agents",
+    "Marked all raw medical reviews LOCAL ONLY",
+    "Restricted agent execution to the sanitized V6 synthesis/addendum, code, synthetic fixtures, paths, hashes and aggregate results",
+    "Preserved source files without mutation or deletion"
+  ],
+  "owner_action_required": "Ruling on this additional hosted-context exposure and any required incident handling; no automatic clearance is inferred",
+  "relation_to_prior_incident": "Separate interactive-L2 review-handling exposure, recorded alongside—not hidden inside—the existing E0–E5/package incident"
+}

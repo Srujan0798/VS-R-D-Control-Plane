@@ -1,0 +1,25 @@
+{
+  "packet_id": "CP-2026-12-14-VINAY-SOURCE-001",
+  "created_at": "2026-12-14T23:45:00+05:30",
+  "role": "central_source_intelligence_vinay",
+  "priority": "HIGH_OVERNIGHT_SOURCE_RECONSTRUCTION",
+  "inputs": [
+    "02_memory/sources/whatsapp/2026-12-14/overnight_ingest/vinay/WhatsApp Chat with Vinay Gahlot.txt",
+    "02_memory/sources/whatsapp/2026-12-14/overnight_ingest/INGEST_MANIFEST.json",
+    "02_memory/sources/recordings/2026-12-14/vinay_20261214_1147_transcript.txt",
+    "02_memory/sources/transcripts/_canonical/CALL_TRANSCRIPT_INDEX.md and the last 3-4 relevant Vinay calls",
+    "00_raw_collection/06_zee/ZEE_EXECUTION_BRIEF_2026-12-14.md",
+    "01_portfolio/CURRENT_LIVE_STATE.md"
+  ],
+  "tasks": [
+    "Read the complete updated chat, not only the tail. Preserve chronology and sender attribution. Messages from no need/Srujan are outbound completed material, not new Vinay requirements.",
+    "Classify attachments by hash and sender: new inbound source, duplicate, or old outbound deliverable. Do not boomerang old RAG reports into project inboxes. Do not open or expose any patient-level attachment; mark it local-only if encountered.",
+    "Cross-check the 14 Dec call and relevant earlier calls against the updated chat. Extract explicit decisions, requested deliverables, deadlines actually stated, priorities, collaboration expectations, changes and unresolved questions with exact message/date evidence.",
+    "Produce a delta against CURRENT_LIVE_STATE for ZEE Theme A/B, Second Brain, Medical and mediaCell. Do not invent changes to stopped RAG-RL/Vault Vision or infer agreement from silence.",
+    "Record Vinay's communication needs in operational form: owner-to-CEO explanation, what each result means, what is ready, limitations and next milestone; no internal L1/L0 noise in external drafts.",
+    "Write only the assigned return; do not edit CURRENT_LIVE_STATE, raw.md, raw_refined.md, project repositories or canonical ledgers."
+  ],
+  "return_path": "/Users/srujansai/Desktop/VS R&D CP/04_dispatch/central/VINAY_OVERNIGHT_SOURCE_RETURN_2026-12-14.json",
+  "return_schema": "sources inspected with hashes; explicit new facts/decisions; confirmations; contradictions; per-project delta; attachment dispositions; unresolved questions; recommended execution changes; confidence and exact evidence locators",
+  "excluded_scope": "No external contact, no canonical writes, no patient content exposure, no deleting/moving files, no generic summary without source references."
+}

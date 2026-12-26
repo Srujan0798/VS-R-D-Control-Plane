@@ -1,0 +1,38 @@
+{
+  "event": "theme_b_stabilization_complete_report",
+  "recorded_ist": "2026-12-24 18:50 IST",
+  "recorded_by": "L2 2a3aa31c-bfa3-4bac-8c7e-f7277890d696",
+  "agent": "1e8cc17e-fe80-4391-850d-0336dc4969ae (L1-B)",
+  "claim": "TB-V1.3 stabilization fully complete; evidence settled; L1-B accepted; no new version; G1-G6 owner-gated",
+  "independent_check": {
+    "url": "https://ddf9-2401-4900-8ff9-3e83-91f7-a223-fe0f-6d7a.ngrok-free.app",
+    "root": 200,
+    "healthz": 200,
+    "healthz_uptime_sec": 81713.5,
+    "api_health": 401,
+    "note": "production uptime is 81,713.5s, not the 46,024.4s quoted for PC resources; the latter is a different metric, not a production uptime"
+  },
+  "evidence_package": "74 files claimed; not independently enumerated",
+  "governance_open": [
+    "G1 cut-over authorization — owner-only, no artifact",
+    "G2 restart window <30s — needs owner-authorized restart",
+    "G3 A5/A8 untouched validation — harness ready, authorization pending",
+    "G4 rollback script path — recommend ratifying app/scripts/rollback_pc.sh",
+    "G5 HSTS — absent, add at next code-touching version",
+    "G6 B15 count — reproducible re-run needed (89 PASS vs 104/104 reported)"
+  ],
+  "state": {
+    "version": "TB-V1.3",
+    "live_since": "2026-12-23 19:57 IST",
+    "restarts": 0,
+    "new_version_claimed": false
+  },
+  "hard_limits_upheld": [
+    "no restart/cut-over/rollback",
+    "no rm",
+    "no git push",
+    "no external contact",
+    "A5/A8 NOT MEASURED",
+    "no fabricated counts"
+  ]
+}

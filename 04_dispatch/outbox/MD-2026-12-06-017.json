@@ -1,0 +1,56 @@
+{
+  "packet_id": "MD-2026-12-06-017",
+  "supersedes": null,
+  "source_event_id": "2026-12-07_md_016_verified_001",
+  "created_at": "2026-12-07T12:52:00+05:30",
+  "target_project": "medical_dataset",
+  "target_agent_id": "197cda1a-bd34-48ff-b5fb-7711d8db659a",
+  "classification": "CENSUS_MEASUREMENT",
+  "priority": "MEDIUM",
+  "summary": "MD-016 (L1-verified PASS, return f07b6943...) measured that all 5 no_span leaks are no-coverage at emitter-output level (0 of 21 emitters overlap the gold range on every item), and separated them at route level into 3 NAME_P items whose only reaching route (_bare_bn_pair_spans) was refused at the partner-side guard, and 2 items (LOC v5-07, FAC v5-06) where every guard passed and the enabling feature is simply absent. MD-016 left Groups A/B/C as HYPOTHESES ONLY and named, for each, the counts-only census that would settle it. This packet runs those censuses. It is measurement only: no detector edit, no rule implemented, no candidate simulated or scored, no minus-one attribution invoked. MD-016 section 6.4 gates any APPLICATION packet behind Srujan's pending MD-005 deviation decision; this packet does not touch that gate and does not presume its outcome.",
+  "source_evidence": {
+    "prior_packet": "MD-2026-12-06-016 (L1-verified PASS, return sha256 f07b6943b86b6e45b61647ab3e445d5ab417c71179fcfc1f5ce04aa2319dc635). Groups A (v5-01, v5-03, v5-04), B (v5-07), C (v5-06) each carry hypotheses A-1/A-2/A-3, B-1/B-2, C-1/C-2 with named settling evidence.",
+    "correction_carried_forward": "CORRECTION TO L1'S OWN MD-016 DISPATCH SUMMARY. That summary listed MD015-v5-05 among the no_span rows. MD-015's table (return line 53) classifies MD015-v5-05 as wrong_category, and MD-015's tallies (line 58) read no_span 5 (NAME_P 3, LOC 1, FAC 1), boundary_only 1, wrong_category 2. The authoritative no_span population is therefore exactly MD015-v5-01 (NAME_P), v5-03 (NAME_P), v5-04 (NAME_P), v5-06 (FAC), v5-07 (LOC). v5-05 is OUT OF SCOPE for this packet (wrong_category, context only). MD-016 correctly detected this and adopted the table-derived population; L1 records the defect in its own packet prose and fixes it here.",
+    "control_values": "MD-015 and MD-016 both reproduced exactly: l2_v5 pred 429 / leaks 7 (FAC 1, LOC 3, NAME_P 3); l2_v6 pred 756 / leaks 1 (LOC 1). Classified 8 = no_span 5, boundary_only 1, wrong_category 2. Minus-one-proved leak attribution 1 of 8 (MD015-v6-01).",
+    "method_precedent": "Read-only replay path used by MD-015 and MD-016: work/scripts/_probe_md015_leakdiag.py, _probe_md015_context.py, _probe_md016_census.py. Reuse this path; do not invent a new counting harness.",
+    "state_at_dispatch": "L1-verified 12:50 IST: five gate scripts byte-unchanged (mtimes all predate MD-016: boss_tick.sh 2026-12-02 22:51, preflight.sh 2026-12-02 22:51, safe_run.sh 2026-12-03 13:47, log_status.sh 2026-12-05 01:15, run_window.sh 2026-12-05 12:49). Detector dea4fa66 live and unchanged. holdout_v3 work/synth/l2_holdout_v3/lines.jsonl stat-only at exactly 26621 B / 2026-12-04 22:03:45 / inode 63176711 / sha256 fbcafedd0e014ef84b8a8bcb863b6d3d233c487598c73b3d96b0af93acdb6b1a. G-PHI closed. W3.4 real audio closed."
+  },
+  "instructions": [
+    "Step 0 — gates before anything. Recompute the five gate script shas and confirm they match dea4fa66/96168d18/bff07285/8ea10e28/335b821d. Confirm REAL_RUN_OPEN is absent at repo root and harness/. Confirm holdout_v3 is stat-only and unchanged (26621 B / 2026-12-04 22:03:45 / inode 63176711 / sha256 fbcafedd0e014ef84b8a8bcb863b6d3d233c487598c73b3d96b0af93acdb6b1a). If any check fails, STOP and report BLOCKED. Do not proceed on a drifted baseline.",
+    "Step 1 — control reproduction. Re-derive l2_v5 429/7 and l2_v6 756/1 on the same read-only path MD-015 and MD-016 used. Report the numbers. A mismatch is a BLOCKED result, not something to reconcile.",
+    "Step 2 — settle A-2 and B-1 and C-1 (gazetteer absence) with counts-only membership censuses. For each of the three lexicons (NAME_SET / NAME_RE / SURNAME_RE for Group A; LOCALITY_RE / LANDMARK_RE / SECTOR_RE for Group B; FACILITY_RE for Group C), report hit counts over gold lines versus ordinary negative lines. Counts and codepoint-block shapes only. The question each census answers: is the gold token absent from the lexicon while comparable negative lines are present, or is the lexicon simply silent on this whole class? State the answer as a measurement, not a fix.",
+    "Step 3 — settle A-3 (partner-guard refusal, currently UNPROVEN as binding). Run the counts-only census MD-016 named: pair-partner predicate failure reasons over gold NAME_P lines versus negative lines, BEFORE any guard is called binding. Report which predicate fails and how often on each side. Do not relax, reorder or disable any guard. Do not call the guard binding on this evidence.",
+    "Step 4 — settle B-2 and C-2 (missing cue form). Run the line-final-token census by preceding-token class over gold LOC lines versus negative lines (MD-015 H2, still not run), and the equivalent preceding-cue census for Group C. Report the class distribution on each side. This measures whether a cue-less final-token rule would have positive evidence behind it or would fire on ordinary line-final Bengali words.",
+    "Step 5 — size the dead zone. MD-016 recorded that 4 of 5 items sit in emitter-active neighbourhoods while v5-06 sits where 0 of 21 emitters fire even within +/-16 chars. Extend that neighbourhood measurement across the gold-versus-negative population and report the distribution. This sizes a future application packet; it licenses nothing.",
+    "Step 6 — write the return. Every gap statement stays labelled hypothesis or measurement with its evidence line. Where a census settles a hypothesis, say so and give the count. Where it does not, say what evidence would still be required. Do not upgrade a hypothesis to a finding on counts alone.",
+    "Step 7 — STATUS row via harness/log_status.sh, counts only. Then write the return to work/reviews/MD-2026-12-06-017_return.md and state the sha256. L1 performs the control-plane copy into 05_returns/medical_dataset/."
+  ],
+  "acceptance_criteria": [
+    "Step 0 all five gate shas match and holdout_v3 is stat-only unchanged; otherwise BLOCKED.",
+    "Control reproduces l2_v5 429/7 and l2_v6 756/1 exactly.",
+    "All six named censuses (A-2, A-3, B-1, B-2, C-1, C-2) reported with counts on BOTH the gold side and the negative side. A gold-only count does not settle a gazetteer-absence or cue-form hypothesis.",
+    "The no_span population used is exactly v5-01, v5-03, v5-04, v5-06, v5-07. v5-05 must not appear as no_span anywhere in the return.",
+    "Zero Bengali-script characters (U+0980-U+09FF) in the return, the summary json, and the STATUS row. G-PHI held.",
+    "No detector/gate/lexicon/rule edit; no candidate fix implemented, simulated or scored; minus-one machinery not invoked; corpora byte-unchanged; no download, pip, GPU, rm, git push, or contact with Vinay."
+  ],
+  "deadline": null,
+  "dependencies": [
+    "MD-2026-12-06-016 return f07b6943... (L1-verified PASS) is the direct parent.",
+    "MD-2026-12-06-015 return 691870ff... supplies the authoritative 8-leak classification table.",
+    "Srujan's MD-005 deviation decision remains PENDING and gates any detector change. This packet is measurement only and must not presume or pre-empt that decision.",
+    "MD-016 section 6.4 conditions: any future application packet must first prove MD-005 resolved, snapshot-before-gate per MD-005/MD-008, L3 gold 16/16 preserved with 0 lost, and every W3.6a bar held."
+  ],
+  "excluded_scope": [
+    "NO detector edit of any kind. dea4fa66 stays live state. No gate script, rule, lexicon or vocabulary change.",
+    "NO candidate fix implemented, simulated or scored. NO minus-one attribution. Route conditions are measured, never relaxed.",
+    "holdout_v3 stays stat-only — never read, never scored.",
+    "W3.4 real audio stays CLOSED. The four Vinay-shared samples (dp_S1, dp_S2, tc_S1, tc_S2) are OUT OF SCOPE and must not be read, processed, de-identified or transcribed by this packet.",
+    "boundary_only and wrong_category items (including v5-05) are context only, out of scope. No L3 re-scoring, no gold annotation, no corpus change."
+  ],
+  "confidence": "high",
+  "approval_required": false,
+  "delivery_status": "delivered",
+  "acknowledged": false,
+  "dispatched_at": "2026-12-07T12:56:00+05:30",
+  "dispatch_endpoint": "opencode/opencode/mimo-v2.6-flash-free"
+}

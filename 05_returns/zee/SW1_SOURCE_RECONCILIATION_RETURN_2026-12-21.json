@@ -1,0 +1,167 @@
+{
+  "schema": "sw1_source_reconciliation_return_v1",
+  "packet_id": "L2-SOURCE-SW1-2026-12-21-FINAL",
+  "worker": "S-W1 (Shared Source Worker)",
+  "generated_at_ist": "2026-12-21T14:08:52+05:30",
+  "status": "COMPLETE",
+  "dispatch_packet_sha256": "9f7556a0f40fe879d4479f679fdc105634d012a1365a2ad83d1394b0dc635b55",
+  "report_path": "/Users/srujansai/Desktop/VS R&D CP/06_reports/2026-12-21_FINAL_SOURCE_COVERAGE_AND_REQUIREMENT_LEDGER.md",
+  "key_corrections_over_prior_docs": [
+    "20 Dec Vinay call HAS a full local transcript on disk (vinay_20261220_2004_transcript.txt + segments.json, 110 segments, 0.53s-588.18s / 591.192s, audio_sha256 verified against both CP and Downloads MP3).",
+    "Nilesh 14 Dec UI/locator message IS present in raw WhatsApp export (02_memory/sources/whatsapp/2026-12-17/WhatsApp Chat with Nilesh.txt lines 24-26, sha256 dbc24b52072358bdd804efe619677c4a7e32512b73c4786ebc0aa21701b14deb). Nilesh 20 Dec 20:23 hosting message IS NOT in any raw export on disk (owner-attested only).",
+    "List of attributes.docx EXISTS on disk in 3 byte-identical copies (7349 B, sha256 9faefc2e4145e1dcff34918689bdf1a1d8ff9bb098912ee56cefe53599c75e2a) inside contract ocr-20261211T083400Z-1-001.zip and extracted under ZEE/contract_ocr/samples/ and verification_tmp/samples/."
+  ],
+  "recordings_7_reconciliation": [
+    {
+      "date": "2026-12-14",
+      "label": "Vinay Gahlot(00917976828201)_20261214114756.mp3",
+      "canonical_path": "02_memory/sources/recordings/2026-12-14/Vinay Gahlot(00917976828201)_20261214114756.mp3",
+      "bytes": 3402816,
+      "duration_s": 850.704,
+      "sha256": "bb213ee56ddeeec586009e3f618dff45f09030fc8dc9e502f3f2da68b73d5140",
+      "transcript_path": "02_memory/sources/recordings/2026-12-14/vinay_20261214_1147_transcript.txt",
+      "transcript_bytes": 9599,
+      "transcript_sha256": "b5c2c599b4f8e6749c87c4b9526d4f7d4b3029de22123941debe1cfedc09f1ae",
+      "duplicate_matches_verified": ["02_memory/sources/downloads_migration_quarantine/2026-12-18_1423/calls/Vinay Gahlot(00917976828201)_20261214114756.mp3"]
+    },
+    {
+      "date": "2026-12-14",
+      "label": "Nilesh(08290290059)_20261214125211.mp3",
+      "canonical_path": "02_memory/sources/recordings/2026-12-14/Nilesh(08290290059)_20261214125211.mp3",
+      "bytes": 2338560,
+      "duration_s": 584.64,
+      "sha256": "8b0ab80337e52753d824d177e844ffdedd78ba2ff3071953df166a7aa5d04a86",
+      "transcript_path": "02_memory/sources/recordings/2026-12-14/nilesh_20261214_1252_transcript.txt",
+      "transcript_bytes": 7995,
+      "transcript_sha256": "0ee7c38e4d6161aa024a24a8f6437a52a06ef517cf4c3d69207ebff8eaacb01c",
+      "duplicate_matches_verified": ["02_memory/sources/downloads_migration_quarantine/2026-12-18_1423/calls/Nilesh(08290290059)_20261214125211.mp3"]
+    },
+    {
+      "date": "2026-12-15",
+      "label": "Vinay Gahlot(07976828201)_20261215221425.mp3",
+      "canonical_path": "02_memory/sources/recordings/2026-12-15/Vinay Gahlot(07976828201)_20261215221425.mp3",
+      "bytes": 2094528,
+      "duration_s": 523.632,
+      "sha256": "b5985702065cf77ecc7fd6c60bfcb7d620bf0e1d3555361d3eaa0e22cb191618",
+      "transcript_path": "02_memory/sources/recordings/2026-12-15/vinay_20261215_2214_transcript.txt",
+      "transcript_bytes": 13632,
+      "transcript_sha256": "acd82057e82acb4b8158216264470549ddd3765f0a322800a6833174ad5432be",
+      "canonical_transcript_copy": "02_memory/sources/transcripts/_canonical/Vinay_Gahlot_07976828201__20261215221425.txt",
+      "duplicate_matches_verified": ["02_memory/sources/downloads_migration_quarantine/2026-12-18_1423/calls/Vinay Gahlot(07976828201)_20261215221425.mp3"]
+    },
+    {
+      "date": "2026-12-16",
+      "label": "Vinay Gahlot(00917976828201)_20261216132842.mp3",
+      "canonical_path": "02_memory/sources/recordings/2026-12-16/Vinay_Gahlot_20261216_132842.mp3",
+      "bytes": 469920,
+      "duration_s": 117.48,
+      "sha256": "9cd2eb21245cf63dadc38e910d1228f5b6ea80e7db4eaf3c971f702dbefafa51",
+      "transcript_path": "02_memory/sources/recordings/2026-12-16/Vinay_Gahlot_20261216_132842_transcript.json",
+      "transcript_bytes": 27213,
+      "transcript_sha256": "e0aeae327682772c92997f42772416f241cba7f66029a17d486075cc6f936a52",
+      "duplicate_matches_verified": [
+        "02_memory/sources/recordings/2026-12-16/Vinay_Gahlot_20261216_132842.mp3.backup",
+        "02_memory/sources/downloads_migration_quarantine/2026-12-18_1423/calls/Vinay Gahlot(00917976828201)_20261216132842.mp3"
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "label": "Vinay Gahlot(00917976828201)_20261217113553.mp3",
+      "canonical_path": "02_memory/sources/recordings/2026-12-17/Vinay Gahlot(00917976828201)_20261217113553.mp3",
+      "bytes": 962496,
+      "duration_s": 240.624,
+      "sha256": "3c9073443fd0c2db3617cbeae099c0b8805e42be4d990b12a03415175c8d7da1",
+      "transcript_path": "02_memory/sources/recordings/2026-12-17/vinay_20261217_1135_transcript.txt",
+      "transcript_bytes": 4362,
+      "transcript_sha256": "e7fe3b9d9ebb0a31032cec67da4487ee2beee88d8df32723565c804a854bed31",
+      "transcript_json_path": "02_memory/sources/recordings/2026-12-17/vinay_20261217_1135_transcript.json",
+      "transcript_json_bytes": 9153,
+      "transcript_json_sha256": "b87a728b58dbf5979e1d559dc2e3f7d30c8b5d24b2b119d4740c0ddd36988ae7",
+      "duplicate_matches_verified": ["02_memory/sources/downloads_migration_quarantine/2026-12-18_1423/calls/Vinay Gahlot(00917976828201)_20261217113553.mp3"]
+    },
+    {
+      "date": "2026-12-17",
+      "label": "Nilesh(00918290290059)_20261217175322 (1).mp3",
+      "canonical_path": "02_memory/sources/recordings/2026-12-17/Nilesh(00918290290059)_20261217175322.mp3",
+      "bytes": 729696,
+      "duration_s": 182.424,
+      "sha256": "2dbdfb956aaaa7516d9e28b8523d47964a3b8a297339efe92f103a26197c5e1b",
+      "transcript_path": "02_memory/sources/recordings/2026-12-17/nilesh_20261217_175322_transcript.txt",
+      "transcript_bytes": 4412,
+      "transcript_sha256": "c0764ce28344a74ad173aa2220530731a70a6fd0ba969a6d30b0b29fcbe4765c",
+      "transcript_json_path": "02_memory/sources/recordings/2026-12-17/nilesh_20261217_175322_transcript.json",
+      "transcript_json_bytes": 11177,
+      "transcript_json_sha256": "e875fb08bc62d309c86301258c39886d739a6e8247c95964e560ace3cf380711",
+      "duplicate_matches_verified": ["02_memory/sources/downloads_migration_quarantine/2026-12-18_1423/calls/Nilesh(00918290290059)_20261217175322 (1).mp3"]
+    },
+    {
+      "date": "2026-12-20",
+      "label": "Vinay Gahlot(00917976828201)_20261220200429.mp3",
+      "canonical_path": "02_memory/sources/recordings/2026-12-20/Vinay Gahlot(00917976828201)_20261220200429.mp3",
+      "bytes": 2364768,
+      "duration_s": 591.192,
+      "sha256": "4f6e8835de29811a3a29152b04dfb148425ae08065cf8b054adf25e90a209268",
+      "transcript_path": "02_memory/sources/recordings/2026-12-20/vinay_20261220_2004_transcript.txt",
+      "transcript_bytes": 6748,
+      "transcript_sha256": "f4ee1f39b33b8a5b5dcf28b4757dbdb3a35847af53b101e9bf657b4c261e05cf",
+      "transcript_json_path": "02_memory/sources/recordings/2026-12-20/vinay_20261220_2004_transcript_segments.json",
+      "transcript_json_bytes": 12985,
+      "transcript_json_sha256": "d4023afbc16aabd93c6226c90e1420030c00df1317efd2d59becfe50d0c28e1a",
+      "segment_count": 110,
+      "coverage_start_s": 0.53,
+      "coverage_end_s": 588.18,
+      "engine": "faster-whisper large-v3 int8 cpu",
+      "diarization": false,
+      "duplicate_matches_verified": ["/Users/srujansai/Downloads/Vinay Gahlot(00917976828201)_20261220200429.mp3"]
+    }
+  ],
+  "additional_post_14_dec_audio_found": [],
+  "whatsapp_reconciliation": {
+    "nilesh_latest_txt": "02_memory/sources/whatsapp/2026-12-17/WhatsApp Chat with Nilesh.txt",
+    "nilesh_latest_txt_sha256": "dbc24b52072358bdd804efe619677c4a7e32512b73c4786ebc0aa21701b14deb",
+    "nilesh_latest_message_ist": "15/12/26, 6:10 pm",
+    "nilesh_14_dec_ui_locator_in_raw_export": true,
+    "nilesh_14_dec_ui_locator_lines": "L24-L26",
+    "nilesh_20_dec_hosting_msg_in_raw_export": false,
+    "nilesh_20_dec_hosting_msg_provenance": "OWNER_ATTESTED_ONLY",
+    "vinay_latest_txt": "02_memory/sources/whatsapp/2026-12-18/vinay_reupload_2209/WhatsApp Chat with Vinay Gahlot.txt",
+    "vinay_latest_txt_sha256": "a533e40df619d384f6cb0727bc492b8640a2e7dba9772cbac5be1fc55cf964ec",
+    "vinay_latest_message_ist": "18/12/26, 10:05 pm"
+  },
+  "list_of_attributes_docx": {
+    "bytes": 7349,
+    "sha256": "9faefc2e4145e1dcff34918689bdf1a1d8ff9bb098912ee56cefe53599c75e2a",
+    "attribute_count": 14,
+    "locations": [
+      "02_memory/sources/project_reference/2026-12-14/contract ocr-20261211T083400Z-1-001.zip::contract ocr/List of attributes.docx",
+      "/Users/srujansai/Desktop/ZEE/contract_ocr/samples/List of attributes.docx",
+      "/Users/srujansai/Desktop/ZEE/contract_ocr/verification_tmp/samples/List of attributes.docx"
+    ],
+    "parent_zip_bytes": 38644302,
+    "parent_zip_sha256": "d6deca9c1c18fddc8f9d44dd28282ecead0237a58bf4331cab04eb2ef445ff3a"
+  },
+  "genuinely_missing_sources": [
+    "Raw Nilesh WhatsApp export covering 20 Dec 2026 20:23 hosting message (newest on disk ends 15/12/26, 6:10 pm)",
+    "Inbound Nilesh technical/source code ZIP (only outbound handoff ZIPs exist under ZEE/handoff_nilesh_2026-12-17/)",
+    "Post-14-Dec Theme A/B chart set (IMG-20261215-WA0002..6.jpg not found in CP/Downloads/ZEE; Med Dataset strictly unopened)"
+  ],
+  "eight_unknowns_status": {
+    "1_20_dec_transcript": "CLOSED_PRESENT_HASH_VERIFIED",
+    "2_extra_post_14_dec_audio": "CLOSED_ZERO_ADDITIONAL",
+    "3_theme_a_schema_source": "CLOSED_LIST_OF_ATTRIBUTES_DOCX_AND_SCHEMA_PY",
+    "4_theme_a_right_side_pdf_ui": "OPEN_IN_PROGRESS_FRONTEND_EMPTY",
+    "5_theme_b_repo_index_process_bench": "PARTIALLY_CLOSED_NOT_GIT_REPO_PC_V1_1_LIVE_BENCH_PENDING",
+    "6_vaultstack_deployment_for_vinay": "PARTIALLY_CLOSED_DEPLOYED_VERIFIED_TUNNEL_OWNER_ACCESS_DECISION_OPEN",
+    "7_newer_vinay_nilesh_charts": "CLOSED_UNKNOWN_ABSENT",
+    "8_open_bugs_and_owners": "ACTIVE_TRACKED_IN_REPORT_SECTION_6"
+  },
+  "hard_rules_verified": {
+    "med_dataset_opened": false,
+    "prescription_images_opened": false,
+    "project_code_edited": false,
+    "external_network_calls": false,
+    "descript_retried": false,
+    "spoken_90_percent_claimed_as_accuracy": false,
+    "single_stream_asr_diarization_caveat_recorded": true
+  }
+}

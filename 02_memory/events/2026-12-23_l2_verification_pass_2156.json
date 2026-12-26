@@ -1,0 +1,135 @@
+{
+  "schema": "l2_monitoring_event_v1",
+  "timestamp_ist": "2026-12-23T21:56:00+05:30",
+  "actor": "VS-L2-ORCHESTRATOR",
+  "session": "2a3aa31c-bfa3-4bac-8c7e-f7277890d696",
+  "event": "L2_VERIFICATION_PASS_ON_L1_COMPLETION_REPORTS",
+  "record": "04_dispatch/central/L2-VERIFICATION-2026-12-23-2150.md",
+  "method": "disk-level recomputation (sha256, byte size, mtime), git state, live HTTP probes, Paseo session and activity logs; no project code written, no project workers dispatched",
+  "systemic_blocker": {
+    "finding": "OpenCode free tier quota exhausted; every opencode/opencode/*-free route returns HTTP 429",
+    "first_observed_ist": "2026-12-23T21:06:53+05:30",
+    "dead_sessions": [
+      "8aad4769 W-MED1",
+      "00e7a072 W-MED2",
+      "9434ae52 W-MED4",
+      "d440f5f1 W-MED5",
+      "107965fe W-INV",
+      "3c65fb68 W-URL",
+      "1b3473bb W-SB5",
+      "b43c3f3f W-SB1",
+      "831e1d14 W-B17-AUDIT",
+      "51e4126e MC-W1",
+      "c0d4cdb1 MC-W1 duplicate",
+      "28286aaa MC-W1 codex"
+    ],
+    "at_risk": "L0-A bdf8fe12 runs on opencode/opencode/subq-savant-1.4-free and will hit the same wall",
+    "live_alternatives_verified": ["freellmapi/* (327 models)", "hermes/nous:* (45 models, gateway pid 7754)", "openrouter/nvidia/nemotron-3.5-super-vl:free"],
+    "still_dead_owner_action": ["pplx-orch-a/* (HTTP 401 insufficient_quota)", "zai-coding-plan/* (insufficient balance)"]
+  },
+  "verdicts": {
+    "medical_dataset": {
+      "l1": "23cd346f",
+      "l2_verdict": "NOT_ACCEPTED",
+      "verified_true": [
+        "contract 3004d427078be9675b3bab7e57258f1845174fc385c73bcd7ff9deca37adf86a 3175 B",
+        "manifest 9456441fbc122af694460277f3572c8b9cdd82bd70823f2d98dd203aaa2b73af 17531 B",
+        "inventory 60b59a9485b2d8cedb711ba8b8e8cfc9742e494c7fc34e98bea2722bf2a9e194",
+        "worker3_cp_safe_privacy.md 9528 B is the only session-backed worker report (W-MED3 finished, not errored)",
+        "Track 2 MED-RX-05 honestly reported NOT CLOSED"
+      ],
+      "defects": [
+        "4 of 5 PASS reports belong to sessions that died on 429; W-MED1 activity log ends after pwd/ls and never opened CLOSURE_CONTRACT.md",
+        "all 4 files written in one batch at 21:36 IST, 5-30 min after their sessions died (706/324/407/750 B)",
+        "contract section 1 anchors stale: inventory 3ea6dc5c... 2471651 B vs disk 60b59a94... 2472875 B; manifest 9456441f... 15674 B vs disk 9456441f... 17531 B (same hash, two sizes - internally impossible)",
+        "L1-MED report misstates inventory size 2472545 B vs 2472875 B on disk"
+      ],
+      "packet": "04_dispatch/outbox/L2-VERIFY-L1-MED-2026-12-23.md"
+    },
+    "mediacell": {
+      "l1": "1daba984",
+      "l2_verdict": "NOT_ACCEPTED_AS_CLOSED",
+      "verified_true": [
+        "all 4 deliverable hashes match disk: xlsx 9f94b909... 408642 B, zip 845b2ad9... 632541 B, csv 7a32fbd3... 148749 B, QA 070caabf... 12675 B",
+        "current MANIFEST.sha256 (21:17, 1235 entries) verifies 1235 OK / 0 FAILED under shasum -c"
+      ],
+      "defects": [
+        "manifest_verification.txt (155012 B, 21:08) verifies the previous 1485-entry manifest, not the 1235-entry manifest on disk",
+        "closure contract evidence table omits MANIFEST.sha256 entirely",
+        "251 entries dropped, including non-disposable evidence: work/hack7_adoption/core/tests 25, negative_battery baselines 4 + after 4 + logs 48, market_research rendered 14 + 14, archive variants 3",
+        "3 .bak rollback files appear 0 times in the new manifest",
+        "work/mc007/verification/ created 21:08 and is empty; 3 W1 sessions (2 duplicates) all died on 429",
+        "contract 21:14 declares no further execution required; manifest rewritten 21:17"
+      ],
+      "packet": "04_dispatch/outbox/L2-VERIFY-L1-MC-2026-12-23.md"
+    },
+    "zee_theme_a": {
+      "l1": "5a63a4ab",
+      "l2_verdict": "PROGRESSING_AND_HONEST_WITH_DEFECTS",
+      "verified_true": [
+        "TA-V1.4 contract ACTIVE 15713 B mtime 21:05:27 sha 42c3943a44bb4bf36dbb56cfbea32ac7ae730d147d2f3a25dd21cf6e4f662538",
+        "branch ta-v1.4 real in repo ZEE/outputs/l2_1423/theme_a_product (ZEE root and ZEE/contract_ocr are not git repos); commits 6521ba4, bbeb32b",
+        "L0-A rejected an unsound worker ablation and preserved the refusal: engine_changed false, net_improvement 0, g27_net_improvement_claimed false, correctness vs human gold NOT MEASURED",
+        "E2E 7/7 with real assertions (rows=5, cells=14, headers=15, 70 slots: 39 Yes / 15 No / 16 Needs verification, deep link, review POST 200, CSV 200)",
+        "production TA-V1.3 live: https://8f0c-2401-4900-88e1-80b7-9ca9-34ba-36a3-5e31.ngrok-free.app root 200 and /api/health 200"
+      ],
+      "defects": [
+        "03_upload_batch_of_5.png and 04_grid_5x14_shape.png byte-identical (99d77a50...); 06_corrected_value_save.png and 07_batch_csv_export.png byte-identical (44ed4cea...) - screenshots do not show the steps they are filed under",
+        "E2E ran on ephemeral loopback (public_url null) - correct per owner decision 3 but must never be called a production verification",
+        "no TA-V1.4 worker swarm: the 5 sessions parented to L0-A are restart-order audit workers (3 idle, 2 dead); L0-A works alone on a quota-dead route"
+      ],
+      "packet": "04_dispatch/outbox/L2-VERIFY-L1-A-2026-12-23.md"
+    },
+    "zee_theme_b": {
+      "l1": "1e8cc17e",
+      "l2_verdict": "REAL_WORK_WITH_PROVENANCE_DEFECT",
+      "verified_true": [
+        "5 substantial worker artifacts: worker1 25344 B, worker2 31626 B, worker3 17239 B, worker4 14415 B, worker5 35687 B plus synthesis/security/maintenance/index-integrity reports",
+        "live production is TB-V1.2 (theme-b-hosting/1.2, index d6b0aa45c75a, PC port 8102); W8 cut-over PAUSED PRE-CUTOVER / RATIFICATION PENDING - correct restraint",
+        "live probe https://ddf9-2401-4900-8ff9-3e83-91f7-a223-fe0f-6d7a.ngrok-free.app root 200, /api/health 401 (intentional auth gate)",
+        "tb_v1.4/contract_draft.md correctly marked DRAFT - NOT DISPATCHED, NOT EXECUTED"
+      ],
+      "defects": [
+        "VERIFICATION_REPORT_2026-12-23.md is byte-identical to worker1_audit_reverification.md (both a72232e4e28b273142988cfa9e90598bcf425376e9f4f2cd18486de1cd0f36f5) - a copy presented as independent verification; W-B17 session also ended in error at 21:06:53",
+        "no Theme B URL truth in the control plane; only ZEE/outputs/l2_1423/theme_a_product/hosted exists on this Mac, Theme B hosting truth lives on the PC",
+        "local SSH tunnel to PC service down (127.0.0.1:18102 -> 000); public URL still serves"
+      ],
+      "packet": "04_dispatch/outbox/L2-VERIFY-L1-B-2026-12-23.md"
+    },
+    "p05_media_second_brain": {
+      "l1": "e0aedde9",
+      "l2_verdict": "REORG_VERIFIED_TWO_DELIVERABLES_MISSING",
+      "verified_true": [
+        "all 3 reported hashes match disk: manifest cccce5f0... 4930 B, REORGANIZATION_COMPLETE d1bffa21... 8902 B, VERSION_CONTRACT 9e679741... 10337 B",
+        "worker2/3/4 verification reports exist",
+        "commercial readiness honestly reported NOT stakeholder-ready (D1 partial type mismatch, D2/D3 triplicated off contract paths, D4/D5/D6 missing)"
+      ],
+      "defects": [
+        "W-SB1 (provenance) and W-SB5 (source vault reconciliation) died on 429; their deliverables do not exist and the final report does not disclose it",
+        "over-attribution: P05_GUT_EXECUTION_FRAMEWORK.md presents 'Outcome + Emotion Across Geographies' as verbatim Vinay emphasis, but Dec 11 meeting.txt has 0 geography and 0 outcome hits (emotion 9); geography is a tentative Rahul line in Meeting 1.txt:21,35,47"
+      ],
+      "packet": "04_dispatch/outbox/L2-VERIFY-L1-SB-2026-12-23.md"
+    }
+  },
+  "l2_automation_fix": {
+    "finding": "5 active cadences all targeted agent 2a3aa31 (L2): 4 'L1 continuous' heartbeats at */15 plus the L2 monitor at */30",
+    "consequences": [
+      "the 4 L1 cadences never woke the L1 agents; L1s sat idle while L2 absorbed ~16 wakeups/hour",
+      "their prompts instructed L2 to perform L1 duties including dispatching L0-A, which the 23 Dec restart order forbids",
+      "the L1-A prompt carried a dead URL (afe7-...ngrok-free.app, now HTTP 404) while the live TA-V1.3 URL is 8f0c-..., so it would keep reporting a false outage"
+    ],
+    "tooling_constraint": "paseo schedule pause/inspect and the MCP schedule tools return 'Schedule not found' for these; paseo heartbeat exposes only create/update(cadence only)/delete - no list, no prompt edit",
+    "action": "deleted d7ebeb96, b9c43cd0, 20a4188e, f7f20ef3, c451a90d; created 9c2999d1 'L2 ecosystem monitor v2' at */30 Asia/Kolkata with verified URLs, live model routes and role boundaries",
+    "preserved_prompt": "L1-A heartbeat text preserved verbatim in 04_dispatch/central/L2-VERIFICATION-2026-12-23-2150.md section 6"
+  },
+  "owner_decisions_surfaced": [
+    "Medical + MediaCell are reported closed but neither survives verification: re-run properly (correctness) or park as-is (time)",
+    "Theme B cut-over TB-V1.3 -> live is the gate on the Vinay demo and remains owner-ratification-only",
+    "Perplexity credits and Z.ai recharge remain owner-only actions"
+  ],
+  "hard_limits_respected": [
+    "no project code written, no project workers dispatched, no project folders edited",
+    "no contact with Vinay, Nilesh or Harshil",
+    "no git push, no rm, no PHI into the control plane"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "event": "L2_MEDIACELL_RETURN_REJECTION_002",
+  "reviewed_at": "2026-12-18T17:04:45.683082+05:30",
+  "candidate": "/Users/srujansai/Desktop/mediaCell/work/l2_1423/mediacell/L1_RETURN.json",
+  "verdict": "REJECTED_PREMATURE_ROSTER_AND_QA",
+  "defects": [
+    "Roster marks old W3 `6f7b9571`, W4 `8453c52f` and W5 `194e480c` COMPLETED_VERIFIED although their live status is error.",
+    "Actual replacement W5 `802989fa-bfe8-41e7-9cec-15f7077bcdf8` is still running, so independent QA had not finished before the return.",
+    "W5_INDEPENDENT_REVIEW names the old errored reviewer and only three shallow checks; it does not validate the corrected package and inventory defects.",
+    "L1 was already instructed to wait for current workers and real independent QA; the second premature return shows the L1 must be replaced."
+  ],
+  "action": "Archive L1 `7e182d41`; preserve real L0 `f7639f95` and useful W1/W2 artifacts; create fresh integration L1 on a stronger route to recover W3/W4, wait for real W5 and independently verify. Rights remain 10/10 missing; no send."
+}

@@ -1,6 +1,6 @@
 #!/bin/bash
 # lane.sh "<model1,model2,...>" W1 W2 ...  -- runs workers one at a time; retries with backoff and model fallback until raw/W.jsonl is non-empty
-K="/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge"; cd "$K"
+K="/Users/srujansai/Desktop/VS R&D CP/02_memory/knowledge"; cd "$K"
 IFS=',' read -ra MODELS <<< "$1"; shift
 for W in "$@"; do
   FILES=$(grep "^$W|" tasks.txt | cut -d'|' -f2-)

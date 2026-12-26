@@ -1,0 +1,46 @@
+{
+  "packet_id": "RR-2026-12-08-026B",
+  "amends": "RR-2026-12-08-026A",
+  "created_at": "2026-12-08T15:50:00+05:30",
+  "target_project": "rag_rl",
+  "target_agent_id": "487361cf-7dd0-4998-af2a-f5803b55a27f",
+  "target_workspace_id": "wks_fc22703d75b68f93",
+  "classification": "CEO_READABLE_WORD_EXCEL_DELIVERY_REPACK",
+  "priority": "IMMEDIATE",
+  "summary": "Srujan reviewed RR-026A and found the JSON-heavy package confusing. At 16:06 IST he reported that he had already sent the RR-026A ZIP and folder himself; record that owner-sent technical version accurately. Build a CEO-readable FOLLOW-UP supplement containing ONLY DOCX and XLSX, led by START HERE. Explain what Vinay supplied, what we used it for, what we built, the verified results and limitations. Convert our derived evaluation keys/results into readable workbooks; no JSON/code/logs/Markdown/raw source documents in the supplement.",
+  "source_evidence": {
+    "owner_feedback": "Srujan, 8 December 2026: Vinay supplied PDFs; sending JSON files is confusing and irritating even to the owner. Replace with a clear Vinay-facing package.",
+    "prior_return": "05_returns/rag_rl/RR-2026-12-08-026A_return.md",
+    "source_exclusion": "2026-12-08_owner_rr026_scope_correction_001 remains in force"
+  },
+  "fanout_required": {
+    "lead": "Existing VS-RAGRL-LEAD coordinates exactly three bounded workers and integrates one return. Format conversion only; no new experiments.",
+    "workers": [
+      {"id": "RR-A", "scope": "Convert our existing derived evaluation keys/labels and company coverage/results into polished XLSX workbooks with clear column names, company summary, per-point evaluation sheets, legend and limitations. No JSON in delivery."},
+      {"id": "RR-B", "scope": "Write/generate a concise START HERE DOCX and a readable Reliance demo assessment DOCX; assemble only existing/current DOCX+XLSX deliverables in one clearly named upload folder and ZIP."},
+      {"id": "RR-C", "scope": "Independent cold-read and evidence review: verify clarity for a non-technical CEO, numeric fidelity to source artefacts, DOCX/XLSX integrity, no JSON/code/logs/MD/source files, ZIP CRC/listing and final hashes."}
+    ]
+  },
+  "instructions": [
+    "Record RR-026A as OWNER-SENT TECHNICAL VERSION at 16:06 IST, not as unsent/internal-only. Preserve its evidence and hashes. RR-026B is the simplified follow-up supplement and must have a distinct unmistakable name: UPLOAD_THIS_FOLDER_RAGRL_FOR_VINAY_2026-12-08.",
+    "The new folder/ZIP may contain ONLY .docx and .xlsx files. No .json, .py, .jsonl, .out, .md, .csv, .txt, PDF, source-room/corpus mirror, symlink or log. Keep hash manifests and technical evidence outside the external folder/ZIP.",
+    "File 1 must be `START HERE - RAGRL work and results - 2026-12-08.docx`: short plain-English guide covering what Vinay supplied, what we used it for, what we generated, verified 13 benchmark companies/12 keyed/20 checklist points/260 rows, production 22/260 versus 42/260 unadopted sidecar, current limitations and what each included file is. No backend/harness/provider/packet jargon in the owner-facing narrative.",
+    "Include a polished `RAGRL - Evaluation questions and answer keys - 2026-12-08.xlsx` transformed faithfully from our existing derived keys/labels: readable summary and per-company/per-point views, clear questions/expected answers/status or available fields, and a legend. Do not expose raw JSON structures or invent missing values.",
+    "Include a polished `RAGRL - Company coverage summary - 2026-12-08.xlsx` from the canonical coverage data with readable formatting and explicit production/sidecar distinction. Include the two existing filled checklists and current client evidence pack DOCX. Include a readable Reliance demo assessment DOCX transformed from the current assessment without losing real examples or caveats.",
+    "Every number and statement must come from existing verified derived artefacts. No new RL/training/60+ claim and no 19/20-company guess. Do not include Vinay's source PDFs or the three named source folders.",
+    "Verify every DOCX/XLSX by reopening/parsing it, checking document text/sheets/rows and rendering or structural sanity where available. RR-C must cold-read START HERE and the workbooks for clarity, reproduce key counts against the source artefacts, verify DOCX/XLSX-only ZIP listing and CRC, and prove originals unchanged.",
+    "Write exact folder/ZIP path, per-file list, sizes/hashes, cold-read verdict and byte-identical CP return RR-2026-12-08-026B_return.md. Srujan alone reviews, uploads and sends."
+  ],
+  "acceptance_criteria": [
+    "START HERE is understandable without opening JSON or knowing the backend",
+    "Every external file is DOCX or XLSX; zero JSON/code/logs/Markdown/CSV/TXT/PDF/symlinks in folder and ZIP",
+    "Evaluation and coverage workbooks faithfully reproduce existing derived data with readable labels and no invented values",
+    "22/260 production versus 42/260 unadopted sidecar and all limitations remain accurate",
+    "Independent cold-read, numeric checks, document integrity, ZIP listing/CRC and final hashes pass"
+  ],
+  "hard_limits": ["No agent upload/send; Srujan reported sending RR-026A himself and alone decides on RR-026B", "No Vinay-source documents", "No new experiments/training/downloads", "No deletion/rm or source mutation", "No git push", "No 42/260 adoption"],
+  "external_release_requires_owner": true,
+  "delivery_status": "verified",
+  "acknowledged": true,
+  "confidence": "high"
+}

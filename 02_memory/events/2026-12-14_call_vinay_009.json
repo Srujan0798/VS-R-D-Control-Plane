@@ -1,0 +1,46 @@
+{
+  "event_id": "2026-12-14_call_vinay_009",
+  "recorded_at": "2026-12-15T02:30:00+05:30",
+  "recording_date": "2026-12-14",
+  "source": {
+    "type": "phone_call_recording_with_transcript",
+    "audio": "02_memory/sources/recordings/2026-12-14/Vinay Gahlot(00917976828201)_20261214114756.mp3",
+    "audio_sha256": "bb213ee56ddeeec586009e3f618dff45f09030fc8dc9e502f3f2da68b73d5140",
+    "transcript": "02_memory/sources/recordings/2026-12-14/vinay_20261214_1147_transcript.txt",
+    "transcript_sha256": "b5c2c599b4f8e6749c87c4b9526d4f7d4b3029de22123941debe1cfedc09f1ae",
+    "duration": "approximately 9 minutes (mp3 size 3.4 MB)",
+    "speakers": ["Choda Srujan Sai", "Vinay Gahlot"],
+    "attribution_limit": "Single-run ASR transcript with no speaker labels; speaker attribution inferred from conversational turn structure. Exact numbers and phrasings require caution."
+  },
+  "summary": "Vinay redirected Srujan's active focus to two ZEE media-company deliverables for the next 2-3 days: (1) Contract OCR — extracting ~14-16 specified attributes from a large archive (described as ~50,000 contracts over 10-30 years, mix of direct-text PDFs and scans) with one-click provenance to the exact PDF location for their legal team, and (2) a Video Finder over their movie/scene library using embeddings and tagging. The Second Brain/content-brain work is paused pending a framework-level proposal with experiments. Nilesh is already working on both; Srujan is to work with Nilesh toward best-in-class output because the client has its own AI head and competing vendors. Srujan remains responsible for RAG-RL and owes Vinay the medical audio samples (second variant) and company lists.",
+  "items": [
+    {"id":"V09-D01","class":"DECISION","speaker":"Vinay","statement":"Pause the Second Brain (content brain) work for now; direction will be decided after experiments and a framework-level proposal.","evidence":{"locator":"call transcript, early segment","quote":"So, for now, you can pause that work. ... this content brain ... we need to do some experiments, then only we will propose that we have decided."},"confidence":"high"},
+    {"id":"V09-F02","class":"FACT","speaker":"Vinay","statement":"The client has roughly 50,000 contracts from the last 10-30 years to digitize; their legal team needs about 14-16 attributes extracted from each; some are direct PDFs needing no OCR and some are scanned images needing OCR.","evidence":{"locator":"call transcript, middle segment","quote":"50,000. We will all digitalize all of them ... there are 15, 16 attributes that we need to take out ... Sometimes it's like direct PDF. OCR not required. Sometimes images, OCR required."},"confidence":"medium-high","boundary":"Volume and attribute count are spoken planning figures, not a signed scope; attribute list to come from Nilesh's templates."},
+    {"id":"V09-R03","class":"REQUEST","speaker":"Vinay","statement":"Every extracted value must carry a one-click reference to its exact source location in the PDF; example: a licensed movie (Chandu Champion) should link from the extracted name to the exact contract page, and territories should be exact country names in an easy tabular form for legal verification.","evidence":{"locator":"call transcript, middle segment","quote":"wherever Chandu Champion license is there in the contract and on the one click, we should open that PDF directly ... So, the exact country name ... put it in a tabular form ... so that their legal team can verify it."},"confidence":"high"},
+    {"id":"V09-H04","class":"HYPOTHESIS","speaker":"Vinay","statement":"Second workstream is a Video Finder over the client's own video/movie library — e.g. 'give me movie scenes where a dog is there' — using video embeddings (Google and Chinese-lab models mentioned, 'Gamma' named tentatively), tagging and indexing.","evidence":{"locator":"call transcript, later segment","quote":"we need to create a video finder ... they have a lot of videos, movies ... give me movie scenes where a dog is there ... video embeddings ... Google have released some kind of embedding model."},"confidence":"medium","boundary":"No specific embedding model was confirmed; model choice remains open."},
+    {"id":"V09-F05","class":"FACT","speaker":"Vinay","statement":"Nilesh is already working on both workstreams; Vinay wants Srujan to work with him so the combined output is best in class; he will share Nilesh's number and inform Nilesh.","evidence":{"locator":"call transcript, later segment","quote":"these two things Nilesh is working on, but I want you to work with him as well ... if you both work together, things will be much better."},"confidence":"high"},
+    {"id":"V09-F06","class":"FACT","speaker":"Vinay","statement":"The client has its own AI head and other vendors working on the same thing, so the team must show something extra to win the work; the timeline is tight — approximately the next 2-3 days.","evidence":{"locator":"call transcript, middle and closing segments","quote":"they've got their own AI head ... other vendors working on the same thing ... we need to show something extra ... for next 2-3 days let's try to finish these things."},"confidence":"high","boundary":"Commercial urgency, not a signed client deadline."},
+    {"id":"V09-A07","class":"ASSIGNMENT","speaker":"Vinay","statement":"Srujan's remaining work includes RAG-RL; Srujan owes Vinay the medical audio samples (second variant not yet sent) and the list of medical and media companies.","evidence":{"locator":"call transcript, opening and closing segments","quote":"One is the RAGRL thing ... the voice ... I will send the second variant ... the list of companies ... I will send in a few minutes."},"confidence":"medium-high","boundary":"Promises to send are not delivery proof."},
+    {"id":"V09-F08","class":"FACT","speaker":"Vinay","statement":"For the proposal track, Vinay will present only a framework-level approach to the client (not exact internal technology) and will ask for samples; the build proceeds only if the samples validate.","evidence":{"locator":"call transcript, later segment","quote":"we can't provide the exact technology we are going to build to the client ... I'll just give them a framework level high level ... we see if it's working then only we're going to proceed."},"confidence":"high"}
+  ],
+  "conflicts_and_reconciliation": [
+    "This call supersedes the active-work ordering of the 11-12 Dec period: Second Brain/P05 implementation is paused, and ZEE Contract OCR + Video Finder become the 2-3 day focus.",
+    "It is consistent with the owner's own 14 Dec ZEE pivot directive; no conflict.",
+    "Medical audio samples and company lists remain owner-side pending items; do not mark medical dataset unblocked on this call alone."
+  ],
+  "relationship_context": "Working check-in with direction-setting from the business side. No employment, compensation, equity or formal commercial-term change.",
+  "open_questions": [
+    "Which exact 14-16 attribute list and sample PDFs apply (expected from Nilesh)?",
+    "What data rights apply to client contracts and video material?",
+    "What does 'show something extra' need to concretely demonstrate to win the work?"
+  ],
+  "routing": {
+    "zee_theme_a": "This call is the origin assignment for Contract OCR (14-16 attributes, exact provenance, direct-text + scanned paths).",
+    "zee_theme_b": "Origin assignment for Video Finder (embeddings, tagging, retrieval over the client library).",
+    "p05_media_second_brain": "PAUSED per this call until proposal/experiments decide direction.",
+    "medical_dataset": "Owner-side pending items (audio sample variant, company list); no technical packet.",
+    "rag_rl": "NO_CHANGE (remains listed as Srujan's remaining work).",
+    "mediacell": "NO_CHANGE"
+  },
+  "external_action": "none"
+}

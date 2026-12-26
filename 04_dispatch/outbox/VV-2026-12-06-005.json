@@ -1,0 +1,50 @@
+{
+  "packet_id": "VV-2026-12-06-005",
+  "source_event_id": "2026-12-06_vv_004_verified_ragrl_reroute_001",
+  "created_at": "2026-12-06T14:22:00+05:30",
+  "target_project": "vault_vision",
+  "target_agent_id": "f1d3d3c1-1f4c-4411-b5a4-32f9406b71a6",
+  "classification": "ASSIGNMENT",
+  "priority": "HIGH",
+  "summary": "Following L1 verification of VV-2026-12-06-004, execute three remaining CPU-only prep items: (1) VV-L15 corpus-grounded 22-language tokenizer fertility & defensible TOKENS_TO_ADD study across data/corpus/*_combined.txt (read-only); (2) VV-L21 Step 7 pilot decision-rule verifier (P3_5_PILOT.md §8); and (3) VV-L22 Exp C two-pass selective reread simulation on the aligned 5,344 prediction JSONs.",
+  "source_evidence": [
+    "05_returns/vault_vision/VV-2026-12-06-004_return.md: small inline synthetic samples were insufficient to support TOKENS_TO_ADD (TOKENS_TO_ADD_CANDIDATES.json left empty), while LightOnOCR-2-1B and Qwen3-VL-2B-Instruct showed 2.4062 tokens/codepoint on Odia and 1.9333 on Gurmukhi vs 1.0938 and 1.0000 on PaddleOCR-VL.",
+    "South/data/corpus/*_combined.txt: 22 local Indic corpora (asm, ben, brx, doi, gom, guj, hin, kan, kas, mai, mal, mar, mni, npi, ori, pan, san, sat, snd, tam, tel, urd) plus data/corpus/DATA_CARD.md already present on disk.",
+    "South/harness/hack7/plans/L21_pilot_checklist.md lines 81-87: Step 7 pilot decision rule (P3_5_PILOT.md §8) is READY (CPU-only).",
+    "South/harness/hack7/MERGED_INPUT_2026-12-05.md Section G item 3: closed_loop_measurement.txt §44 Exp C (1-pass vs confidence/disagreement-triggered selective reread)."
+  ],
+  "instructions": [
+    "Skill block first. Create one ACTIVE task file harness/hack7/tasks/WT-VV-L15-L21-L22-20261206.md before running analysis or writing code.",
+    "Task 1 — VV-L15 Corpus-Grounded 22-Language Tokenizer Fertility & TOKENS_TO_ADD Study (Read-only on data/corpus/; local tokenizer.json ONLY — NO model weights, NO torch, NO GPU/MPS, NO downloads): First read data/corpus/DATA_CARD.md and document exact corpus provenance/licensing disclosures. Then write a deterministic seeded sampler + tokenizer script under harness/hack7/analysis/VV-L21/ (seed 20261206, e.g. 2,000 non-empty lines per language across all 22 *_combined.txt files) running tokenizers.Tokenizer.from_file(tokenizer.json) across PaddlePaddle__PaddleOCR-VL, lightonai__LightOnOCR-2-1B, and Qwen__Qwen3-VL-2B-Instruct. Measure tokens/word, tokens/grapheme, tokens/codepoint, and fragmented multi-token Indic akshara rates per language & model. Output harness/hack7/bakeoff/CORPUS_TOKENIZER_22LANG_2026-12-06.md and harness/hack7/bakeoff/TOKENS_TO_ADD_CORPUS_V1.json ranking top fragmented Indic aksharas/conjuncts/matra-clusters with projected token savings at k = 500, 1000, 2000 (preserving raw Unicode, exact round-trip checks, and corpus license caveats). Add unit tests.",
+    "Task 2a — VV-L21 Step 7 Pilot Decision-Rule Verifier (CPU-only): Read harness/pre_lv5/program/out/P3_5_PILOT.md §8 and harness/pre_lv5/train/pilot/pilot_train.py to inspect the exact decision-rule specification (mean CER over Odia synth, Punjabi synth, Tamil synth, Bengali real; >0.05 Hindi forgetting disqualifier; <=0.02 tie-break to smaller/faster model). Build harness/hack7/analysis/VV-L21/decision_rule_verifier.py + test_decision_rule.py covering pass, disqualify, tie-break, and missing-metric/honest-fail fixtures without inventing fake pilot scores.",
+    "Task 2b — VV-L22 Exp C Selective Two-Pass Reread Simulation (CPU-only): Build harness/hack7/analysis/VV-L22/exp_c_selective_reread.py + test_exp_c.py over the aligned 5,344 JSONs (docs/campaign/gold/hw1_official_5344.json, parseq_ext_alone_5344.json, m1_third_engine_bodhan_5344.json), simulating Pass-1 fast reader + Pass-2 specialist reread triggered by inter-reader disagreement, character-length/matra density, or non-consensus at reread budgets 0%, 5%, 10%, 20%, 30%, 50%, 100%. Report exact raw WRR, mean grapheme CER, and marginal error reduction per extra reread without silent spell-rewrite, and disclose R-LEAK=4,218/5,344 (78.9%). Output exp_c_report.json and exp_c_curve.csv.",
+    "Task 3 — Sync & Return: Update harness/hack7/BACKLOG.md, append reproducing commands + PASS/FAIL lines to harness/STATUS.log, close the WT block, and write /Users/srujansai/Desktop/VS R&D CP/05_returns/vault_vision/VV-2026-12-06-005_return.md with exact sha256s and test outputs."
+  ],
+  "acceptance_criteria": [
+    "ACTIVE WT-VV-L15-L21-L22-20261206.md created before code/analysis and closed on completion.",
+    "22-language corpus tokenizer study runs locally via tokenizers.Tokenizer.from_file only (zero weights, zero GPU/MPS, zero downloads), preserves DATA_CARD provenance caveats, and writes CORPUS_TOKENIZER_22LANG_2026-12-06.md + TOKENS_TO_ADD_CORPUS_V1.json.",
+    "decision_rule_verifier.py + test_decision_rule.py and exp_c_selective_reread.py + test_exp_c.py all PASS unittest discovery cleanly with R-LEAK disclosure and zero silent normalization/rewrite.",
+    "Write scope strictly limited to harness/hack7/**, harness/STATUS.log, and the CP return file; zero edits to product/, docs/canon/, data/, or sealed dirs; no CV.PILOT sign-off, no GPU/training, no VV-L22(c) freeze, no Vinay contact."
+  ],
+  "deadline": null,
+  "dependencies": [
+    "22 local *_combined.txt files in data/corpus/, 3 bake-off tokenizer.json files, and 5,344 JSONs in docs/campaign/gold/",
+    "Codex service_tier=default and plan_mode=false"
+  ],
+  "excluded_scope": [
+    "No model weight loading, no GPU/MPS execution, no training, no synthetic image rendering (heavy 2h render_synth_v2 remains excluded here), no HF/web downloads, no Sarvam API calls.",
+    "No edits to product/, docs/canon/, data/, level2/out/, or level2/reports/.",
+    "No VV-L22(c) exam freeze, no CV.PILOT approval, no git push, no deletion, no Vinay contact."
+  ],
+  "confidence": "high",
+  "approval_required": false,
+  "delivery_status": "completed",
+  "acknowledged": true,
+  "return_path": "05_returns/vault_vision/VV-2026-12-06-005_return.md",
+  "return_sha256": "372351af4a1f04b931a2e7914ff03fd3032e112c7ba17588ff6f2105194f334e",
+  "verification_event_id": "2026-12-06_vv_005_verified_001",
+  "l1_verified": true,
+  "l1_verified_at": "2026-12-06T17:00:00+05:30",
+  "l1_verification_note": "All 16 sha256 values reproduced exactly (10 deliverables, 6 read-only inputs). Zero files modified outside harness/ since the packet started. CV.PILOT absent, OCR_PAUSED unchanged. WT block closed PASS. No defects found in the return.",
+  "successor_packet": "VV-2026-12-06-006"
+}

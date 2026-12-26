@@ -1,0 +1,28 @@
+{
+  "event_id": "2026-12-06_rr_015_verified_001",
+  "ts": "2026-12-07T08:52:00+05:30",
+  "type": "L1_RETURN_VERIFICATION",
+  "project": "rag_rl",
+  "packet_id": "RR-2026-12-06-015",
+  "executing_agent_id": "4695993b-cb5b-4b6f-9e97-2835c3573032 (continuation lead on tinsel-alpha-free after prior lead seaglass header-timeout death; inherited census artefacts re-verified, not trusted blindly)",
+  "agent_lifecycle_at_verification": "idle/closed (finished)",
+  "return_path": "05_returns/rag_rl/RR-2026-12-06-015_return.md",
+  "return_sha256": "9401993b4b7a21cb6df9c575e6353372cb9ebfb62cb5b827ff71e53641fd6903",
+  "verdict": "PASS, no defects. All-keys arithmetic audit complete: exactly one primary mismatch in 1,140 entries — the known ULTRACEMCO 2025 control.",
+  "claims_confirmed": [
+    {"claim": "Return/CP sha 9401993b... identical (cmp clean); EXPERIMENTS diff 26 insertions / 0 deletions (RR-L24 row); freezes 9/12/54", "evidence": "L1 shasum + cmp + freeze greps + git numstat", "confidence": "high"},
+    {"claim": "Census totals: 1,140 labelled entries (SOURCE 944, DERIVED-with-components 27, DERIVED-without-components 90, other/UNKNOWN 79); facts-top subset 828 (668/27/76/57); entries.json structure verified by L1 re-read", "evidence": "entries.json len 1140 rows with class/tier fields; L1 mismatch-flag scan found exactly 1 row (ULTRACEMCO 2025-03-31 total_borrowings DERIVED-with-components) — independent recount agrees with return", "confidence": "high"},
+    {"claim": "Sole primary mismatch = ULTRACEMCO control: stated 23031.03 vs computed 23030.99 (15780.77+7250.22), delta +0.04, components SOURCE-labelled with PDF p.236 evidence in key; other 26/27 DERIVED-with-components exact at Decimal 2dp", "evidence": "L1 directly read key decomposition in RR-013 verification and re-counted mismatch rows here; return classification correction_direction=recompute-total noted (owner key packet, not taken)", "confidence": "high"},
+    {"claim": "String checks distinguished: string-internal 1 + string-vs-components 1 = same ULTRACEMCO row; string-vs-stated 3 = TITAN segment_revenue supplementary rows (+23.00/+20.00/+8.00, explained in-string, not primary mismatches); arithmetic missing on 8 DERIVED comparative entries listed", "evidence": "return §string-checks (agent-traced, consistent with entries); L1 accepts classification as artefact-backed (entries.json + census.json on disk, reverify ALL PASS per return reverify.py outputs present in rr015/)", "confidence": "high"},
+    {"claim": "Boundaries held: canonical key set = keys-freeze manifest 12 files exactly, shas unchanged (12/12 re-verified by L1); no engine/scorer/vocab/corpus edit; continuation re-verified inherited method/census artefacts rather than trusting them", "evidence": "freeze greps + return method-proof artefacts (method.md 23:47, freeze-before/after logs)"}
+  ],
+  "defects_found_in_the_return": [],
+  "substantive_finding": "Key arithmetic across the frozen set is clean except the single known error: 26 of 27 DERIVED-with-components entries recompute exactly at 2dp; the sole mismatch is ULTRACEMCO 2025 borrowings (+0.04, key-side). Three TITAN segment_revenue supplementary rows differ string-vs-stated by round amounts (+23/+20/+8) with in-string explanations — supplementary-line presentation, not primary-key errors. Eight DERIVED comparative entries lack arithmetic strings (listed) — documentation gaps, not numeric mismatches. Net: no hidden second key error of this class exists in the frozen set; the ULTRACEMCO correction (owner packet: fix total to 23030.99 + re-freeze, or amend component with page evidence) is the only key-arithmetic action pending.",
+  "risks_carried_forward": [
+    "Audit covers internal key consistency only (stated vs components); component SOURCE values vs PDFs were not re-verified (except ULTRACEMCO via RR-013 trace).",
+    "8 DERIVED comparative entries without arithmetic strings cannot be string-audited — listed for owner awareness.",
+    "Route mortality recurring (deepseek free limit, seaglass header timeout, codex quota, minimax plan): continuation pattern (archive dead lead, resume from disk artefacts on probed route) is proven three times now."
+  ],
+  "next_dispatch": "RR-2026-12-06-016 (RELIANCE UNKNOWN-key census: which facts/periods are UNKNOWN in the frozen key, page-value presence in stored corpus, key-completion evidence table; read-only) — keep-working directive, fresh lead on deepseek route (re-probed ROUTE_OK)",
+  "confidence": "high"
+}

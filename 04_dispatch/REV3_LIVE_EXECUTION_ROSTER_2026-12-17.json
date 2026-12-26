@@ -1,0 +1,87 @@
+{
+  "recorded_at": "2026-12-17T18:02:28.244986+05:30",
+  "basis": "Direct Paseo running-agent query plus individual status checks after Rev-3 recovery",
+  "running_total": 8,
+  "running_by_level": {
+    "l2": 2,
+    "l1": 3,
+    "l0": 1,
+    "workers": 2
+  },
+  "lanes": {
+    "medical_dataset": {
+      "l1": {
+        "id": "d3952e8d-49d3-46e3-95b3-62466f16b3ef",
+        "state": "RUNNING",
+        "note": "Replacement after HTTP 429; existing L0/builders preserved"
+      },
+      "l0": {
+        "id": "b988aedb-34de-44b6-a424-347d61ddfc1f",
+        "state": "IDLE_WAITING_ON_CHILDREN"
+      },
+      "workers_running": [],
+      "workers_pending": [
+        "W3 independent verification",
+        "W4 evidence integration"
+      ],
+      "acceptance": "IN_FLIGHT_NOT_SYNTHETIC_V6_PASS"
+    },
+    "mediacell": {
+      "l1": {
+        "id": "dab98cd7-9520-4a27-9942-e3e9ead2649c",
+        "state": "IDLE_COMPLETED"
+      },
+      "l0": {
+        "id": "7a17527a-f0dd-4d45-8a5c-40db4d77e18f",
+        "state": "IDLE_COMPLETED"
+      },
+      "workers_running": [],
+      "acceptance": "COMPLETED_VERIFIED_MECHANICAL_STRUCTURED_PACKAGE",
+      "acceptance_path": "05_returns/mediacell/L2_MEDIACELL_REV3_CLOSURE_ACCEPTANCE_2026-12-17.json",
+      "external_delivery": "BLOCKED_OWNER_ASSET_AND_OWNER_SEND"
+    },
+    "zee_theme_a": {
+      "l1": {
+        "id": "b0eedd8d-c199-4880-b653-508e785852be",
+        "state": "RUNNING"
+      },
+      "l0": {
+        "id": "c2dd7913-e699-4758-b431-68de8fd628ad",
+        "state": "RUNNING"
+      },
+      "workers_running": [
+        "1fd8a6a7-3025-4881-b153-eae2bddc2ac6",
+        "8aa55ab9-4753-4f3c-9463-a25b83ad6d25"
+      ],
+      "workers_pending": [
+        "W3 independent verifier",
+        "W4 next-package integration"
+      ],
+      "acceptance": "IN_FLIGHT_NEXT_PACKAGE"
+    },
+    "zee_theme_b": {
+      "l1": {
+        "id": "d73e9585-7b58-455f-a28b-8d029e7a03a9",
+        "state": "RUNNING"
+      },
+      "l0": {
+        "id": "be3deaf9-3163-4038-a4a0-02de5aa00a60",
+        "state": "IDLE_ASSIGNED"
+      },
+      "workers_running": [],
+      "workers_pending": [
+        "W1 sidecar/hash-chain",
+        "W2 registry/holdout readiness",
+        "W3 independent verifier",
+        "W4 next-package integration"
+      ],
+      "acceptance": "IN_FLIGHT_R1_ADDENDUM_AND_NEXT_PACKAGE"
+    }
+  },
+  "control_plane_workers": {
+    "owner_concern_index": "dbb81604-dd1e-4518-8b93-e4c70800ac59 — waiting on 8 mapping batches",
+    "calls_reviewer_inventory": "35a15c91-fdbb-46aa-816c-5f1056ca7d68 — V2 returned; L2 acceptance addendum completed",
+    "downloads_migration": "8a011ffc-e108-48a1-b350-61e262afe00f — completed; L2 addendum completed"
+  },
+  "target_assessment": "21-25 role target NOT met; no empty agents spawned for count. Real work is active in Medical and both ZEE lanes; mediaCell is complete at its mechanical closure gate."
+}

@@ -1,0 +1,46 @@
+{
+  "packet_id": "MD-2026-12-06-002",
+  "source_event_id": "2026-12-06_medical_blocked_001",
+  "created_at": "2026-12-06T10:42:00+05:30",
+  "target_project": "medical_dataset",
+  "target_agent_id": "43329fe5-ff6a-4c02-8597-19dbf9a24935",
+  "classification": "BOUNDED_DIAGNOSTIC_ASSIGNMENT",
+  "priority": "UNRANKED",
+  "summary": "One bounded W3.6a diagnostic cycle: handle the evidenced pure-English residual OTHER shape and use per-rule attribution to find a safe holdout trim, with mandatory revert if any gate regresses.",
+  "source_evidence": [
+    "05_returns/medical_dataset/MD-2026-12-06-001_return.md: restored holdout_v2 has one OTHER leak and 138 predictions; bare-pair tightening failed and was reverted.",
+    "L1 rerun at 10:42 IST reproduced selftest OK and every restored gate count.",
+    "Lead's probe evidence: pure-English title-case pair with no disease/org/name/locality/facility/stopword class evidence."
+  ],
+  "instructions": [
+    "Skill block first. Keep the current working provider route and do not spend the cycle on another long narrative.",
+    "Preserve a snapshot/hash of the restored detector before this attempt. Register the exact candidate change and revert condition before editing.",
+    "Evaluate the guarded residual OTHER rule only on pure-English lines with the evidenced no-class-evidence shape. Check its effect across every development set, not only the leak line.",
+    "Add the per-rule attribution needed to identify safe prediction trims before changing any other rule. Do not trim blindly and do not fit to literal surface tokens.",
+    "Run selftest, the negative probe and the full development gate after the attempt. If the acceptance criteria fail, revert to the restored detector and return the measurements rather than iterating without a new packet.",
+    "Write the result to the CP return path and update STATUS.log with aggregate-only evidence."
+  ],
+  "acceptance_criteria": [
+    "holdout_v2: zero redacted leaks and pred_spans <=135.",
+    "l2, selfcheck, stress, l2_v2, l2_v3 and l2_v4 remain zero-leak with PHONE/ID/CONTACT recall >=0.98.",
+    "l2_v5 remains within its registered <=10 allowance and does not increase above the restored 7; l2_v6 does not increase above the restored 1.",
+    "Selftest and negative probe pass; no core or recall regression.",
+    "If any criterion fails, the restored detector is recovered exactly and the result is returned BLOCKED with per-rule attribution."
+  ],
+  "deadline": null,
+  "dependencies": [
+    "Restored detector sha256 de2285bc447cadad7ae496484e04bcb6ab3caee3e5db0670f220fc225f6242df",
+    "Current synthetic development corpora and live provider route"
+  ],
+  "excluded_scope": [
+    "No generator/test_l2.py/existing-corpus edits, no virgin holdout_v3 access, no patient data, no downloads, no production claim, no Vinay contact.",
+    "No repeated tuning cycles beyond this one registered attempt and no weakening of refusal/privacy guards."
+  ],
+  "confidence": "high",
+  "approval_required": false,
+  "delivery_status": "in-progress",
+  "message_id": "53b8e9b0-7e24-4451-a9cb-3bb3bc124317",
+  "latest_model": "nvidia/minimaxai/minimax-m3.1-flash",
+  "latest_recovery_message_id": "0d378090-32c7-488e-88ab-17a28db65a6b",
+  "acknowledged": false
+}

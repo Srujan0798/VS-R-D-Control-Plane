@@ -1,0 +1,88 @@
+{
+  "info": {
+    "id": "ses_db5eb7531ffeNalcSDA4UNbySt",
+    "projectID": "802d3c355ad3af433de72db980549e9f2afc72de",
+    "agent": "notools",
+    "model": {
+      "id": "MiniMax-M4",
+      "providerID": "minimax-coding-plan",
+      "variant": "default"
+    },
+    "cost": 0,
+    "tokens": {
+      "input": 0,
+      "output": 0,
+      "reasoning": 0,
+      "cache": {
+        "read": 0,
+        "write": 0
+      }
+    },
+    "outcome": "failed",
+    "time": {
+      "created": 1796539189968,
+      "updated": 1796539190842,
+      "busy": 1796539189975,
+      "idle": 1796539190844
+    },
+    "location": {
+      "directory": "/Users/srujansai/Desktop/VS R&D CP"
+    }
+  },
+  "messages": [
+    {
+      "id": "msg_24a148ad4001Eb4eEwMNrZ71LU",
+      "time": {
+        "created": 1796539189980
+      },
+      "text": "Reply with exactly: ROUTE_OK",
+      "files": [],
+      "type": "user"
+    },
+    {
+      "id": "msg_24a148ae4001lUfzj3np7tWuEV",
+      "time": {
+        "created": 1796539189990,
+        "completed": 1796539190842
+      },
+      "type": "assistant",
+      "agent": "notools",
+      "model": {
+        "id": "MiniMax-M4",
+        "providerID": "minimax-coding-plan",
+        "variant": "default"
+      },
+      "content": [],
+      "snapshot": {
+        "start": "c992f0b02165f8958ccc051ca88b47b15ac2eb7f",
+        "end": "c992f0b02165f8958ccc051ca88b47b15ac2eb7f",
+        "files": []
+      },
+      "finish": "error",
+      "error": {
+        "type": "provider.quota",
+        "message": "Token Plan usage limit reached: Upgrade your Token Plan or purchase Credits for more usage. (2056)",
+        "status": 429,
+        "response": {
+          "body": "{\"type\":\"error\",\"error\":{\"type\":\"rate_limit_error\",\"message\":\"Token Plan usage limit reached: Upgrade your Token Plan or purchase Credits for more usage. (2056)\"},\"request_id\":\"07643636f9b4cfd46cab762bed279b1e\"}"
+        }
+      }
+    },
+    {
+      "id": "msg_24a148e3c001TyO1B1tEvZxVHm",
+      "time": {
+        "created": 1796539190844
+      },
+      "type": "idle",
+      "outcome": "failed",
+      "error": {
+        "type": "provider.quota",
+        "message": "Token Plan usage limit reached: Upgrade your Token Plan or purchase Credits for more usage. (2056)",
+        "status": 429,
+        "response": {
+          "body": "{\"type\":\"error\",\"error\":{\"type\":\"rate_limit_error\",\"message\":\"Token Plan usage limit reached: Upgrade your Token Plan or purchase Credits for more usage. (2056)\"},\"request_id\":\"07643636f9b4cfd46cab762bed279b1e\"}"
+        }
+      }
+    }
+  ]
+}

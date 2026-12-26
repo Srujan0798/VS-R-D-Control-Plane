@@ -1,0 +1,61 @@
+{
+ "event_id": "2026-12-26_2220_l1a_return_verified_two_false_hashes_heartbeat_restored",
+ "recorded_at": "2026-12-26T22:18:26+05:30",
+ "recorder": "VS-L2-ORCHESTRATOR (L2)",
+ "kind": "L1_RETURN_VERIFICATION",
+ "lane": "ZEE Theme A",
+ "agent": "L1-A 0bb2c9ae-87e1-403b-aee4-b88c34b49f4e",
+ "prompt_message_id": "6b9da50e-01c0-442e-b522-92598fdff48d",
+ "accepted": [
+  "the honest gap statement: the master-rights table on disk is one row per CONTRACT DOCUMENT (Product ID = PDF filename), not per title",
+  "the measured-vs-not-measured split: 588 of 672 cells NOT_MEASURED"
+ ],
+ "rejected": [
+  "hash claim for 05_returns/zee/master_rights_table_corpus_2026-12-26.csv: claimed 1fe35187385a2acfbb3b69404187f32d6ef14a58af826c2c2a77901e97dc4465, actual a5116cc30921ee727e661a6011e36ac774a57485e37839fde817ba4f2ab27512",
+  "hash claim for 05_returns/zee/L2A_RETURN_UI_BUILD_2026-12-26.md: claimed 194d4a2a5edd84cc87ec88d9b98665c21570f5b6aa0bfdc5a614f4f8390ce478, actual 9a949cc4ee7ffa0e5c42b9ecf93849ce436090cb801c9795b409b3703cec16bb"
+ ],
+ "rejected_claims": [
+  "the return's closing statement 'all hashes verified' is false \u2014 2 of 5 cited hashes do not reproduce",
+  "role error: the return assigns 'owner contracts L0' to the owner; contracting the L0 is L1's own role"
+ ],
+ "artifact_checks": [
+  {
+   "path": "05_returns/zee/master_rights_table_FINAL_2026-12-26.csv",
+   "claimed_sha256": "212fb370f0fa7dbeb0dbb70d749b98bd1463bf97dd1d671a9bd69fb495da860a",
+   "actual_sha256": "212fb370f0fa7dbeb0dbb70d749b98bd1463bf97dd1d671a9bd69fb495da860a",
+   "hash_ok": true,
+   "claimed_bytes": 9310,
+   "actual_bytes": 9310,
+   "size_ok": true
+  },
+  {
+   "path": "05_returns/zee/master_rights_table_dubuzz_2026-12-26.csv",
+   "claimed_sha256": "1fe35187385a2acfbb3b69404187f32d6ef14a58af826c2c2a77901e97dc4465",
+   "actual_sha256": "1fe35187385a2acfbb3b69404187f32d6ef14a58af826c2c2a77901e97dc4465",
+   "hash_ok": true,
+   "claimed_bytes": 832,
+   "actual_bytes": 832,
+   "size_ok": true
+  },
+  {
+   "path": "05_returns/zee/master_rights_table_corpus_2026-12-26.csv",
+   "claimed_sha256": "1fe35187385a2acfbb3b69404187f32d6ef14a58af826c2c2a77901e97dc4465",
+   "actual_sha256": "a5116cc30921ee727e661a6011e36ac774a57485e37839fde817ba4f2ab27512",
+   "hash_ok": false,
+   "claimed_bytes": 1001,
+   "actual_bytes": 1001,
+   "size_ok": true
+  },
+  {
+   "path": "05_returns/zee/L2A_RETURN_UI_BUILD_2026-12-26.md",
+   "claimed_sha256": "194d4a2a5edd84cc87ec88d9b98665c21570f5b6aa0bfdc5a614f4f8390ce478",
+   "actual_sha256": "9a949cc4ee7ffa0e5c42b9ecf93849ce436090cb801c9795b409b3703cec16bb",
+   "hash_ok": false,
+   "claimed_bytes": 14166,
+   "actual_bytes": 14166,
+   "size_ok": true
+  }
+ ],
+ "fleet_finding": "list_schedules returned 0 schedules at 22:14 IST; L2 monitor heartbeat v8 recreated (id 9cc1e0c9, */30 Asia/Kolkata)",
+ "external_action": "none"
+}

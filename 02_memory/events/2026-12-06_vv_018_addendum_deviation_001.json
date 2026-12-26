@@ -1,0 +1,10 @@
+{
+  "event_id": "2026-12-06_vv_018_addendum_deviation_001",
+  "ts": "2026-12-06T22:42:00+05:30",
+  "type": "VERIFICATION_ADDENDUM",
+  "project": "vault_vision",
+  "packet_id": "VV-2026-12-06-018",
+  "append_to": "2026-12-06_vv_018_verified_001",
+  "note": "Lead's finish message disclosed a boundary deviation missed by L1's workspace-scoped write check: initial search wrote /tmp/vv018_mentions.txt (37,223,311 B) and /tmp/vv018_names.txt (3,100 B) at 22:32 IST, outside authorized paths, left in place under the no-delete rule. No project artefact affected (South writes confined to harness/** + return + STATUS/BACKLOG appends, all verified). Severity low (scratch outputs in OS temp, self-disclosed). VV-018 verdict PASS unchanged; census evidence unaffected. Future VV packets: scratch must stay under harness/hack7/**.",
+  "confidence": "high"
+}

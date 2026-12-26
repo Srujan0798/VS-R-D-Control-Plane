@@ -1,0 +1,29 @@
+{
+  "event": "l1a_ack_and_outputs_verified",
+  "recorded_ist": "2026-12-24 18:40 IST",
+  "recorded_by": "L2 2a3aa31c-bfa3-4bac-8c7e-f7277890d696",
+  "agent": "0bb2c9ae-87e1-403b-aee4-b88c34b49f4e (L1-A recovery)",
+  "claim": "TA-V1.4 verification and completion workflow complete; three outbox files produced; gate note addressee corrected to Srujan",
+  "verification": {
+    "files": [
+      "L1-A-TA-V1.4-OWNER-GATE-NOTE-CORRECTED-2026-12-24.md (1,685 B, 16:20)",
+      "L1-A-THEME-A-TA-V1.4-COMPLETION-REPORT-FINAL-2026-12-24.md (3,170 B, 18:37)",
+      "L1-A-THEME-A-TA-V1.4-REVERIFICATION-REPORT-2026-12-24.md (3,593 B, 14:44)"
+    ],
+    "all_present": true,
+    "addressee_fix": "corrected note reads 'To: Owner (Srujan)'; original Vinay-addressed note retained as history"
+  },
+  "state": {
+    "ta_v14": "verified on disk, not deployed",
+    "ta_v13": "live on VaultStack PC",
+    "cutover": "awaiting owner authorization",
+    "correctness_vs_gold": "NOT MEASURED"
+  },
+  "hard_limits_upheld": [
+    "no deployment",
+    "no live change",
+    "no external contact",
+    "no git push",
+    "no rm"
+  ]
+}

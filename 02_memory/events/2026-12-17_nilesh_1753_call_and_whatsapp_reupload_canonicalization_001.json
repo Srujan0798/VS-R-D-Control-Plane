@@ -1,0 +1,164 @@
+{
+  "event_id": "2026-12-17_nilesh_1753_call_and_whatsapp_reupload_canonicalization_001",
+  "event_type": "SOURCE_CALL_AND_CHAT_CANONICALIZATION",
+  "recorded_at": "2026-12-17T19:06:28+05:30",
+  "recorded_by": "VS-L2-ORCHESTRATOR scheduled watchdog run 336ffae3-afb8-4c49-bff8-c07ef7cff662",
+  "scope": "Control-plane source accounting only; no project implementation, external send or stakeholder contact.",
+  "nilesh_call": {
+    "recording": {
+      "path": "02_memory/sources/recordings/2026-12-17/Nilesh(00918290290059)_20261217175322.mp3",
+      "bytes": 729696,
+      "sha256": "2dbdfb956aaaa7516d9e28b8523d47964a3b8a297339efe92f103a26197c5e1b",
+      "duration_seconds": 182.424,
+      "preserved_read_only": true
+    },
+    "transcript": {
+      "json_path": "02_memory/sources/recordings/2026-12-17/nilesh_20261217_175322_transcript.json",
+      "json_bytes": 11177,
+      "json_sha256": "e875fb08bc62d309c86301258c39886d739a6e8247c95964e560ace3cf380711",
+      "txt_path": "02_memory/sources/recordings/2026-12-17/nilesh_20261217_175322_transcript.txt",
+      "txt_bytes": 4412,
+      "txt_sha256": "c0764ce28344a74ad173aa2220530731a70a6fd0ba969a6d30b0b29fcbe4765c",
+      "segment_count": 77,
+      "model": "faster-whisper-large-v3 int8 CPU, local offline model",
+      "speaker_attribution": "No diarization. Srujan/Nilesh attribution is provisional and based only on dialogue context; no exact quotation is represented as a diarized speaker record."
+    },
+    "source_grounded_requirements": [
+      {
+        "time_range_seconds": [1.04, 48.11],
+        "ask_or_context": "Nilesh asks whether better Contract OCR results are available and explains that a senior person at a large MNC may ask him to share the code or process.",
+        "project_route": "ZEE_THEME_A_CONTRACT_OCR",
+        "expected_output": "A reviewable Contract OCR process/package; no unsupported global-accuracy claim.",
+        "status": "OWNER_CONTROLLED_HANDOFF_IN_PROGRESS",
+        "confidence": "medium",
+        "confidence_basis": "Content is explicit in the ASR transcript, but speaker identity is inferred because diarization was not run."
+      },
+      {
+        "time_range_seconds": [48.11, 93.04],
+        "ask_or_context": "Srujan offers to share the entire process, folder or ZIP, notes that a GitHub push is possible but the repository has not been used, and offers the ZIP/folder as the route.",
+        "project_route": "ZEE_THEME_A_CONTRACT_OCR",
+        "expected_output": "Corrected owner-controlled Nilesh handoff ZIP; the owner sends it.",
+        "status": "OWNER_CONTROLLED_HANDOFF_IN_PROGRESS",
+        "confidence": "medium",
+        "confidence_basis": "Provisional speaker attribution; the commitment itself is explicit."
+      },
+      {
+        "time_range_seconds": [93.04, 134.66],
+        "ask_or_context": "The exchange distinguishes present-contract attributes from values absent from a PDF, notes that many inputs are images, and says Qwen is used on whole-image text with multiple runs followed by selection of the best result.",
+        "project_route": "ZEE_THEME_A_CONTRACT_OCR",
+        "expected_output": "Keep coverage separate from semantic accuracy; preserve the image-heavy Qwen approach without relabelling absent attributes as extraction failures.",
+        "status": "UNCHANGED_EXISTING_REQUIREMENT",
+        "confidence": "medium",
+        "confidence_basis": "Explicit transcript content with provisional speaker attribution."
+      },
+      {
+        "time_range_seconds": [134.66, 179.95],
+        "ask_or_context": "The parties agree to exchange the approach for suggestions and to review one another's Video Finder service; the service review had not been completed when the call ended.",
+        "project_route": "ZEE_THEME_B_VIDEO_FINDER",
+        "expected_output": "A factual, independently verified Video Finder review and improvement report; do not invent a completed cross-review.",
+        "status": "IN_FLIGHT_OR_NOT_YET_EVIDENCED",
+        "confidence": "medium",
+        "confidence_basis": "The planned exchange is explicit, but the completion status is not."
+      }
+    ],
+    "comparison_with_written_sources": {
+      "unchanged": [
+        "Accuracy before new feature expansion.",
+        "Exact PDF source location for each extracted contract value.",
+        "Correct handling of genuinely absent attributes.",
+        "Separate VoiceFinder/Video Finder review from Contract OCR."
+      ],
+      "added": [
+        "Owner-controlled sharing of the complete Contract OCR process/package with Nilesh for senior-person review.",
+        "A planned mutual Video Finder service review and suggestion exchange."
+      ],
+      "contradicted": [],
+      "unresolved": [
+        "No call-end evidence that Nilesh completed the Video Finder review.",
+        "No deadline was stated in this call."
+      ]
+    },
+    "incoming_request_check": "No new stakeholder reply draft is warranted by this call alone. The actionable item is the owner-controlled Nilesh ZIP; the current owner protocol requires the owner to take and send that ZIP, and no agent may message Nilesh."
+  },
+  "whatsapp_reuploads": {
+    "vinay": {
+      "prior_zip": {
+        "path": "02_memory/sources/whatsapp/2026-12-17/WhatsApp Chat with Vinay Gahlot.zip",
+        "bytes": 7068584,
+        "sha256": "403e2cf236fbb65143a2a21329f544ca5beb8239e5858ee391b04ead1f735d22",
+        "member_count": 30
+      },
+      "reupload_zip": {
+        "path": "02_memory/sources/whatsapp/2026-12-17/WhatsApp Chat with Vinay Gahlot_reupload_1831.zip",
+        "bytes": 7068649,
+        "sha256": "8a1783dab1ca30532b2af6ccf92e0447b9a5247801e1638edc332a3fede77288",
+        "member_count": 30
+      },
+      "comparison": {
+        "byte_identical_members": 29,
+        "changed_members": [
+          "WhatsApp Chat with Vinay Gahlot.txt"
+        ],
+        "added_members": [],
+        "removed_members": [],
+        "prior_text_lines": 1599,
+        "reupload_text_lines": 1604,
+        "changed_message_pairs": 13,
+        "change_class": "All 13 paired differences are one-minute timestamp corrections; no message body changed.",
+        "appended_lines": 5
+      },
+      "canonical_text": {
+        "path": "02_memory/sources/whatsapp/2026-12-17/WhatsApp Chat with Vinay Gahlot_reupload_1831.txt",
+        "bytes": 119427,
+        "sha256": "592b9771d6e4c2f0f13575b31d2c4d669cc2580cc67fa7310f3569cd997f267c",
+        "line_count_universal_newlines": 1604,
+        "disposition": "Current canonical text for the 17 Dec re-upload; the prior text and ZIP remain preserved as history."
+      },
+      "new_messages": [
+        "17/12/26, 6:06 pm - Vinay Gahlot: Hello Srujan",
+        "17/12/26, 6:06 pm - Vinay Gahlot: Harshil will reach out to you",
+        "17/12/26, 6:06 pm - Vinay Gahlot: Regarding ocr and video finding",
+        "17/12/26, 6:07 pm - no need: Oh ok",
+        "17/12/26, 6:07 pm - no need: Nilesh just connected"
+      ],
+      "incoming_request_check": "The new content is an expected Harshil contact notice, not a request from Harshil and not an unanswered owner action. The 16 Dec 'Share some samples' request is followed in the same export by five attached DOC-20261216-WA0001..WA0005 TXT files. No new reply draft was created."
+    },
+    "nilesh": {
+      "prior_zip": {
+        "path": "02_memory/sources/whatsapp/2026-12-17/WhatsApp Chat with Nilesh.zip",
+        "bytes": 4952,
+        "sha256": "002aabe127b68cd6785687bb448622e64e48a66b1b1c525db334301623573eb",
+        "member_count": 1
+      },
+      "reupload_zip": {
+        "path": "02_memory/sources/whatsapp/2026-12-17/WhatsApp Chat with Nilesh_reupload_1831.zip",
+        "bytes": 4952,
+        "sha256": "f92439382ba468c96276d4147538b42e34b354d093045f884afa89fbbb544030",
+        "member_count": 1
+      },
+      "comparison": "Both archives contain one member and that member is byte-identical. The different ZIP SHA is container metadata only; there is no second chat and no new message.",
+      "canonical_text": {
+        "path": "02_memory/sources/whatsapp/2026-12-17/WhatsApp Chat with Nilesh_reupload_1831.txt",
+        "bytes": 12741,
+        "sha256": "dbc24b52072358bdd804efe619677c4a7e32512b73c4786ebc0aa21701b14deb",
+        "line_count_universal_newlines": 152,
+        "disposition": "Byte-identical to the previously preserved text; retained as the current re-upload extraction while both ZIP bytes remain preserved."
+      }
+    }
+  },
+  "downloads_cross_check": {
+    "nilesh_mp3_duplicate": "The Downloads copy is byte-identical to the preserved control-plane recording.",
+    "vinay_mp3_duplicates": "The 16 Dec 13:28, 17 Dec 11:35, 15 Dec 22:14, 14 Dec 11:47 and 14 Dec 12:52 Downloads recordings are byte-identical to the preserved governed recordings.",
+    "vinay_zip": "The Downloads Vinay ZIP is byte-identical to the preserved 17 Dec 18:31 re-upload ZIP.",
+    "nilesh_zip": "The Downloads Nilesh ZIP is byte-identical to the preserved 17 Dec 18:31 re-upload ZIP.",
+    "disposition": "No second call and no second chat were inferred from the Downloads arrivals."
+  },
+  "boundaries": {
+    "external_send": false,
+    "draft_created": false,
+    "project_code_changed": false,
+    "historical_source_overwritten": false,
+    "clinical_content_read": false,
+    "hosted_model_phi_transfer": false
+  }
+}

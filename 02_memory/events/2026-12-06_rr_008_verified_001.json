@@ -1,0 +1,29 @@
+{
+  "event_id": "2026-12-06_rr_008_verified_001",
+  "ts": "2026-12-06T21:38:00+05:30",
+  "type": "L1_RETURN_VERIFICATION",
+  "project": "rag_rl",
+  "packet_id": "RR-2026-12-06-008",
+  "executing_agent_id": "0a8f3679-8035-4a13-ab88-c1308e524436",
+  "agent_lifecycle_at_verification": "idle/closed (finished)",
+  "return_path": "05_returns/rag_rl/RR-2026-12-06-008_return.md",
+  "return_sha256": "cf8f7a9cc220ec90331ac52db1c3ef36d7cf7fec5c0dfb09a4362763cff54212",
+  "verdict": "PASS. Fact-level census complete, simulation totals reproduce exactly, no engine edit made.",
+  "claims_confirmed": [
+    {"claim": "Return/CP copy sha cf8f7a9c... identical; census bd9adc7e...; DRAFT prereg cf5f38cc...", "evidence": "shasum -a 256 reproduces all three hashes from the agent report; CP copy byte-identical", "confidence": "high"},
+    {"claim": "Frozen state intact: engine 9/9, keys 12/12, registered pools 54/54; EXPERIMENTS diff 19 insertions / 0 deletions; no engine file modified in packet window", "evidence": "L1 re-ran all three freeze checks (counts 9/12/54 OK); git diff --numstat 19 0; find engine -newermt packet start empty", "confidence": "high"},
+    {"claim": "Blocked rooms are 0/3 bound, 0 wrong in frozen scores", "evidence": "private/experiment/issuers-20261203/scores.json verdict arithmetic for SBILIFE/COALINDIA/ULTRACEMCO each reads 'bound 0 of 3; wrong numbers 0'", "confidence": "high"},
+    {"claim": "Simulation reproduces frozen baseline exactly, then M1+M2 draft rules: baseline 41 bound / 136 correct / 0 wrong; M1+M2 42 / 144 / 0 over 19 rooms", "evidence": "L1 summed private/tmp/rr008/simulate.json modes directly: baseline 41/136/0, M1 41/142/0, M2 42/138/0, M1+M2 42/144/0, M1+M2+M4 43/146/0 — return figures exact; return honestly distinguishes the 216-slot binding universe from the 144-fact benchmark metric", "confidence": "high"},
+    {"claim": "Census page evidence corroborated", "evidence": "blast.json pages include COALINDIA b5a9cedb5787::p5 (2024/2023 unbound columns) and b13f2fcc1979::p12 (2025 damaged captions) as census states; key hashes for the three rooms (ba2c0aa3/b6c4fb30/43fe3f77) reproduce from experiment/keys/", "confidence": "high"},
+    {"claim": "DRAFT labelled not-in-force; over-broad drafts measured and rejected in return (TITAN collapse, LT cash wrong)", "evidence": "PREREG.blocked-rooms-fix-DRAFT.2026-12-06.md exists with DRAFT labelling per return; no engine/vocabulary/scorer/key/corpus edit (mtimes + freezes prove)", "confidence": "high"}
+  ],
+  "defects_found_in_the_return": [],
+  "substantive_finding": "The three blocked rooms fail in three different layers: SBILIFE is scope/precision (key audited-standalone to the paisa vs engine consolidated_bs — admitting insurer pages would bind 4 of 6 fact-years wrong; an owner scope decision, not a rule fix); COALINDIA is damaged captions/text (2025) plus unbound period columns from empty stored headers (2024/2023 — a corpus-rebuild problem, not read-time); ULTRACEMCO is missing statement signature with twins printing identical figures and total_equity never printed as an exact total. Two draft rules measured via frozen-scorer simulation gain +1 bound / +8 correct at 0 wrong with no PASS flips; split-cell join adds 2 more but rewrites 42,499 cells and was left unregistered. Any fix application remains Srujan's approval decision on the DRAFT pre-registration.",
+  "risks_carried_forward": [
+    "SBILIFE: any scope relaxation risks binding consolidated figures against a standalone key (measured wrongs) — zero-wrong gate correctly blocks it pending owner scope decision.",
+    "COALINDIA corpus rebuild would change registered corpus artefacts — needs its own approved packet with re-freeze discipline, not a read-time patch.",
+    "Simulation used copies of frozen corpora through the frozen scorer's resolve path; engine-applied rules could differ in edge interactions — adoption needs a full re-verification packet."
+  ],
+  "next_dispatch": "RR-2026-12-06-009 (D1 adoption evidence package: certifier-v3 pass over D1 inverted-index pools) — keep-working directive, fresh lead on probed subq route",
+  "confidence": "high"
+}

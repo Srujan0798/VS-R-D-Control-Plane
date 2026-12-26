@@ -9,9 +9,9 @@
   "classification": "ASSIGNMENT",
   "summary": "Phase 2 read-only audit of RAGRL's current harness and a non-mutating snapshot, while South completes Hack7 first. Do not interrupt the B1/E10 runs already in flight.",
   "source_evidence": [
-    "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/08_prompts/FINAL_VS_RDCP_HANDOFF.md sections C, D (Phase 2, Phase 3)",
-    "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/09_hack7_adaptation/HACK7_MASTER_SPEC.md sections 1, 2, 7, 8",
-    "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/09_hack7_adaptation/SOUTH_FIRST_HACK7_ROADMAP.md 'Phase 2'",
+    "/Users/srujansai/Desktop/VS R&D CP/08_prompts/FINAL_VS_RDCP_HANDOFF.md sections C, D (Phase 2, Phase 3)",
+    "/Users/srujansai/Desktop/VS R&D CP/09_hack7_adaptation/HACK7_MASTER_SPEC.md sections 1, 2, 7, 8",
+    "/Users/srujansai/Desktop/VS R&D CP/09_hack7_adaptation/SOUTH_FIRST_HACK7_ROADMAP.md 'Phase 2'",
     "L1 observation 2026-12-02 23:04 IST: HEAD 00727e6e3515d84843279976152fdf6eb2767e7a on ragrl-2026-11-17, 28 porcelain entries; STATUS.log shows B1-a1 started 22:57 and E10-a1 started 23:00",
     "User instruction 2026-12-02: RAG-RL must preserve and audit its existing harness, and adopt the verified core only after South passes its gate"
   ],
@@ -23,7 +23,7 @@
     "Inventory the current harness as it exists: harness/ (AUDIT_2026-11-17, BOSS_GUIDE, EXPERIMENTS, SKILLS, SKILL_GATE, WORKFLOW, tick.sh), .opencode/agents, opencode.json, scripts/, engine/, experiment/ registry and pre-registrations, reports/, and the provider state (NVIDIA answering, MiniMax server error on 2 Dec per STATUS.log). List private/ by name and size only.",
     "Observation only: for each of M1-M7, F8, F9 and the dual layer, name the existing RAGRL component that already covers it, partly covers it, or nothing. Name the product-time system (the due-diligence engine) vs development-time tooling. Name what must survive any later core adoption.",
     "Flag where later adoption of a shared generic core may conflict with AGENTS.md ('Not the South project': no South state, client, note or path here). Propose how a versioned generic core could enter without breaking that law. Propose only; do not decide.",
-    "Return: write /Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/05_returns/rag_rl/RR-2026-12-02-001_return.md per 05_returns/RETURN_PROTOCOL.md, then message vs-r-d-cp-78. First reply now: ACK accepted or blocked, plus your planned first step."
+    "Return: write /Users/srujansai/Desktop/VS R&D CP/05_returns/rag_rl/RR-2026-12-02-001_return.md per 05_returns/RETURN_PROTOCOL.md, then message vs-r-d-cp-78. First reply now: ACK accepted or blocked, plus your planned first step."
   ],
   "acceptance_criteria": [
     "Snapshot manifest with HEAD, timestamped porcelain list, per-file sha256, copy path + sha256.",

@@ -1,0 +1,46 @@
+{
+  "event_id": "2026-12-14_owner_final_output_consolidation_medical_zee_001",
+  "type": "owner_directive",
+  "recorded_at": "2026-12-14T17:14:27+05:30",
+  "recorded_by": "VS-L2-ORCHESTRATOR",
+  "provenance": "owner_typed_in_L2_session",
+  "source_excerpts": "02_memory/sources/owner_directives/2026-12-14/FINAL_OUTPUT_CONSOLIDATION_MEDICAL_ZEE_EXCERPTS.txt",
+  "authority": "owner",
+  "directives": {
+    "mediacell": {
+      "status": "ACTIVE_FINAL_CONTENT_CONSOLIDATION",
+      "definition": "Merge the actual useful content of A/B/C/D outputs and every online variant into one self-contained final project output. A file inventory or manifest of variants is not consolidation. The final output must contain the final rows plus enough evidence, lineage, conflict/rejection decisions and QA to understand and defend the project without opening the old variants.",
+      "delivery": "CSV outputs plus one CEO-viewable XLSX workbook; internal Markdown handoffs are not the Vinay deliverable.",
+      "preservation": "Originals and variants remain preserved internally; no deletion. They are not part of the required CEO-facing output.",
+      "quality_gate": "Independent content and deterministic verification required. The initial placeholder reconciliation and inventory-only package are rejected."
+    },
+    "medical_dataset": {
+      "status": "ACTIVE_VARIANT2_COMPLETION",
+      "definition": "Complete MD-2026-12-07-021: a local second-pass residual recheck of the four existing blanked WAVs, with measured recheck/residual_hits values and a usable delivery package.",
+      "not_accepted": "Copying variant-1 WAVs while recheck/residual_hits remain null is not variant-2 completion.",
+      "scope_guard": "No raw-source reprocessing, reblanking, detector changes, holdout tuning or patient-content exposure. A minimal recheck execution bugfix may be considered only with snapshot, selftest and disclosure; privacy behavior must not change.",
+      "release_gate": "Srujan alone listens/reviews/sends. No anonymization or external-release claim."
+    },
+    "zee": {
+      "status": "ACTIVE_TWO_THEMES",
+      "second_brain": "ON_HOLD",
+      "themes": ["contract_ocr", "video_finder"],
+      "execution": "Build both independently first; Nilesh's repository is not a prerequisite. Existing VaultStack GPU and Ollama are authorized and verified. Merge/collaborate only after our side is complete.",
+      "hierarchy": "L2 -> ZEE L1 -> separate Theme A and Theme B L0 leads -> non-overlapping workers; L1 loops on quality and integration until the complete assignment is done."
+    },
+    "stopped_or_held": {
+      "rag_rl": "STOPPED",
+      "vault_vision": "STOPPED",
+      "p05_second_brain": "ON_HOLD",
+      "medical_and_mediacell_after_verified_delivery": "4-5 day owner hold"
+    }
+  },
+  "source_verification": {
+    "canonical_call_index": "02_memory/sources/transcripts/_canonical/CALL_TRANSCRIPT_INDEX.md",
+    "calls_indexed": 17,
+    "vinay_2026_12_14": "02_memory/sources/recordings/2026-12-14/vinay_20261214_1147_transcript.txt",
+    "nilesh_2026_12_14": "02_memory/sources/recordings/2026-12-14/nilesh_20261214_1252_transcript.txt",
+    "zee_ground_truth": "00_raw_collection/06_zee/ZEE_EXECUTION_BRIEF_2026-12-14.md"
+  },
+  "confidence": "high"
+}

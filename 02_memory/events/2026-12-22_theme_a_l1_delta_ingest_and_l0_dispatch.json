@@ -1,0 +1,54 @@
+{
+  "event": "THEME_A_L1_SOURCE_DELTA_INGESTED_AND_L0_VERSION_CONTRACT_DISPATCHED",
+  "timestamp_ist": "2026-12-22T00:21:00+05:30",
+  "actor": "THEME-A-L1 (control-plane session, provider opencode/zai-coding-plan/glm-5.4)",
+  "trigger": "L2 dispatch L2-THEME-A-2026-12-21-CONTROL + L2 verified-delta message 144ae78f-00a1-4738-b55f-277f9251571e (21 Dec 16:29 Vinay call)",
+  "source_ingested": {
+    "recording": "02_memory/sources/recordings/2026-12-21/Vinay Gahlot(07976828201)_20261221162900.mp3",
+    "audio_sha256_verified_by_L1": "ddac5b0274b6d2ad353de490117a9f3fba1cd23717d459b92d0299c7de3ab0b8",
+    "transcript": "02_memory/sources/recordings/2026-12-21/vinay_20261221_1629_transcript.txt",
+    "transcript_sha256_verified_by_L1": "68bdcf37c80b7e5cf6a1de64657ddad0630b7eaab985c2279e947529f5271f34",
+    "engine": "faster-whisper large-v3 int8 cpu",
+    "duration_s": 375.6,
+    "review_status": "L1 read the full transcript + segments JSON before finalising acceptance criteria",
+    "limitation": "single-stream ASR, no speaker diarization — every speaker label below is inferred from context"
+  },
+  "verified_delta_theme_a": [
+    {"seg_s": "34.84-49.18", "speaker_inferred": "Srujan", "statement": "for the ocr thing only i'm getting problem ... yes the server problem i'm unable to connect", "label": "DIRECT", "requirement": "Launch path must actually boot and serve the UI end-to-end; this is the stakeholder-visible defect"},
+    {"seg_s": "157.48-166.36", "speaker_inferred": "Vinay", "statement": "how to do like build production level code how to structure the code", "label": "DIRECT", "requirement": "Code structure and quality are acceptance-relevant, not just function"},
+    {"seg_s": "200.56-207.82", "speaker_inferred": "Vinay/Srujan", "statement": "can you show me anything that is like full completed / I haven't completed anything", "label": "DIRECT", "requirement": "Close one thing completely; no partial claims"},
+    {"seg_s": "259.22-262.42", "speaker_inferred": "Vinay", "statement": "ask these agents to build it, they will put up a very rubbish code", "label": "DIRECT", "requirement": "L1 must review L0 code structure, not only behaviour"},
+    {"seg_s": "296.98-301.06", "speaker_inferred": "Vinay", "statement": "try to close one thing, please", "label": "DIRECT", "requirement": "Completion bar = every 03_ gate with command evidence"},
+    {"seg_s": "331.5-341.44", "speaker_inferred": "Vinay", "statement": "the video extraction part is the first one priority from my side and the OCR is second", "label": "DIRECT", "requirement": "Do not slow Theme B on shared resources; Theme A still completes tonight per owner order"},
+    {"seg_s": "346.68-358.42", "speaker_inferred": "Vinay", "statement": "you shared some repo also can you host it on server and set it up for me so that I can see it", "label": "UNCLEAR", "requirement": "Repo referent ambiguous (video RAG vs OpenContracts vs Theme A). Hosting of Theme A = owner decision; release documents HOST=0.0.0.0 but performs no exposure"}
+  ],
+  "l1_baseline_reverification_0016_IST": {
+    "engine_cli": "PYTHONPATH=product /usr/local/bin/python3 -m contract_extractor.cli summary 'contract_ocr/samples/Executed Contract_Parimala & Co_Karuppu.pdf' -> TA-0E53DC8506A8ADD5, 23 pages, text_layer, validation_ok=True, 0.6 s, run id identical to immutable run",
+    "server_launch": "PYTHONPATH=product python3 -m server -> 'No module named server.__main__; server is a package and cannot be directly executed' (the documented command is broken)",
+    "immutable_runs": "12 dirs runs/TA-* present before and after L1 verification (L1 wrote only to a temp dir)",
+    "tests_dir": "empty", "frontend": "stub (no src/, no dist/)", "release_dir": "absent",
+    "runtime": "python 3.14.3, PyMuPDF 1.27.2.3, fastapi 0.136.0, uvicorn 0.44.0, python-multipart 0.0.32, httpx 0.28.1, pytest 9.0.3, playwright 1.58.0, node v26.14.0, Google Chrome 159"
+  },
+  "l1_decision": {
+    "architecture": "single process/single port: FastAPI serves API + built React SPA; engine unchanged (ENGINE_VERSION 1.1.0) to keep the 12-run result_sha256 baseline; copy proven pdf.js components from contract_ocr/frontend/src (read-only source) and replace the 3-state W10 adapter with a 5-state engine adapter; add /geometry, /review endpoints, content sniffing, Range + nosniff on /file, server/__main__.py",
+    "quality_claims": "no human gold set exists -> no accuracy claim; only machine-verifiable provenance metrics (quote-in-rect, validation, source cross-check) + review worksheet for a future gold set",
+    "hosting": "not performed; documented as owner decision"
+  },
+  "dispatch": {
+    "contract": "04_dispatch/outbox/L1A-L0-TA-V1.2-RELEASE-CONTRACT-2026-12-22.md",
+    "contract_sha256": "2ce9f47acaac4e6774b93cd7437303a41aafb573d301ecb716be6cd8f574859b",
+    "mirror_zee": "/Users/srujansai/Desktop/ZEE/_inbox_from_L1/2026-12-22_TA-V1.2/CONTRACT.md (byte-identical) + 00_READ_FIRST, 02_L0 loop, 03_ gates",
+    "contract_file_mtime_ist": "2026-12-22T00:19:23+05:30",
+    "timestamp_correction": "The header line 'Written: 2026-12-22 00:35 IST' and the L0 prompt line 'it is ~00:40 IST' were estimates written before checking the clock; measured times are 00:19:23 (file mtime) and 00:21 (this event). Deadlines in the contract are absolute IST and unaffected.",
+    "l0_a": {"agent_id": "fd10ee23-3e24-4f95-bfe0-f01af0a63af5", "provider": "opencode/zai-coding-plan/glm-5.4", "mode": "build", "auto_accept": true, "workspace": "wks_b6bb33db51071719", "cwd": "/Users/srujansai/Desktop/ZEE", "status_at_dispatch": "running", "subscribed": true},
+    "fallbacks": ["opencode/nvidia/z-ai/glm-5.3-flash", "opencode/nvidia/minimaxai/minimax-m3.1-flash"],
+    "forbidden_providers": ["antigravity (quota-dead until ~23:45 IST 22 Dec)", "codex (capped until 11 Jan)"],
+    "communication": "entire contract in ONE message; L0 -> L1 once at integration; L1 -> L2 once at completion; no redundant delta message sent to L0 because the contract already contained every delta item",
+    "deadlines_ist": {"core_demo_path": "02:00", "escalate_if_core_not_reachable": "02:30", "full_contract": "04:00"}
+  },
+  "resource_coordination": {
+    "theme_b": "served from remote VaultStack PC (PID 3239419) via ssh tunnel 127.0.0.1:18102; local Python on 8102 — ports disjoint from Theme A 8766; Theme A local OCR/Chrome/vite load does not touch the Theme B process",
+    "provider_quota": "Theme B L1 on codex per L2 order; if both trees converge on zai-coding-plan, L0 reroutes per hard rule 6"
+  },
+  "l1_next": "wait for L0 completion notification (no polling); then independently re-run the critical gates from a fresh copy of release/ (start.sh -> health -> upload -> 14 fields -> click -> highlight geometry via browser -> exports -> stop.sh), review code structure, write 05_returns/zee/L1_THEME_A_CONTROL_COMPLETION_2026-12-21.json + byte-identical ZEE copy, send ONE milestone report to L2"
+}

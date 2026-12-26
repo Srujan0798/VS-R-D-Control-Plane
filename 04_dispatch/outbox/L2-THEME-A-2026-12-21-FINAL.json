@@ -1,0 +1,94 @@
+{
+  "schema": "l2_dispatch_packet_v3_final",
+  "packet_id": "L2-THEME-A-2026-12-21-FINAL",
+  "supersedes": "L2-THEME-A-2026-12-21-003 (superseded by owner upload THEME_A_THEME_B_FINAL_PROTOCOLS_2026-12-21.zip; prior 003 agents archived cleanly)",
+  "written_at": "2026-12-21T14:06:32+05:30",
+  "written_by": "VS-PORTFOLIO-ORCHESTRATOR (VS-L2-ORCHESTRATOR)",
+  "owner_authority": "/Users/srujansai/Desktop/ZEE/_inbox_from_L2/2026-12-21_final_protocols/ (5/5 manifest verified, ZIP sha256 c578aaee5ae4c14310b1da02190fc149f76ff388b5db5b3988350f89019831c1)",
+  "project": "zee_theme_a",
+  "workspace_id": "wks_b6bb33db51071719",
+  "cwd": "/Users/srujansai/Desktop/ZEE",
+  "lane_root": "/Users/srujansai/Desktop/ZEE/outputs/l2_1423/theme_a_product",
+  "priority": "P0 — deliver complete working, tested, runnable Theme A release candidate today (21 Dec 2026)",
+  "critical_verified_runtime_facts": {
+    "python_for_engine_and_server": "/usr/local/bin/python3 (Python 3.14.3, PyMuPDF 1.27.2.3, FastAPI 0.136.0). ALWAYS run with PYTHONPATH=/Users/srujansai/Desktop/ZEE/outputs/l2_1423/theme_a_product/product",
+    "do_not_use_for_engine": "DO NOT run contract_extractor or server under .venvs/w2ctx or .venvs/w3lex — those two venvs are isolated --no-deps probe venvs ONLY for benchmark/ ContextGem and LexNLP adapters.",
+    "engine_already_imports_and_runs": "L2 verified py_compile clean on every .py module, import clean on contract_extractor + server.app, and ran Pipeline().run() in-memory on contract_ocr/samples/Executed Contract_Parimala & Co_Karuppu.pdf -> RUN_ID TA-2B144A2B84E9E67D, validation.ok=true (155 checks, 0 failures), source_cross_check.ok=true (17/17 coord matches), exact bbox+text_span locator and value_locator rects.",
+    "existing_fastapi_server": "product/server/app.py already implements GET /api/health, POST /api/extract, GET /api/runs, GET /api/runs/{run_id}, GET /api/runs/{run_id}/file, export.json, export.csv, audit, and mounts frontend/dist at GET / on port 8766.",
+    "offline_frontend_deps": "/Users/srujansai/Desktop/ZEE/contract_ocr/frontend/node_modules ALREADY has react 19.3.1, react-dom 19.3.1, pdfjs-dist 6.5.438, vite 6.4.6, typescript 7.0.2, vitest 5.1.2, @testing-library/react 16.3.3. Symlink it (ln -s /Users/srujansai/Desktop/ZEE/contract_ocr/frontend/node_modules outputs/l2_1423/theme_a_product/frontend/node_modules) — ZERO npm install / network calls needed! Also inspect /Users/srujansai/Desktop/ZEE/contract_ocr/frontend/src/ for reusable pdfjs-dist canvas/highlight helpers.",
+    "frozen_record_contract": "product/contract_extractor/schema.py (14 attributes recovered verbatim from Nilesh List of attributes.docx, 5 states FOUND/NOT_PRESENT/NOT_FOUND_IN_DOCUMENT/AMBIGUOUS/NEEDS_REVIEW) and result.py. Keep JSON contract backward-compatible; document deterministic mapping to PRESENT/ABSENT/UNCLEAR/UNREADABLE and Vinay's Yes/No/Review indicator.",
+    "sample_contracts_dir": "/Users/srujansai/Desktop/ZEE/contract_ocr/samples/ (direct + scanned PDFs; read-only originals).",
+    "inherited_benchmark_state": "benchmark/ already has common.py, guard.py, prepare_inputs.py, sandbox_netcheck.py, sandbox_profiles/ (deny_all_network.sb, loopback_ollama_11434.sb), inputs/ (12 JSONs), out/lexnlp_probe/ (6 docs, exit 0, zero network attempts), evidence/network_sandbox_check.json. ContextGem probe was incomplete under loopback_ollama_11434.sb.",
+    "frozen_baseline_do_not_modify": "NILESH_SHARE_2026-12-17.zip (sha256 a8f7675f0dd2996b74232fe0f472a2216951cc2b92d276a479fd8fa2eb999572), contract_ocr/frozen_evidence/, POST_FREEZE_12_ADJUDICATION.md."
+  },
+  "mandated_hierarchy": {
+    "structure": "L1-A -> L0-A -> 6 specialist workers (A-W1..A-W6), all real parent-linked Paseo agents in workspace wks_b6bb33db51071719 with settings.modeId='full-access' and detached=false, subscribe=true.",
+    "l0_provider": "antigravity/gemini-helium (thinkingOptionId='high')",
+    "worker_providers": {
+      "A-W1": "antigravity/gemini-4-hydrogen (thinkingOptionId='medium')",
+      "A-W2": "antigravity/gemini-helium (thinkingOptionId='medium')",
+      "A-W3": "antigravity/gemini-4-carbon (thinkingOptionId='medium')",
+      "A-W4": "antigravity/gemini-4-carbon (thinkingOptionId='medium')",
+      "A-W6": "antigravity/gemini-helium (thinkingOptionId='medium')",
+      "A-W5": "antigravity/claude-sonnet-5-5 (thinkingOptionId='medium') — INDEPENDENT cross-model reviewer; fallback ONLY if errored: opencode/opencode/deepseek-v4.1-flash-free (modeId='build')"
+    },
+    "forbidden_providers": "DO NOT use opencode/zai-coding-plan/*, minimax-code/*, minimax-coding-plan/*, codex/*, direct claude/*, copilot/*, opencode/freellmapi/*, or opencode/nvidia/z-ai/glm-5.3-flash.",
+    "failover_pool": "If an antigravity worker fails or hits quota, respawn that role from checkpoint on antigravity/gemini-helium -> opencode/opencode/deepseek-v4.1-flash-free -> opencode/opencode/subq-savant-1.4-free."
+  },
+  "workers_disjoint_ownership": [
+    {
+      "id": "A-W1",
+      "lane": "Stakeholder/schema reconstruction & workflow review",
+      "owns": ["docs/SCHEMA_AND_STATE_CONTRACT.md", "evidence/w1_schema_traceability.json"],
+      "deliverable": "14-attribute traceability to Nilesh List of attributes.docx + calls, deterministic state mapping (FOUND/NOT_PRESENT/NOT_FOUND_IN_DOCUMENT/AMBIGUOUS/NEEDS_REVIEW <-> PRESENT/ABSENT/UNCLEAR/UNREADABLE <-> Vinay table Yes/No/Needs Verification), and bounded real-world workflow/differentiator review (File 01 §12)."
+    },
+    {
+      "id": "A-W2",
+      "lane": "PDF ingestion, E1-E11 reconciliation & multi-contract run execution",
+      "owns": ["runs/", "evidence/w2_ingestion_and_e1_e11.json", "product/contract_extractor/ (minimal targeted fix ONLY if a reproducible defect is found)"],
+      "deliverable": "Audit all 11 E-fixes across decide.py/extract.py/pipeline.py/validate.py/docmodel.py (mark FINISHED/REVERTED/NOT_APPLICABLE with line evidence). Run Pipeline via /usr/local/bin/python3 on representative DIRECT-TEXT and SCANNED PDFs from contract_ocr/samples/ (including at least 2 direct + 2 scanned, or more if fast), verify validation.ok & source_cross_check.ok & determinism, persist runs/TA-*/{input/source.pdf(0444),result.json,export.csv,validation.json,audit.json,SHA256SUMS}, and cross-check relation to historical 168-slot / 42/42 baseline without claiming 77.98% coverage is accuracy or calling the spoken '90%' a metric."
+    },
+    {
+      "id": "A-W3",
+      "lane": "Targeted/adversarial pytest suite & local-only 3-way benchmark",
+      "owns": ["tests/", "synthetic_corpus/", "benchmark/out/", "evidence/w3_tests_and_benchmark.json"],
+      "deliverable": "1) Pytest suite covering all 8 File 03 §A3 classes (direct PDFs, scanned/skew/low-OCR, presence states, value types, failure paths corrupt/empty/password/non-PDF/oversized, determinism byte-identical result.json, and OWASP-2026 prompt-injection/malicious-metadata/path-traversal synthetic PDFs in synthetic_corpus/). Must pass cleanly via /usr/local/bin/python3 -m pytest outputs/l2_1423/theme_a_product/tests. 2) Local-only 3-way benchmark table (contract_extractor vs LexNLP under deny_all_network.sb vs ContextGem local ollama/qwen2.5vl:7b under loopback_ollama_11434.sb; if Ollama is slow/fails schema/absent, record exact real command, exit code, measured latency/failure honestly — ZERO outbound LLM calls!)."
+    },
+    {
+      "id": "A-W4",
+      "lane": "Provenance UI & right-side PDF highlight viewer",
+      "owns": ["frontend/"],
+      "deliverable": "React 19 + TS + Vite + pdfjs-dist frontend built strictly offline (symlinked node_modules from contract_ocr/frontend/node_modules) targeting product/server/app.py API: (a) PDF upload + pre-computed runs selector + loading/empty/explicit error states + JSON/CSV export links; (b) structured 14-attribute table with Field Label, deterministic Yes/No/Review indicator (Vinay seg103-107), Typed Value, Exact Reference (Page N + verbatim quote), State badge, Confidence; (c) Right-side PDF viewer (pdfjs-dist) rendering /api/runs/{run_id}/file, clicking any row scrolls to exact page and draws crisp highlight overlay rectangles from value_locator.rects / locator.rects (pdf_points_top_left_unrotated_cropbox_anchored), zoom controls, and honest quote-text fallback banner when geometry is absent. Run npm run typecheck, npm test (Vitest), and npm run build producing frontend/dist/index.html."
+    },
+    {
+      "id": "A-W6",
+      "lane": "Live integration, server launch, Playwright E2E & fallback release bundle",
+      "owns": ["docs/RUNBOOK_AND_RELEASE.md", "release_bundle/", "evidence/w6_live_server_e2e.json", "evidence/browser_e2e/"],
+      "deliverable": "Run AFTER A-W2 & A-W4 finish (or verify incrementally). Start live server: PYTHONPATH=product /usr/local/bin/python3 -m server --host 127.0.0.1 --port 8766 (background persistent daemon, log + pidfile in evidence/server_8766.{log,pid}), verify GET /, GET /api/health, GET /api/runs, POST /api/extract (live upload of a sample direct PDF + scanned PDF), export.json, export.csv, audit. Run Playwright browser E2E against http://127.0.0.1:8766/ capturing screenshots (idle, uploaded/table 14 rows with Yes/No + reference, clicked row scrolling right-side PDF + highlight overlay, scanned PDF highlight, error state on invalid upload) + browser_e2e_report.json. Build hash-pinned portable fallback sample bundle in release_bundle/ (File 01 §12) and concise install/run/rollback docs for Vinay & Nilesh."
+    },
+    {
+      "id": "A-W5",
+      "lane": "Independent cross-model QA, OWASP-2026 security & acceptance gate",
+      "owns": ["evidence/w5_independent_qa_and_security.json"],
+      "deliverable": "Runs AFTER A-W1, A-W2, A-W3, A-W4, A-W6 freeze. Strictly read-only on product/, frontend/, runs/. Independently re-runs pytest suite, checks live http://127.0.0.1:8766/ upload/highlight/export/corrupt-PDF/BAD_RUN_ID-traversal(../)/prompt-injection PDFs, verifies network_sandbox_check.json & benchmark zero-outbound proof, verifies NILESH_SHARE_2026-12-17.zip still hashes a8f7675f…, computes honest per-field metrics (keeping coverage separate from accuracy!), lists every defect, and emits independent gate verdict per File 03 §A1-A5."
+    }
+  ],
+  "required_returns": [
+    "/Users/srujansai/Desktop/ZEE/outputs/l2_1423/theme_a_product/L1_RETURN_FINAL_2026-12-21.json",
+    "/Users/srujansai/Desktop/VS R&D CP/05_returns/zee/L1_THEME_A_FINAL_RETURN_2026-12-21.md"
+  ],
+  "execution_order_and_wave_rules": [
+    "L1-A spawns L0-A immediately and verifies parent-agent-id via get_agent_status.",
+    "L0-A spawns A-W1, A-W2, A-W3, A-W4 in PARALLEL (wave 1). Wait for A-W2 & A-W4 to finish (keep A-W1 & A-W3 running if still active), then spawn A-W6 (wave 2). Once A-W1, A-W2, A-W3, A-W4, A-W6 are all finished & frozen, spawn A-W5 independent reviewer (wave 3).",
+    "Do NOT launch multiple writers on the same directory. Do NOT let L0-A or L1-A write worker artifacts directly except integration return files.",
+    "Every worker writes its return artifact early and updates incrementally. L1-A integrates all 6 returns honestly using allowed File 01 §9 statuses: COMPLETED_VERIFIED, PARTIAL_DELIVERY_WITH_DISCLOSED_DEFECTS, BLOCKED_WITH_RECOVERY, IN_PROGRESS."
+  ],
+  "excluded_scope": [
+    "No external LLM calls, no API keys, no npm install over network, no pip install.",
+    "Do NOT expose Theme A publicly on ngrok (contains contracts).",
+    "Do NOT touch outputs/l2_1423/theme_b_hosting/, Medical RX-05, Second Brain, or frozen Nilesh zips.",
+    "No external sends to Vinay/Nilesh/Harshil. No rm, no git push.",
+    "Never report the spoken '90 percent' as measured accuracy or collapse FOUND coverage into accuracy."
+  ],
+  "confidence": "high"
+}

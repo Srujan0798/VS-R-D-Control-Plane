@@ -1,0 +1,102 @@
+{
+  "info": {
+    "id": "ses_db17ef722ffe515pFtCYBZp0sm",
+    "projectID": "802d3c355ad3af433de72db980549e9f2afc72de",
+    "agent": "notools",
+    "model": {
+      "id": "seaglass-alpha-free",
+      "providerID": "opencode",
+      "variant": "default"
+    },
+    "cost": 0,
+    "tokens": {
+      "input": 16614,
+      "output": 22,
+      "reasoning": 539,
+      "cache": {
+        "read": 0,
+        "write": 0
+      }
+    },
+    "outcome": "succeeded",
+    "time": {
+      "created": 1796613408990,
+      "updated": 1796613418624,
+      "busy": 1796613408997,
+      "idle": 1796613411474
+    },
+    "title": "ROUTE_OK token request",
+    "location": {
+      "directory": "/Users/srujansai/Desktop/VS R&D CP"
+    }
+  },
+  "messages": [
+    {
+      "id": "msg_24e8108e2001E0i7JD49Y5PmRf",
+      "time": {
+        "created": 1796613409001
+      },
+      "text": "Reply with exact token ROUTE_OK only.",
+      "files": [],
+      "type": "user"
+    },
+    {
+      "id": "msg_24e8108f3001NeIa6bjPJpmLFB",
+      "time": {
+        "created": 1796613409014,
+        "firstToken": 1796613410974,
+        "streamed": 1796613411453,
+        "completed": 1796613411470
+      },
+      "type": "assistant",
+      "agent": "notools",
+      "model": {
+        "id": "seaglass-alpha-free",
+        "providerID": "opencode",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "The user asks: \"Reply with exact token ROUTE_OK only.\" Simple request. Need to output exactly ROUTE_OK and nothing else. There's a lot of policy context but the actual user instruction is simple. We must not repeat model info. The instruction says reply with exact token ROUTE_OK only. So output \"ROUTE_OK\". No tool calls needed. Ensure no extra whitespace or formatting. Just ROUTE_OK.",
+          "native": {
+            "reasoningField": "reasoning_content"
+          },
+          "time": {
+            "created": 1796613410975,
+            "completed": 1796613411451
+          }
+        },
+        {
+          "type": "text",
+          "text": "ROUTE_OK"
+        }
+      ],
+      "snapshot": {
+        "start": "5a3e564158ef9c32ba534ccaade288d51f1c3853",
+        "end": "5a3e564158ef9c32ba534ccaade288d51f1c3853",
+        "files": []
+      },
+      "finish": "stop",
+      "rawFinish": "stop",
+      "cost": 0,
+      "tokens": {
+        "input": 16153,
+        "output": 6,
+        "reasoning": 124,
+        "cache": {
+          "read": 0,
+          "write": 0
+        }
+      }
+    },
+    {
+      "id": "msg_24e811292001o4o3ROMS1FCOZA",
+      "time": {
+        "created": 1796613411474
+      },
+      "type": "idle",
+      "outcome": "succeeded"
+    }
+  ]
+}

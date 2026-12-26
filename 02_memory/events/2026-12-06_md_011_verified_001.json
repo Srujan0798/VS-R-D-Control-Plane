@@ -1,0 +1,28 @@
+{
+  "event_id": "2026-12-06_md_011_verified_001",
+  "ts": "2026-12-07T09:05:00+05:30",
+  "type": "L1_RETURN_VERIFICATION",
+  "project": "medical_dataset",
+  "packet_id": "MD-2026-12-06-011",
+  "executing_agent_id": "5513f49c-eeef-4dd5-ba8b-c4ba6046841e",
+  "agent_lifecycle_at_verification": "idle/closed (finished)",
+  "return_path": "05_returns/medical_dataset/MD-2026-12-06-011_return.md",
+  "return_sha256": "f13f8e72300c185761c204983af5d70a3d65176a434d416faf6b4f3c0b7f7f1d",
+  "verdict": "PASS, no defects. Boss-review bundle assembled read-only with recomputed shas; nothing activated.",
+  "claims_confirmed": [
+    {"claim": "Return f13f8e72... identical CP + in-checkout copies (cmp clean); bundle pages INDEX eb2dbab4... (161 lines) / EVIDENCE_MAP 193883f0... (110) / DEVIATIONS ea6c78a6... (104) match return ledger exactly", "evidence": "L1 shasum all five files + cmp return copies", "confidence": "high"},
+    {"claim": "Index structures reviewer order with page-1 disclosures incl. test_l3.py no-pre-edit-snapshot (before-state pinned by MD-004 summary JSON 825a7764...), six gate scripts + JSONs + snapshots + stray + event pointers with bundle-time recomputed shas", "evidence": "return §2/§3 ledger read; bundle files present under work/reviews/md011_bundle/ (INDEX/EVIDENCE_MAP/DEVIATIONS_AND_LIMITS)", "confidence": "high"},
+    {"claim": "Evidence map covers seven W3.3 clauses + detector_miss/half_words extras and nine W3.6a sets with measured final values, STATUS timestamps, artefact path+sha, return sections, MD-010 replicate column, §4.3 metric caveat verbatim", "evidence": "return Task 2 record + bundle map structure (§A 9 rows, §A.1 caveat, §B nine sets + bars, §C STATUS index per return)", "confidence": "high"},
+    {"claim": "Deviations page complete: attempt-budget exceedance with zero-cost evidence + restore path, ff49 gate-evidence gap, metric correction, stray _probe_l3cont.py 465f3159 unrun, duplicate-executor pointer, open items (6 NAME_P FPs, AGE cap 119, matched=15/mismatch=1, synthetic-only), closing non-activation line", "evidence": "return Task 3 record; DEVIATIONS_AND_LIMITS.md 104 lines on disk", "confidence": "high"},
+    {"claim": "Boundaries held: five gate scripts byte-unchanged (L1 shasum dea4fa66/96168d18/bff07285/8ea10e28/335b821d match MD-010 close ledger); REAL_RUN_OPEN absent; Step 0 5/5 match recorded; no runs in packet (bundle-time shas recomputed = reads only)", "evidence": "L1 shasum + ls REAL_RUN_OPEN"}
+  ],
+  "defects_found_in_the_return": [],
+  "substantive_finding": "The boss-review bundle is self-contained for a reviewer who has not followed the packet chain: reading order, every clause/bar traced to STATUS+artefact+sha, deviations stated without softening, and the closing non-activation line (boss activation + consent gate + this review remain prerequisites to any W3.4 step). Bundle assembly itself executed nothing — zero runs, zero edits — so it adds no new evidence, only navigability; its completeness claim is exactly what MD-012 now audits independently from the bundle alone.",
+  "risks_carried_forward": [
+    "Bundle cites MD-005 §4.3 metric-correction caveat verbatim — reviewer must still judge the geometric-vs-audible clause question; bundle does not decide it.",
+    "test_l3.py before-state remains pinned only by MD-004 summary JSON (no snapshot) — bundle page-1 disclosure carries this forward honestly.",
+    "W3.4 remains closed; synthetic-only evidence base unchanged."
+  ],
+  "next_dispatch": "MD-2026-12-06-012 (bundle self-sufficiency audit: verify every INDEX/MAP pointer+sha from bundle alone, read-only) — keep-working directive, fresh tinsel lead",
+  "confidence": "high"
+}

@@ -1,0 +1,5 @@
+Owner full-portfolio restart order: read `/Users/srujansai/Desktop/VS R&D CP/04_dispatch/outbox/L2-OWNER-RESTART-ORDER-2026-12-23.md` and `01_portfolio/L2_ACTIVE_ORDER.md` §0. You are L0-SB in the Media Second Brain workspace; wake and resume execution under L1-SB (`e0aedde9-2195-485d-b43a-b8d10bd936c3`).
+
+L2 has not accepted P05 closure as final yet: finalize manifest/archive/hash verification, correct any stale or unsupported claims, and ensure the final report separates verified outputs from verifier warnings. Per L1-SB contract, complete P05 deliverables toward an executable/commercial/stakeholder-ready package within P05 boundary (separate from MediaCell).
+
+You own worker routing: create and run at least 5 genuinely useful real workers (manifest/archive verification, source-claim check, proposal consistency, implementation/PoC checklist, deliverable handoff audit) with real IDs/tasks/outputs/evidence (never empty windows or fabricated counts). Use verified free routes. No owner ping, no external contact, no git push, no `rm`. Report to L1-SB only at completed version or hard blocker. Confirm your agent ID and worker roster in your first response.

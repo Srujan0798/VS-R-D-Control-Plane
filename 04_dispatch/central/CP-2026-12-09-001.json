@@ -1,0 +1,41 @@
+{
+  "packet_id": "CP-2026-12-09-001",
+  "source_event_id": "2026-12-09_meeting_vinay_006",
+  "created_at": "2026-12-09T21:29:28+05:30",
+  "target_project": "control_plane",
+  "classification": "RESEARCH_DIRECTION",
+  "priority": "P1",
+  "summary": "Respond to Vinay's evals-first and RL-fundamentals assignment with current sourced research and a minimum evaluation protocol for the existing control plane. Verify the ASR-uncertain Microsoft 'FreeHand' reference before naming or adopting it. This is governance and learning research, not project implementation or a new harness rebuild.",
+  "source_evidence": [
+    "02_memory/events/2026-12-09_meeting_vinay_006.json",
+    "02_memory/sources/transcripts/provided/2026-12-09/sync_setup_evals_bank_transcript.md lines 167-232, 264-290 and 405-418",
+    "01_portfolio/CURRENT_LIVE_STATE.md and 01_portfolio/METHOD_EVOLUTION_AND_COMMERCIALIZATION.md",
+    "Existing evaluation evidence: RAG-RL standalone certifier and sealed negative learning results; Medical synthetic fixtures plus human/privacy gates; Vault Vision machine-derived reference limits and human-gold gate"
+  ],
+  "roles": {
+    "A_sources": "Find current primary sources for evaluation of non-deterministic agent/LLM workflows, RL fundamentals and RL environments. Prefer original Microsoft/research/documentation sources over summaries.",
+    "B_identity_factcheck": "Resolve the exact Microsoft 'FreeHand' name if possible. Search spelling variants and the claim that a harness can cage model intelligence. Record VERIFIED / UNRESOLVED / CONTRADICTED with citations; never turn ASR into a product name.",
+    "C_independent_eval_design": "Draft minimum machine-decidable eval gates with independent ground truth, regression boundaries, cost/latency, stop/retry limits, and human acceptance. Separate deterministic, model-graded and human checks; address leakage and self-grading.",
+    "D_owner_learning": "Write a short plain-language learning map for Srujan: evals, baseline, candidate, environment, state, action, reward, policy, episode, held-out evaluation, and the difference between an RL environment and an agent harness."
+  },
+  "instructions": [
+    "Use bounded public web research only; do not access patient content or modify any project workspace. Do not change provider configuration or download models.",
+    "Write draft artifacts only under research_notes/evals/: CP_EVALS_RL_RESEARCH_2026-12-09.md and CP_EVALS_RL_SOURCES_2026-12-09.json. Include exact URLs, titles, publication dates where available, accessed date, quotations or precise claim pointers, and any failed search path.",
+    "Map no more than six portable eval rules to RAG-RL, Medical and Vault Vision without mixing their runtime/data. Medical mappings remain aggregate-only and preserve human ear-check/privacy/release gates; Vault Vision must preserve machine-reference uncertainty and human-gold requirements; RAG-RL must preserve untouched-company and deterministic figure/citation gates.",
+    "Do not write canonical memory, adopt FreeHand, create a new framework, run training, create delivery packages, contact Vinay, git push or rm. L1 is the sole integration authority and will independently inspect citations before adopting the protocol."
+  ],
+  "acceptance_criteria": [
+    "Every external factual claim has a primary or clearly labeled secondary citation and accessed date",
+    "Microsoft FreeHand is explicitly verified or left unresolved with no guessed identity",
+    "The eval proposal states independent ground truth, pass/fail criteria, forbidden boundaries, retry cap and human acceptance",
+    "RL environment versus agent harness is explained accurately in simple language without claiming an RL result",
+    "Project mappings preserve current measured limits and all privacy/human/external gates",
+    "Outputs are confined to research_notes/evals/ and include source JSON plus a concise owner-readable report"
+  ],
+  "deadline": null,
+  "dependencies": ["Public source availability", "L1 citation and leakage review before canonical adoption"],
+  "excluded_scope": ["No code or harness rebuild", "No patient content", "No training/downloads", "No canonical memory edits", "No external messages", "No git push or rm"],
+  "confidence": "high",
+  "approval_required": false,
+  "delivery_status": "pending"
+}

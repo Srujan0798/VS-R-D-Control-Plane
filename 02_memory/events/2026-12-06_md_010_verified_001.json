@@ -1,0 +1,27 @@
+{
+  "event_id": "2026-12-06_md_010_verified_001",
+  "ts": "2026-12-07T09:00:00+05:30",
+  "type": "L1_RETURN_VERIFICATION",
+  "project": "medical_dataset",
+  "packet_id": "MD-2026-12-06-010",
+  "executing_agent_id": "bead717c-32dc-4caf-8c88-6575d05e2b79",
+  "agent_lifecycle_at_verification": "idle/closed (finished)",
+  "return_path": "05_returns/medical_dataset/MD-2026-12-06-010_return.md",
+  "return_sha256": "82989b654f19a23839b8190d821505fb602fa6aded85eeb67b6106eb4cb066f3",
+  "verdict": "PASS, no defects. Replication exact on every gate field; output isolation proven; original l3_out artefacts untouched.",
+  "claims_confirmed": [
+    {"claim": "Return sha 82989b65... identical CP + in-checkout copies (cmp clean); packet sha e0472c35... identical in CP outbox and now in _inbox_from_L1", "evidence": "L1 shasum + cmp on all three paths; lead's additive inbox copy verified byte-identical (race at lead start resolved, no integrity impact)", "confidence": "high"},
+    {"claim": "Replicate gate fields identical to 22:17 baseline (found 16/16, miss 0, blanked 16, residual 0, qc_bad 0, partial 0, half_words 0, spans 36, keep_ratio 0.2710); gate_flips=0, per-record rows_diff=0 excluding elapsed/rtf", "evidence": "STATUS 08:56 row read by L1 field-for-field vs 22:17 row (elapsed 330.2 vs 347.2, rtf 4.851 vs 5.102 timing-only differences, disclosed); replicate JSON (0edc13b7...) under md010_replicate/", "confidence": "high"},
+    {"claim": "Output isolation: l3_out_before/after manifests byte-identical size 13,928 B each with cmp-clean claim in return; test_l3.json still 55fe975c...", "evidence": "manifest files present in md010_replicate/ (l3_out_before.sha256 + l3_out_after.sha256, same size); L3_OUT_DIR env honoured by unedited test_l3.py (sha 8ea10e28 unchanged)", "confidence": "high"},
+    {"claim": "Boundaries held: five gate scripts match MD-009 verified ledger (dea4fa66/96168d18/bff07285/8ea10e28/335b821d — L1 shasum); snapshots untouched; holdout_v3 stat-only Dec 4 mtime; REAL_RUN_OPEN absent; Step 0 all-match recorded first", "evidence": "L1 shasum + stat + ls"}
+  ],
+  "defects_found_in_the_return": [],
+  "substantive_finding": "The W3.3 PASS on dea4fa66 is reproducible: a second full confirming run under the identical protocol (safe_run + heavy.lock, threads 4, int8 CPU) produced byte-identical per-record rows (diff 0 lines outside elapsed/rtf) with zero gate flips. Timing improved 4.9% (347.2s->330.2s, rtf 5.102->4.851) — machine-state variance only, disclosed separately from verdict fields. Combined with MD-005's metric-correction disclosure, the evidence posture is: verdict stable under the corrected metric; old-metric geometric count remains 6 (res_overlap) in both runs. Boss code review of deid_pipeline.py remains the gate to any W3.4 activation (MD-011 assembles that bundle).",
+  "risks_carried_forward": [
+    "Replication uses the same edited test_l3.py/deid_pipeline metric — stability under the corrected metric does not rehabilitate the old-metric comparison (MD-005 §4.3 caveat stands).",
+    "MD-005 deviation decision (attempt budget + metric correction) still pending Srujan; MD-010 builds on dea4fa66 without presuming it.",
+    "Synthetic-only evidence (26 files) — no real-audio claim made or implied."
+  ],
+  "next_dispatch": "MD-2026-12-06-011 (boss-review evidence bundle for deid_pipeline/blank/test_l3 final state, read-only assembly) — keep-working directive, fresh deepseek lead",
+  "confidence": "high"
+}

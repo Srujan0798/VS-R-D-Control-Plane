@@ -1,0 +1,60 @@
+negative_probe samples=10 failures=0 RESULT=OK
+=== class census (FP rule ownership + gold OTHER structure)
+  GOLDOTHER shape=L11 mix=MIX covered=1 owners=latin_disease_class,latin_in_bengali_context line=b3s b3s b4 L11C
+  GOLDOTHER shape=L2+d2+L2+d4 mix=MIX covered=1 owners=id,other line=b4 b5s L2C L2C
+  FP cat=DATE shape=L8 mix=EN owners=date line=L6C L7 L8C
+  GOLDOTHER shape=L8+L5 L8 mix=MIX covered=1 owners=latin_disease_class,latin_in_bengali_context line=b4 b5s L8C L5C L8C
+  GOLDOTHER shape=L6 L7 mix=EN covered=1 owners=latin_disease_class,other line=L4C L9C L6C L7C
+  FP cat=OTHER shape=L2 L3 mix=EN owners=other line=L2C L3C L5
+  FP cat=NAME_P shape=L7 mix=MIX owners=latin_in_bengali_context line=L7C L2C
+  FP cat=OTHER shape=L5 L9 mix=EN owners=latin_disease_class line=L5C L9C L6
+  GOLDOTHER shape=L2+d2+L2+d4 mix=EN covered=1 owners=id,other line=L7C L2C L2C L2C
+  GOLDOTHER shape=L4 mix=MIX covered=1 owners=latin_in_bengali_context line=b3s b3s b4 L4C
+  FP cat=NAME_P shape=L7 mix=MIX owners=latin_in_bengali_context line=L12C L2C L7C L2C b5 b5 b4
+  FP cat=OTHER shape=L2 L12 mix=EN owners=other line=L2C L12C L5
+  FP cat=NAME_P shape=b13 b5 mix=BN owners=bare_bn_pair line=b13 b5
+  GOLDOTHER shape=L8+L5 L8 mix=EN covered=1 owners=latin_disease_class,other line=L4C L9C L8C L5C L8C
+  FP cat=NAME_P shape=b4 b5 mix=BN owners=name line=b4 b5
+  GOLDOTHER shape=L2+d2+L2+d4 mix=MIX covered=1 owners=id,other line=b3s b3s b4 L2C L2C
+  GOLDOTHER shape=L2+d2+L2+d4 mix=EN covered=1 owners=id,other line=L9C L2C L2C
+  FP cat=FAC shape=L2 L3 mix=EN owners=fac line=L2C L3C L5
+  GOLDOTHER shape=L6 L7 mix=EN covered=1 owners=latin_disease_class line=L9C L6C L7C
+  GOLDOTHER shape=L2+d2+L2+d4 mix=EN covered=1 owners=id,other line=L9C L2C L2C
+=== pure-FP census (preds with zero gold overlap)
+  fp work/synth/l2_holdout_v2 preds=140 pure_fp=9
+    fp cat=DATE shape=L8 n=1 mix=EN ctx=L7|G line=L6C L7 L8C
+    fp cat=OTHER shape=L2 L3 n=1 mix=EN ctx=G|L5 line=L2C L3C L5
+    fp cat=NAME_P shape=L7 n=1 mix=MIX ctx=G|L2C line=L7C L2C
+    fp cat=OTHER shape=L5 L9 n=1 mix=EN ctx=G|L6 line=L5C L9C L6
+    fp cat=NAME_P shape=L7 n=1 mix=MIX ctx=G|L2C|b5|b5 line=L12C L2C L7C L2C b5 b5 b4
+    fp cat=OTHER shape=L2 L12 n=1 mix=EN ctx=G|L5 line=L2C L12C L5
+    fp cat=NAME_P shape=b13 b5 n=1 mix=BN ctx=G line=b13 b5
+    fp cat=NAME_P shape=b4 b5 n=1 mix=BN ctx=G line=b4 b5
+    fp cat=FAC shape=L2 L3 n=1 mix=EN ctx=G|L5 line=L2C L3C L5
+=== per-rule attribution (preds/leaks with rule disabled)
+  attr work/synth/l2_holdout_v2 base preds=140 leaks=0 pure_fp=9
+  attr work/synth/l2_holdout_v2 minus=bare_bn_pair preds=132 leaks=12 dp=-8 dl=12 pure_fp=8 dfp=-1
+  attr work/synth/l2_holdout_v2 minus=latin_in_bengali_context preds=137 leaks=1 dp=-3 dl=1 pure_fp=7 dfp=-2
+  attr work/synth/l2_holdout_v2 minus=latin_disease_class preds=139 leaks=1 dp=-1 dl=1 pure_fp=8 dfp=-1
+  attr work/synth/l2_holdout_v2 minus=bn_age90_leftover preds=140 leaks=0 dp=0 dl=0 pure_fp=9 dfp=0
+  attr work/synth/l2_holdout_v2 minus=keyword_phrase_id preds=140 leaks=0 dp=0 dl=0 pure_fp=9 dfp=0
+  attr work/synth/l2_holdout_v2 minus=bn_cue_person_name preds=140 leaks=0 dp=0 dl=0 pure_fp=9 dfp=0
+  attr work/synth/l2_holdout_v2 minus=latin_person_name preds=140 leaks=0 dp=0 dl=0 pure_fp=9 dfp=0
+  attr work/synth/l2_holdout_v2 minus=name preds=135 leaks=7 dp=-5 dl=7 pure_fp=8 dfp=-1
+  attr work/synth/l2_holdout_v2 minus=other preds=134 leaks=5 dp=-6 dl=5 pure_fp=7 dfp=-2
+  attr work/synth/l2_holdout_v2 minus=loc preds=133 leaks=7 dp=-7 dl=7 pure_fp=9 dfp=0
+  attr work/synth/l2_holdout_v2 minus=fac preds=129 leaks=8 dp=-11 dl=8 pure_fp=8 dfp=-1
+  attr work/synth/l2_holdout_v2 minus=date preds=139 leaks=0 dp=-1 dl=0 pure_fp=8 dfp=-1
+  attr work/synth/l2_holdout_v2 minus=age90 preds=140 leaks=0 dp=0 dl=0 pure_fp=9 dfp=0
+  attr work/synth/l2_holdout_v2 minus=bn_age90 preds=140 leaks=0 dp=0 dl=0 pure_fp=9 dfp=0
+  attr work/synth/l2_holdout_v2 minus=contact preds=138 leaks=7 dp=-2 dl=7 pure_fp=9 dfp=0
+  attr work/synth/l2_holdout_v2 minus=id preds=143 leaks=4 dp=3 dl=4 pure_fp=12 dfp=3
+  attr work/synth/l2_holdout_v2 minus=phone preds=132 leaks=15 dp=-8 dl=15 pure_fp=9 dfp=0
+=== set=work/synth/l2_holdout_v2 lines=120 leaks=0
+  pred_cats NAME_P=26 NAME_D=9 FAC=17 LOC=11 PHONE=16 ID=21 DATE=12 AGE90=8 CONTACT=7 OTHER=13
+  gold_cats NAME_P=16 NAME_D=11 FAC=15 LOC=14 PHONE=16 ID=17 DATE=11 AGE90=8 CONTACT=7 OTHER=11
+  diag: bare_pair=2321 cand_AGE90=798 cand_CONTACT=456 cand_DATE=456 cand_FAC=951 cand_ID=1256 cand_LOC=738 cand_NAME_D=456 cand_NAME_P=4360 cand_OTHER=2815 cand_PHONE=1368 dropped_by_AGE90_OTHER=186 dropped_by_CONTACT_OTHER=180 dropped_by_DATE_OTHER=504 dropped_by_DATE_PHONE=396 dropped_by_FAC_LOC=36 dropped_by_FAC_NAME_P=722 dropped_by_ID_FAC=36 dropped_by_ID_NAME_P=462 dropped_by_ID_OTHER=504 d
+=== NAME/FAC/OTHER ladder evidence n=0
+=== LOC rule evidence n=0
+=== AGE90 rule evidence (booleans only) n=0
+=== DATE rule evidence n=0

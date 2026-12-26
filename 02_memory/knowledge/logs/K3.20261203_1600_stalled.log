@@ -3,7 +3,7 @@
 [0m
 [0m→ [0mRead PROTOCOL_EXTRACTION.md
 [0m
-[0m$ [0mls -la "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge" && ls -la "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge/inputs" 2>/dev/null; wc -l "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge/inputs/wa_K3.txt" "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge/inputs/pasted_chat_redacted.txt" 2>/dev/null
+[0m$ [0mls -la "/Users/srujansai/Desktop/VS R&D CP/02_memory/knowledge" && ls -la "/Users/srujansai/Desktop/VS R&D CP/02_memory/knowledge/inputs" 2>/dev/null; wc -l "/Users/srujansai/Desktop/VS R&D CP/02_memory/knowledge/inputs/wa_K3.txt" "/Users/srujansai/Desktop/VS R&D CP/02_memory/knowledge/inputs/pasted_chat_redacted.txt" 2>/dev/null
 total 96
 drwxr-xr-x@ 17 srujansai  staff   544 Dec  3 14:28 .
 drwxr-xr-x@  9 srujansai  staff   288 Dec  3 13:15 ..
@@ -35,13 +35,13 @@ drwxr-xr-x@ 14 srujansai  staff    448 Dec  3 14:20 transcripts
 -rw-r--r--@  1 srujansai  staff  31739 Dec  3 11:09 wa_K3.txt
 -rw-r--r--@  1 srujansai  staff  89122 Dec  3 11:09 wa_numbered.txt
 -rw-r--r--@  1 srujansai  staff  83762 Dec  3 11:08 whatsapp_chat_redacted.txt
-     349 /Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge/inputs/wa_K3.txt
-      24 /Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge/inputs/pasted_chat_redacted.txt
+     349 /Users/srujansai/Desktop/VS R&D CP/02_memory/knowledge/inputs/wa_K3.txt
+      24 /Users/srujansai/Desktop/VS R&D CP/02_memory/knowledge/inputs/pasted_chat_redacted.txt
      373 total
 [0m
 [0m→ [0mRead inputs/wa_K3.txt
 [0m→ [0mRead inputs/pasted_chat_redacted.txt
-[0m✗ [0mls -la "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge/raw" && ls "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge/raw" | grep -i k3 || echo "no K3 files yet" failed
+[0m✗ [0mls -la "/Users/srujansai/Desktop/VS R&D CP/02_memory/knowledge/raw" && ls "/Users/srujansai/Desktop/VS R&D CP/02_memory/knowledge/raw" | grep -i k3 || echo "no K3 files yet" failed
 [91m[1mError: [0mThe user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{"permission":"*","action":"allow","pattern":"*"},{"permission":"bash","pattern":"*","action":"deny"},{"permission":"bash","pattern":"cat inputs/*","action":"allow"},{"permission":"bash","pattern":"cat PROTOCOL_*","action":"allow"},{"permission":"bash","pattern":"cat raw/*","action":"allow"},{"permission":"bash","pattern":"cat calls/*","action":"allow"},{"permission":"bash","pattern":"cat >> raw/*","action":"allow"},{"permission":"bash","pattern":"cat >> calls/*","action":"allow"},{"permission":"bash","pattern":"cat > calls/*","action":"allow"},{"permission":"bash","pattern":"wc *","action":"allow"},{"permission":"bash","pattern":"ls *","action":"allow"},{"permission":"bash","pattern":"head inputs/*","action":"allow"},{"permission":"bash","pattern":"tail inputs/*","action":"allow"},{"permission":"bash","pattern":"grep * inputs/*","action":"allow"},{"permission":"bash","pattern":"mkdir raw","action":"allow"},{"permission":"bash","pattern":"mkdir calls","action":"allow"},{"permission":"bash","pattern":"mkdir -p raw","action":"allow"},{"permission":"bash","pattern":"mkdir -p calls","action":"allow"},{"permission":"bash","pattern":"*..*","action":"deny"},{"permission":"bash","pattern":"* /*","action":"deny"},{"permission":"bash","pattern":"python3 -I validate_json.py *","action":"allow"}]
 [0m
 [0m$ [0mls raw

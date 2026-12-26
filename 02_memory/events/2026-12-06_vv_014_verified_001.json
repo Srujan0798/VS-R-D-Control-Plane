@@ -1,0 +1,28 @@
+{
+  "event_id": "2026-12-06_vv_014_verified_001",
+  "ts": "2026-12-06T22:04:00+05:30",
+  "type": "L1_RETURN_VERIFICATION",
+  "project": "vault_vision",
+  "packet_id": "VV-2026-12-06-014",
+  "executing_agent_id": "e4ae0add-b02b-41b9-a333-cba07afbc4e4",
+  "agent_lifecycle_at_verification": "idle/closed (finished)",
+  "return_path": "05_returns/vault_vision/VV-2026-12-06-014_return.md (L1-copied byte-identical from South workspace)",
+  "return_sha256": "ae14e3cbd2667eefe1a1df802ff466c28aebc244df5bc986af48d284aeea1a84",
+  "verdict": "PASS, no defects. Read-only census complete; no silent LLM spell-correction rewrite found in live product paths; normalization/selection sites classified with file:line evidence.",
+  "claims_confirmed": [
+    {"claim": "Return == census report byte-identical, sha ae14e3cb...; WT header Status: CLOSED; config unchanged 03c90b7d...", "evidence": "cmp clean between return and REWRITE_CENSUS.md; shasum reproduces all; WT head Status: CLOSED (header updated this time)", "confidence": "high"},
+    {"claim": "No LLM/spell/autocorrect rewrite in product scope", "evidence": "L1 independent grep over product/recognizers + product/cli.py for spell/autocorrect/chat-completions/openai/anthropic/llm returned zero hits; census search commands (21 product lines, 9 dev-only lines) documented and consistent", "confidence": "high"},
+    {"claim": "NFC/strip normalization sites exist as classified (picker, M2 R2, M1 hypotheses/consensus/vote_glyphs, metrics)", "evidence": "L1 grep confirmed unicodedata.normalize(\"NFC\") sites in product/recognizers/picker.py (lines 45/54/79-80/110-111/133/161) matching census rows; census distinguishes whole-reader selection (dispatcher/picker/consensus voting) from string edits with rationale per site", "confidence": "high"},
+    {"claim": "Dev-only Bodhan path (opt-in HACK7_DEV_BODHAN=1) removes all whitespace + LaTeX wrappers and can truncate (800-char cap, repeat_loop marker) without retaining raw text — classified DISCLOSED-normalization, proposals only", "evidence": "census rows for harness/hack7/devonly/bodhan_indic_ocr.py:40-49/52-60/320-359/379-410 with transforms quoted; product shim inactive by default (bodhan_indic_ocr.py:1-54) verified in census", "confidence": "high"},
+    {"claim": "Write scope contained; no runtime test needed (no UNCERTAIN sites remained)", "evidence": "find -newermt packet start outside harness/** + return returns only .git/FETCH_HEAD (and L1 inbox copies); census states static-only method with reproduce commands + cited source hashes (L1 spot-verified ledger hashes in governance check)"}
+  ],
+  "defects_found_in_the_return": [],
+  "substantive_finding": "VV-L22(b)'s specific ban (silent LLM spell-correction rewrite) has no violating site in inspected product paths — compliant. The broader raw-grapheme contract is NOT met throughout: picker/M2/M1 paths NFC-normalize and strip before selection so pre-normalized strings are unrecoverable from returned blocks (picker_* fields hold normalized values), Tesseract wrapper discards empty tokens and rejoins with single spaces, CLI crop mode joins blocks with single spaces, and the opt-in dev-only Bodhan path deletes all whitespace/wrappers and can truncate at 800 chars with only a repeat_loop marker. All are disclosed-in-code normalizations/selections rather than silent LLM rewrites, but any strict raw-grapheme guarantee (as VV-L21 measurements assume) needs the census proposals (raw_text retention) in a separate owner-approved packet. Picker selection is lexicon-assisted whole-reading choice (R1 in-vocab, R2 train-label vocab) — compliant with (b) as selection, with disclosure obligations recorded.",
+  "risks_carried_forward": [
+    "Normalized-text provenance loss is downstream-invisible today: consumers of picker/M2/consensus outputs cannot reconstruct raw recognizer strings from returned blocks.",
+    "Dev-only Bodhan truncation path must not be promoted toward product without the raw-retention proposal.",
+    "Static census only: underlying recognizer library internals (e.g. PARSeq wrapper internals) were out of scope/on-disk limits stated in census — runtime behaviour beyond wrapper boundaries remains unaudited."
+  ],
+  "next_dispatch": "VV-2026-12-06-015 (VV-L07 deterministic akshara-mapping experiment SPEC draft, WT first) — keep-working directive",
+  "confidence": "high"
+}

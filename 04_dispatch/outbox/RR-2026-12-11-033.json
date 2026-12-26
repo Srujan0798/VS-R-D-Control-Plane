@@ -1,0 +1,37 @@
+{
+  "always_on_skills": ["graphify", "catchup", "readchk", "nba", "factchk", "mandela", "ssotize", "laya-gate", "ecc:deep-research", "ecc:research-ops", "ecc:ecc-guide", "ecc:ecc-recipes", "ecc:market-research", "ecc:scientific-thinking-literature-review", "ecc:eval-harness", "ecc:benchmark-methodology", "ecc:pytorch-patterns", "ecc:mle-workflow", "ecc:verification-loop", "ecc:unified-memory", "ecc:terminal-ops", "ecc:council-multi-model", "ecc:living-docs-governance", "ecc:santa-method", "ecc:loop-design-check", "ecc:security-review", "ecc:product-lens", "ecc:operator-approval-loop", "ecc:cost-tracking", "superpowers:systematic-debugging", "superpowers:verification-before-completion", "superpowers:dispatching-parallel-agents", "workflow-authoring", "anthropic-skills:docs"],
+  "packet_id": "RR-2026-12-11-033",
+  "source_event_id": "2026-12-11_owner_p05_live_raw_restart_directive_001",
+  "created_at": "2026-12-11T01:14:00+05:30",
+  "target_project": "rag_rl",
+  "target_agent_id": "5951029d-ee05-4bf2-ae8d-ee30ca367673",
+  "classification": "PROJECT_SESSION_RAW_REFINED_RECONSTRUCTION_AND_CONTINUATION",
+  "priority": "HIGH",
+  "summary": "RR-032 is sealed and L1-verified. Srujan now requires RAG-RL to maintain its own complete raw.md/raw_refined.md from all available project-relevant Claude, Grok, OpenCode and Paseo sessions and to use them for idle restart and continued highest-value unblocked work.",
+  "source_evidence": {
+    "owner_event": "02_memory/events/2026-12-11_owner_p05_live_raw_restart_directive_001",
+    "reference_builder": "_inbox_from_L1/reference_raw_reconstruction/build_raw_owner_inputs_v2_2026-12-10.py",
+    "reference_verifier": "_inbox_from_L1/reference_raw_reconstruction/verify_raw_owner_inputs_2026-12-10.py",
+    "sealed_rr032": "experiment/RETURN.rr-2026-12-10-032.md sha256 0c4b2e6e8bf1911e22de139fcd272add5eb73a49520e56967fb1c8e396e15279",
+    "boundary": "Do not alter sealed returns, production 22/260, unadopted 42/260, sources, engine, keys or pools."
+  },
+  "instructions": [
+    "Inventory all available RAG-RL-relevant Claude, Grok, OpenCode and Paseo session sources, including the existing project raw.md. Adapt the CP builder/verifier rather than blindly running paths written for CP. Preserve original sources and existing raw backups; no overwrite without a versioned backup and manifest.",
+    "Write project-root raw.md and raw_refined.md plus `research_notes/session_reconstruction/RAW_INPUTS_EVIDENCE.json`. Preserve every included message in chronological order with source path/hash and text hash. Owner-typed text stays verbatim and separate from agent/harness messages; duplicate candidates are linked, not silently dropped. Record review queue and explicit source/classification gaps.",
+    "Provide deterministic incremental builder and independent verifier under project scripts. Verify counts, sequential IDs, hashes, provenance, owner/agent separation, refined coverage and source recounts. Do not claim semantic classification is final while review items/gaps remain.",
+    "Before stopping or when idle, incrementally refresh the exports, reload raw.md/raw_refined.md/current packet/state, and continue the highest-value unblocked method or product task. If RR-032's three owner gates remain, report them rather than inventing another replay or package.",
+    "Return aggregate counts, hashes, source coverage, review gaps and verification output to CP `05_returns/rag_rl/RR-2026-12-11-033_return.md`; keep the full raw exports in RAGRL. No external contact, downloads, training or new delivery variant."
+  ],
+  "acceptance_criteria": [
+    "raw.md/raw_refined.md and evidence JSON exist with complete declared source coverage and preserved originals.",
+    "Independent verifier passes or every failure is explicit with no completion claim.",
+    "Incremental refresh and idle-restart procedure are executable and recorded in STATUS.log/AGENTS.md.",
+    "Sealed RR-031/RR-032 and all frozen engine/key/pool hashes remain unchanged.",
+    "CP return contains counts/hashes/gaps only; no new commercial or coverage claim."
+  ],
+  "excluded_scope": ["No patient content", "No new RAG experiment merely to appear busy", "No external contact, downloads, training, git push or rm"],
+  "delivery_status": "ready_for_dispatch",
+  "acknowledged": false,
+  "confidence": "high",
+  "return_path": "05_returns/rag_rl/RR-2026-12-11-033_return.md"
+}

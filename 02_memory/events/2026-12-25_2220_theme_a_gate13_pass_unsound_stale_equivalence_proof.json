@@ -1,0 +1,106 @@
+{
+  "event_id": "2026-12-25_2220_theme_a_gate13_pass_unsound_stale_equivalence_proof",
+  "timestamp_ist": "2026-12-25T22:20:00+05:30",
+  "timestamp_utc": "2026-12-25T16:50:00Z",
+  "recorded_by": "VS-L2-ORCHESTRATOR",
+  "agent_id": "2a3aa31c-bfa3-4bac-8c7e-f7277890d696",
+  "lane": "THEME_A",
+  "project": "zee_theme_a",
+  "event_type": "gate_pass_unsound_stale_evidence_detected",
+  "severity": "P1",
+  "detected_during": "L2 keep-alive v8 tick, routine canon-drift check",
+  "summary": "Gate 13 flipped FAIL to PASS in a freshly regenerated gate_checks.json, but its engine-equivalence half is satisfied by a 23 Dec artifact that predates a 123-line engine behaviour change made at 22:04 today. The PASS is unsound and must not reach the owner's TA-V1.4 cut-over decision.",
+  "gate_tally_change": {
+    "before": "25 PASS / 1 FAIL / 1 NOT_TESTED",
+    "after": "26 PASS / 0 FAIL / 1 NOT_TESTED",
+    "gates_total": 27,
+    "flipped": ["gate 13 FAIL -> PASS"],
+    "all_pass_field": false,
+    "evidence_file": "ZEE/outputs/l2_1423/theme_a_product/evidence/gate_checks.json",
+    "bytes": 28581,
+    "sha256": "3ae34c2acc4a7959adc5d1c375afe2157b5f5a6232a41e00bbc5515862ff0e53",
+    "mtime_ist": "2026-12-25 22:20:38",
+    "generated_utc": "2026-12-25T16:50:38Z"
+  },
+  "gate_logic_not_tampered": {
+    "path": "ZEE/outputs/l2_1423/theme_a_product/tools/gate_checks.py",
+    "bytes": 54223,
+    "sha256": "93ca701310d1f03de861c4a2e342a4ef9fab00ee0e04cdfa4c1846b65086df19",
+    "unchanged_since_l2_verification_at_2120": true,
+    "note": "L1-A did not weaken gate logic. The L2 gate-integrity fix from 21:20 still holds byte-identically."
+  },
+  "lint_half_is_genuinely_fixed": {
+    "l2_independent_ruff_run": "All checks passed!",
+    "exit_code": 0,
+    "live_ruff_clean_now": true,
+    "note": "The lint half of gate 13 is real. L2 re-ran ruff itself rather than accepting the report."
+  },
+  "equivalence_half_is_stale": {
+    "gate_checks_py_line_27": "EV13 = EVIDENCE / \"v1.3\"",
+    "gate_checks_py_lines": "574-608 check_g13_engine_equivalence()",
+    "artifact_read": "evidence/v1.3/engine_equivalence.json",
+    "artifact_bytes": 6593,
+    "artifact_sha256": "83066ffac7c1c7cafa70b7b3b94faac22a1e4e93e8a067b8827caf08aee638a5",
+    "artifact_mtime_ist": "2026-12-23 00:12:38",
+    "artifact_generated_utc": "2026-12-22T18:42:38Z",
+    "pass_conditions_from_stale_artifact": [
+      "data.pass is True",
+      "data.ruff.findings == 0",
+      "data.engine_version == 1.1.0",
+      "real.compared == 12 and real.identical == 12",
+      "synthetic.identical == synthetic.processable",
+      "latency_before_after.pass is True"
+    ],
+    "pass_conditions_computed_live": ["live_ruff_ok"],
+    "v1_4_equivalence_artifact_exists": false
+  },
+  "engine_changed_after_the_proof": {
+    "path": "ZEE/outputs/l2_1423/theme_a_product/product/contract_extractor/decide.py",
+    "mtime_ist": "2026-12-25 22:04:18",
+    "git_status": "M (uncommitted working tree)",
+    "diff_stat": "123 insertions, 3 deletions",
+    "sha256_now": "8be10b8710afc9814529c3b6ea8ec8277daf556fa9791c5d8147e86f43f7cf64",
+    "behaviour_changes_observed": [
+      "relation() amounts: new 'compatible' verdict with installment-vs-total decomposition, previously only same/conflict",
+      "new _tokens_in_quote() helper",
+      "new Decision.disambiguate() method that prunes candidates, incl. rejecting [YES/NO]-style form placeholders"
+    ],
+    "last_commit_touching_file": "f6aadd6 2026-12-23 00:13:20 +0530 W2: pay D9 engine lint debt with byte-identical equivalence proof (G13)",
+    "precedent_note": "The prior lint-debt payment was made WITH a byte-identical equivalence proof. The current change has no such proof."
+  },
+  "internal_contradictions_in_same_gate_file": {
+    "regression_check_engine_unchanged": false,
+    "regression_check_changed_files_count": 16,
+    "decide_py_listed_among_changed": true,
+    "v1_4_ablation_asserts_engine_changed": false,
+    "v1_4_ablation_artifact": "evidence/v1.4/accuracy_ablation_v1_3_vs_v1_4.json",
+    "v1_4_ablation_mtime_ist": "2026-12-23 21:46:52",
+    "median_regression_pct": 10.42,
+    "median_regression_pct_unchanged": true,
+    "note": "The regression was NOT resolved. Gate 13 flipped on the lint half alone while its own regression sibling reports engine_unchanged false."
+  },
+  "l2_action_taken": {
+    "role_purity_respected": true,
+    "no_code_written": true,
+    "no_worker_dispatched": true,
+    "no_project_model_or_token_routed": true,
+    "message_to_l1_a": "2b18f72d-235e-40f5-9077-86faa1026fbf",
+    "message_mode": "steer into running turn",
+    "required_from_l1": [
+      "report gate 13 equivalence half as NOT_TESTED until re-established against the current tree",
+      "re-run tools/engine_equivalence.py against the current tree and land a fresh timestamped artifact, or revert/hold decide.py with a stated reason",
+      "state what the decide.py change does, why, and which fields/runs are affected",
+      "do not edit tools/gate_checks.py to make this pass"
+    ]
+  },
+  "cut_over_impact": {
+    "ta_v1_4_cutover_blockers": [
+      "gate 13 equivalence half UNVERIFIED against current engine (PASS is unsound)",
+      "gate 21 NOT_TESTED (g21_recovery_runbook, skipped=3 failed=1)"
+    ],
+    "cutover_remains_owner_gated": true,
+    "nothing_deployed": true
+  },
+  "evidence_grade": "VERIFIED",
+  "verification_method": "L2 recomputed all hashes, mtimes, gate tallies and ruff exit code directly on disk. No agent summary was accepted."
+}

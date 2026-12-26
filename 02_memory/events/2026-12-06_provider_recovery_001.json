@@ -1,0 +1,62 @@
+{
+  "event_id": "2026-12-06_provider_recovery_001",
+  "recorded_at": "2026-12-06T02:30:16+05:30",
+  "recorder": "VS-PORTFOLIO-ORCHESTRATOR (L1, opencode session)",
+  "kind": "INFRA_RECOVERY+ROUTING",
+  "confidence": "high",
+  "facts": [
+    {
+      "fact": "Paseo native minimax-code is Ready: ACP spawn, initialize, session/new and cleanup all pass. Its configured PATH starts with /opt/homebrew/bin, resolving the earlier Node-version startup fault.",
+      "source": "paseo provider diagnostic minimax-code; sanitized ~/.paseo/config.json provider inspection",
+      "classification": "FACT"
+    },
+    {
+      "fact": "Native MiniMax OAuth works with minimax/MiniMax-M3 thinking: mcode exec returned NATIVE_DEFAULT_JSON_OK and NATIVE_MINIMAX_M3_OK with model metadata providerId=minimax and modelId=MiniMax-M3. Native MiniMax-M4 and both OpenCode minimax-coding-plan models still return Token Plan usage limit 2056. OpenCode minimax and minimax-cn M4 return invalid api key.",
+      "source": "direct mcode exec and opencode run --agent notools probes in a neutral temporary cwd",
+      "classification": "FACT"
+    },
+    {
+      "fact": "The earlier blanket NVIDIA-403 conclusion is not currently reproducible. Live probes returned NVIDIA_KIMI_OK for nvidia/moonshotai/kimi-k3.1-pro, NVIDIA_GLM_OK for nvidia/z-ai/glm-5.3-flash, and NVIDIA_MINIMAX_OK for nvidia/minimaxai/minimax-m3.1-flash.",
+      "source": "three direct opencode run --agent notools probes",
+      "classification": "CORRECTION"
+    },
+    {
+      "fact": "opencode/google/gemini-4-neon is not currently usable: its live probe returned API key not valid. pplx-orch-a/perplexity/glm-5.3-flash passed with PPLX_GLM_OK.",
+      "source": "direct opencode run --agent notools probes",
+      "classification": "FACT"
+    },
+    {
+      "fact": "Medical lead 43329fe5-ff6a-4c02-8597-19dbf9a24935 errored with NVIDIA 429 at 2026-12-05T18:58:58Z. L1 moved the existing session to pplx-orch-a/perplexity/glm-5.3-flash and resumed its current W3 block; it was running with new token usage at the 2026-12-06T02:13 IST check.",
+      "source": "Paseo get_agent_status; update_agent; message 7b27389a-0c9f-48cd-b26b-b837fed483c2",
+      "classification": "STATUS"
+    },
+    {
+      "fact": "RAGRL lead f12db56d-e049-476a-9d90-d07b499af5b2 remains running RR-L16 on nvidia/z-ai/glm-5.3-flash with continuing activity. No RR-L16 return has arrived, so no Vinay package numbers were changed.",
+      "source": "Paseo get_agent_status/get_agent_activity; RAGRL STATUS.log; 05_returns inventory",
+      "classification": "STATUS"
+    },
+    {
+      "fact": "South completed a Codex turn without the old service_tier=flex error, then stopped because no authorized ACTIVE WT-* task existed. It identified VV-L22's CPU-only Exp B mock as the next candidate and a stale contradiction between BACKLOG lines 71 and 80 about the already-recorded leakage disposition.",
+      "source": "South agent final response after message 4e29e5ba-6c79-4676-a60b-e7099a6ab3cf; /Users/srujansai/Desktop/South/harness/hack7/BACKLOG.md lines 70-80",
+      "classification": "STATUS"
+    }
+  ],
+  "decisions": [
+    "Keep credentials unchanged. Use native minimax-code/MiniMax-M3 for new MiniMax work; do not route to MiniMax-M4 or minimax-coding-plan until a fresh probe passes.",
+    "Route the existing Medical session to the live-probed pplx-orch-a/perplexity/glm-5.3-flash endpoint for its synthetic-only W3 work. Correct the earlier L1 scope error: this W3 session must not edit generators, test_l2.py or existing corpora and must not score virgin holdout_v3.",
+    "Issue VV-2026-12-06-002 for only VV-L22 items (a) CPU-only Exp B mock and (b) no silent LLM spell-correction rewrite. Exam freeze/scope and transcription/training remain excluded."
+  ],
+  "requests": [
+    "Srujan said to continue and previously asked to fix the MiniMax/NVIDIA/provider failures; no new business, employment, compensation, legal or medical-data-use request was made."
+  ],
+  "inferences": [],
+  "ambiguities": [
+    "The MiniMax Token Plan 2056 reset/renewal time is unknown.",
+    "The recurring heartbeat text still names stale preferred routes; current live probes and this event supersede those preferences for routing decisions."
+  ],
+  "actions": [
+    "MD-2026-12-06-001 recovery packet recorded; Medical message delivered and lead running.",
+    "VV-2026-12-06-002 CPU-only task packet created for South.",
+    "No new project returns were found; delivery history and Vinay drafts remain otherwise unchanged. Nothing was sent externally."
+  ]
+}

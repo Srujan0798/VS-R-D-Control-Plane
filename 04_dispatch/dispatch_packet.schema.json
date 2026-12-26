@@ -8,7 +8,7 @@
     "packet_id": {"type": "string"},
     "source_event_id": {"type": "string"},
     "created_at": {"type": "string", "format": "date-time"},
-    "target_project": {"enum": ["rag_rl", "medical_dataset", "vault_vision"]},
+    "target_project": {"enum": ["rag_rl", "medical_dataset", "vault_vision", "theme_a", "theme_b", "second_brain", "medical_rx", "medical_cell", "medical_audio", "mediacell", "control_plane", "cross_project", "unrouted"]},
     "classification": {"enum": ["DECISION", "ASSIGNMENT", "REQUEST", "STATUS", "DEPENDENCY", "RESEARCH_DIRECTION", "CLARIFICATION"]},
     "priority": {"enum": ["P0", "P1", "P2", "P3", "UNRANKED"]},
     "summary": {"type": "string"},

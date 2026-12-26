@@ -1,0 +1,78 @@
+{
+  "event": "THEME_B_L1B_TB_V1_2_CONTRACT_WRITTEN_AND_L0B_DISPATCHED",
+  "timestamp_ist": "2026-12-22T20:42:00+05:30",
+  "actor": "L1-B (Theme B product owner, control plane)",
+  "trigger": "L2 appointment message (VS-L2-ORCHESTRATOR, 22 Dec) under L1_STANDING_ORDER_UNIFIED_2026-12-22.md",
+  "protocol_set_read_in_order": [
+    "00_governance/CURRENT_PROTOCOLS_2026-12-22_UNIFIED_FINAL/GOVERNING_FINAL_OPERATING_CONTRACT.md",
+    "00_governance/CURRENT_PROTOCOLS_2026-12-22_UNIFIED_FINAL/L1_L0_WORKER_EXECUTION_AND_COMMUNICATION.md",
+    "00_governance/CURRENT_PROTOCOLS_2026-12-22_UNIFIED_FINAL/THEME_B_VIDEO_RAG_COMPLETE_PRODUCT_CONTRACT.md",
+    "04_dispatch/central/L1_STANDING_ORDER_UNIFIED_2026-12-22.md",
+    "00_governance/CURRENT_PROTOCOLS_2026-12-22_UNIFIED_FINAL/SOURCE_INVENTORY_AND_TRANSCRIPT_TRUTH.md"
+  ],
+  "sources_reviewed_this_turn": {
+    "read_in_full": [
+      "02_memory/sources/recordings/2026-12-20/vinay_20261220_2004_diarized.txt (S5)",
+      "02_memory/sources/recordings/2026-12-21/vinay_20261221_1629_transcript.txt (S7)",
+      "ZEE/video_finder/docs/REQUIREMENTS.md verbatim extracts of the 14 Dec Vinay and Nilesh calls (S1, S2)"
+    ],
+    "pending": [
+      "S4 Vinay calls 15/16/17 Dec - Theme B content review before V1.3 scope freeze",
+      "S9 22 Dec Vinay call - recording not present in ~/Downloads at 20:10 IST"
+    ],
+    "speaker_caveat": "20 Dec 'demo it tomorrow evening / live on my system' - diarization assigns part to Srujan, earlier records to Vinay; logged UNCLEAR, no requirement impact because Nilesh 20 Dec 20:23 and Vinay 21 Dec 16:29 independently establish Vinay's access need"
+  },
+  "l1_live_verification_ist": "2026-12-22 20:05-20:30, read-only probes from the control-plane session",
+  "verified_state": {
+    "public_url": "https://5e34-2401-4900-88e1-8a8a-994e-4f1e-40c5-f34c.ngrok-free.app (HTTP 200 at 20:08)",
+    "ingress_runs_on": "Srujan's laptop (ngrok pid 93418 + ssh tunnel pid 57085 + keepers 93389/69831) -> VaultStack PC 127.0.0.1:8102",
+    "pc_app": "PID 3239419, unsupervised nohup, sealed build bcb21a57 + accepted index d6b0aa45, encoders local on CPU",
+    "pc_facts": "Ubuntu 24.04.3, user srujan, no passwordless sudo, Linger=no, ngrok 3.34.1 installed without config, outbound internet OK, disk ~95% full",
+    "version_control": "none - ZEE/video_finder is not a git repository"
+  },
+  "gaps_identified": [
+    "G1 public path depends on the laptop",
+    "G2 PC app unsupervised",
+    "G3 URL unstable and unauthenticated",
+    "G4 no true no-match state",
+    "G5 no unsupported-request state",
+    "G6 timestamp accuracy never validly measured (wave4 labels at 10 s spacing)",
+    "G7 no frozen hash-pinned evaluation set",
+    "G8 tester/operator docs contradictory",
+    "G9 no version control"
+  ],
+  "artifacts": {
+    "version_contract": "04_dispatch/central/L1B-L0B-TB-V1.2-VERSION-CONTRACT-2026-12-22.md (sha256 8b81590185474df523377a0ed3bf5b83aa6c6bef5480981320e51d54695666e0)",
+    "source_and_requirements_ledger": "04_dispatch/central/theme_b_L1/TB_SOURCE_AND_REQUIREMENTS_LEDGER.md",
+    "state_and_roadmap": "04_dispatch/central/theme_b_L1/L1B_STATE_AND_ROADMAP.md"
+  },
+  "l0_dispatch": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "agent_id": "e62d1926-ae86-4dd2-bc9d-a6626bdf0cf5",
+        "provider": "opencode/zai-coding-plan/glm-5.4",
+        "outcome": "ERRORED 429 at ~20:47 IST — zai-coding-plan 5-hour quota exhausted, resets 2026-12-23 03:35:36; read-only exploration only, nothing written to disk; archived"
+      },
+      {
+        "attempt": 2,
+        "agent_id": "724137ad-b804-4695-ba2d-34b73fc73587",
+        "provider": "opencode/nvidia/z-ai/glm-5.3-flash",
+        "spawned_ist": "2026-12-22T21:09:00+05:30",
+        "outcome": "RUNNING — rerouted per L1_STANDING_ORDER_UNIFIED_2026-12-22.md section 6 route discipline (glm-5.4 quota gone; nvidia-nim account is L2/L1-only; opencode nvidia glm-5.3-flash is the proven worker fallback)"
+      }
+    ],
+    "active_agent_id": "724137ad-b804-4695-ba2d-34b73fc73587",
+    "mode": "build",
+    "workspace": "wks_b6bb33db51071719 / /Users/srujansai/Desktop/ZEE",
+    "prompt_form": "ultra-thin (4 lines) pointing at the contract file, identical text both attempts",
+    "reporting": "L0 -> L1 once at integrated completion (or urgent security/access/destructive blocker); L1 -> L2 only at completed version review or urgent blocker"
+  },
+  "decisions_flagged_for_owner": [
+    "D2 ngrok authtoken placement on the VaultStack PC for laptop-independent ingress - authorised by L1-B under the existing deployment authorisation, reversible, to be ratified at version review",
+    "D3 access control on the public endpoint is P0",
+    "D5 unseen-media index-time generalisation deferred to V1.3"
+  ],
+  "no_change_other_projects": true,
+  "external_sends": "none"
+}

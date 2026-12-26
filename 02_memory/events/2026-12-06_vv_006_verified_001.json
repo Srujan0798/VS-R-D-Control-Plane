@@ -1,0 +1,66 @@
+{
+  "event_id": "2026-12-06_vv_006_verified_001",
+  "ts": "2026-12-06T17:15:00+05:30",
+  "type": "L1_RETURN_VERIFICATION",
+  "project": "vault_vision",
+  "packet_id": "VV-2026-12-06-006",
+  "executing_agent_id": "4bb5d4f4-3f86-4d6d-adf1-69e50bbc6329",
+  "agent_lifecycle_at_verification": "closed (finished)",
+  "return_path": "05_returns/vault_vision/VV-2026-12-06-006_return.md",
+  "return_sha256": "17789af30e27210300c3549e519a1224f646d89ddd048ede9b026edc249bce38",
+  "verifier": "VS-PORTFOLIO-ORCHESTRATOR (L1), read-only",
+  "verdict": "PASS as a bounded measurement. The return is honest, mechanically sound and correctly caveated. But the packet's underlying question — what fraction of the actual edit mass the 68 candidates cover — is BOUNDED, not answered.",
+  "claims_confirmed": [
+    {
+      "claim": "Return sha256 17789af30e27210300c3549e519a1224f646d89ddd048ede9b026edc249bce38",
+      "evidence": "shasum -a 256 reproduces exactly",
+      "confidence": "high"
+    },
+    {
+      "claim": "All created artefacts exist at the stated paths",
+      "evidence": "coverage_analysis.py, coverage_20261206/{coverage_report.json,coverage_gap_ranked.csv,coverage_curve.csv,coverage_summary.md} and tasks/WT-VV-L21-COVERAGE-20261206.md all present",
+      "confidence": "high"
+    },
+    {
+      "claim": "ACTIVE task file created before code",
+      "evidence": "WT-VV-L21-COVERAGE-20261206.md mtime 17:03; coverage_analysis.py mtime 17:04",
+      "confidence": "high"
+    },
+    {
+      "claim": "Write scope limited to harness/** plus the CP return",
+      "evidence": "repo-wide find for files modified since 17:00 outside harness/ returns only the two _inbox_from_L1 files, which are L1's own packet copies. Zero writes to product/, docs/canon/, data/, level2/out/ or level2/reports/.",
+      "confidence": "high"
+    },
+    {
+      "claim": "Reported coverage arithmetic is internally consistent with the declared source",
+      "evidence": "L1 recomputed the union of report top_confusions (50 per engine) and top_confusions.csv (500 rows), deduplicated by exact tuple. Retained substitution mass per engine: PARSeq_bn 2,642; Tesseract_ben 600; PARSeq_ext 196; Bodhan 787. The reported matched counts (663 / 0 / 149 / 700) all fall within the retained mass, so no figure was fabricated or extrapolated.",
+      "confidence": "high"
+    },
+    {
+      "claim": "R-LEAK and M2 Picker disclosures retained",
+      "evidence": "coverage_report.json carries r_leak status LEAKED/non-independent at 4,218 of 5,344 (78.9%) and m2_picker aggregate-only; return sections restate both. No VV-L22(c) freeze claimed.",
+      "confidence": "high"
+    }
+  ],
+  "defects_found_in_the_return": [],
+  "substantive_finding": {
+    "summary": "The numerator source is truncated while the denominator is complete, so every coverage figure is a lower bound under a low ceiling, and the 50/80/90/95 percent class-count thresholds are unfalsifiable from this source.",
+    "detail": [
+      "The retained class source holds 218 distinct substitution classes in total. The confusion report records unique_confusion_types of PARSeq_bn 6,533, Tesseract_ben 5,930, PARSeq_ext 790 and Bodhan 2,015, summing to the 15,268 unique observed confusion types. The retained substitution classes are therefore roughly 1.4 percent of the distinct confusion types.",
+      "Ceilings. Retained substitution mass divided by the full substitution denominator: PARSeq_bn 24.52 percent, Tesseract_ben 7.33 percent, PARSeq_ext 20.59 percent, Bodhan 23.92 percent. True coverage by the 68 candidates lies somewhere between the reported figure and that ceiling, and this analysis cannot narrow it.",
+      "Tesseract_ben is reported at 0.00 percent under a 7.33 percent ceiling. That does not mean the candidates cover nothing; it means no candidate matched any class in the retained rows.",
+      "The 50, 80, 90 and 95 percent class counts are reported as not reached for every engine, but no engine's retained mass reaches 50 percent in the first place. The threshold result is an artifact of truncation, not a finding about the candidates.",
+      "The bias runs against the candidates' own target class. The 68 candidates are matra and conjunct substitutions, while the retained top-N is dominated by high-count classes: Tesseract_ben deletion of the Bengali letter ra alone carries 811 edits, and PARSeq_bn insertion of a space carries 1,158. Low-count matra and conjunct confusions are exactly what a top-500 cap drops.",
+      "The confusion report already carries a better denominator for this question and the analysis did not use it: matra_or_conjunct_edits per engine is PARSeq_bn 10,981, Tesseract_ben 12,530, PARSeq_ext 871, Bodhan 2,986."
+    ],
+    "what_the_return_got_right": "The return states the limitation itself at line 9: the retained rows are incomplete, the coverage values are lower bounds, and no unseen class counts are extrapolated. The thresholds are represented as null rather than inferred. This is correct and honest work. The finding above is about what the packet can and cannot conclude, not about a defect in the return.",
+    "consequence": "VV-L21's 68-candidate adequacy remains UNKNOWN, not inadequate. Nothing may be concluded about whether 68 is nearly enough or nearly nothing."
+  },
+  "risks_carried_forward": [
+    "R-LEAK 78.9 percent is unchanged and inherited by any follow-up: non-independent error evidence, not validation, does not freeze VV-L22(c).",
+    "VV-L15's next decision remains an owner decision, blocked on unsigned CV.PILOT.",
+    "The coverage question must be re-answered against the full confusion class table before any candidate-set sizing or prioritisation decision is made."
+  ],
+  "next_dispatch": "VV-2026-12-06-007 (full confusion class table, then coverage against complete class data and against matra_or_conjunct_edits)",
+  "confidence": "high"
+}

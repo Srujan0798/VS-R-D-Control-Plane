@@ -1,0 +1,163 @@
+{
+  "packet_id": "L1-A-THEME-A-TA-V1.3-COMPLETION-2026-12-23",
+  "timestamp_ist": "2026-12-23T01:15:00+05:30",
+  "source_agent": "VS-L1-A (Theme A Contract OCR Project Lead)",
+  "target_agent": "VS-L0-A",
+  "target_workspace": "wks_b6bb33db51071719 (ZEE workspace, /Users/srujansai/Desktop/ZEE)",
+  "theme": "Theme A — Contract OCR",
+  "version": "TA-V1.3",
+  "version_label": "Hosted & Closed",
+  "priority": "HIGH",
+  "dispatch_type": "COMPLETE_VERSION_CONTRACT",
+  "source_evidence": [
+    {
+      "source": "raw_call_transcripts.md Record 26 (2026-12-21 16:29 IST, Vinay Gahlot)",
+      "sha256": "68bdcf37c80b7e5c",
+      "key_requirements": [
+        "Priority: Theme B first, Theme A second — but BOTH must complete",
+        "Code-quality directive: agents produce rubbish code — Srujan learns production code structure and reviews agent output",
+        "Completion bar: 'Can you show me anything that is full completed? — I haven't completed anything… try to close one thing, please.'",
+        "Hosting ask: 'can you host it on server and set it up for me so that I can see it… just message me when you host it' (owner sends; agents never contact Vinay)"
+      ]
+    },
+    {
+      "source": "raw_call_transcripts.md Record 25 (2026-12-20 20:04 IST, Vinay Gahlot)",
+      "sha256": "f4ee1f39b33b8a5b",
+      "key_requirements": [
+        "Video RAG demo tonight, live on Vinay's system — 'I need to demo it tomorrow evening man… I need it live on my system so that I show from my system'",
+        "Nilesh 20 Dec 20:23 WhatsApp: host Video RAG on VaultStack PC with frontend for Vinay's manual test",
+        "Contract OCR 'normal now, need to make it more clear… it need to match' — structured table output with yes/no buttons and references so anyone can verify the terms",
+        "Study the OpenContracts-style tool Vinay shared and take its ideas",
+        "Prescription selective redaction (MED-RX-05) explicitly LOWER priority — 'you can work by taking time' — not a blocker for OCR/Video",
+        "'90 percent' is informal talk, not a validated benchmark"
+      ]
+    },
+    {
+      "source": "01_portfolio/L2_ACTIVE_ORDER.md (updated 2026-12-21 21:05 IST)",
+      "key_state": [
+        "TA-V1.2 ACCEPTED (22 Dec 02:25 IST, L2-verified): 11/11 gates PASS, local loopback http://127.0.0.1:8766",
+        "TA-V1.3 IN FLIGHT: L1-A r4 → L0-A r2 running TA-V1.3 in ZEE",
+        "17/21 gates PASS (G1-G11, G13-G18), G12 FAIL (release tag ta-v1.3 held pending tunnel), G19-G21 NOT_TESTED (public URL)",
+        "Loopback hosted service at http://127.0.0.1:8766 fully verified (curl 16/16, Chrome E2E 8/8, kill-recovery 1.115s, store hygiene PASS, key zero-leaks)",
+        "Security review evidence/v1.3/security_review.md verdict PASS (5 findings fixed)",
+        "Tunnel decision NEEDED (L1-A authority, contract §5 W6): authorize TA-V1.3 on VaultStack PC alongside TB-V1.2 (recommended), separate ngrok token, or alternate tunnel (cloudflared/Tailscale). L0-A paused waiting."
+      ]
+    },
+    {
+      "source": "01_portfolio/CURRENT_LIVE_STATE.md (2026-12-23 01:06 IST)",
+      "key_state": [
+        "Theme A TA-V1.3 L0 COMPLETE EXCEPT TUNNEL BLOCKER",
+        "L1-A r4 abacd93a-7d77-4b77-a078-7bd0a78957ae (idle, quota-limited) → L0-A r2 09bc311b-b5b6-4953-b85b-b17efc30010f (idle, waiting)",
+        "Owner decisions pending: Theme A tunnel decision (L1-A authority, contract §5 W6); send hosted URL/key to Vinay; privacy of access path; permanent hosting; seeding real contracts; LAN/tailnet binding"
+      ]
+    },
+    {
+      "source": "00_governance/CURRENT_PROTOCOLS_2026-12-22_UNIFIED_FINAL/04_THEME_A_THEME_B_COMPLETE_PRODUCT_CONTRACT.md",
+      "key_requirements": [
+        "Required user journey: upload PDF → parse native/scanned → extract 14 agreed attributes → display normalized value, raw source quote, source page, coordinates, confidence, method/model/version, state → click field opens exact PDF page in right-side viewer with highlight → missing/ambiguous explicitly marked → export JSON/CSV with provenance",
+        "Demo gate: clean install/run → upload representative contract → see attributes/value → click field → exact source PDF view/highlight → export → show failure/uncertainty handling",
+        "Source-review expansion gate: L1 must trace full stakeholder record from project start before declaring ready for Vinay"
+      ]
+    },
+    {
+      "source": "ZEE/outputs/l2_1423/theme_a_product/release/ (TA-V1.3 accepted baseline)",
+      "artifacts": [
+        "start.sh — local launcher (127.0.0.1:8766)",
+        "hosting/start-hosted.sh — gated hosted launcher with ngrok tunnel zee_theme_a",
+        "hosting/runbook.md — VaultStack PC deployment runbook (systemd + ngrok shared config)",
+        "app/ — server and contract_extractor engine",
+        "app/frontend/dist/ — built SPA",
+        "runs/ — 12 seeded real-contract runs",
+        "demo/ — 12 results, CSV exports, corpus reports, locator report",
+        "requirements.txt — pinned runtime",
+        "tools/locator_accuracy.py — locator provenance report"
+      ]
+    }
+  ],
+  "task": {
+    "description": "Complete TA-V1.3 end-to-end: resolve tunnel blocker, achieve public URL with verified reachability, execute full gate suite (G12 + G19-G21), produce 4-5 good + 4-5 failing samples with structured table output (yes/no buttons + references), study OpenContracts/ContextGem/LexNLP ideas for UI/UX improvements, achieve one fully verified closure, and deliver production-credible sellable demonstrable system.",
+    "scope": {
+      "included": [
+        "Tunnel decision and execution: authorize TA-V1.3 on VaultStack PC alongside TB-V1.2 using shared ngrok config (recommended per runbook §0), or separate ngrok token, or alternate tunnel (cloudflared/Tailscale)",
+        "Execute hosting/start-hosted.sh --init-key on macOS to generate access key and start gated loopback + ngrok tunnel",
+        "Verify public URL reachability (curl + browser E2E) and document in hosted/CURRENT_URL.txt and hosted/TESTER_GUIDE.md",
+        "Run full gate suite: G12 (release tag) + G19-G21 (public URL verification)",
+        "Produce 4-5 good samples (high-confidence extractions) and 4-5 failing samples (NEEDS_REVIEW, AMBIGUOUS, NOT_FOUND_IN_DOCUMENT) with structured table output showing attribute, indicator, value, state, reference with yes/no verification buttons",
+        "Study OpenContracts/ContextGem/LexNLP ideas from Vinay's 18 Dec WhatsApp reference and incorporate relevant UI/UX patterns (source-linked extraction, right-side PDF viewer with highlight, reviewer correction workflow)",
+        "Achieve one fully verified closure: end-to-end demo from upload → extraction → verification → export with provenance",
+        "Security: ensure ACCESS_KEY_FILE mode 0600, gated mode enforced, no real contracts in hosted store, Theme B protection maintained"
+      ],
+      "excluded": [
+        "Medical Dataset work (MED-RX-05) — explicitly lower priority per Vinay 20 Dec call",
+        "RAG-RL and Vault Vision — owner-held/paused",
+        "Media Second Brain — contract/domain/compatibility only, not active",
+        "Theme B work — separate L1-B/L0-B chain, do not touch",
+        "Accuracy claims vs human gold — NOT MEASURED, do not fabricate",
+        "External communication to Vinay/Nilesh — owner sends only"
+      ]
+    },
+    "acceptance_criteria": [
+      "TA-V1.3 release tag created (G12 PASS)",
+      "Public HTTPS URL reachable and verified (G19-G21 PASS): curl 200 on /api/health, Chrome E2E flow works",
+      "All 21 gates PASS (11 previous + G12 + G13-G18 + G19-G21)",
+      "4-5 good samples documented with FOUND states and verified source highlights",
+      "4-5 failing samples documented with NEEDS_REVIEW/AMBIGUOUS/NOT_FOUND_IN_DOCUMENT states and clear failure modes",
+      "Structured table output implemented: attribute, indicator, value, state, reference columns with yes/no verification buttons per row",
+      "OpenContracts/ContextGem/LexNLP study completed and relevant patterns incorporated or documented for next version",
+      "One fully verified closure demonstrated: upload → extract → click field → exact PDF page + highlight → export JSON/CSV with provenance",
+      "Hosted runbook followed: VaultStack PC deployment via systemd + shared ngrok config, or macOS loopback + ngrok agent API with Theme B protection",
+      "Access key generated (0600), gated mode enforced, synthetic fixtures 01-05 seeded",
+      "TESTER_GUIDE.md generated with URL, access key path, walkthrough steps, limits, honest quality statement",
+      "Evidence package: gate results, public URL verification logs, sample outputs, study notes, closure demonstration recording or screenshots"
+    ],
+    "deliverables": [
+      "TA-V1.3 release tag on disk",
+      "hosted/CURRENT_URL.txt with live public URL",
+      "hosted/TESTER_GUIDE.md with tester walkthrough",
+      "hosted/url_history.log with URL rotation history",
+      "evidence/v1.3/gate_results.json — all 21 gates with PASS/FAIL and evidence",
+      "evidence/v1.3/good_samples/ — 4-5 good sample runs with JSON/CSV exports",
+      "evidence/v1.3/failing_samples/ — 4-5 failing sample runs with failure analysis",
+      "evidence/v1.3/opencontracts_contextgem_lexnlp_study.md — study notes and incorporated patterns",
+      "evidence/v1.3/closure_demo/ — fully verified closure demonstration (screenshots, logs, export files)",
+      "L0_COMPLETION_TA-V1.3.json — version completion report per protocol §32 format"
+    ],
+    "dependencies": [
+      "Theme B (TB-V1.2) must remain running and healthy on VaultStack PC (port 8102, tunnel command_line) — TA-V1.3 tunnel registration validates Theme B before/after",
+      "ngrok agent must be running on macOS (127.0.0.1:4040) or VaultStack PC (shared config per runbook §0)",
+      "VaultStack PC SSH access (srujan@100.105.243.101 with vinay_ocr_rsa key) for production deployment",
+      "Shared ngrok config at /home/srujan/.config/ngrok/ngrok.yml defining both zee_theme_b (8102) and zee_theme_a (8766)"
+    ],
+    "constraints": [
+      "Communication discipline: workers → L0 only; L0 → L1 only when ENTIRE task/version complete; L1 → L2 only at project completion or hard blocker",
+      "No continuous status spam",
+      "L0 + workers loop until done — single dispatch for entire completion",
+      "Owner sends URL/access key to Vinay; agents never contact Vinay",
+      "Never bind 0.0.0.0 without owner decision; never expose without ACCESS_KEY_FILE",
+      "Never kill/restart ngrok agent, Theme B ssh forward, or Theme B keeper",
+      "Real contracts never copied to hosted store or exposed through public URL",
+      "Honest quality statement: 'correctness vs human gold: NOT MEASURED' must appear in all tester-facing materials"
+    ],
+    "confidence": "high",
+    "deadline": "ASAP — Vinay's 21 Dec call: 'complete Theme A AND Theme B entirely, end-to-end, flawless, live and executable tonight'",
+    "next_version_recommendation": "TA-V1.4: incorporate OpenContracts/ContextGem/LexNLP patterns fully, add reviewer correction workflow, real contract seeding with owner approval, accuracy measurement against human gold set, static domain for stable URL"
+  },
+  "routing": {
+    "project": "Theme A — Contract OCR",
+    "l0_workspace": "wks_b6bb33db51071719 (ZEE)",
+    "l0_agent_id": "09bc311b-b5b6-4953-b85b-b17efc30010f (L0-A r2)",
+    "l1_agent_id": "abacd93a-7d77-4b77-a078-7bd0a78957ae (L1-A r4)"
+  },
+  "provenance": {
+    "source_files_verified": [
+      "raw_call_transcripts.md Records 25, 26",
+      "01_portfolio/L2_ACTIVE_ORDER.md",
+      "01_portfolio/CURRENT_LIVE_STATE.md",
+      "00_governance/CURRENT_PROTOCOLS_2026-12-22_UNIFIED_FINAL/04_THEME_A_THEME_B_COMPLETE_PRODUCT_CONTRACT.md",
+      "00_governance/CURRENT_PROTOCOLS_2026-12-22_UNIFIED_FINAL/02_L1_L0_WORKER_EXECUTION_AND_COMMUNICATION.md",
+      "ZEE/outputs/l2_1423/theme_a_product/release/ (full release tree)"
+    ],
+    "hashes_verified": true,
+    "no_fabrication": true
+  }
+}

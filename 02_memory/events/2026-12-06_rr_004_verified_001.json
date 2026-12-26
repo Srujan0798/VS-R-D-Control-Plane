@@ -1,0 +1,25 @@
+{
+  "event_id": "2026-12-06_rr_004_verified_001",
+  "recorded_at": "2026-12-06T15:30:00+05:30",
+  "recorder": "VS-PORTFOLIO-ORCHESTRATOR (L1)",
+  "kind": "L1_VERIFICATION",
+  "confidence": "high",
+  "packet_id": "RR-2026-12-06-004",
+  "project": "rag_rl",
+  "source_agent_id": "fb3dd4f2-dd46-4a55-9063-9cb7da8cf146",
+  "verification_method": "independent_reproduction",
+  "findings": {
+    "engine_v18_freeze": "9/9 OK before and after, certify_v2.py hash unchanged (0cb7ed3c...)",
+    "task_1_draft_fix": "line 57 aligned with line 13: '10 of 13 pass on the exchange set, which is 9 of 12 keyed companies plus Reliance at 2 of 3 with no key'; .docx regenerated via /usr/local/bin/python3; NOT SENT; 3/4 Dec files preserved",
+    "task_2_certifier_v3": "PREREG.rr-l11-certifier-v3.2026-12-06.md (14:31:44) → tests_rr_l11_v3.py (9/9 PASS) → certify_v3.py --all: 165/165 clean figures certified, 0 false alarms in every room (≤1 bar MET), 330/330 mutations caught (1.0000, ≥0.95 bar MET); 7 Grasim continuation inheritances fixed v2 gap precisely",
+    "task_3_retrieval_pool_ablation": "Arm A (full): 39/54 bound, 136 known-key, 0 wrong, 15 pass; Arm B (BM25-20): 37/54, 132, 0 wrong, 14 pass (NTPC loss); Arm C (recency-40): 0/54 (SE notices); Arm C2 (folder-date-40, exploratory): 5/54 bound, 25 known-key; No arm produced a wrong figure",
+    "corrections": [
+      "Reproduction requires /usr/local/bin/python3 (Homebrew python-docx, PyMuPDF)",
+      "New experiments registered in harness/EXPERIMENTS.md"
+    ],
+    "exclusions_verified": "No Ollama pull, no downloads, no training, no git push, no deletion, no Vinay contact"
+  },
+  "return_path": "05_returns/rag_rl/RR-2026-12-06-004_return.md",
+  "return_sha256": "3fcc13fe3d1521e406fc1982346abe11665d356239b5a59ae8a4d8bcb8955eee",
+  "status": "VERIFIED_COMPLETE"
+}

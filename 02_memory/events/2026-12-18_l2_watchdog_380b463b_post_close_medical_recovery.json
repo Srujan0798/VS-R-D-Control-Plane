@@ -1,0 +1,127 @@
+{
+  "schema": "vs_rdcp_l2_watchdog_post_close_correction_v1",
+  "generated_at": "2026-12-18T16:48:30+05:30",
+  "schedule_id": "31f1c2d9",
+  "schedule_run_id": "380b463b-1312-47de-9247-12ebb632c4fa",
+  "watchdog_agent_id": "c04a5289-2bdc-497c-a363-f763105cd924",
+  "reason": "The third read-only Medical verifier completed after the single cycle event was appended and identified a genuinely failed Medical Cell execution-lead route. This additive evidence records the late verification, the Medical RX return drift and one same-L1 post-close recovery prompt without rewriting or appending a second delivery-log event.",
+  "delivery_log_policy": {
+    "additional_delivery_log_events": 0,
+    "current_run_lines_in_delivery_log": 1,
+    "event_name": "L2_SCHEDULED_CYCLE_SWEEP_18DEC_1643",
+    "post_close_detail_recorded_in": "01_portfolio/CURRENT_LIVE_STATE.md"
+  },
+  "medical_independent_verifier": {
+    "session_id": "ses_d7738a759ffcOkkE1e2F8yQch0",
+    "snapshot_window_ist": "2026-12-18T16:43:21+05:30/2026-12-18T16:45:00+05:30",
+    "method_boundary": "Metadata-only filesystem and structural JSON reads; hashes only on non-patient aggregate JSON, rosters, returns, checkpoints and code; read-only Paseo status/list/activity. No prescription image, patient audio or transcript, OCR TXT/JSON body, clinical extraction body, review body, mask or image was opened, printed, quoted, hashed or semantically processed.",
+    "medical_rx_05": {
+      "verdict": "INCOMPLETE_NOT_VERIFIED",
+      "l1_return_at_verifier_end": {
+        "bytes": 67521,
+        "sha256": "7a0253bcf69d4bbf5bc3ca556b06bee7f0577ca4683a577a65f210047458d187",
+        "mtime_ist": "2026-12-18T16:43:41.389769+05:30"
+      },
+      "acceptance_state": "NOT_VERIFIED",
+      "independent_human_gold_present": false,
+      "owner_gates_open": 5,
+      "failing_l1_gates": {
+        "L1_POST_CORRECTION_GATE.json": [
+          "G01",
+          "G02",
+          "G04",
+          "G07",
+          "G09"
+        ],
+        "L1_INDEPENDENT_VERIFICATION.json": [
+          "C09"
+        ],
+        "L1_INTEGRATION_FINALITY.json": [
+          "F3",
+          "F5"
+        ]
+      },
+      "artifact_binding_stability": "The 44 bindings recorded in L1_RETURN.json matched 39 byte sizes and 38 SHA-256 values at 16:38, then 31 byte sizes and 24 SHA-256 values at 16:43 because L1_VERIFY artifacts were being rewritten. The return was not an immutable terminal snapshot.",
+      "roster_defect": "L0_ROSTER.json declares updatedAt 2026-12-18T16:47:00+05:30, ahead of the wall clock, and active_worker_count=0/finished=5 while live Paseo and its own table show RX-W4 running.",
+      "release_status": "BLOCKED_PENDING_OWNER_VISUAL_AESTHETIC_PRIVACY_CLINICAL_REVIEW_AND_HUMAN_GOLD"
+    },
+    "medical_cell": {
+      "verdict": "INCOMPLETE_UNVERIFIED",
+      "w4_status": "IN_PROGRESS_PARTIAL",
+      "deferred_w4_gates": [
+        "C4",
+        "C6",
+        "C7",
+        "C8",
+        "C9"
+      ],
+      "w5_created": false,
+      "l0_integrated_result_present": false,
+      "l1_return_present": false,
+      "original_l0_agent_id": "6a7d288a-c1ea-434d-ab65-6432f589cd35",
+      "original_l0_state": "error: Copilot monthly quota",
+      "replacement_l0_agent_id": "216e627a-bf6f-41e6-96bd-b9b0dde292ae",
+      "replacement_l0_state": "error: free usage limit",
+      "live_execution_lead_at_verifier_snapshot": false,
+      "staged_w3_package_manifest": {
+        "status": "CANDIDATE_PENDING_OWNER_EAR_CHECK_AND_DISPATCH",
+        "files": 4,
+        "total_residual_hits": 0,
+        "anonymization_claimed": false,
+        "human_ear_check_completed": false,
+        "auto_release_permitted": false,
+        "release_blocked": true
+      }
+    },
+    "medical_audio": {
+      "verdict": "INCOMPLETE_UNVERIFIED",
+      "w1_measured_files": 48,
+      "w1_missing_or_absent_records": 11,
+      "w2_status": "PASS",
+      "w2_residual": 0,
+      "w2_secondary_counter_variance_disclosed": true,
+      "w3_status": "BLOCKED_WITH_EXACT_GATE",
+      "w3_executed_processing": false,
+      "w4_package_qa": {
+        "passed": 5,
+        "total": 7,
+        "failed_gates": [
+          "G5_provenance_closure",
+          "G7_outputs_accounted"
+        ],
+        "package_created": false
+      },
+      "w5_review_present": false,
+      "l1_return_present": false,
+      "live_w5_agent_id": "3e4ad749-d465-430d-9898-649ca13b3e94",
+      "live_w5_state_at_verifier_snapshot": "running"
+    },
+    "cross_lane_caution": "No independent human ground truth entered any check. Privacy, clinical, visual, aesthetic and human-gold gates cannot close from the same-model/lane-agent evidence."
+  },
+  "post_close_recovery_action": {
+    "lane": "Medical Cell",
+    "agent_id": "9f684fb8-8aeb-43cb-925b-6c1e77bde16f",
+    "role": "same Medical Cell L1 and same 14:23 packet",
+    "message_id": "2c6be973-0146-4b3f-aaaa-597aeaf381d7",
+    "delivery_status": "queued",
+    "action": "Instructed the owning L1 to preserve both failed L0 attempts, run a fresh route-specific successful inference probe, and replace only the genuinely failed Medical Cell L0 execution-lead role. The L1 must then resume from MC-W1/W2/W3 checkpoints, complete deferred W4 gates, create a distinct W5 reviewer, and write an immutable L0 integration result before any L1 return.",
+    "provider_constraints": "The replacement L0/workers must not use nvidia-nim, Codex-family, Claude or Copilot. Only a proven OpenCode route with a fresh successful probe may be used.",
+    "privacy_constraint": "Hosted context receives enum/count/hash/schema summaries and control-plane metadata only; no patient audio, transcript, clinical content, review body or unmasked artifact.",
+    "direct_l0_or_worker_assignment_by_watchdog": false,
+    "new_agent_created_by_watchdog": false,
+    "unsupported_completion_claim": false
+  },
+  "boundaries_observed": {
+    "external_send": 0,
+    "git_push": 0,
+    "destructive_deletion": 0,
+    "provider_or_config_file_edits": 0,
+    "credential_actions": 0,
+    "training": 0,
+    "downloads": 0,
+    "hosted_model_patient_content_transfer_by_watchdog": 0,
+    "patient_content_opened_by_watchdog": false,
+    "prior_log_bytes_rewritten": 0,
+    "additional_delivery_log_events": 0
+  }
+}

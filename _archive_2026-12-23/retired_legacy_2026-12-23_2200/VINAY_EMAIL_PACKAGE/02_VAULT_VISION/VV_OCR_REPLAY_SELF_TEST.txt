@@ -1,0 +1,50 @@
+VV-C self-test — replay of stored smoke rows (no model load, no inference)
+packet VV-2026-12-07-030 | demo VV-2026-12-07-030
+[PASS] artefacts present — all present
+[PASS] row counts — paddle=334 qwen3vl=334 qwen35=334 qianfan=109
+[PASS] total rows 1111 — 1111
+[PASS] C4 manifest rows 334 — 334 rows, 334 unique (path,page)
+[PASS] paddle page set == C4 manifest — 334 keys, 0 not in manifest, 0 manifest-only
+[PASS] qwen3vl page set == C4 manifest — 334 keys, 0 not in manifest, 0 manifest-only
+[PASS] qwen35 page set == C4 manifest — 334 keys, 0 not in manifest, 0 manifest-only
+[PASS] qianfan is a 109-row subset — 109 unique pages, subset=True
+[PASS] paddle mean CER — 0.705203 vs published 0.7052
+[PASS] paddle CER=1.0 pages — 69
+[PASS] paddle hit_cap pages — 48
+[PASS] paddle flagged pages — 55
+[PASS] paddle peak memory — 1985.1 MB
+[PASS] paddle mean s/page — 55.00 s
+[PASS] paddle verdict counts — {"GAP": 14, "NOT_CERTIFIABLE": 6, "NO_GT": 2, "READ": 1}
+[PASS] qwen3vl mean CER — 0.712191 vs published 0.7122
+[PASS] qwen3vl CER=1.0 pages — 105
+[PASS] qwen3vl hit_cap pages — 106
+[PASS] qwen3vl flagged pages — 85
+[PASS] qwen3vl peak memory — 13178.0 MB
+[PASS] qwen3vl mean s/page — 50.59 s
+[PASS] qwen3vl verdict counts — {"GAP": 14, "NOT_CERTIFIABLE": 6, "NO_GT": 2, "READ": 1}
+[PASS] qwen35 mean CER — 0.769465 vs published 0.7695
+[PASS] qwen35 CER=1.0 pages — 132
+[PASS] qwen35 hit_cap pages — 126
+[PASS] qwen35 flagged pages — 118
+[PASS] qwen35 peak memory — 4213.1 MB
+[PASS] qwen35 mean s/page — 30.71 s
+[PASS] qwen35 verdict counts — {"GAP": 14, "NOT_CERTIFIABLE": 6, "NO_GT": 2, "READ": 1}
+[PASS] qianfan mean CER (reference only) — 0.465172 vs published 0.4652
+[PASS] BAKEOFF Table 1 (all pages) reproduces — 69 cells, 0 mismatches
+[PASS] BAKEOFF Table 2 (clean reference only) reproduces — 69 cells, 0 mismatches
+[PASS] GT_CORRUPTION smoke list 334 rows / 122 CLEAN — 334 rows, {'CORRUPT': 189, 'CLEAN': 122, 'OTHER_LANGUAGE': 23}
+[PASS] all-fail pages 237 / 52 CLEAN — 237 pages, 52 CLEAN
+[PASS] every smoke page has a GT verdict — 0 missing
+[PASS] renders resolve to smoke pages — 72 rendered pages, 42 all-fail, 5 CLEAN, 1 CLEAN+all-fail
+[PASS] row schema and value invariants — 0 problems
+[PASS] pred_head == pred[:200] (length invariant) — 0 violations
+[PASS] cer rule: 1.0 when flagged, else == raw_cer — 0 violations
+[PASS] pred files: 1004 rows with pred_file — 1004 files, 0 problems
+[PASS] no model/inference/download surface in demo.py — stdlib only
+[PASS] report generation succeeds — md+html+csv written
+[PASS] source artefacts unchanged (read-only) — 9 hashes identical before/after
+[PASS] appendix_pages.csv round-trips every JSONL row — 1111 rows, 0 mismatches
+
+44/44 checks passed
+
+All checks passed. No model weight was loaded, no inference ran, nothing was downloaded, and the source artefacts are byte-identical.

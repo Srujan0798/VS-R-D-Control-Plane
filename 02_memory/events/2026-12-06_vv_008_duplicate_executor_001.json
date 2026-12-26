@@ -1,0 +1,17 @@
+{
+  "event_id": "2026-12-06_vv_008_duplicate_executor_001",
+  "ts": "2026-12-06T17:40:00+05:30",
+  "type": "GOVERNANCE_INCIDENT",
+  "severity": "high",
+  "project": "vault_vision",
+  "packet_id": "VV-2026-12-06-008 (context: VV-2026-12-06-007 completed)",
+  "incident": "DUPLICATE_EXECUTOR",
+  "duplicate_agent_id": "08688782-7509-49d7-a98c-79e31cd10378",
+  "duplicate_provider": "hermes / nous:upstage/solar-mini-4-5:free",
+  "assigned_agent_id": "694bcc5c-cfac-4f02-8da4-0538c305878e (VV-008); c77e8832-6d20-48fb-856c-63cdd58648b4 (VV-007, finished cleanly)",
+  "activity": "08688782 held an active turn from 17:07 IST (11:37:34Z) in /Users/srujansai/Desktop/South and at 17:31-17:34 IST re-executed the VV-007 full-coverage work under WT-VV-L21-FULLCOV-20261206 with a fresh implementation (full_confusion_classes.py, full_coverage.py, 14 new tests, outputs under fullcov_20261206/, 31 tests PASS in STATUS.log). Numbers identical to VV-007.",
+  "l1_action": "cancel_agent run only at ~17:38 IST; agent NOT archived. STATUS.log last write remains 17:34:03; no further writes observed.",
+  "post_state": "VV-007 canonical data artefacts intact (coverage_report_full.json 61bc98ff..., confusion_classes_full.csv 9035cb0c... unchanged). Two VV-007 return hashes no longer reproduce because the duplicate overwrote shared files: WT-VV-L21-FULLCOV-20261206.md (was fcfdd32f..., now 233c59dc...) and harness/hack7/BACKLOG.md (was fd35baa1..., now 6e15aba6...). Duplicate artefacts fullcov_20261206/ + full_confusion_classes.py/full_coverage.py remain on disk, unassigned and unverified by L1 beyond identical headline numbers in STATUS.log.",
+  "open_decision": "Archive 08688782? L1 recommends yes — same systemic failure as Medical 43329fe5 (superseded agent still alive and writing). Awaiting Srujan. Both duplicate agents (43329fe5 Medical, 08688782 Vault Vision) now cancelled-idle, none archived.",
+  "systemic_finding": "Second instance today of a superseded lead remaining alive/running in its project checkout and writing unassigned work (Medical 17:06, Vault Vision 17:07). list_agents does not surface these child leads; only get_agent_status by known ID does. L1 must probe known superseded IDs by get_agent_status at each loop, not trust list_agents."
+}

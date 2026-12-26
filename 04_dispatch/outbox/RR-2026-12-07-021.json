@@ -1,0 +1,44 @@
+{
+  "packet_id": "RR-2026-12-07-021",
+  "supersedes": null,
+  "source_event_id": "2026-12-07_call_vinay_003",
+  "created_at": "2026-12-07T13:25:00+05:30",
+  "target_project": "rag_rl",
+  "target_agent_id": "af412700-fc56-4b17-8a57-861ab5f64a29",
+  "classification": "PHASE2_VERIFIER_RL_AND_COVERAGE_EXPANSION",
+  "priority": "HIGH",
+  "summary": "7 Dec call (RR-L18): Vinay demands moving from internal harness logs to active Phase-2 RAG+RL and commercial checklist coverage. Keeping frozen engine v18 (9/9) and canonical keys (12/12) untouched: (1) design, pre-register, and execute the first Verifier-Rewarded RL experiment (experiment/RESULTS.verifier-rl.2026-12-07.md) using the 5-part Figure Certifier (certify_v3) as an exact +1/0 verifiable reward over local rankers (e.g., private/models/ettin-reranker-400m-v1 or feature-policy gradient) vs unverified teacher RL and Kimi/LLM reranking baselines, proving why verifiable rewards avoid boilerplate collapse; (2) test a sidecar non-bank balance-sheet title expansion in a copy/sidecar (without altering frozen v18) to measure unlocking the 8 blocked financial-ratio rows (moving checklist coverage from 22/260 toward 60+ rows at 0 wrong); and (3) confirm the 5 client deliverable files in reports/ are current and ready to send.",
+  "source_evidence": {
+    "call_event": "02_memory/events/2026-12-07_call_vinay_003.json (C11-F3, C11-F5, C11-D1, C11-R2)",
+    "certifier": "engine/certify_v3.py (165/165 clean certified, 0 false alarms, 330/330 mutations caught)",
+    "student_weights": "private/models/ettin-reranker-400m-v1/",
+    "coverage_diagnosis": "reports/checklist-map-2026-12-04.md (8 ratio points blocked by bank_pages:0 title matching)"
+  },
+  "instructions": [
+    "Step 0 — Verify `shasum -a 256 -c private/boss/engine-freeze-v18-2026-12-06.sha256` (9/9 OK) and canonical 12-company keys unchanged. NEVER edit frozen v18 files or canonical keys.",
+    "Task 1 — Verify the 5 existing client deliverables in `reports/` (`Reliance due-diligence checklist - filled by our system.xlsx`, `Twelve companies checklist - filled by our system - 2026-12-04.xlsx`, `RAGRL - Example results for Vinay - 2026-12-03.docx`, `RAGRL - Example results for Vinay - 2026-12-06.docx`, `findings-for-professor-2026-12-03.md`) exist, are non-empty, and copy all 5 into `/Users/srujansai/Desktop/RAGRL/SEND_TO_VINAY/` (and copy any new clean Vinay summary produced in Task 2/3 there too) so Srujan sees them at the top of RAGRL.",
+    "Task 2 — Pre-register and run the Phase-2 Verifier-Rewarded RL retrieval experiment (CPU-only, offline, under `~/.vs-rdcp/heavy.lock` if loading `ettin-reranker-400m-v1` or running heavy scoring; keep under 15 min wall time) contrasting: (a) BM25 baseline, (b) unverified teacher/online update (14 Nov collapse mode), and (c) Verifier-Rewarded RL policy/ranker using `certify_v3` arithmetic/scope verification as exact binary reward (+1 when retrieved page yields a certified figure, 0 otherwise) on held-out dev filings. Write results to `experiment/RESULTS.verifier-rl.2026-12-07.md` (with plain-English summary section for Vinay/professor).",
+    "Task 3 — Sidecar non-bank title expansion measurement (read-only on frozen corpus/v18; run on a sidecar script under `private/tmp/rr021/`): measure how extending `bank_layouts.titles` / financial-statement title matching to non-bank corporate headers unlocks the 8 blocked balance-sheet/P&L/cash-flow points (checklist points 7, 8, 9, 15, 16, 17, 19, 20) on dev + benchmark rooms, reporting coverage delta vs wrong-figure rate (`0 wrong` must hold!). Also specify the ingestion plan for `01_Annual_Report`, `05_Shareholding_Patterns`, and `06_Insider_Trading` to reach 60+/260.",
+    "Task 4 — Write return to `experiment/RETURN.rr-2026-12-07-021.md` + byte-identical CP copy `/Users/srujansai/Desktop/VS R&D CP/05_returns/rag_rl/RR-2026-12-07-021_return.md` (`cmp` clean, shas quoted), append `STATUS` and `EXPERIMENTS.md` rows counts-only."
+  ],
+  "acceptance_criteria": [
+    "Engine v18 freeze 9/9 and canonical 12-company keys proven unchanged by sha256.",
+    "Measured Phase-2 Verifier-Rewarded RL experiment completed and written to `experiment/RESULTS.verifier-rl.2026-12-07.md` with honest pre-registered numbers.",
+    "Sidecar non-bank title coverage delta measured cleanly (0 wrong held) + concrete roadmap to 60+/260 checklist rows.",
+    "Return present at both paths `cmp` clean."
+  ],
+  "deadline": null,
+  "dependencies": [
+    "Respect `~/.vs-rdcp/heavy.lock` and >=25% free memory if loading `ettin-reranker-400m-v1`."
+  ],
+  "excluded_scope": [
+    "No edits to frozen engine v18, canonical 12 keys, or registered corpus.",
+    "No external model downloads, pip installs, git push, rm, or contact with Vinay."
+  ],
+  "confidence": "high",
+  "approval_required": false,
+  "delivery_status": "verified",
+  "acknowledged": true,
+  "dispatched_at": "2026-12-07T13:58:00+05:30",
+  "dispatch_endpoint": "opencode/opencode/subq-savant-1.4-free"
+}

@@ -1,0 +1,46 @@
+{
+  "packet_id": "RR-2026-12-06-019",
+  "supersedes": null,
+  "source_event_id": "2026-12-06_rr_018_verified_001",
+  "created_at": "2026-12-07T09:05:00+05:30",
+  "target_project": "rag_rl",
+  "target_agent_id": "fbe73248-be6e-41c6-80d7-0915073ab2e3",
+  "classification": "READONLY_PAGE_VERIFICATION",
+  "priority": "MEDIUM",
+  "summary": "Srujan directed 2026-12-06 ~20:45 IST: do not stop, keep leads working (route change if a model runs out), and 2026-12-07 08:46 IST: 24-hour autonomous hourly revision cycles. RR-019 resolves the one ambiguous fact left by RR-016/017/018: RELIANCE 2025 cash_and_cash_equivalents. Stored-cell traces found 106502 in a garbled row (caption 'cash', token 'I!') on the coupon-page unit fb1d955d020a::p16 area, while engine control reads 106502.0 on that page and the draft key correctly leaves it UNKNOWN-pending. This packet verifies from the page IMAGE: locate the source PDF for unit fb1d955d020a (corpus record path fields), render that page (PyMuPDF, /usr/local/bin/python3), extract the cash-row region text layer + image-OCR (existing local build-path OCR branch as RR-010 used; no new models/downloads), and determine with coordinates whether 106502 is the printed cash_and_cash_equivalents value under a cash caption, a garbled artefact of another row, or indeterminate. Read-only: no key/corpus/engine edit; outcome is a verdict + evidence for the owner's draft-key adoption decision.",
+  "source_evidence": {
+    "prior_packet": "RR-2026-12-06-018 (L1-verified PASS): draft arm 41/143/0, RELIANCE +7 correct 0 wrong; 2025 cash unbound UNKNOWN-pending (engine reads 106502.0 on fb1d955d020a::p16, draft null — never correct); control exact, other-18 identical",
+    "rr016_trace": "RR-016 Task 2: 2025 cash candidate 106502 in garbled row 'I!' under an empty cash caption row; scores page fb1d::p16 has no such text cell — ambiguous (return Task 2/3 tables)",
+    "rr010_method": "RR-010 Candidate B precedent: PyMuPDF render + build-path OCR branch on page images with word coordinates (ocr_words.json) — reuse that local path, no new OCR model",
+    "corpus_record": "RELIANCE stored corpus unit fb1d955d020a::p16 record (source PDF path/page fields in *-pages.jsonl — locate exact record fields from disk; state path+sha in return)"
+  },
+  "instructions": [
+    "Skill block first, then read this packet, RR-018 return (draft simulation + cash verdict lines), RR-016 return Task 2 cash trace, and RR-010 return Candidate B method section.",
+    "Task 1 — Locate + render (read-only). From the stored RELIANCE corpus record for unit fb1d955d020a::p16, identify the source PDF path + page number as recorded; verify the PDF file exists and hash it. Render that single page to PNG under private/tmp/rr019/ (PyMuPDF via /usr/local/bin/python3). Record render DPI, image size, sha256. No other pages rendered unless needed to disambiguate the cash row's statement context (state if used, with reason).",
+    "Task 2 — Read the cash row three ways, report each separately: (a) PDF text layer: extract words with coordinates in the cash-row region (row label text as stored, numeric tokens with bboxes); (b) image OCR via the existing build-path OCR branch (RR-010 method, words with coordinates) over the same region; (c) stored corpus cell(s) for p16 cash row as RR-016 traced them. For each reading: the numeric value(s) found, caption/label text associated, coordinates. Agreement/disagreement across the three readings is the evidence — report divergences verbatim, never pick a winner silently.",
+    "Task 3 — Verdict. Classify 2025 cash_and_cash_equivalents as: CONFIRMED-VALUE (printed cash row shows 106502-equivalent value in >=2 independent readings incl. image OCR, caption unambiguous), GARBLED-ARTEFACT (readings show 106502 belongs to another row/label or is OCR noise), or INDETERMINATE (readings conflict/insufficient — state exactly what additional evidence (e.g. human eyeball of render by owner) would settle it). If CONFIRMED, state the exact value + page + row evidence a future key-completion amendment would cite; do NOT amend the draft key or canonical key in this packet.",
+    "Task 4 — Return to experiment/RETURN.rr-2026-12-06-019.md + byte-identical CP copy 05_returns/rag_rl/RR-2026-12-06-019_return.md: source PDF path+sha, render provenance (DPI/size/sha), per-reading evidence tables with coordinates, verdict with basis, sha256 ledger (corpus/key unchanged proofs, render/script shas), freeze checks 9/12/54, exact reproducing commands, one append-only EXPERIMENTS.md row, STATUS.log lines."
+  ],
+  "acceptance_criteria": [
+    "Source PDF located from corpus record fields (path+sha stated); single-page render provenance recorded (DPI/size/sha); no other pages rendered without stated reason.",
+    "Three readings reported separately with coordinates (text layer / image OCR / stored cells); verdict CONFIRMED-VALUE only if >=2 independent readings incl. image OCR agree on value under cash caption; GARBLED-ARTEFACT only with row-level evidence; else INDETERMINATE with settling-evidence stated.",
+    "No key/corpus/engine/scorer edit (canonical RELIANCE key 147aacff... + corpus sha proven unchanged; render outputs only under private/tmp/rr019/); freezes 9/12/54 before/after; EXPERIMENTS.md append-only.",
+    "No model call/pull/download (local OCR branch only, as RR-010), no training/GPU/MPS (PyMuPDF render + existing local OCR CPU only), no push/deletion/Vinay contact; reports/ untouched. Route contingency: if endpoint errors mid-packet, leave artefacts + STATUS line stating state and stop — L1 re-routes continuation."
+  ],
+  "deadline": null,
+  "dependencies": [
+    "RELIANCE stored corpus record for fb1d955d020a::p16 (source PDF path/page) read-only",
+    "Source PDF on disk + PyMuPDF via /usr/local/bin/python3; RR-010 OCR-branch method as precedent",
+    "RR-016/017/018 returns + draft key (read-only context; draft not edited in this packet)"
+  ],
+  "excluded_scope": [
+    "Verdict only: no key amendment, no draft-key edit, no adoption action in this packet.",
+    "Single-page focus (fb1d955d020a::p16 cash row); no other facts/periods re-traced.",
+    "No new OCR model, download, or external service; existing local build-path OCR only.",
+    "No edits outside private/tmp/rr019/, experiment/RETURN.rr-2026-12-06-019.md, harness/EXPERIMENTS.md append and STATUS.log."
+  ],
+  "confidence": "medium",
+  "approval_required": false,
+  "delivery_status": "delivered",
+  "acknowledged": false
+}

@@ -1,0 +1,42 @@
+{
+  "event_id": "2026-12-08_md024_verified_001",
+  "recorded_at": "2026-12-08T06:35:00+05:30",
+  "kind": "RETURN_AND_CEO_PACKAGE_VERIFICATION",
+  "packet": "MD-2026-12-08-024",
+  "verdict": "VERIFIED_WITH_CARRIED_REVIEW_BLOCKER_AND_PRESERVATION_DEFECT",
+  "return": {
+    "cp_copy": "05_returns/medical_dataset/MD-2026-12-08-024_return.md",
+    "project_copy": "Med Dataset/work/reviews/MD-2026-12-08-024_return.md",
+    "sha256": "c33c1b1598f60dd33ca34a54ebe0f8138c3d0d5d2a9a003c1cff1ee1552bb3fb",
+    "cmp": "clean"
+  },
+  "independent_checks": {
+    "agreed_measurement_sha256": "14de0e3d455b9b864d678074ac778a49d81fde57ea6008e10836c136f494a73f (unchanged)",
+    "ab_decoder_comparison": "4 pairs, 4 stems, 4 remediation comparisons, 2 NOT MEASURABLE; no mismatches beyond 1e-6 decoder rounding tolerance",
+    "current_near_silence_s": 815.1,
+    "current_exact_zero_s": 816.2578125,
+    "historical_first_pass_s": 700.215,
+    "remediation_added_exact_zero_s": 115.558562,
+    "c1b": "PASS; distinctive_hit_total=0; transcripts 4/4; denied 0; log sha256 03a7ae186a4e29953f65ba6d679dbf89a1e0df2d0eff5696d280aa99de73096b",
+    "c2": "PASS; unchanged=49, changed by design=2, missing=0, denied=0; four pairs byte-identical",
+    "final_verification": "PASS; fails=[]; REAL_RUN_OPEN absent; protected unchanged=49; no unexpected changes or missing files; patient distinctive matches=0",
+    "installed_docx_sha256": "e07338a0ffd71f77989f4f4c5a8c8a8358e85ac9145b2ef280c3121cbc4808e9",
+    "register_sha256": "e446f94d75ad732a4336e70f9965dff8b8254ba8a6e003fe24ed5ebecd7cdabc",
+    "sidecar_sha256": "8dcdeb09d3277dd4f0b7d90514d9fd47e635cfcff8f43c06120bab20a1f9887c"
+  },
+  "carried_findings": [
+    "MD-D remains BLOCKED; no final MD-D re-review was run. F4 is independently verified fixed; F3 wording tension is clarified but not reviewer-closed; F5 historical lines now have adjacent historical pointers but remain unlabelled in situ; F6 original pre-packet DOCX 41963d26 is not preserved on disk."
+  ],
+  "email_package": {
+    "path": "VINAY_EMAIL_PACKAGE_2026-12-07.zip",
+    "sha256": "f6228e1b54b91762f0dc32af6ec9e5ab02b5ed26d2f0924487ebb448512fdb2c",
+    "bytes": 11773347,
+    "zip_crc": "clean",
+    "manifest": "11/11 hashes match",
+    "content": "All 11 checks pass: 815.1 current near-silence, 115.56 remediation addition, historical 700.2 distinguished, final-gate failure disclosed, 42/260 sidecar distinct from 22/260 in force, 100% OCR re-read budget disclosed, earlier pre-remediation Medical versions disclosed, no Markdown artifacts or internal footer, stale silence claim absent",
+    "rag_pack_sha256": "b3a0eb065382a8c4e5bdeb52031bd40ceef0e024ff015ac72b9e971c469c97f4"
+  },
+  "decision": "The three original CEO-email material defects M1/M2/M3 and the packaging defects are closed by independent evidence. Package is READY FOR SRUJAN'S OWNER REVIEW, not sent and not an external-release approval. The carried Medical MD-D/preservation findings remain visible and are not waived.",
+  "privacy": "L1 inspected hashes, counts, JSON and document text only. No patient audio was played or analysed by L1; no patient token or transcript content was emitted. REAL_RUN_OPEN is absent at both expected paths.",
+  "confidence": "high"
+}

@@ -1,0 +1,57 @@
+{
+  "schema": "l2_dispatch_packet_v2",
+  "packet_id": "L2-THEME-B-2026-12-21-003",
+  "supersedes": "L2-THEME-B-2026-12-21-002 (retained; its agent e5d4ec7c-bcec-431f-8ccb-2f56b3e27b0c errored on a provider quota wall at ~10:37 IST with reset 17:40:36 IST, which is AFTER Vinay's demo)",
+  "written_at": "2026-12-21T10:42:00+05:30",
+  "written_by": "VS-PORTFOLIO-ORCHESTRATOR (VS-L2-ORCHESTRATOR session)",
+  "owner_authority": "02_memory/sources/owner_directives/2026-12-21/owner_intent_v3_nilesh_control/ — manifest-verified set; the 21 Dec Vinay-call + Nilesh project-control delta in the master contract starts at line 1007.",
+  "project": "zee_theme_b",
+  "destination": "Theme B L1 agent (Paseo, workspace wks_b6bb33db51071719, cwd /Users/srujansai/Desktop/ZEE)",
+  "route_change_reason": "opencode/zai-coding-plan/glm-5.4 and the whole zai-coding-plan pool are exhausted until 17:40:36 IST. This packet runs on opencode/nvidia/z-ai/glm-5.3-flash, the configured failover route, which has tool calling and a 1M context window.",
+  "priority": "P0 — the owner's immediate focus, and the only lane with a stated deadline",
+  "due_date": "21 Dec 2026 evening IST. Vinay: 'I need to demo it tomorrow evening man'. Exact time was not stated on the call.",
+  "task": "Close Theme B to a state a human can actually open and test tonight. Inherit and verify the wave-2 work the previous agent left on disk. Do not restart the lane and do not redo finished work.",
+  "inherited_wave2_state": {
+    "verified_by_l2_from_disk": true,
+    "note": "The previous agent wrote all of this between 10:17 and 10:37 IST and then died on quota without writing a return file. Every item below was read by L2 from the filesystem, not taken from any agent claim.",
+    "baseline_preserved": "baseline/ plus evidence/baseline_rankings_before.json (82788 bytes, 04:50:23Z).",
+    "ranking_regression": "evidence/wave2/ranking_regression_8112_vs_baseline.json — 14/14 labelled queries identical on top-50 result ids, start and video_id; all_identical true, zero mismatches. Measured against http://127.0.0.1:8112, version theme-b-hosting/1.1 (2026-12-21), run id macs-MacBook-Pro-2-8112-20261221T045427Z-7096, pid 7096.",
+    "local_check": "evidence/wave2/local_check_8112_build11.json (24092 bytes).",
+    "pc_deploy": "evidence/wave2/deploy_pc_log.txt — archive /tmp/zee_theme_b_deploy_20261221T050732Z.tgz, 83545 bytes, sha256 8bbd66354a9c58b510f113ceae29980c3340a2dda382144367adf9331bded41b, extracted into /home/srujan/zee-video-finder/app at 05:07:34Z. All six serve-path files have identical sha256 on the Mac and on the host. The data symlink and other services were left untouched.",
+    "browser_e2e": "evidence/browser_e2e/mac_test_8112/ and evidence/browser_e2e/mac_local_8102/ — 10 screenshots each plus browser_e2e_report.json, covering idle, loading, results, player clip open, error, empty state, backend-unreachable, emotion filter and gibberish. mac_test_8112 contains RUN1_note_two_failed_checks.json. evidence/browser_e2e/DEFECT_idle_page_also_rendered_empty_state_BEFORE_fix.png records a real defect that was found.",
+    "other": "evidence/remote_command_log.jsonl (50846 bytes), evidence/pc_code_snapshot_2026-12-21/ (hosting_app.py, hosting_app_check.py, hosting_ranker.py), scripts/.",
+    "absent": "L1_RETURN_2026-12-21.json does not exist. deploy_package/ still has no README, requirements or index data."
+  },
+  "critical_gap_found_by_l2": {
+    "build_mismatch": "The ranking regression tested hosting_app.py sha256 492ea8f3bc751f83291ffd1f487b2cce60f6b6d9cd2fe504ced50f50655f4062 on 127.0.0.1:8112. The build deployed to the VaultStack PC has hosting_app.py sha256 bcb21a579efbc6153efae8b33b1f3be1b486493aff6e08291bb049a5e833cf90. These are DIFFERENT builds. A clean regression on one build is not evidence for the other.",
+    "service_restart_unproven": "deploy_pc_log.txt ends at the extracted file layout. There is no evidence that the service on the VaultStack PC was restarted onto the newly extracted code. The keeper-held tunnel 127.0.0.1:18102 to the PC's 127.0.0.1:8102 answers HTTP 200, so something is serving — but which build is unverified.",
+    "why_it_matters": "This is the difference between 'deployed' and 'Vinay can open it tonight'. Resolve it before anything else."
+  },
+  "acceptance_criteria": [
+    "1. Prove what is actually serving on the VaultStack PC right now: which hosting_app.py sha256 the running process loaded, which port, and whether the frontend it serves is the deployed build. If the PC is still running the old code, fix it and re-verify. If you cannot restart it, say so plainly and keep the subtask open.",
+    "2. Make the deployed build and the regression-tested build the same build, or run a fresh ranking regression against the build that is actually deployed. Report the sha256 of what you tested and what you deployed.",
+    "3. Manual tester path — the exact URL and steps a human follows to run a query, see results, and open a clip. This is the single artifact Vinay needs tonight.",
+    "4. A named recovery task: what to do if the app or the tunnel dies before or during the demo, with the exact commands.",
+    "5. Measured latency with the measurement path stated — Vinay asked for speed explicitly. Report p50 and p95 and what dominates. Do not quote a number you did not measure in this run.",
+    "6. A real evaluation produced by this wave on a stated test set, with metrics and at least one ablation against the baseline. Copied 14-15 Dec eval files do not satisfy this.",
+    "7. deploy_package/ contains README, requirements and the index data needed to run it.",
+    "8. Baseline stays preserved and version-pinned. Vinay's 'working good' is a status statement, not an accuracy claim.",
+    "9. Return file at /Users/srujansai/Desktop/ZEE/outputs/l2_1423/theme_b_hosting/L1_RETURN_2026-12-21.json with per-criterion status, evidence paths, run IDs, limitations and next fixes. WRITE THIS EARLY AND UPDATE IT INCREMENTALLY — the previous agent lost its whole turn because it had no return file when the quota hit.",
+    "10. Do not claim RUNNING, DEPLOYED, DEMO-READY or COMPLETED_VERIFIED without live/runtime or artifact evidence. Code copied to a host is not deployment proof."
+  ],
+  "dependencies": [
+    "The access path by which Vinay reaches the app from his own machine is still an OPEN OWNER DECISION. Do not block on it — continue deployment, verification, evaluation and runbook work and report the exact blocker.",
+    "The local app on 127.0.0.1:8102 and the tunnel on 127.0.0.1:18102 both answered HTTP 200 at 10:37 IST. Re-check before assuming.",
+    "Vinay cannot be contacted on 21 Dec (call seg000). Do not block on any reply."
+  ],
+  "excluded_scope": [
+    "Do NOT open ports, change firewall rules, edit tailnet ACLs, or make any access-policy change on the VaultStack PC or the tailnet. That needs sudo and is reserved to the owner. Report exactly what would be needed instead. An unreachable host is a recovery incident, not a portfolio stop.",
+    "No external send to Vinay, Nilesh or Harshil. The owner sends.",
+    "Do not rerun Theme B sealed V5 — it stays NO-GO, preserve baseline. Do not launch video_finder/NEXT_HYPOTHESIS.txt; its status is BLOCKED — NO RUN IS AUTHORIZED and the two named holdout files are absent.",
+    "Do not rebuild the accepted Nilesh zips (hashes pinned in 01_portfolio/L2_ACTIVE_ORDER.md).",
+    "Do not silently overwrite or merge another developer's code. Nilesh is on a separate track and already has the files and code; share updates and compare compatible artifacts only at an explicit boundary.",
+    "Do not touch outputs/l2_1423/theme_a_product/ — Theme A agent 0556ad19 owns it and is still running.",
+    "No MED-RX-05 work in this lane."
+  ],
+  "confidence": "high for the task, the inherited file state and the build mismatch (read directly from disk and hashes); medium for all Vinay speaker attribution (single-stream ASR, no diarization); the deadline time is unknown beyond 'evening'"
+}

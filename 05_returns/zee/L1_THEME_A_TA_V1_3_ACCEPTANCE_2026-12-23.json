@@ -1,0 +1,100 @@
+{
+  "return_id": "L1_THEME_A_TA_V1_3_ACCEPTANCE_2026-12-23",
+  "reviewed_at_ist": "2026-12-23T10:35:00+05:30",
+  "reviewer": "L1-A (Theme A Contract OCR Product Owner)",
+  "version": "TA-V1.3",
+  "codename": "Hosted & Closed",
+  "verdict": "ACCEPTED",
+  "contract": {
+    "path": "/Users/srujansai/Desktop/VS R&D CP/04_dispatch/central/L1A-L0-TA-V1.3-VERSION-CONTRACT-2026-12-22.md",
+    "sha256_with_addendum_14": "343ce7d8ad2862c793b7c800afbf81b820115b2eae70c6a3dcd802abce97ed02"
+  },
+  "l0_report": {
+    "path": "/Users/srujansai/Desktop/ZEE/outputs/l2_1423/theme_a_product/L0_COMPLETION_TA-V1.3.json",
+    "executor_agent_id": "5771d583-2299-4bbf-8cba-2e682bc7f390",
+    "progress_log": "/Users/srujansai/Desktop/ZEE/outputs/l2_1423/theme_a_product/evidence/v1.3/PROGRESS.md"
+  },
+  "git": {
+    "repo_root": "/Users/srujansai/Desktop/ZEE/outputs/l2_1423/theme_a_product",
+    "branch": "ta-v1.3",
+    "baseline_tag": "ta-v1.2-accepted",
+    "release_tag": "ta-v1.3",
+    "release_commit": "4f023be5205e42a6e746182b0c00edec1b2216d7",
+    "worktree_clean": true,
+    "fsck_clean": true,
+    "remotes": [],
+    "real_contract_content_hits": 0
+  },
+  "release_tree": {
+    "path": "/Users/srujansai/Desktop/ZEE/outputs/l2_1423/theme_a_product/release",
+    "manifest_sha256": "494578e3f495e00dab02bb677b6d06a221e81dd432a1dd38121be01957573ca6",
+    "files_verified": "148/148",
+    "mismatches": 0,
+    "rollback_preserved": "/Users/srujansai/Desktop/ZEE/outputs/l2_1423/theme_a_product/releases/TA-V1.2"
+  },
+  "deployment": {
+    "option": "Option 1 — VaultStack PC alongside TB-V1.2 (shared ngrok agent)",
+    "host": "vaultstackai (srujan@100.105.243.101)",
+    "public_url": "https://afe7-2401-4900-8ff9-3e83-91f7-a223-fe0f-6d7a.ngrok-free.app",
+    "tunnel_name": "zee_theme_a",
+    "tunnel_inspect": false,
+    "local_bind": "127.0.0.1:8766",
+    "release_path_pc": "/home/srujan/zee-theme-a/app/releases/ta-v1.3",
+    "runs_path_pc": "/home/srujan/zee-theme-a/app/runs (5 synthetic seeds 01-05 only)",
+    "access_key_file_pc": "/home/srujan/zee-theme-a/app/secrets/access.key (mode 0600; never logged or included)",
+    "access_key_fingerprint_sha256_prefix_12": "586481c13c20",
+    "tester_guide": "/Users/srujansai/Desktop/ZEE/outputs/l2_1423/theme_a_product/hosted/TESTER_GUIDE.md",
+    "runbook": "/Users/srujansai/Desktop/ZEE/outputs/l2_1423/theme_a_product/hosting/runbook.md",
+    "systemd_units": [
+      "zee-theme-a.service (active, enabled)",
+      "zee-theme-a-ngrok.service (active, enabled, shared 127.0.0.1:4040 agent)"
+    ],
+    "cron_watchdog": "/home/srujan/zee-theme-a/app/scripts/watchdog.sh (@reboot + * * * * *)"
+  },
+  "theme_b_non_disturbance": {
+    "url": "https://ddf9-2401-4900-8ff9-3e83-91f7-a223-fe0f-6d7a.ngrok-free.app",
+    "url_unchanged": true,
+    "l1_verified_healthz_http": 200,
+    "l1_verified_healthz_uptime_sec": 35441.1,
+    "l1_verified_unauth_api_health_http": 401,
+    "systemd_units_active": [
+      "zee-video-finder.service",
+      "zee-video-finder-ngrok.service"
+    ]
+  },
+  "l1_independent_verification": {
+    "gate_checks_exit_code": 0,
+    "gates_passed": "21/21 (all_pass=True)",
+    "ruff_check_exit_code": 0,
+    "ruff_findings": 0,
+    "public_health_http": 200,
+    "public_unauth_runs_http": 401,
+    "public_unauth_root_http": 200,
+    "public_auth_login_http": 200,
+    "public_auth_runs_count": 5,
+    "public_real_run_probe_http": 404,
+    "public_synthetic_01_extract": "HTTP 200, 14 fields",
+    "pc_vs_mac_synthetic_equivalence": {
+      "text_layer_01_02_03": "exact result_sha256 match (3/3)",
+      "ocr_04_05": "0 field dicts differing across all 14 fields and summary counts (2/2); minor non-field metadata sha diff due to PC zee-ocr-venv pymupdf 2.2 / onnxruntime 1.32.0 vs Mac pinned 1.27.2.3 / 1.26.0"
+    },
+    "screenshots_inspected": [
+      "evidence/v1.3/e2e_hosted/01_hosted_access_page.png (clean gate, 0 key visible)",
+      "evidence/v1.3/e2e_hosted/04_hosted_click_field_highlight.png (14-row table + PDF page 1 Territory highlight)",
+      "evidence/v1.3/e2e_hosted/05_hosted_review_decision.png (confirmed review state + highlight)",
+      "evidence/v1.3/e2e_hosted/09_hosted_logout_401.png (clean logout back to access gate)"
+    ],
+    "key_absence_hits": 0
+  },
+  "honest_quality_statement": "correctness vs human gold: NOT MEASURED",
+  "minor_operational_notes": [
+    "zee-theme-a.service currently runs on /home/srujan/zee-ocr-venv/bin/python + /home/srujan/zee-theme-a/app/pydeps (pymupdf 2.2 / onnxruntime 1.32.0); all 14 extracted fields on synthetic 01-05 are 100% identical to Mac, and an isolated /home/srujan/zee-theme-a/venv with exact pinned release/requirements.txt is already built on VaultStack PC if exact runtime pinning is desired in TA-V1.4.",
+    "Free-tier ngrok URL rotates if the shared ngrok agent restarts (tracked automatically in /home/srujan/zee-theme-a/app/logs/CURRENT_URL.txt and url_history.log by watchdog.sh).",
+    "Duplicate concurrent L0-A dispatch collision (L2 spawned 5771d583 at 04:41Z, L1-A spawned 1184669e at 04:43Z) was cleanly contained with 1184669e paused and zero git corruption."
+  ],
+  "owner_decisions_pending": [
+    "Share live public URL + access key + TESTER_GUIDE.md with Vinay/Nilesh (owner only — agents never send externally).",
+    "Confirm TLS-at-ngrok privacy posture (synthetic-only hosted store today; uploading real contracts through public ngrok is an owner call).",
+    "Confirm go-ahead for TA-V1.4 ('Many contracts': batch upload, 14-attribute x N-document table, cell->source deep link, reviewer value correction)."
+  ]
+}

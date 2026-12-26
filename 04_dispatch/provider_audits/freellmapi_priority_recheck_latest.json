@@ -1,0 +1,99 @@
+{
+  "tested_at": "2026-12-16T04:03:10.323055+00:00",
+  "results": [
+    {
+      "model": "qwen3.8-27b",
+      "status": "HEALTHY",
+      "http": 200,
+      "latency_s": 0.5,
+      "returned_model": "qwen/qwen3.8-27b",
+      "identifier_match": true
+    },
+    {
+      "model": "nemotron-3-ultra-550b",
+      "status": "HEALTHY",
+      "http": 200,
+      "latency_s": 1.05,
+      "returned_model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "identifier_match": true
+    },
+    {
+      "status": "RATE_LIMITED",
+      "http": 429,
+      "latency_s": 0.54,
+      "retry_after": "21210",
+      "error": "{\"error\":{\"message\":\"2 keys are paused by provider free limits, and the first comes back in about 6 hours. Add keys from more providers in Keys. This request pinned model 'qwen3.5-397b'; use \\\"auto\\\" to allow other models.\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"retryAtMs\":1797440705933,\"pausedKeyCount\":2,\"allReturnSameMinute\":false,\"cause\":\"cooldown\"},\"execution_id\":\"877c005d-20af-4e47-bb81-8dca37d301a2\"}",
+      "model": "qwen3.5-397b",
+      "checked_at": "2026-12-16T11:11:36.854314+00:00",
+      "check_type": "single_followup_reset_heartbeat",
+      "heartbeat_id": "4ca0b66a",
+      "run_id": "7e41df02-88a6-4091-a5dc-0a698ab4eb54"
+    },
+    {
+      "model": "nemotron-3-super-120b",
+      "status": "TEMPORARILY_UNAVAILABLE",
+      "http": 503,
+      "latency_s": 0.0,
+      "retry_after": null,
+      "error": "{\"error\":{\"message\":\"No provider key is set up for any provider that has this model. Add keys from more providers in Keys.\",\"type\":\"service_unavailable\",\"code\":\"no_providers_configured\"},\"execution_id\":\"cc5aebcc-d4cf-487e-b6e4-ba6948ad5941\"}"
+    },
+    {
+      "model": "glm-4.5-flash",
+      "status": "RATE_LIMITED",
+      "http": 429,
+      "latency_s": 1.75,
+      "retry_after": "90",
+      "error": "{\"error\":{\"message\":\"4 keys are paused by provider free limits, and the first comes back in about 2 minutes. Add keys from more providers in Keys. This request pinned model 'glm-4.5-flash'; use \\\"auto\\\" to allow other models.\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"retryAtMs\":1797393861560,\"pausedKeyCount\":4,\"allReturnSameMinute\":false,\"cause\":\"cooldown\"},\"execution_id\":\"67344154-"
+    },
+    {
+      "model": "minimax-m3.1-flash",
+      "status": "HEALTHY",
+      "http": 200,
+      "latency_s": 0.92,
+      "returned_model": "minimaxai/minimax-m3.1-flash",
+      "identifier_match": true
+    },
+    {
+      "model": "step-5-preview",
+      "status": "HEALTHY",
+      "http": 200,
+      "latency_s": 19.04,
+      "returned_model": "stepfun-ai/step-5-preview",
+      "identifier_match": true
+    },
+    {
+      "model": "qwen3.6-27b",
+      "status": "RATE_LIMITED",
+      "http": 429,
+      "latency_s": 0.01,
+      "retry_after": "90",
+      "error": "{\"error\":{\"message\":\"4 keys are paused by provider free limits, and the first comes back in about 2 minutes. Add keys from more providers in Keys.\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"retryAtMs\":1797393861560,\"pausedKeyCount\":4,\"allReturnSameMinute\":false,\"cause\":\"cooldown\"},\"execution_id\":\"aea58f55-85dc-4122-9099-dc7721c8a98c\"}"
+    }
+  ],
+  "reset_checks": [
+    {
+      "status": "RATE_LIMITED",
+      "http": 429,
+      "latency_s": 0.03,
+      "retry_after": "624",
+      "error": "{\"error\":{\"message\":\"2 keys are paused by provider free limits, and the first comes back in about 10 minutes. Add keys from more providers in Keys.\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"retryAtMs\":1797410258509,\"pausedKeyCount\":2,\"allReturnSameMinute\":false,\"cause\":\"cooldown\"},\"execution_id\":\"4459654a-bebc-40d4-b218-8c025efcac72\"}",
+      "model": "qwen3.5-397b",
+      "checked_at": "2026-12-16T08:27:15.116832+00:00",
+      "check_type": "single_post_reset_heartbeat",
+      "heartbeat_id": "7e8d8ef3",
+      "run_id": "d33d806e-e556-45d1-a2f9-634255f2ac1c"
+    },
+    {
+      "status": "RATE_LIMITED",
+      "http": 429,
+      "latency_s": 0.54,
+      "retry_after": "21210",
+      "error": "{\"error\":{\"message\":\"2 keys are paused by provider free limits, and the first comes back in about 6 hours. Add keys from more providers in Keys. This request pinned model 'qwen3.5-397b'; use \\\"auto\\\" to allow other models.\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"retryAtMs\":1797440705933,\"pausedKeyCount\":2,\"allReturnSameMinute\":false,\"cause\":\"cooldown\"},\"execution_id\":\"877c005d-20af-4e47-bb81-8dca37d301a2\"}",
+      "model": "qwen3.5-397b",
+      "checked_at": "2026-12-16T11:11:36.854314+00:00",
+      "check_type": "single_followup_reset_heartbeat",
+      "heartbeat_id": "4ca0b66a",
+      "run_id": "7e41df02-88a6-4091-a5dc-0a698ab4eb54"
+    }
+  ]
+}

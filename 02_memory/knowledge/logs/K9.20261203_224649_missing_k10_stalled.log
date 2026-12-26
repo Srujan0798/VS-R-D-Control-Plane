@@ -273,7 +273,7 @@ vinay_style_from_calls.json
 - As worker K9, read `PROTOCOL_EXTRACTION.md`, `raw/K1.jsonl`–`raw/K8.jsonl` (+ `raw/K10.jsonl` if present) and `raw/QUOTE_CHECK.txt`, then produce the 13 merge outputs named in the protocol, finishing with `DONE K9 files=13`.
 
 ## Important Details
-- Workdir: `/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge`
+- Workdir: `/Users/srujansai/Desktop/VS R&D CP/02_memory/knowledge`
 - Bash is locked down: `bash *` denied; only exact allow patterns work. Allowed: `cat inputs/*`, `cat PROTOCOL_*`, `cat raw/*`, `cat calls/*`, `cat >> raw/*`, `cat >> calls/*`, `cat > calls/*`, `wc *`, `ls *`, `head inputs/*`, `tail inputs/*`, `grep * inputs/*`, `mkdir raw`, `mkdir calls`, `python3 -I validate_json.py *`, plus `cat >`/`cat >>` for each of the 13 output files. Deny pattern `*..*`.
 - Compound commands (`;`, `&&`, extra `echo`) are rejected even when a prefix matches; run one simple command per call. The `read` tool is unrestricted and is the reliable way to read `packs/`, `logs/`, etc.
 - The 13 merge outputs (from write allowlist): `DECISIONS.md`, `COMMITMENTS.md`, `REQUESTS_AND_CONCERNS.md`, `RESOURCES.md`, `PEOPLE_AND_RELATIONS.md`, `VINAY_WORKING_STYLE.md`, `TIMELINE.md`, `PROJECT_VV.md`, `PROJECT_RR.md`, `PROJECT_MD.md`, `CROSS_PROJECT.md`, `OPEN_QUESTIONS.md`, `00_INDEX.md`.
@@ -328,7 +328,7 @@ Continue if you have next steps, or stop and ask for clarification if you are un
 - As worker K9, read `PROTOCOL_EXTRACTION.md`, `raw/K1.jsonl`–`raw/K8.jsonl`, `raw/QUOTE_CHECK.txt`, plus `inputs/wa_K10.txt` (no `raw/K10.jsonl` exists), then produce the 13 merge outputs named in the protocol, finishing with `DONE K9 files=13`.
 
 ## Important Details
-- Workdir: `/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge`
+- Workdir: `/Users/srujansai/Desktop/VS R&D CP/02_memory/knowledge`
 - Bash is locked down: `bash *` denied; only exact allow patterns work. Allowed: `cat inputs/*`, `cat PROTOCOL_*`, `cat raw/*`, `cat calls/*`, `cat >> raw/*`, `cat >> calls/*`, `cat > calls/*`, `wc *`, `ls *`, `head inputs/*`, `tail inputs/*`, `grep * inputs/*`, `mkdir raw`, `mkdir calls`, `python3 -I validate_json.py *`, plus `cat >`/`cat >>` for each of the 13 output files. Deny pattern `*..*`.
 - Compound commands (`;`, `&&`, extra `echo`) are rejected even when a prefix matches; run one simple command per call. The `read` tool is unrestricted and is the reliable way to read `packs/`, `logs/`, etc.
 - The 13 merge outputs (from write allowlist): `DECISIONS.md`, `COMMITMENTS.md`, `REQUESTS_AND_CONCERNS.md`, `RESOURCES.md`, `PEOPLE_AND_RELATIONS.md`, `VINAY_WORKING_STYLE.md`, `TIMELINE.md`, `PROJECT_VV.md`, `PROJECT_RR.md`, `PROJECT_MD.md`, `CROSS_PROJECT.md`, `OPEN_QUESTIONS.md`, `00_INDEX.md`.
@@ -435,7 +435,7 @@ Now let me read the canonical extraction inputs to build accurate merges.
 - As worker K9, read `PROTOCOL_EXTRACTION.md`, `raw/K1.jsonl`–`raw/K8.jsonl`, `raw/QUOTE_CHECK.txt`, plus `inputs/wa_K10.txt` (no `raw/K10.jsonl` exists), then produce the 13 merge outputs named in the protocol, finishing with `DONE K9 files=13`.
 
 ## Important Details
-- Workdir: `/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge`
+- Workdir: `/Users/srujansai/Desktop/VS R&D CP/02_memory/knowledge`
 - Bash is locked down: `bash *` denied; only exact allow patterns work. Allowed: `cat inputs/*`, `cat PROTOCOL_*`, `cat raw/*`, `cat calls/*`, `cat >> raw/*`, `cat >> calls/*`, `cat > calls/*`, `wc *`, `ls *`, `head inputs/*`, `tail inputs/*`, `grep * inputs/*`, `mkdir raw`, `mkdir calls`, `python3 -I validate_json.py *`, plus `cat >`/`cat >>` for each of the 13 output files. Deny pattern `*..*`.
 - Compound commands (`;`, `&&`, extra `echo`) are rejected even when a prefix matches; run one simple command per call. The `read` tool is unrestricted and is the reliable way to read `packs/`, `logs/`, etc.
 - The 13 merge outputs (from write allowlist): `DECISIONS.md`, `COMMITMENTS.md`, `REQUESTS_AND_CONCERNS.md`, `RESOURCES.md`, `PEOPLE_AND_RELATIONS.md`, `VINAY_WORKING_STYLE.md`, `TIMELINE.md`, `PROJECT_VV.md`, `PROJECT_RR.md`, `PROJECT_MD.md`, `CROSS_PROJECT.md`, `OPEN_QUESTIONS.md`, `00_INDEX.md`.
@@ -498,7 +498,7 @@ Continue if you have next steps, or stop and ask for clarification if you are un
 - As worker K9, read `PROTOCOL_EXTRACTION.md`, `raw/K1.jsonl`–`raw/K8.jsonl`, `raw/QUOTE_CHECK.txt`, plus `inputs/wa_K10.txt` (no `raw/K10.jsonl` exists), then produce the 13 merge outputs named in the protocol, finishing with `DONE K9 files=13`.
 
 ## Important Details
-- Workdir: `/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge`
+- Workdir: `/Users/srujansai/Desktop/VS R&D CP/02_memory/knowledge`
 - Bash is locked down: `bash *` denied; only exact allow patterns work. Allowed: `cat inputs/*`, `cat PROTOCOL_*`, `cat raw/*`, `cat calls/*`, `cat >> raw/*`, `cat >> calls/*`, `cat > calls/*`, `wc *`, `ls *`, `head inputs/*`, `tail inputs/*`, `grep * inputs/*`, `mkdir raw`, `mkdir calls`, `python3 -I validate_json.py *`, plus `cat >`/`cat >>` for each of the 13 output files. Deny pattern `*..*`.
 - Compound commands (`;`, `&&`, extra `echo`) are rejected even when a prefix matches; run one simple command per call. The `read` tool is unrestricted and is the reliable way to read `raw/`, `packs/`, `logs/`. The `grep` tool also works on `raw` with `path=<raw dir>, include="K*.jsonl"` and is the fast way to slice by `"type"` — but output caps at 100 matches with "more matches available".
 - The 13 merge outputs (from write allowlist): `DECISIONS.md`, `COMMITMENTS.md`, `REQUESTS_AND_CONCERNS.md`, `RESOURCES.md`, `PEOPLE_AND_RELATIONS.md`, `VINAY_WORKING_STYLE.md`, `TIMELINE.md`, `PROJECT_VV.md`, `PROJECT_RR.md`, `PROJECT_MD.md`, `CROSS_PROJECT.md`, `OPEN_QUESTIONS.md`, `00_INDEX.md`.
@@ -658,7 +658,7 @@ K6-030 | QUOTE | call_2026-11-29_1534.txt | No no not required man. Remote thing
 - As worker K9, read `PROTOCOL_EXTRACTION.md`, `raw/K1.jsonl`–`raw/K8.jsonl`, `raw/QUOTE_CHECK.txt`, plus `inputs/wa_K10.txt` (no `raw/K10.jsonl` exists), then produce the 13 merge outputs named in the protocol, finishing with `DONE K9 files=13`.
 
 ## Important Details
-- Workdir: `/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge`
+- Workdir: `/Users/srujansai/Desktop/VS R&D CP/02_memory/knowledge`
 - Bash is locked down: `bash *` denied; only exact allow patterns work. Allowed: `cat inputs/*`, `cat PROTOCOL_*`, `cat raw/*`, `cat calls/*`, `cat >> raw/*`, `cat >> calls/*`, `cat > calls/*`, `wc *`, `ls *`, `head inputs/*`, `tail inputs/*`, `grep * inputs/*`, `mkdir raw`, `mkdir calls`, `python3 -I validate_json.py *`, plus `cat >`/`cat >>` for each of the 13 output files. Deny pattern `*..*`.
 - Compound commands (`;`, `&&`, extra `echo`) are rejected even when a prefix matches; run one simple command per call. The `read` tool is unrestricted and reliable for `raw/`, `packs/`, `logs/`. The `grep` tool works on `raw` with `path=<raw dir>, include="K*.jsonl"` but caps at 100 matches ("more matches available").
 - The 13 merge outputs: `DECISIONS.md`, `COMMITMENTS.md`, `REQUESTS_AND_CONCERNS.md`, `RESOURCES.md`, `PEOPLE_AND_RELATIONS.md`, `VINAY_WORKING_STYLE.md`, `TIMELINE.md`, `PROJECT_VV.md`, `PROJECT_RR.md`, `PROJECT_MD.md`, `CROSS_PROJECT.md`, `OPEN_QUESTIONS.md`, `00_INDEX.md`.
@@ -734,7 +734,7 @@ Continue if you have next steps, or stop and ask for clarification if you are un
 - As worker K9, read `PROTOCOL_EXTRACTION.md`, `raw/K1.jsonl`–`raw/K8.jsonl`, `raw/QUOTE_CHECK.txt`, plus `inputs/wa_K10.txt` (no `raw/K10.jsonl` exists), then produce the 13 merge outputs named in the protocol, finishing with `DONE K9 files=13`.
 
 ## Important Details
-- Workdir: `/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge`
+- Workdir: `/Users/srujansai/Desktop/VS R&D CP/02_memory/knowledge`
 - Bash is locked down: `bash *` denied; only exact allow patterns work. Allowed: `cat inputs/*`, `cat PROTOCOL_*`, `cat raw/*`, `cat calls/*`, `cat >> raw/*`, `cat >> calls/*`, `cat > calls/*`, `wc *`, `ls *`, `head inputs/*`, `tail inputs/*`, `grep * inputs/*`, `mkdir raw`, `mkdir calls`, `python3 -I validate_json.py *`, plus `cat >`/`cat >>` for each of the 13 output files. Deny pattern `*..*`.
 - Compound commands (`;`, `&&`, extra `echo`) are rejected even when a prefix matches; run one simple command per call. The `read` tool is unrestricted and reliable for `raw/`, `packs/`, `logs/`. The `grep` tool works on `raw` with `path=<raw dir>, include="K*.jsonl"` but caps at 100 matches ("more matches available").
 - The 13 merge outputs: `DECISIONS.md`, `COMMITMENTS.md`, `REQUESTS_AND_CONCERNS.md`, `RESOURCES.md`, `PEOPLE_AND_RELATIONS.md`, `VINAY_WORKING_STYLE.md`, `TIMELINE.md`, `PROJECT_VV.md`, `PROJECT_RR.md`, `PROJECT_MD.md`, `CROSS_PROJECT.md`, `OPEN_QUESTIONS.md`, `00_INDEX.md`.
@@ -842,7 +842,7 @@ All raw inputs are now confirmed. Let me re-load K1, K2, K3, K6, K7 to write fai
 - As worker K9, extract from `PROTOCOL_EXTRACTION.md`, `raw/K1.jsonl`–`raw/K8.jsonl`, `raw/QUOTE_CHECK.txt`, and `inputs/wa_K10.txt` (no `raw/K10.jsonl` exists), then write the 13 merge outputs named in the protocol, finishing with `DONE K9 files=13`.
 
 ## Important Details
-- Workdir: `/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/02_memory/knowledge`
+- Workdir: `/Users/srujansai/Desktop/VS R&D CP/02_memory/knowledge`
 - Bash is locked down: `bash *` denied; only exact allow patterns work. Allowed: `cat inputs/*`, `cat PROTOCOL_*`, `cat raw/*`, `cat calls/*`, `cat >> raw/*`, `cat >> calls/*`, `cat > calls/*`, `wc *`, `ls *`, `head inputs/*`, `tail inputs/*`, `grep * inputs/*`, `mkdir raw`, `mkdir calls`, `python3 -I validate_json.py *`, plus `cat >`/`cat >>` for each of the 13 output files. Deny pattern `*..*`.
 - Compound commands (`;`, `&&`, extra `echo`) rejected even when a prefix matches; run one simple command per call. The `read` tool is unrestricted and reliable for `raw/`, `packs/`, `logs/`, and handles creating outputs fine — prefer `write` tool for the 13 outputs (avoids bash compound restriction; protocol permits writing outputs, only edits to inputs/raw/protocols/calls/scripts are forbidden).
 - `read` tool output caps at ~50KB per call (~129–130 lines for dense JSONL); large files (K5=159, K8=198) need `offset` reads.

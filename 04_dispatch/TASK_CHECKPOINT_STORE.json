@@ -1,0 +1,1193 @@
+{
+  "schema": "vs_rdcp_task_checkpoint_store_v1",
+  "updated_at": "2026-12-17T12:20:28.708214+00:00",
+  "roles": {
+    "L2-CENTRAL-BOSS": {
+      "role_id": "L2-CENTRAL-BOSS",
+      "level": "l2",
+      "lane": "control_plane",
+      "reports_to": "OWNER",
+      "active_session_id": "2a3aa31c-bfa3-4bac-8c7e-f7277890d696",
+      "watchdog_session_id": "639ccd53-7b8e-41cf-83e3-6bfa14a3a4ad",
+      "approved_route": "antigravity/gemini-pro-orchestrator-argon",
+      "fallback_route": "nvidia-nim/nvidia/minimaxai/minimax-m3.1-flash",
+      "task": "Portfolio orchestration, recovery, feature persistence, and consolidated owner reporting",
+      "input_refs": [
+        "raw.md",
+        "raw_refined.md",
+        "01_portfolio/CURRENT_LIVE_STATE.md"
+      ],
+      "output_path": "01_portfolio/CURRENT_LIVE_STATE.md",
+      "acceptance_criteria": [
+        "Gates G0-G10 verified",
+        "Strict L2<-L1 reporting enforced"
+      ],
+      "execution_state": "RUNNING",
+      "updated_at": "2026-12-17T05:54:28.649492+00:00"
+    },
+    "L1-MEDICAL-BOSS": {
+      "role_id": "L1-MEDICAL-BOSS",
+      "level": "l1",
+      "lane": "medical_dataset",
+      "reports_to": "L2-CENTRAL-BOSS",
+      "active_session_id": "50df5bea-7859-42dd-b8b9-e3b970e8a6fb",
+      "historical_session_ids": [
+        "97ca5254-3dc7-45eb-91d6-a43e59536002"
+      ],
+      "approved_route": "opencode/nvidia/moonshotai/kimi-k3.1-pro",
+      "task": "Lane 1 ownership: MED-RX-05 Track A OCR & Track B clean-paper ink removal + medical audio continuity",
+      "input_refs": [
+        "01_portfolio/MEDICAL_PRESCRIPTION_PROCESSING_PROTOCOL.md",
+        "raw_refined.md"
+      ],
+      "output_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_clean_redaction_2026-12-16/GOVERNANCE_DISPOSITION.md",
+      "acceptance_criteria": [
+        "Clean-lineage 5/5 mechanics",
+        "Owner visual/box/gold gate respected",
+        "Zero hosted PHI"
+      ],
+      "execution_state": "ACTIVE_DISPATCHED",
+      "updated_at": "2026-12-17T09:34:43.767153+00:00",
+      "session_history": [
+        {
+          "old_session_id": "282772da-8e20-4dfb-9a1a-3551f28aea1b",
+          "new_session_id": "842e8641-2d94-4c22-99ae-3d85ff15ff37",
+          "provider_model": "opencode/nvidia/z-ai/glm-5.3-flash",
+          "reason": "stalled_write_preamble_loop_zero_implementation_files",
+          "replaced_at": "2026-12-17T08:10:49.793492+00:00"
+        },
+        {
+          "old_session_id": "842e8641-2d94-4c22-99ae-3d85ff15ff37",
+          "new_session_id": "50df5bea-7859-42dd-b8b9-e3b970e8a6fb",
+          "provider_model": "opencode/nvidia/moonshotai/kimi-k3.1-pro",
+          "reason": "closed_mid_repair_after_parse_pass_artifacts; finish tests_and_verdict_only",
+          "replaced_at": "2026-12-17T09:34:43.765583+00:00"
+        }
+      ],
+      "provider_model": "opencode/nvidia/moonshotai/kimi-k3.1-pro",
+      "current_task_id": "MED-RX-V6-REVIEWS-02"
+    },
+    "L1-MEDIACELL-BOSS": {
+      "role_id": "L1-MEDIACELL-BOSS",
+      "level": "l1",
+      "lane": "mediacell",
+      "reports_to": "L2-CENTRAL-BOSS",
+      "active_session_id": "28a3bd57-e998-4614-a84a-2e3426766c82",
+      "held_mismapped_session_id": "2f09c361-4dd1-452d-9d66-b26508cecc5e",
+      "approved_route": "claude/claude-sonnet-5-5",
+      "task": "Lane 2 ownership: 117-company CSV/XLSX package, S26 drift closure, P1 rights verification",
+      "input_refs": [
+        "05_returns/mediacell/MC-2026-12-16-007_FINAL_RETURN_v3_CORRECTED.md",
+        "/Users/srujansai/Desktop/mediaCell/MEDIACELL_CONTACTS.csv"
+      ],
+      "output_path": "/Users/srujansai/Desktop/mediaCell/work/mc007/NEXT_ROUND_S26_REPIN_PLAN.json",
+      "acceptance_criteria": [
+        "18/18 pin integrity preserved",
+        "79/79 remediation staged",
+        "Zero external send"
+      ],
+      "execution_state": "ACTIVE_DISPATCHED",
+      "updated_at": "2026-12-17T05:54:28.650021+00:00"
+    },
+    "L1-ZEE-THEME-A-BOSS": {
+      "role_id": "L1-ZEE-THEME-A-BOSS",
+      "level": "l1",
+      "lane": "zee_theme_a",
+      "reports_to": "L2-CENTRAL-BOSS",
+      "active_session_id": "b0eedd8d-c199-4880-b653-508e785852be",
+      "historical_session_ids": [
+        "2d6530a5-998c-4110-86ea-0398f0baa4cd"
+      ],
+      "approved_route": "claude/claude-sonnet-5-5",
+      "task": "Lane 3 ownership: Contract OCR attribute/value extraction with exact PDF page+bbox provenance",
+      "input_refs": [
+        "05_returns/zee/THEME_A_OLD_NEW_V2_SLOT_RECONCILIATION_2026-12-17.json"
+      ],
+      "output_path": "/Users/srujansai/Desktop/ZEE/outputs/theme_a_l0_2026-12-15/final_acceptance/NEXT_ROUND_12SLOT_ADJUDICATION_PACKET.json",
+      "acceptance_criteria": [
+        "OLD-v2/Direct v4 frozen intact",
+        "12-slot PDF adjudication prepared"
+      ],
+      "execution_state": "ACTIVE_DISPATCHED",
+      "updated_at": "2026-12-17T05:54:28.650231+00:00"
+    },
+    "L1-ZEE-THEME-B-BOSS": {
+      "role_id": "L1-ZEE-THEME-B-BOSS",
+      "level": "l1",
+      "lane": "zee_theme_b",
+      "reports_to": "L2-CENTRAL-BOSS",
+      "active_session_id": "86136f54-b8aa-4f2b-a4f7-1c1db6f41876",
+      "approved_route": "nvidia-nim/nvidia/minimaxai/minimax-m3.1-flash",
+      "task": "Lane 4 ownership: Video Finder requirements, retrieval evaluation, and Theme A+B schema alignment",
+      "input_refs": [
+        "05_returns/zee/THEME_B_V5_FINAL_RELEASE_DECISION_2026-12-16.md",
+        "05_returns/zee/THEME_B_METRIC_CORRECTION_2026-12-15.json"
+      ],
+      "output_path": "/Users/srujansai/Desktop/ZEE/video_finder/next_stage/NEXT_ROUND_COMPATIBILITY_CONTRACT.json",
+      "acceptance_criteria": [
+        "Sealed V5 15/15 NO-GO preserved",
+        "Theme A+B compatibility contract drafted"
+      ],
+      "execution_state": "ACTIVE_DISPATCHED",
+      "updated_at": "2026-12-17T05:54:28.650424+00:00"
+    },
+    "L0-MEDICAL-LEAD": {
+      "role_id": "L0-MEDICAL-LEAD",
+      "level": "l0",
+      "lane": "medical_dataset",
+      "reports_to": "L1-MEDICAL-BOSS",
+      "active_session_id": "71d89cd1-4db2-47ae-abd9-92fe4850cdd1",
+      "historical_session_ids": [
+        "8e6d6811-7c44-482d-80c6-2f9f66e41c44",
+        "43329fe5-ff6a-4c02-8597-19dbf9a24935"
+      ],
+      "approved_route": "claude/claude-sonnet-5-5",
+      "task": "Decompose MED-RX-05 Track A/B next-round local OpenCV/Ollama tasks and inspect worker checkpoints",
+      "input_refs": [
+        "/Users/srujansai/Desktop/Med Dataset/work/rx_clean_redaction_2026-12-16/MECHANICAL_QA.json"
+      ],
+      "output_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_clean_redaction_2026-12-16/NEXT_ROUND_TEMPLATE_STRIP_PLAN.json",
+      "acceptance_criteria": [
+        "Local-only OpenCV/Ollama tasks",
+        "Worker checkpoints verified"
+      ],
+      "execution_state": "ACTIVE_DISPATCHED",
+      "updated_at": "2026-12-17T05:54:28.650659+00:00"
+    },
+    "L0-MEDIACELL-LEAD": {
+      "role_id": "L0-MEDIACELL-LEAD",
+      "level": "l0",
+      "lane": "mediacell",
+      "reports_to": "L1-MEDIACELL-BOSS",
+      "active_session_id": "7a17527a-f0dd-4d45-8a5c-40db4d77e18f",
+      "approved_route": "claude/claude-sonnet-5-5",
+      "task": "Decompose S26 drift remediation and P1 real-asset rights checks across 4 bounded workers",
+      "input_refs": [
+        "/Users/srujansai/Desktop/mediaCell/STATUS.md"
+      ],
+      "output_path": "/Users/srujansai/Desktop/mediaCell/work/mc007/NEXT_ROUND_S26_REPIN_PLAN.json",
+      "acceptance_criteria": [
+        "CRC/restore/re-pin workflow staged",
+        "Zero mutation of sealed SEND_TO_VINAY"
+      ],
+      "execution_state": "ACTIVE_DISPATCHED",
+      "updated_at": "2026-12-17T05:54:28.650905+00:00"
+    },
+    "L0-ZEE-THEME-A-LEAD": {
+      "role_id": "L0-ZEE-THEME-A-LEAD",
+      "level": "l0",
+      "lane": "zee_theme_a",
+      "reports_to": "L1-ZEE-THEME-A-BOSS",
+      "active_session_id": "af373e36-efe4-4082-97f9-012f828c4622",
+      "historical_session_ids": [
+        "b20c390e-2219-4364-9b46-1e09f3261ea7"
+      ],
+      "approved_route": "claude/claude-sonnet-5-5",
+      "task": "Decompose 12-slot PDF bounding-box adjudication across W1-W4 without mutating frozen OLD-v2/v4",
+      "input_refs": [
+        "/Users/srujansai/Desktop/ZEE/contract_ocr/recovery_002/direct_text_recovery_results_v4.json"
+      ],
+      "output_path": "/Users/srujansai/Desktop/ZEE/outputs/theme_a_l0_2026-12-15/final_acceptance/NEXT_ROUND_12SLOT_ADJUDICATION_PACKET.json",
+      "acceptance_criteria": [
+        "12 changed slots indexed with PDF page+bbox",
+        "Frozen hashes preserved"
+      ],
+      "execution_state": "ACTIVE_DISPATCHED",
+      "updated_at": "2026-12-17T05:54:28.651165+00:00"
+    },
+    "L0-ZEE-THEME-B-LEAD": {
+      "role_id": "L0-ZEE-THEME-B-LEAD",
+      "level": "l0",
+      "lane": "zee_theme_b",
+      "reports_to": "L1-ZEE-THEME-B-BOSS",
+      "active_session_id": "be3deaf9-3163-4038-a4a0-02de5aa00a60",
+      "historical_session_ids": [
+        "b877fd25-0622-4930-8389-fff64975eda6"
+      ],
+      "approved_route": "opencode/zai-coding-plan/glm-5.3",
+      "task": "Decompose Theme A+B schema alignment and evaluation contract without rerunning frozen V5 baseline",
+      "input_refs": [
+        "/Users/srujansai/Desktop/ZEE/video_finder/next_stage/release_integrity/L1_V5_BOUNDED_INDEPENDENT_VERDICT.json"
+      ],
+      "output_path": "/Users/srujansai/Desktop/ZEE/video_finder/next_stage/NEXT_ROUND_COMPATIBILITY_CONTRACT.json",
+      "acceptance_criteria": [
+        "Schema contract defined",
+        "0 frozen V5 model invocations"
+      ],
+      "execution_state": "ACTIVE_DISPATCHED",
+      "updated_at": "2026-12-17T05:54:28.651401+00:00"
+    },
+    "MED-W1-SOURCE": {
+      "role_id": "MED-W1-SOURCE",
+      "level": "worker",
+      "lane": "medical_dataset",
+      "reports_to": "L0-MEDICAL-LEAD",
+      "active_session_id": "e2052e20-b24a-402f-a2f7-12a2a8966b85",
+      "approved_route": "local/python-deterministic",
+      "task": "Hash-verify 5 prescription originals, clean-lineage artifacts, and incident snapshot",
+      "input_refs": [
+        "/Users/srujansai/Desktop/Med Dataset/work/rx_clean_redaction_2026-12-16/ATTRIBUTION_AUDIT.json"
+      ],
+      "output_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_clean_redaction_2026-12-16/ATTRIBUTION_AUDIT.json",
+      "acceptance_criteria": [
+        "5/5 input_sha256 verified"
+      ],
+      "execution_state": "BLOCKED_PENDING_OWNER_GATE",
+      "updated_at": "2026-12-17T05:54:28.651608+00:00"
+    },
+    "MED-W2-INK-EXEC": {
+      "role_id": "MED-W2-INK-EXEC",
+      "level": "worker",
+      "lane": "medical_dataset",
+      "reports_to": "L0-MEDICAL-LEAD",
+      "active_session_id": "8609934a-4267-40aa-a0fb-c0400b492c82",
+      "approved_route": "local/ollama/qwen2.5vl:7b",
+      "task": "Local-only Track A OCR (qwen2.5vl:7b) and Track B clean-paper ink removal",
+      "input_refs": [
+        "/Users/srujansai/Desktop/Med Dataset/work/rx_clean_redaction_2026-12-16/ocr/manifest.json"
+      ],
+      "output_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_clean_redaction_2026-12-16/candidates/images",
+      "acceptance_criteria": [
+        "Zero hosted PHI",
+        "Outside-mask pixel diff = 0"
+      ],
+      "execution_state": "BLOCKED_PENDING_OWNER_GATE",
+      "updated_at": "2026-12-17T05:54:28.651826+00:00"
+    },
+    "MED-W3-VERIFIER": {
+      "role_id": "MED-W3-VERIFIER",
+      "level": "worker",
+      "lane": "medical_dataset",
+      "reports_to": "L0-MEDICAL-LEAD",
+      "active_session_id": "1b7aa13f-9ce3-4b80-bad4-cb294903c0bf",
+      "approved_route": "opencode/zai-coding-plan/glm-5.3",
+      "task": "Independent mechanical/schema/Hack7 7/7 verification (metadata/hashes only, zero PHI)",
+      "input_refs": [
+        "/Users/srujansai/Desktop/Med Dataset/work/rx_clean_redaction_2026-12-16/MECHANICAL_QA.json"
+      ],
+      "output_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_theme/evidence/hack7_build_2026-12-16_rerun2_official/gate_run.json",
+      "acceptance_criteria": [
+        "MECHANICAL_QA 5/5 PASS",
+        "OCR_QA 5/5 PASS",
+        "Hack7 7/7 PASS"
+      ],
+      "execution_state": "COMPLETED_AT_GATE",
+      "updated_at": "2026-12-17T05:54:28.652056+00:00"
+    },
+    "MED-W4-PACKAGE": {
+      "role_id": "MED-W4-PACKAGE",
+      "level": "worker",
+      "lane": "medical_dataset",
+      "reports_to": "L0-MEDICAL-LEAD",
+      "active_session_id": "937667f7-cad8-4296-aea8-61c67137400b",
+      "approved_route": "local/python-deterministic",
+      "task": "Compact package hygiene and incident snapshot preservation",
+      "input_refs": [
+        "/Users/srujansai/Desktop/MEDICAL_REVIEW_FINAL/PROTOCOL_v5.1.md"
+      ],
+      "output_path": "/Users/srujansai/Desktop/MEDICAL_REVIEW_FINAL/MED_RX_05_COMPACT_PACKAGE.zip",
+      "acceptance_criteria": [
+        "<=20 files, 1 MD file, zip <6MB clean"
+      ],
+      "execution_state": "COMPLETED_AT_GATE",
+      "updated_at": "2026-12-17T05:54:28.652309+00:00"
+    },
+    "MC-W1-SOURCE": {
+      "role_id": "MC-W1-SOURCE",
+      "level": "worker",
+      "lane": "mediacell",
+      "reports_to": "L0-MEDIACELL-LEAD",
+      "active_session_id": "a39de773-9da0-4b3b-9380-4b9609f37928",
+      "approved_route": "claude/claude-sonnet-5-5",
+      "task": "Verify 117-company 13-column CSV baseline and 196-row canonical deduplication",
+      "input_refs": [
+        "/Users/srujansai/Desktop/mediaCell/MEDIACELL_CONTACTS.csv"
+      ],
+      "output_path": "/Users/srujansai/Desktop/mediaCell/SEND_TO_VINAY/MEDIACELL_CONTACTS_CANONICAL_196.csv",
+      "acceptance_criteria": [
+        "165 active + 31 HOLD verified"
+      ],
+      "execution_state": "COMPLETED_AT_GATE",
+      "updated_at": "2026-12-17T05:54:28.652557+00:00"
+    },
+    "MC-W2-REPAIR": {
+      "role_id": "MC-W2-REPAIR",
+      "level": "worker",
+      "lane": "mediacell",
+      "reports_to": "L0-MEDIACELL-LEAD",
+      "active_session_id": "8b198d4a-c753-498e-8a76-38c6b3be0254",
+      "approved_route": "claude/claude-sonnet-5-5",
+      "task": "Prepare S26 STATUS.md reference remediation and re-pin script",
+      "input_refs": [
+        "/Users/srujansai/Desktop/mediaCell/STATUS.md"
+      ],
+      "output_path": "/Users/srujansai/Desktop/mediaCell/work/mc007/NEXT_ROUND_S26_REPIN_PLAN.json",
+      "acceptance_criteria": [
+        "79/79 target remediation staged"
+      ],
+      "execution_state": "IDLE_AWAITING_NEXT_ROUND",
+      "updated_at": "2026-12-17T05:54:28.652806+00:00"
+    },
+    "MC-W3-VERIFIER": {
+      "role_id": "MC-W3-VERIFIER",
+      "level": "worker",
+      "lane": "mediacell",
+      "reports_to": "L0-MEDIACELL-LEAD",
+      "active_session_id": "dc67e6b9-8192-422f-88eb-e2aaa48041a1",
+      "approved_route": "opencode/zai-coding-plan/glm-5.3",
+      "task": "Independent QA verification (CRC 9/9, restore 8/8, MRR QA 8/8, --skip-emit battery)",
+      "input_refs": [
+        "/Users/srujansai/Desktop/VS R&D CP/05_returns/mediacell/MC-2026-12-16-007_FINAL_RETURN_v3_CORRECTED.md"
+      ],
+      "output_path": "/Users/srujansai/Desktop/VS R&D CP/05_returns/mediacell/MC-2026-12-16-007_VERIFY_RECEIPT.json",
+      "acceptance_criteria": [
+        "Independent verifier model != generator model"
+      ],
+      "execution_state": "COMPLETED_AT_GATE",
+      "updated_at": "2026-12-17T05:54:28.653029+00:00"
+    },
+    "MC-W4-PACKAGE": {
+      "role_id": "MC-W4-PACKAGE",
+      "level": "worker",
+      "lane": "mediacell",
+      "reports_to": "L0-MEDIACELL-LEAD",
+      "active_session_id": "b1e2f28b-f457-41c6-a6c5-b80cd68d9ef9",
+      "approved_route": "claude/claude-sonnet-5-5",
+      "task": "Packaging integrity, outreach.md, verification.md, and 18-member ZIP custody",
+      "input_refs": [
+        "/Users/srujansai/Desktop/mediaCell/MEDIACELL_OUTREACH.md",
+        "/Users/srujansai/Desktop/mediaCell/MEDIACELL_VERIFICATION.md"
+      ],
+      "output_path": "/Users/srujansai/Desktop/mediaCell/work/mc007/packaging/delivery_backup/MEDIACELL_DELIVERABLE_2026-12-16.zip",
+      "acceptance_criteria": [
+        "18/18 pin matches",
+        "No external send"
+      ],
+      "execution_state": "BLOCKED_PENDING_OWNER_GATE",
+      "updated_at": "2026-12-17T05:54:28.653279+00:00"
+    },
+    "ZEE-A-W1-REPAIR": {
+      "role_id": "ZEE-A-W1-REPAIR",
+      "level": "worker",
+      "lane": "zee_theme_a",
+      "reports_to": "L0-ZEE-THEME-A-LEAD",
+      "active_session_id": "f128c472-bfc6-4aff-8e40-eeed5761561d",
+      "approved_route": "claude/claude-sonnet-5-5",
+      "task": "Scanned & Direct-v4 contract extraction consolidation with PDF page+bbox spans",
+      "input_refs": [
+        "/Users/srujansai/Desktop/ZEE/contract_ocr/recovery_002/direct_text_recovery_results_v4.json"
+      ],
+      "output_path": "/Users/srujansai/Desktop/ZEE/outputs/theme_a_l0_2026-12-15/final_acceptance/accuracy_metrics_current.json",
+      "acceptance_criteria": [
+        "131/131 provenance",
+        "0 false FOUND"
+      ],
+      "execution_state": "COMPLETED_AT_GATE",
+      "updated_at": "2026-12-17T05:54:28.653497+00:00"
+    },
+    "ZEE-A-W2-ADJUDICATE": {
+      "role_id": "ZEE-A-W2-ADJUDICATE",
+      "level": "worker",
+      "lane": "zee_theme_a",
+      "reports_to": "L0-ZEE-THEME-A-LEAD",
+      "active_session_id": "692f0423-7fe5-4c31-a253-a05bef06bf22",
+      "approved_route": "claude/claude-sonnet-5-5",
+      "task": "12-slot NEW-v2 vs OLD-v2 contract PDF visual crop adjudication",
+      "input_refs": [
+        "/Users/srujansai/Desktop/VS R&D CP/05_returns/zee/THEME_A_OLD_NEW_V2_SLOT_RECONCILIATION_2026-12-17.json"
+      ],
+      "output_path": "/Users/srujansai/Desktop/ZEE/outputs/theme_a_l0_2026-12-15/final_acceptance/NEXT_ROUND_12SLOT_ADJUDICATION_PACKET.json",
+      "acceptance_criteria": [
+        "12 changed slots checked against source PDFs"
+      ],
+      "execution_state": "IDLE_AWAITING_NEXT_ROUND",
+      "updated_at": "2026-12-17T05:54:28.653714+00:00"
+    },
+    "ZEE-A-W3-VERIFIER": {
+      "role_id": "ZEE-A-W3-VERIFIER",
+      "level": "worker",
+      "lane": "zee_theme_a",
+      "reports_to": "L0-ZEE-THEME-A-LEAD",
+      "active_session_id": "1ab982bf-487f-4ef9-9f5d-e4427c7db660",
+      "approved_route": "opencode/zai-coding-plan/glm-5.3",
+      "task": "Independent verification of 42/42 scanned subset & 168-slot metrics",
+      "input_refs": [
+        "/Users/srujansai/Desktop/ZEE/outputs/theme_a_l0_2026-12-15/final_acceptance/accuracy_metrics_current.json"
+      ],
+      "output_path": "/Users/srujansai/Desktop/VS R&D CP/05_returns/zee/THEME_A_L2_RECONCILIATION_2026-12-16.md",
+      "acceptance_criteria": [
+        "Independent verifier model != generator model"
+      ],
+      "execution_state": "COMPLETED_AT_GATE",
+      "updated_at": "2026-12-17T05:54:28.653942+00:00"
+    },
+    "ZEE-A-W4-UI": {
+      "role_id": "ZEE-A-W4-UI",
+      "level": "worker",
+      "lane": "zee_theme_a",
+      "reports_to": "L0-ZEE-THEME-A-LEAD",
+      "active_session_id": "49394f3e-eb9a-44dc-a68f-1da9b7ae8fdf",
+      "approved_route": "opencode/google/gemini-3.5-flash-lite",
+      "task": "Bounded Basic UI backend/frontend verification (UI expansion deferred until backend contract settled)",
+      "input_refs": [
+        "/Users/srujansai/Desktop/ZEE/contract_ocr/ui_verification/UI_VERIFICATION_REPORT.md"
+      ],
+      "output_path": "/Users/srujansai/Desktop/ZEE/contract_ocr/ui_verification/UI_VERIFICATION_REPORT.md",
+      "acceptance_criteria": [
+        "56/56 backend + 67/67 UI tests"
+      ],
+      "execution_state": "COMPLETED_AT_GATE",
+      "updated_at": "2026-12-17T05:54:28.654214+00:00"
+    },
+    "ZEE-B-W1-INDEX": {
+      "role_id": "ZEE-B-W1-INDEX",
+      "level": "worker",
+      "lane": "zee_theme_b",
+      "reports_to": "L0-ZEE-THEME-B-LEAD",
+      "active_session_id": "de956ffb-fa64-49db-bfcb-859cf480680f",
+      "approved_route": "opencode/zai-coding-plan/glm-5.3",
+      "task": "180-frame index + 3-transcript retrieval baseline & dataset provenance",
+      "input_refs": [
+        "/Users/srujansai/Desktop/VS R&D CP/05_returns/zee/THEME_B_RETURN_2026-12-14.md"
+      ],
+      "output_path": "/Users/srujansai/Desktop/VS R&D CP/05_returns/zee/THEME_B_METRIC_CORRECTION_2026-12-15.json",
+      "acceptance_criteria": [
+        "Hit@5=0.7857, MRR@5=0.6667 verified"
+      ],
+      "execution_state": "COMPLETED_AT_GATE",
+      "updated_at": "2026-12-17T05:54:28.654444+00:00"
+    },
+    "ZEE-B-W2-SCHEMA": {
+      "role_id": "ZEE-B-W2-SCHEMA",
+      "level": "worker",
+      "lane": "zee_theme_b",
+      "reports_to": "L0-ZEE-THEME-B-LEAD",
+      "active_session_id": "ea3e7f56-36c2-400e-b9fc-23ce296b2af4",
+      "approved_route": "opencode/minimax-coding-plan/MiniMax-M4",
+      "task": "Theme A + Theme B output schema compatibility & query contract specification",
+      "input_refs": [
+        "/Users/srujansai/Desktop/ZEE/video_finder/next_stage/NEXT_ROUND_COMPATIBILITY_CONTRACT.json"
+      ],
+      "output_path": "/Users/srujansai/Desktop/ZEE/video_finder/next_stage/NEXT_ROUND_COMPATIBILITY_CONTRACT.json",
+      "acceptance_criteria": [
+        "No rerun of sealed V5 method"
+      ],
+      "execution_state": "IDLE_AWAITING_NEXT_ROUND",
+      "updated_at": "2026-12-17T05:54:28.654667+00:00"
+    },
+    "ZEE-B-W3-VERIFIER": {
+      "role_id": "ZEE-B-W3-VERIFIER",
+      "level": "worker",
+      "lane": "zee_theme_b",
+      "reports_to": "L0-ZEE-THEME-B-LEAD",
+      "active_session_id": "d2e109fb-3254-4e6d-9cd2-84ce197d025e",
+      "approved_route": "opencode/google/gemini-3.5-flash-lite",
+      "task": "Independent V5 holdout integrity verification (15/15 PASS, NO-GO preserve baseline)",
+      "input_refs": [
+        "/Users/srujansai/Desktop/ZEE/video_finder/next_stage/release_integrity/L1_V5_BOUNDED_INDEPENDENT_VERDICT.json"
+      ],
+      "output_path": "/Users/srujansai/Desktop/VS R&D CP/05_returns/zee/THEME_B_V5_FINAL_RELEASE_DECISION_2026-12-16.md",
+      "acceptance_criteria": [
+        "15/15 arithmetic integrity",
+        "0 extra model invocations"
+      ],
+      "execution_state": "COMPLETED_AT_GATE",
+      "updated_at": "2026-12-17T05:54:28.654899+00:00"
+    },
+    "ZEE-B-W4-HOSTING": {
+      "role_id": "ZEE-B-W4-HOSTING",
+      "level": "worker",
+      "lane": "zee_theme_b",
+      "reports_to": "L0-ZEE-THEME-B-LEAD",
+      "active_session_id": "be3deaf9-3163-4038-a4a0-02de5aa00a60",
+      "approved_route": "opencode/freellmapi/qwen3.8-27b",
+      "task": "VaultStack loopback hosting health & Nilesh compatibility check (no Nilesh process edits)",
+      "input_refs": [
+        "/Users/srujansai/Desktop/VS R&D CP/05_returns/zee/THEME_B_HOSTING_L1_ACCEPTANCE_2026-12-15.md"
+      ],
+      "output_path": "/Users/srujansai/Desktop/VS R&D CP/05_returns/zee/THEME_B_HOSTING_L1_ACCEPTANCE_2026-12-15.md",
+      "acceptance_criteria": [
+        "14/14 loopback ranks verified",
+        "Nilesh processes untouched"
+      ],
+      "execution_state": "COMPLETED_AT_GATE",
+      "updated_at": "2026-12-17T05:54:28.655147+00:00"
+    }
+  },
+  "tasks": {
+    "MED-RX-05-CLEAN-CANDIDATE": {
+      "task_id": "MED-RX-05-CLEAN-CANDIDATE",
+      "lane": "medical_dataset",
+      "assigned_role": "L1-MEDICAL-BOSS",
+      "parent_role": "L2-CENTRAL-BOSS",
+      "input_refs": [
+        "/Users/srujansai/Desktop/Med Dataset/work/rx_clean_redaction_2026-12-16/MECHANICAL_QA.json"
+      ],
+      "output_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_clean_redaction_2026-12-16/GOVERNANCE_DISPOSITION.md",
+      "acceptance_criteria": [
+        "MECHANICAL_QA 5/5 PASS",
+        "OCR_QA 5/5 PASS",
+        "Hack7 7/7 PASS",
+        "Owner box/gold gate open"
+      ],
+      "status": "BLOCKED_PENDING_OWNER_GATE",
+      "checkpoints": [
+        {
+          "checkpoint_index": 1,
+          "step_completed": 1,
+          "role_id": "L1-MEDICAL-BOSS",
+          "session_id": "seeded-baseline",
+          "artifact_sha256": "8fed481dbc9aa523f2d9e2d75f6384b7994a6ffcc88340d559f958ccfb42f701",
+          "state_payload": {
+            "status": "BLOCKED_PENDING_OWNER_GATE"
+          },
+          "saved_at": "2026-12-17T05:54:28.655672+00:00"
+        }
+      ],
+      "recovery_history": [],
+      "metadata": {},
+      "created_at": "2026-12-17T05:54:28.655408+00:00",
+      "updated_at": "2026-12-17T05:54:28.655672+00:00",
+      "last_checkpoint": {
+        "checkpoint_index": 1,
+        "step_completed": 1,
+        "role_id": "L1-MEDICAL-BOSS",
+        "session_id": "seeded-baseline",
+        "artifact_sha256": "8fed481dbc9aa523f2d9e2d75f6384b7994a6ffcc88340d559f958ccfb42f701",
+        "state_payload": {
+          "status": "BLOCKED_PENDING_OWNER_GATE"
+        },
+        "saved_at": "2026-12-17T05:54:28.655672+00:00"
+      }
+    },
+    "MC-2026-12-16-007": {
+      "task_id": "MC-2026-12-16-007",
+      "lane": "mediacell",
+      "assigned_role": "L1-MEDIACELL-BOSS",
+      "parent_role": "L2-CENTRAL-BOSS",
+      "input_refs": [
+        "/Users/srujansai/Desktop/mediaCell/MEDIACELL_CONTACTS.csv"
+      ],
+      "output_path": "/Users/srujansai/Desktop/VS R&D CP/05_returns/mediacell/MC-2026-12-16-007_FINAL_RETURN_v3_CORRECTED.md",
+      "acceptance_criteria": [
+        "18/18 pin intact",
+        "CRC 9/9 + restore 8/8 + MRR 8/8 PASS",
+        "S26 drift pending owner approval"
+      ],
+      "status": "COMPLETED_AT_GATE",
+      "checkpoints": [
+        {
+          "checkpoint_index": 1,
+          "step_completed": 1,
+          "role_id": "L1-MEDIACELL-BOSS",
+          "session_id": "seeded-baseline",
+          "artifact_sha256": "c68640abc46f6c5fbead78e1fec860243dffa791a17fe7d51ce27d450ffcd855",
+          "state_payload": {
+            "status": "COMPLETED_AT_GATE"
+          },
+          "saved_at": "2026-12-17T05:54:28.656176+00:00"
+        }
+      ],
+      "recovery_history": [],
+      "metadata": {},
+      "created_at": "2026-12-17T05:54:28.655929+00:00",
+      "updated_at": "2026-12-17T05:54:28.656176+00:00",
+      "last_checkpoint": {
+        "checkpoint_index": 1,
+        "step_completed": 1,
+        "role_id": "L1-MEDIACELL-BOSS",
+        "session_id": "seeded-baseline",
+        "artifact_sha256": "c68640abc46f6c5fbead78e1fec860243dffa791a17fe7d51ce27d450ffcd855",
+        "state_payload": {
+          "status": "COMPLETED_AT_GATE"
+        },
+        "saved_at": "2026-12-17T05:54:28.656176+00:00"
+      }
+    },
+    "ZEE-THEME-A-BOUNDED-V4": {
+      "task_id": "ZEE-THEME-A-BOUNDED-V4",
+      "lane": "zee_theme_a",
+      "assigned_role": "L1-ZEE-THEME-A-BOSS",
+      "parent_role": "L2-CENTRAL-BOSS",
+      "input_refs": [
+        "/Users/srujansai/Desktop/ZEE/contract_ocr/recovery_002/direct_text_recovery_results_v4.json"
+      ],
+      "output_path": "/Users/srujansai/Desktop/VS R&D CP/05_returns/zee/THEME_A_OLD_NEW_V2_SLOT_RECONCILIATION_2026-12-17.json",
+      "acceptance_criteria": [
+        "42/42 scanned subset",
+        "131/131 provenance",
+        "12 NEW-v2 slots reconciled"
+      ],
+      "status": "COMPLETED_AT_GATE",
+      "checkpoints": [
+        {
+          "checkpoint_index": 1,
+          "step_completed": 1,
+          "role_id": "L1-ZEE-THEME-A-BOSS",
+          "session_id": "seeded-baseline",
+          "artifact_sha256": "e4df5807f961b52c4fb440dfb5f44f2123dbbc23d504156887effc221be4b25c",
+          "state_payload": {
+            "status": "COMPLETED_AT_GATE"
+          },
+          "saved_at": "2026-12-17T05:54:28.656698+00:00"
+        }
+      ],
+      "recovery_history": [],
+      "metadata": {},
+      "created_at": "2026-12-17T05:54:28.656436+00:00",
+      "updated_at": "2026-12-17T05:54:28.656698+00:00",
+      "last_checkpoint": {
+        "checkpoint_index": 1,
+        "step_completed": 1,
+        "role_id": "L1-ZEE-THEME-A-BOSS",
+        "session_id": "seeded-baseline",
+        "artifact_sha256": "e4df5807f961b52c4fb440dfb5f44f2123dbbc23d504156887effc221be4b25c",
+        "state_payload": {
+          "status": "COMPLETED_AT_GATE"
+        },
+        "saved_at": "2026-12-17T05:54:28.656698+00:00"
+      }
+    },
+    "ZEE-THEME-B-V5-NO-GO": {
+      "task_id": "ZEE-THEME-B-V5-NO-GO",
+      "lane": "zee_theme_b",
+      "assigned_role": "L1-ZEE-THEME-B-BOSS",
+      "parent_role": "L2-CENTRAL-BOSS",
+      "input_refs": [
+        "/Users/srujansai/Desktop/VS R&D CP/05_returns/zee/THEME_B_METRIC_CORRECTION_2026-12-15.json"
+      ],
+      "output_path": "/Users/srujansai/Desktop/VS R&D CP/05_returns/zee/THEME_B_V5_FINAL_RELEASE_DECISION_2026-12-16.md",
+      "acceptance_criteria": [
+        "15/15 arithmetic/integrity PASS",
+        "Baseline preserved on loopback 8101"
+      ],
+      "status": "COMPLETED_AT_GATE",
+      "checkpoints": [
+        {
+          "checkpoint_index": 1,
+          "step_completed": 1,
+          "role_id": "L1-ZEE-THEME-B-BOSS",
+          "session_id": "seeded-baseline",
+          "artifact_sha256": "1e9f4047d192343ace21f915274b0fd202e7a13ac29e329f341ebc6609abcf54",
+          "state_payload": {
+            "status": "COMPLETED_AT_GATE"
+          },
+          "saved_at": "2026-12-17T05:54:28.657296+00:00"
+        }
+      ],
+      "recovery_history": [],
+      "metadata": {},
+      "created_at": "2026-12-17T05:54:28.656996+00:00",
+      "updated_at": "2026-12-17T05:54:28.657296+00:00",
+      "last_checkpoint": {
+        "checkpoint_index": 1,
+        "step_completed": 1,
+        "role_id": "L1-ZEE-THEME-B-BOSS",
+        "session_id": "seeded-baseline",
+        "artifact_sha256": "1e9f4047d192343ace21f915274b0fd202e7a13ac29e329f341ebc6609abcf54",
+        "state_payload": {
+          "status": "COMPLETED_AT_GATE"
+        },
+        "saved_at": "2026-12-17T05:54:28.657296+00:00"
+      }
+    },
+    "MED-RX-NEXT-01": {
+      "task_id": "MED-RX-NEXT-01",
+      "lane": "medical_dataset",
+      "assigned_role": "L1-MEDICAL-BOSS",
+      "parent_role": "L2-CENTRAL-BOSS",
+      "input_refs": [
+        "/Users/srujansai/Desktop/Med Dataset/work/rx_clean_redaction_2026-12-16/ocr/manifest.json",
+        "/Users/srujansai/Desktop/Med Dataset/work/rx_clean_redaction_2026-12-16/MECHANICAL_QA.json",
+        "/Users/srujansai/Desktop/VS R&D CP/raw_refined.md"
+      ],
+      "output_path": "/Users/srujansai/Desktop/Med Dataset/work/rx_clean_redaction_2026-12-16/NEXT_ROUND_TEMPLATE_STRIP_PLAN.json",
+      "acceptance_criteria": [
+        "Local-only OpenCV template-header vs handwritten blue-ink segmentation harness tested on 5 originals",
+        "G-PHI strictly local (qwen2.5vl:7b / OpenCV only); zero hosted model calls on clinical text",
+        "Human gold comparison harness ready once owner designates independent clinician and masked representation"
+      ],
+      "status": "QUEUED_NEXT_ROUND",
+      "checkpoints": [
+        {
+          "checkpoint_index": 1,
+          "step_completed": 1,
+          "role_id": "L0-MEDICAL-LEAD",
+          "session_id": "71d89cd1-4db2-47ae-abd9-92fe4850cdd1",
+          "artifact_sha256": "3bf8ffb1bfecdb3a8571560e0cc17e1f8dbad8fe795dc9bf03f77c2f61b5ae66",
+          "state_payload": {
+            "status": "DELIVERABLE_WRITTEN_PENDING_L1_INTEGRATION",
+            "artifact": "/Users/srujansai/Desktop/Med Dataset/work/rx_clean_redaction_2026-12-16/NEXT_ROUND_TEMPLATE_STRIP_PLAN.json"
+          },
+          "saved_at": "2026-12-17T06:29:36.789266+00:00"
+        }
+      ],
+      "recovery_history": [],
+      "metadata": {
+        "prepared_by": "L1_L0_CONTINUOUS_EVOLUTION"
+      },
+      "created_at": "2026-12-17T05:54:28.657696+00:00",
+      "updated_at": "2026-12-17T06:29:36.789266+00:00",
+      "last_checkpoint": {
+        "checkpoint_index": 1,
+        "step_completed": 1,
+        "role_id": "L0-MEDICAL-LEAD",
+        "session_id": "71d89cd1-4db2-47ae-abd9-92fe4850cdd1",
+        "artifact_sha256": "3bf8ffb1bfecdb3a8571560e0cc17e1f8dbad8fe795dc9bf03f77c2f61b5ae66",
+        "state_payload": {
+          "status": "DELIVERABLE_WRITTEN_PENDING_L1_INTEGRATION",
+          "artifact": "/Users/srujansai/Desktop/Med Dataset/work/rx_clean_redaction_2026-12-16/NEXT_ROUND_TEMPLATE_STRIP_PLAN.json"
+        },
+        "saved_at": "2026-12-17T06:29:36.789266+00:00"
+      }
+    },
+    "MC-NEXT-01": {
+      "task_id": "MC-NEXT-01",
+      "lane": "mediacell",
+      "assigned_role": "L1-MEDIACELL-BOSS",
+      "parent_role": "L2-CENTRAL-BOSS",
+      "input_refs": [
+        "/Users/srujansai/Desktop/VS R&D CP/05_returns/mediacell/MC-2026-12-16-007_FINAL_RETURN_v3_CORRECTED.md",
+        "/Users/srujansai/Desktop/mediaCell/MEDIACELL_CONTACTS.csv",
+        "/Users/srujansai/Desktop/mediaCell/STATUS.md"
+      ],
+      "output_path": "/Users/srujansai/Desktop/mediaCell/work/mc007/NEXT_ROUND_S26_REPIN_PLAN.json",
+      "acceptance_criteria": [
+        "Staged single-line S26 STATUS.md hash reference reconciliation plan without mutating pinned SEND_TO_VINAY/ bytes",
+        "P1 real-asset rights qualification evidence table prepared for owner approval before any external outreach"
+      ],
+      "status": "QUEUED_NEXT_ROUND",
+      "checkpoints": [
+        {
+          "checkpoint_index": 1,
+          "step_completed": 1,
+          "role_id": "L1-MEDIACELL-BOSS",
+          "session_id": "28a3bd57-e998-4614-a84a-2e3426766c82",
+          "artifact_sha256": "7e650bbf34eedf3e61e5b4d9fbbb12a79cddc8c16c6049787f259800e84a72cc",
+          "state_payload": {
+            "status": "DELIVERABLE_WRITTEN_PENDING_L1_INTEGRATION",
+            "artifact": "/Users/srujansai/Desktop/mediaCell/work/mc007/NEXT_ROUND_S26_REPIN_PLAN.json"
+          },
+          "saved_at": "2026-12-17T06:29:36.790255+00:00"
+        }
+      ],
+      "recovery_history": [],
+      "metadata": {
+        "prepared_by": "L1_L0_CONTINUOUS_EVOLUTION"
+      },
+      "created_at": "2026-12-17T05:54:28.657995+00:00",
+      "updated_at": "2026-12-17T06:29:36.790255+00:00",
+      "last_checkpoint": {
+        "checkpoint_index": 1,
+        "step_completed": 1,
+        "role_id": "L1-MEDIACELL-BOSS",
+        "session_id": "28a3bd57-e998-4614-a84a-2e3426766c82",
+        "artifact_sha256": "7e650bbf34eedf3e61e5b4d9fbbb12a79cddc8c16c6049787f259800e84a72cc",
+        "state_payload": {
+          "status": "DELIVERABLE_WRITTEN_PENDING_L1_INTEGRATION",
+          "artifact": "/Users/srujansai/Desktop/mediaCell/work/mc007/NEXT_ROUND_S26_REPIN_PLAN.json"
+        },
+        "saved_at": "2026-12-17T06:29:36.790255+00:00"
+      }
+    },
+    "ZEE-A-NEXT-01": {
+      "task_id": "ZEE-A-NEXT-01",
+      "lane": "zee_theme_a",
+      "assigned_role": "L1-ZEE-THEME-A-BOSS",
+      "parent_role": "L2-CENTRAL-BOSS",
+      "input_refs": [
+        "/Users/srujansai/Desktop/VS R&D CP/05_returns/zee/THEME_A_OLD_NEW_V2_SLOT_RECONCILIATION_2026-12-17.json",
+        "/Users/srujansai/Desktop/ZEE/outputs/theme_a_l0_2026-12-15/final_acceptance/accuracy_metrics_current.json"
+      ],
+      "output_path": "/Users/srujansai/Desktop/ZEE/outputs/theme_a_l0_2026-12-15/final_acceptance/NEXT_ROUND_12SLOT_ADJUDICATION_PACKET.json",
+      "acceptance_criteria": [
+        "PDF page and bounding-box crop audit packet covering the 12 NEW-v2 changed slots across 4 contracts",
+        "Frozen OLD-v2 (7aa0e695) and Direct v4 (b831ab56) bytes preserved immutable"
+      ],
+      "status": "QUEUED_NEXT_ROUND",
+      "checkpoints": [
+        {
+          "checkpoint_index": 1,
+          "step_completed": 1,
+          "role_id": "L0-ZEE-THEME-A-LEAD",
+          "session_id": "af373e36-efe4-4082-97f9-012f828c4622",
+          "artifact_sha256": "088783a444069d03049816c8bb5f0799ea3687a7bcca62a10e69eb7944c8d681",
+          "state_payload": {
+            "status": "DELIVERABLE_WRITTEN_PENDING_L1_INTEGRATION",
+            "artifact": "/Users/srujansai/Desktop/ZEE/outputs/theme_a_l0_2026-12-15/final_acceptance/NEXT_ROUND_12SLOT_ADJUDICATION_PACKET.json"
+          },
+          "saved_at": "2026-12-17T06:29:36.790950+00:00"
+        }
+      ],
+      "recovery_history": [],
+      "metadata": {
+        "prepared_by": "L1_L0_CONTINUOUS_EVOLUTION"
+      },
+      "created_at": "2026-12-17T05:54:28.658280+00:00",
+      "updated_at": "2026-12-17T06:29:36.790950+00:00",
+      "last_checkpoint": {
+        "checkpoint_index": 1,
+        "step_completed": 1,
+        "role_id": "L0-ZEE-THEME-A-LEAD",
+        "session_id": "af373e36-efe4-4082-97f9-012f828c4622",
+        "artifact_sha256": "088783a444069d03049816c8bb5f0799ea3687a7bcca62a10e69eb7944c8d681",
+        "state_payload": {
+          "status": "DELIVERABLE_WRITTEN_PENDING_L1_INTEGRATION",
+          "artifact": "/Users/srujansai/Desktop/ZEE/outputs/theme_a_l0_2026-12-15/final_acceptance/NEXT_ROUND_12SLOT_ADJUDICATION_PACKET.json"
+        },
+        "saved_at": "2026-12-17T06:29:36.790950+00:00"
+      }
+    },
+    "ZEE-B-NEXT-01": {
+      "task_id": "ZEE-B-NEXT-01",
+      "lane": "zee_theme_b",
+      "assigned_role": "L1-ZEE-THEME-B-BOSS",
+      "parent_role": "L2-CENTRAL-BOSS",
+      "input_refs": [
+        "/Users/srujansai/Desktop/VS R&D CP/05_returns/zee/THEME_B_METRIC_CORRECTION_2026-12-15.json",
+        "/Users/srujansai/Desktop/VS R&D CP/05_returns/zee/THEME_B_V5_FINAL_RELEASE_DECISION_2026-12-16.md"
+      ],
+      "output_path": "/Users/srujansai/Desktop/ZEE/video_finder/next_stage/NEXT_ROUND_COMPATIBILITY_CONTRACT.json",
+      "acceptance_criteria": [
+        "Theme A + Theme B output schema compatibility contract prepared for deferred Second Brain integration",
+        "Zero rerun of sealed V5 NO-GO (1e9f4047) baseline method invocations"
+      ],
+      "status": "QUEUED_NEXT_ROUND",
+      "checkpoints": [
+        {
+          "checkpoint_index": 1,
+          "step_completed": 1,
+          "role_id": "L0-ZEE-THEME-B-LEAD",
+          "session_id": "be3deaf9-3163-4038-a4a0-02de5aa00a60",
+          "artifact_sha256": "79b9e3399b86f0b12f06956ca5e4d73c88e2d599ddf035a53bfc51b0b01e1f91",
+          "state_payload": {
+            "status": "DELIVERABLE_WRITTEN_PENDING_L1_INTEGRATION",
+            "artifact": "/Users/srujansai/Desktop/ZEE/video_finder/next_stage/NEXT_ROUND_COMPATIBILITY_CONTRACT.json"
+          },
+          "saved_at": "2026-12-17T06:29:36.791791+00:00"
+        }
+      ],
+      "recovery_history": [],
+      "metadata": {
+        "prepared_by": "L1_L0_CONTINUOUS_EVOLUTION"
+      },
+      "created_at": "2026-12-17T05:54:28.658587+00:00",
+      "updated_at": "2026-12-17T06:29:36.791791+00:00",
+      "last_checkpoint": {
+        "checkpoint_index": 1,
+        "step_completed": 1,
+        "role_id": "L0-ZEE-THEME-B-LEAD",
+        "session_id": "be3deaf9-3163-4038-a4a0-02de5aa00a60",
+        "artifact_sha256": "79b9e3399b86f0b12f06956ca5e4d73c88e2d599ddf035a53bfc51b0b01e1f91",
+        "state_payload": {
+          "status": "DELIVERABLE_WRITTEN_PENDING_L1_INTEGRATION",
+          "artifact": "/Users/srujansai/Desktop/ZEE/video_finder/next_stage/NEXT_ROUND_COMPATIBILITY_CONTRACT.json"
+        },
+        "saved_at": "2026-12-17T06:29:36.791791+00:00"
+      }
+    },
+    "ZEE-A-CALL1135-DEMO": {
+      "task_id": "ZEE-A-CALL1135-DEMO",
+      "lane": "zee_theme_a",
+      "assigned_role": "L1-ZEE-THEME-A-BOSS",
+      "parent_role": "L2-CENTRAL-BOSS",
+      "input_refs": [
+        "/Users/srujansai/Desktop/VS R&D CP/04_dispatch/outbox/L1-ZEE-THEME-A-2026-12-17-CALL-1135.md",
+        "/Users/srujansai/Desktop/ZEE/outputs/theme_a_l0_2026-12-15/final_acceptance/NEXT_ROUND_12SLOT_ADJUDICATION_PACKET.json"
+      ],
+      "output_path": "/Users/srujansai/Desktop/VS R&D CP/05_returns/zee/L1_THEME_A_AFTERNOON_DEMO_RETURN_2026-12-17.md",
+      "acceptance_criteria": [
+        "5 passing + 5 edge/failing PDF samples with page+bbox provenance ready for afternoon Vinay check-in"
+      ],
+      "status": "DISPATCHED",
+      "checkpoints": [],
+      "recovery_history": [],
+      "metadata": {},
+      "created_at": "2026-12-17T06:29:36.792611+00:00",
+      "updated_at": "2026-12-17T06:29:36.792611+00:00"
+    },
+    "ZEE-B-CALL1135-SYNC": {
+      "task_id": "ZEE-B-CALL1135-SYNC",
+      "lane": "zee_theme_b",
+      "assigned_role": "L1-ZEE-THEME-B-BOSS",
+      "parent_role": "L2-CENTRAL-BOSS",
+      "input_refs": [
+        "/Users/srujansai/Desktop/VS R&D CP/04_dispatch/outbox/L1-ZEE-THEME-B-2026-12-17-CALL-1135.md",
+        "/Users/srujansai/Desktop/ZEE/video_finder/next_stage/NEXT_ROUND_COMPATIBILITY_CONTRACT.json"
+      ],
+      "output_path": "/Users/srujansai/Desktop/VS R&D CP/05_returns/zee/L1_THEME_B_NEXT_STAGE_CONTRACT_RETURN_2026-12-17.md",
+      "acceptance_criteria": [
+        "L1 verdict on NEXT_ROUND_COMPATIBILITY_CONTRACT.json with Second Brain ON HOLD and 15/15 NO-GO baseline preserved"
+      ],
+      "status": "DISPATCHED",
+      "checkpoints": [],
+      "recovery_history": [],
+      "metadata": {},
+      "created_at": "2026-12-17T06:29:36.793289+00:00",
+      "updated_at": "2026-12-17T06:29:36.793289+00:00"
+    },
+    "MED-CLOSURE-2026-12-17": {
+      "task_id": "MED-CLOSURE-2026-12-17",
+      "lane": "medical_dataset",
+      "assigned_role": "L1-MEDICAL-BOSS",
+      "parent_role": "L2-CENTRAL-BOSS",
+      "input_refs": [
+        "/Users/srujansai/Desktop/VS R&D CP/04_dispatch/outbox/L1-MEDICAL-2026-12-17-CALL-1135.md",
+        "/Users/srujansai/Desktop/Med Dataset/MEDICAL_FINAL_CLOSED_2026-12-17/PROTOCOL_AND_CLOSURE_REPORT.md"
+      ],
+      "output_path": "/Users/srujansai/Desktop/VS R&D CP/05_returns/medical/L1_MEDICAL_CLOSURE_VERIFICATION_2026-12-17.md",
+      "acceptance_criteria": [
+        "Verify 8-file unified MEDICAL_FINAL_CLOSED_2026-12-17 bundle and desktop MEDICAL_REVIEW_FINAL isolation (zero PHI)"
+      ],
+      "status": "DISPATCHED",
+      "checkpoints": [],
+      "recovery_history": [],
+      "metadata": {},
+      "created_at": "2026-12-17T06:29:36.793954+00:00",
+      "updated_at": "2026-12-17T06:29:36.793954+00:00"
+    },
+    "MC-CLOSURE-2026-12-17": {
+      "task_id": "MC-CLOSURE-2026-12-17",
+      "lane": "mediacell",
+      "assigned_role": "L1-MEDIACELL-BOSS",
+      "parent_role": "L2-CENTRAL-BOSS",
+      "input_refs": [
+        "/Users/srujansai/Desktop/VS R&D CP/04_dispatch/outbox/L1-MEDIACELL-2026-12-17-CALL-1135.md",
+        "/Users/srujansai/Desktop/mediaCell/MEDIACELL_FINAL_CLOSED_2026-12-17/PROTOCOL_AND_CLOSURE_REPORT.md"
+      ],
+      "output_path": "/Users/srujansai/Desktop/VS R&D CP/05_returns/mediacell/L1_MEDIACELL_CLOSURE_VERIFICATION_2026-12-17.md",
+      "acceptance_criteria": [
+        "Verify 6-file MEDIACELL_FINAL_CLOSED_2026-12-17 bundle and track L0 S26 remediation closure"
+      ],
+      "status": "DISPATCHED",
+      "checkpoints": [],
+      "recovery_history": [],
+      "metadata": {},
+      "created_at": "2026-12-17T06:29:36.794541+00:00",
+      "updated_at": "2026-12-17T06:29:36.794541+00:00"
+    },
+    "MED-RX-V6-REVIEWS-02": {
+      "task_id": "MED-RX-V6-REVIEWS-02",
+      "lane": "medical_dataset",
+      "assigned_role": "L1-MEDICAL-BOSS",
+      "parent_role": "L2-CENTRAL-BOSS",
+      "input_refs": [
+        "/Users/srujansai/Desktop/Med Dataset/_inbox_from_L1/MED_RX_V6_REVIEW_SYNTHESIS_AND_EXECUTION_PROTOCOL_2026-12-17.md",
+        "/Users/srujansai/Desktop/VS R&D CP/04_dispatch/outbox/L1-MEDICAL-2026-12-17-REVIEWS-V6-EXECUTION-002.md",
+        "/Users/srujansai/Desktop/VS R&D CP/02_memory/sources/DOWNLOADS_MEDICAL_REVIEW_MIGRATION_2026-12-17.json"
+      ],
+      "output_path": "/Users/srujansai/Desktop/VS R&D CP/05_returns/medical/L1_MEDICAL_V6_SYNTHETIC_EXECUTION_RETURN_2026-12-17.md",
+      "acceptance_criteria": [
+        "TRACE and SCRIBE-GATE implementation artifacts and versioned schema created without touching real RX content",
+        "T-A1 through T-A6, T-B1 through T-B8, and T-G1 through T-G2 have explicit deterministic results",
+        "Three protocol acceptance commands exit 0 for SYNTHETIC_V6_PASS; otherwise exact failures are returned without weakening tests",
+        "Independent W3 verifies frozen artifacts after builders stop",
+        "F01 through F15 each have an evidence-backed disposition",
+        "No hosted clinical content, network inference, dependency change, model download, external send, or baseline mutation"
+      ],
+      "status": "RECOVERED_RESUMING",
+      "checkpoints": [
+        {
+          "checkpoint_index": 1,
+          "step_completed": 0,
+          "role_id": "L2-CENTRAL-BOSS",
+          "session_id": "opencode-current-session",
+          "artifact_sha256": "09fe95d424bb41dec9e97ae8b52b3c55cb0ded37f95d7ecef60b3e265376f67f",
+          "state_payload": {
+            "status": "PACKET_WRITTEN_AND_REGISTERED_PENDING_DISPATCH",
+            "packet": "/Users/srujansai/Desktop/VS R&D CP/04_dispatch/outbox/L1-MEDICAL-2026-12-17-REVIEWS-V6-EXECUTION-002.md",
+            "protocol": "/Users/srujansai/Desktop/Med Dataset/_inbox_from_L1/MED_RX_V6_REVIEW_SYNTHESIS_AND_EXECUTION_PROTOCOL_2026-12-17.md"
+          },
+          "saved_at": "2026-12-17T07:26:04.237989+00:00"
+        },
+        {
+          "checkpoint_index": 2,
+          "step_completed": 0,
+          "role_id": "L1-MEDICAL-BOSS",
+          "session_id": "282772da-8e20-4dfb-9a1a-3551f28aea1b",
+          "artifact_sha256": "09fe95d424bb41dec9e97ae8b52b3c55cb0ded37f95d7ecef60b3e265376f67f",
+          "state_payload": {
+            "status": "STALLED_WRITE_PREAMBLE_LOOP_REPLACEMENT_REQUIRED",
+            "evidence": "Two continuation turns produced directory creation and GateGuard explanations but zero required implementation files.",
+            "resume_from": "V6 protocol Section 5; fixture/evidence directories already created",
+            "required_next_step": "Create implementation files and execute tests through independent review"
+          },
+          "saved_at": "2026-12-17T08:05:52.705118+00:00"
+        },
+        {
+          "checkpoint_index": 3,
+          "step_completed": 1,
+          "role_id": "L1-MEDICAL-BOSS",
+          "session_id": "842e8641-2d94-4c22-99ae-3d85ff15ff37",
+          "artifact_sha256": "3b35b7e70e994dea00745daaa70dc73520f5697cd9052759149ba9095c3cac5b",
+          "state_payload": {
+            "status": "PARTIAL_IMPLEMENTATION_CLOSED_MID_REPAIR",
+            "artifacts": {
+              "rx_trace.py": "9d37dbd85e8e7b5560fb97273199b1b8e3be3f31dd990c87a47dbcd814cc534e",
+              "rx_scribe_gate.py": "15717b9da26bd229b8ae0fdbee93c5ec9e57f4b4f5f183ad745e80258ae7909f",
+              "rx_verify_v6.py": "3b35b7e70e994dea00745daaa70dc73520f5697cd9052759149ba9095c3cac5b",
+              "rx_clinical_schema_v2.json": "9d0aa7952791f2a5e798bf1a17b0e7c904b33ee016861d106e73666df9179c3b"
+            },
+            "parse_checks": "4/4 PASS",
+            "missing": [
+              "rx_trace_selftest.py",
+              "rx_scribe_gate_selftest.py",
+              "test results",
+              "independent verdict",
+              "integrated return"
+            ],
+            "next_step": "Finish selftest drivers and fixtures, run/repair tests, freeze and independently verify; no architecture redesign"
+          },
+          "saved_at": "2026-12-17T09:28:51.537254+00:00"
+        },
+        {
+          "checkpoint_index": 4,
+          "step_completed": 1,
+          "role_id": "L1-MEDICAL-BOSS",
+          "session_id": "50df5bea-7859-42dd-b8b9-e3b970e8a6fb",
+          "artifact_sha256": "6ba0a5ac3e2e6eb8595bc8847d9a9b53d2e5faf80a940cc15e39684e62d32efa",
+          "state_payload": {
+            "status": "L1_PROVIDER_429_FAILOVER_REQUIRED_PRESERVE_L0_AND_WORKERS",
+            "error": "HTTP 429 Too Many Requests",
+            "l0_preserved": "b988aedb-34de-44b6-a424-347d61ddfc1f",
+            "workers_preserved": [
+              "7d9329fd-9277-4128-bc66-d98c7966c026",
+              "be85f4ae-2396-44e4-960d-a0ed8bd7f1bb"
+            ],
+            "protocol_with_grok_addendum_sha256": "6ba0a5ac3e2e6eb8595bc8847d9a9b53d2e5faf80a940cc15e39684e62d32efa",
+            "required_next_step": "Replacement L1 supervises existing builders, additional addendum tests, freeze, independent W3 and return; no rebuild"
+          },
+          "saved_at": "2026-12-17T11:56:29.766739+00:00"
+        }
+      ],
+      "recovery_history": [
+        {
+          "recovered_at": "2026-12-17T08:10:49.794185+00:00",
+          "supervisor_role": "L2-CENTRAL-BOSS",
+          "new_worker_session_id": "842e8641-2d94-4c22-99ae-3d85ff15ff37",
+          "resumed_from_checkpoint_index": 2,
+          "resumed_from_step": 0,
+          "next_step": 1,
+          "state_payload": {
+            "status": "STALLED_WRITE_PREAMBLE_LOOP_REPLACEMENT_REQUIRED",
+            "evidence": "Two continuation turns produced directory creation and GateGuard explanations but zero required implementation files.",
+            "resume_from": "V6 protocol Section 5; fixture/evidence directories already created",
+            "required_next_step": "Create implementation files and execute tests through independent review"
+          }
+        },
+        {
+          "recovered_at": "2026-12-17T09:34:43.766471+00:00",
+          "supervisor_role": "L2-CENTRAL-BOSS",
+          "new_worker_session_id": "50df5bea-7859-42dd-b8b9-e3b970e8a6fb",
+          "resumed_from_checkpoint_index": 3,
+          "resumed_from_step": 1,
+          "next_step": 2,
+          "state_payload": {
+            "status": "PARTIAL_IMPLEMENTATION_CLOSED_MID_REPAIR",
+            "artifacts": {
+              "rx_trace.py": "9d37dbd85e8e7b5560fb97273199b1b8e3be3f31dd990c87a47dbcd814cc534e",
+              "rx_scribe_gate.py": "15717b9da26bd229b8ae0fdbee93c5ec9e57f4b4f5f183ad745e80258ae7909f",
+              "rx_verify_v6.py": "3b35b7e70e994dea00745daaa70dc73520f5697cd9052759149ba9095c3cac5b",
+              "rx_clinical_schema_v2.json": "9d0aa7952791f2a5e798bf1a17b0e7c904b33ee016861d106e73666df9179c3b"
+            },
+            "parse_checks": "4/4 PASS",
+            "missing": [
+              "rx_trace_selftest.py",
+              "rx_scribe_gate_selftest.py",
+              "test results",
+              "independent verdict",
+              "integrated return"
+            ],
+            "next_step": "Finish selftest drivers and fixtures, run/repair tests, freeze and independently verify; no architecture redesign"
+          }
+        }
+      ],
+      "metadata": {
+        "packet_sha256": "09fe95d424bb41dec9e97ae8b52b3c55cb0ded37f95d7ecef60b3e265376f67f",
+        "protocol_sha256": "9fbe44bd979fa1515f4a5f1100939a6e53000686c0d2147ca0e9c22361843ac7",
+        "supersedes_execution_scope": [
+          "MED-RX-NEXT-01",
+          "L1-MEDICAL-2026-12-17-CALL-1135"
+        ],
+        "scope": "synthetic_non_clinical_implementation_only"
+      },
+      "created_at": "2026-12-17T07:26:04.237302+00:00",
+      "updated_at": "2026-12-17T11:56:29.766739+00:00",
+      "last_checkpoint": {
+        "checkpoint_index": 4,
+        "step_completed": 1,
+        "role_id": "L1-MEDICAL-BOSS",
+        "session_id": "50df5bea-7859-42dd-b8b9-e3b970e8a6fb",
+        "artifact_sha256": "6ba0a5ac3e2e6eb8595bc8847d9a9b53d2e5faf80a940cc15e39684e62d32efa",
+        "state_payload": {
+          "status": "L1_PROVIDER_429_FAILOVER_REQUIRED_PRESERVE_L0_AND_WORKERS",
+          "error": "HTTP 429 Too Many Requests",
+          "l0_preserved": "b988aedb-34de-44b6-a424-347d61ddfc1f",
+          "workers_preserved": [
+            "7d9329fd-9277-4128-bc66-d98c7966c026",
+            "be85f4ae-2396-44e4-960d-a0ed8bd7f1bb"
+          ],
+          "protocol_with_grok_addendum_sha256": "6ba0a5ac3e2e6eb8595bc8847d9a9b53d2e5faf80a940cc15e39684e62d32efa",
+          "required_next_step": "Replacement L1 supervises existing builders, additional addendum tests, freeze, independent W3 and return; no rebuild"
+        },
+        "saved_at": "2026-12-17T11:56:29.766739+00:00"
+      }
+    },
+    "MC-REV3-CLOSURE-02": {
+      "task_id": "MC-REV3-CLOSURE-02",
+      "lane": "mediacell",
+      "assigned_role": "L1-MEDIACELL-BOSS",
+      "parent_role": "L2-CENTRAL-BOSS",
+      "input_refs": [
+        "/Users/srujansai/Desktop/VS R&D CP/04_dispatch/outbox/L1-MEDIACELL-2026-12-17-REV3-CLOSURE-002.md"
+      ],
+      "output_path": "/Users/srujansai/Desktop/VS R&D CP/05_returns/mediacell/L2_MEDIACELL_REV3_CLOSURE_ACCEPTANCE_2026-12-17.json",
+      "acceptance_criteria": [
+        "79/79 deterministic PASS",
+        "fresh CRC 9/9",
+        "fresh restore 8/8",
+        "196=165 active+31 HOLD",
+        "external send remains owner/asset gated"
+      ],
+      "status": "COMPLETED_VERIFIED",
+      "checkpoints": [
+        {
+          "checkpoint_index": 1,
+          "step_completed": 5,
+          "role_id": "L2-CENTRAL-BOSS",
+          "session_id": "opencode-current-session",
+          "artifact_sha256": "50a5c3221ef8e2d05206a9afde5793e8fcca584cc3be5d21ca105786fd73b341",
+          "state_payload": {
+            "status": "COMPLETED_VERIFIED_MECHANICAL_STRUCTURED_PACKAGE",
+            "external_delivery": "BLOCKED_OWNER_ASSET_AND_OWNER_SEND",
+            "acceptance": "/Users/srujansai/Desktop/VS R&D CP/05_returns/mediacell/L2_MEDIACELL_REV3_CLOSURE_ACCEPTANCE_2026-12-17.json"
+          },
+          "saved_at": "2026-12-17T12:20:28.708209+00:00"
+        }
+      ],
+      "recovery_history": [],
+      "metadata": {
+        "final_zip_sha256": "516843ab23d54877b1525a1027147fa12ec1e7c9c7765887dde859e523e55c49",
+        "acceptance_sha256": "50a5c3221ef8e2d05206a9afde5793e8fcca584cc3be5d21ca105786fd73b341",
+        "scope": "mechanical_structured_package_only"
+      },
+      "created_at": "2026-12-17T12:20:28.707158+00:00",
+      "updated_at": "2026-12-17T12:20:28.708209+00:00",
+      "last_checkpoint": {
+        "checkpoint_index": 1,
+        "step_completed": 5,
+        "role_id": "L2-CENTRAL-BOSS",
+        "session_id": "opencode-current-session",
+        "artifact_sha256": "50a5c3221ef8e2d05206a9afde5793e8fcca584cc3be5d21ca105786fd73b341",
+        "state_payload": {
+          "status": "COMPLETED_VERIFIED_MECHANICAL_STRUCTURED_PACKAGE",
+          "external_delivery": "BLOCKED_OWNER_ASSET_AND_OWNER_SEND",
+          "acceptance": "/Users/srujansai/Desktop/VS R&D CP/05_returns/mediacell/L2_MEDIACELL_REV3_CLOSURE_ACCEPTANCE_2026-12-17.json"
+        },
+        "saved_at": "2026-12-17T12:20:28.708209+00:00"
+      }
+    }
+  },
+  "decisions": [],
+  "repair_tasks": []
+}

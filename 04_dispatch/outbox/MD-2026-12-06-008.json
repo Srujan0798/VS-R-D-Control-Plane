@@ -1,0 +1,50 @@
+{
+  "packet_id": "MD-2026-12-06-008",
+  "supersedes": null,
+  "source_event_id": "2026-12-06_md_007_verified_001",
+  "created_at": "2026-12-06T23:26:00+05:30",
+  "target_project": "medical_dataset",
+  "target_agent_id": "6fcf481c-b1a8-486e-87b2-c580fc25a84a",
+  "classification": "ROBUSTNESS_SIMULATION",
+  "priority": "MEDIUM",
+  "summary": "Srujan directed 2026-12-06 ~20:45 IST: do not stop, keep leads working (route change if a model runs out). MD-008 stress-tests the MD-007 viable precision shape (V2 no-repeat + V4a numeral-neighbour, together 6/6 FPs removed, 0 gold lost on the 26-file W3.3 replay) against broader stored evidence: the l2-family synthetic sets the W3.6a dev gate already measures (l2, selfcheck, stress, l2_v2, l2_v3, l2_v4, l2_v5, l2_v6 — holdout_v2 allowed only via the sanctioned _probe_w36a pattern if stored texts are used identically; l2_holdout_v3 FORBIDDEN as always). Read-only simulation: apply the V2+V4a suppression logic in probe code over stored texts, measure per-set span/leak deltas vs the live dea4fa66 control. NO detector edit; applying anything needs its own snapshot-before-gate packet plus Srujan's pending MD-005 deviation decision.",
+  "source_evidence": {
+    "prior_packet": "MD-2026-12-06-007 (L1-verified PASS): V2+V4a viable (6/6 FPs removed, gold lost 0, new spans 0) on 26-file replay; V4c NOT VIABLE (gold NAME_D lost 1); preregistration ordering stat-proven",
+    "gate_baseline": "W3.6a dev-gate pred spans per set on dea4fa66 (MD-005 §5.4, L1-verified vs 4b06953d baseline identical): l2 557, selfcheck 552, stress 549, l2_v2 587, l2_v3 176, l2_v4 449, l2_v5 429 leaks (<=7), l2_v6 756 pred / 1 leak, holdout_v2 135 pred / 0 leaks — control targets for this simulation where stored texts exist",
+    "detector_state": "work/scripts/redact_text.py dea4fa66f1d21ff919f73507d71f235a2e44a71d214d85a5eee92a51d80e45e9 live; snapshots candidate_4b06953d/ff49c9a7/dea4fa66 intact (L1-verified 23:26 IST packet design time)",
+    "method_precedent": "MD-006/MD-007 read-only replay pattern: live span_regions/recheck imported read-only, stored blank.wav/ASR artefacts, safe_run.sh + lockf heavy.lock, counts/codepoints only"
+  },
+  "instructions": [
+    "Step 0 (state check): confirm live detector sha256 dea4fa66...85a5 and snapshots intact; halt and report drift instead of simulating on an unregistered state. Then census stored texts: for each l2-family set (l2, selfcheck, stress, l2_v2, l2_v3, l2_v4, l2_v5, l2_v6, holdout_v2), state what stored text/ASR artefacts exist on disk (paths, counts, hashes) and whether the set is simulatable read-only. Sets without stored texts are reported NOT SIMULATABLE with evidence — never regenerated (no corpus/generator edits, no ASR re-runs beyond replaying stored audio exactly as MD-006/007 did if stored wav+transcript pairs exist).",
+    "Task 1 — Freeze the simulation rules before running: V2 (suppress NAME_P span iff any token core repeats inside it, per MD-006 §5 exact shape) and V4a (anchorless unique-core NAME_P span immediately followed by a numeral run, per MD-007 §3 preregistration) copied verbatim into this packet's preregistration snapshot (work/reviews/MD-2026-12-06-008_prereg.md, mtime+sha proof before simulation outputs). Combined config = V2+V4a as measured in MD-007. Any deviation in rule transcription = halt and report, don't improvise.",
+    "Task 2 — Control first. Replay live dea4fa66 (no suppression) over each simulatable set's stored texts via new probe code under work/scripts/ (NEW filenames only): report per-set span counts and leak counts (via dev_gate's own counting logic imported read-only, or _probe_w36a pattern for holdout_v2) and require exact match to MD-005 §5.4 dev-gate table values for that set (pred spans; leaks where the set's gold is stored). Any set whose control does not reproduce is excluded from variant claims and reported with the mismatch — never force-fit.",
+    "Task 3 — Variant measurement. Apply V2 alone, V4a alone, V2+V4a over the same stored texts: per set report spans removed (by category), spans added (must be 0 by construction — verify), leaks delta vs control, and any removed span that the dev-gate counts as a true find (gold loss) named by set/category/page-id counts only. Viability bar fixed now: a config is ROBUST-VIABLE only if gold finds lost = 0 AND leaks do not increase on every simulatable set; any gold loss or leak increase anywhere = NOT ROBUST for that config, verbatim.",
+    "Task 4 — Return to 05_returns/medical_dataset/MD-2026-12-06-008_return.md (CP) + in-checkout work/reviews/ copy byte-identical (cmp proof): Step 0 result, per-set simulatable/not-simulatable census, preregistration ordering proof (snapshot mtime/sha before simulation outputs), control reproduction table vs MD-005 §5.4, per-config delta tables, recommendation labelled recommendation only (incl. explicit non-presumption of Srujan's MD-005 deviation decision), sha256 ledger proving all five gate scripts byte-unchanged, STATUS rows via harness/log_status.sh (counts only) ."
+  ],
+  "acceptance_criteria": [
+    "Step 0 recorded (dea4fa66 + snapshots intact) or drift halted/reported; MD-005 deviation decision explicitly not presumed.",
+    "Per-set simulatable verdict from disk census (paths/counts/hashes); no corpus regenerated, no ASR re-run beyond MD-006/007 stored-audio replay pattern, holdout_v3 never touched (mtime proof).",
+    "Preregistration snapshot (verbatim V2/V4a shapes) mtime+sha precedes all simulation outputs; control reproduces MD-005 §5.4 pred/leak values per set before variant claims (mismatching set excluded + reported).",
+    "Per config (V2, V4a, V2+V4a): spans removed by category, gold finds lost, leaks delta per set — gold loss 0 AND leaks-not-increased required for ROBUST-VIABLE labels; losses verbatim otherwise.",
+    "All five gate scripts byte-unchanged at close (dea4fa66/96168d18/bff07285/8ea10e28/335b821d shas match MD-006 verified ledger); snapshots untouched; W3.4 closed (REAL_RUN_OPEN absent); counts/codepoints only, zero transcript/patient text in outputs; no downloads/pip/GPU/training/rm/push/Vinay contact."
+  ],
+  "deadline": null,
+  "dependencies": [
+    "Stored l2-family texts/ASR artefacts on disk (census in Step 0/Task 1 determines simulatable sets)",
+    "Live detector dea4fa66 imported read-only; MD-006/007 replay patterns (_probe_md006_variants.py, _probe_md007_variants.py as method references, not edit targets)",
+    "safe_run.sh + lockf heavy.lock etiquette for any stored-audio replay; CPU only"
+  ],
+  "excluded_scope": [
+    "No detector or gate-script edit of any kind — simulation in new probe files only.",
+    "No corpus/generator/ASR regeneration and no holdout_v3 access under any circumstances.",
+    "No application of V2/V4a (separate snapshot-before-gate packet, conditioned on Srujan's MD-005 decision).",
+    "No new precision shapes invented mid-packet: V2/V4a verbatim from MD-006/007 preregistrations only."
+  ],
+  "confidence": "medium",
+  "approval_required": false,
+  "delivery_status": "completed",
+  "acknowledged": true,
+  "l1_verification_event": "02_memory/events/2026-12-06_md_008_verified_001.json",
+  "return_path": "05_returns/medical_dataset/MD-2026-12-06-008_return.md",
+  "return_sha256": "41746e2e11ffaeecb789c275673a76c6a48b62672f6cb3f958e08d249fe9dd10"
+}

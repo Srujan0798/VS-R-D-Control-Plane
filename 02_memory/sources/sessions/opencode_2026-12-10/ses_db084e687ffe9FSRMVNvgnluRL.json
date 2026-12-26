@@ -1,0 +1,109 @@
+{
+  "info": {
+    "id": "ses_db084e687ffe9FSRMVNvgnluRL",
+    "projectID": "802d3c355ad3af433de72db980549e9f2afc72de",
+    "agent": "notools",
+    "model": {
+      "id": "subq-savant-1.4-free",
+      "providerID": "opencode",
+      "variant": "default"
+    },
+    "cost": 0,
+    "tokens": {
+      "input": 4494,
+      "output": 12,
+      "reasoning": 201,
+      "cache": {
+        "read": 896,
+        "write": 0
+      }
+    },
+    "outcome": "succeeded",
+    "time": {
+      "created": 1796629797242,
+      "updated": 1796629799957,
+      "busy": 1796629797267,
+      "idle": 1796629799075
+    },
+    "title": "ROUTE_OK routing check",
+    "location": {
+      "directory": "/Users/srujansai/Desktop/VS R&D CP"
+    }
+  },
+  "messages": [
+    {
+      "id": "msg_24f7b1989001A71B0FGn23ULgl",
+      "time": {
+        "created": 1796629797271
+      },
+      "text": "Reply with exact string ROUTE_OK",
+      "files": [],
+      "type": "user"
+    },
+    {
+      "id": "msg_24f7b199c001EgXoIiaHdWcQ7k",
+      "time": {
+        "created": 1796629797282,
+        "firstToken": 1796629798105,
+        "streamed": 1796629799055,
+        "completed": 1796629799071
+      },
+      "type": "assistant",
+      "agent": "notools",
+      "model": {
+        "id": "subq-savant-1.4-free",
+        "providerID": "opencode",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "native": {
+            "itemId": "rs_01a24f7b1c417acc8b46511eb93f0591",
+            "reasoningEncryptedContent": "rt1.0.mOIjZq5fVhViUNtJ4Grpk1Ywqg1ihb1keFm1/TmkWG91F/I1g87CGjwmLKr0F9YQw4g0ofNZ5eYUGyNtQ6KhgqKUwmOD3ZTmqVV5HioILco54vYtWZR1EkHnAW6EBExvIujQBgGSDZwU/rJYCo+auRkfrQ6l/GGpXhJx2ffFCbKtkRe0goN45Otk4OUt8EUDtnKwhb0YwXds8jQXI0wG3gIrf/LTkQyRqTQ6h2K1ImzxdXxkivcLA7yaQeriZxOS7hsUgjhfJuWeYI3R799I2yo/03l/me63OWgExv1mHF+dqrGD01ClKI6H/ALS95w53hBkGprn3nMzKt+R4AmZ5Rkg/TihMqn4nY+S4EoQynxRXnEbvu7PcWUKpqRvBarAbtuu2f+C"
+          },
+          "time": {
+            "created": 1796629798105,
+            "completed": 1796629799026
+          }
+        },
+        {
+          "type": "text",
+          "text": "ROUTE_OK",
+          "native": {
+            "itemId": "msg_01a24f7b1aec7f7ab02ff04c97f62f80",
+            "phase": "final_answer"
+          }
+        }
+      ],
+      "snapshot": {
+        "start": "99d8727806e9ca1acb8e524ab77135d6c9bc8692",
+        "end": "99d8727806e9ca1acb8e524ab77135d6c9bc8692",
+        "files": []
+      },
+      "finish": "stop",
+      "native": {
+        "responseId": "resp_01a24f7b1aeb76db9a2159745c1ed378"
+      },
+      "cost": 0,
+      "tokens": {
+        "input": 4404,
+        "output": 5,
+        "reasoning": 63,
+        "cache": {
+          "read": 512,
+          "write": 0
+        }
+      }
+    },
+    {
+      "id": "msg_24f7b20a3001S37ZbG1Ag7Po5B",
+      "time": {
+        "created": 1796629799075
+      },
+      "type": "idle",
+      "outcome": "succeeded"
+    }
+  ]
+}

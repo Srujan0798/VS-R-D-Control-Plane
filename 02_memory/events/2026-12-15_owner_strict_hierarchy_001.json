@@ -1,0 +1,22 @@
+{
+  "event_id": "2026-12-15_owner_strict_hierarchy_001",
+  "type": "owner_directive",
+  "recorded_at": "2026-12-15T12:00:00+05:30",
+  "provenance": "owner_typed_in_L2_session",
+  "raw_source": "02_memory/sources/owner_directives/2026-12-15/STRICT_L1_L0_WORKER_HIERARCHY.txt",
+  "required_chain": {
+    "L2": "Gives the complete project assignment and evidence access to the project L1 boss only; does not receive routine L0/worker messages or permissions.",
+    "L1": "Lives in the control-plane/project sources, reads calls/chats/details directly, derives the next whole work package, creates and directs L0, handles recovery and safe permissions, and contacts L2 only on whole verified completion or genuine owner blocker.",
+    "L0": "Receives the full sub-project from L1, decomposes and directs workers, checks completeness and quality repeatedly until the whole assigned part is excellent, then reports only to L1.",
+    "workers": "Execute bounded tasks and report actual outputs only to L0."
+  },
+  "implementation": {
+    "autonomy_protocol": "04_dispatch/central/AUTONOMOUS_L1_SUPERVISOR_PROTOCOL_2026-12-15.md",
+    "zee_schedule": "69da1f4a",
+    "mediacell_schedule": "4a43af62",
+    "medical_schedule": "77a0871b",
+    "old_l2_heartbeat_cb4558f2": "deleted",
+    "medical_immediate_run_agent": "15be29f7-e914-48fe-88d6-80257aa457e5"
+  },
+  "hard_limits": "No external send, no patient-content exposure, no rm/git push, no duplicate healthy workers, no unsupported completion."
+}

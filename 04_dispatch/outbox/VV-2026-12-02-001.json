@@ -9,12 +9,12 @@
   "classification": "ASSIGNMENT",
   "summary": "Phase 0 for South (canonical Hack7 source): recoverable snapshot plus read-only Hack7 source audit, then a written Phase 1 upgrade plan for Srujan's approval. No modification of the existing harness.",
   "source_evidence": [
-    "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/08_prompts/FINAL_VS_RDCP_HANDOFF.md sections C, D (Phase 0, Phase 1), H",
-    "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/09_hack7_adaptation/HACK7_MASTER_SPEC.md",
-    "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/09_hack7_adaptation/SOUTH_FIRST_HACK7_ROADMAP.md",
-    "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/09_hack7_adaptation/HACK7_SOURCE_AUDIT.md",
-    "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/09_hack7_adaptation/SOUTH_HACK7_ACCEPTANCE_GATE.md",
-    "/Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/09_hack7_adaptation/HACK7_30_ITEM_CATALOGUE.md",
+    "/Users/srujansai/Desktop/VS R&D CP/08_prompts/FINAL_VS_RDCP_HANDOFF.md sections C, D (Phase 0, Phase 1), H",
+    "/Users/srujansai/Desktop/VS R&D CP/09_hack7_adaptation/HACK7_MASTER_SPEC.md",
+    "/Users/srujansai/Desktop/VS R&D CP/09_hack7_adaptation/SOUTH_FIRST_HACK7_ROADMAP.md",
+    "/Users/srujansai/Desktop/VS R&D CP/09_hack7_adaptation/HACK7_SOURCE_AUDIT.md",
+    "/Users/srujansai/Desktop/VS R&D CP/09_hack7_adaptation/SOUTH_HACK7_ACCEPTANCE_GATE.md",
+    "/Users/srujansai/Desktop/VS R&D CP/09_hack7_adaptation/HACK7_30_ITEM_CATALOGUE.md",
     "L1 observation 2026-12-02 23:04 IST: HEAD b6b17a667975507deae2ee209542b49cb1fb0bbc on main, 241 porcelain entries",
     "User instruction 2026-12-02: South is the canonical Hack7 source and must be completed first; preserve the 30-plugin harness; integrate M1-M7, F8-F9, dual layer, A1-A7, P01-P12"
   ],
@@ -29,7 +29,7 @@
     "Draft the Phase 1 plan (proposal only): exact files to preserve, integrate and modify; where the versioned generic Hack7 core lives vs the Vault Vision OCR adapter; dev-time vs product-time split; how each SOUTH_HACK7_ACCEPTANCE_GATE item will be evidenced; worker tasks with owner, scope, verification command, timeout/retry and risk.",
     "Read-only OpenCode workers are allowed for inventory. Verify the provider first (harness/bench/BENCH_INVALID_2026-11-17.md records a MiniMax 429). Name no model in a block.",
     "Report conflicts, do not resolve them: e.g. AGENTS.md says 'Vinay is a peer, not a boss' (2026-10-21) while the handoff says Vinay provides business/commercial direction.",
-    "Return: write /Users/srujansai/Desktop/VS R&D CP/VaultStack-RD-Control-Plane/05_returns/vault_vision/VV-2026-12-02-001_return.md per 05_returns/RETURN_PROTOCOL.md, then message vs-r-d-cp-78. First reply now: ACK accepted or blocked, plus your planned first step."
+    "Return: write /Users/srujansai/Desktop/VS R&D CP/05_returns/vault_vision/VV-2026-12-02-001_return.md per 05_returns/RETURN_PROTOCOL.md, then message vs-r-d-cp-78. First reply now: ACK accepted or blocked, plus your planned first step."
   ],
   "acceptance_criteria": [
     "Snapshot manifest exists with HEAD, porcelain count, per-file sha256, copy path + sha256, and the listing command output.",

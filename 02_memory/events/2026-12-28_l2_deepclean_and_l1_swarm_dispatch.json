@@ -204,24 +204,50 @@
         "deliverable": "3/25 failed chunks recovered (chunks 00, 01, 05) \u2014 semantic coverage 14/39 -> 17/39",
         "honest_limit": "agent stopped claiming to continue in background; background agents do not persist after stopping \u2014 22 chunks remain undone, need re-dispatch",
         "l2_note": "Re-dispatch remaining 22 chunks in one batch (not one-at-a-time) or switch to Gemini backend if GEMINI_API_KEY available"
+      },
+      {
+        "agent": "L1-B-L0-WORK-ORDER",
+        "returned_at": "2026-12-28T04:55:00+05:30",
+        "deliverable": "docs/L0_WORK_ORDER_TB_V2.md (10,591 bytes, verified on disk) \u2014 W1-W4 sequence, per-deliverable acceptance tests, provenance RESOLVED incorporated, hash gate 'unchanged from wave start'"
+      },
+      {
+        "agent": "GRAPHIFY-COMPLETE",
+        "returned_at": "2026-12-28T05:20:00+05:30",
+        "deliverable": "graphify-out semantic layer COMPLETE: 97 chunk fragments merged, 92 semantic nodes + 50 edges; full re-cluster 197 components; GRAPH_REPORT.md regenerated with honest skip disclosure (54 images vision-rate-limited, 1 PDF no extractor)",
+        "l2_note": "Graph now text-complete. Vision layer pending rate-limit reset (--update re-run). PDF needs pypdf install."
+      },
+      {
+        "agent": "RAW-CORPUS-EXTRACT",
+        "returned_at": "2026-12-28T05:50:00+05:30",
+        "deliverable": "docs/sources/RAW_CORPUS_THEMEB_EXTRACTION_2026-12-28.md (3118 bytes, verified on disk) \u2014 full coverage 93,185/93,185 lines scanned",
+        "verified": [
+          "file on disk 3118 bytes",
+          "12 items extracted with line numbers + verbatim quotes",
+          "coverage tally complete",
+          "5 critical cases confirmed NOT PRESENT in corpus pre-Vinay-27/12 (the critical cases are Vinay's 27/12 directive, historical only)"
+        ],
+        "key_findings": [
+          "Nilesh (64034, 64028, 72960, 73032): UI build requested (14-15 Dec) \u2014 'It would be better if you could build a basic ui also'; VaultStack hosting request; port notification for testing. These are LIVE client requests not yet actioned in V2 scope.",
+          "Nilesh (64042): accuracy-first constraint \u2014 'first is the things we have implemented has to be accurate'.",
+          "Owner (90633): production-level requirement \u2014 'make production-level ones man, no some AI/agent generated slop'.",
+          "Owner (92423/92428): priority order Video Finder first, close one thing.",
+          "IMPORTANT: the 5 Vinay critical cases do NOT exist anywhere in raw.md pre-27/12 \u2014 they're purely the 27/12 WhatsApp directive. The extraction confirms they're new, not historical.",
+          "Credentials redacted by line reference per security policy."
+        ],
+        "l2_note": "Nilesh's UI request (64034) is a gap \u2014 client asked for 'a basic UI' and V2 is retrieval-only. L1-B should consider a UI spike. VP: 'Do not stop Theme B because of Nilesh's repository' (71711) \u2014 note Nilesh repo availability remains unresolved."
       }
     ],
     "in_flight": [
       {
-        "agent": "RAW-CORPUS-EXTRACT",
-        "dispatched_at": "2026-12-28T04:12:00+05:30",
-        "task": "Mine all 93,177 lines of raw.md + raw_refined.md for Theme B queries/directives/constraints/critical cases -> docs/sources/RAW_CORPUS_THEMEB_EXTRACTION_2026-12-28.md",
-        "purpose": "Owner's restimulate-2000+-messages directive"
+        "agent": "L0-BUILD-WAVE-TB-V2",
+        "dispatched_at": "2026-12-28T05:00:00+05:30",
+        "task": "Execute L0_WORK_ORDER_TB_V2.md W1-W4: D1 schema migration, D2 decomposer, D3 filter engine (120 recipes), D4 narrative LGM, D5 synopsis, D6 snapper, D7 eval harness; full-wave gate incl. 90 pre-existing tests + sealed-baseline sha unchanged",
+        "authority": "L2 accepted L1-B contract -> L1-B issued work order -> L0 executes"
       },
       {
-        "agent": "GRAPHIFY-COMPLETE",
-        "dispatched_at": "2026-12-28T04:40:00+05:30",
-        "task": "Extract remaining ~24 uncovered files into new chunk fragments 19+, batch mode"
-      },
-      {
-        "agent": "L1-B-L0-DISPATCH",
-        "dispatched_at": "2026-12-28T04:40:00+05:30",
-        "task": "L1-B resumed: compose L0_WORK_ORDER_TB_V2.md (D3 filter engine first per Vinay directive), start L0 execution or report block"
+        "agent": "CAPTION-SWEEP-FULL",
+        "dispatched_at": "2026-12-28T05:15:00+05:30",
+        "task": "555-frame qwen2.5vl caption sweep into data/tb_v2_staging/captions_local.sqlite3 (~58 min CPU); smoke test 6/6 ok, avg 6.3s/frame; enables F-class critical cases on authorized Blender + local content"
       }
     ]
   },

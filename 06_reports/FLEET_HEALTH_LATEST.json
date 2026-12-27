@@ -118,5 +118,37 @@
   },
   "agent_liveness": "NOT PROBEABLE FROM SCRIPT \u2014 the tick reads it via list_agents",
   "alerts": [],
-  "clean": true
+  "clean": true,
+  "updated_at": "2026-12-28T05:40:00+05:30",
+  "updated_by": "VS-L2-ORCHESTRATOR",
+  "disk": {
+    "total": "460Gi",
+    "used": "295Gi",
+    "free": "115Gi",
+    "note": "498.25GB baseline, ~108GiB freed 2026-12-28"
+  },
+  "swarm_2026_12_28": {
+    "returned_verified": [
+      "L1-B",
+      "L1-A",
+      "L1-SB",
+      "L1-SOUTH",
+      "L1-MED+MC",
+      "RESEARCH",
+      "GRAPHIFY(partial->complete)"
+    ],
+    "in_flight": [
+      "L0-BUILD-WAVE-TB-V2 (D1-D7)",
+      "CAPTION-SWEEP-FULL (555 frames)",
+      "RAW-CORPUS-EXTRACT (93k lines)"
+    ],
+    "event": "02_memory/events/2026-12-28_l2_deepclean_and_l1_swarm_dispatch.json"
+  },
+  "theme_b": {
+    "v1": "verified exit 0, accepted service intact",
+    "v2": "contract issued, work order issued, L0 build wave dispatched",
+    "captions": "qwen2.5vl sweep running, 6.3s/frame CPU",
+    "graph": "text-complete, 197 components",
+    "production": "BLOCKED_CORPUS_NOT_AUTHORIZED_OR_PRESENT"
+  }
 }

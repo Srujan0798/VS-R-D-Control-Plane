@@ -119,7 +119,7 @@
   "agent_liveness": "NOT PROBEABLE FROM SCRIPT \u2014 the tick reads it via list_agents",
   "alerts": [],
   "clean": true,
-  "updated_at": "2026-12-28T05:40:00+05:30",
+  "updated_at": "2026-12-28T06:00:00+05:30",
   "updated_by": "VS-L2-ORCHESTRATOR",
   "disk": {
     "total": "460Gi",
@@ -146,9 +146,10 @@
   },
   "theme_b": {
     "v1": "verified exit 0, accepted service intact",
-    "v2": "contract issued, work order issued, L0 build wave dispatched",
-    "captions": "qwen2.5vl sweep running, 6.3s/frame CPU",
+    "v2": "contract issued, work order issued, L0 build wave W1 (D1 schema migration) DONE + independently verified by L1-B (92/92 suite, sealed baselines intact, migration idempotent), W2 (D3 filter engine \u2225 D2 decomposer) running",
+    "captions": "qwen2.5vl sweep 326/561, ~6s/frame CPU, F-class labels layer being fed",
     "graph": "text-complete, 197 components",
-    "production": "BLOCKED_CORPUS_NOT_AUTHORIZED_OR_PRESENT"
+    "production": "BLOCKED_CORPUS_NOT_AUTHORIZED_OR_PRESENT",
+    "nilesh_ui": "RESOLVED: frontend/ + hosting_app.py serve existing UI; V2 retrieval-only, no gap"
   }
 }

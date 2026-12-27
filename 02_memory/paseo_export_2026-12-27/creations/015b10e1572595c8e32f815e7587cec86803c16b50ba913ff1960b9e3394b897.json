@@ -1,0 +1,129 @@
+{
+  "fingerprint": "REDACTED_BY_VALUE_SHAPE",
+  "inFlight": null,
+  "snapshot": {
+    "kind": "agent",
+    "idempotencyKey": "5d3e25de-861b-422e-bd12-d612543ff51d",
+    "revision": 3,
+    "phase": "completed",
+    "error": null,
+    "workspaceId": "wks_f58abdbbc5f24529",
+    "agentId": "13c64de7-b15d-4f39-be57-3728f15668dc",
+    "agent": {
+      "id": "13c64de7-b15d-4f39-be57-3728f15668dc",
+      "provider": "opencode",
+      "cwd": "/Users/srujansai/Desktop/RAGRL",
+      "workspaceId": "wks_f58abdbbc5f24529",
+      "model": "minimax-coding-plan/MiniMax-M3",
+      "thinkingOptionId": null,
+      "effectiveThinkingOptionId": null,
+      "runtimeInfo": {
+        "provider": "opencode",
+        "sessionId": "ses_db63f4413ffeKpqs0lMk3mjQPU",
+        "model": "minimax-coding-plan/MiniMax-M3",
+        "thinkingOptionId": null,
+        "modeId": "build"
+      },
+      "createdAt": "2026-12-06T05:08:18.389Z",
+      "updatedAt": "2026-12-06T05:08:18.412Z",
+      "lastUserMessageAt": null,
+      "status": "running",
+      "activeTurn": {
+        "turnId": "opencode-turn-f9194558-8f9d-4636-b7b4-a4d335942bb9-0",
+        "startedAt": "2026-12-06T05:08:18.412Z"
+      },
+      "capabilities": {
+        "supportsStreaming": true,
+        "supportsSessionPersistence": true,
+        "supportsSessionListing": true,
+        "supportsDynamicModes": true,
+        "supportsMcpServers": true,
+        "supportsReasoningStream": true,
+        "supportsToolInvocations": true,
+        "supportsRewindConversation": false,
+        "supportsRewindFiles": false,
+        "supportsRewindBoth": true
+      },
+      "currentModeId": "build",
+      "availableModes": [
+        {
+          "id": "build",
+          "label": "Build",
+          "icon": "Bot",
+          "description": "The default agent. Executes tools based on configured permissions."
+        },
+        {
+          "id": "plan",
+          "label": "Plan",
+          "icon": "Bot",
+          "description": "Plan mode. Disallows all edit tools."
+        },
+        {
+          "id": "local",
+          "label": "Local",
+          "icon": "Bot",
+          "description": "Lightweight local-agent mode for 24GB machines. Fewer tools = smaller prompt = MLX models fit."
+        },
+        {
+          "id": "minus1rc-uni",
+          "label": "Minus1rc-uni",
+          "icon": "Bot",
+          "description": "Srujan's replica. Writes in his measured register and enforces his rules. Use for any project when the work is to write, rule, close or reply in his voice. Not a coding agent for general work."
+        },
+        {
+          "id": "notools",
+          "label": "Notools",
+          "icon": "Bot",
+          "description": "A pure text-only agent with no tools enabled. For models that don't support tool calling."
+        },
+        {
+          "id": "ragrl-lead",
+          "label": "Ragrl-lead",
+          "icon": "Bot",
+          "description": "Takes one ACTIVE block from the RAGRL board at PASTES.md, does the work we keep, and delegates code, verification and web work to the other workers."
+        }
+      ],
+      "features": [
+        {
+          "type": "toggle",
+          "id": "auto_accept",
+          "label": "Auto Accept",
+          "description": "Automatically approves OpenCode tool permission prompts.",
+          "tooltip": "Auto accept permission prompts",
+          "icon": "shield-check",
+          "value": false
+        }
+      ],
+      "options": {},
+      "controls": [
+        {
+          "type": "toggle",
+          "key": "auto_accept",
+          "label": "Auto Accept",
+          "description": "Automatically approves OpenCode tool permission prompts.",
+          "tooltip": "Auto accept permission prompts",
+          "icon": "shield-check"
+        }
+      ],
+      "pendingPermissions": [],
+      "persistence": {
+        "provider": "opencode",
+        "sessionId": "ses_db63f4413ffeKpqs0lMk3mjQPU",
+        "nativeHandle": "ses_db63f4413ffeKpqs0lMk3mjQPU",
+        "metadata": {
+          "cwd": "/Users/srujansai/Desktop/RAGRL",
+          "modeId": "build",
+          "model": "minimax-coding-plan/MiniMax-M3"
+        }
+      },
+      "title": "Reply with exactly one word: OK",
+      "labels": {},
+      "metadata": {},
+      "archivedAt": null,
+      "usageScopeKey": "74e8ec12-73db-48fd-8795-04541eac937c:minimax-coding-plan/MiniMax-M3",
+      "requiresAttention": false,
+      "attentionReason": null,
+      "attentionTimestamp": null
+    }
+  }
+}

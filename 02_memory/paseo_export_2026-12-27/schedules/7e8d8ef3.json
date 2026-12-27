@@ -1,0 +1,34 @@
+{
+  "id": "7e8d8ef3",
+  "name": "V8-FreeLLM-Qwen397-Reset-Check",
+  "prompt": "V8 single FreeLLMAPI qwen3.5-397b reset check. The backend supplied retryAtMs 1797408000001 (2026-12-16T08:00:00.001Z). Without printing credentials, make one minimal request to that exact model through http://127.0.0.1:31415/v1/chat/completions. Record HEALTHY or RATE_LIMITED with any fresh Retry-After; do not retry in a loop. Update 04_dispatch/provider_audits/freellmapi_priority_recheck_latest.json and the provider dashboard. Keep unrelated work unchanged.",
+  "cadence": {
+    "type": "cron",
+    "expression": "5 8 * * *",
+    "timezone": "UTC"
+  },
+  "target": {
+    "type": "agent",
+    "agentId": "2a3aa31c-bfa3-4bac-8c7e-f7277890d696"
+  },
+  "status": "completed",
+  "createdAt": "2026-12-16T04:06:31.569Z",
+  "updatedAt": "2026-12-16T08:31:43.623Z",
+  "nextRunAt": null,
+  "lastRunAt": "2026-12-16T08:31:43.623Z",
+  "pausedAt": null,
+  "expiresAt": null,
+  "maxRuns": 1,
+  "runs": [
+    {
+      "id": "d33d806e-e556-45d1-a2f9-634255f2ac1c",
+      "scheduledFor": "2026-12-16T08:05:00.000Z",
+      "startedAt": "2026-12-16T08:10:20.649Z",
+      "endedAt": "2026-12-16T08:31:43.623Z",
+      "status": "succeeded",
+      "agentId": "2a3aa31c-bfa3-4bac-8c7e-f7277890d696",
+      "output": "`qwen3.5-397b` is **still rate-limited** (`429`), so it remains ineligible for routing. The backend supplied a fresh 624-second cooldown. I scheduled one follow-up at **08:38 UTC** (`4ca0b66a`) and recorded the result in both provider audit files. No other work was changed.",
+      "error": null
+    }
+  ]
+}

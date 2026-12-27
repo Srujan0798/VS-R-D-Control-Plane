@@ -1,0 +1,151 @@
+{
+  "fingerprint": "REDACTED_BY_VALUE_SHAPE",
+  "inFlight": null,
+  "snapshot": {
+    "kind": "agent",
+    "idempotencyKey": "7f545d71-5131-4985-8fc7-f44a321ac531",
+    "revision": 3,
+    "phase": "completed",
+    "error": null,
+    "workspaceId": "wks_b6bb33db51071719",
+    "agentId": "58b12f24-2c94-42ba-ab1c-cfd40bc7fb2b",
+    "agent": {
+      "id": "58b12f24-2c94-42ba-ab1c-cfd40bc7fb2b",
+      "provider": "codex",
+      "cwd": "/Users/srujansai/Desktop/ZEE",
+      "workspaceId": "wks_b6bb33db51071719",
+      "model": "gpt-6-luna",
+      "thinkingOptionId": null,
+      "effectiveThinkingOptionId": "medium",
+      "runtimeInfo": {
+        "provider": "codex",
+        "sessionId": null,
+        "model": "gpt-6-luna",
+        "thinkingOptionId": "medium",
+        "modeId": "auto",
+        "extra": {
+          "collaborationMode": "Default"
+        }
+      },
+      "createdAt": "2026-12-17T11:49:20.777Z",
+      "updatedAt": "2026-12-17T11:49:20.970Z",
+      "lastUserMessageAt": null,
+      "status": "running",
+      "activeTurn": {
+        "turnId": "codex-turn-84eb2eb7-fd7f-455e-a532-3ca6894c6de2-0",
+        "startedAt": "2026-12-17T11:49:20.969Z"
+      },
+      "capabilities": {
+        "supportsStreaming": true,
+        "supportsSessionPersistence": true,
+        "supportsSessionListing": true,
+        "supportsDynamicModes": false,
+        "supportsMcpServers": true,
+        "supportsAppendSystemPrompt": true,
+        "supportsReasoningStream": true,
+        "supportsToolInvocations": true,
+        "supportsRewindConversation": true,
+        "supportsRewindFiles": false,
+        "supportsRewindBoth": false,
+        "supportsActiveTurnSteering": true
+      },
+      "currentModeId": "auto",
+      "availableModes": [
+        {
+          "id": "auto",
+          "label": "Default Permissions",
+          "description": "Edit files and run commands with Codex's default approval flow."
+        },
+        {
+          "id": "auto-review",
+          "label": "Auto-review",
+          "description": "Same workspace-write permissions as Default, but eligible `on-request` approvals are routed through the auto-reviewer subagent."
+        },
+        {
+          "id": "full-access",
+          "label": "Full Access",
+          "description": "Edit files, run commands, and access the network without additional prompts."
+        }
+      ],
+      "features": [
+        {
+          "type": "select",
+          "id": "service_tier",
+          "label": "Speed",
+          "description": "Choose processing speed. Faster tiers increase usage.",
+          "tooltip": "Select speed",
+          "icon": "zap",
+          "desktopTrigger": "icon",
+          "value": "default",
+          "options": [
+            {
+              "id": "default",
+              "label": "Normal",
+              "isDefault": true
+            },
+            {
+              "id": "flex",
+              "label": "Flex"
+            }
+          ]
+        },
+        {
+          "type": "toggle",
+          "id": "plan_mode",
+          "label": "Plan",
+          "description": "Switch Codex into planning-only collaboration mode",
+          "tooltip": "Toggle plan mode",
+          "icon": "list-todo",
+          "value": false
+        }
+      ],
+      "options": {},
+      "controls": [
+        {
+          "type": "select",
+          "key": "service_tier",
+          "label": "Speed",
+          "description": "Choose processing speed. Faster tiers increase usage.",
+          "tooltip": "Select speed",
+          "icon": "zap",
+          "desktopTrigger": "icon",
+          "defaultValue": "default",
+          "choices": [
+            {
+              "value": "default",
+              "label": "Normal"
+            },
+            {
+              "value": "flex",
+              "label": "Flex"
+            }
+          ]
+        },
+        {
+          "type": "toggle",
+          "key": "plan_mode",
+          "label": "Plan",
+          "description": "Switch Codex into planning-only collaboration mode",
+          "tooltip": "Toggle plan mode",
+          "icon": "list-todo"
+        }
+      ],
+      "pendingPermissions": [],
+      "persistence": null,
+      "title": "ZEE-A-R3-W2-PARIMAMEDI",
+      "labels": {
+        "paseo.parent-agent-id": "c2dd7913-e699-4758-b431-68de8fd628ad"
+      },
+      "metadata": {},
+      "archivedAt": null,
+      "usageScopeKey": "ac0b2601-f766-4aff-9aea-2b94e8d52bf2:gpt-6-luna",
+      "requiresAttention": false,
+      "attentionReason": null,
+      "attentionTimestamp": null,
+      "backgroundWork": {
+        "count": 0
+      },
+      "waitingOn": 0
+    }
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "fingerprint": "REDACTED_BY_VALUE_SHAPE",
+  "inFlight": null,
+  "snapshot": {
+    "kind": "agent",
+    "idempotencyKey": "3dfa1bd1-5fe4-4b2b-8f46-c7c53d4e3f8b",
+    "revision": 3,
+    "phase": "completed",
+    "error": null,
+    "workspaceId": "wks_5ea7ef57c382815c",
+    "agentId": "0dfe086b-5ef7-4e38-a7c6-d8fedd4ba886",
+    "agent": {
+      "id": "0dfe086b-5ef7-4e38-a7c6-d8fedd4ba886",
+      "provider": "opencode",
+      "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+      "workspaceId": "wks_5ea7ef57c382815c",
+      "model": "freellmapi/nemotron-3-ultra-550b",
+      "thinkingOptionId": null,
+      "effectiveThinkingOptionId": "default",
+      "runtimeInfo": {
+        "provider": "opencode",
+        "sessionId": "ses_d829a39c2ffe0sHoXIIIohw4M3",
+        "model": "freellmapi/nemotron-3-ultra-550b",
+        "thinkingOptionId": "default",
+        "modeId": "build"
+      },
+      "createdAt": "2026-12-16T05:49:11.637Z",
+      "updatedAt": "2026-12-16T05:49:11.669Z",
+      "lastUserMessageAt": null,
+      "status": "running",
+      "activeTurn": {
+        "turnId": "ea8a71f4-e4a2-4bda-b502-1c16b90e2445",
+        "startedAt": "2026-12-16T05:49:11.668Z"
+      },
+      "capabilities": {
+        "supportsStreaming": true,
+        "supportsSessionPersistence": true,
+        "supportsSessionListing": true,
+        "supportsDynamicModes": true,
+        "supportsMcpServers": true,
+        "supportsAppendSystemPrompt": true,
+        "supportsReasoningStream": true,
+        "supportsToolInvocations": true,
+        "supportsRewindBoth": true,
+        "supportsRewindConversation": true,
+        "supportsRewindFiles": false,
+        "supportsActiveTurnSteering": true
+      },
+      "currentModeId": "build",
+      "availableModes": [
+        {
+          "id": "build",
+          "label": "Build",
+          "description": "The default agent. Executes tools based on configured permissions."
+        },
+        {
+          "id": "plan",
+          "label": "Plan",
+          "description": "Read-only agent for exploring the codebase and planning work before implementation."
+        },
+        {
+          "id": "local",
+          "label": "local",
+          "description": "Lightweight local-agent mode for 24GB machines. Fewer tools = smaller prompt = MLX models fit."
+        },
+        {
+          "id": "minus1rc-uni",
+          "label": "minus1rc-uni",
+          "description": "Srujan's replica. Writes in his measured register and enforces his rules. Use for any project when the work is to write, rule, close or reply in his voice. Not a coding agent for general work."
+        },
+        {
+          "id": "notools",
+          "label": "notools",
+          "description": "A pure text-only agent with no tools enabled. For models that don't support tool calling."
+        }
+      ],
+      "features": [
+        {
+          "type": "toggle",
+          "id": "auto_accept",
+          "label": "Auto-accept",
+          "value": false
+        }
+      ],
+      "options": {},
+      "controls": [
+        {
+          "type": "toggle",
+          "key": "auto_accept",
+          "label": "Auto-accept"
+        }
+      ],
+      "pendingPermissions": [],
+      "persistence": {
+        "provider": "opencode",
+        "sessionId": "ses_d829a39c2ffe0sHoXIIIohw4M3",
+        "nativeHandle": "ses_d829a39c2ffe0sHoXIIIohw4M3",
+        "metadata": {
+          "provider": "opencode",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "freellmapi/nemotron-3-ultra-550b",
+          "title": "MC7-ROUND2-REVIEWER genuine independent content review"
+        }
+      },
+      "title": "MC7-ROUND2-REVIEWER genuine independent content review",
+      "labels": {
+        "paseo.parent-agent-id": "2f09c361-4dd1-452d-9d66-b26508cecc5e"
+      },
+      "metadata": {},
+      "archivedAt": null,
+      "usageScopeKey": "e286c717-3e21-4c72-8689-f90b01d645f3:freellmapi/nemotron-3-ultra-550b",
+      "requiresAttention": false,
+      "attentionReason": null,
+      "attentionTimestamp": null,
+      "backgroundWork": {
+        "count": 0
+      },
+      "waitingOn": 0
+    }
+  }
+}

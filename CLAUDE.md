@@ -34,7 +34,7 @@ This control-plane workspace hosts **L2 (`VS-L2-ORCHESTRATOR`)** alongside the *
 | `Media Second Brain` (`P05`) | `/Users/srujansai/Desktop/Media Second Brain` | ACTIVE — evolve (contract/adapter/verifier work; separate from `MediaCell`) |
 | `Medical Dataset` (`MED-RX-05`) | `/Users/srujansai/Desktop/Med Dataset` | CLOSING / OWNER-GATED (Track 1 Bengali audio closed; Track 2 `MED-RX-05` owner-gated) |
 | `MediaCell` (`P04`) | `/Users/srujansai/Desktop/mediaCell` | CLOSING / OWNER-GATED (manifest 1,244/1,244 OK; rights 10/10 & send owner-gated; 1 doc errata pass then stand down) |
-| `Vault Vision` (`South` / `Vajrastra`) | `/Users/srujansai/Desktop/South` | **HOLD** — preserve Hack7 canonical source; no swarm |
+| `Vault Vision` (`South` / `Vajrastra`) | `/Users/srujansai/Desktop/South` | **ACTIVE — evolve** (activated 27 Dec owner directive `O-1250`; Hack7 model-agnostic evolution, capability registry, memory layer, benchmark) |
 | `RAG-RL` | `/Users/srujansai/Desktop/RAGRL` | **HOLD** — preserve checkpoints/backups; no swarm |
 
 ## Call & Source Governance

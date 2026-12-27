@@ -1,0 +1,121 @@
+{
+  "fingerprint": "REDACTED_BY_VALUE_SHAPE",
+  "inFlight": null,
+  "snapshot": {
+    "kind": "agent",
+    "idempotencyKey": "1762cd81-93d2-444e-8c80-187ee514de38",
+    "revision": 3,
+    "phase": "completed",
+    "error": null,
+    "workspaceId": "wks_ce5d295067b6a3e4",
+    "agentId": "9f9da272-ad97-4344-a162-50e1b459990c",
+    "agent": {
+      "id": "9f9da272-ad97-4344-a162-50e1b459990c",
+      "provider": "opencode",
+      "cwd": "/Users/srujansai/Desktop/RAGRL",
+      "workspaceId": "wks_ce5d295067b6a3e4",
+      "model": "nvidia-agentic/nvidia/nemotron-3-ultra-550b-a55b",
+      "thinkingOptionId": null,
+      "effectiveThinkingOptionId": "default",
+      "runtimeInfo": {
+        "provider": "opencode",
+        "sessionId": "ses_db60eb63effeuGd2v2kvl5DBjX",
+        "model": "nvidia-agentic/nvidia/nemotron-3-ultra-550b-a55b",
+        "thinkingOptionId": "default",
+        "modeId": "build"
+      },
+      "createdAt": "2026-12-06T06:01:19.582Z",
+      "updatedAt": "2026-12-06T06:01:19.595Z",
+      "lastUserMessageAt": null,
+      "status": "running",
+      "activeTurn": {
+        "turnId": "1f8ee662-3bd5-415f-8d1e-9460c0ae93cf",
+        "startedAt": "2026-12-06T06:01:19.595Z"
+      },
+      "capabilities": {
+        "supportsStreaming": true,
+        "supportsSessionPersistence": true,
+        "supportsSessionListing": true,
+        "supportsDynamicModes": true,
+        "supportsMcpServers": true,
+        "supportsReasoningStream": true,
+        "supportsToolInvocations": true,
+        "supportsRewindBoth": true,
+        "supportsRewindConversation": true,
+        "supportsRewindFiles": false
+      },
+      "currentModeId": "build",
+      "availableModes": [
+        {
+          "id": "build",
+          "label": "Build",
+          "description": "The default agent. Executes tools based on configured permissions."
+        },
+        {
+          "id": "plan",
+          "label": "Plan",
+          "description": "Read-only agent for exploring the codebase and planning work before implementation."
+        },
+        {
+          "id": "local",
+          "label": "local",
+          "description": "Lightweight local-agent mode for 24GB machines. Fewer tools = smaller prompt = MLX models fit."
+        },
+        {
+          "id": "minus1rc-uni",
+          "label": "minus1rc-uni",
+          "description": "Srujan's replica. Writes in his measured register and enforces his rules. Use for any project when the work is to write, rule, close or reply in his voice. Not a coding agent for general work."
+        },
+        {
+          "id": "notools",
+          "label": "notools",
+          "description": "A pure text-only agent with no tools enabled. For models that don't support tool calling."
+        },
+        {
+          "id": "ragrl-lead",
+          "label": "ragrl-lead",
+          "description": "Takes one ACTIVE block from the RAGRL board at PASTES.md, does the work we keep, and delegates code, verification and web work to the other workers."
+        }
+      ],
+      "features": [
+        {
+          "type": "toggle",
+          "id": "auto_accept",
+          "label": "Auto-accept",
+          "value": false
+        }
+      ],
+      "options": {},
+      "controls": [
+        {
+          "type": "toggle",
+          "key": "auto_accept",
+          "label": "Auto-accept"
+        }
+      ],
+      "pendingPermissions": [],
+      "persistence": {
+        "provider": "opencode",
+        "sessionId": "ses_db60eb63effeuGd2v2kvl5DBjX",
+        "nativeHandle": "ses_db60eb63effeuGd2v2kvl5DBjX",
+        "metadata": {
+          "provider": "opencode",
+          "cwd": "/Users/srujansai/Desktop/RAGRL",
+          "modeId": "build",
+          "model": "nvidia-agentic/nvidia/nemotron-3-ultra-550b-a55b"
+        }
+      },
+      "title": "Reply with exactly one word: OK",
+      "labels": {},
+      "metadata": {},
+      "archivedAt": null,
+      "usageScopeKey": "3fdea27a-dfd4-46b0-ad7c-d3a88be170e6:nvidia-agentic/nvidia/nemotron-3-ultra-550b-a55b",
+      "requiresAttention": false,
+      "attentionReason": null,
+      "attentionTimestamp": null,
+      "backgroundWork": {
+        "count": 0
+      }
+    }
+  }
+}

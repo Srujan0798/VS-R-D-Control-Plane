@@ -1,0 +1,125 @@
+{
+  "fingerprint": "REDACTED_BY_VALUE_SHAPE",
+  "inFlight": null,
+  "snapshot": {
+    "kind": "agent",
+    "idempotencyKey": "c43a5ca6-62bc-4dc8-9c87-89ade395a810",
+    "revision": 3,
+    "phase": "completed",
+    "error": null,
+    "workspaceId": "wks_b6bb33db51071719",
+    "agentId": "6e4e3140-57e1-46e0-a23d-877f98dd2477",
+    "agent": {
+      "id": "6e4e3140-57e1-46e0-a23d-877f98dd2477",
+      "provider": "opencode",
+      "cwd": "/Users/srujansai/Desktop/ZEE",
+      "workspaceId": "wks_b6bb33db51071719",
+      "model": "opencode/mimo-v2.6-flash-free",
+      "thinkingOptionId": null,
+      "effectiveThinkingOptionId": "default",
+      "runtimeInfo": {
+        "provider": "opencode",
+        "sessionId": "ses_d5c7de87effecyVIsZWcQ9tkQj",
+        "model": "opencode/mimo-v2.6-flash-free",
+        "thinkingOptionId": "default",
+        "modeId": "build"
+      },
+      "createdAt": "2026-12-23T15:25:41.698Z",
+      "updatedAt": "2026-12-23T15:25:41.734Z",
+      "lastUserMessageAt": null,
+      "status": "running",
+      "activeTurn": {
+        "turnId": "49ffcf14-ee6b-4b40-8cb9-2d506f22670c",
+        "startedAt": "2026-12-23T15:25:41.733Z"
+      },
+      "capabilities": {
+        "supportsStreaming": true,
+        "supportsSessionPersistence": true,
+        "supportsSessionListing": true,
+        "supportsDynamicModes": true,
+        "supportsMcpServers": true,
+        "supportsAppendSystemPrompt": true,
+        "supportsReasoningStream": true,
+        "supportsToolInvocations": true,
+        "supportsRewindBoth": true,
+        "supportsRewindConversation": true,
+        "supportsRewindFiles": false
+      },
+      "currentModeId": "build",
+      "availableModes": [
+        {
+          "id": "build",
+          "label": "Build",
+          "description": "The default agent. Executes tools based on configured permissions."
+        },
+        {
+          "id": "plan",
+          "label": "Plan",
+          "description": "Read-only agent for exploring the codebase and planning work before implementation."
+        },
+        {
+          "id": "local",
+          "label": "local",
+          "description": "Lightweight local-agent mode for 24GB machines. Fewer tools = smaller prompt = MLX models fit."
+        },
+        {
+          "id": "minus1rc-uni",
+          "label": "minus1rc-uni",
+          "description": "Srujan's replica. Writes in his measured register and enforces his rules. Use for any project when the work is to write, rule, close or reply in his voice. Not a coding agent for general work."
+        },
+        {
+          "id": "notools",
+          "label": "notools",
+          "description": "A pure text-only agent with no tools enabled. For models that don't support tool calling."
+        }
+      ],
+      "features": [
+        {
+          "type": "toggle",
+          "id": "auto_accept",
+          "label": "Auto-accept",
+          "value": false
+        }
+      ],
+      "options": {},
+      "controls": [
+        {
+          "type": "toggle",
+          "key": "auto_accept",
+          "label": "Auto-accept"
+        }
+      ],
+      "pendingPermissions": [],
+      "persistence": {
+        "provider": "opencode",
+        "sessionId": "ses_d5c7de87effecyVIsZWcQ9tkQj",
+        "nativeHandle": "ses_d5c7de87effecyVIsZWcQ9tkQj",
+        "metadata": {
+          "provider": "opencode",
+          "cwd": "/Users/srujansai/Desktop/ZEE",
+          "model": "opencode/mimo-v2.6-flash-free",
+          "title": "W-B21-RUN Operator Runbook & Tester Guide"
+        }
+      },
+      "title": "W-B21-RUN Operator Runbook & Tester Guide",
+      "labels": {
+        "level": "worker",
+        "project": "zee_theme_b",
+        "role": "worker-task",
+        "parent_agent_id": "9e872623-1065-482e-b560-a9428d036dbe",
+        "paseo.parent-agent-id": "9e872623-1065-482e-b560-a9428d036dbe"
+      },
+      "metadata": {},
+      "archivedAt": null,
+      "usageScopeKey": "23a17781-708e-4565-ae6d-2d6232996000:opencode/mimo-v2.6-flash-free",
+      "requiresAttention": false,
+      "attentionReason": null,
+      "attentionTimestamp": null,
+      "backgroundWork": {
+        "count": 0
+      },
+      "waitingOn": 0,
+      "localWaitingOn": 0
+    }
+  }
+}

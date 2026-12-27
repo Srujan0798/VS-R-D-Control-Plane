@@ -1,0 +1,121 @@
+{
+  "fingerprint": "REDACTED_BY_VALUE_SHAPE",
+  "inFlight": null,
+  "snapshot": {
+    "kind": "agent",
+    "idempotencyKey": "979bc330-d9e9-4483-be21-beafa905562f",
+    "revision": 3,
+    "phase": "completed",
+    "error": null,
+    "workspaceId": "wks_5ea7ef57c382815c",
+    "agentId": "d0a6306a-90cd-41c8-a61c-166112dd2104",
+    "agent": {
+      "id": "d0a6306a-90cd-41c8-a61c-166112dd2104",
+      "provider": "opencode",
+      "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+      "workspaceId": "wks_5ea7ef57c382815c",
+      "model": "minimax-coding-plan/MiniMax-M4",
+      "thinkingOptionId": null,
+      "effectiveThinkingOptionId": "default",
+      "runtimeInfo": {
+        "provider": "opencode",
+        "sessionId": "ses_d829139a5ffeiam1VDs1krBil4",
+        "model": "minimax-coding-plan/MiniMax-M4",
+        "thinkingOptionId": "default",
+        "modeId": "build"
+      },
+      "createdAt": "2026-12-16T05:59:01.495Z",
+      "updatedAt": "2026-12-16T05:59:01.522Z",
+      "lastUserMessageAt": null,
+      "status": "running",
+      "activeTurn": {
+        "turnId": "428ad06a-fbd3-4612-acd2-e6727e5c78db",
+        "startedAt": "2026-12-16T05:59:01.521Z"
+      },
+      "capabilities": {
+        "supportsStreaming": true,
+        "supportsSessionPersistence": true,
+        "supportsSessionListing": true,
+        "supportsDynamicModes": true,
+        "supportsMcpServers": true,
+        "supportsAppendSystemPrompt": true,
+        "supportsReasoningStream": true,
+        "supportsToolInvocations": true,
+        "supportsRewindBoth": true,
+        "supportsRewindConversation": true,
+        "supportsRewindFiles": false,
+        "supportsActiveTurnSteering": true
+      },
+      "currentModeId": "build",
+      "availableModes": [
+        {
+          "id": "build",
+          "label": "Build",
+          "description": "The default agent. Executes tools based on configured permissions."
+        },
+        {
+          "id": "plan",
+          "label": "Plan",
+          "description": "Read-only agent for exploring the codebase and planning work before implementation."
+        },
+        {
+          "id": "local",
+          "label": "local",
+          "description": "Lightweight local-agent mode for 24GB machines. Fewer tools = smaller prompt = MLX models fit."
+        },
+        {
+          "id": "minus1rc-uni",
+          "label": "minus1rc-uni",
+          "description": "Srujan's replica. Writes in his measured register and enforces his rules. Use for any project when the work is to write, rule, close or reply in his voice. Not a coding agent for general work."
+        },
+        {
+          "id": "notools",
+          "label": "notools",
+          "description": "A pure text-only agent with no tools enabled. For models that don't support tool calling."
+        }
+      ],
+      "features": [
+        {
+          "type": "toggle",
+          "id": "auto_accept",
+          "label": "Auto-accept",
+          "value": false
+        }
+      ],
+      "options": {},
+      "controls": [
+        {
+          "type": "toggle",
+          "key": "auto_accept",
+          "label": "Auto-accept"
+        }
+      ],
+      "pendingPermissions": [],
+      "persistence": {
+        "provider": "opencode",
+        "sessionId": "ses_d829139a5ffeiam1VDs1krBil4",
+        "nativeHandle": "ses_d829139a5ffeiam1VDs1krBil4",
+        "metadata": {
+          "provider": "opencode",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "minimax-coding-plan/MiniMax-M4",
+          "title": "MC7-MRR-REPAIR fix DOCX render defect"
+        }
+      },
+      "title": "MC7-MRR-REPAIR fix DOCX render defect",
+      "labels": {
+        "paseo.parent-agent-id": "2f09c361-4dd1-452d-9d66-b26508cecc5e"
+      },
+      "metadata": {},
+      "archivedAt": null,
+      "usageScopeKey": "00d90a87-0ec5-4b32-9915-1b6adc0b6d25:minimax-coding-plan/MiniMax-M4",
+      "requiresAttention": false,
+      "attentionReason": null,
+      "attentionTimestamp": null,
+      "backgroundWork": {
+        "count": 0
+      },
+      "waitingOn": 0
+    }
+  }
+}

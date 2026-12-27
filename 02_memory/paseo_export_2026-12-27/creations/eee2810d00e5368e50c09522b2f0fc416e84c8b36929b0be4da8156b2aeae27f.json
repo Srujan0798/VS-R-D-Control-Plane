@@ -1,0 +1,134 @@
+{
+  "fingerprint": "REDACTED_BY_VALUE_SHAPE",
+  "inFlight": null,
+  "snapshot": {
+    "kind": "agent",
+    "idempotencyKey": "2d053aa1-a53f-4175-8d06-9d841a47a69e",
+    "revision": 3,
+    "phase": "completed",
+    "error": null,
+    "workspaceId": "wks_72b93b7cd9670028",
+    "agentId": "9434ae52-1804-4cef-a0bd-da52ca5205a5",
+    "agent": {
+      "id": "9434ae52-1804-4cef-a0bd-da52ca5205a5",
+      "provider": "opencode",
+      "cwd": "/Users/srujansai/Desktop/Med Dataset",
+      "workspaceId": "wks_72b93b7cd9670028",
+      "model": "opencode/flint-v1.1-free",
+      "thinkingOptionId": null,
+      "effectiveThinkingOptionId": "default",
+      "runtimeInfo": {
+        "provider": "opencode",
+        "sessionId": "ses_d5c698edaffeUZkBY6PI8Uc12W",
+        "model": "opencode/flint-v1.1-free",
+        "thinkingOptionId": "default",
+        "modeId": "build"
+      },
+      "createdAt": "2026-12-23T15:47:55.336Z",
+      "updatedAt": "2026-12-23T15:47:55.375Z",
+      "lastUserMessageAt": null,
+      "status": "running",
+      "activeTurn": {
+        "turnId": "d4c2837a-6339-4eb4-a8b8-91faf00643bf",
+        "startedAt": "2026-12-23T15:47:55.370Z"
+      },
+      "capabilities": {
+        "supportsStreaming": true,
+        "supportsSessionPersistence": true,
+        "supportsSessionListing": true,
+        "supportsDynamicModes": true,
+        "supportsMcpServers": true,
+        "supportsAppendSystemPrompt": true,
+        "supportsReasoningStream": true,
+        "supportsToolInvocations": true,
+        "supportsRewindBoth": true,
+        "supportsRewindConversation": true,
+        "supportsRewindFiles": false
+      },
+      "currentModeId": "build",
+      "availableModes": [
+        {
+          "id": "build",
+          "label": "Build",
+          "description": "The default agent. Executes tools based on configured permissions."
+        },
+        {
+          "id": "plan",
+          "label": "Plan",
+          "description": "Read-only agent for exploring the codebase and planning work before implementation."
+        },
+        {
+          "id": "local",
+          "label": "local",
+          "description": "Lightweight local-agent mode for 24GB machines. Fewer tools = smaller prompt = MLX models fit."
+        },
+        {
+          "id": "minus1rc-uni",
+          "label": "minus1rc-uni",
+          "description": "Srujan's replica. Writes in his measured register and enforces his rules. Use for any project when the work is to write, rule, close or reply in his voice. Not a coding agent for general work."
+        },
+        {
+          "id": "notools",
+          "label": "notools",
+          "description": "A pure text-only agent with no tools enabled. For models that don't support tool calling."
+        },
+        {
+          "id": "med-lead",
+          "label": "med-lead",
+          "description": "Lead of one Med Dataset data window (W1, W3, W4). Does its ACTIVE block from harness/PASTES.md and logs PASS/FAIL/BLOCKED."
+        },
+        {
+          "id": "med-research",
+          "label": "med-research",
+          "description": "Research window of the Med Dataset harness (W2). Web research to cards; no data access."
+        }
+      ],
+      "features": [
+        {
+          "type": "toggle",
+          "id": "auto_accept",
+          "label": "Auto-accept",
+          "value": false
+        }
+      ],
+      "options": {},
+      "controls": [
+        {
+          "type": "toggle",
+          "key": "auto_accept",
+          "label": "Auto-accept"
+        }
+      ],
+      "pendingPermissions": [],
+      "persistence": {
+        "provider": "opencode",
+        "sessionId": "ses_d5c698edaffeUZkBY6PI8Uc12W",
+        "nativeHandle": "ses_d5c698edaffeUZkBY6PI8Uc12W",
+        "metadata": {
+          "provider": "opencode",
+          "cwd": "/Users/srujansai/Desktop/Med Dataset",
+          "model": "opencode/flint-v1.1-free",
+          "title": "W-MED4 Inventory Integrity"
+        }
+      },
+      "title": "W-MED4 Inventory Integrity",
+      "labels": {
+        "level": "worker",
+        "project": "medical_dataset",
+        "role": "inventory_integrity",
+        "paseo.parent-agent-id": "437ba90f-d8f1-4784-b3b7-e95522175dc5"
+      },
+      "metadata": {},
+      "archivedAt": null,
+      "usageScopeKey": "9eec81a9-1c66-4a76-be3d-88e9368541ff:opencode/flint-v1.1-free",
+      "requiresAttention": false,
+      "attentionReason": null,
+      "attentionTimestamp": null,
+      "backgroundWork": {
+        "count": 0
+      },
+      "waitingOn": 0,
+      "localWaitingOn": 0
+    }
+  }
+}

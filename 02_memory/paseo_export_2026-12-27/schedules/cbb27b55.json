@@ -1,0 +1,264 @@
+{
+  "id": "cbb27b55",
+  "name": "vs-rdcp-hourly-revision-24h",
+  "prompt": "VS R&D CP HOURLY REVISION PASS (24h autonomous mode, Srujan directive 2026-12-07 08:46 IST — Srujan will not prompt for 24h; do not wait for new tasks, assign and complete from backlogs): (1) STATE SWEEP: date; tail STATUS.log in RAGRL, South harness, Med Dataset harness; newest returns in 05_returns/*/; outbox delivery_statuses; delivery_log tail. (2) LIVENESS: get_agent_status on current leads (registry live_agent_ids in 01_portfolio/project_registry.yaml) AND superseded duplicates (43329fe5 Med, 08688782 VV — cancel if running unassigned, never archive without Srujan word except route-dead errored leads which L1 archives after replacement). Dead/errored/quota route => probe candidates (opencode run -m <model> --agent notools ROUTE_OK), archive errored lead, create fresh lead same workspace on passing distinct route, continue packet from disk artefacts. Keep 3 leads on SEPARATE routes whenever backlog remains. (3) VERIFY any finished returns read-only (hashes, recompute headlines, write-scope, disclosures); write verification event JSON in 02_memory/events/, transition outbox, append delivery_log + project LEDGER_STATUS; copy South returns to CP when lead was permission-blocked. (4) LINK SOURCES: check for unprocessed inputs (03_call_ingestion/inbox/, CP-root chat exports, new call/chat/voice/demo artefacts in projects) — census them, note linkage in delivery_log; never invent content from them. (5) PROGRESS: queue next packet per project from its own backlog (write packet + workspace-local inbox copy byte-identical BEFORE messaging; fresh lead if prior closed, reuse if alive/idle); authority-form declines (South WT blocks) => post-decline clarification citing owner directive + precedent list, once; second decline => fresh lead. (6) CLEANUP: delete ONLY pre-authorised safe scratch (own packet /tmp files, this cycle's disclosed temp outputs) and census junk candidates (duplicate-executor artefacts, __pycache__, stale dumps) in delivery_log for lead-executed removal packets — L1 never edits project files or deletes project artefacts itself. (7) REPORT to Srujan concisely: verified results, route deaths/reroutes, new dispatches, cleanup done/candidates, decisions still awaiting him (MD-005 deviation accept/reverse, D1 adoption, VV freezes/bases, duplicate archives). HARD LIMITS always: G-PHI closed (W3.4/REAL_RUN_OPEN stays shut, holdout_v3 never opened), no git push, no rm except own /tmp scratch authorised above, no GPU/MPS without CV.PILOT, no Vinay contact, no OCR_PAUSED/CV.PILOT/generator/corpus edits by L1, packet boundaries travel with every dispatch.",
+  "cadence": {
+    "type": "cron",
+    "expression": "0 * * * *",
+    "timezone": "Asia/Kolkata"
+  },
+  "target": {
+    "type": "agent",
+    "agentId": "2a3aa31c-bfa3-4bac-8c7e-f7277890d696"
+  },
+  "status": "completed",
+  "createdAt": "2026-12-07T03:17:48.540Z",
+  "updatedAt": "2026-12-08T02:30:01.585Z",
+  "nextRunAt": null,
+  "lastRunAt": "2026-12-08T02:30:01.585Z",
+  "pausedAt": null,
+  "expiresAt": null,
+  "maxRuns": 24,
+  "runs": [
+    {
+      "id": "c5760d55-d880-446b-b0d5-df7e0dea3b33",
+      "scheduledFor": "2026-12-07T03:30:00.000Z",
+      "startedAt": "2026-12-07T03:30:00.400Z",
+      "endedAt": "2026-12-07T03:30:00.407Z",
+      "status": "failed",
+      "agentId": null,
+      "output": null,
+      "error": "Agent 2a3aa31c-bfa3-4bac-8c7e-f7277890d696 already has an active run"
+    },
+    {
+      "id": "6682b063-97d5-4984-a11f-4e1db05e9078",
+      "scheduledFor": "2026-12-07T04:30:00.000Z",
+      "startedAt": "2026-12-07T04:30:01.814Z",
+      "endedAt": "2026-12-07T04:30:01.818Z",
+      "status": "failed",
+      "agentId": null,
+      "output": null,
+      "error": "Agent 2a3aa31c-bfa3-4bac-8c7e-f7277890d696 already has an active run"
+    },
+    {
+      "id": "8ea7480f-d281-4689-9c00-70aadc84bebe",
+      "scheduledFor": "2026-12-07T05:30:00.000Z",
+      "startedAt": "2026-12-07T05:36:33.657Z",
+      "endedAt": "2026-12-07T05:36:33.665Z",
+      "status": "failed",
+      "agentId": null,
+      "output": null,
+      "error": "Agent 2a3aa31c-bfa3-4bac-8c7e-f7277890d696 already has an active run"
+    },
+    {
+      "id": "d9bd73b9-9599-4e46-b477-5bed5a055bec",
+      "scheduledFor": "2026-12-07T06:30:00.000Z",
+      "startedAt": "2026-12-07T06:30:01.626Z",
+      "endedAt": "2026-12-07T06:30:01.629Z",
+      "status": "failed",
+      "agentId": null,
+      "output": null,
+      "error": "Agent 2a3aa31c-bfa3-4bac-8c7e-f7277890d696 already has an active run"
+    },
+    {
+      "id": "86a5f3d1-e7c2-4930-9c04-ce33b1588b91",
+      "scheduledFor": "2026-12-07T07:30:00.000Z",
+      "startedAt": "2026-12-07T07:30:00.840Z",
+      "endedAt": "2026-12-07T07:30:00.850Z",
+      "status": "failed",
+      "agentId": null,
+      "output": null,
+      "error": "Agent 2a3aa31c-bfa3-4bac-8c7e-f7277890d696 already has an active run"
+    },
+    {
+      "id": "13363468-ba46-42de-b6f6-401fb39e4526",
+      "scheduledFor": "2026-12-07T08:30:00.000Z",
+      "startedAt": "2026-12-07T08:30:00.772Z",
+      "endedAt": "2026-12-07T08:30:00.785Z",
+      "status": "failed",
+      "agentId": null,
+      "output": null,
+      "error": "Agent 2a3aa31c-bfa3-4bac-8c7e-f7277890d696 already has an active run"
+    },
+    {
+      "id": "681b88f3-eec2-416f-8fc0-f7ed906ba367",
+      "scheduledFor": "2026-12-07T09:30:00.000Z",
+      "startedAt": "2026-12-07T09:30:00.255Z",
+      "endedAt": "2026-12-07T09:30:00.260Z",
+      "status": "failed",
+      "agentId": null,
+      "output": null,
+      "error": "Agent 2a3aa31c-bfa3-4bac-8c7e-f7277890d696 already has an active run"
+    },
+    {
+      "id": "4056d02e-3053-41b2-8d64-b173da0904f7",
+      "scheduledFor": "2026-12-07T10:30:00.000Z",
+      "startedAt": "2026-12-07T10:30:00.696Z",
+      "endedAt": "2026-12-07T10:30:00.707Z",
+      "status": "failed",
+      "agentId": null,
+      "output": null,
+      "error": "Agent 2a3aa31c-bfa3-4bac-8c7e-f7277890d696 already has an active run"
+    },
+    {
+      "id": "25cf16bc-5262-4d42-875c-0e68830fb85d",
+      "scheduledFor": "2026-12-07T11:30:00.000Z",
+      "startedAt": "2026-12-07T11:30:00.105Z",
+      "endedAt": "2026-12-07T11:30:00.118Z",
+      "status": "failed",
+      "agentId": null,
+      "output": null,
+      "error": "Agent 2a3aa31c-bfa3-4bac-8c7e-f7277890d696 already has an active run"
+    },
+    {
+      "id": "ab2a0726-1cee-4bf6-a77e-383f5c42aa05",
+      "scheduledFor": "2026-12-07T12:30:00.000Z",
+      "startedAt": "2026-12-07T12:30:00.043Z",
+      "endedAt": "2026-12-07T12:30:00.053Z",
+      "status": "failed",
+      "agentId": null,
+      "output": null,
+      "error": "Agent 2a3aa31c-bfa3-4bac-8c7e-f7277890d696 already has an active run"
+    },
+    {
+      "id": "ea97e49d-02f3-4d76-ba40-d4e9b3f3b318",
+      "scheduledFor": "2026-12-07T13:30:00.000Z",
+      "startedAt": "2026-12-07T13:30:00.280Z",
+      "endedAt": "2026-12-07T13:30:00.291Z",
+      "status": "failed",
+      "agentId": null,
+      "output": null,
+      "error": "Agent 2a3aa31c-bfa3-4bac-8c7e-f7277890d696 already has an active run"
+    },
+    {
+      "id": "b7536ded-77b4-4e41-916a-195cbf15a308",
+      "scheduledFor": "2026-12-07T14:30:00.000Z",
+      "startedAt": "2026-12-07T14:30:01.760Z",
+      "endedAt": "2026-12-07T14:30:01.764Z",
+      "status": "failed",
+      "agentId": null,
+      "output": null,
+      "error": "Agent 2a3aa31c-bfa3-4bac-8c7e-f7277890d696 already has an active run"
+    },
+    {
+      "id": "c84dada1-0eae-4900-804e-3e97676d86e1",
+      "scheduledFor": "2026-12-07T15:30:00.000Z",
+      "startedAt": "2026-12-07T15:30:00.196Z",
+      "endedAt": "2026-12-07T15:30:00.206Z",
+      "status": "failed",
+      "agentId": null,
+      "output": null,
+      "error": "Agent 2a3aa31c-bfa3-4bac-8c7e-f7277890d696 already has an active run"
+    },
+    {
+      "id": "4840eb37-6353-42f8-9476-41fcf81f89fd",
+      "scheduledFor": "2026-12-07T16:30:00.000Z",
+      "startedAt": "2026-12-07T16:30:00.375Z",
+      "endedAt": "2026-12-07T16:30:00.388Z",
+      "status": "failed",
+      "agentId": null,
+      "output": null,
+      "error": "Agent 2a3aa31c-bfa3-4bac-8c7e-f7277890d696 already has an active run"
+    },
+    {
+      "id": "e942c7fc-55a6-4f9e-a4f5-ebcccbcd180f",
+      "scheduledFor": "2026-12-07T17:30:00.000Z",
+      "startedAt": "2026-12-07T17:30:01.242Z",
+      "endedAt": "2026-12-07T17:30:01.246Z",
+      "status": "failed",
+      "agentId": null,
+      "output": null,
+      "error": "Agent 2a3aa31c-bfa3-4bac-8c7e-f7277890d696 already has an active run"
+    },
+    {
+      "id": "b079b357-ec15-4674-aa3e-bfa3a6ea1777",
+      "scheduledFor": "2026-12-07T18:30:00.000Z",
+      "startedAt": "2026-12-07T18:30:00.747Z",
+      "endedAt": "2026-12-07T18:30:00.758Z",
+      "status": "failed",
+      "agentId": null,
+      "output": null,
+      "error": "Agent 2a3aa31c-bfa3-4bac-8c7e-f7277890d696 already has an active run"
+    },
+    {
+      "id": "6664751f-2f71-43a7-8143-d6f03120a37d",
+      "scheduledFor": "2026-12-07T19:30:00.000Z",
+      "startedAt": "2026-12-07T19:30:01.029Z",
+      "endedAt": "2026-12-07T19:30:01.040Z",
+      "status": "failed",
+      "agentId": null,
+      "output": null,
+      "error": "Agent 2a3aa31c-bfa3-4bac-8c7e-f7277890d696 already has an active run"
+    },
+    {
+      "id": "59ebcd8a-2aef-4cda-be2f-e948e842c15a",
+      "scheduledFor": "2026-12-07T20:30:00.000Z",
+      "startedAt": "2026-12-07T20:30:01.384Z",
+      "endedAt": "2026-12-07T20:30:01.400Z",
+      "status": "failed",
+      "agentId": null,
+      "output": null,
+      "error": "Agent 2a3aa31c-bfa3-4bac-8c7e-f7277890d696 already has an active run"
+    },
+    {
+      "id": "a368ae2c-b358-4ab7-9a20-5b367990f708",
+      "scheduledFor": "2026-12-07T21:30:00.000Z",
+      "startedAt": "2026-12-07T21:30:00.766Z",
+      "endedAt": "2026-12-07T21:30:00.774Z",
+      "status": "failed",
+      "agentId": null,
+      "output": null,
+      "error": "Agent 2a3aa31c-bfa3-4bac-8c7e-f7277890d696 already has an active run"
+    },
+    {
+      "id": "3823619e-27ec-4e1c-856d-59502197f831",
+      "scheduledFor": "2026-12-07T22:30:00.000Z",
+      "startedAt": "2026-12-07T22:30:01.106Z",
+      "endedAt": "2026-12-07T22:30:01.109Z",
+      "status": "failed",
+      "agentId": null,
+      "output": null,
+      "error": "Agent 2a3aa31c-bfa3-4bac-8c7e-f7277890d696 already has an active run"
+    },
+    {
+      "id": "84af2d6b-90e5-4c35-afde-e7b52929f982",
+      "scheduledFor": "2026-12-07T23:30:00.000Z",
+      "startedAt": "2026-12-07T23:30:01.448Z",
+      "endedAt": "2026-12-07T23:30:01.452Z",
+      "status": "failed",
+      "agentId": null,
+      "output": null,
+      "error": "Agent 2a3aa31c-bfa3-4bac-8c7e-f7277890d696 already has an active run"
+    },
+    {
+      "id": "59f73ffb-3162-4fbc-9807-dd46e90bc7c0",
+      "scheduledFor": "2026-12-08T00:30:00.000Z",
+      "startedAt": "2026-12-08T00:30:01.811Z",
+      "endedAt": "2026-12-08T00:30:01.815Z",
+      "status": "failed",
+      "agentId": null,
+      "output": null,
+      "error": "Agent 2a3aa31c-bfa3-4bac-8c7e-f7277890d696 already has an active run"
+    },
+    {
+      "id": "48132057-4bb4-4bb0-9fb5-43bcb9dabf68",
+      "scheduledFor": "2026-12-08T01:30:00.000Z",
+      "startedAt": "2026-12-08T01:30:01.169Z",
+      "endedAt": "2026-12-08T01:30:01.176Z",
+      "status": "failed",
+      "agentId": null,
+      "output": null,
+      "error": "Agent 2a3aa31c-bfa3-4bac-8c7e-f7277890d696 already has an active run"
+    },
+    {
+      "id": "4fe3d936-f792-4103-ae06-1d65d82d1558",
+      "scheduledFor": "2026-12-08T02:30:00.000Z",
+      "startedAt": "2026-12-08T02:30:01.581Z",
+      "endedAt": "2026-12-08T02:30:01.585Z",
+      "status": "failed",
+      "agentId": null,
+      "output": null,
+      "error": "Agent 2a3aa31c-bfa3-4bac-8c7e-f7277890d696 already has an active run"
+    }
+  ]
+}

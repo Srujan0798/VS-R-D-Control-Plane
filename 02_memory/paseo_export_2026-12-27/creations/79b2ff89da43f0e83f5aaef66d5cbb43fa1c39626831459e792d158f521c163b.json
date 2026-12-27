@@ -1,0 +1,107 @@
+{
+  "fingerprint": "REDACTED_BY_VALUE_SHAPE",
+  "inFlight": null,
+  "snapshot": {
+    "kind": "agent",
+    "idempotencyKey": "ed2eacda-21a3-4fa1-877b-2bf0ddab3a56",
+    "revision": 3,
+    "phase": "completed",
+    "error": null,
+    "workspaceId": "wks_72b93b7cd9670028",
+    "agentId": "d8477a83-e290-4928-9bcb-06e917664267",
+    "agent": {
+      "id": "d8477a83-e290-4928-9bcb-06e917664267",
+      "provider": "hermes",
+      "cwd": "/Users/srujansai/Desktop/Med Dataset",
+      "workspaceId": "wks_72b93b7cd9670028",
+      "model": "nous:upstage/solar-mini-4-5:free",
+      "thinkingOptionId": null,
+      "effectiveThinkingOptionId": "medium",
+      "runtimeInfo": {
+        "provider": "hermes",
+        "sessionId": "plugin:{\"version\":1,\"data\":{\"sessionId\":\"local-795a32b2489e7dd20d1ddc6e9f58c9cfb7062d5b4974be3614ab9dacd5f8b4bb\"}}",
+        "model": "nous:upstage/solar-mini-4-5:free",
+        "thinkingOptionId": "medium",
+        "modeId": "ask"
+      },
+      "createdAt": "2026-12-23T20:31:30.958Z",
+      "updatedAt": "2026-12-23T20:31:30.980Z",
+      "lastUserMessageAt": null,
+      "status": "running",
+      "activeTurn": {
+        "turnId": "acp:b12156fd-bdaf-4346-a21a-3d8e530d7df7",
+        "startedAt": "2026-12-23T20:31:30.979Z"
+      },
+      "capabilities": {
+        "supportsStreaming": true,
+        "supportsSessionPersistence": true,
+        "supportsSessionListing": true,
+        "supportsDynamicModes": true,
+        "supportsMcpServers": true,
+        "supportsNativePaseoTools": false,
+        "supportsAppendSystemPrompt": true,
+        "supportsReasoningStream": true,
+        "supportsToolInvocations": true,
+        "supportsRewindConversation": false,
+        "supportsRewindFiles": false,
+        "supportsRewindBoth": false
+      },
+      "currentModeId": "ask",
+      "availableModes": [
+        {
+          "id": "ask",
+          "label": "Default"
+        },
+        {
+          "id": "workspace_session",
+          "label": "Accept Edits"
+        },
+        {
+          "id": "session",
+          "label": "Don't Ask"
+        },
+        {
+          "id": "full-access",
+          "label": "Full access",
+          "description": "Approve tool requests without asking.",
+          "icon": "ShieldOff",
+          "colorTier": "dangerous",
+          "permissionTier": "dangerous",
+          "isUnattended": true
+        }
+      ],
+      "features": [],
+      "options": {},
+      "controls": [],
+      "pendingPermissions": [],
+      "persistence": {
+        "provider": "hermes",
+        "sessionId": "plugin:{\"version\":1,\"data\":{\"sessionId\":\"local-795a32b2489e7dd20d1ddc6e9f58c9cfb7062d5b4974be3614ab9dacd5f8b4bb\"}}",
+        "metadata": {
+          "pluginProviderPersistence": {
+            "version": 1,
+            "data": {
+              "sessionId": "local-795a32b2489e7dd20d1ddc6e9f58c9cfb7062d5b4974be3614ab9dacd5f8b4bb"
+            }
+          },
+          "cwd": "/Users/srujansai/Desktop/Med Dataset"
+        }
+      },
+      "title": "W-MED8 Move-Aside Completeness",
+      "labels": {
+        "level": "worker",
+        "project": "medical_dataset",
+        "role": "moveaside_completeness_v2",
+        "paseo.parent-agent-id": "437ba90f-d8f1-4784-b3b7-e95522175dc5"
+      },
+      "metadata": {},
+      "archivedAt": null,
+      "usageScopeKey": "901d8a19-9c2d-4e2f-a913-a337086b22a9:nous:upstage/solar-mini-4-5:free",
+      "requiresAttention": false,
+      "attentionReason": null,
+      "attentionTimestamp": null,
+      "waitingOn": 0,
+      "localWaitingOn": 0
+    }
+  }
+}

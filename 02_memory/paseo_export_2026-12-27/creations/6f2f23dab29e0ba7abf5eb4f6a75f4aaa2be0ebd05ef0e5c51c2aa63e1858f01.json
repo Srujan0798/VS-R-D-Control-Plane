@@ -1,0 +1,121 @@
+{
+  "fingerprint": "REDACTED_BY_VALUE_SHAPE",
+  "inFlight": null,
+  "snapshot": {
+    "kind": "agent",
+    "idempotencyKey": "0b20b962-95ec-485f-89b4-73c3c2b11351",
+    "revision": 3,
+    "phase": "completed",
+    "error": null,
+    "workspaceId": "wks_5ea7ef57c382815c",
+    "agentId": "ccf2f071-960c-48e4-9eaf-21b9197bef51",
+    "agent": {
+      "id": "ccf2f071-960c-48e4-9eaf-21b9197bef51",
+      "provider": "antigravity",
+      "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+      "workspaceId": "wks_5ea7ef57c382815c",
+      "model": "gemini-4-neon",
+      "thinkingOptionId": null,
+      "effectiveThinkingOptionId": "high",
+      "runtimeInfo": {
+        "provider": "antigravity",
+        "sessionId": "plugin:{\"version\":1,\"data\":{\"sessionId\":\"994c25c8-6745-449f-961d-d7bfbfc3875c\"}}",
+        "model": "gemini-4-neon",
+        "thinkingOptionId": "high",
+        "modeId": "full-access"
+      },
+      "createdAt": "2026-12-16T05:33:22.992Z",
+      "updatedAt": "2026-12-16T05:33:23.014Z",
+      "lastUserMessageAt": null,
+      "status": "running",
+      "activeTurn": {
+        "turnId": "acp:23e52956-0a8a-4b7a-8632-f85eef62d32d",
+        "startedAt": "2026-12-16T05:33:23.013Z"
+      },
+      "capabilities": {
+        "supportsStreaming": true,
+        "supportsSessionPersistence": true,
+        "supportsSessionListing": true,
+        "supportsDynamicModes": true,
+        "supportsMcpServers": true,
+        "supportsNativePaseoTools": false,
+        "supportsAppendSystemPrompt": true,
+        "supportsReasoningStream": true,
+        "supportsToolInvocations": true,
+        "supportsRewindConversation": false,
+        "supportsRewindFiles": false,
+        "supportsRewindBoth": false,
+        "supportsActiveTurnSteering": true
+      },
+      "currentModeId": "full-access",
+      "availableModes": [
+        {
+          "id": "default",
+          "label": "Default",
+          "description": "Ask before edits and commands, per your permission settings.",
+          "icon": "Shield",
+          "permissionTier": "safe"
+        },
+        {
+          "id": "accept-edits",
+          "label": "Accept edits",
+          "description": "Approve file edits in the workspace without asking.",
+          "icon": "ShieldPlus",
+          "permissionTier": "moderate"
+        },
+        {
+          "id": "auto",
+          "label": "Auto",
+          "description": "Approve edits and safe commands; ask before irreversible actions.",
+          "icon": "ShieldAlert",
+          "permissionTier": "dangerous",
+          "isUnattended": false
+        },
+        {
+          "id": "plan",
+          "label": "Plan",
+          "description": "Plan carefully before executing a task.",
+          "icon": "ShieldEllipsis",
+          "permissionTier": "safe"
+        },
+        {
+          "id": "full-access",
+          "label": "Full access",
+          "description": "Approve tool requests without asking.",
+          "icon": "ShieldOff",
+          "colorTier": "dangerous",
+          "permissionTier": "dangerous",
+          "isUnattended": true
+        }
+      ],
+      "features": [],
+      "options": {},
+      "controls": [],
+      "pendingPermissions": [],
+      "persistence": {
+        "provider": "antigravity",
+        "sessionId": "plugin:{\"version\":1,\"data\":{\"sessionId\":\"994c25c8-6745-449f-961d-d7bfbfc3875c\"}}",
+        "metadata": {
+          "pluginProviderPersistence": {
+            "version": 1,
+            "data": {
+              "sessionId": "994c25c8-6745-449f-961d-d7bfbfc3875c"
+            }
+          },
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP"
+        }
+      },
+      "title": "MC7-ROUND2-REVIEWER independent content review",
+      "labels": {
+        "paseo.parent-agent-id": "2f09c361-4dd1-452d-9d66-b26508cecc5e"
+      },
+      "metadata": {},
+      "archivedAt": null,
+      "usageScopeKey": "e09474c6-fe26-4a3c-a954-2e7214402ecd:gemini-4-neon",
+      "requiresAttention": false,
+      "attentionReason": null,
+      "attentionTimestamp": null,
+      "waitingOn": 0
+    }
+  }
+}

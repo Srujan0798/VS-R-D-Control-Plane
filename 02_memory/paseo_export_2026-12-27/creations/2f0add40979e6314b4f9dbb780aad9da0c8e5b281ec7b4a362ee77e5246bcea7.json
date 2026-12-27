@@ -1,0 +1,170 @@
+{
+  "fingerprint": "REDACTED_BY_VALUE_SHAPE",
+  "inFlight": null,
+  "snapshot": {
+    "kind": "workspace",
+    "idempotencyKey": "draft_msg_1796394930296_yk3cc6b6h:1mx9d5t3r70",
+    "revision": 4,
+    "phase": "completed",
+    "error": null,
+    "workspaceId": "wks_be0978cf97bf9976",
+    "agentId": "e22ad37a-e5b0-4588-89c5-d4e6552096f4",
+    "workspace": {
+      "id": "wks_be0978cf97bf9976",
+      "projectId": "prj_a2a4f42e7e2e5d4f",
+      "projectDisplayName": "RAGRL",
+      "projectCustomName": null,
+      "projectCustomIconRevision": null,
+      "projectRootPath": "/Users/srujansai/Desktop/RAGRL",
+      "workspaceDirectory": "/Users/srujansai/Desktop/RAGRL",
+      "setupStatus": null,
+      "projectKind": "git",
+      "workspaceKind": "local_checkout",
+      "name": "hi",
+      "title": "hi",
+      "pinnedAt": null,
+      "metadata": {},
+      "background": false,
+      "archivingAt": null,
+      "status": "done",
+      "statusEnteredAt": null,
+      "activityAt": null,
+      "createdAt": "2026-12-04T14:35:32.694Z",
+      "diffStat": {
+        "additions": 70081,
+        "deletions": 113
+      },
+      "scripts": [],
+      "project": {
+        "projectKey": "prj_a2a4f42e7e2e5d4f",
+        "projectName": "RAGRL",
+        "workspaceName": "hi",
+        "checkout": {
+          "cwd": "/Users/srujansai/Desktop/RAGRL",
+          "currentBranch": "ragrl-2026-11-17",
+          "remoteUrl": null,
+          "worktreeRoot": "/Users/srujansai/Desktop/RAGRL",
+          "isGit": true,
+          "isPaseoOwnedWorktree": false,
+          "mainRepoRoot": null
+        }
+      }
+    },
+    "agent": {
+      "id": "e22ad37a-e5b0-4588-89c5-d4e6552096f4",
+      "provider": "opencode",
+      "cwd": "/Users/srujansai/Desktop/RAGRL",
+      "workspaceId": "wks_be0978cf97bf9976",
+      "model": "pplx-orch-a/perplexity/glm-5.3-flash",
+      "thinkingOptionId": null,
+      "effectiveThinkingOptionId": null,
+      "runtimeInfo": {
+        "provider": "opencode",
+        "sessionId": "ses_dbe84a4f8ffesPl5bysQ4aJQml",
+        "model": "pplx-orch-a/perplexity/glm-5.3-flash",
+        "thinkingOptionId": null,
+        "modeId": "build"
+      },
+      "createdAt": "2026-12-04T14:35:33.503Z",
+      "updatedAt": "2026-12-04T14:35:33.534Z",
+      "lastUserMessageAt": null,
+      "status": "running",
+      "activeTurn": {
+        "turnId": "opencode-turn-ef3da8db-6c6d-4ee0-a301-de24e9591f50-0",
+        "startedAt": "2026-12-04T14:35:33.534Z"
+      },
+      "capabilities": {
+        "supportsStreaming": true,
+        "supportsSessionPersistence": true,
+        "supportsSessionListing": true,
+        "supportsDynamicModes": true,
+        "supportsMcpServers": true,
+        "supportsReasoningStream": true,
+        "supportsToolInvocations": true,
+        "supportsRewindConversation": false,
+        "supportsRewindFiles": false,
+        "supportsRewindBoth": true
+      },
+      "currentModeId": "build",
+      "availableModes": [
+        {
+          "id": "build",
+          "label": "Build",
+          "icon": "Bot",
+          "description": "The default agent. Executes tools based on configured permissions."
+        },
+        {
+          "id": "plan",
+          "label": "Plan",
+          "icon": "Bot",
+          "description": "Plan mode. Disallows all edit tools."
+        },
+        {
+          "id": "local",
+          "label": "Local",
+          "icon": "Bot",
+          "description": "Lightweight local-agent mode for 24GB machines. Fewer tools = smaller prompt = MLX models fit."
+        },
+        {
+          "id": "minus1rc-uni",
+          "label": "Minus1rc-uni",
+          "icon": "Bot",
+          "description": "Srujan's replica. Writes in his measured register and enforces his rules. Use for any project when the work is to write, rule, close or reply in his voice. Not a coding agent for general work."
+        },
+        {
+          "id": "notools",
+          "label": "Notools",
+          "icon": "Bot",
+          "description": "A pure text-only agent with no tools enabled. For models that don't support tool calling."
+        },
+        {
+          "id": "ragrl-lead",
+          "label": "Ragrl-lead",
+          "icon": "Bot",
+          "description": "Takes one ACTIVE block from the RAGRL board at PASTES.md, does the work we keep, and delegates code, verification and web work to the other workers."
+        }
+      ],
+      "features": [
+        {
+          "type": "toggle",
+          "id": "auto_accept",
+          "label": "Auto Accept",
+          "description": "Automatically approves OpenCode tool permission prompts.",
+          "tooltip": "Auto accept permission prompts",
+          "icon": "shield-check",
+          "value": false
+        }
+      ],
+      "options": {},
+      "controls": [
+        {
+          "type": "toggle",
+          "key": "auto_accept",
+          "label": "Auto Accept",
+          "description": "Automatically approves OpenCode tool permission prompts.",
+          "tooltip": "Auto accept permission prompts",
+          "icon": "shield-check"
+        }
+      ],
+      "pendingPermissions": [],
+      "persistence": {
+        "provider": "opencode",
+        "sessionId": "ses_dbe84a4f8ffesPl5bysQ4aJQml",
+        "nativeHandle": "ses_dbe84a4f8ffesPl5bysQ4aJQml",
+        "metadata": {
+          "cwd": "/Users/srujansai/Desktop/RAGRL",
+          "modeId": "build",
+          "model": "pplx-orch-a/perplexity/glm-5.3-flash"
+        }
+      },
+      "title": "hi",
+      "labels": {},
+      "metadata": {},
+      "archivedAt": null,
+      "usageScopeKey": "4b5e8d2d-084c-4b81-bd17-d26e6f82e43f:pplx-orch-a/perplexity/glm-5.3-flash",
+      "requiresAttention": false,
+      "attentionReason": null,
+      "attentionTimestamp": null
+    }
+  }
+}

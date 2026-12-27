@@ -1,0 +1,84 @@
+{
+  "id": "2608f62f",
+  "name": "L1-A-ThemeA-Continuous-Monitor",
+  "prompt": "L1-A continuous monitoring wake (Theme A — Contract OCR). Execute silently and never spam L2:\n1. Verify TA-V1.3 production health: public HTTPS curl (/api/health, unauth /api/runs -> 401, / -> 200) on https://afe7-2401-4900-8ff9-3e83-91f7-a223-fe0f-6d7a.ngrok-free.app, plus SSH (ssh -i ~/.ssh/vinay_ocr_rsa srujan@100.105.243.101) check of zee-theme-a.service, zee-theme-a-ngrok.service, CURRENT_URL.txt (check for URL rotation!), zee_theme_a_8766.log (5xx/errors/new stakeholder test traffic), and Theme B /healthz non-disturbance.\n2. Check live sources for changes since last wake: raw.md (any O-1153+), raw_refined.md, ~/Downloads (any newer Vinay/Nilesh WhatsApp exports or call recordings), 01_portfolio/CURRENT_LIVE_STATE.md, and 04_dispatch/central/.\n3. If TA-V1.3 is degraded (service down, 5xx errors, URL rotated while Vinay/Nilesh are testing, or security issue), recover/investigate immediately and escalate urgent blocker to L2.\n4. If owner directs TA-V1.4 kickoff or stakeholder feedback arrives, update 04_dispatch/central/THEME_A_L1_LEDGER.md, finalize 04_dispatch/central/L1A-L0-TA-V1.4-VERSION-CONTRACT-DRAFT-2026-12-23.md, and dispatch L0-A to ZEE workspace wks_b6bb33db51071719.\n5. Otherwise, if everything is healthy and unchanged, do NOT message L2 — simply record no-drift and wait for the next wake. Hard bans: never log keys, never send external messages, never git push, never delete.",
+  "cadence": {
+    "type": "cron",
+    "expression": "*/30 * * * *",
+    "timezone": "Asia/Kolkata"
+  },
+  "target": {
+    "type": "agent",
+    "agentId": "bd8ab14b-97e1-4e9b-a504-dd1f78297759"
+  },
+  "status": "completed",
+  "createdAt": "2026-12-23T09:06:42.018Z",
+  "updatedAt": "2026-12-23T12:29:16.426Z",
+  "nextRunAt": null,
+  "lastRunAt": "2026-12-23T12:24:05.504Z",
+  "pausedAt": null,
+  "expiresAt": null,
+  "maxRuns": null,
+  "runs": [
+    {
+      "id": "0925fbf6-4319-4448-b625-98b20bc45516",
+      "scheduledFor": "2026-12-23T09:30:00.000Z",
+      "startedAt": "2026-12-23T09:30:02.865Z",
+      "endedAt": "2026-12-23T09:30:03.958Z",
+      "status": "succeeded",
+      "agentId": "bd8ab14b-97e1-4e9b-a504-dd1f78297759",
+      "output": "⚠ Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 10m13s.",
+      "error": null
+    },
+    {
+      "id": "52cd76ba-fe6e-4f0e-b5c4-eb6a9d5ef9a5",
+      "scheduledFor": "2026-12-23T10:00:00.000Z",
+      "startedAt": "2026-12-23T10:00:02.340Z",
+      "endedAt": "2026-12-23T10:02:57.424Z",
+      "status": "succeeded",
+      "agentId": "bd8ab14b-97e1-4e9b-a504-dd1f78297759",
+      "output": "Ingested Nilesh's 23 Dec 2026 (`14:49–14:58 IST`) feedback from both the owner relay and the verified primary export (`~/Downloads/WhatsApp Chat with Nilesh (1).zip`, `sha256: 70a8759a…`, lines 199–224), verified live `TA-V1.3` health under Nilesh's actual test traffic, verified the Desktop code ZIP, and updated the ledger and `TA-V1.4` draft contract. **Live `TA-V1.3` on VaultStack PC was left completely untouched; nothing was sent externally.**\n\n### 1. TA-V1.3 Live Production Health (Verified 15:30 IST — Under Live Stakeholder Load)\n- **Public HTTPS (`https://afe7-2401-4900-8ff9-3e83-91f7-a223-fe0f-6d7a.ngrok-free.app`):** `/api/health` → `200` (`0.252s`), unauth `/api/runs` → `401` (`0.158s`), `/` → `200` (`0.306s`). URL unchanged.\n- **VaultStack PC (`srujan@100.105.243.101`):** `zee-theme-a.service` (`PID 2124329`, `NRestarts=0`) and `zee-theme-a-ngrok.service` (`PID 2108076`, `NRestarts=0`) both `active`. Across **797** log lines (`200: 653`): **`0` 5xx errors, `0` tracebacks**.\n- **Live stakeholder traffic observed:** Nilesh uploaded **5 real client contracts** (`TA-FF26D6650A7F5825`, `TA-EFD9906ACCF450B9`, `TA-908D3D99BBDFE2B4`, `TA-C9D05D3D95449942`, `TA-630186D895768372`) — all 5 returned `HTTP 200` cleanly. Aggregate across those 70 attribute slots: `32 FOUND`, `11 NEEDS_REVIEW`, `2 AMBIGUOUS`, `22 NOT_FOUND_IN_DOCUMENT`, `3 NOT_PRESENT`.\n- **Theme B non-disturbance:** `https://ddf9-2401-4900-8ff9-3e83-91f7-a223-fe0f-6d7a.ngrok-free.app/healthz` → `200` (`0.415s`, uptime `53,436.1s`).\n\n### 2. Ledger & Artifact Updates Verified\n- **Updated [THEME_A_L1_LEDGER.md](file:///Users/srujansai/Desktop/VS%20R&D%20CP/04_dispatch/central/THEME_A_L1_LEDGER.md)** (`sha256: 5cd497f0…`, 0 key / real-contract leaks):\n  - Added **E15** (more contract testing + exact attribute verification + reference cross-check/debug loop), **E16** (code share via Contract-only folder ZIP; GitHub declined by owner), **E17** (Nilesh's 14:50 note `\"don't focus on video rag much for now / coming on contract part\"` recorded as technical input; does not silently override Vinay R26's priority until Vinay confirms), and full verbatim source log in **§B.1**.\n  - **Engine model truth corrected in §A & §B.1:** Deployed `TA-V1.3` runs deterministic **PyMuPDF (`1.27.2.3` Mac / `2.2` PC `zee-ocr-venv`) + RapidOCR `3.10.1` / ONNX Runtime CPU with 0 external model calls**. Local Ollama `qwen2.5vl:7b` on VaultStack PC was only the earlier W5 scanned-page experiment, not part of `TA-V1.3`. *(Flagged for owner to clarify truthfully to Nilesh alongside the ZIP since owner replied `\"i am using qwen\"`.)*\n  - **Verified Nilesh Contract ZIP on disk:** [ZEE_THEME_A_CONTRACT_TA-V1.3_2026-12-23.zip](file:///Users/srujansai/Desktop/ZEE_THEME_A_CONTRACT_TA-V1.3_2026-12-23.zip) — `2,478,196` bytes, `sha256: 6fbc11231c147b25bb79a703b91414c23ab9e2c2471e640424076e60b73b1913`, `testzip=None`, `153` members, `9` synthetic PDFs only, `0` real contracts, `0` access keys. Ready for owner to send.\n- **Updated [L1A-L0-TA-V1.4-VERSION-CONTRACT-DRAFT-2026-12-23.md](file:///Users/srujansai/Desktop/VS%20R&D%20CP/04_dispatch/central/L1A-L0-TA-V1.4-VERSION-CONTRACT-DRAFT-2026-12-23.md)** (`sha256: 7675a649…`, `STATUS: DRAFT — NOT DISPATCHED`):\n  - Folded in **E15** as **W3–W4 + G26–G27**: expanded local contract test set, attribute-by-attribute comparison vs reference extraction, per-field mismatch log (`contract_slug`, `field_key`, engine value/state, reference value, PDF page, verbatim quote, root-cause taxonomy), targeted deterministic parser/OCR fixes (clean `ENGINE_VERSION` bump to `1.2.0` if engine changes, preserving `releases/TA-V1.3/` rollback), and before/after ablation metrics with exact denominators — explicitly keeping **`correctness vs human gold: NOT MEASURED`** until a human gold set exists.\n  - Added **§3 Hard Privacy Guard:** cloud Gemini permitted **only** on non-confidential / synthetic / owner-approved redacted docs; real client contracts remain strictly local/offline (VaultStack PC local Ollama `qwen2.5vl:7b` and/or manual review only).\n  - Preserved all **E8 (\"Many contracts\")** scope (multi-PDF/safe ZIP batch upload, N×14 grid, cell → `/runs/<id>?field=<key>` PDF highlight, per-cell `corrected_value` + gold-seed export, batch CSV/JSON export, security review, `DEFECTS.md` D12/D13 cleanup).\n\n### 3. Next-Step Plan & Owner Decisions Needed\n1. **Send ZIP + model note to Nilesh (owner only):** Send [ZEE_THEME_A_CONTRACT_TA-V1.3_2026-12-23.zip](file:///Users/srujansai/Desktop/ZEE_THEME_A_CONTRACT_TA-V1.3_2026-12-23.zip) and clarify that `TA-V1.3` uses deterministic PyMuPDF + RapidOCR (CPU, zero LLM calls) rather than Qwen.\n2. **Hosted store privacy notice (no autonomous deletion):** Nilesh's 5 uploaded real client contracts are currently stored in `/home/srujan/zee-theme-a/app/runs/` on VaultStack PC (accessible to anyone with the access key; transited ngrok TLS). Confirm whether to keep them while Vinay/Nilesh test or authorize archiving/removing them from the public hosted store afterward.\n3. **Authorize `TA-V1.4` kickoff (local branch `ta-v1.4`):** Confirm go-ahead to promote [L1A-L0-TA-V1.4-VERSION-CONTRACT-DRAFT-2026-12-23.md](file:///Users/srujansai/Desktop/VS%20R&D%20CP/04_dispatch/central/L1A-L0-TA-V1.4-VERSION-CONTRACT-DRAFT-2026-12-23.md) to `ACTIVE` and dispatch L0-A (`wks_b6bb33db51071719`) locally without touching live VaultStack PC `ta-v1.3` — and confirm the E15 privacy split (local Ollama `qwen2.5vl:7b` on real local contracts; cloud Gemini on synthetic/owner-approved non-confidential docs only).\n\nContinuous 30-minute monitoring (`2608f62f`) remains active; L2 was not spammed.",
+      "error": null
+    },
+    {
+      "id": "fa4b3120-6c96-4294-8c8d-c40a8204d70e",
+      "scheduledFor": "2026-12-23T10:30:00.000Z",
+      "startedAt": "2026-12-23T10:30:01.063Z",
+      "endedAt": "2026-12-23T10:30:27.914Z",
+      "status": "succeeded",
+      "agentId": "bd8ab14b-97e1-4e9b-a504-dd1f78297759",
+      "output": "**16:00 IST wake — HEALTHY / NO DRIFT (L2 not messaged).**\n\n- **TA-V1.3 (`https://afe7-2401-4900-8ff9-3e83-91f7-a223-fe0f-6d7a.ngrok-free.app`):** `/api/health` `200` (`0.777s`), unauth `/api/runs` `401` (`0.219s`), `/` `200` (`0.280s`); URL unchanged.\n- **VaultStack PC:** `zee-theme-a.service` (`PID 2124329`, `NRestarts=0`) and `zee-theme-a-ngrok.service` (`PID 2108076`, `NRestarts=0`) active; `830` log lines, **`0` 5xx, `0` errors**; `11` hosted runs unchanged.\n- **Theme B:** `/healthz` `200` (`0.321s`, uptime `55,227.9s`), services active and untouched.\n- **Live sources:** `raw.md` at `O-1152`, `raw_refined.md` / `CURRENT_LIVE_STATE.md` / `~/Downloads` / `04_dispatch/central/` unchanged since `15:32 IST`.\n\nAwaiting owner decisions on `TA-V1.4` kickoff or next stakeholder input. Next wake `16:30 IST`.",
+      "error": null
+    },
+    {
+      "id": "3380fb9e-9752-48d2-bf91-9d5a25f9f531",
+      "scheduledFor": "2026-12-23T11:00:00.000Z",
+      "startedAt": "2026-12-23T11:00:01.859Z",
+      "endedAt": "2026-12-23T11:00:26.565Z",
+      "status": "succeeded",
+      "agentId": "bd8ab14b-97e1-4e9b-a504-dd1f78297759",
+      "output": "**16:30 IST wake — HEALTHY / NO DRIFT (L2 not messaged).**\n\n- **TA-V1.3 (`https://afe7-2401-4900-8ff9-3e83-91f7-a223-fe0f-6d7a.ngrok-free.app`):** `/api/health` `200` (`0.447s`), unauth `/api/runs` `401` (`0.322s`), `/` `200` (`0.276s`); URL unchanged.\n- **VaultStack PC:** `zee-theme-a.service` (`PID 2124329`, `NRestarts=0`) and `zee-theme-a-ngrok.service` (`PID 2108076`, `NRestarts=0`) active; `863` log lines, **`0` 5xx, `0` errors**; `11` hosted runs unchanged.\n- **Theme B:** `/healthz` `200` (`0.283s`, uptime `57,027.9s`), services active and untouched.\n- **Live sources:** `raw.md` at `O-1152`, no new Downloads or control-plane dispatches since `15:32 IST`.\n\nAwaiting owner decisions on `TA-V1.4` kickoff or next stakeholder input. Next wake `17:00 IST`.",
+      "error": null
+    },
+    {
+      "id": "8ac59be0-6802-468c-bf66-4733a4d261b2",
+      "scheduledFor": "2026-12-23T11:30:00.000Z",
+      "startedAt": "2026-12-23T11:30:01.644Z",
+      "endedAt": "2026-12-23T11:30:26.245Z",
+      "status": "succeeded",
+      "agentId": "bd8ab14b-97e1-4e9b-a504-dd1f78297759",
+      "output": "**17:00 IST wake — HEALTHY / NO DRIFT (L2 not messaged).**\n\n- **TA-V1.3 (`https://afe7-2401-4900-8ff9-3e83-91f7-a223-fe0f-6d7a.ngrok-free.app`):** `/api/health` `200` (`0.348s`), unauth `/api/runs` `401` (`0.286s`), `/` `200` (`0.281s`); URL unchanged.\n- **VaultStack PC:** `zee-theme-a.service` (`PID 2124329`, `NRestarts=0`) and `zee-theme-a-ngrok.service` (`PID 2108076`, `NRestarts=0`) active; `896` log lines, **`0` 5xx, `0` errors**; `11` hosted runs unchanged.\n- **Theme B:** `/healthz` `200` (`0.348s`, uptime `58,826.7s`), services active and untouched.\n- **Live sources:** `raw.md` at `O-1152`, no new Downloads or control-plane dispatches since `15:32 IST`.\n\nAwaiting owner decisions on `TA-V1.4` kickoff or next stakeholder input. Next wake `17:30 IST`.",
+      "error": null
+    },
+    {
+      "id": "e388874d-5544-49e3-9c35-c2f8ee15cd8f",
+      "scheduledFor": "2026-12-23T12:00:00.000Z",
+      "startedAt": "2026-12-23T12:05:01.138Z",
+      "endedAt": "2026-12-23T12:24:05.504Z",
+      "status": "succeeded",
+      "agentId": "bd8ab14b-97e1-4e9b-a504-dd1f78297759",
+      "output": "**17:35 IST wake — HEALTHY / NO DRIFT (L2 not messaged).**\n\n- **TA-V1.3 (`https://afe7-2401-4900-8ff9-3e83-91f7-a223-fe0f-6d7a.ngrok-free.app`):** `/api/health` `200` (`0.244s`), unauth `/api/runs` `401` (`0.208s`), `/` `200` (`0.250s`); URL unchanged.\n- **VaultStack PC:** `zee-theme-a.service` (`PID 2124329`, `NRestarts=0`) and `zee-theme-a-ngrok.service` (`PID 2108076`, `NRestarts=0`) active; `952` log lines, **`0` 5xx, `0` errors**; `11` hosted runs unchanged.\n- **Theme B:** `/healthz` `200` (`0.353s`, uptime `62,047.4s`), services active and untouched.\n- **Live sources:** `raw.md` at `O-1152`, no new Downloads or control-plane dispatches since `15:32 IST`.\n\nAwaiting owner decisions on `TA-V1.4` kickoff or next stakeholder input. Next wake `18:00 IST`.",
+      "error": null
+    }
+  ]
+}

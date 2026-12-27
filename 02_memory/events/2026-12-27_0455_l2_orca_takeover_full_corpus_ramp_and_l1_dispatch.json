@@ -1,0 +1,112 @@
+{
+  "event_id": "2026-12-27_0455_l2_orca_takeover_full_corpus_ramp_and_l1_dispatch",
+  "recorded_at": "2026-12-27T04:56:41+05:30",
+  "recorder": "VS-L2-ORCHESTRATOR (Orca bda7c648-8a28-497e-be3f-09980d6cc3f6 / AGY 3379bd1b-a508-453d-9b53-693557dd4e03)",
+  "kind": "L2_TAKEOVER_AND_5_LANE_DISPATCH",
+  "trigger": "Owner directives at 2026-12-27T04:44:46+05:30 ('takeover') and 2026-12-27T04:48:09+05:30 (full-corpus ramp-up across all active projects)",
+  "paseo_standdown": {
+    "prior_paseo_l2_id": "2a3aa31c-bfa3-4bac-8c7e-f7277890d696",
+    "status_verified": "idle",
+    "archived": false,
+    "updated_at_utc": "2026-12-26T23:26:29.494Z",
+    "prior_commits": ["54b2f4b", "81da24e"],
+    "canon_standdown_guard_written": "01_portfolio/L2_ACTIVE_ORDER.md §0h",
+    "retired_heartbeats": ["12035fcb", "9cc1e0c9", "d1fbc814"],
+    "schedule_ls_all_active_remaining": 0,
+    "schedule_ls_all_completed_historical": 8,
+    "root_cause_correction": "Earlier L2 sessions ran 'paseo schedule ls' (new-agent schedules only -> 0) instead of 'paseo schedule ls --all' / agent-scoped 'paseo heartbeat', misdiagnosing an unaddressable schedule API while stacking 3 active L2 heartbeats. Direct CLI deletion returned 'Heartbeat commands must run inside a Paseo agent'; resolved via sanctioned stand-down prompt to 2a3aa31c itself (no env spoofing)."
+  },
+  "orca_monitor": {
+    "task_id": "3379bd1b-a508-453d-9b53-693557dd4e03/task-120",
+    "cron": "*/30 * * * *",
+    "is_daemon": true
+  },
+  "source_corpus_reconciled": [
+    "raw.md (O-0001..O-1249)",
+    "raw_refined.md",
+    "raw_call_transcripts_refined.md (through Record 27, 25 Dec 16:05 IST Vinay call)",
+    "02_memory/sources/whatsapp_ingest_2026-12-27/",
+    "00_governance/CURRENT_PROTOCOLS_2026-12-23/ (00..20, incl. 15_OWNER_ULTIMATE_EXECUTION_AND_CONTINUOUS_EVOLUTION_DIRECTIVE_2026-12-27.md)"
+  ],
+  "outbox_packets": {
+    "L1-B": {
+      "agent_id": "1e8cc17e-fe80-4391-850d-0336dc4969ae",
+      "path": "04_dispatch/outbox/L2-ORDER-L1-B-2026-12-27.md",
+      "sha256": "342fa5199202eb2e5ebe6b9cf3ec4b6f026385a50f13f73b83886a0e973cbe9e",
+      "contract": "TB-V1.4-EVAL-AND-RETRIEVAL",
+      "target_l0": "27d2e12e-290f-41eb-97b6-16a336888e0b",
+      "status_after_dispatch": "running"
+    },
+    "L1-A": {
+      "agent_id": "0bb2c9ae-87e1-403b-aee4-b88c34b49f4e",
+      "path": "04_dispatch/outbox/L2-ORDER-L1-A-2026-12-27.md",
+      "sha256": "ee00fac0646fa89b4482f34c20c742463e0a967ad076809443d5a32eaf7d63b5",
+      "contract": "TA-V1.5-MASTER-RIGHTS-AND-PROVENANCE",
+      "target_l0": "bdf8fe12-4701-40c7-81c0-895361fe3acf",
+      "status_after_dispatch": "running"
+    },
+    "L1-SB": {
+      "agent_id": "e0aedde9-2195-485d-b43a-b8d10bd936c3",
+      "path": "04_dispatch/outbox/L2-ORDER-L1-SB-2026-12-27.md",
+      "sha256": "acfb053244a7f1dca67cb2cd13324f95ad00b78f1369c3d2fe813e34c2136640",
+      "contract": "P05-VC2",
+      "target_l0": "85760a12-e17c-4d91-a1f3-aad865003e5b",
+      "status_after_dispatch": "running"
+    },
+    "L1-MED": {
+      "agent_id": "23cd346f-2ca0-4a04-8c2c-93c911a4920b",
+      "path": "04_dispatch/outbox/L2-ORDER-L1-MED-2026-12-27.md",
+      "sha256": "47ff6e1af03b12a99b99b96283a51fa5e58392c0d5c1b2e4b0f25669a0e35a96",
+      "contract": "1-shot G-PHI-clean REV2/Track A+B reconciliation then stand down",
+      "target_l0": "437ba90f-d8f1-4784-b3b7-e95522175dc5",
+      "status_after_dispatch": "running"
+    },
+    "L1-MC": {
+      "agent_id": "1daba984-44dd-4cbe-b89b-6f67b44ecf0e",
+      "path": "04_dispatch/outbox/L2-ORDER-L1-MC-2026-12-27.md",
+      "sha256": "16cd7692a17fead19b2f390aeb5686b7587689f1a06aac739ab1afb0f918898e",
+      "contract": "1-shot section-6/CLOSURE_CONTRACT.md doc-errata closure then permanent stand-down",
+      "target_l0": "c1587e1c-343d-4f99-9a08-fce930838559",
+      "status_after_dispatch": "running"
+    }
+  },
+  "l0_statuses_at_probe": {
+    "bdf8fe12": "closed",
+    "27d2e12e": "closed",
+    "85760a12": "closed",
+    "437ba90f": "closed",
+    "c1587e1c": "closed"
+  },
+  "held_untouched": ["vault_vision", "rag_rl"],
+  "training_artifact": {
+    "path": "07_training/2026-12-27_L2_PORTFOLIO_EXECUTION_AND_ARCHITECTURE_MASTERY.md",
+    "sha256": "3083a8d96d7e9104a9a259f73f45243876c56ee9ca643715f7b48984aa0b8788"
+  },
+  "canon_hashes": {
+    "01_portfolio/L2_ACTIVE_ORDER.md": "2e6790687e56ba02d29c101cce5c0b121d1ef918905b7424afda8e7099a95e90",
+    "01_portfolio/project_registry.yaml": "42c7c85e9488c7d6b65a0cf8a1002d14a4d662a154b0c0528106fd06009ef410",
+    "00_SOURCE_VAULT/05_PROJECT_REGISTRY.yaml": "42c7c85e9488c7d6b65a0cf8a1002d14a4d662a154b0c0528106fd06009ef410",
+    "01_portfolio/CURRENT_LIVE_STATE.md": "b5f4feae1773542fb6c56dd89a9e3568d09ac98035a8577d3556036b243d11ae"
+  },
+  "fleet_health_probe": {
+    "checked_at": "2026-12-27T04:56:39+05:30",
+    "exit_code": 0,
+    "theme_a": "200/200/401 TA-V1.3 ok=true",
+    "theme_b": "200/200/401 uptime_sec=291579.0 drift_sec=1.8 ok=true",
+    "live_canon_drift": 0,
+    "superseded_in_place": 1,
+    "registry_mirror_identical": true,
+    "protocol_copies_verified": 92,
+    "alerts": []
+  },
+  "hard_limits_respected": {
+    "g_phi": true,
+    "credentials_printed": false,
+    "external_contact": false,
+    "production_changes": false,
+    "git_commit_or_push": false,
+    "l2_direct_worker_dispatch": false,
+    "l2_model_routing": false,
+    "env_spoofing": false
+  }
+}

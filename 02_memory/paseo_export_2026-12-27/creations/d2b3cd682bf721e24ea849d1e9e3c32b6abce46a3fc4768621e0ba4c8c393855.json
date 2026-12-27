@@ -1,0 +1,129 @@
+{
+  "fingerprint": "REDACTED_BY_VALUE_SHAPE",
+  "inFlight": null,
+  "snapshot": {
+    "kind": "agent",
+    "idempotencyKey": "0d3bdc1e-5085-40c2-a61d-3c65ac0094d6",
+    "revision": 3,
+    "phase": "completed",
+    "error": null,
+    "workspaceId": "wks_b7a5be2a8786e0c9",
+    "agentId": "33bc938d-c2f4-4053-9f61-0574bb4d853d",
+    "agent": {
+      "id": "33bc938d-c2f4-4053-9f61-0574bb4d853d",
+      "provider": "opencode",
+      "cwd": "/Users/srujansai/Desktop/RAGRL",
+      "workspaceId": "wks_b7a5be2a8786e0c9",
+      "model": "nvidia/minimaxai/minimax-m3.1-flash",
+      "thinkingOptionId": null,
+      "effectiveThinkingOptionId": null,
+      "runtimeInfo": {
+        "provider": "opencode",
+        "sessionId": "ses_db89ed620ffeaA710W4v5RChO6",
+        "model": "nvidia/minimaxai/minimax-m3.1-flash",
+        "thinkingOptionId": null,
+        "modeId": "build"
+      },
+      "createdAt": "2026-12-05T18:04:42.391Z",
+      "updatedAt": "2026-12-05T18:04:42.444Z",
+      "lastUserMessageAt": null,
+      "status": "running",
+      "activeTurn": {
+        "turnId": "opencode-turn-64194f8c-cfc5-4231-9410-b235430ae67c-0",
+        "startedAt": "2026-12-05T18:04:42.444Z"
+      },
+      "capabilities": {
+        "supportsStreaming": true,
+        "supportsSessionPersistence": true,
+        "supportsSessionListing": true,
+        "supportsDynamicModes": true,
+        "supportsMcpServers": true,
+        "supportsReasoningStream": true,
+        "supportsToolInvocations": true,
+        "supportsRewindConversation": false,
+        "supportsRewindFiles": false,
+        "supportsRewindBoth": true
+      },
+      "currentModeId": "build",
+      "availableModes": [
+        {
+          "id": "build",
+          "label": "Build",
+          "icon": "Bot",
+          "description": "The default agent. Executes tools based on configured permissions."
+        },
+        {
+          "id": "plan",
+          "label": "Plan",
+          "icon": "Bot",
+          "description": "Plan mode. Disallows all edit tools."
+        },
+        {
+          "id": "local",
+          "label": "Local",
+          "icon": "Bot",
+          "description": "Lightweight local-agent mode for 24GB machines. Fewer tools = smaller prompt = MLX models fit."
+        },
+        {
+          "id": "minus1rc-uni",
+          "label": "Minus1rc-uni",
+          "icon": "Bot",
+          "description": "Srujan's replica. Writes in his measured register and enforces his rules. Use for any project when the work is to write, rule, close or reply in his voice. Not a coding agent for general work."
+        },
+        {
+          "id": "notools",
+          "label": "Notools",
+          "icon": "Bot",
+          "description": "A pure text-only agent with no tools enabled. For models that don't support tool calling."
+        },
+        {
+          "id": "ragrl-lead",
+          "label": "Ragrl-lead",
+          "icon": "Bot",
+          "description": "Takes one ACTIVE block from the RAGRL board at PASTES.md, does the work we keep, and delegates code, verification and web work to the other workers."
+        }
+      ],
+      "features": [
+        {
+          "type": "toggle",
+          "id": "auto_accept",
+          "label": "Auto Accept",
+          "description": "Automatically approves OpenCode tool permission prompts.",
+          "tooltip": "Auto accept permission prompts",
+          "icon": "shield-check",
+          "value": false
+        }
+      ],
+      "options": {},
+      "controls": [
+        {
+          "type": "toggle",
+          "key": "auto_accept",
+          "label": "Auto Accept",
+          "description": "Automatically approves OpenCode tool permission prompts.",
+          "tooltip": "Auto accept permission prompts",
+          "icon": "shield-check"
+        }
+      ],
+      "pendingPermissions": [],
+      "persistence": {
+        "provider": "opencode",
+        "sessionId": "ses_db89ed620ffeaA710W4v5RChO6",
+        "nativeHandle": "ses_db89ed620ffeaA710W4v5RChO6",
+        "metadata": {
+          "cwd": "/Users/srujansai/Desktop/RAGRL",
+          "modeId": "build",
+          "model": "nvidia/minimaxai/minimax-m3.1-flash"
+        }
+      },
+      "title": "Reply with exactly one word: OK",
+      "labels": {},
+      "metadata": {},
+      "archivedAt": null,
+      "usageScopeKey": "aa920283-d8f8-4298-ac46-ee54e5a0f811:nvidia/minimaxai/minimax-m3.1-flash",
+      "requiresAttention": false,
+      "attentionReason": null,
+      "attentionTimestamp": null
+    }
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "fingerprint": "REDACTED_BY_VALUE_SHAPE",
+  "inFlight": null,
+  "snapshot": {
+    "kind": "agent",
+    "idempotencyKey": "33d5bb49-80c4-424d-9f76-656539cadade",
+    "revision": 3,
+    "phase": "completed",
+    "error": null,
+    "workspaceId": "wks_5ea7ef57c382815c",
+    "agentId": "e65a08ad-6ce1-439b-8d57-d5461cbea5a3",
+    "agent": {
+      "id": "e65a08ad-6ce1-439b-8d57-d5461cbea5a3",
+      "provider": "nvidia-nim",
+      "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+      "workspaceId": "wks_5ea7ef57c382815c",
+      "model": "nvidia/z-ai/glm-5.3-flash",
+      "thinkingOptionId": null,
+      "effectiveThinkingOptionId": "default",
+      "runtimeInfo": {
+        "provider": "nvidia-nim",
+        "sessionId": "ses_d4ca57301ffeQVm421ODidhHWj",
+        "model": "nvidia/z-ai/glm-5.3-flash",
+        "thinkingOptionId": "default",
+        "modeId": "build"
+      },
+      "createdAt": "2026-12-26T17:16:25.752Z",
+      "updatedAt": "2026-12-26T17:16:25.782Z",
+      "lastUserMessageAt": null,
+      "status": "running",
+      "activeTurn": {
+        "turnId": "51be6f2e-0c93-4eca-b246-f75d23a5df76",
+        "startedAt": "2026-12-26T17:16:25.781Z"
+      },
+      "capabilities": {
+        "supportsStreaming": true,
+        "supportsSessionPersistence": true,
+        "supportsSessionListing": true,
+        "supportsDynamicModes": true,
+        "supportsMcpServers": true,
+        "supportsAppendSystemPrompt": true,
+        "supportsReasoningStream": true,
+        "supportsToolInvocations": true,
+        "supportsRewindBoth": true,
+        "supportsRewindConversation": true,
+        "supportsRewindFiles": false
+      },
+      "currentModeId": "build",
+      "availableModes": [
+        {
+          "id": "build",
+          "label": "Build",
+          "description": "The default agent. Executes tools based on configured permissions."
+        },
+        {
+          "id": "plan",
+          "label": "Plan",
+          "description": "Read-only agent for exploring the codebase and planning work before implementation."
+        }
+      ],
+      "features": [
+        {
+          "type": "toggle",
+          "id": "auto_accept",
+          "label": "Auto-accept",
+          "value": false
+        }
+      ],
+      "options": {},
+      "controls": [
+        {
+          "type": "toggle",
+          "key": "auto_accept",
+          "label": "Auto-accept"
+        }
+      ],
+      "pendingPermissions": [],
+      "persistence": {
+        "provider": "nvidia-nim",
+        "sessionId": "ses_d4ca57301ffeQVm421ODidhHWj",
+        "nativeHandle": "ses_d4ca57301ffeQVm421ODidhHWj",
+        "metadata": {
+          "provider": "opencode",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "nvidia/z-ai/glm-5.3-flash",
+          "title": "L1-MED — Medical Dataset (close, NIM recovery 2)"
+        }
+      },
+      "title": "L1-MED — Medical Dataset (close, NIM recovery 2)",
+      "labels": {
+        "paseo.parent-agent-id": "2a3aa31c-bfa3-4bac-8c7e-f7277890d696"
+      },
+      "metadata": {},
+      "archivedAt": null,
+      "usageScopeKey": "f243572d-7e1f-4d21-b929-efc1849292b1:nvidia/z-ai/glm-5.3-flash",
+      "requiresAttention": false,
+      "attentionReason": null,
+      "attentionTimestamp": null,
+      "backgroundWork": {
+        "count": 0
+      },
+      "waitingOn": 0,
+      "localWaitingOn": 0
+    }
+  }
+}

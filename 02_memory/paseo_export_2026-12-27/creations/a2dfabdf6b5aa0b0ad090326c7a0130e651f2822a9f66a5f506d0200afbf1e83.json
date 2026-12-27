@@ -1,0 +1,108 @@
+{
+  "fingerprint": "REDACTED_BY_VALUE_SHAPE",
+  "inFlight": null,
+  "snapshot": {
+    "kind": "agent",
+    "idempotencyKey": "b9f91f2d-1468-4024-abe5-82b46527b856",
+    "revision": 3,
+    "phase": "completed",
+    "error": null,
+    "workspaceId": "wks_a5f09b9c6becad7d",
+    "agentId": "38f03cea-8549-4198-8e55-2fc74fe61003",
+    "agent": {
+      "id": "38f03cea-8549-4198-8e55-2fc74fe61003",
+      "provider": "minimax-code",
+      "cwd": "/Users/srujansai/Desktop/RAGRL",
+      "workspaceId": "wks_a5f09b9c6becad7d",
+      "model": "m:minimax:MiniMax-M3:v:thinking",
+      "thinkingOptionId": null,
+      "effectiveThinkingOptionId": null,
+      "runtimeInfo": {
+        "provider": "minimax-code",
+        "sessionId": "mvs_1add97e7f086429387e70f0f39a0e0ff",
+        "model": "m:minimax:MiniMax-M3:v:thinking",
+        "thinkingOptionId": null,
+        "modeId": "default",
+        "extra": {
+          "title": null,
+          "updatedAt": null
+        }
+      },
+      "createdAt": "2026-12-06T05:08:33.611Z",
+      "updatedAt": "2026-12-06T05:08:33.617Z",
+      "lastUserMessageAt": null,
+      "status": "running",
+      "activeTurn": {
+        "turnId": "e8d385f1-8b0c-4b13-9056-16b4bd79a3fd",
+        "startedAt": "2026-12-06T05:08:33.617Z"
+      },
+      "capabilities": {
+        "supportsStreaming": true,
+        "supportsSessionPersistence": true,
+        "supportsSessionListing": true,
+        "supportsDynamicModes": true,
+        "supportsMcpServers": true,
+        "supportsReasoningStream": true,
+        "supportsToolInvocations": true,
+        "supportsRewindConversation": false,
+        "supportsRewindFiles": false,
+        "supportsRewindBoth": false,
+        "supportsHttpMcpServers": true
+      },
+      "currentModeId": "default",
+      "availableModes": [
+        {
+          "id": "default",
+          "label": "Default",
+          "description": "Work normally with the configured tools and permission policy."
+        },
+        {
+          "id": "plan",
+          "label": "Plan",
+          "description": "Research and prepare an implementation plan before making changes."
+        }
+      ],
+      "features": [
+        {
+          "type": "toggle",
+          "id": "auto_accept",
+          "label": "Auto Accept",
+          "description": "Automatically approves ACP permission prompts.",
+          "tooltip": "Auto accept permission prompts",
+          "icon": "shield-check",
+          "value": false
+        }
+      ],
+      "options": {},
+      "controls": [
+        {
+          "type": "toggle",
+          "key": "auto_accept",
+          "label": "Auto Accept",
+          "description": "Automatically approves ACP permission prompts.",
+          "tooltip": "Auto accept permission prompts",
+          "icon": "shield-check"
+        }
+      ],
+      "pendingPermissions": [],
+      "persistence": {
+        "provider": "minimax-code",
+        "sessionId": "mvs_1add97e7f086429387e70f0f39a0e0ff",
+        "nativeHandle": "mvs_1add97e7f086429387e70f0f39a0e0ff",
+        "metadata": {
+          "provider": "acp",
+          "cwd": "/Users/srujansai/Desktop/RAGRL",
+          "model": "m:minimax:MiniMax-M3:v:thinking",
+          "title": null
+        }
+      },
+      "title": "Reply with exactly one word: OK",
+      "labels": {},
+      "metadata": {},
+      "archivedAt": null,
+      "requiresAttention": false,
+      "attentionReason": null,
+      "attentionTimestamp": null
+    }
+  }
+}

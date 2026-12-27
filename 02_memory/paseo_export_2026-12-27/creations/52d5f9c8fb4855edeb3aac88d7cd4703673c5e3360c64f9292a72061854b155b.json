@@ -1,0 +1,125 @@
+{
+  "fingerprint": "REDACTED_BY_VALUE_SHAPE",
+  "inFlight": null,
+  "snapshot": {
+    "kind": "agent",
+    "idempotencyKey": "draft_msg_1797950811322_2dz8nkz3d:16w03ysxg78",
+    "revision": 3,
+    "phase": "completed",
+    "error": null,
+    "workspaceId": "wks_5ea7ef57c382815c",
+    "agentId": "b0049826-7b4e-4761-8144-fff61d2c04ac",
+    "agent": {
+      "id": "b0049826-7b4e-4761-8144-fff61d2c04ac",
+      "provider": "opencode",
+      "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+      "workspaceId": "wks_5ea7ef57c382815c",
+      "model": "pplx-orch-a/perplexity/glm-5.3-flash",
+      "thinkingOptionId": "default",
+      "effectiveThinkingOptionId": "default",
+      "runtimeInfo": {
+        "provider": "opencode",
+        "sessionId": "ses_d61c7af5effeV8LhDtIzjHDuKJ",
+        "model": "pplx-orch-a/perplexity/glm-5.3-flash",
+        "thinkingOptionId": "default",
+        "modeId": "build"
+      },
+      "createdAt": "2026-12-22T14:47:00.534Z",
+      "updatedAt": "2026-12-22T14:47:00.562Z",
+      "lastUserMessageAt": "2026-12-22T14:47:00.562Z",
+      "status": "running",
+      "activeTurn": {
+        "turnId": "2b4aa50b-90b8-481d-9c17-8300f466e252",
+        "startedAt": "2026-12-22T14:47:00.561Z"
+      },
+      "capabilities": {
+        "supportsStreaming": true,
+        "supportsSessionPersistence": true,
+        "supportsSessionListing": true,
+        "supportsDynamicModes": true,
+        "supportsMcpServers": true,
+        "supportsAppendSystemPrompt": true,
+        "supportsReasoningStream": true,
+        "supportsToolInvocations": true,
+        "supportsRewindBoth": true,
+        "supportsRewindConversation": true,
+        "supportsRewindFiles": false
+      },
+      "currentModeId": "build",
+      "availableModes": [
+        {
+          "id": "build",
+          "label": "Build",
+          "description": "The default agent. Executes tools based on configured permissions."
+        },
+        {
+          "id": "plan",
+          "label": "Plan",
+          "description": "Read-only agent for exploring the codebase and planning work before implementation."
+        },
+        {
+          "id": "local",
+          "label": "local",
+          "description": "Lightweight local-agent mode for 24GB machines. Fewer tools = smaller prompt = MLX models fit."
+        },
+        {
+          "id": "minus1rc-uni",
+          "label": "minus1rc-uni",
+          "description": "Srujan's replica. Writes in his measured register and enforces his rules. Use for any project when the work is to write, rule, close or reply in his voice. Not a coding agent for general work."
+        },
+        {
+          "id": "notools",
+          "label": "notools",
+          "description": "A pure text-only agent with no tools enabled. For models that don't support tool calling."
+        }
+      ],
+      "features": [
+        {
+          "type": "toggle",
+          "id": "auto_accept",
+          "label": "Auto-accept",
+          "value": true
+        }
+      ],
+      "options": {
+        "auto_accept": true
+      },
+      "controls": [
+        {
+          "type": "toggle",
+          "key": "auto_accept",
+          "label": "Auto-accept"
+        }
+      ],
+      "pendingPermissions": [],
+      "persistence": {
+        "provider": "opencode",
+        "sessionId": "ses_d61c7af5effeV8LhDtIzjHDuKJ",
+        "nativeHandle": "ses_d61c7af5effeV8LhDtIzjHDuKJ",
+        "metadata": {
+          "provider": "opencode",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "modeId": "build",
+          "model": "pplx-orch-a/perplexity/glm-5.3-flash",
+          "thinkingOptionId": "default",
+          "providerOptions": {
+            "auto_accept": true
+          }
+        }
+      },
+      "title": "hey man",
+      "labels": {},
+      "metadata": {},
+      "archivedAt": null,
+      "usageScopeKey": "6f841dea-c19e-44b3-abac-f1d5f190dc8f:pplx-orch-a/perplexity/glm-5.3-flash",
+      "requiresAttention": false,
+      "attentionReason": null,
+      "attentionTimestamp": null,
+      "backgroundWork": {
+        "count": 0
+      },
+      "waitingOn": 0,
+      "localWaitingOn": 0
+    }
+  }
+}

@@ -1,0 +1,197 @@
+_config_version: 56
+agent:
+  max_turns: 500
+  personalities: {}
+  reasoning_effort: medium
+  verbose: false
+approvals:
+  destructive_slash_confirm: false
+browser:
+  cloud_provider: browser-use
+  inactivity_timeout: 120
+code_execution:
+  max_tool_calls: 50
+  timeout: 300
+command_allowlist:
+- script execution via -e/-c flag
+- script execution via heredoc
+compression:
+  codex_app_server_auto: native
+  codex_gpt55_autoraise: true
+  codex_responses_compact_threshold: 200000
+  codex_responses_native: false
+  enabled: true
+  idle_compact_after_seconds: 0
+  max_attempts: 3
+  min_tail_user_messages: 1
+  proactive_prune_min_reclaim_tokens: '[REDACTED_BY_KEY_NAME]'
+  proactive_prune_min_result_chars: 8000
+  proactive_prune_tokens: '[REDACTED_BY_KEY_NAME]'
+  progress_notices: false
+  protect_first_n: 3
+  protect_last_n: 20
+  target_ratio: 0.2
+  threshold: 0.5
+database:
+  journal_mode: wal
+delegation:
+  max_iterations: 250
+display:
+  background_process_notifications: concise
+  bell_on_complete: false
+  busy_ack_detail: true
+  busy_input_mode: interrupt
+  cleanup_progress: false
+  compact: false
+  interim_assistant_messages: true
+  long_running_notifications: true
+  show_reasoning: false
+  skin: default
+  streaming: true
+  tool_progress: all
+group_sessions_per_user: true
+image_gen:
+  use_gateway: true
+kanban:
+  review_dispatch: true
+mcp_servers:
+  omi-memory:
+    args:
+    - -y
+    - mcp-remote
+    - https://api.omi.me/v1/mcp/sse
+    - --header
+    - 'Authorization: Bearer omi_mcp_7d7db4855a0368b7b415b9897d219705'
+    command: npx
+memory:
+  flush_min_turns: 6
+  memory_char_limit: 2200
+  memory_enabled: true
+  nudge_interval: 10
+  user_char_limit: 1375
+  user_profile_enabled: true
+model:
+  base_url: https://inference-api.nousresearch.com/v1
+  default: upstage/solar-mini-4-5:free
+  provider: nous
+onboarding:
+  seen:
+    busy_input_prompt: true
+    tool_progress_prompt: true
+    openclaw_residue_cleanup: true
+platform_toolsets:
+  cli:
+  - hermes-cli
+  discord:
+  - hermes-discord
+  google_chat:
+  - hermes-google_chat
+  homeassistant:
+  - hermes-homeassistant
+  qqbot:
+  - hermes-qqbot
+  signal:
+  - hermes-signal
+  slack:
+  - hermes-slack
+  teams:
+  - hermes-teams
+  telegram:
+  - hermes-telegram
+  whatsapp:
+  - hermes-whatsapp
+  yuanbao:
+  - hermes-yuanbao
+prompt_caching:
+  cache_ttl: 5m
+providers:
+  ollama-launch:
+    api: http://127.0.0.1:11434/v1
+    default_model: gemma4:31b-cloud
+    models:
+    - gemma4:31b-cloud
+    - gemma4:26b
+    name: Ollama
+runtime:
+  nofile_soft_limit: 4096
+session_reset:
+  at_hour: 4
+  idle_minutes: 1440
+  mode: none
+skills:
+  creation_nudge_interval: 15
+streaming:
+  enabled: false
+stt:
+  enabled: true
+  language: en
+  local:
+    model: base
+  openai:
+    language: ''
+    model: whisper-1
+  provider: nous
+telemetry:
+  shared_metrics:
+    enabled: true
+    send: true
+    offer_version: 2
+terminal:
+  backend: local
+  container_cpu: 1
+  container_disk: 51200
+  container_memory: 5120
+  container_persistent: true
+  cwd: .
+  docker_mount_cwd_to_workspace: false
+  home_mode: auto
+  lifetime_seconds: 300
+  timeout: 180
+  client_env_passthrough:
+  - ORCA_AGENT_PANE
+  - ORCA_AGENT_LAUNCH
+  - ORCA_TAB_ID
+  - ORCA_WORKTREE_ID
+  - ORCA_AGENT_HOOK_ENDPOINT
+  - ORCA_AGENT_HOOK_ENV
+  - ORCA_AGENT_HOOK_VERSION
+  - ORCA_TERMINAL_HANDLE
+  - ORCA_RUNTIME_SOURCE_ID
+  - ORCA_RUNTIME_SOURCE_INCARNATION
+  - ORCA_RUNTIME_SOURCE_PROFILE_PATH
+  - ORCA_STRUCTURED_SESSION
+  - ORCA_CLI_COMMAND
+  - ORCA_CLI_BIN_DIR
+  - ORCA_USER_DATA_PATH
+  - ORCA_WORKSPACE_ID
+tool_loop_guardrails:
+  hard_stop_after:
+    exact_failure: 5
+    idempotent_no_progress: 5
+    same_tool_failure: 8
+  hard_stop_enabled: false
+  warn_after:
+    exact_failure: 2
+    idempotent_no_progress: 2
+    same_tool_failure: 3
+  warnings_enabled: true
+toolsets:
+- hermes-cli
+- web
+tts:
+  provider: openai
+updates:
+  backup_keep: 5
+  non_interactive_local_changes: stash
+  pre_update_backup: false
+web:
+  backend: firecrawl
+auxiliary:
+  title_generation:
+    model: stepfun/step-3.7-flash:free
+    provider: nous
+    enabled: false
+    model_upgrade_enabled: false
+plugins:
+  enabled:
+  - orca-status

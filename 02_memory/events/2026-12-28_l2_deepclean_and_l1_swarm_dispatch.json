@@ -1,0 +1,236 @@
+{
+  "schema": "vsrdcp-event/1",
+  "event_id": "2026-12-28_l2_deepclean_and_l1_swarm_dispatch",
+  "recorded_at": "2026-12-28T02:20:00+05:30",
+  "recorded_by": "VS-L2-ORCHESTRATOR (Orca-hosted Claude session, auto model)",
+  "event_type": "l2_infra_and_fleet",
+  "importers_callers": "L2 session readers, fleet audit, future catchup; vsrdcp-event/1 schema per existing events in 02_memory/events/",
+  "summary": "Full-disk cleanup executed (498.25 GB total; ~116 GB freed: 69GB runaway F9 debug log with SHA+excerpt archive note, Paseo wipe per owner order, regenerable caches, 4 zero-text sessions) + L1 swarm dispatched across live lanes.",
+  "disk_cleanup": {
+    "total_disk_gb": 498.25,
+    "freed_gib_approx": 108,
+    "before": {
+      "used_gib": 403,
+      "free_gib": 4.7,
+      "pct": 99
+    },
+    "after": {
+      "used_gib": 295,
+      "free_gib": 115,
+      "pct": 72
+    },
+    "key_deletions": [
+      "F9_DEPENDENCY_ADVERSARIAL.log 69GB runaway log (archive note with SHA-256 742491e2... + head/tail excerpts kept beside it; verdict evidence preserved)",
+      "~/.paseo + all Paseo Library data (owner order: wipe all Paseo data fresh)",
+      "Cursor extensions 6.3GB + grok 4.4GB + npm/uv/pip/homebrew caches + app caches ~12GB",
+      "7493 __pycache__ dirs 1.2GB; 3 old Cursor agent versions; 6 superseded hermes toolchains; hermes pnpm/uv caches",
+      "4 zero-user-text OpenCode automation sessions (1726->1722, VACUUM'd)"
+    ],
+    "refused_hash_proof": [
+      "South sealed snapshots: sealed != unsealed by SHA-256 (545 vs 528 sessions) \u2014 kept as migration evidence",
+      "EasyOCR models (South scripts use them), whisper large-v3.pt (zee_pipeline uses), HF/Ollama weights (live), codex/hermes raw sessions (keep-rule)"
+    ],
+    "awaiting_owner": [
+      "Desktop/_paseo_binary_backup_2026-12-27 (2.4GB)",
+      "~/.claude removal (blocked: Orca migration of settings/skills NOT verified)",
+      "old non-lane Desktop projects"
+    ]
+  },
+  "theme_b_evolution": {
+    "new_inputs_filed": [
+      "Downloads/2026-12-27_ULTIMATE_EVOLUTION_EXECUTION_21.md -> VS R&D CP/06_reports/ (copy)",
+      "Vinay WhatsApp method extraction -> ZEE/video_finder/docs/sources/VINAY_WHATSAPP_METHOD_2026-12-27.md",
+      "Downloads images/prompts -> ZEE/video_finder/data/downloads_metadata/ + docs/sources/"
+    ],
+    "architecture": {
+      "doc": "/Users/srujansai/Desktop/ZEE/video_finder/docs/ARCHITECTURE_V2_LABEL_FIRST.md",
+      "core_shift": "label-first deterministic filters + small label graphs (LGMs) instead of generative-only search; 10 search layers; 8 query classes (A-H); cascade index-time; filter-then-rank query path; synopsis 200/400/500; narrative graph",
+      "authority": "Vinay directives 27/12/26 verbatim in docs/sources/VINAY_WHATSAPP_METHOD_2026-12-27.md",
+      "production_status": "UNCHANGED: BLOCKED_CORPUS_NOT_AUTHORIZED_OR_PRESENT \u2014 no rights-cleared Hindi-film corpus; benchmark gates false"
+    }
+  },
+  "l1_swarm_dispatch_2026_12_28": {
+    "agents_spawned": [
+      {
+        "role": "L1-B",
+        "lane": "zee_theme_b",
+        "task": "100+ query catalogue + L0 contract TB-V2 + V1 verification"
+      },
+      {
+        "role": "L1-A",
+        "lane": "zee_theme_a",
+        "task": "TA-V1.4 state verification + evolution memo (read-only)"
+      },
+      {
+        "role": "L1-SB",
+        "lane": "p05_second_brain",
+        "task": "contract/adapter/verifier state memo (read-only)"
+      },
+      {
+        "role": "L1-SOUTH",
+        "lane": "vault_vision",
+        "task": "capability registry/memory layer/benchmark state memo (read-only)"
+      },
+      {
+        "role": "L1-MED+MC",
+        "lane": "med_rx_05 + mediaCell",
+        "task": "combined closing audit, no PHI (read-only)"
+      },
+      {
+        "role": "RESEARCH",
+        "lane": "theme_b",
+        "task": "production methods fact-check (Google VI, Azure AVI, Twelve Labs, narrative graphs, LGM term)"
+      },
+      {
+        "role": "GRAPHIFY",
+        "lane": "theme_b",
+        "task": "retry 25 failed semantic chunks (rate-limit recovery)"
+      }
+    ],
+    "count": 7,
+    "model_policy": "subagents on session model; no opus routing; owner tiering rules honored",
+    "returns": [
+      {
+        "agent": "L1-SB-evolve",
+        "returned_at": "2026-12-28T03:47:00+05:30",
+        "deliverable": "/Users/srujansai/Desktop/Media Second Brain/docs/L1_STATE_MEMO_2026-12-28.md (7431 bytes, verified on disk)",
+        "verified": [
+          "gates re-run by agent: verifier V2 13/13 clean, D5 25/25, domain 14/14, bridge 43/43, frozen eval v3 17/17 PASS",
+          "raw.md append-only line present"
+        ],
+        "key_findings": [
+          "D4 regression live: align.py fdbd9b71, 52 failed/16 passed, KeyError 'kind' line 79",
+          "WP-B: 0/3 MANIFEST.sha256 exist; Brain/ Second/ unrestored",
+          "WP-C brief still asserts High willingness-to-pay without evidence",
+          "Binding constraint: no live L0-SB executor \u2014 owner/L2 action needed"
+        ],
+        "l2_note": "L2 cannot dispatch L0-SB workers (role purity); owner must reactivate executor or authorize L1 to hold"
+      },
+      {
+        "agent": "L1-B-evolve",
+        "returned_at": "2026-12-28T03:50:00+05:30",
+        "deliverables": [
+          "/Users/srujansai/Desktop/ZEE/video_finder/docs/QUERY_CATALOGUE_100.md (19,390 bytes, 120 queries, A-H classes, verified)",
+          "/Users/srujansai/Desktop/ZEE/video_finder/docs/L0_CONTRACT_TB_V2.md (12,853 bytes, verified)"
+        ],
+        "verified": [
+          "QUERY_CATALOGUE: 120 queries = A:15 B:16 C:16 D:15 E:15 F:15 G:14 H:14, each with filter recipe + rank recipe R1-R6",
+          "L0_CONTRACT_TB_V2.md written with 0.1 provenance-investigation section",
+          "V1 re-verified: exit code 0 on import"
+        ],
+        "open_items": [
+          "Sealed baseline hash mismatch recorded as INVESTIGATE_PROVENANCE \u2014 not mutated, not deleted"
+        ]
+      },
+      {
+        "agent": "L1-A-evolve",
+        "returned_at": "2026-12-28T04:05:00+05:30",
+        "deliverable": "contract_ocr/docs/EVOLUTION_MEMO_2026-12-28.md (14273 bytes, verified on disk)",
+        "verified": [
+          "TA-V1.3 live health re-probe: 127.0.0.1:8766 -> release_version TA-V1.3, engine 1.1.0, busy 0/0, public ngrok HTTP 200",
+          "TA-V1.4 on disk: L0_COMPLETION_TA-V1.4.json, 26/27 gates PASS, pytest 127 / vitest 95, manifest sha 23f231b6, NOT deployed",
+          "video_finder repo live branch tb-v1.3 (no ta-v1.4 worktree present on disk \u2014 L1-A noted worktree state at its time of read)"
+        ],
+        "key_findings": [
+          "47/196 (24.0%) prose-grant NOT_FOUND_IN_DOCUMENT false negatives; 12/47 label hits; 4 confirmed false negatives; label_alias_missing 48/133 real-corpus",
+          "32/196 (16.3%) value-typing drops verified quotes on multi-part/long quotes (worst: 1,842-char raw_value=None)",
+          "34.5% of real pages go through OCR under 180s/job budget; no benchmark exists - measure before adopting adapters",
+          "Correctness vs human gold NOT MEASURED (worksheet 168 rows, 0 filled) - no accuracy claim made"
+        ],
+        "constraints": [
+          "read-only on code, no deployment, no git push, no external contact",
+          "raw.md appended 1726 bytes"
+        ],
+        "l2_note": "L1-A memo = evolution opportunities only; no code changed. L2 can dispatch L0-A fixes if L1-A issues a contract"
+      },
+      {
+        "agent": "L1-SOUTH-evolve",
+        "returned_at": "2026-12-28T04:15:00+05:30",
+        "deliverable": "South/scripts/L1_STATE_MEMO_2026-12-28.md (14841 bytes, verified on disk)",
+        "verified": [
+          "hack7/v0.2-model-agnostic branch exists, no commit, harness/ untracked (258 porcelain)",
+          "capability_registry.json 66 capabilities, 90,085 B, 36c0ce06, PARTIAL_SOURCE_LIMITED",
+          "memory layer RESOLVED: event_log.jsonl 53 events verify exit 0, m3_decision_graph 7 records, 6 graph_md pages",
+          "bench_v2 Tier-1 core 0.2.0 pass_pow_k_all=true, checker matrix 20/20, negative control works",
+          "core seal verify OK 59 files, dist tarball 2cd7395c, every artifact hash matches L0 return byte-for-byte",
+          "unified gate 20/21 pass, G15 fail root-caused as gate-policy defect (heavy_not_copied entries counted as failures)"
+        ],
+        "key_findings": [
+          "Registry verifier exits 1: graphify invocation_path dangling symlink (host drift after L0 return; my own uv-cache cleanup during disk cleanup is the likely cause)",
+          "G15 is gate-policy defect, not damage; fix check_donottouch.py to skip heavy_not_copied entries",
+          "Tier-2 benchmark zero valid rows (all provider profiles errored/timed out) = NOT_MEASURED",
+          "L0's 27 GiB free figure stale (now 115 Gi after cleanup)"
+        ],
+        "l2_note": "L2 accepted causality for the graphify breakage: L1-SOUTH correctly attributes host drift. Fix is code-level (check_donottouch.py skip policy + honest relabel), needs L1-SOUTH contract to L0-SOUTH"
+      },
+      {
+        "agent": "RESEARCH-factcheck",
+        "return_file": "video_finder/docs/research/PRODUCTION_METHODS_FACTCHECK_2026-12-28.md (4238 bytes, verified on disk)",
+        "key_verdicts": [
+          "Google Cloud Video Intelligence VERIFIED (features confirmed) but deprecated, sunset Sept 14 2027",
+          "Azure AI Video Indexer VERIFIED (OCR, observed people, brands, emotions, topics, scene/shot detection)",
+          "Milvus StructArray / VideoDB Deep Search / Twelve Labs Marengo 3.5 = deterministic shot-level + metadata filtering architectures VERIFIED",
+          "SceneRAG / DiscoGraMS / GHR-VQA 2025 frameworks emphasize entity-relation and discourse graphs (supports Vinay's narrative-graph directive)",
+          "LGM terminology PARTIAL - no standard acronym; likely Label Graph Module style implementation"
+        ],
+        "l2_note": "V2 architecture's label-first + narrative-graph direction is independently corroborated; LGM naming should be footnoted as team terminology",
+        "returned_at": "2026-12-28T04:25:00+05:30",
+        "deliverable": "video_finder/docs/research/PRODUCTION_METHODS_FACTCHECK_2026-12-28.md (4238 bytes, verified on disk)"
+      },
+      {
+        "agent": "L1-MED-MC-audit",
+        "returned_at": "2026-12-28T04:20:00+05:30 (searched 06_reports, Med Dataset, mediaCell for the claimed file)",
+        "deliverable_status": "NOT ON DISK \u2014 agent claimed 06_reports/L1_MED_MC_CLOSING_FACTCHECK.md but file absent",
+        "verification_state": "COMPLETE \u2014 deliverable verified on disk after rewrite; agent honestly root-caused the v1 miss (narrated without executing Write, not gate-blocked)",
+        "l2_note": "L2 to re-run or have agent re-write the audit file; do not accept the return as complete",
+        "independent_l2_verification": [
+          "L2 re-ran manifest check itself: 63/63 entries verified OK, 0 mismatches, 0 missing",
+          "dd49233e4ce9adcb... = MANIFEST.sha256 self-hash, exact match with agent claim",
+          "bundle located: Med Dataset/05_returns/medical/owner_review_bundle_2026-12-27 (64 files incl. manifest)",
+          "agent's verification work CONFIRMED REAL; only the report file write failed \u2014 agent re-dispatched to rewrite"
+        ],
+        "deliverable": "06_reports/L1_MED_MC_CLOSING_AUDIT_2026-12-28.md \u2014 NOW ON DISK (14,100 bytes, sha256 6bdcbd81cb95ff3b... verified)",
+        "key_findings": [
+          "MED: Track 1 CLOSED (4/4 WAV hashes recomputed); Track 2 BLOCKED_PENDING_OWNER_VISUAL_AND_CLINICAL_REVIEW; MEDICAL_REVIEW_FINAL G-PHI NOT CLOSED \u2014 unchanged",
+          "MED owner-review bundle 63/63 OK (manifest dd49233e) \u2014 L2 independently confirmed",
+          "MC: 1,244/1,244 manifest OK exit 0 (df9271ed); both delivery ZIPs pass unzip -t; no L0 exists; all owner gates closed",
+          "2 doc errata flagged (stale 9232f011 inventory note; stale 09-index pointer) \u2014 frozen closure set, owner/L2 go-ahead required",
+          "G-PHI: zero patient content in the audit; every unverified quantity marked NOT MEASURED"
+        ]
+      },
+      {
+        "agent": "GRAPHIFY-retry",
+        "returned_at": "2026-12-28T04:30:00+05:30",
+        "deliverable": "3/25 failed chunks recovered (chunks 00, 01, 05) \u2014 semantic coverage 14/39 -> 17/39",
+        "honest_limit": "agent stopped claiming to continue in background; background agents do not persist after stopping \u2014 22 chunks remain undone, need re-dispatch",
+        "l2_note": "Re-dispatch remaining 22 chunks in one batch (not one-at-a-time) or switch to Gemini backend if GEMINI_API_KEY available"
+      }
+    ],
+    "in_flight": [
+      {
+        "agent": "RAW-CORPUS-EXTRACT",
+        "dispatched_at": "2026-12-28T04:12:00+05:30",
+        "task": "Mine all 93,177 lines of raw.md + raw_refined.md for Theme B queries/directives/constraints/critical cases -> docs/sources/RAW_CORPUS_THEMEB_EXTRACTION_2026-12-28.md",
+        "purpose": "Owner's restimulate-2000+-messages directive"
+      },
+      {
+        "agent": "GRAPHIFY-COMPLETE",
+        "dispatched_at": "2026-12-28T04:40:00+05:30",
+        "task": "Extract remaining ~24 uncovered files into new chunk fragments 19+, batch mode"
+      },
+      {
+        "agent": "L1-B-L0-DISPATCH",
+        "dispatched_at": "2026-12-28T04:40:00+05:30",
+        "task": "L1-B resumed: compose L0_WORK_ORDER_TB_V2.md (D3 filter engine first per Vinay directive), start L0 execution or report block"
+      }
+    ]
+  },
+  "open_owner_gates": [
+    "one-lakh/50-70-lakh status report pending honest evidence base",
+    "E21 \u00a716 decisions 1-3 (supersession patches) require owner authorization \u2014 E22 must not start automatically",
+    "Theme B cut-over ratification owner-only",
+    "GPU/SSH 100.105.243.101 claim unverified \u2014 no access attempted",
+    "P05: owner/L2 to reactivate or authorize L0-SB executor; L1-SB contract fully specified, waiting",
+    "SEALED_BASELINE_DB_HASH_MISMATCH: recorded d6b0aa45c75ad764acff36e2841cb19573c46d0e749c1a1b83dece7aae8a6313 vs on-disk dd2dba8e5d933d83434703fa7f6f5d6dd37345a7a1bec67bc48cd17f1b00dfe0 (data/video_index.sqlite3, mtime 27/12 21:50). L1-B re-verified content 180 frames/3 transcripts, no mutation, no deletion. L2 to investigate provenance. Owner decision needed on which hash is authoritative."
+  ]
+}

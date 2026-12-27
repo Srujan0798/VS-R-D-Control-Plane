@@ -1,0 +1,121 @@
+{
+  "fingerprint": "REDACTED_BY_VALUE_SHAPE",
+  "inFlight": null,
+  "snapshot": {
+    "kind": "agent",
+    "idempotencyKey": "8454a24b-494a-4df2-b8a4-c326bf76ce98",
+    "revision": 3,
+    "phase": "completed",
+    "error": null,
+    "workspaceId": "wks_51f52796d399ba00",
+    "agentId": "e152add9-e7b6-4af2-b7f3-d76cdaf6b8f0",
+    "agent": {
+      "id": "e152add9-e7b6-4af2-b7f3-d76cdaf6b8f0",
+      "provider": "opencode",
+      "cwd": "/Users/srujansai/Desktop/RAGRL",
+      "workspaceId": "wks_51f52796d399ba00",
+      "model": "nvidia/z-ai/glm-5.3-flash",
+      "thinkingOptionId": null,
+      "effectiveThinkingOptionId": "default",
+      "runtimeInfo": {
+        "provider": "opencode",
+        "sessionId": "ses_db5d439d3ffecaCFyLn4wv91u6",
+        "model": "nvidia/z-ai/glm-5.3-flash",
+        "thinkingOptionId": "default",
+        "modeId": "build"
+      },
+      "createdAt": "2026-12-06T07:05:12.575Z",
+      "updatedAt": "2026-12-06T07:05:12.592Z",
+      "lastUserMessageAt": null,
+      "status": "running",
+      "activeTurn": {
+        "turnId": "63cc3d9a-2261-4184-888f-df4fc9a212e5",
+        "startedAt": "2026-12-06T07:05:12.592Z"
+      },
+      "capabilities": {
+        "supportsStreaming": true,
+        "supportsSessionPersistence": true,
+        "supportsSessionListing": true,
+        "supportsDynamicModes": true,
+        "supportsMcpServers": true,
+        "supportsReasoningStream": true,
+        "supportsToolInvocations": true,
+        "supportsRewindBoth": true,
+        "supportsRewindConversation": true,
+        "supportsRewindFiles": false
+      },
+      "currentModeId": "build",
+      "availableModes": [
+        {
+          "id": "build",
+          "label": "Build",
+          "description": "The default agent. Executes tools based on configured permissions."
+        },
+        {
+          "id": "plan",
+          "label": "Plan",
+          "description": "Read-only agent for exploring the codebase and planning work before implementation."
+        },
+        {
+          "id": "local",
+          "label": "local",
+          "description": "Lightweight local-agent mode for 24GB machines. Fewer tools = smaller prompt = MLX models fit."
+        },
+        {
+          "id": "minus1rc-uni",
+          "label": "minus1rc-uni",
+          "description": "Srujan's replica. Writes in his measured register and enforces his rules. Use for any project when the work is to write, rule, close or reply in his voice. Not a coding agent for general work."
+        },
+        {
+          "id": "notools",
+          "label": "notools",
+          "description": "A pure text-only agent with no tools enabled. For models that don't support tool calling."
+        },
+        {
+          "id": "ragrl-lead",
+          "label": "ragrl-lead",
+          "description": "Takes one ACTIVE block from the RAGRL board at PASTES.md, does the work we keep, and delegates code, verification and web work to the other workers."
+        }
+      ],
+      "features": [
+        {
+          "type": "toggle",
+          "id": "auto_accept",
+          "label": "Auto-accept",
+          "value": false
+        }
+      ],
+      "options": {},
+      "controls": [
+        {
+          "type": "toggle",
+          "key": "auto_accept",
+          "label": "Auto-accept"
+        }
+      ],
+      "pendingPermissions": [],
+      "persistence": {
+        "provider": "opencode",
+        "sessionId": "ses_db5d439d3ffecaCFyLn4wv91u6",
+        "nativeHandle": "ses_db5d439d3ffecaCFyLn4wv91u6",
+        "metadata": {
+          "provider": "opencode",
+          "cwd": "/Users/srujansai/Desktop/RAGRL",
+          "modeId": "build",
+          "model": "nvidia/z-ai/glm-5.3-flash"
+        }
+      },
+      "title": "Reply with exactly one word: OK",
+      "labels": {},
+      "metadata": {},
+      "archivedAt": null,
+      "usageScopeKey": "35fbdfea-0a0f-4a3a-b555-51aa6a2ddcb9:nvidia/z-ai/glm-5.3-flash",
+      "requiresAttention": false,
+      "attentionReason": null,
+      "attentionTimestamp": null,
+      "backgroundWork": {
+        "count": 0
+      }
+    }
+  }
+}

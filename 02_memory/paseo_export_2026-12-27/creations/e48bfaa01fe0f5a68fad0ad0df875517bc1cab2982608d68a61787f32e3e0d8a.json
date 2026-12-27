@@ -1,0 +1,125 @@
+{
+  "fingerprint": "REDACTED_BY_VALUE_SHAPE",
+  "inFlight": null,
+  "snapshot": {
+    "kind": "agent",
+    "idempotencyKey": "07de1a03-850c-4616-a9e2-1976758a00f5",
+    "revision": 3,
+    "phase": "completed",
+    "error": null,
+    "workspaceId": "wks_b6bb33db51071719",
+    "agentId": "43038029-0057-469a-a127-abe4e20d4d6d",
+    "agent": {
+      "id": "43038029-0057-469a-a127-abe4e20d4d6d",
+      "provider": "opencode",
+      "cwd": "/Users/srujansai/Desktop/ZEE",
+      "workspaceId": "wks_b6bb33db51071719",
+      "model": "opencode/muse-ember-1.1-free",
+      "thinkingOptionId": null,
+      "effectiveThinkingOptionId": "default",
+      "runtimeInfo": {
+        "provider": "opencode",
+        "sessionId": "ses_d5c7deb06ffezt1ny8ngGa3MzX",
+        "model": "opencode/muse-ember-1.1-free",
+        "thinkingOptionId": "default",
+        "modeId": "build"
+      },
+      "createdAt": "2026-12-23T15:25:41.006Z",
+      "updatedAt": "2026-12-23T15:25:41.033Z",
+      "lastUserMessageAt": null,
+      "status": "running",
+      "activeTurn": {
+        "turnId": "0643b0bb-bda6-4ea2-a9e2-ea2ea4d73954",
+        "startedAt": "2026-12-23T15:25:41.032Z"
+      },
+      "capabilities": {
+        "supportsStreaming": true,
+        "supportsSessionPersistence": true,
+        "supportsSessionListing": true,
+        "supportsDynamicModes": true,
+        "supportsMcpServers": true,
+        "supportsAppendSystemPrompt": true,
+        "supportsReasoningStream": true,
+        "supportsToolInvocations": true,
+        "supportsRewindBoth": true,
+        "supportsRewindConversation": true,
+        "supportsRewindFiles": false
+      },
+      "currentModeId": "build",
+      "availableModes": [
+        {
+          "id": "build",
+          "label": "Build",
+          "description": "The default agent. Executes tools based on configured permissions."
+        },
+        {
+          "id": "plan",
+          "label": "Plan",
+          "description": "Read-only agent for exploring the codebase and planning work before implementation."
+        },
+        {
+          "id": "local",
+          "label": "local",
+          "description": "Lightweight local-agent mode for 24GB machines. Fewer tools = smaller prompt = MLX models fit."
+        },
+        {
+          "id": "minus1rc-uni",
+          "label": "minus1rc-uni",
+          "description": "Srujan's replica. Writes in his measured register and enforces his rules. Use for any project when the work is to write, rule, close or reply in his voice. Not a coding agent for general work."
+        },
+        {
+          "id": "notools",
+          "label": "notools",
+          "description": "A pure text-only agent with no tools enabled. For models that don't support tool calling."
+        }
+      ],
+      "features": [
+        {
+          "type": "toggle",
+          "id": "auto_accept",
+          "label": "Auto-accept",
+          "value": false
+        }
+      ],
+      "options": {},
+      "controls": [
+        {
+          "type": "toggle",
+          "key": "auto_accept",
+          "label": "Auto-accept"
+        }
+      ],
+      "pendingPermissions": [],
+      "persistence": {
+        "provider": "opencode",
+        "sessionId": "ses_d5c7deb06ffezt1ny8ngGa3MzX",
+        "nativeHandle": "ses_d5c7deb06ffezt1ny8ngGa3MzX",
+        "metadata": {
+          "provider": "opencode",
+          "cwd": "/Users/srujansai/Desktop/ZEE",
+          "model": "opencode/muse-ember-1.1-free",
+          "title": "W-B18-EVAL Eval Metric Pack & Confidence Bounds"
+        }
+      },
+      "title": "W-B18-EVAL Eval Metric Pack & Confidence Bounds",
+      "labels": {
+        "level": "worker",
+        "project": "zee_theme_b",
+        "role": "worker-task",
+        "parent_agent_id": "9e872623-1065-482e-b560-a9428d036dbe",
+        "paseo.parent-agent-id": "9e872623-1065-482e-b560-a9428d036dbe"
+      },
+      "metadata": {},
+      "archivedAt": null,
+      "usageScopeKey": "e0bd707f-db63-4397-b398-2903b91a1fe8:opencode/muse-ember-1.1-free",
+      "requiresAttention": false,
+      "attentionReason": null,
+      "attentionTimestamp": null,
+      "backgroundWork": {
+        "count": 0
+      },
+      "waitingOn": 0,
+      "localWaitingOn": 0
+    }
+  }
+}

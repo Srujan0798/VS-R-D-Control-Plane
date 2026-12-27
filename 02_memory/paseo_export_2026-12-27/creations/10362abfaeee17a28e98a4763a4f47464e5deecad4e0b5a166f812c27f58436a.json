@@ -1,0 +1,106 @@
+{
+  "fingerprint": "REDACTED_BY_VALUE_SHAPE",
+  "inFlight": null,
+  "snapshot": {
+    "kind": "agent",
+    "idempotencyKey": "89a565fe-bf2e-4cf1-b69b-7b7c5d2bfddf",
+    "revision": 3,
+    "phase": "completed",
+    "error": null,
+    "workspaceId": "wks_5ea7ef57c382815c",
+    "agentId": "cd5f7dc0-75fc-4c9d-8bd4-fc69412a8f75",
+    "agent": {
+      "id": "cd5f7dc0-75fc-4c9d-8bd4-fc69412a8f75",
+      "provider": "nvidia-nim",
+      "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+      "workspaceId": "wks_5ea7ef57c382815c",
+      "model": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+      "thinkingOptionId": null,
+      "effectiveThinkingOptionId": "default",
+      "runtimeInfo": {
+        "provider": "nvidia-nim",
+        "sessionId": "ses_d82ab205ffferU3j4S35qk4SQG",
+        "model": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+        "thinkingOptionId": "default",
+        "modeId": "build"
+      },
+      "createdAt": "2026-12-16T05:30:44.023Z",
+      "updatedAt": "2026-12-16T05:30:44.047Z",
+      "lastUserMessageAt": null,
+      "status": "running",
+      "activeTurn": {
+        "turnId": "3ea75535-a997-4bd8-80c2-7b4bd6e7dbda",
+        "startedAt": "2026-12-16T05:30:44.046Z"
+      },
+      "capabilities": {
+        "supportsStreaming": true,
+        "supportsSessionPersistence": true,
+        "supportsSessionListing": true,
+        "supportsDynamicModes": true,
+        "supportsMcpServers": true,
+        "supportsAppendSystemPrompt": true,
+        "supportsReasoningStream": true,
+        "supportsToolInvocations": true,
+        "supportsRewindBoth": true,
+        "supportsRewindConversation": true,
+        "supportsRewindFiles": false,
+        "supportsActiveTurnSteering": true
+      },
+      "currentModeId": "build",
+      "availableModes": [
+        {
+          "id": "build",
+          "label": "Build",
+          "description": "The default agent. Executes tools based on configured permissions."
+        },
+        {
+          "id": "plan",
+          "label": "Plan",
+          "description": "Read-only agent for exploring the codebase and planning work before implementation."
+        }
+      ],
+      "features": [
+        {
+          "type": "toggle",
+          "id": "auto_accept",
+          "label": "Auto-accept",
+          "value": false
+        }
+      ],
+      "options": {},
+      "controls": [
+        {
+          "type": "toggle",
+          "key": "auto_accept",
+          "label": "Auto-accept"
+        }
+      ],
+      "pendingPermissions": [],
+      "persistence": {
+        "provider": "nvidia-nim",
+        "sessionId": "ses_d82ab205ffferU3j4S35qk4SQG",
+        "nativeHandle": "ses_d82ab205ffferU3j4S35qk4SQG",
+        "metadata": {
+          "provider": "opencode",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+          "title": "MC7-ROUND2-REVIEWER independent content review"
+        }
+      },
+      "title": "MC7-ROUND2-REVIEWER independent content review",
+      "labels": {
+        "paseo.parent-agent-id": "2f09c361-4dd1-452d-9d66-b26508cecc5e"
+      },
+      "metadata": {},
+      "archivedAt": null,
+      "usageScopeKey": "da558c9c-24ca-454c-af78-4c82e6dc4cfd:nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+      "requiresAttention": false,
+      "attentionReason": null,
+      "attentionTimestamp": null,
+      "backgroundWork": {
+        "count": 0
+      },
+      "waitingOn": 0
+    }
+  }
+}

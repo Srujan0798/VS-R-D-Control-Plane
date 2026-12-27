@@ -1,0 +1,134 @@
+{
+  "fingerprint": "REDACTED_BY_VALUE_SHAPE",
+  "inFlight": null,
+  "snapshot": {
+    "kind": "agent",
+    "idempotencyKey": "960419d6-9a07-4d83-9097-0a33ee2556e2",
+    "revision": 3,
+    "phase": "completed",
+    "error": null,
+    "workspaceId": "wks_72b93b7cd9670028",
+    "agentId": "63e3d55e-7ea7-4cd4-8e64-83f75b6f55f0",
+    "agent": {
+      "id": "63e3d55e-7ea7-4cd4-8e64-83f75b6f55f0",
+      "provider": "opencode",
+      "cwd": "/Users/srujansai/Desktop/Med Dataset",
+      "workspaceId": "wks_72b93b7cd9670028",
+      "model": "opencode/subq-savant-1.4-free",
+      "thinkingOptionId": null,
+      "effectiveThinkingOptionId": "default",
+      "runtimeInfo": {
+        "provider": "opencode",
+        "sessionId": "ses_d5c6a626cffeSKfgzaSJD7jf4C",
+        "model": "opencode/subq-savant-1.4-free",
+        "thinkingOptionId": "default",
+        "modeId": "build"
+      },
+      "createdAt": "2026-12-23T15:47:01.174Z",
+      "updatedAt": "2026-12-23T15:47:01.208Z",
+      "lastUserMessageAt": null,
+      "status": "running",
+      "activeTurn": {
+        "turnId": "33360d9f-cf83-47ea-91ec-afe8cb1d4776",
+        "startedAt": "2026-12-23T15:47:01.207Z"
+      },
+      "capabilities": {
+        "supportsStreaming": true,
+        "supportsSessionPersistence": true,
+        "supportsSessionListing": true,
+        "supportsDynamicModes": true,
+        "supportsMcpServers": true,
+        "supportsAppendSystemPrompt": true,
+        "supportsReasoningStream": true,
+        "supportsToolInvocations": true,
+        "supportsRewindBoth": true,
+        "supportsRewindConversation": true,
+        "supportsRewindFiles": false
+      },
+      "currentModeId": "build",
+      "availableModes": [
+        {
+          "id": "build",
+          "label": "Build",
+          "description": "The default agent. Executes tools based on configured permissions."
+        },
+        {
+          "id": "plan",
+          "label": "Plan",
+          "description": "Read-only agent for exploring the codebase and planning work before implementation."
+        },
+        {
+          "id": "local",
+          "label": "local",
+          "description": "Lightweight local-agent mode for 24GB machines. Fewer tools = smaller prompt = MLX models fit."
+        },
+        {
+          "id": "minus1rc-uni",
+          "label": "minus1rc-uni",
+          "description": "Srujan's replica. Writes in his measured register and enforces his rules. Use for any project when the work is to write, rule, close or reply in his voice. Not a coding agent for general work."
+        },
+        {
+          "id": "notools",
+          "label": "notools",
+          "description": "A pure text-only agent with no tools enabled. For models that don't support tool calling."
+        },
+        {
+          "id": "med-lead",
+          "label": "med-lead",
+          "description": "Lead of one Med Dataset data window (W1, W3, W4). Does its ACTIVE block from harness/PASTES.md and logs PASS/FAIL/BLOCKED."
+        },
+        {
+          "id": "med-research",
+          "label": "med-research",
+          "description": "Research window of the Med Dataset harness (W2). Web research to cards; no data access."
+        }
+      ],
+      "features": [
+        {
+          "type": "toggle",
+          "id": "auto_accept",
+          "label": "Auto-accept",
+          "value": false
+        }
+      ],
+      "options": {},
+      "controls": [
+        {
+          "type": "toggle",
+          "key": "auto_accept",
+          "label": "Auto-accept"
+        }
+      ],
+      "pendingPermissions": [],
+      "persistence": {
+        "provider": "opencode",
+        "sessionId": "ses_d5c6a626cffeSKfgzaSJD7jf4C",
+        "nativeHandle": "ses_d5c6a626cffeSKfgzaSJD7jf4C",
+        "metadata": {
+          "provider": "opencode",
+          "cwd": "/Users/srujansai/Desktop/Med Dataset",
+          "model": "opencode/subq-savant-1.4-free",
+          "title": "W-MED3 CP_SAFE Privacy Boundary"
+        }
+      },
+      "title": "W-MED3 CP_SAFE Privacy Boundary",
+      "labels": {
+        "level": "worker",
+        "project": "medical_dataset",
+        "role": "cp_safe_privacy",
+        "paseo.parent-agent-id": "437ba90f-d8f1-4784-b3b7-e95522175dc5"
+      },
+      "metadata": {},
+      "archivedAt": null,
+      "usageScopeKey": "a13b44ea-79b0-440a-8e3a-dd663b7fbe10:opencode/subq-savant-1.4-free",
+      "requiresAttention": false,
+      "attentionReason": null,
+      "attentionTimestamp": null,
+      "backgroundWork": {
+        "count": 0
+      },
+      "waitingOn": 0,
+      "localWaitingOn": 0
+    }
+  }
+}

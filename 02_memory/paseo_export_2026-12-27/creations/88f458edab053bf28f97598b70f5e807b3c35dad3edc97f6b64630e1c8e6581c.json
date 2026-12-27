@@ -1,0 +1,129 @@
+{
+  "fingerprint": "REDACTED_BY_VALUE_SHAPE",
+  "inFlight": null,
+  "snapshot": {
+    "kind": "agent",
+    "idempotencyKey": "5c164478-83ae-4153-afed-efa0c2572cb2",
+    "revision": 3,
+    "phase": "completed",
+    "error": null,
+    "workspaceId": "wks_67b410bdd5763f49",
+    "agentId": "fc3ce0d3-96f8-41e9-856a-8c65bfff43e3",
+    "agent": {
+      "id": "fc3ce0d3-96f8-41e9-856a-8c65bfff43e3",
+      "provider": "opencode",
+      "cwd": "/Users/srujansai/Desktop/RAGRL",
+      "workspaceId": "wks_67b410bdd5763f49",
+      "model": "nvidia/z-ai/glm-5.3-flash",
+      "thinkingOptionId": null,
+      "effectiveThinkingOptionId": null,
+      "runtimeInfo": {
+        "provider": "opencode",
+        "sessionId": "ses_db8aa377effeUqQxkB940ydg7x",
+        "model": "nvidia/z-ai/glm-5.3-flash",
+        "thinkingOptionId": null,
+        "modeId": "build"
+      },
+      "createdAt": "2026-12-05T17:52:15.835Z",
+      "updatedAt": "2026-12-05T17:52:15.881Z",
+      "lastUserMessageAt": null,
+      "status": "running",
+      "activeTurn": {
+        "turnId": "opencode-turn-0c5ed95d-d374-4ccd-841c-74de8f703be1-0",
+        "startedAt": "2026-12-05T17:52:15.881Z"
+      },
+      "capabilities": {
+        "supportsStreaming": true,
+        "supportsSessionPersistence": true,
+        "supportsSessionListing": true,
+        "supportsDynamicModes": true,
+        "supportsMcpServers": true,
+        "supportsReasoningStream": true,
+        "supportsToolInvocations": true,
+        "supportsRewindConversation": false,
+        "supportsRewindFiles": false,
+        "supportsRewindBoth": true
+      },
+      "currentModeId": "build",
+      "availableModes": [
+        {
+          "id": "build",
+          "label": "Build",
+          "icon": "Bot",
+          "description": "The default agent. Executes tools based on configured permissions."
+        },
+        {
+          "id": "plan",
+          "label": "Plan",
+          "icon": "Bot",
+          "description": "Plan mode. Disallows all edit tools."
+        },
+        {
+          "id": "local",
+          "label": "Local",
+          "icon": "Bot",
+          "description": "Lightweight local-agent mode for 24GB machines. Fewer tools = smaller prompt = MLX models fit."
+        },
+        {
+          "id": "minus1rc-uni",
+          "label": "Minus1rc-uni",
+          "icon": "Bot",
+          "description": "Srujan's replica. Writes in his measured register and enforces his rules. Use for any project when the work is to write, rule, close or reply in his voice. Not a coding agent for general work."
+        },
+        {
+          "id": "notools",
+          "label": "Notools",
+          "icon": "Bot",
+          "description": "A pure text-only agent with no tools enabled. For models that don't support tool calling."
+        },
+        {
+          "id": "ragrl-lead",
+          "label": "Ragrl-lead",
+          "icon": "Bot",
+          "description": "Takes one ACTIVE block from the RAGRL board at PASTES.md, does the work we keep, and delegates code, verification and web work to the other workers."
+        }
+      ],
+      "features": [
+        {
+          "type": "toggle",
+          "id": "auto_accept",
+          "label": "Auto Accept",
+          "description": "Automatically approves OpenCode tool permission prompts.",
+          "tooltip": "Auto accept permission prompts",
+          "icon": "shield-check",
+          "value": false
+        }
+      ],
+      "options": {},
+      "controls": [
+        {
+          "type": "toggle",
+          "key": "auto_accept",
+          "label": "Auto Accept",
+          "description": "Automatically approves OpenCode tool permission prompts.",
+          "tooltip": "Auto accept permission prompts",
+          "icon": "shield-check"
+        }
+      ],
+      "pendingPermissions": [],
+      "persistence": {
+        "provider": "opencode",
+        "sessionId": "ses_db8aa377effeUqQxkB940ydg7x",
+        "nativeHandle": "ses_db8aa377effeUqQxkB940ydg7x",
+        "metadata": {
+          "cwd": "/Users/srujansai/Desktop/RAGRL",
+          "modeId": "build",
+          "model": "nvidia/z-ai/glm-5.3-flash"
+        }
+      },
+      "title": "Reply with exactly one word: OK",
+      "labels": {},
+      "metadata": {},
+      "archivedAt": null,
+      "usageScopeKey": "8d44b935-a128-4069-9b8a-cb0c75f9d237:nvidia/z-ai/glm-5.3-flash",
+      "requiresAttention": false,
+      "attentionReason": null,
+      "attentionTimestamp": null
+    }
+  }
+}

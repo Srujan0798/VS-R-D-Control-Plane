@@ -1,0 +1,140 @@
+{
+  "schema": "vault-stack-opencode-fleet/1",
+  "status": "SUPERSEDED",
+  "superseded_by": "01_portfolio/orca_fleet.json",
+  "superseded_reason": "Headless opencode.db sessions were invisible in Orca and mostly died on groq 8k TPM / nvidia 404 / MiniMax quota errors; colliding opencode.db L2 automations aut_2b69* were paused 2026-12-27. Live visible Orca fleet is tracked in 01_portfolio/orca_fleet.json.",
+  "updated_at": "2026-12-27T14:02:00+05:30",
+  "updated_by": "VS-L2-ORCHESTRATOR (opencode ses_d4b305622ffe5UDNNmWfV7Gch7)",
+  "harness": "opencode",
+  "note": "Session ids are recorded for traceability only. Nothing in canon depends on them: the work is defined by files in this control plane. Models are an initial routing choice; each L0 owns its own model and token allocation from here on, and nothing in canon requires a specific model.",
+  "control_plane": "/Users/srujansai/Desktop/VS R&D CP",
+  "L2": {
+    "role": "VS-L2-ORCHESTRATOR",
+    "session_id": "ses_d4b305622ffe5UDNNmWfV7Gch7",
+    "directory": "/Users/srujansai/Desktop/VS R&D CP",
+    "model": "session default (minimax-coding-plan/MiniMax-M4 at stand-up)"
+  },
+  "L1": [
+    {
+      "lane": "zee_theme_a",
+      "name": "ZEE Theme A — Contract OCR",
+      "session_id": "ses_d49620736ffey5GhdGwJnzL0kW",
+      "directory": "/Users/srujansai/Desktop/VS R&D CP",
+      "model": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+      "l0_session_id": "ses_d49632fb9ffeUZ5Uuu0Msw2MYq",
+      "return_path": "05_returns/zee/L1-A-RETURN-2026-12-27.md",
+      "contract_path": "04_dispatch/outbox/L1-A-CONTRACT-2026-12-27.md",
+      "prior_order": "04_dispatch/outbox/L2-ORDER-L1-A-2026-12-27.md"
+    },
+    {
+      "lane": "zee_theme_b",
+      "name": "ZEE Theme B — Video RAG",
+      "session_id": "ses_d49620732ffdpX75hsE3KG5qSC",
+      "directory": "/Users/srujansai/Desktop/VS R&D CP",
+      "model": "groq/openai/gpt-oss-120b",
+      "l0_session_id": "ses_d49632fb8ffea7UP0SHG6at0LD",
+      "return_path": "05_returns/zee/L1-B-RETURN-2026-12-27.md",
+      "contract_path": "04_dispatch/outbox/L1-B-CONTRACT-2026-12-27.md",
+      "prior_order": "04_dispatch/outbox/L2-ORDER-L1-B-2026-12-27.md"
+    },
+    {
+      "lane": "p05_media_second_brain",
+      "name": "Media Second Brain (P05)",
+      "session_id": "ses_d49620732ffe89L3A5NYqiP5IU",
+      "directory": "/Users/srujansai/Desktop/VS R&D CP",
+      "model": "google/gemini-3.6-flash",
+      "l0_session_id": "ses_d49632fb7ffeUOYSbsL3gDZf1N",
+      "return_path": "05_returns/p05_media_second_brain/L1-SB-RETURN-2026-12-27.md",
+      "contract_path": "04_dispatch/outbox/L1-SB-CONTRACT-2026-12-27.md",
+      "prior_order": "04_dispatch/outbox/L2-ORDER-L1-SB-2026-12-27.md"
+    },
+    {
+      "lane": "medical_dataset",
+      "name": "Medical / MED-RX-05 (owner-gated)",
+      "session_id": "ses_d49620734ffdaVKg0sMvb2r2xz",
+      "directory": "/Users/srujansai/Desktop/VS R&D CP",
+      "model": "google/gemini-3.5-flash-lite",
+      "l0_session_id": "ses_d49632fb6ffeCz3slbPZTY28jN",
+      "return_path": "05_returns/medical_dataset/L1-MED-RETURN-2026-12-27.md",
+      "contract_path": "04_dispatch/outbox/L1-MED-CONTRACT-2026-12-27.md",
+      "prior_order": "04_dispatch/outbox/L2-ORDER-L1-MED-2026-12-27.md"
+    },
+    {
+      "lane": "mediacell",
+      "name": "MediaCell (P04) — closeout verification",
+      "session_id": "ses_d49620734ffeeUamFf9W222giS",
+      "directory": "/Users/srujansai/Desktop/VS R&D CP",
+      "model": "groq/openai/gpt-oss-20b",
+      "l0_session_id": null,
+      "return_path": "05_returns/mediacell/L1-MC-RETURN-2026-12-27.md",
+      "contract_path": null,
+      "prior_order": "04_dispatch/outbox/L2-ORDER-L1-MC-2026-12-27.md",
+      "note": "No L0. Lane is closed for handoff; remaining items are owner gates. Verify then stand down."
+    },
+    {
+      "lane": "vault_vision",
+      "name": "South / Vault Vision + Hack7 evolution",
+      "session_id": "ses_d49620735ffeauCoFcqqGsETnt",
+      "directory": "/Users/srujansai/Desktop/VS R&D CP",
+      "model": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+      "l0_session_id": "ses_d49632fb7ffdsrn1U1UVnq9J3q",
+      "return_path": "05_returns/vault_vision/L1-SOUTH-RETURN-2026-12-27.md",
+      "contract_path": "04_dispatch/outbox/L1-SOUTH-CONTRACT-2026-12-27.md",
+      "note": "Activated 27 Dec by owner directive; canon previously said HOLD."
+    }
+  ],
+  "L0": [
+    {
+      "lane": "zee_theme_a",
+      "session_id": "ses_d49632fb9ffeUZ5Uuu0Msw2MYq",
+      "directory": "/Users/srujansai/Desktop/ZEE",
+      "model": "groq/openai/gpt-oss-120b",
+      "readiness_path": "05_returns/zee/L0-A-READINESS-2026-12-27.md"
+    },
+    {
+      "lane": "zee_theme_b",
+      "session_id": "ses_d49632fb8ffea7UP0SHG6at0LD",
+      "directory": "/Users/srujansai/Desktop/ZEE",
+      "model": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+      "readiness_path": "05_returns/zee/L0-B-READINESS-2026-12-27.md"
+    },
+    {
+      "lane": "p05_media_second_brain",
+      "session_id": "ses_d49632fb7ffeUOYSbsL3gDZf1N",
+      "directory": "/Users/srujansai/Desktop/Media Second Brain",
+      "model": "google/gemini-3.6-flash",
+      "readiness_path": "05_returns/p05_media_second_brain/L0-SB-READINESS-2026-12-27.md"
+    },
+    {
+      "lane": "vault_vision",
+      "session_id": "ses_d49632fb7ffdsrn1U1UVnq9J3q",
+      "directory": "/Users/srujansai/Desktop/South",
+      "model": "groq/openai/gpt-oss-120b",
+      "readiness_path": "05_returns/vault_vision/L0-SOUTH-READINESS-2026-12-27.md"
+    },
+    {
+      "lane": "medical_dataset",
+      "session_id": "ses_d49632fb6ffeCz3slbPZTY28jN",
+      "directory": "/Users/srujansai/Desktop/Med Dataset",
+      "model": "google/gemini-3.5-flash-lite",
+      "readiness_path": "05_returns/medical_dataset/L0-MED-READINESS-2026-12-27.md",
+      "note": "Owner-gated lane. Mechanical inventory only; G-PHI absolute."
+    }
+  ],
+  "held_no_session": [
+    { "lane": "rag_rl", "status": "hold", "note": "Owner: on hold. No L1 window, no L0, no swarm. Preserve." }
+  ],
+  "prior_harness": {
+    "paseo_l2_agent_id": "2a3aa31c-bfa3-4bac-8c7e-f7277890d696",
+    "orca_l2_session_id": "bda7c648-8a28-497e-be3f-09980d6cc3f6",
+    "orca_agy_conversation_id": "3379bd1b-a508-453d-9b53-693557dd4e03",
+    "state_at_migration": "Paseo project fleet went quiet between 05:34 and 13:53 IST on 27 Dec; only the owner-held exception d2b0e11f-1da6-4649-8781-02e7fd690ffb was still running. Its transcript is exported.",
+    "export": "02_memory/paseo_export_2026-12-27/",
+    "orca_export": "02_memory/orca_export_2026-12-27/",
+    "binary_backup": "/Users/srujansai/Desktop/_paseo_binary_backup_2026-12-27/"
+  },
+  "automations": [
+    { "name": "L2 mentor & L1 quality monitor", "cadence": "every 30 minutes", "target": "this L2 session" },
+    { "name": "L2 daily harness + ecosystem evolution", "cadence": "cron 30 9 * * * Asia/Kolkata", "target": "this L2 session" }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "event_id": "2026-12-27_orca_full_migration_and_visible_fleet_standup",
+  "timestamp_ist": "2026-12-27T14:40:00+05:30",
+  "actor": "VS-L2-ORCHESTRATOR (Orca bda7c648-8a28-497e-be3f-09980d6cc3f6 / AGY 1b0b8195-2e48-49fc-a7bf-12703467a677)",
+  "owner_directive": "O-1250 (00_SOURCE_VAULT/attachments/SOURCE_OWNER_RAW_CONCERN_2026-12-27_O-1250.txt, sha256 2becc5952aff8f1192997fb5f655c448c81acceefb4f8348bf26d745126b20c6)",
+  "actions": [
+    "Relocated 12 medical-lane Paseo transcripts out of VS R&D CP into /Users/srujansai/Desktop/Med Dataset/_paseo_export_medical_transcripts_2026-12-27/ (12/12 shasum OK; only MANIFEST.sha256 + POINTER.md remain in CP quarantine).",
+    "Re-ran scripts/paseo_export_2026-12-27.py against latest 14:00 paseo.db (1661 agents, 39 live, 2009 scopes, 122 rendered transcripts, 239 manifest files) and scripts/phi_scan_exported_transcripts.py.",
+    "Created scripts/hermes_export_2026-12-27.py and exported ~/.hermes memories, persona, 122 rules files, structured redacted config.redacted.yaml, gateway_state.redacted.json, and cron_summary.json to 02_memory/hermes_export_2026-12-27/ (131 files hashed, 6 redactions applied, 0 secret hits).",
+    "Synced latest paseo.db*, models/local-speech (985 MB), daemon logs, and metadata dirs into /Users/srujansai/Desktop/_paseo_binary_backup_2026-12-27/ (4028 manifest files). Did NOT delete ~/.paseo or Paseo.app.",
+    "Paused colliding headless opencode.db L2 automations aut_2b69e9279001kJv14mnCq8kudX and aut_2b69e927c001L4MTZoHhJ1idGm.",
+    "Appended O-1250 verbatim to raw.md (7803267 B, d8dea294...) and indexed in raw_refined.md (360867 B, 1a44bb81...).",
+    "Launched and renamed 5 visible L0 Orca chats inside project workspaces (South, ZEE Theme B, ZEE Theme A, Media Second Brain, Med Dataset) and 6 visible L1 Orca chats beside L2 in VS R&D CP (L1-SOUTH, L1-B, L1-A, L1-SB, L1-MED, L1-MC) across healthy antigravity + codex accounts; RAG-RL kept at 0 windows (HOLD).",
+    "Scheduled 30-minute in-session L2 daemon monitor (task 1b0b8195-2e48-49fc-a7bf-12703467a677/task-111) and created visible Orca UI daily evolution automation 9908e5c1-bb8a-46c2-8c89-a5d4c788ce7e (30 9 * * * Asia/Kolkata)."
+  ],
+  "fleet_map": "01_portfolio/orca_fleet.json"
+}

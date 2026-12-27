@@ -1,0 +1,112 @@
+{
+  "fingerprint": "REDACTED_BY_VALUE_SHAPE",
+  "inFlight": null,
+  "snapshot": {
+    "kind": "agent",
+    "idempotencyKey": "de9919f7-980d-415b-bb05-b32ecec0dac2",
+    "revision": 3,
+    "phase": "completed",
+    "error": null,
+    "workspaceId": "wks_b6bb33db51071719",
+    "agentId": "1fd8a6a7-3025-4881-b153-eae2bddc2ac6",
+    "agent": {
+      "id": "1fd8a6a7-3025-4881-b153-eae2bddc2ac6",
+      "provider": "claude",
+      "cwd": "/Users/srujansai/Desktop/ZEE",
+      "workspaceId": "wks_b6bb33db51071719",
+      "model": "claude-sonnet-5-5",
+      "thinkingOptionId": null,
+      "effectiveThinkingOptionId": null,
+      "runtimeInfo": {
+        "provider": "claude",
+        "sessionId": null,
+        "model": "claude-sonnet-5-5",
+        "modeId": "default"
+      },
+      "createdAt": "2026-12-17T11:49:18.024Z",
+      "updatedAt": "2026-12-17T11:49:18.066Z",
+      "lastUserMessageAt": null,
+      "status": "running",
+      "activeTurn": {
+        "turnId": "foreground-turn-c84b099c-2bcf-4588-b929-b356ad6b94a7-1",
+        "startedAt": "2026-12-17T11:49:18.065Z"
+      },
+      "capabilities": {
+        "supportsStreaming": true,
+        "supportsSessionPersistence": true,
+        "supportsSessionListing": true,
+        "supportsDynamicModes": true,
+        "supportsMcpServers": true,
+        "supportsNativePaseoTools": true,
+        "supportsAppendSystemPrompt": true,
+        "supportsReasoningStream": true,
+        "supportsToolInvocations": true,
+        "supportsRewindConversation": true,
+        "supportsRewindFiles": true,
+        "supportsRewindBoth": true,
+        "supportsActiveTurnSteering": true
+      },
+      "currentModeId": "default",
+      "availableModes": [
+        {
+          "id": "plan",
+          "label": "Plan Mode",
+          "description": "Analyze the codebase without executing tools or edits"
+        },
+        {
+          "id": "default",
+          "label": "Always Ask",
+          "description": "Prompts for permission the first time a tool is used"
+        },
+        {
+          "id": "acceptEdits",
+          "label": "Accept File Edits",
+          "description": "Automatically approves edit-focused tools without prompting"
+        },
+        {
+          "id": "auto",
+          "label": "Auto mode",
+          "description": "Uses a model classifier to review permission prompts automatically"
+        },
+        {
+          "id": "bypassPermissions",
+          "label": "Bypass",
+          "description": "Skip all permission prompts (use with caution)"
+        }
+      ],
+      "features": [
+        {
+          "type": "toggle",
+          "id": "ultracode",
+          "label": "Ultracode",
+          "description": "Let Claude plan workflows for substantive tasks",
+          "icon": "Workflow",
+          "value": false
+        }
+      ],
+      "options": {},
+      "controls": [
+        {
+          "type": "toggle",
+          "key": "ultracode",
+          "label": "Ultracode",
+          "description": "Let Claude plan workflows for substantive tasks",
+          "icon": "Workflow"
+        }
+      ],
+      "pendingPermissions": [],
+      "persistence": null,
+      "title": "ZEE-A-R3-W1-ALPHAFWD",
+      "labels": {
+        "paseo.parent-agent-id": "c2dd7913-e699-4758-b431-68de8fd628ad"
+      },
+      "metadata": {},
+      "archivedAt": null,
+      "usageScopeKey": "1e205a0a-8dca-478a-811d-7ed0a9b27777:claude-sonnet-5-5",
+      "requiresAttention": false,
+      "attentionReason": null,
+      "attentionTimestamp": null,
+      "waitingOn": 0
+    }
+  }
+}

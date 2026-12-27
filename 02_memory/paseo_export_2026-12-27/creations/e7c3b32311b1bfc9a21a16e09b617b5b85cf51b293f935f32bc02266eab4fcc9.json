@@ -1,0 +1,138 @@
+{
+  "fingerprint": "REDACTED_BY_VALUE_SHAPE",
+  "inFlight": null,
+  "snapshot": {
+    "kind": "agent",
+    "idempotencyKey": "f4644af0-c3eb-42f9-9c4c-c32ff99759a6",
+    "revision": 3,
+    "phase": "completed",
+    "error": null,
+    "workspaceId": "wks_72b93b7cd9670028",
+    "agentId": "97ca5254-3dc7-45eb-91d6-a43e59536002",
+    "agent": {
+      "id": "97ca5254-3dc7-45eb-91d6-a43e59536002",
+      "provider": "opencode",
+      "cwd": "/Users/srujansai/Desktop/Med Dataset",
+      "workspaceId": "wks_72b93b7cd9670028",
+      "model": "nvidia/moonshotai/kimi-k3.1-pro",
+      "thinkingOptionId": null,
+      "effectiveThinkingOptionId": "default",
+      "runtimeInfo": {
+        "provider": "opencode",
+        "sessionId": "ses_d850edd63ffe9eE6Hmfa1uN4V5",
+        "model": "nvidia/moonshotai/kimi-k3.1-pro",
+        "thinkingOptionId": "default",
+        "modeId": "build"
+      },
+      "createdAt": "2026-12-15T18:22:33.558Z",
+      "updatedAt": "2026-12-15T18:22:33.598Z",
+      "lastUserMessageAt": null,
+      "status": "running",
+      "activeTurn": {
+        "turnId": "db698c88-db5d-4d24-8418-be223bc6d140",
+        "startedAt": "2026-12-15T18:22:33.597Z"
+      },
+      "capabilities": {
+        "supportsStreaming": true,
+        "supportsSessionPersistence": true,
+        "supportsSessionListing": true,
+        "supportsDynamicModes": true,
+        "supportsMcpServers": true,
+        "supportsAppendSystemPrompt": true,
+        "supportsReasoningStream": true,
+        "supportsToolInvocations": true,
+        "supportsRewindBoth": true,
+        "supportsRewindConversation": true,
+        "supportsRewindFiles": false,
+        "supportsActiveTurnSteering": true
+      },
+      "currentModeId": "build",
+      "availableModes": [
+        {
+          "id": "build",
+          "label": "Build",
+          "description": "The default agent. Executes tools based on configured permissions."
+        },
+        {
+          "id": "plan",
+          "label": "Plan",
+          "description": "Read-only agent for exploring the codebase and planning work before implementation."
+        },
+        {
+          "id": "local",
+          "label": "local",
+          "description": "Lightweight local-agent mode for 24GB machines. Fewer tools = smaller prompt = MLX models fit."
+        },
+        {
+          "id": "minus1rc-uni",
+          "label": "minus1rc-uni",
+          "description": "Srujan's replica. Writes in his measured register and enforces his rules. Use for any project when the work is to write, rule, close or reply in his voice. Not a coding agent for general work."
+        },
+        {
+          "id": "notools",
+          "label": "notools",
+          "description": "A pure text-only agent with no tools enabled. For models that don't support tool calling."
+        },
+        {
+          "id": "med-lead",
+          "label": "med-lead",
+          "description": "Lead of one Med Dataset data window (W1, W3, W4). Does its ACTIVE block from harness/PASTES.md and logs PASS/FAIL/BLOCKED."
+        },
+        {
+          "id": "med-research",
+          "label": "med-research",
+          "description": "Research window of the Med Dataset harness (W2). Web research to cards; no data access."
+        }
+      ],
+      "features": [
+        {
+          "type": "toggle",
+          "id": "auto_accept",
+          "label": "Auto-accept",
+          "value": false
+        }
+      ],
+      "options": {},
+      "controls": [
+        {
+          "type": "toggle",
+          "key": "auto_accept",
+          "label": "Auto-accept"
+        }
+      ],
+      "pendingPermissions": [],
+      "persistence": {
+        "provider": "opencode",
+        "sessionId": "ses_d850edd63ffe9eE6Hmfa1uN4V5",
+        "nativeHandle": "ses_d850edd63ffe9eE6Hmfa1uN4V5",
+        "metadata": {
+          "provider": "opencode",
+          "cwd": "/Users/srujansai/Desktop/Med Dataset",
+          "model": "nvidia/moonshotai/kimi-k3.1-pro",
+          "title": "MEDICAL-L1 Persistent Boss — 4 Worker Cell (V7 Failover)"
+        }
+      },
+      "title": "MEDICAL-L1 Persistent Boss — 4 Worker Cell (V7 Failover)",
+      "labels": {
+        "project": "medical_dataset",
+        "level": "L1",
+        "status": "ACTIVE_PERSISTENT_BOSS",
+        "required_cell": "1_L0_plus_4_workers",
+        "replaces": "329aacc8-8f34-4226-ae05-8567b0dc51b9",
+        "route_failover": "claude_vision_429_to_opencode_kimi-k3.1-pro",
+        "operational_parent": "2a3aa31c-bfa3-4bac-8c7e-f7277890d696",
+        "paseo.parent-agent-id": "2a3aa31c-bfa3-4bac-8c7e-f7277890d696"
+      },
+      "metadata": {},
+      "archivedAt": null,
+      "usageScopeKey": "20cca40d-1495-4ba5-b35e-899b698147ec:nvidia/moonshotai/kimi-k3.1-pro",
+      "requiresAttention": false,
+      "attentionReason": null,
+      "attentionTimestamp": null,
+      "backgroundWork": {
+        "count": 0
+      },
+      "waitingOn": 0
+    }
+  }
+}

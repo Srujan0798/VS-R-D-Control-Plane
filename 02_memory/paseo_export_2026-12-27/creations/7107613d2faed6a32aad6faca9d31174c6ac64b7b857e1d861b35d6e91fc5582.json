@@ -1,0 +1,117 @@
+{
+  "fingerprint": "REDACTED_BY_VALUE_SHAPE",
+  "inFlight": null,
+  "snapshot": {
+    "kind": "agent",
+    "idempotencyKey": "5aabbad5-582d-4ecd-9999-ee636943c1ba",
+    "revision": 3,
+    "phase": "completed",
+    "error": null,
+    "workspaceId": "wks_5ea7ef57c382815c",
+    "agentId": "fac0b8dc-169b-43c2-a07b-630875c4c0c1",
+    "agent": {
+      "id": "fac0b8dc-169b-43c2-a07b-630875c4c0c1",
+      "provider": "claude",
+      "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+      "workspaceId": "wks_5ea7ef57c382815c",
+      "model": "claude-sonnet-5-5",
+      "thinkingOptionId": null,
+      "effectiveThinkingOptionId": null,
+      "runtimeInfo": {
+        "provider": "claude",
+        "sessionId": null,
+        "model": "claude-sonnet-5-5",
+        "modeId": "default"
+      },
+      "createdAt": "2026-12-16T03:30:50.364Z",
+      "updatedAt": "2026-12-16T03:30:50.422Z",
+      "lastUserMessageAt": null,
+      "status": "running",
+      "activeTurn": {
+        "turnId": "foreground-turn-93b2445b-ad77-4d35-b405-b23e9714176e-1",
+        "startedAt": "2026-12-16T03:30:50.421Z"
+      },
+      "capabilities": {
+        "supportsStreaming": true,
+        "supportsSessionPersistence": true,
+        "supportsSessionListing": true,
+        "supportsDynamicModes": true,
+        "supportsMcpServers": true,
+        "supportsAppendSystemPrompt": true,
+        "supportsReasoningStream": true,
+        "supportsToolInvocations": true,
+        "supportsRewindConversation": true,
+        "supportsRewindFiles": true,
+        "supportsRewindBoth": true,
+        "supportsActiveTurnSteering": true
+      },
+      "currentModeId": "default",
+      "availableModes": [
+        {
+          "id": "plan",
+          "label": "Plan Mode",
+          "description": "Analyze the codebase without executing tools or edits"
+        },
+        {
+          "id": "default",
+          "label": "Always Ask",
+          "description": "Prompts for permission the first time a tool is used"
+        },
+        {
+          "id": "acceptEdits",
+          "label": "Accept File Edits",
+          "description": "Automatically approves edit-focused tools without prompting"
+        },
+        {
+          "id": "auto",
+          "label": "Auto mode",
+          "description": "Uses a model classifier to review permission prompts automatically"
+        },
+        {
+          "id": "bypassPermissions",
+          "label": "Bypass",
+          "description": "Skip all permission prompts (use with caution)"
+        }
+      ],
+      "features": [
+        {
+          "type": "toggle",
+          "id": "ultracode",
+          "label": "Ultracode",
+          "description": "Let Claude plan workflows for substantive tasks",
+          "icon": "Workflow",
+          "value": false
+        }
+      ],
+      "options": {},
+      "controls": [
+        {
+          "type": "toggle",
+          "key": "ultracode",
+          "label": "Ultracode",
+          "description": "Let Claude plan workflows for substantive tasks",
+          "icon": "Workflow"
+        }
+      ],
+      "pendingPermissions": [],
+      "persistence": null,
+      "title": "MC7-REPAIR4 fix 8 CEO3 QA FAILs (R1-R8)",
+      "labels": {
+        "project": "mediacell",
+        "level": "worker",
+        "lane": "MC7-REPAIR",
+        "packet": "MC-2026-12-14-007",
+        "replaces": "8b198d4a-c753-498e-8a76-38c6b3be0254",
+        "supervisor": "2b49fea4-648e-42a1-a04d-01a4b6810688",
+        "paseo.parent-agent-id": "2f09c361-4dd1-452d-9d66-b26508cecc5e"
+      },
+      "metadata": {},
+      "archivedAt": null,
+      "usageScopeKey": "f2c0b897-da3e-45ef-99bb-c12d9cad530f:claude-sonnet-5-5",
+      "requiresAttention": false,
+      "attentionReason": null,
+      "attentionTimestamp": null,
+      "waitingOn": 0
+    }
+  }
+}

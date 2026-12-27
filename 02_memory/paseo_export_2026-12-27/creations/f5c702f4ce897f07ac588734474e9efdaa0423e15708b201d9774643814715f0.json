@@ -1,0 +1,107 @@
+{
+  "fingerprint": "REDACTED_BY_VALUE_SHAPE",
+  "inFlight": null,
+  "snapshot": {
+    "kind": "agent",
+    "idempotencyKey": "3b333c14-73f6-4e2a-a383-652ec7697d44",
+    "revision": 3,
+    "phase": "completed",
+    "error": null,
+    "workspaceId": "wks_72b93b7cd9670028",
+    "agentId": "0019d897-59f8-41a0-97d4-abb0ec596ade",
+    "agent": {
+      "id": "0019d897-59f8-41a0-97d4-abb0ec596ade",
+      "provider": "hermes",
+      "cwd": "/Users/srujansai/Desktop/Med Dataset",
+      "workspaceId": "wks_72b93b7cd9670028",
+      "model": "nous:anthropic/claude-sonnet-5.5",
+      "thinkingOptionId": null,
+      "effectiveThinkingOptionId": "medium",
+      "runtimeInfo": {
+        "provider": "hermes",
+        "sessionId": "plugin:{\"version\":1,\"data\":{\"sessionId\":\"local-ad0fe398de39d493f7436db421240ebac55608dee3c41fdf8ddcd9908f9dfc77\"}}",
+        "model": "nous:anthropic/claude-sonnet-5.5",
+        "thinkingOptionId": "medium",
+        "modeId": "ask"
+      },
+      "createdAt": "2026-12-23T16:42:47.073Z",
+      "updatedAt": "2026-12-23T16:42:47.107Z",
+      "lastUserMessageAt": null,
+      "status": "running",
+      "activeTurn": {
+        "turnId": "acp:ccac1efc-2400-4fed-87b7-55d9d1a96d2b",
+        "startedAt": "2026-12-23T16:42:47.106Z"
+      },
+      "capabilities": {
+        "supportsStreaming": true,
+        "supportsSessionPersistence": true,
+        "supportsSessionListing": true,
+        "supportsDynamicModes": true,
+        "supportsMcpServers": true,
+        "supportsNativePaseoTools": false,
+        "supportsAppendSystemPrompt": true,
+        "supportsReasoningStream": true,
+        "supportsToolInvocations": true,
+        "supportsRewindConversation": false,
+        "supportsRewindFiles": false,
+        "supportsRewindBoth": false
+      },
+      "currentModeId": "ask",
+      "availableModes": [
+        {
+          "id": "ask",
+          "label": "Default"
+        },
+        {
+          "id": "workspace_session",
+          "label": "Accept Edits"
+        },
+        {
+          "id": "session",
+          "label": "Don't Ask"
+        },
+        {
+          "id": "full-access",
+          "label": "Full access",
+          "description": "Approve tool requests without asking.",
+          "icon": "ShieldOff",
+          "colorTier": "dangerous",
+          "permissionTier": "dangerous",
+          "isUnattended": true
+        }
+      ],
+      "features": [],
+      "options": {},
+      "controls": [],
+      "pendingPermissions": [],
+      "persistence": {
+        "provider": "hermes",
+        "sessionId": "plugin:{\"version\":1,\"data\":{\"sessionId\":\"local-ad0fe398de39d493f7436db421240ebac55608dee3c41fdf8ddcd9908f9dfc77\"}}",
+        "metadata": {
+          "pluginProviderPersistence": {
+            "version": 1,
+            "data": {
+              "sessionId": "local-ad0fe398de39d493f7436db421240ebac55608dee3c41fdf8ddcd9908f9dfc77"
+            }
+          },
+          "cwd": "/Users/srujansai/Desktop/Med Dataset"
+        }
+      },
+      "title": "W-MED2 Archive Provenance",
+      "labels": {
+        "level": "worker",
+        "project": "medical_dataset",
+        "role": "archive_provenance",
+        "paseo.parent-agent-id": "437ba90f-d8f1-4784-b3b7-e95522175dc5"
+      },
+      "metadata": {},
+      "archivedAt": null,
+      "usageScopeKey": "bd7bbe30-2e07-4eaa-8062-e5fff2c18bc1:nous:anthropic/claude-sonnet-5.5",
+      "requiresAttention": false,
+      "attentionReason": null,
+      "attentionTimestamp": null,
+      "waitingOn": 0,
+      "localWaitingOn": 0
+    }
+  }
+}

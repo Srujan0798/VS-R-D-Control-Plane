@@ -1,0 +1,139 @@
+{
+  "fingerprint": "REDACTED_BY_VALUE_SHAPE",
+  "inFlight": null,
+  "snapshot": {
+    "kind": "agent",
+    "idempotencyKey": "37a6636f-ad70-41a8-b668-9ddc2b6b5b74",
+    "revision": 3,
+    "phase": "completed",
+    "error": null,
+    "workspaceId": "wks_72b93b7cd9670028",
+    "agentId": "9058c0e8-6db2-41d5-9686-9eb1debdb51f",
+    "agent": {
+      "id": "9058c0e8-6db2-41d5-9686-9eb1debdb51f",
+      "provider": "opencode",
+      "cwd": "/Users/srujansai/Desktop/Med Dataset",
+      "workspaceId": "wks_72b93b7cd9670028",
+      "model": "freellmapi/glm-5.3-flash",
+      "thinkingOptionId": null,
+      "effectiveThinkingOptionId": "default",
+      "runtimeInfo": {
+        "provider": "opencode",
+        "sessionId": "ses_d8329662affeEspRl71CuGhMh5",
+        "model": "freellmapi/glm-5.3-flash",
+        "thinkingOptionId": "default",
+        "modeId": "build"
+      },
+      "createdAt": "2026-12-16T03:12:48.618Z",
+      "updatedAt": "2026-12-16T03:12:48.648Z",
+      "lastUserMessageAt": null,
+      "status": "running",
+      "activeTurn": {
+        "turnId": "a22a0eae-bb83-45fe-a1ee-eb487a7ac114",
+        "startedAt": "2026-12-16T03:12:48.647Z"
+      },
+      "capabilities": {
+        "supportsStreaming": true,
+        "supportsSessionPersistence": true,
+        "supportsSessionListing": true,
+        "supportsDynamicModes": true,
+        "supportsMcpServers": true,
+        "supportsAppendSystemPrompt": true,
+        "supportsReasoningStream": true,
+        "supportsToolInvocations": true,
+        "supportsRewindBoth": true,
+        "supportsRewindConversation": true,
+        "supportsRewindFiles": false,
+        "supportsActiveTurnSteering": true
+      },
+      "currentModeId": "build",
+      "availableModes": [
+        {
+          "id": "build",
+          "label": "Build",
+          "description": "The default agent. Executes tools based on configured permissions."
+        },
+        {
+          "id": "plan",
+          "label": "Plan",
+          "description": "Read-only agent for exploring the codebase and planning work before implementation."
+        },
+        {
+          "id": "local",
+          "label": "local",
+          "description": "Lightweight local-agent mode for 24GB machines. Fewer tools = smaller prompt = MLX models fit."
+        },
+        {
+          "id": "minus1rc-uni",
+          "label": "minus1rc-uni",
+          "description": "Srujan's replica. Writes in his measured register and enforces his rules. Use for any project when the work is to write, rule, close or reply in his voice. Not a coding agent for general work."
+        },
+        {
+          "id": "notools",
+          "label": "notools",
+          "description": "A pure text-only agent with no tools enabled. For models that don't support tool calling."
+        },
+        {
+          "id": "med-lead",
+          "label": "med-lead",
+          "description": "Lead of one Med Dataset data window (W1, W3, W4). Does its ACTIVE block from harness/PASTES.md and logs PASS/FAIL/BLOCKED."
+        },
+        {
+          "id": "med-research",
+          "label": "med-research",
+          "description": "Research window of the Med Dataset harness (W2). Web research to cards; no data access."
+        }
+      ],
+      "features": [
+        {
+          "type": "toggle",
+          "id": "auto_accept",
+          "label": "Auto-accept",
+          "value": false
+        }
+      ],
+      "options": {},
+      "controls": [
+        {
+          "type": "toggle",
+          "key": "auto_accept",
+          "label": "Auto-accept"
+        }
+      ],
+      "pendingPermissions": [],
+      "persistence": {
+        "provider": "opencode",
+        "sessionId": "ses_d8329662affeEspRl71CuGhMh5",
+        "nativeHandle": "ses_d8329662affeEspRl71CuGhMh5",
+        "metadata": {
+          "provider": "opencode",
+          "cwd": "/Users/srujansai/Desktop/Med Dataset",
+          "modeId": "build",
+          "model": "freellmapi/glm-5.3-flash",
+          "title": "MEDICAL-L0 Persistent Execution Lead — Owned Recovery"
+        }
+      },
+      "title": "MEDICAL-L0 Persistent Execution Lead — Owned Recovery",
+      "labels": {
+        "project": "medical_dataset",
+        "level": "L0",
+        "status": "ACTIVE_PERSISTENT_L0",
+        "reports_to": "97ca5254-3dc7-45eb-91d6-a43e59536002",
+        "replaces": "bd5703b6-b848-44b4-ba9a-f8482006c5d5",
+        "runtime": "opencode_owned",
+        "w4_state": "HELD_HTTP_403",
+        "paseo.parent-agent-id": "97ca5254-3dc7-45eb-91d6-a43e59536002"
+      },
+      "metadata": {},
+      "archivedAt": null,
+      "usageScopeKey": "b2994cea-dc4f-43c4-a0a0-231f1576ebd7:freellmapi/glm-5.3-flash",
+      "requiresAttention": false,
+      "attentionReason": null,
+      "attentionTimestamp": null,
+      "backgroundWork": {
+        "count": 0
+      },
+      "waitingOn": 0
+    }
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "fingerprint": "REDACTED_BY_VALUE_SHAPE",
+  "inFlight": null,
+  "snapshot": {
+    "kind": "workspace",
+    "idempotencyKey": "draft_msg_1796394952470_vmpexjqca:1b194gfwj99",
+    "revision": 4,
+    "phase": "completed",
+    "error": null,
+    "workspaceId": "wks_b4094d2476654662",
+    "agentId": "f0be2302-d0ad-4d14-b618-0ca76e1b2e55",
+    "workspace": {
+      "id": "wks_b4094d2476654662",
+      "projectId": "prj_b20e16fc97bcdebe",
+      "projectDisplayName": "Med Dataset",
+      "projectCustomName": null,
+      "projectCustomIconRevision": null,
+      "projectRootPath": "/Users/srujansai/Desktop/Med Dataset",
+      "workspaceDirectory": "/Users/srujansai/Desktop/Med Dataset",
+      "setupStatus": null,
+      "projectKind": "git",
+      "workspaceKind": "local_checkout",
+      "name": "hi",
+      "title": "hi",
+      "pinnedAt": null,
+      "metadata": {},
+      "background": false,
+      "archivingAt": null,
+      "status": "done",
+      "statusEnteredAt": null,
+      "activityAt": null,
+      "createdAt": "2026-12-04T14:35:55.700Z",
+      "diffStat": null,
+      "scripts": [],
+      "project": {
+        "projectKey": "prj_b20e16fc97bcdebe",
+        "projectName": "Med Dataset",
+        "workspaceName": "hi",
+        "checkout": {
+          "cwd": "/Users/srujansai/Desktop/Med Dataset",
+          "currentBranch": "main",
+          "remoteUrl": null,
+          "worktreeRoot": "/Users/srujansai/Desktop/Med Dataset",
+          "isGit": true,
+          "isPaseoOwnedWorktree": false,
+          "mainRepoRoot": null
+        }
+      }
+    },
+    "agent": {
+      "id": "f0be2302-d0ad-4d14-b618-0ca76e1b2e55",
+      "provider": "opencode",
+      "cwd": "/Users/srujansai/Desktop/Med Dataset",
+      "workspaceId": "wks_b4094d2476654662",
+      "model": "pplx-orch-a/perplexity/glm-5.3-flash",
+      "thinkingOptionId": null,
+      "effectiveThinkingOptionId": null,
+      "runtimeInfo": {
+        "provider": "opencode",
+        "sessionId": "ses_dbe844b38ffejxCEy80LbAHKJm",
+        "model": "pplx-orch-a/perplexity/glm-5.3-flash",
+        "thinkingOptionId": null,
+        "modeId": "build"
+      },
+      "createdAt": "2026-12-04T14:35:56.587Z",
+      "updatedAt": "2026-12-04T14:35:56.616Z",
+      "lastUserMessageAt": null,
+      "status": "running",
+      "activeTurn": {
+        "turnId": "opencode-turn-1ee933e6-cf9f-4914-a9f7-004a25fcbec2-0",
+        "startedAt": "2026-12-04T14:35:56.616Z"
+      },
+      "capabilities": {
+        "supportsStreaming": true,
+        "supportsSessionPersistence": true,
+        "supportsSessionListing": true,
+        "supportsDynamicModes": true,
+        "supportsMcpServers": true,
+        "supportsReasoningStream": true,
+        "supportsToolInvocations": true,
+        "supportsRewindConversation": false,
+        "supportsRewindFiles": false,
+        "supportsRewindBoth": true
+      },
+      "currentModeId": "build",
+      "availableModes": [
+        {
+          "id": "build",
+          "label": "Build",
+          "icon": "Bot",
+          "description": "The default agent. Executes tools based on configured permissions."
+        },
+        {
+          "id": "plan",
+          "label": "Plan",
+          "icon": "Bot",
+          "description": "Plan mode. Disallows all edit tools."
+        },
+        {
+          "id": "local",
+          "label": "Local",
+          "icon": "Bot",
+          "description": "Lightweight local-agent mode for 24GB machines. Fewer tools = smaller prompt = MLX models fit."
+        },
+        {
+          "id": "med-lead",
+          "label": "Med-lead",
+          "icon": "Bot",
+          "description": "Lead of one Med Dataset data window (W1, W3, W4). Does its ACTIVE block from harness/PASTES.md and logs PASS/FAIL/BLOCKED."
+        },
+        {
+          "id": "med-research",
+          "label": "Med-research",
+          "icon": "Bot",
+          "description": "Research window of the Med Dataset harness (W2). Web research to cards; no data access."
+        },
+        {
+          "id": "minus1rc-uni",
+          "label": "Minus1rc-uni",
+          "icon": "Bot",
+          "description": "Srujan's replica. Writes in his measured register and enforces his rules. Use for any project when the work is to write, rule, close or reply in his voice. Not a coding agent for general work."
+        },
+        {
+          "id": "notools",
+          "label": "Notools",
+          "icon": "Bot",
+          "description": "A pure text-only agent with no tools enabled. For models that don't support tool calling."
+        }
+      ],
+      "features": [
+        {
+          "type": "toggle",
+          "id": "auto_accept",
+          "label": "Auto Accept",
+          "description": "Automatically approves OpenCode tool permission prompts.",
+          "tooltip": "Auto accept permission prompts",
+          "icon": "shield-check",
+          "value": true
+        }
+      ],
+      "options": {
+        "auto_accept": true
+      },
+      "controls": [
+        {
+          "type": "toggle",
+          "key": "auto_accept",
+          "label": "Auto Accept",
+          "description": "Automatically approves OpenCode tool permission prompts.",
+          "tooltip": "Auto accept permission prompts",
+          "icon": "shield-check"
+        }
+      ],
+      "pendingPermissions": [],
+      "persistence": {
+        "provider": "opencode",
+        "sessionId": "ses_dbe844b38ffejxCEy80LbAHKJm",
+        "nativeHandle": "ses_dbe844b38ffejxCEy80LbAHKJm",
+        "metadata": {
+          "cwd": "/Users/srujansai/Desktop/Med Dataset",
+          "modeId": "build",
+          "model": "pplx-orch-a/perplexity/glm-5.3-flash"
+        }
+      },
+      "title": "hi",
+      "labels": {},
+      "metadata": {},
+      "archivedAt": null,
+      "usageScopeKey": "ce547705-6951-4a28-9294-5e67aea34b9b:pplx-orch-a/perplexity/glm-5.3-flash",
+      "requiresAttention": false,
+      "attentionReason": null,
+      "attentionTimestamp": null
+    }
+  }
+}

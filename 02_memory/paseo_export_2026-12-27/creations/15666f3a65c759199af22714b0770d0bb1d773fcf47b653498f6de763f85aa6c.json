@@ -1,0 +1,125 @@
+{
+  "fingerprint": "REDACTED_BY_VALUE_SHAPE",
+  "inFlight": null,
+  "snapshot": {
+    "kind": "agent",
+    "idempotencyKey": "5be3d83a-c393-4af4-8dab-aa59e08940c7",
+    "revision": 3,
+    "phase": "completed",
+    "error": null,
+    "workspaceId": "wks_b6bb33db51071719",
+    "agentId": "46024d3d-09da-41e0-a64a-4da4f4109b97",
+    "agent": {
+      "id": "46024d3d-09da-41e0-a64a-4da4f4109b97",
+      "provider": "opencode",
+      "cwd": "/Users/srujansai/Desktop/ZEE",
+      "workspaceId": "wks_b6bb33db51071719",
+      "model": "opencode/flint-v1.1-free",
+      "thinkingOptionId": null,
+      "effectiveThinkingOptionId": "default",
+      "runtimeInfo": {
+        "provider": "opencode",
+        "sessionId": "ses_d5c7de959ffeY6eiVWGzTwLdAQ",
+        "model": "opencode/flint-v1.1-free",
+        "thinkingOptionId": "default",
+        "modeId": "build"
+      },
+      "createdAt": "2026-12-23T15:25:41.437Z",
+      "updatedAt": "2026-12-23T15:25:41.469Z",
+      "lastUserMessageAt": null,
+      "status": "running",
+      "activeTurn": {
+        "turnId": "f67d6b4d-0e56-401d-ba74-618bcf58aed9",
+        "startedAt": "2026-12-23T15:25:41.468Z"
+      },
+      "capabilities": {
+        "supportsStreaming": true,
+        "supportsSessionPersistence": true,
+        "supportsSessionListing": true,
+        "supportsDynamicModes": true,
+        "supportsMcpServers": true,
+        "supportsAppendSystemPrompt": true,
+        "supportsReasoningStream": true,
+        "supportsToolInvocations": true,
+        "supportsRewindBoth": true,
+        "supportsRewindConversation": true,
+        "supportsRewindFiles": false
+      },
+      "currentModeId": "build",
+      "availableModes": [
+        {
+          "id": "build",
+          "label": "Build",
+          "description": "The default agent. Executes tools based on configured permissions."
+        },
+        {
+          "id": "plan",
+          "label": "Plan",
+          "description": "Read-only agent for exploring the codebase and planning work before implementation."
+        },
+        {
+          "id": "local",
+          "label": "local",
+          "description": "Lightweight local-agent mode for 24GB machines. Fewer tools = smaller prompt = MLX models fit."
+        },
+        {
+          "id": "minus1rc-uni",
+          "label": "minus1rc-uni",
+          "description": "Srujan's replica. Writes in his measured register and enforces his rules. Use for any project when the work is to write, rule, close or reply in his voice. Not a coding agent for general work."
+        },
+        {
+          "id": "notools",
+          "label": "notools",
+          "description": "A pure text-only agent with no tools enabled. For models that don't support tool calling."
+        }
+      ],
+      "features": [
+        {
+          "type": "toggle",
+          "id": "auto_accept",
+          "label": "Auto-accept",
+          "value": false
+        }
+      ],
+      "options": {},
+      "controls": [
+        {
+          "type": "toggle",
+          "key": "auto_accept",
+          "label": "Auto-accept"
+        }
+      ],
+      "pendingPermissions": [],
+      "persistence": {
+        "provider": "opencode",
+        "sessionId": "ses_d5c7de959ffeY6eiVWGzTwLdAQ",
+        "nativeHandle": "ses_d5c7de959ffeY6eiVWGzTwLdAQ",
+        "metadata": {
+          "provider": "opencode",
+          "cwd": "/Users/srujansai/Desktop/ZEE",
+          "model": "opencode/flint-v1.1-free",
+          "title": "W-B20-SEC Upload Security & 401 Gate Audit"
+        }
+      },
+      "title": "W-B20-SEC Upload Security & 401 Gate Audit",
+      "labels": {
+        "level": "worker",
+        "project": "zee_theme_b",
+        "role": "worker-task",
+        "parent_agent_id": "9e872623-1065-482e-b560-a9428d036dbe",
+        "paseo.parent-agent-id": "9e872623-1065-482e-b560-a9428d036dbe"
+      },
+      "metadata": {},
+      "archivedAt": null,
+      "usageScopeKey": "4b9dd71f-fe0d-4546-9fec-16bebdf3eb19:opencode/flint-v1.1-free",
+      "requiresAttention": false,
+      "attentionReason": null,
+      "attentionTimestamp": null,
+      "backgroundWork": {
+        "count": 0
+      },
+      "waitingOn": 0,
+      "localWaitingOn": 0
+    }
+  }
+}

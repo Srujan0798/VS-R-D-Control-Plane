@@ -1,0 +1,284 @@
+{
+  "cells": "omitted (use --include-cells)",
+  "exit_code": 1,
+  "expectations": [
+    {
+      "expect": "value:TVOD",
+      "flagged": true,
+      "flagged_items": [
+        "FWD Complete with Docusign FilmKaravan Master Sales Service  Agreement Draft - 29.10.2026.docx.pdf::kind_of_licensed_rights"
+      ]
+    },
+    {
+      "expect": "value:Picture",
+      "flagged": true,
+      "flagged_items": [
+        "Lionsgate x ZIPR License Agreement 13 10 2026_ fully executed_ 15 movies_October26.pdf::name_of_sub_licensee"
+      ]
+    },
+    {
+      "expect": "value:India",
+      "flagged": true,
+      "flagged_items": [
+        "Syndication Agreement_Kable One x_ZI-IPR 17.08.2026 _fully executed.pdf::excluded_territory"
+      ]
+    }
+  ],
+  "expectations_met": true,
+  "input": {
+    "contracts": 9,
+    "format": "direct-text",
+    "path": "contract_ocr/backend/direct_text_recovery_results_v2.json",
+    "sha256": "49a97a90d80b2a450cac49be7b2f608582f7a40e74c46486770767d89638a19a"
+  },
+  "issues": [
+    {
+      "attribute": "specific_restrictions",
+      "code": "missing_attribute_support",
+      "contract": "Alpha Pictures - Final.pdf",
+      "kind": "semantic",
+      "page": 24,
+      "quote": "Special Terms In case the airline wishes to re-license a series it will be at an additional cost on the same terms which shall be mutually discussed and confirmed.",
+      "value": "In case the airline wishes to re-license a series it will be at an additional cost on the same terms which shall be mutually discussed and confirmed."
+    },
+    {
+      "attribute": "name_of_sub_licensee",
+      "code": "degenerate_quote_equals_value",
+      "contract": "Alpha Pictures - Final.pdf",
+      "kind": "semantic",
+      "page": 13,
+      "quote": "Picture Materials",
+      "value": "Picture Materials"
+    },
+    {
+      "attribute": "name_of_sub_licensee",
+      "code": "missing_attribute_support",
+      "contract": "Alpha Pictures - Final.pdf",
+      "kind": "semantic",
+      "page": 13,
+      "quote": "Picture Materials",
+      "value": "Picture Materials"
+    },
+    {
+      "attribute": "excluded_territory",
+      "code": "missing_attribute_support",
+      "contract": "Executed Contract_Parimala & Co_Karuppu.pdf",
+      "kind": "semantic",
+      "page": 11,
+      "quote": "airlines that are customarily licensed from a location outside the Territory or that are only serviced in but do",
+      "value": "airlines that are customarily licensed from a location outside the Territory or that are only serviced in but do"
+    },
+    {
+      "attribute": "specific_restrictions",
+      "code": "missing_attribute_support",
+      "contract": "Executed Contract_Parimala & Co_Karuppu.pdf",
+      "kind": "semantic",
+      "page": 4,
+      "quote": "ADDITIONAL TERMS : 1) Clause 3.2(j) of the Standard terms & Conditions shall be",
+      "value": ": 1) Clause 3.2(j) of the Standard terms & Conditions shall be"
+    },
+    {
+      "attribute": "permitted_languages",
+      "code": "quote_not_on_cited_page",
+      "contract": "FWD Complete with Docusign FilmKaravan Master Sales Service  Agreement Draft - 29.10.2026.docx.pdf",
+      "kind": "geometric",
+      "page": 12,
+      "quote": "Title/ Language Licensed Territory",
+      "value": "Licensed Territory"
+    },
+    {
+      "attribute": "license_fees_payment_tranches",
+      "code": "degenerate_quote_equals_value",
+      "contract": "FWD Complete with Docusign FilmKaravan Master Sales Service  Agreement Draft - 29.10.2026.docx.pdf",
+      "kind": "semantic",
+      "page": 2,
+      "quote": "“Gross Receipts”",
+      "value": "“Gross Receipts”"
+    },
+    {
+      "attribute": "license_fees_payment_tranches",
+      "code": "missing_attribute_support",
+      "contract": "FWD Complete with Docusign FilmKaravan Master Sales Service  Agreement Draft - 29.10.2026.docx.pdf",
+      "kind": "semantic",
+      "page": 2,
+      "quote": "“Gross Receipts”",
+      "value": "“Gross Receipts”"
+    },
+    {
+      "attribute": "subtitling_rights",
+      "code": "missing_operative_context",
+      "contract": "FWD Complete with Docusign FilmKaravan Master Sales Service  Agreement Draft - 29.10.2026.docx.pdf",
+      "kind": "semantic",
+      "page": 8,
+      "quote": "subtitling rights in all languages) owned by the Licensor and/or its group companies.",
+      "value": "in all languages) owned by the Licensor and/or its group companies."
+    },
+    {
+      "attribute": "holdback",
+      "code": "degenerate_quote_equals_value",
+      "contract": "FWD Complete with Docusign FilmKaravan Master Sales Service  Agreement Draft - 29.10.2026.docx.pdf",
+      "kind": "semantic",
+      "page": 2,
+      "quote": "Not Applicable.",
+      "value": "Not Applicable."
+    },
+    {
+      "attribute": "holdback",
+      "code": "missing_attribute_support",
+      "contract": "FWD Complete with Docusign FilmKaravan Master Sales Service  Agreement Draft - 29.10.2026.docx.pdf",
+      "kind": "semantic",
+      "page": 2,
+      "quote": "Not Applicable.",
+      "value": "Not Applicable."
+    },
+    {
+      "attribute": "specific_restrictions",
+      "code": "degenerate_quote_equals_value",
+      "contract": "FWD Complete with Docusign FilmKaravan Master Sales Service  Agreement Draft - 29.10.2026.docx.pdf",
+      "kind": "semantic",
+      "page": 1,
+      "quote": "Advertising",
+      "value": "Advertising"
+    },
+    {
+      "attribute": "kind_of_licensed_rights",
+      "code": "degenerate_quote_equals_value",
+      "contract": "FWD Complete with Docusign FilmKaravan Master Sales Service  Agreement Draft - 29.10.2026.docx.pdf",
+      "kind": "semantic",
+      "page": 2,
+      "quote": "TVOD",
+      "value": "TVOD"
+    },
+    {
+      "attribute": "name_of_sub_licensee",
+      "code": "degenerate_quote_equals_value",
+      "contract": "Lionsgate x ZIPR License Agreement 13 10 2026_ fully executed_ 15 movies_October26.pdf",
+      "kind": "semantic",
+      "page": 15,
+      "quote": "Picture",
+      "value": "Picture"
+    },
+    {
+      "attribute": "name_of_sub_licensee",
+      "code": "missing_attribute_support",
+      "contract": "Lionsgate x ZIPR License Agreement 13 10 2026_ fully executed_ 15 movies_October26.pdf",
+      "kind": "semantic",
+      "page": 15,
+      "quote": "Picture",
+      "value": "Picture"
+    },
+    {
+      "attribute": "excluded_territory",
+      "code": "missing_attribute_support",
+      "contract": "Mediacorp - Executed Contract_Housemates.pdf",
+      "kind": "semantic",
+      "page": 11,
+      "quote": "airlines that are customarily licensed from a location outside the Territory or that are only serviced in but do",
+      "value": "airlines that are customarily licensed from a location outside the Territory or that are only serviced in but do"
+    },
+    {
+      "attribute": "specific_restrictions",
+      "code": "missing_attribute_support",
+      "contract": "Mediacorp - Executed Contract_Housemates.pdf",
+      "kind": "semantic",
+      "page": 4,
+      "quote": "ADDITIONAL TERMS : 1) Clause 3.2(j) of the Standard terms & Conditions shall be",
+      "value": ": 1) Clause 3.2(j) of the Standard terms & Conditions shall be"
+    },
+    {
+      "attribute": "excluded_territory",
+      "code": "ambiguous_value_mapping",
+      "contract": "RDC MEDIA KOO KOO tv _ 73 movies_ partially signed copy by client _August 26.pdf",
+      "kind": "exception",
+      "page": 15,
+      "quote": "excluding Yes",
+      "value": "Yes"
+    },
+    {
+      "attribute": "subtitling_rights",
+      "code": "missing_operative_context",
+      "contract": "RDC MEDIA KOO KOO tv _ 73 movies_ partially signed copy by client _August 26.pdf",
+      "kind": "semantic",
+      "page": 2,
+      "quote": "Subtitling Rights As detailed in Annexure B.",
+      "value": "As detailed in Annexure B."
+    },
+    {
+      "attribute": "yt_channels",
+      "code": "quote_not_on_cited_page",
+      "contract": "RDC MEDIA KOO KOO tv _ 73 movies_ partially signed copy by client _August 26.pdf",
+      "kind": "geometric",
+      "page": 20,
+      "quote": "1   RDC Movie             https://www.youtube.com/channel/UCX3wXnsJnWxHZfqle6fLZKw\n2   RDC South Dubbed      https://www.youtube.com/channel/UCOOiD1QMZG8fwH9oGdGIuUQ\nhttps://www.youtube.com/channel/UCyZ5Ybv8cI4ai5oIYkFu3bg\nhttps://www.youtube.com/channel/UCHpdQ_6Rzzf38S5Q37j3kHA\n4   RDC Movie Club\nRDC Bollywood Dhamal  https://www.youtube.com/channel/UCSUPv-fH4NELmYTXAZYM92w",
+      "value": "RDC Movie - https://www.youtube.com/channel/UCX3wXnsJnWxHZfqle6fLZKw; RDC South Dubbed - https://www.youtube.com/channel/UCOOiD1QMZG8fwH9oGdGIuUQ; https://www.youtube.com/channel/UCyZ5Ybv8cI4ai5oIYkFu3bg; https://www.youtube.com/channel/UCHpdQ_6Rzzf38S5Q37j3kHA; RDC Bollywood Dhamal - https://www.youtube.com/channel/UCSUPv-fH4NELmYTXAZYM92w"
+    },
+    {
+      "attribute": "excluded_territory",
+      "code": "degenerate_quote_equals_value",
+      "contract": "Syndication Agreement_Kable One x_ZI-IPR 17.08.2026 _fully executed.pdf",
+      "kind": "semantic",
+      "page": 17,
+      "quote": "India",
+      "value": "India"
+    },
+    {
+      "attribute": "excluded_territory",
+      "code": "missing_attribute_support",
+      "contract": "Syndication Agreement_Kable One x_ZI-IPR 17.08.2026 _fully executed.pdf",
+      "kind": "semantic",
+      "page": 17,
+      "quote": "India",
+      "value": "India"
+    },
+    {
+      "attribute": "specific_restrictions",
+      "code": "missing_attribute_support",
+      "contract": "Syndication Agreement_Kable One x_ZI-IPR 17.08.2026 _fully executed.pdf",
+      "kind": "semantic",
+      "page": 6,
+      "quote": "”) shall either be returned to",
+      "value": "”) shall either be returned to"
+    },
+    {
+      "attribute": "dubbing_rights",
+      "code": "missing_operative_context",
+      "contract": "_Siddharth_Broadcasting_x_ZIPR_ Execution_Version_License_Agreement_-_Baal_Shiv show_-Oct 26.pdf",
+      "kind": "semantic",
+      "page": 2,
+      "quote": "Language of Dubbing Rights ( if applicable) Dubbed in Odia language. It is agreed that the dubbing shall be done",
+      "value": "if applicable) Dubbed in Odia language. It is agreed that the dubbing shall be done"
+    },
+    {
+      "attribute": "specific_restrictions",
+      "code": "missing_attribute_support",
+      "contract": "_Siddharth_Broadcasting_x_ZIPR_ Execution_Version_License_Agreement_-_Baal_Shiv show_-Oct 26.pdf",
+      "kind": "semantic",
+      "page": 3,
+      "quote": "together as one document that is the Deal Terms along with the Special Terms ( if any ), the Annexure A and the Standard",
+      "value": "if any ), the Annexure A and the Standard"
+    }
+  ],
+  "metrics": {
+    "asserted_cells": 101,
+    "exception_cells": 1,
+    "geometric_locator_coverage_pct": 98.02,
+    "geometric_pass_cells": 99,
+    "issue_counts": {
+      "exception:ambiguous_value_mapping": 1,
+      "geometric:quote_not_on_cited_page": 2,
+      "semantic:degenerate_quote_equals_value": 7,
+      "semantic:missing_attribute_support": 12,
+      "semantic:missing_operative_context": 3
+    },
+    "metrics_note": "geometric and semantic metrics are independent; neither implies the other",
+    "semantic_fail_cells": 17,
+    "semantic_pass_cells": 83,
+    "semantic_value_in_span_support_pct": 82.18
+  },
+  "pdf_store": {
+    "pdfs_indexed": 14,
+    "pymupdf_error": null
+  },
+  "schema": "ta_v1_5.semantic_provenance_report.v1",
+  "tool": "semantic_provenance_verifier/1.0"
+}

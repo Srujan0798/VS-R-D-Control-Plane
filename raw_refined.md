@@ -1492,3 +1492,14 @@ Expected Theme B: 39 passed. Expected raw: O=1052, A=1098, S=18, bytes=7305892, 
 **No closure claim.** This section records that the owner's words are now in the raw record and indexed. It does not claim that any of these instructions was executed, accepted or closed. Execution evidence lives in the project lanes, not here.
 
 ---
+
+
+## 2026-12-27 — `O-1250` append (Orca migration & fleet shape)
+
+| ID | Timestamp (IST) | Bytes | Topic | Verbatim Opening | Links |
+|---|---|---:|---|---|---|
+| `O-1250` | 2026-12-27 14:26:54 | 3273 | Paseo->Orca migration / South ACTIVE / RAG-RL HOLD / 6-L1 beside L2 / L0 in project folders + 5-10 workers / self-triggering / Graphify+Obsidian+Hack7 evolution | Okay, I got it. You are transcommunicating with Pesio, so I | `00_SOURCE_VAULT/attachments/SOURCE_OWNER_RAW_CONCERN_2026-12-27_O-1250.txt` |
+
+Note: This index entry records Srujan's 27 Dec verbatim directive in `raw.md` (prior `O-0001..O-1249` prefix unchanged). Execution evidence lives in `01_portfolio/orca_fleet.json`, `01_portfolio/L2_ACTIVE_ORDER.md` §0i, and `05_returns/`.
+
+---

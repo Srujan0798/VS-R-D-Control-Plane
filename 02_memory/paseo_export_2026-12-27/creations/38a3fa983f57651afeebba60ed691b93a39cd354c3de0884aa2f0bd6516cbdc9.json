@@ -1,0 +1,124 @@
+{
+  "fingerprint": "REDACTED_BY_VALUE_SHAPE",
+  "inFlight": null,
+  "snapshot": {
+    "kind": "agent",
+    "idempotencyKey": "26502944-d876-43d4-bba3-4a20733c7d1d",
+    "revision": 3,
+    "phase": "completed",
+    "error": null,
+    "workspaceId": "wks_72b93b7cd9670028",
+    "agentId": "3f59d4cb-9e39-4315-b5b0-15cc3fce52aa",
+    "agent": {
+      "id": "3f59d4cb-9e39-4315-b5b0-15cc3fce52aa",
+      "provider": "antigravity",
+      "cwd": "/Users/srujansai/Desktop/Med Dataset",
+      "workspaceId": "wks_72b93b7cd9670028",
+      "model": "gemini-4-hydrogen",
+      "thinkingOptionId": null,
+      "effectiveThinkingOptionId": "high",
+      "runtimeInfo": {
+        "provider": "antigravity",
+        "sessionId": "plugin:{\"version\":1,\"data\":{\"sessionId\":\"06b13219-2d98-4ceb-b2e2-a13c3274556e\"}}",
+        "model": "gemini-4-hydrogen",
+        "thinkingOptionId": "high",
+        "modeId": "full-access"
+      },
+      "createdAt": "2026-12-23T16:50:20.440Z",
+      "updatedAt": "2026-12-23T16:50:20.463Z",
+      "lastUserMessageAt": null,
+      "status": "running",
+      "activeTurn": {
+        "turnId": "acp:810c3698-ad38-4ae3-af17-e31aaf1ff3df",
+        "startedAt": "2026-12-23T16:50:20.462Z"
+      },
+      "capabilities": {
+        "supportsStreaming": true,
+        "supportsSessionPersistence": true,
+        "supportsSessionListing": true,
+        "supportsDynamicModes": true,
+        "supportsMcpServers": true,
+        "supportsNativePaseoTools": false,
+        "supportsAppendSystemPrompt": true,
+        "supportsReasoningStream": true,
+        "supportsToolInvocations": true,
+        "supportsRewindConversation": false,
+        "supportsRewindFiles": false,
+        "supportsRewindBoth": false
+      },
+      "currentModeId": "full-access",
+      "availableModes": [
+        {
+          "id": "default",
+          "label": "Default",
+          "description": "Ask before edits and commands, per your permission settings.",
+          "icon": "Shield",
+          "permissionTier": "safe"
+        },
+        {
+          "id": "accept-edits",
+          "label": "Accept edits",
+          "description": "Approve file edits in the workspace without asking.",
+          "icon": "ShieldPlus",
+          "permissionTier": "moderate"
+        },
+        {
+          "id": "auto",
+          "label": "Auto",
+          "description": "Approve edits and safe commands; ask before irreversible actions.",
+          "icon": "ShieldAlert",
+          "permissionTier": "dangerous",
+          "isUnattended": false
+        },
+        {
+          "id": "plan",
+          "label": "Plan",
+          "description": "Plan carefully before executing a task.",
+          "icon": "ShieldEllipsis",
+          "permissionTier": "safe"
+        },
+        {
+          "id": "full-access",
+          "label": "Full access",
+          "description": "Approve tool requests without asking.",
+          "icon": "ShieldOff",
+          "colorTier": "dangerous",
+          "permissionTier": "dangerous",
+          "isUnattended": true
+        }
+      ],
+      "features": [],
+      "options": {},
+      "controls": [],
+      "pendingPermissions": [],
+      "persistence": {
+        "provider": "antigravity",
+        "sessionId": "plugin:{\"version\":1,\"data\":{\"sessionId\":\"06b13219-2d98-4ceb-b2e2-a13c3274556e\"}}",
+        "metadata": {
+          "pluginProviderPersistence": {
+            "version": 1,
+            "data": {
+              "sessionId": "06b13219-2d98-4ceb-b2e2-a13c3274556e"
+            }
+          },
+          "cwd": "/Users/srujansai/Desktop/Med Dataset"
+        }
+      },
+      "title": "W-MED5 OI-4 Prescription Originals",
+      "labels": {
+        "level": "worker",
+        "project": "medical_dataset",
+        "role": "oi4_originals",
+        "paseo.parent-agent-id": "437ba90f-d8f1-4784-b3b7-e95522175dc5"
+      },
+      "metadata": {},
+      "archivedAt": null,
+      "usageScopeKey": "ac8aee81-d3b9-485e-80e4-fdbda8da8316:gemini-4-hydrogen",
+      "requiresAttention": false,
+      "attentionReason": null,
+      "attentionTimestamp": null,
+      "waitingOn": 0,
+      "localWaitingOn": 0
+    }
+  }
+}

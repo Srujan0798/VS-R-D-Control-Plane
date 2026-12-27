@@ -1,0 +1,161 @@
+{
+  "fingerprint": "REDACTED_BY_VALUE_SHAPE",
+  "inFlight": null,
+  "snapshot": {
+    "kind": "workspace",
+    "idempotencyKey": "draft_msg_1796393970478_qbk09ly5r:1gbkop6v3fs",
+    "revision": 4,
+    "phase": "completed",
+    "error": null,
+    "workspaceId": "wks_5ea7ef57c382815c",
+    "agentId": "2a3aa31c-bfa3-4bac-8c7e-f7277890d696",
+    "workspace": {
+      "id": "wks_5ea7ef57c382815c",
+      "projectId": "prj_b51b60cb84aa9ef2",
+      "projectDisplayName": "VS R&D CP",
+      "projectCustomName": null,
+      "projectCustomIconRevision": null,
+      "projectRootPath": "/Users/srujansai/Desktop/VS R&D CP",
+      "workspaceDirectory": "/Users/srujansai/Desktop/VS R&D CP",
+      "setupStatus": null,
+      "projectKind": "git",
+      "workspaceKind": "local_checkout",
+      "name": "hi",
+      "title": "hi",
+      "pinnedAt": null,
+      "metadata": {},
+      "background": false,
+      "archivingAt": null,
+      "status": "done",
+      "statusEnteredAt": null,
+      "activityAt": null,
+      "createdAt": "2026-12-04T14:20:30.010Z",
+      "diffStat": null,
+      "scripts": [],
+      "project": {
+        "projectKey": "prj_b51b60cb84aa9ef2",
+        "projectName": "VS R&D CP",
+        "workspaceName": "hi",
+        "checkout": {
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "currentBranch": "main",
+          "remoteUrl": null,
+          "worktreeRoot": "/Users/srujansai/Desktop/VS R&D CP",
+          "isGit": true,
+          "isPaseoOwnedWorktree": false,
+          "mainRepoRoot": null
+        }
+      }
+    },
+    "agent": {
+      "id": "2a3aa31c-bfa3-4bac-8c7e-f7277890d696",
+      "provider": "claude",
+      "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+      "workspaceId": "wks_5ea7ef57c382815c",
+      "model": "claude-opus-5-5",
+      "thinkingOptionId": "max",
+      "effectiveThinkingOptionId": "max",
+      "runtimeInfo": {
+        "provider": "claude",
+        "sessionId": null,
+        "model": "claude-opus-5-5",
+        "modeId": "bypassPermissions"
+      },
+      "createdAt": "2026-12-04T14:20:30.045Z",
+      "updatedAt": "2026-12-04T14:20:31.981Z",
+      "lastUserMessageAt": null,
+      "status": "running",
+      "activeTurn": {
+        "turnId": "foreground-turn-f2e22de8-6fd7-433d-acf3-bf4c5339bc0d-1",
+        "startedAt": "2026-12-04T14:20:31.980Z"
+      },
+      "capabilities": {
+        "supportsStreaming": true,
+        "supportsSessionPersistence": true,
+        "supportsSessionListing": true,
+        "supportsDynamicModes": true,
+        "supportsMcpServers": true,
+        "supportsReasoningStream": true,
+        "supportsToolInvocations": true,
+        "supportsRewindConversation": true,
+        "supportsRewindFiles": true,
+        "supportsRewindBoth": true
+      },
+      "currentModeId": "bypassPermissions",
+      "availableModes": [
+        {
+          "id": "plan",
+          "label": "Plan Mode",
+          "description": "Analyze the codebase without executing tools or edits"
+        },
+        {
+          "id": "default",
+          "label": "Always Ask",
+          "description": "Prompts for permission the first time a tool is used"
+        },
+        {
+          "id": "acceptEdits",
+          "label": "Accept File Edits",
+          "description": "Automatically approves edit-focused tools without prompting"
+        },
+        {
+          "id": "auto",
+          "label": "Auto mode",
+          "description": "Uses a model classifier to review permission prompts automatically"
+        },
+        {
+          "id": "bypassPermissions",
+          "label": "Bypass",
+          "description": "Skip all permission prompts (use with caution)"
+        }
+      ],
+      "features": [
+        {
+          "type": "toggle",
+          "id": "fast_mode",
+          "label": "Fast",
+          "description": "Lower latency responses at higher token cost",
+          "tooltip": "Toggle fast mode",
+          "icon": "zap",
+          "value": false
+        },
+        {
+          "type": "toggle",
+          "id": "ultracode",
+          "label": "Ultracode",
+          "description": "Let Claude plan workflows for substantive tasks",
+          "icon": "Workflow",
+          "value": false
+        }
+      ],
+      "options": {},
+      "controls": [
+        {
+          "type": "toggle",
+          "key": "fast_mode",
+          "label": "Fast",
+          "description": "Lower latency responses at higher token cost",
+          "tooltip": "Toggle fast mode",
+          "icon": "zap"
+        },
+        {
+          "type": "toggle",
+          "key": "ultracode",
+          "label": "Ultracode",
+          "description": "Let Claude plan workflows for substantive tasks",
+          "icon": "Workflow"
+        }
+      ],
+      "pendingPermissions": [],
+      "persistence": null,
+      "title": "hi",
+      "labels": {},
+      "metadata": {},
+      "archivedAt": null,
+      "usageScopeKey": "e63e08d6-7ba5-4962-a725-09577dad0ae6:claude-opus-5-5",
+      "requiresAttention": false,
+      "attentionReason": null,
+      "attentionTimestamp": null
+    }
+  }
+}

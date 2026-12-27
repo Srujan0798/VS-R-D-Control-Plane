@@ -1,0 +1,11 @@
+User communicates in non-native/terse English but is technically precise on intent. On 'check/verify/merge' existing files: verify content present + consolidate variants, never author a fresh frozen doc unasked (corrected twice hard). Plain terminal text, no apologies, state what's next.
+§
+Project family (adversarial-stage-freeze): (1) SEBI=/Users/srujansai/Desktop/SEBI ControlPlane.ai R2 Stage5 only=round 2/R2S5.md 9-section strict; Stages1-4 frozen; demos refund_trace+knowledge_flip exit0 pytest36 green; fnr_schema_viewer.py open gap render-only. (2) PROOFSHIP = /Users/srujansai/Desktop/PROOFSHIP, iQOO Pune Battle 02 (idea 1 Sep, on-site 5–6 Sep 2026). Track Developer Tools; canClose := validator.pass == true AND evidence.length >= 1; live demo = RED then GREEN on iQOO 15, judge taps proof. Same engine reskins for Chennai/Hyd/Finale — no second product. Both share: shard named <model>.md in stage N/ folder, frozen canonical at stages/S<N>.md.
+§
+Repo topology: 'main' has only core gate + pitch docs; full app + submission artifacts (submission/, Makefile, scripts/, docs/ROUND2-PROPOSAL.md, JUDGE_RUNBOOK.md, Trace Console) live ONLY on feature branch worktree .worktrees/round2-controlplane (branch feature/round2-controlplane, 31 commits ahead of main). The main<->feature MERGE is DEFERRED by user's standing instruction — do not perform it without explicit go-ahead.
+§
+User corrected ml_025 raw_path from `wol/s_malayalam0025pro_raw.pdf` to `work/ml/s_malayalam0025pro_raw.pdf` — frozen prompt had a path prefix typo (`wol/` instead of `work/ml/`). Always verify frozen pair paths against disk before processing.
+§
+Vinay Gahlot (medical buyer, CEO+CTO) accepted retained speaker voices 2026-12-07 WhatsApp ('This is fine', 'Original speaker voices will work'). Samples sent that evening were MD-019 originals; remediated dp_S2/tc_S1 staged after. Owner manual review of recheck flags (21 outside+9 edge) is final step before full-dataset run; consent/agreement for full recordings still unanswered.
+§
+Paseo OpenCode limits (RR-023/24): zai 5h, MiniMax plan, Gemini 20/day + flash-lite TPM250k on bloated sessions, Groq TPM8k, big-pickle free; script-first/small-context worked.

@@ -1,0 +1,34 @@
+{
+  "id": "4ca0b66a",
+  "name": "V8-FreeLLM-Qwen397-Reset-Recheck",
+  "prompt": "V8 single follow-up for FreeLLMAPI qwen3.5-397b after fresh Retry-After 624s from the 08:27 UTC check. Make exactly one minimal request to that model through http://127.0.0.1:31415/v1/chat/completions without printing credentials. Record HEALTHY or RATE_LIMITED/TEMPORARILY_UNAVAILABLE and any fresh Retry-After; do not loop. Append to 04_dispatch/provider_audits/freellmapi_priority_recheck_latest.json reset_checks and update 04_dispatch/PROVIDER_HEALTH_DASHBOARD.json. Restore this route only on a successful response with returned model qwen/qwen3.5-397b-a17b or equivalent canonical ID. Keep unrelated work unchanged.",
+  "cadence": {
+    "type": "cron",
+    "expression": "38 8 * * *",
+    "timezone": "UTC"
+  },
+  "target": {
+    "type": "agent",
+    "agentId": "2a3aa31c-bfa3-4bac-8c7e-f7277890d696"
+  },
+  "status": "completed",
+  "createdAt": "2026-12-16T08:29:44.933Z",
+  "updatedAt": "2026-12-16T08:42:10.965Z",
+  "nextRunAt": null,
+  "lastRunAt": "2026-12-16T08:42:10.965Z",
+  "pausedAt": null,
+  "expiresAt": null,
+  "maxRuns": 1,
+  "runs": [
+    {
+      "id": "7e41df02-88a6-4091-a5dc-0a698ab4eb54",
+      "scheduledFor": "2026-12-16T08:38:00.000Z",
+      "startedAt": "2026-12-16T08:38:00.652Z",
+      "endedAt": "2026-12-16T08:42:10.965Z",
+      "status": "failed",
+      "agentId": null,
+      "output": null,
+      "error": "[System Error] Service temporarily overloaded"
+    }
+  ]
+}

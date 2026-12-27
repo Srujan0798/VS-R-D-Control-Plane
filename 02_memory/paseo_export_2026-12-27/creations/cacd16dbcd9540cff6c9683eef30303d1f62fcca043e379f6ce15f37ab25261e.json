@@ -1,0 +1,125 @@
+{
+  "fingerprint": "REDACTED_BY_VALUE_SHAPE",
+  "inFlight": null,
+  "snapshot": {
+    "kind": "agent",
+    "idempotencyKey": "81b84547-dd4d-4f5a-8ba6-c7d51460d92c",
+    "revision": 3,
+    "phase": "completed",
+    "error": null,
+    "workspaceId": "wks_b6bb33db51071719",
+    "agentId": "831e1d14-1af0-4a73-bc96-4ede2e6cc864",
+    "agent": {
+      "id": "831e1d14-1af0-4a73-bc96-4ede2e6cc864",
+      "provider": "opencode",
+      "cwd": "/Users/srujansai/Desktop/ZEE",
+      "workspaceId": "wks_b6bb33db51071719",
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "thinkingOptionId": null,
+      "effectiveThinkingOptionId": "default",
+      "runtimeInfo": {
+        "provider": "opencode",
+        "sessionId": "ses_d5c7debdeffe0mzbivRZ6dvo5n",
+        "model": "opencode/deepseek-v4.1-flash-free",
+        "thinkingOptionId": "default",
+        "modeId": "build"
+      },
+      "createdAt": "2026-12-23T15:25:40.794Z",
+      "updatedAt": "2026-12-23T15:25:40.823Z",
+      "lastUserMessageAt": null,
+      "status": "running",
+      "activeTurn": {
+        "turnId": "cd6a8c33-32b0-4898-bd60-19f8ed294f54",
+        "startedAt": "2026-12-23T15:25:40.822Z"
+      },
+      "capabilities": {
+        "supportsStreaming": true,
+        "supportsSessionPersistence": true,
+        "supportsSessionListing": true,
+        "supportsDynamicModes": true,
+        "supportsMcpServers": true,
+        "supportsAppendSystemPrompt": true,
+        "supportsReasoningStream": true,
+        "supportsToolInvocations": true,
+        "supportsRewindBoth": true,
+        "supportsRewindConversation": true,
+        "supportsRewindFiles": false
+      },
+      "currentModeId": "build",
+      "availableModes": [
+        {
+          "id": "build",
+          "label": "Build",
+          "description": "The default agent. Executes tools based on configured permissions."
+        },
+        {
+          "id": "plan",
+          "label": "Plan",
+          "description": "Read-only agent for exploring the codebase and planning work before implementation."
+        },
+        {
+          "id": "local",
+          "label": "local",
+          "description": "Lightweight local-agent mode for 24GB machines. Fewer tools = smaller prompt = MLX models fit."
+        },
+        {
+          "id": "minus1rc-uni",
+          "label": "minus1rc-uni",
+          "description": "Srujan's replica. Writes in his measured register and enforces his rules. Use for any project when the work is to write, rule, close or reply in his voice. Not a coding agent for general work."
+        },
+        {
+          "id": "notools",
+          "label": "notools",
+          "description": "A pure text-only agent with no tools enabled. For models that don't support tool calling."
+        }
+      ],
+      "features": [
+        {
+          "type": "toggle",
+          "id": "auto_accept",
+          "label": "Auto-accept",
+          "value": false
+        }
+      ],
+      "options": {},
+      "controls": [
+        {
+          "type": "toggle",
+          "key": "auto_accept",
+          "label": "Auto-accept"
+        }
+      ],
+      "pendingPermissions": [],
+      "persistence": {
+        "provider": "opencode",
+        "sessionId": "ses_d5c7debdeffe0mzbivRZ6dvo5n",
+        "nativeHandle": "ses_d5c7debdeffe0mzbivRZ6dvo5n",
+        "metadata": {
+          "provider": "opencode",
+          "cwd": "/Users/srujansai/Desktop/ZEE",
+          "model": "opencode/deepseek-v4.1-flash-free",
+          "title": "W-B17-AUDIT Code & Hash Re-verification"
+        }
+      },
+      "title": "W-B17-AUDIT Code & Hash Re-verification",
+      "labels": {
+        "level": "worker",
+        "project": "zee_theme_b",
+        "role": "worker-task",
+        "parent_agent_id": "9e872623-1065-482e-b560-a9428d036dbe",
+        "paseo.parent-agent-id": "9e872623-1065-482e-b560-a9428d036dbe"
+      },
+      "metadata": {},
+      "archivedAt": null,
+      "usageScopeKey": "87439fb1-5058-472a-99d8-82b460378198:opencode/deepseek-v4.1-flash-free",
+      "requiresAttention": false,
+      "attentionReason": null,
+      "attentionTimestamp": null,
+      "backgroundWork": {
+        "count": 0
+      },
+      "waitingOn": 0,
+      "localWaitingOn": 0
+    }
+  }
+}

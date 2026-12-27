@@ -1,8 +1,46 @@
 # L2 active order
 
-Updated 27 Dec 2026 03:57 IST. **§0g governs everything below.** Sections §0f and earlier are preserved as immutable history only; do not follow stale IDs, duplicate heartbeat rules, disproven verifier claims, or missing-return claims inside them.
+Updated 27 Dec 2026 14:40 IST. **§0i governs everything below.** Sections §0h, §0g, §0f and earlier are preserved as immutable history only; do not follow stale IDs, duplicate heartbeat rules, disproven verifier claims, or missing-return claims inside them.
 
-## 0g. 27 Dec 2026 03:57 IST — Execution Layer Dark, Canon Re-Based, Commercial Gap Named (GOVERNING)
+## 0i. 27 Dec 2026 14:40 IST — Full Paseo & Hermes Migration to Orca Completed, Visible 6-L1 + 5-L0 Orca Fleet Live, South Activated, G-PHI Enforced (GOVERNING)
+
+1. **Authoritative L2 & visible Orca fleet (`01_portfolio/orca_fleet.json`):** `VS-L2-ORCHESTRATOR` runs in Orca `VS R&D CP` chat `orca_session_id:bda7c648-8a28-497e-be3f-09980d6cc3f6` (AGY `1b0b8195-2e48-49fc-a7bf-12703467a677`). Prior headless `opencode.db` sessions (`01_portfolio/opencode_fleet.json`) are **SUPERSEDED** (invisible in Orca and mostly failed on groq 8k TPM / nvidia 404 / MiniMax quota), and colliding `opencode.db` L2 automations `aut_2b69e9279001kJv14mnCq8kudX` and `aut_2b69e927c001L4MTZoHhJ1idGm` are **paused**.
+   - **6 visible L1 windows beside L2 (`VS R&D CP`):** `L1-SOUTH` (`e0b44c4a…`), `L1-B` (`b4d6197d…`), `L1-A` (`7ce4d23a…`), `L1-SB` (`11cd3ea9…`), `L1-MED` (`0f98fce1…`), `L1-MC` (`ba0bd7f0…` — closeout verification only, no L0, permanent stand-down after receipt).
+   - **5 visible L0 windows inside their project workspaces:** `L0-SOUTH` (`b039a5ca…` in `South`), `L0-B` (`f09aba44…` in `ZEE`), `L0-A` (`e888b198…` in `ZEE`), `L0-SB` (`7340d712…` in `Media Second Brain`), `L0-MED` (`e3466cfe…` in `Med Dataset`). Active L0s run 5–10 genuine bounded parallel workers inside their workspace; never fabricate counts.
+   - **`South / Vault Vision` is ACTIVE** (`O-1250`, protocol `21_` §6 — Hack7 model-agnostic evolution, capability registry, memory layer, valid benchmark). **`RAG-RL` remains HOLD** (0 windows, 0 swarm).
+2. **Complete Paseo, Hermes & Orca migration (safe for owner to delete Paseo whenever chosen; agent did NOT delete `~/.paseo` or `Paseo.app`):**
+   - `02_memory/paseo_export_2026-12-27/` (re-run on 14:00 `paseo.db`, 1,661 agents, 2,009 scopes, 122 transcripts, 239 manifest files).
+   - `02_memory/hermes_export_2026-12-27/` (memories, persona, 122 rules files, structured redacted `config.redacted.yaml`, `gateway_state.redacted.json`, `cron_summary.json`; 6 redactions applied, **0 secret hits**, 131 manifest files).
+   - `02_memory/orca_export_2026-12-27/` (prior L2 + 13 child conversations, heuristic protobuf UTF-8 extraction — readable, not lossless).
+   - **G-PHI enforced:** all 12 medical-lane Paseo transcripts relocated out of `VS R&D CP` into `/Users/srujansai/Desktop/Med Dataset/_paseo_export_medical_transcripts_2026-12-27/` (`12/12 OK`); CP quarantine holds metadata-only `MANIFEST.sha256` + `POINTER.md`.
+   - `/Users/srujansai/Desktop/_paseo_binary_backup_2026-12-27/` synced with latest `paseo.db*`, `models/local-speech` (985 MB), daemon logs, and metadata dirs (`4,028` manifest files, outside CP/git).
+3. **Owner directive `O-1250` appended immutably:** `raw.md` (`7,803,267` B, `d8dea294…`), `raw_refined.md` (`360,867` B, `1a44bb81…`), verbatim attachment `00_SOURCE_VAULT/attachments/SOURCE_OWNER_RAW_CONCERN_2026-12-27_O-1250.txt` (`3,273` B, `2becc595…`).
+4. **Autonomous self-triggering active in Orca:** 30-minute in-session L2 daemon monitor (`task 1b0b8195-2e48-49fc-a7bf-12703467a677/task-111`) + visible Orca UI daily evolution automation `9908e5c1-bb8a-46c2-8c89-a5d4c788ce7e` (`30 9 * * * Asia/Kolkata`).
+5. **Hard limits unchanged:** Strict G-PHI (`MEDICAL_REVIEW_FINAL` incident NOT CLOSED), zero credentials printed, no external contact with Vinay/Nilesh/Harshil, no production restart/cut-over/rollback, no `git push`, no fabricated hashes/metrics/worker counts, no L2 worker dispatch or project model routing.
+
+---
+
+## 0h. 27 Dec 2026 04:55 IST — Owner L2 Takeover to Orca, Paseo Heartbeat Collision Retired, Full-Corpus 5-Lane L1 Execution Resumed (HISTORICAL — superseded by §0i above)
+
+> **PASEO `2a3aa31c` STAND-DOWN GUARD:** Owner transferred active `VS-L2-ORCHESTRATOR` authority to Orca session `bda7c648-8a28-497e-be3f-09980d6cc3f6` at `04:45 IST`. If you are Paseo agent `2a3aa31c` waking on any heartbeat or prompt, delete heartbeats `12035fcb`, `9cc1e0c9`, and `d1fbc814` via `delete_heartbeat` / `paseo heartbeat delete` if any remain active, modify ZERO files on disk, dispatch ZERO agents, and end your turn immediately.
+
+1. **Active L2 takeover (`04:44–04:48 IST` owner directive):** Orca session `bda7c648-8a28-497e-be3f-09980d6cc3f6` (Antigravity conversation `3379bd1b-a508-453d-9b53-693557dd4e03`) is now active `VS-L2-ORCHESTRATOR`. Prior Paseo `2a3aa31c` (`hermes/nous:upstage/solar-mini-4-5:free`) is preserved `idle` and unarchived after commits `54b2f4b` and `81da24e` (`04:33 IST`), and instructed to retire its three colliding active heartbeats (`12035fcb` v7 `*/30`, `9cc1e0c9` v8 `*/30`, `d1fbc814` v9 `0 */2`) from inside its own Paseo agent scope (correcting the false `04:02` "unaddressable schedule API" claim: Paseo separates `paseo schedule` for new-agent schedules from agent-scoped `paseo heartbeat`, which caused `schedule ls` to return 0 while `schedule ls --all` revealed all 3 active heartbeats).
+2. **Full 27-Dec source corpus reconciled:** `raw.md` (`O-0001..O-1249`), `raw_refined.md`, `raw_call_transcripts_refined.md` (through Record 27, 25 Dec 16:05 IST Vinay call), 27 Dec WhatsApp ingests (`02_memory/sources/whatsapp_ingest_2026-12-27/`), and governance protocols `00..20` (incl. `15_OWNER_ULTIMATE_EXECUTION_AND_CONTINUOUS_EVOLUTION_DIRECTIVE_2026-12-27.md`). §0g's self-imposed L1/L0 freeze is lifted per owner `04:48 IST` directive and `15_…2026-12-27`.
+3. **5-lane bounded L1 dispatch (`04_dispatch/outbox/L2-ORDER-L1-{B,A,SB,MED,MC}-2026-12-27.md`):**
+   - **Active evolve (parallel, accuracy/eval first; each L1 contracts its own L0; L0 owns ≥5-worker swarm where supported, model routing & Hack7/skill use):**
+     - `L1-B` (`1e8cc17e`) → `TB-V1.4-EVAL-AND-RETRIEVAL` (P0 eval integrity: fix 5 errata, reconcile `n=108` vs `106` & `accepted_ranks.json`, fix empty unseen holdout + 3 overlaps, run local `127.0.0.1:8102` baseline labeled `LOCAL_INSTANCE_EVAL`, benchmark dedup/rerank/fusion/dialogue routing; no cosmetic UI expansion, zero prod touch, G3 stays owner-gated).
+     - `L1-A` (`0bb2c9ae`) → `TA-V1.5-MASTER-RIGHTS-AND-PROVENANCE` (P1: re-anchor rows 85 & 139 in `v2` CSV, semantic value-in-span verifier, fix fragmentary tokens `TVOD`/`Picture`/`India`, high-DPI scanned annexure table recovery, Record 27 UI/reviewer automated verification; `type_of_rights` stays empty `BLOCKED_ON_VINAY`, human gold `NOT MEASURED`, live prod `TA-V1.3` untouched).
+     - `L1-SB` (`e0aedde9`) → `P05-VC2` (wire `d4_canonicalize.py`/`d5_canonicalize.py` natively into ingestion pipeline, retire 3 duplicate alias pairs + stray `Brain/`/`Second/`, produce §7 three-way acceptance & commercialization brief; dual return paths).
+   - **Bounded 1-shot reconciliation → stand down:**
+     - `L1-MED` (`23cd346f`) → strict G-PHI local reconciliation (copy `REV2` JSON into `Med Dataset/05_returns/medical/`, link against 23 Dec `3/5` summary, write Track A + Track B owner review index, emit metadata-only CP receipt; `release_status` stays `BLOCKED_PENDING_OWNER_VISUAL_AND_CLINICAL_REVIEW`; `MEDICAL_REVIEW_FINAL` G-PHI incident remains `NOT CLOSED`).
+     - `L1-MC` (`1daba984`) → 1-shot §6 / `CLOSURE_CONTRACT.md` doc-errata closure + manifest re-verify → permanent stand-down (`DO_NOT_SEND`, rights `10/10` owner-gated).
+   - **Held (untouched):** `South / Vault Vision` and `RAG-RL` stay on `HOLD` with zero swarm.
+4. **Mentorship & single monitor:** Owner mastery training written to `07_training/2026-12-27_L2_PORTFOLIO_EXECUTION_AND_ARCHITECTURE_MASTERY.md`. Single 30-minute Orca L2 daemon monitor replaces the three colliding Paseo heartbeats.
+5. **Hard limits unchanged:** Strict G-PHI, zero credentials printed, no external contact with Vinay/Nilesh/Harshil, no production restarts/cut-overs/rollbacks, no `git push`, no fabricated hashes/metrics/worker counts, no L2 worker dispatch or model routing.
+
+---
+
+## 0g. 27 Dec 2026 03:57 IST — Execution Layer Dark, Canon Re-Based, Commercial Gap Named (HISTORICAL — superseded by §0h above; §0g's self-imposed L1/L0 freeze is lifted per owner 04:48 IST directive)
 
 **Pre-edit snapshot:** `_archive_2026-12-23/registry_pre_2026-12-27/` (registry `bfccab36…`, mirror `c6f21c1b…`, this order `6fc02326…` — all three hash-verified in `MANIFEST.sha256`). **Authoritative registry:** `01_portfolio/project_registry.yaml` (`be0e9136…`). **Fleet probe:** `scripts/fleet_health_probe.py` → `06_reports/FLEET_HEALTH_LATEST.json` (exit 0, no alerts, 27 Dec 03:57 IST).
 

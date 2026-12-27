@@ -1,0 +1,34 @@
+{
+  "id": "166fdfac",
+  "name": "post-quota-reset requeue (21 Dec 09:37 IST)",
+  "prompt": "Provider quota reset (09:34:44 IST) has passed. Requeue the two blocked ZEE agents and do not accept either without a return file.\n\n1. THEME-A-PRODUCT agent 0b5e4cb3 — it errored on the 5-hour usage limit. Its offset fix is already on disk (outputs/l2_1423/theme_a_product/product/contract_extractor/extract.py:269 and _inline_label). All delivery dirs under outputs/l2_1423/theme_a_product/ (runs, evidence, docs, tests, benchmark, tools, synthetic_corpus, frontend) are empty and L1_RETURN_2026-12-21.json does not exist. Re-send the eight packet criteria plus the 20 Dec call evidence (seg103-107 structured table with yes/no and reference; seg097-102 clause identification; the 90 percent line is not a metric). Keep the hard constraints: no external LLM call, no API keys, no edits to frozen evidence or accepted zips, no edit to POST_FREEZE_12_ADJUDICATION.md, no external send.\n\n2. THEME-B-HOSTING agent c676155c — verify against 05_returns/zee/L2_THEME_B_HOSTING_VERIFICATION_2026-12-21.json. Remaining gaps: manual tester path, named recovery task, README/requirements/index data in the deploy package, a real evaluation with metrics and one ablation, and the return file. Also resolve the LAN-bridge question only if the owner has authorized an access path.\n\n3. Read 01_portfolio/L2_ACTIVE_ORDER.md first, as every session must. If the owner has answered the access-path question for Vinay's 21 Dec evening demo, route it to Theme B and record it.",
+  "cadence": {
+    "type": "cron",
+    "expression": "37 9 21 12 *",
+    "timezone": "Asia/Kolkata"
+  },
+  "target": {
+    "type": "agent",
+    "agentId": "2a3aa31c-bfa3-4bac-8c7e-f7277890d696"
+  },
+  "status": "completed",
+  "createdAt": "2026-12-20T21:17:10.651Z",
+  "updatedAt": "2026-12-21T04:27:16.619Z",
+  "nextRunAt": null,
+  "lastRunAt": "2026-12-21T04:27:16.619Z",
+  "pausedAt": null,
+  "expiresAt": null,
+  "maxRuns": 1,
+  "runs": [
+    {
+      "id": "f1620514-f7b7-45b4-9247-6169d7605db6",
+      "scheduledFor": "2026-12-21T04:07:00.000Z",
+      "startedAt": "2026-12-21T04:07:00.318Z",
+      "endedAt": "2026-12-21T04:27:16.619Z",
+      "status": "failed",
+      "agentId": null,
+      "output": null,
+      "error": "[System Error] Timed out waiting for response headers\n\ncode: provider.transport"
+    }
+  ]
+}

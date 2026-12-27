@@ -1,0 +1,93 @@
+{
+  "event_id": "2026-12-27_1400_harness_migration_paseo_to_opencode_and_fleet_standup",
+  "recorded_at": "2026-12-27T14:02:00+05:30",
+  "recorder": "VS-L2-ORCHESTRATOR (opencode ses_d4b305622ffe5UDNNmWfV7Gch7)",
+  "kind": "HARNESS_MIGRATION_AND_FLEET_STANDUP",
+  "trigger": "Owner directive 2026-12-27: stop using Paseo, delete it, move every session/program/setting/background task/memory into the project folder so any model can continue; L2 is boss of bosses with six or seven L1 windows beside it in the control plane; each project's L0 opens inside the project folder with 5-10 agents beside it; keep running without the owner operating anything.",
+  "owner_verbatim_intent": {
+    "portfolio_order": "first project is South; second is RAG-RL, which is on hold; Medical Dataset has the official first project plus the five-prescription work; ZEE Theme A and Theme B are live and Media Second Brain is also clearly there",
+    "model_agnostic": "everything related to the project must be stored in the project folder, not in one agent's private memory",
+    "self_triggering": "the fleet must understand when to trigger itself and when to speak, and must not stop"
+  },
+  "paseo_state_observed": {
+    "at_05_34_ist": "3 running: VC2-W2 worker 4112dd47, L0-SB 85760a12, owner-held exception d2b0e11f; several idle L1s and L0s",
+    "at_13_53_ist": "only d2b0e11f still running; the project fleet had gone quiet",
+    "non_archived_agents_total": 39,
+    "agents_total_including_archived": 1661,
+    "active_schedules": 0,
+    "completed_schedules": 8,
+    "action_taken": "none — no Paseo agent was stopped, deleted or modified"
+  },
+  "export": {
+    "control_plane_text_export": "02_memory/paseo_export_2026-12-27/",
+    "counts": {
+      "agent_definitions": 1661,
+      "conversation_scopes_indexed": 2009,
+      "transcripts_rendered_full": 122,
+      "files_hashed": 238
+    },
+    "method": "sqlite opened read-only; messages, reasoning and agent prompts verbatim; tool-call payloads summarised because they are reproducible from disk",
+    "orca_export": "02_memory/orca_export_2026-12-27/ — 14 conversations, 17.7 MB, heuristic UTF-8 extraction from protobuf blobs; readable archive, NOT a lossless decode",
+    "medical_quarantine": "05_returns/medical_dataset/_quarantine_2026-12-27_paseo_transcripts/ (12 transcripts, 6.1 MB) kept out of the export by G-PHI; separate MANIFEST.sha256",
+    "phi_scan": "02_memory/paseo_export_2026-12-27/PHI_SCAN_REPORT.json — 18 files, 985 marker hits reported as counts and line numbers only; no matched text was printed or written",
+    "binary_backup": "/Users/srujansai/Desktop/_paseo_binary_backup_2026-12-27/ — 1.4 GB, 1,735 files, MANIFEST.sha256 verified clean",
+    "credentials": "redacted by key name and value shape; nothing key-like copied",
+    "deletions": "none"
+  },
+  "canon_written": [
+    "00_governance/CURRENT_PROTOCOLS_2026-12-23/21_HARNESS_MIGRATION_AND_MODEL_AGNOSTIC_OPERATION_2026-12-27.md",
+    "08_prompts/ROLE_CHARTERS_2026-12-27.md",
+    "04_dispatch/outbox/L2-ORDER-OPENCODE-FLEET-STANDUP-2026-12-27.md",
+    "01_portfolio/opencode_fleet.json",
+    "00_START_HERE.md (rewritten)",
+    "01_portfolio/project_registry.yaml (migration block, South activation, change_log) + byte-identical mirror at 00_SOURCE_VAULT/05_PROJECT_REGISTRY.yaml"
+  ],
+  "fleet_standup": {
+    "L2": "ses_d4b305622ffe5UDNNmWfV7Gch7",
+    "L1": {
+      "zee_theme_a": "ses_d49620736ffey5GhdGwJnzL0kW",
+      "zee_theme_b": "ses_d49620732ffdpX75hsE3KG5qSC",
+      "p05_media_second_brain": "ses_d49620732ffe89L3A5NYqiP5IU",
+      "medical_dataset": "ses_d49620734ffdaVKg0sMvb2r2xz",
+      "mediacell": "ses_d49620734ffeeUamFf9W222giS",
+      "vault_vision": "ses_d49620735ffeauCoFcqqGsETnt"
+    },
+    "L0": {
+      "zee_theme_a": "ses_d49632fb9ffeUZ5Uuu0Msw2MYq",
+      "zee_theme_b": "ses_d49632fb8ffea7UP0SHG6at0LD",
+      "p05_media_second_brain": "ses_d49632fb7ffeUOYSbsL3gDZf1N",
+      "vault_vision": "ses_d49632fb7ffdsrn1U1UVnq9J3q",
+      "medical_dataset": "ses_d49632fb6ffeCz3slbPZTY28jN"
+    },
+    "no_l0": ["mediacell — lane closed for handoff; remaining items are owner gates"],
+    "no_session": ["rag_rl — owner: on hold"],
+    "models": "initial routing spread across groq, nvidia, google and cloudflare-free tiers so one provider outage cannot darken the fleet; nothing in canon depends on a model and each L0 owns its own allocation"
+  },
+  "automations": [
+    { "id": "aut_2b69e9279001kJv14mnCq8kudX", "name": "L2 mentor & L1 quality monitor", "trigger": "every 30 minutes Asia/Kolkata" },
+    { "id": "aut_2b69e927c001L4MTZoHhJ1idGm", "name": "L2 daily harness + ecosystem evolution", "trigger": "cron 30 9 * * * Asia/Kolkata" }
+  ],
+  "verification": {
+    "production_probe_13_55_ist": {
+      "theme_a": "200 /, 200 /api/health (release TA-V1.3, engine 1.1.0, gated), 401 /api/runs",
+      "theme_b": "200 /, 200 /healthz uptime_sec 323845.1 consistent with the 2026-12-23 19:57:02 IST start (zero restarts), 401 /api/health"
+    },
+    "fleet_health_probe_14_00_ist": "exit 0, no alerts; canon 0 live drift and 1 superseded-in-place; registry mirror identical; 92 protocol copies verified",
+    "first_fleet_output": "05_returns/medical_dataset/L0-medical_dataset-READINESS-2026-12-27.md (4,657 B) written by L0-MED at 13:57 IST; scanned for clinical markers — 5 RX image filenames, 0 dose tokens, 0 patient-identifier phrases"
+  },
+  "open_contradictions_handed_to_l1s": [
+    "registry fleet truth is stale (claims execution layer DARK)",
+    "MediaCell manifest hash e2905a0c… in registry vs df9271ed94fdd90a… on disk",
+    "MediaCell return falsely claims the deliverable ZIP does not exist",
+    "Theme A 27 Dec 'v2' master-rights table is a byte copy of the 26 Dec draft",
+    "Theme A ZEE protocol drop manifest: 7 entries in canon vs 8 on disk",
+    "Theme B ordered return L1B_TB_V14_EVAL_AND_RETRIEVAL_RETURN_2026-12-27.md does not exist",
+    "P05 alias retirement: registry says open, return says done with no manifest"
+  ],
+  "known_limits": [
+    "Orca conversation export is heuristic, not a lossless protobuf decode; the original Orca databases were not copied into the binary backup",
+    "Attachment binaries were preserved but not reviewed; anything clinical among them stays out of the control plane by rule",
+    "Subagent research from the previous session was read through the exported text, not re-executed",
+    "L1/L0 session models are an initial choice only and may be changed by their owners"
+  ]
+}

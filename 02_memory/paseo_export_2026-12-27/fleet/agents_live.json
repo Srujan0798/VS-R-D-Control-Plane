@@ -1,0 +1,4647 @@
+[
+  {
+    "id": "43329fe5-ff6a-4c02-8597-19dbf9a24935",
+    "provider": "minimax-code",
+    "cwd": "/Users/srujansai/Desktop/Med Dataset",
+    "workspaceId": "wks_72b93b7cd9670028",
+    "createdAt": "2026-12-04T14:42:01.912Z",
+    "updatedAt": "2026-12-25T09:46:26.829Z",
+    "lastActivityAt": "2026-12-25T09:46:26.829Z",
+    "lastUserMessageAt": "2026-12-25T09:44:21.114Z",
+    "title": "VS-MEDICAL-DATA-LEAD (L0)",
+    "labels": {},
+    "metadata": {},
+    "lastStatus": "closed",
+    "lastModeId": "default",
+    "config": {
+      "modeId": "default",
+      "model": "m:minimax:DeepSeek-Flash:v:thinking",
+      "providerOptions": {
+        "auto_accept": true
+      }
+    },
+    "runtimeInfo": {
+      "provider": "minimax-code",
+      "sessionId": "mvs_ca42357fec974fa68dd6945fba17c77e",
+      "model": "m:minimax:DeepSeek-Flash:v:thinking",
+      "thinkingOptionId": "default",
+      "modeId": "default",
+      "extra": {
+        "title": "VS-MEDICAL-DATA-LEAD (L0)",
+        "updatedAt": "2026-12-25T09:46:26.696Z"
+      }
+    },
+    "controls": [
+      {
+        "type": "toggle",
+        "key": "auto_accept",
+        "label": "Auto Accept",
+        "description": "Automatically approves ACP permission prompts.",
+        "tooltip": "Auto accept permission prompts",
+        "icon": "shield-check"
+      }
+    ],
+    "persistence": {
+      "provider": "minimax-code",
+      "sessionId": "mvs_ca42357fec974fa68dd6945fba17c77e",
+      "nativeHandle": "mvs_ca42357fec974fa68dd6945fba17c77e",
+      "metadata": {
+        "provider": "acp",
+        "cwd": "/Users/srujansai/Desktop/Med Dataset",
+        "model": "m:minimax:DeepSeek-Flash:v:thinking",
+        "modeId": "default",
+        "title": "VS-MEDICAL-DATA-LEAD (L0)"
+      }
+    },
+    "lastSettledTurnId": "cef7bc3f-bdb8-4ea5-ad5a-3f8f8d9852e6",
+    "requiresAttention": false,
+    "attentionReason": null,
+    "attentionTimestamp": null,
+    "internal": false,
+    "previousSessions": [
+      {
+        "provider": "claude",
+        "sessionId": "09910aa5-54de-4b8b-bd25-ea1ddcec5a39",
+        "nativeHandle": "09910aa5-54de-4b8b-bd25-ea1ddcec5a39",
+        "metadata": {
+          "provider": "claude",
+          "cwd": "/Users/srujansai/Desktop/Med Dataset"
+        }
+      },
+      {
+        "provider": "opencode",
+        "sessionId": "ses_dbe7d449cffeW9YT8ERg5BzTep",
+        "nativeHandle": "ses_dbe7d449cffeW9YT8ERg5BzTep",
+        "metadata": {
+          "cwd": "/Users/srujansai/Desktop/Med Dataset",
+          "modeId": "build",
+          "model": "opencode/deepseek-v4.1-flash-free",
+          "provider": "opencode",
+          "providerOptions": {
+            "auto_accept": true
+          }
+        }
+      },
+      {
+        "provider": "hermes",
+        "sessionId": "plugin:{\"version\":1,\"data\":{\"sessionId\":\"local-b0c281b4cd21cb824b3bca88e0f4138a58affbfdb4a7be9c0d3a70c3d07f6d5c\"}}",
+        "metadata": {
+          "pluginProviderPersistence": {
+            "version": 1,
+            "data": {
+              "sessionId": "local-b0c281b4cd21cb824b3bca88e0f4138a58affbfdb4a7be9c0d3a70c3d07f6d5c"
+            }
+          },
+          "cwd": "/Users/srujansai/Desktop/Med Dataset"
+        }
+      },
+      {
+        "provider": "opencode",
+        "sessionId": "ses_d815281a2ffe93H57efKPNkZvZ",
+        "nativeHandle": "ses_d815281a2ffe93H57efKPNkZvZ",
+        "metadata": {
+          "provider": "opencode",
+          "cwd": "/Users/srujansai/Desktop/Med Dataset",
+          "model": "minimax-coding-plan/MiniMax-M4",
+          "modeId": "build",
+          "thinkingOptionId": "default",
+          "providerOptions": {},
+          "title": "VS-MEDICAL-DATA-LEAD (L0)"
+        }
+      },
+      {
+        "provider": "nvidia-nim",
+        "sessionId": "ses_d8131b8beffenLOYAFlDiQ40L8",
+        "nativeHandle": "ses_d8131b8beffenLOYAFlDiQ40L8",
+        "metadata": {
+          "provider": "opencode",
+          "cwd": "/Users/srujansai/Desktop/Med Dataset",
+          "model": "nvidia/moonshotai/kimi-k3.1-pro",
+          "modeId": "build",
+          "providerOptions": {
+            "auto_accept": true
+          },
+          "title": "VS-MEDICAL-DATA-LEAD (L0)"
+        }
+      }
+    ],
+    "resumeOnStartup": false,
+    "_path": "/Users/srujansai/.paseo/agents/Users-srujansai-Desktop-Med Dataset/43329fe5-ff6a-4c02-8597-19dbf9a24935.json"
+  },
+  {
+    "id": "437ba90f-d8f1-4784-b3b7-e95522175dc5",
+    "provider": "opencode",
+    "cwd": "/Users/srujansai/Desktop/Med Dataset",
+    "workspaceId": "wks_72b93b7cd9670028",
+    "createdAt": "2026-12-23T15:00:01.506Z",
+    "updatedAt": "2026-12-25T17:14:43.394Z",
+    "lastActivityAt": "2026-12-25T17:14:43.394Z",
+    "lastUserMessageAt": null,
+    "title": "L0-MED",
+    "labels": {
+      "paseo.parent-server-id": "srv_DOdAefYt73o6",
+      "paseo.parent-agent-id": "23cd346f-2ca0-4a04-8c2c-93c911a4920b"
+    },
+    "metadata": {},
+    "lastStatus": "closed",
+    "lastModeId": "build",
+    "config": {
+      "modeId": "build",
+      "model": "freellmapi/claude-sonnet-4-5",
+      "providerOptions": {
+        "auto_accept": true
+      }
+    },
+    "runtimeInfo": {
+      "provider": "opencode",
+      "sessionId": "ses_d5c9568e5ffebZa07sf11hj0Ah",
+      "model": "freellmapi/claude-sonnet-4-5",
+      "thinkingOptionId": "default",
+      "modeId": "build"
+    },
+    "controls": [
+      {
+        "type": "toggle",
+        "key": "auto_accept",
+        "label": "Auto-accept"
+      }
+    ],
+    "persistence": {
+      "provider": "opencode",
+      "sessionId": "ses_d5c9568e5ffebZa07sf11hj0Ah",
+      "nativeHandle": "ses_d5c9568e5ffebZa07sf11hj0Ah",
+      "metadata": {
+        "provider": "opencode",
+        "cwd": "/Users/srujansai/Desktop/Med Dataset",
+        "modeId": "build",
+        "model": "freellmapi/claude-sonnet-4-5",
+        "title": "L0-MED",
+        "providerOptions": {
+          "auto_accept": true
+        }
+      }
+    },
+    "sessionMetrics": [
+      {
+        "label": "Tokens",
+        "value": "17.7M ↑ · 451.8K ↓"
+      },
+      {
+        "label": "Cache (last reply)",
+        "value": "98%",
+        "tone": "ok"
+      }
+    ],
+    "lastSettledTurnId": "17cace3a-5dca-4741-bfb3-ce309eb34cef",
+    "requiresAttention": true,
+    "attentionReason": "finished",
+    "attentionTimestamp": "2026-12-25T17:14:43.393Z",
+    "internal": false,
+    "resumeOnStartup": false,
+    "_path": "/Users/srujansai/.paseo/agents/Users-srujansai-Desktop-Med Dataset/437ba90f-d8f1-4784-b3b7-e95522175dc5.json"
+  },
+  {
+    "id": "0a8f2b36-4426-497f-8114-d9d3c37151df",
+    "provider": "opencode",
+    "cwd": "/Users/srujansai/Desktop/Media Second Brain",
+    "workspaceId": "wks_5409725ac8987ef6",
+    "createdAt": "2026-12-25T04:11:17.158Z",
+    "updatedAt": "2026-12-25T04:45:45.653Z",
+    "lastActivityAt": "2026-12-25T04:45:45.653Z",
+    "lastUserMessageAt": null,
+    "title": "P05-P3-FrozenEvalV3Rerun",
+    "labels": {
+      "paseo.parent-server-id": "srv_DOdAefYt73o6",
+      "paseo.parent-agent-id": "85760a12-e17c-4d91-a1f3-aad865003e5b"
+    },
+    "metadata": {},
+    "lastStatus": "closed",
+    "lastModeId": "build",
+    "config": {
+      "modeId": "build",
+      "model": "freellmapi/auto",
+      "providerOptions": {
+        "auto_accept": true
+      }
+    },
+    "runtimeInfo": {
+      "provider": "opencode",
+      "sessionId": "ses_d549aa10affdPTSQFIEeuDjKaG",
+      "model": "freellmapi/auto",
+      "thinkingOptionId": "default",
+      "modeId": "build"
+    },
+    "controls": [
+      {
+        "type": "toggle",
+        "key": "auto_accept",
+        "label": "Auto-accept"
+      }
+    ],
+    "persistence": {
+      "provider": "opencode",
+      "sessionId": "ses_d549aa10affdPTSQFIEeuDjKaG",
+      "nativeHandle": "ses_d549aa10affdPTSQFIEeuDjKaG",
+      "metadata": {
+        "provider": "opencode",
+        "cwd": "/Users/srujansai/Desktop/Media Second Brain",
+        "modeId": "build",
+        "model": "freellmapi/auto",
+        "title": "P05-P3-FrozenEvalV3Rerun",
+        "providerOptions": {
+          "auto_accept": true
+        }
+      }
+    },
+    "sessionMetrics": [
+      {
+        "label": "Tokens",
+        "value": "106.2K ↑ · 1.9K ↓"
+      },
+      {
+        "label": "Cache (last reply)",
+        "value": "97%",
+        "tone": "ok"
+      }
+    ],
+    "lastSettledTurnId": "abe846bc-c9d5-4507-9435-4a2e0165090a",
+    "requiresAttention": true,
+    "attentionReason": "finished",
+    "attentionTimestamp": "2026-12-25T04:45:45.652Z",
+    "internal": false,
+    "resumeOnStartup": false,
+    "_path": "/Users/srujansai/.paseo/agents/Users-srujansai-Desktop-Media Second Brain/0a8f2b36-4426-497f-8114-d9d3c37151df.json"
+  },
+  {
+    "id": "166c0edb-2797-4664-ae24-93d8a0c3635d",
+    "provider": "opencode",
+    "cwd": "/Users/srujansai/Desktop/Media Second Brain",
+    "workspaceId": "wks_5409725ac8987ef6",
+    "createdAt": "2026-12-24T17:47:33.183Z",
+    "updatedAt": "2026-12-24T18:52:36.963Z",
+    "lastActivityAt": "2026-12-24T18:52:36.963Z",
+    "lastUserMessageAt": null,
+    "title": "P05-W4-W03W04-Audit",
+    "labels": {
+      "paseo.parent-server-id": "srv_DOdAefYt73o6",
+      "paseo.parent-agent-id": "85760a12-e17c-4d91-a1f3-aad865003e5b"
+    },
+    "metadata": {},
+    "lastStatus": "closed",
+    "lastModeId": "build",
+    "config": {
+      "modeId": "build",
+      "model": "freellmapi/claude-haiku-4-5",
+      "providerOptions": {
+        "auto_accept": true
+      }
+    },
+    "runtimeInfo": {
+      "provider": "opencode",
+      "sessionId": "ses_d56d5acd0ffduelQ3U5dpltWt5",
+      "model": "freellmapi/claude-haiku-4-5",
+      "thinkingOptionId": "default",
+      "modeId": "build"
+    },
+    "controls": [
+      {
+        "type": "toggle",
+        "key": "auto_accept",
+        "label": "Auto-accept"
+      }
+    ],
+    "persistence": {
+      "provider": "opencode",
+      "sessionId": "ses_d56d5acd0ffduelQ3U5dpltWt5",
+      "nativeHandle": "ses_d56d5acd0ffduelQ3U5dpltWt5",
+      "metadata": {
+        "provider": "opencode",
+        "cwd": "/Users/srujansai/Desktop/Media Second Brain",
+        "modeId": "build",
+        "model": "freellmapi/claude-haiku-4-5",
+        "title": "P05-W4-W03W04-Audit",
+        "providerOptions": {
+          "auto_accept": true
+        }
+      }
+    },
+    "sessionMetrics": [
+      {
+        "label": "Tokens",
+        "value": "234.1K ↑ · 5.9K ↓"
+      },
+      {
+        "label": "Cache (last reply)",
+        "value": "96%",
+        "tone": "ok"
+      }
+    ],
+    "lastSettledTurnId": "9fcde5dd-4948-408e-bf0b-fe6d6dd71e0d",
+    "requiresAttention": true,
+    "attentionReason": "finished",
+    "attentionTimestamp": "2026-12-24T18:52:36.962Z",
+    "internal": false,
+    "resumeOnStartup": false,
+    "_path": "/Users/srujansai/.paseo/agents/Users-srujansai-Desktop-Media Second Brain/166c0edb-2797-4664-ae24-93d8a0c3635d.json"
+  },
+  {
+    "id": "1dbd058e-4cc7-4a01-8457-a6fa6a373264",
+    "provider": "opencode",
+    "cwd": "/Users/srujansai/Desktop/Media Second Brain",
+    "workspaceId": "wks_5409725ac8987ef6",
+    "createdAt": "2026-12-25T04:11:17.170Z",
+    "updatedAt": "2026-12-25T05:10:23.366Z",
+    "lastActivityAt": "2026-12-25T05:10:23.366Z",
+    "lastUserMessageAt": null,
+    "title": "P05-P2-AliasRetirement",
+    "labels": {
+      "paseo.parent-server-id": "srv_DOdAefYt73o6",
+      "paseo.parent-agent-id": "85760a12-e17c-4d91-a1f3-aad865003e5b"
+    },
+    "metadata": {},
+    "lastStatus": "closed",
+    "lastModeId": "build",
+    "config": {
+      "modeId": "build",
+      "model": "freellmapi/auto",
+      "providerOptions": {
+        "auto_accept": true
+      }
+    },
+    "runtimeInfo": {
+      "provider": "opencode",
+      "sessionId": "ses_d549aa10affenIiFvmJVzocXzR",
+      "model": "freellmapi/auto",
+      "thinkingOptionId": "default",
+      "modeId": "build"
+    },
+    "controls": [
+      {
+        "type": "toggle",
+        "key": "auto_accept",
+        "label": "Auto-accept"
+      }
+    ],
+    "persistence": {
+      "provider": "opencode",
+      "sessionId": "ses_d549aa10affenIiFvmJVzocXzR",
+      "nativeHandle": "ses_d549aa10affenIiFvmJVzocXzR",
+      "metadata": {
+        "provider": "opencode",
+        "cwd": "/Users/srujansai/Desktop/Media Second Brain",
+        "modeId": "build",
+        "model": "freellmapi/auto",
+        "title": "P05-P2-AliasRetirement",
+        "providerOptions": {
+          "auto_accept": true
+        }
+      }
+    },
+    "sessionMetrics": [
+      {
+        "label": "Tokens",
+        "value": "271.3K ↑ · 4.5K ↓"
+      },
+      {
+        "label": "Cache (last reply)",
+        "value": "100%",
+        "tone": "ok"
+      }
+    ],
+    "lastSettledTurnId": "a2c344a8-a8e6-429b-b952-2a711c40ff8f",
+    "requiresAttention": true,
+    "attentionReason": "finished",
+    "attentionTimestamp": "2026-12-25T05:10:23.365Z",
+    "internal": false,
+    "resumeOnStartup": false,
+    "_path": "/Users/srujansai/.paseo/agents/Users-srujansai-Desktop-Media Second Brain/1dbd058e-4cc7-4a01-8457-a6fa6a373264.json"
+  },
+  {
+    "id": "2078c67b-2a58-4fd8-8fcf-6ec62d8231c5",
+    "provider": "opencode",
+    "cwd": "/Users/srujansai/Desktop/Media Second Brain",
+    "workspaceId": "wks_5409725ac8987ef6",
+    "createdAt": "2026-12-26T08:07:41.066Z",
+    "updatedAt": "2026-12-26T08:10:15.474Z",
+    "lastActivityAt": "2026-12-26T08:10:15.474Z",
+    "lastUserMessageAt": null,
+    "title": "P05 VC1 Close-Out — Verify & Record Measured State",
+    "labels": {
+      "paseo.parent-server-id": "srv_DOdAefYt73o6",
+      "paseo.parent-agent-id": "e0aedde9-2195-485d-b43a-b8d10bd936c3"
+    },
+    "metadata": {},
+    "lastStatus": "closed",
+    "lastModeId": "build",
+    "config": {
+      "modeId": "build",
+      "model": "freellmapi/auto",
+      "providerOptions": {
+        "auto_accept": true
+      }
+    },
+    "runtimeInfo": {
+      "provider": "opencode",
+      "sessionId": "ses_d4e9bd72fffeencksV5w9AsGzi",
+      "model": "freellmapi/auto",
+      "thinkingOptionId": "default",
+      "modeId": "build"
+    },
+    "controls": [
+      {
+        "type": "toggle",
+        "key": "auto_accept",
+        "label": "Auto-accept"
+      }
+    ],
+    "persistence": {
+      "provider": "opencode",
+      "sessionId": "ses_d4e9bd72fffeencksV5w9AsGzi",
+      "nativeHandle": "ses_d4e9bd72fffeencksV5w9AsGzi",
+      "metadata": {
+        "provider": "opencode",
+        "cwd": "/Users/srujansai/Desktop/Media Second Brain",
+        "modeId": "build",
+        "model": "freellmapi/auto",
+        "title": "P05 VC1 Close-Out — Verify & Record Measured State",
+        "providerOptions": {
+          "auto_accept": true
+        }
+      }
+    },
+    "sessionMetrics": [
+      {
+        "label": "Tokens",
+        "value": "103.7K ↑ · 8.4K ↓"
+      },
+      {
+        "label": "Cache (last reply)",
+        "value": "94%",
+        "tone": "ok"
+      }
+    ],
+    "lastSettledTurnId": "79abc403-d5e3-428f-bedb-b7c5f1bed3d6",
+    "requiresAttention": true,
+    "attentionReason": "finished",
+    "attentionTimestamp": "2026-12-26T08:10:15.473Z",
+    "internal": false,
+    "resumeOnStartup": false,
+    "_path": "/Users/srujansai/.paseo/agents/Users-srujansai-Desktop-Media Second Brain/2078c67b-2a58-4fd8-8fcf-6ec62d8231c5.json"
+  },
+  {
+    "id": "254d3f69-4639-463c-8e0a-aadfe1b40c39",
+    "provider": "opencode",
+    "cwd": "/Users/srujansai/Desktop/Media Second Brain",
+    "workspaceId": "wks_5409725ac8987ef6",
+    "createdAt": "2026-12-24T17:47:33.181Z",
+    "updatedAt": "2026-12-24T18:58:24.336Z",
+    "lastActivityAt": "2026-12-24T18:58:24.336Z",
+    "lastUserMessageAt": null,
+    "title": "P05-W2-W01W02-Completion",
+    "labels": {
+      "paseo.parent-server-id": "srv_DOdAefYt73o6",
+      "paseo.parent-agent-id": "85760a12-e17c-4d91-a1f3-aad865003e5b"
+    },
+    "metadata": {},
+    "lastStatus": "closed",
+    "lastModeId": "build",
+    "config": {
+      "modeId": "build",
+      "model": "freellmapi/claude-haiku-4-5",
+      "providerOptions": {
+        "auto_accept": true
+      }
+    },
+    "runtimeInfo": {
+      "provider": "opencode",
+      "sessionId": "ses_d56d5acd1ffekPtjBCZfZgz6Co",
+      "model": "freellmapi/claude-haiku-4-5",
+      "thinkingOptionId": "default",
+      "modeId": "build"
+    },
+    "controls": [
+      {
+        "type": "toggle",
+        "key": "auto_accept",
+        "label": "Auto-accept"
+      }
+    ],
+    "persistence": {
+      "provider": "opencode",
+      "sessionId": "ses_d56d5acd1ffekPtjBCZfZgz6Co",
+      "nativeHandle": "ses_d56d5acd1ffekPtjBCZfZgz6Co",
+      "metadata": {
+        "provider": "opencode",
+        "cwd": "/Users/srujansai/Desktop/Media Second Brain",
+        "modeId": "build",
+        "model": "freellmapi/claude-haiku-4-5",
+        "title": "P05-W2-W01W02-Completion",
+        "providerOptions": {
+          "auto_accept": true
+        }
+      }
+    },
+    "sessionMetrics": [
+      {
+        "label": "Tokens",
+        "value": "579.0K ↑ · 27.9K ↓"
+      },
+      {
+        "label": "Cache (last reply)",
+        "value": "96%",
+        "tone": "ok"
+      }
+    ],
+    "lastSettledTurnId": "e7c9f825-2171-41ea-a19d-c32dfb7ec2ec",
+    "requiresAttention": true,
+    "attentionReason": "finished",
+    "attentionTimestamp": "2026-12-24T18:58:24.336Z",
+    "internal": false,
+    "resumeOnStartup": false,
+    "_path": "/Users/srujansai/.paseo/agents/Users-srujansai-Desktop-Media Second Brain/254d3f69-4639-463c-8e0a-aadfe1b40c39.json"
+  },
+  {
+    "id": "32096f30-3025-4d98-90d3-8a8be4db6687",
+    "provider": "opencode",
+    "cwd": "/Users/srujansai/Desktop/Media Second Brain",
+    "workspaceId": "wks_5409725ac8987ef6",
+    "createdAt": "2026-12-26T23:38:41.052Z",
+    "updatedAt": "2026-12-26T23:58:17.448Z",
+    "lastActivityAt": "2026-12-26T23:58:17.448Z",
+    "lastUserMessageAt": null,
+    "title": "VC2-W1-NativeBridge-Pytest",
+    "labels": {
+      "paseo.parent-server-id": "srv_DOdAefYt73o6",
+      "paseo.parent-agent-id": "85760a12-e17c-4d91-a1f3-aad865003e5b"
+    },
+    "metadata": {},
+    "lastStatus": "closed",
+    "lastModeId": "build",
+    "config": {
+      "modeId": "build",
+      "model": "freellmapi/auto",
+      "providerOptions": {
+        "auto_accept": true
+      }
+    },
+    "runtimeInfo": {
+      "provider": "opencode",
+      "sessionId": "ses_d4b477c3bffe9ltFffXhTYFMmY",
+      "model": "freellmapi/auto",
+      "thinkingOptionId": "default",
+      "modeId": "build"
+    },
+    "controls": [
+      {
+        "type": "toggle",
+        "key": "auto_accept",
+        "label": "Auto-accept"
+      }
+    ],
+    "persistence": {
+      "provider": "opencode",
+      "sessionId": "ses_d4b477c3bffe9ltFffXhTYFMmY",
+      "nativeHandle": "ses_d4b477c3bffe9ltFffXhTYFMmY",
+      "metadata": {
+        "provider": "opencode",
+        "cwd": "/Users/srujansai/Desktop/Media Second Brain",
+        "modeId": "build",
+        "model": "freellmapi/auto",
+        "title": "VC2-W1-NativeBridge-Pytest",
+        "providerOptions": {
+          "auto_accept": true
+        }
+      }
+    },
+    "sessionMetrics": [
+      {
+        "label": "Tokens",
+        "value": "251.4K ↑ · 462 ↓"
+      },
+      {
+        "label": "Cache (last reply)",
+        "value": "0%"
+      }
+    ],
+    "lastError": "All 6 routed attempt(s) failed with upstream provider errors (rate_limited ×5, provider_bad_request ×1). Most of these failures are provider-side (stale models, exhausted credits or quotas), but some providers also rejected the request shape. Check the attempt trail before changing your request. Attempt trail: google/gemini-3.1-flash-lite-preview key1: rate_limited; cohere/command-a-plus-05-2026 key2: rate_limited; cohere/command-r-08-2024 key2: rate_limited; cohere/command-r7b-12-2024 key2: rate_limited; cohere/command-a-03-2025 key2: rate_limited; ovh/Qwen3.8-27B key3: provider_bad_request. Last error: OVH AI Endpoints API error 400: Bad Request. Failover stopped because no other route could take the request: 73 routes checked (22 rate-limited or on cooldown, 6 prompt too large for the model, 37 model lacks tool-calling, 6 failed earlier this request, 2 unavailable). Soonest reset ~84s. 122 models skipped: no key configured for their platform.",
+    "lastSettledTurnId": "596cae45-5546-4a2a-ba90-32498773cfda",
+    "requiresAttention": true,
+    "attentionReason": "error",
+    "attentionTimestamp": "2026-12-26T23:58:17.448Z",
+    "internal": false,
+    "resumeOnStartup": false,
+    "_path": "/Users/srujansai/.paseo/agents/Users-srujansai-Desktop-Media Second Brain/32096f30-3025-4d98-90d3-8a8be4db6687.json"
+  },
+  {
+    "id": "4112dd47-df5c-4476-91a7-b70d0d49ba2e",
+    "provider": "opencode",
+    "cwd": "/Users/srujansai/Desktop/Media Second Brain",
+    "workspaceId": "wks_5409725ac8987ef6",
+    "createdAt": "2026-12-26T23:38:41.044Z",
+    "updatedAt": "2026-12-27T00:11:05.419Z",
+    "lastActivityAt": "2026-12-27T00:11:05.419Z",
+    "lastUserMessageAt": null,
+    "title": "VC2-W2-AliasStrayHygiene",
+    "labels": {
+      "paseo.parent-server-id": "srv_DOdAefYt73o6",
+      "paseo.parent-agent-id": "85760a12-e17c-4d91-a1f3-aad865003e5b"
+    },
+    "metadata": {},
+    "lastStatus": "closed",
+    "lastModeId": "build",
+    "config": {
+      "modeId": "build",
+      "model": "freellmapi/auto",
+      "providerOptions": {
+        "auto_accept": true
+      }
+    },
+    "runtimeInfo": {
+      "provider": "opencode",
+      "sessionId": "ses_d4b477c3bffd7M8t2iPlp4PkBR",
+      "model": "freellmapi/auto",
+      "thinkingOptionId": "default",
+      "modeId": "build"
+    },
+    "controls": [
+      {
+        "type": "toggle",
+        "key": "auto_accept",
+        "label": "Auto-accept"
+      }
+    ],
+    "persistence": {
+      "provider": "opencode",
+      "sessionId": "ses_d4b477c3bffd7M8t2iPlp4PkBR",
+      "nativeHandle": "ses_d4b477c3bffd7M8t2iPlp4PkBR",
+      "metadata": {
+        "provider": "opencode",
+        "cwd": "/Users/srujansai/Desktop/Media Second Brain",
+        "modeId": "build",
+        "model": "freellmapi/auto",
+        "title": "VC2-W2-AliasStrayHygiene",
+        "providerOptions": {
+          "auto_accept": true
+        }
+      }
+    },
+    "sessionMetrics": [
+      {
+        "label": "Tokens",
+        "value": "471.6K ↑ · 2.0K ↓"
+      },
+      {
+        "label": "Cache (last reply)",
+        "value": "0%"
+      }
+    ],
+    "lastSettledTurnId": "f4b67475-db25-4eb2-b31c-9267fffa612c",
+    "requiresAttention": true,
+    "attentionReason": "finished",
+    "attentionTimestamp": "2026-12-27T00:11:05.418Z",
+    "internal": false,
+    "resumeOnStartup": false,
+    "_path": "/Users/srujansai/.paseo/agents/Users-srujansai-Desktop-Media Second Brain/4112dd47-df5c-4476-91a7-b70d0d49ba2e.json"
+  },
+  {
+    "id": "61c7b232-17e6-4d18-9ead-4cb225ff3473",
+    "provider": "opencode",
+    "cwd": "/Users/srujansai/Desktop/Media Second Brain",
+    "workspaceId": "wks_5409725ac8987ef6",
+    "createdAt": "2026-12-24T17:47:33.184Z",
+    "updatedAt": "2026-12-24T19:53:18.714Z",
+    "lastActivityAt": "2026-12-24T19:53:18.714Z",
+    "lastUserMessageAt": null,
+    "title": "P05-W5-StaleDocHygiene",
+    "labels": {
+      "paseo.parent-server-id": "srv_DOdAefYt73o6",
+      "paseo.parent-agent-id": "85760a12-e17c-4d91-a1f3-aad865003e5b"
+    },
+    "metadata": {},
+    "lastStatus": "closed",
+    "lastModeId": "build",
+    "config": {
+      "modeId": "build",
+      "model": "freellmapi/claude-haiku-4-5",
+      "providerOptions": {
+        "auto_accept": true
+      }
+    },
+    "runtimeInfo": {
+      "provider": "opencode",
+      "sessionId": "ses_d56d5acd0ffczRLVby8FFHn3qK",
+      "model": "freellmapi/claude-haiku-4-5",
+      "thinkingOptionId": "default",
+      "modeId": "build"
+    },
+    "controls": [
+      {
+        "type": "toggle",
+        "key": "auto_accept",
+        "label": "Auto-accept"
+      }
+    ],
+    "persistence": {
+      "provider": "opencode",
+      "sessionId": "ses_d56d5acd0ffczRLVby8FFHn3qK",
+      "nativeHandle": "ses_d56d5acd0ffczRLVby8FFHn3qK",
+      "metadata": {
+        "provider": "opencode",
+        "cwd": "/Users/srujansai/Desktop/Media Second Brain",
+        "modeId": "build",
+        "model": "freellmapi/claude-haiku-4-5",
+        "title": "P05-W5-StaleDocHygiene",
+        "providerOptions": {
+          "auto_accept": true
+        }
+      }
+    },
+    "sessionMetrics": [
+      {
+        "label": "Tokens",
+        "value": "1.1M ↑ · 25.5K ↓"
+      },
+      {
+        "label": "Cache (last reply)",
+        "value": "99%",
+        "tone": "ok"
+      }
+    ],
+    "lastSettledTurnId": "6170ca39-e2a2-4551-8be0-de90044d7ea2",
+    "requiresAttention": true,
+    "attentionReason": "finished",
+    "attentionTimestamp": "2026-12-24T19:53:18.714Z",
+    "internal": false,
+    "resumeOnStartup": false,
+    "_path": "/Users/srujansai/.paseo/agents/Users-srujansai-Desktop-Media Second Brain/61c7b232-17e6-4d18-9ead-4cb225ff3473.json"
+  },
+  {
+    "id": "6cff6f10-68c1-4442-808d-3a600d9806a9",
+    "provider": "opencode",
+    "cwd": "/Users/srujansai/Desktop/Media Second Brain",
+    "workspaceId": "wks_5409725ac8987ef6",
+    "createdAt": "2026-12-27T00:06:21.502Z",
+    "updatedAt": "2026-12-27T01:36:26.709Z",
+    "lastActivityAt": "2026-12-27T01:36:26.709Z",
+    "lastUserMessageAt": null,
+    "title": "VC2-W1-NativeBridge-Retry",
+    "labels": {
+      "paseo.parent-server-id": "srv_DOdAefYt73o6",
+      "paseo.parent-agent-id": "85760a12-e17c-4d91-a1f3-aad865003e5b"
+    },
+    "metadata": {},
+    "lastStatus": "closed",
+    "lastModeId": "build",
+    "config": {
+      "modeId": "build",
+      "model": "freellmapi/claude-opus-4-5",
+      "providerOptions": {
+        "auto_accept": true
+      }
+    },
+    "runtimeInfo": {
+      "provider": "opencode",
+      "sessionId": "ses_d4b2e25daffeRxXPQAeUYI8uHc",
+      "model": "freellmapi/claude-opus-4-5",
+      "thinkingOptionId": "default",
+      "modeId": "build"
+    },
+    "controls": [
+      {
+        "type": "toggle",
+        "key": "auto_accept",
+        "label": "Auto-accept"
+      }
+    ],
+    "persistence": {
+      "provider": "opencode",
+      "sessionId": "ses_d4b2e25daffeRxXPQAeUYI8uHc",
+      "nativeHandle": "ses_d4b2e25daffeRxXPQAeUYI8uHc",
+      "metadata": {
+        "provider": "opencode",
+        "cwd": "/Users/srujansai/Desktop/Media Second Brain",
+        "modeId": "build",
+        "model": "freellmapi/claude-opus-4-5",
+        "title": "VC2-W1-NativeBridge-Retry",
+        "providerOptions": {
+          "auto_accept": true
+        }
+      }
+    },
+    "sessionMetrics": [
+      {
+        "label": "Tokens",
+        "value": "638.2K ↑ · 3.5K ↓"
+      },
+      {
+        "label": "Cache (last reply)",
+        "value": "99%",
+        "tone": "ok"
+      }
+    ],
+    "lastSettledTurnId": "fbec97ac-cbcd-4a6f-83c9-8c45369f1b6a",
+    "requiresAttention": true,
+    "attentionReason": "finished",
+    "attentionTimestamp": "2026-12-27T01:36:26.708Z",
+    "internal": false,
+    "resumeOnStartup": false,
+    "_path": "/Users/srujansai/.paseo/agents/Users-srujansai-Desktop-Media Second Brain/6cff6f10-68c1-4442-808d-3a600d9806a9.json"
+  },
+  {
+    "id": "78cd3358-7f5b-4d67-89b6-6500f7a03882",
+    "provider": "opencode",
+    "cwd": "/Users/srujansai/Desktop/Media Second Brain",
+    "workspaceId": "wks_5409725ac8987ef6",
+    "createdAt": "2026-12-24T17:47:33.162Z",
+    "updatedAt": "2026-12-24T19:56:02.071Z",
+    "lastActivityAt": "2026-12-24T19:56:02.071Z",
+    "lastUserMessageAt": null,
+    "title": "P05-W1-D4D5-G5-Adapters",
+    "labels": {
+      "paseo.parent-server-id": "srv_DOdAefYt73o6",
+      "paseo.parent-agent-id": "85760a12-e17c-4d91-a1f3-aad865003e5b"
+    },
+    "metadata": {},
+    "lastStatus": "closed",
+    "lastModeId": "build",
+    "config": {
+      "modeId": "build",
+      "model": "freellmapi/claude-haiku-4-5",
+      "providerOptions": {
+        "auto_accept": true
+      }
+    },
+    "runtimeInfo": {
+      "provider": "opencode",
+      "sessionId": "ses_d56d5acd7ffe8FnyzBvn7l0DVO",
+      "model": "freellmapi/claude-haiku-4-5",
+      "thinkingOptionId": "default",
+      "modeId": "build"
+    },
+    "controls": [
+      {
+        "type": "toggle",
+        "key": "auto_accept",
+        "label": "Auto-accept"
+      }
+    ],
+    "persistence": {
+      "provider": "opencode",
+      "sessionId": "ses_d56d5acd7ffe8FnyzBvn7l0DVO",
+      "nativeHandle": "ses_d56d5acd7ffe8FnyzBvn7l0DVO",
+      "metadata": {
+        "provider": "opencode",
+        "cwd": "/Users/srujansai/Desktop/Media Second Brain",
+        "modeId": "build",
+        "model": "freellmapi/claude-haiku-4-5",
+        "title": "P05-W1-D4D5-G5-Adapters",
+        "providerOptions": {
+          "auto_accept": true
+        }
+      }
+    },
+    "sessionMetrics": [
+      {
+        "label": "Tokens",
+        "value": "739.9K ↑ · 42.9K ↓"
+      },
+      {
+        "label": "Cache (last reply)",
+        "value": "98%",
+        "tone": "ok"
+      }
+    ],
+    "lastSettledTurnId": "c220e9e7-a293-4a89-b06f-92cac7c592b4",
+    "requiresAttention": false,
+    "attentionReason": null,
+    "attentionTimestamp": null,
+    "internal": false,
+    "resumeOnStartup": false,
+    "_path": "/Users/srujansai/.paseo/agents/Users-srujansai-Desktop-Media Second Brain/78cd3358-7f5b-4d67-89b6-6500f7a03882.json"
+  },
+  {
+    "id": "7fbb5eed-5d12-4f32-adb4-b3ce90da809d",
+    "provider": "opencode",
+    "cwd": "/Users/srujansai/Desktop/Media Second Brain",
+    "workspaceId": "wks_5409725ac8987ef6",
+    "createdAt": "2026-12-25T08:54:24.604Z",
+    "updatedAt": "2026-12-25T09:29:07.988Z",
+    "lastActivityAt": "2026-12-25T09:29:07.988Z",
+    "lastUserMessageAt": null,
+    "title": "VC1-W3-FrozenEvalV3Docs",
+    "labels": {
+      "paseo.parent-server-id": "srv_DOdAefYt73o6",
+      "paseo.parent-agent-id": "85760a12-e17c-4d91-a1f3-aad865003e5b"
+    },
+    "metadata": {},
+    "lastStatus": "closed",
+    "lastModeId": "build",
+    "config": {
+      "modeId": "build",
+      "model": "freellmapi/auto",
+      "providerOptions": {
+        "auto_accept": true
+      }
+    },
+    "runtimeInfo": {
+      "provider": "opencode",
+      "sessionId": "ses_d53976d2dffdR9WD8LXHeNHpIo",
+      "model": "freellmapi/auto",
+      "thinkingOptionId": "default",
+      "modeId": "build"
+    },
+    "controls": [
+      {
+        "type": "toggle",
+        "key": "auto_accept",
+        "label": "Auto-accept"
+      }
+    ],
+    "persistence": {
+      "provider": "opencode",
+      "sessionId": "ses_d53976d2dffdR9WD8LXHeNHpIo",
+      "nativeHandle": "ses_d53976d2dffdR9WD8LXHeNHpIo",
+      "metadata": {
+        "provider": "opencode",
+        "cwd": "/Users/srujansai/Desktop/Media Second Brain",
+        "modeId": "build",
+        "model": "freellmapi/auto",
+        "title": "VC1-W3-FrozenEvalV3Docs",
+        "providerOptions": {
+          "auto_accept": true
+        }
+      }
+    },
+    "sessionMetrics": [
+      {
+        "label": "Tokens",
+        "value": "335.1K ↑ · 1.4K ↓"
+      },
+      {
+        "label": "Cache (last reply)",
+        "value": "97%",
+        "tone": "ok"
+      }
+    ],
+    "lastSettledTurnId": "0f3a49fd-fb72-4c5d-bc9a-5f356e6372e8",
+    "requiresAttention": true,
+    "attentionReason": "finished",
+    "attentionTimestamp": "2026-12-25T09:29:07.988Z",
+    "internal": false,
+    "resumeOnStartup": false,
+    "_path": "/Users/srujansai/.paseo/agents/Users-srujansai-Desktop-Media Second Brain/7fbb5eed-5d12-4f32-adb4-b3ce90da809d.json"
+  },
+  {
+    "id": "80b1c08f-5247-4ba9-98d0-477841419385",
+    "provider": "opencode",
+    "cwd": "/Users/srujansai/Desktop/Media Second Brain",
+    "workspaceId": "wks_5409725ac8987ef6",
+    "createdAt": "2026-12-24T19:56:13.094Z",
+    "updatedAt": "2026-12-24T19:56:13.153Z",
+    "lastActivityAt": "2026-12-24T19:56:13.153Z",
+    "lastUserMessageAt": null,
+    "title": "P05-W1-D4D5-G5-Adapters-NIM",
+    "labels": {
+      "paseo.parent-server-id": "srv_DOdAefYt73o6",
+      "paseo.parent-agent-id": "85760a12-e17c-4d91-a1f3-aad865003e5b"
+    },
+    "metadata": {},
+    "lastStatus": "closed",
+    "lastModeId": "build",
+    "config": {
+      "modeId": "build",
+      "model": "nvidia-nim/claude-haiku-4-5",
+      "providerOptions": {
+        "auto_accept": true
+      }
+    },
+    "runtimeInfo": {
+      "provider": "opencode",
+      "sessionId": "ses_d565fe06cffeJgP2VJlg4DWeIA",
+      "model": "nvidia-nim/claude-haiku-4-5",
+      "thinkingOptionId": "default",
+      "modeId": "build"
+    },
+    "controls": [
+      {
+        "type": "toggle",
+        "key": "auto_accept",
+        "label": "Auto-accept"
+      }
+    ],
+    "persistence": {
+      "provider": "opencode",
+      "sessionId": "ses_d565fe06cffeJgP2VJlg4DWeIA",
+      "nativeHandle": "ses_d565fe06cffeJgP2VJlg4DWeIA",
+      "metadata": {
+        "provider": "opencode",
+        "cwd": "/Users/srujansai/Desktop/Media Second Brain",
+        "modeId": "build",
+        "model": "nvidia-nim/claude-haiku-4-5",
+        "title": "P05-W1-D4D5-G5-Adapters-NIM",
+        "providerOptions": {
+          "auto_accept": true
+        }
+      }
+    },
+    "lastError": "Model unavailable: nvidia-nim/claude-haiku-4-5",
+    "lastSettledTurnId": "5f6e383f-28fe-4f93-9a06-a2ed83933877",
+    "requiresAttention": true,
+    "attentionReason": "error",
+    "attentionTimestamp": "2026-12-24T19:56:13.152Z",
+    "internal": false,
+    "resumeOnStartup": false,
+    "_path": "/Users/srujansai/.paseo/agents/Users-srujansai-Desktop-Media Second Brain/80b1c08f-5247-4ba9-98d0-477841419385.json"
+  },
+  {
+    "id": "85760a12-e17c-4d91-a1f3-aad865003e5b",
+    "provider": "opencode",
+    "cwd": "/Users/srujansai/Desktop/Media Second Brain",
+    "workspaceId": "wks_5409725ac8987ef6",
+    "createdAt": "2026-12-24T11:10:20.511Z",
+    "updatedAt": "2026-12-27T01:36:56.720Z",
+    "lastActivityAt": "2026-12-27T01:36:56.720Z",
+    "lastUserMessageAt": null,
+    "title": "L0-SB — Media Second Brain Execution Lead (recovery 3)",
+    "labels": {
+      "paseo.parent-server-id": "srv_DOdAefYt73o6",
+      "paseo.parent-agent-id": "2a3aa31c-bfa3-4bac-8c7e-f7277890d696"
+    },
+    "metadata": {},
+    "lastStatus": "closed",
+    "lastModeId": "build",
+    "config": {
+      "modeId": "build",
+      "model": "freellmapi/claude-opus-4-5",
+      "providerOptions": {
+        "auto_accept": true
+      }
+    },
+    "runtimeInfo": {
+      "provider": "opencode",
+      "sessionId": "ses_d584154c7ffed9QXdaB9d4Kh7l",
+      "model": "freellmapi/claude-opus-4-5",
+      "thinkingOptionId": "default",
+      "modeId": "build"
+    },
+    "controls": [
+      {
+        "type": "toggle",
+        "key": "auto_accept",
+        "label": "Auto-accept"
+      }
+    ],
+    "persistence": {
+      "provider": "opencode",
+      "sessionId": "ses_d584154c7ffed9QXdaB9d4Kh7l",
+      "nativeHandle": "ses_d584154c7ffed9QXdaB9d4Kh7l",
+      "metadata": {
+        "provider": "opencode",
+        "cwd": "/Users/srujansai/Desktop/Media Second Brain",
+        "modeId": "build",
+        "model": "freellmapi/claude-opus-4-5",
+        "title": "L0-SB — Media Second Brain Execution Lead (recovery 3)",
+        "providerOptions": {
+          "auto_accept": true
+        }
+      }
+    },
+    "sessionMetrics": [
+      {
+        "label": "Tokens",
+        "value": "5.5M ↑ · 53.6K ↓"
+      },
+      {
+        "label": "Cache (last reply)",
+        "value": "100%",
+        "tone": "ok"
+      }
+    ],
+    "lastSettledTurnId": "b1679271-382c-4973-af86-5db41012fbde",
+    "requiresAttention": true,
+    "attentionReason": "finished",
+    "attentionTimestamp": "2026-12-27T01:36:56.719Z",
+    "internal": false,
+    "resumeOnStartup": false,
+    "_path": "/Users/srujansai/.paseo/agents/Users-srujansai-Desktop-Media Second Brain/85760a12-e17c-4d91-a1f3-aad865003e5b.json"
+  },
+  {
+    "id": "88f590e3-dbf6-43e7-b218-49b61ab6cbd4",
+    "provider": "opencode",
+    "cwd": "/Users/srujansai/Desktop/Media Second Brain",
+    "workspaceId": "wks_5409725ac8987ef6",
+    "createdAt": "2026-12-25T04:11:17.163Z",
+    "updatedAt": "2026-12-25T05:13:14.268Z",
+    "lastActivityAt": "2026-12-25T05:13:14.268Z",
+    "lastUserMessageAt": null,
+    "title": "P05-P1-CanonicalSourceRegistration",
+    "labels": {
+      "paseo.parent-server-id": "srv_DOdAefYt73o6",
+      "paseo.parent-agent-id": "85760a12-e17c-4d91-a1f3-aad865003e5b"
+    },
+    "metadata": {},
+    "lastStatus": "closed",
+    "lastModeId": "build",
+    "config": {
+      "modeId": "build",
+      "model": "freellmapi/auto",
+      "providerOptions": {
+        "auto_accept": true
+      }
+    },
+    "runtimeInfo": {
+      "provider": "opencode",
+      "sessionId": "ses_d549aa110ffeSoPy9yVwMi73de",
+      "model": "freellmapi/auto",
+      "thinkingOptionId": "default",
+      "modeId": "build"
+    },
+    "controls": [
+      {
+        "type": "toggle",
+        "key": "auto_accept",
+        "label": "Auto-accept"
+      }
+    ],
+    "persistence": {
+      "provider": "opencode",
+      "sessionId": "ses_d549aa110ffeSoPy9yVwMi73de",
+      "nativeHandle": "ses_d549aa110ffeSoPy9yVwMi73de",
+      "metadata": {
+        "provider": "opencode",
+        "cwd": "/Users/srujansai/Desktop/Media Second Brain",
+        "modeId": "build",
+        "model": "freellmapi/auto",
+        "title": "P05-P1-CanonicalSourceRegistration",
+        "providerOptions": {
+          "auto_accept": true
+        }
+      }
+    },
+    "sessionMetrics": [
+      {
+        "label": "Tokens",
+        "value": "223.1K ↑ · 15.2K ↓"
+      },
+      {
+        "label": "Cache (last reply)",
+        "value": "96%",
+        "tone": "ok"
+      }
+    ],
+    "lastSettledTurnId": "051154b8-bc6e-4211-af05-f9b5a2ffbfeb",
+    "requiresAttention": true,
+    "attentionReason": "finished",
+    "attentionTimestamp": "2026-12-25T05:13:14.267Z",
+    "internal": false,
+    "resumeOnStartup": false,
+    "_path": "/Users/srujansai/.paseo/agents/Users-srujansai-Desktop-Media Second Brain/88f590e3-dbf6-43e7-b218-49b61ab6cbd4.json"
+  },
+  {
+    "id": "936323f2-d680-47de-8c87-b182f2419d1d",
+    "provider": "opencode",
+    "cwd": "/Users/srujansai/Desktop/Media Second Brain",
+    "workspaceId": "wks_5409725ac8987ef6",
+    "createdAt": "2026-12-26T23:38:41.051Z",
+    "updatedAt": "2026-12-27T00:03:59.219Z",
+    "lastActivityAt": "2026-12-27T00:03:59.219Z",
+    "lastUserMessageAt": null,
+    "title": "VC2-W3-CommercialBrief-ABC",
+    "labels": {
+      "paseo.parent-server-id": "srv_DOdAefYt73o6",
+      "paseo.parent-agent-id": "85760a12-e17c-4d91-a1f3-aad865003e5b"
+    },
+    "metadata": {},
+    "lastStatus": "closed",
+    "lastModeId": "build",
+    "config": {
+      "modeId": "build",
+      "model": "freellmapi/auto",
+      "providerOptions": {
+        "auto_accept": true
+      }
+    },
+    "runtimeInfo": {
+      "provider": "opencode",
+      "sessionId": "ses_d4b477c3bffcO4dU2xiaThvR75",
+      "model": "freellmapi/auto",
+      "thinkingOptionId": "default",
+      "modeId": "build"
+    },
+    "controls": [
+      {
+        "type": "toggle",
+        "key": "auto_accept",
+        "label": "Auto-accept"
+      }
+    ],
+    "persistence": {
+      "provider": "opencode",
+      "sessionId": "ses_d4b477c3bffcO4dU2xiaThvR75",
+      "nativeHandle": "ses_d4b477c3bffcO4dU2xiaThvR75",
+      "metadata": {
+        "provider": "opencode",
+        "cwd": "/Users/srujansai/Desktop/Media Second Brain",
+        "modeId": "build",
+        "model": "freellmapi/auto",
+        "title": "VC2-W3-CommercialBrief-ABC",
+        "providerOptions": {
+          "auto_accept": true
+        }
+      }
+    },
+    "sessionMetrics": [
+      {
+        "label": "Tokens",
+        "value": "401.5K ↑ · 1.8K ↓"
+      },
+      {
+        "label": "Cache (last reply)",
+        "value": "0%"
+      }
+    ],
+    "lastSettledTurnId": "ba101035-91c1-41f0-b2a4-aa4c6c622f6d",
+    "requiresAttention": true,
+    "attentionReason": "finished",
+    "attentionTimestamp": "2026-12-27T00:03:59.218Z",
+    "internal": false,
+    "resumeOnStartup": false,
+    "_path": "/Users/srujansai/.paseo/agents/Users-srujansai-Desktop-Media Second Brain/936323f2-d680-47de-8c87-b182f2419d1d.json"
+  },
+  {
+    "id": "9fbb141d-57e8-4ce4-ab69-a3a63b250b28",
+    "provider": "opencode",
+    "cwd": "/Users/srujansai/Desktop/Media Second Brain",
+    "workspaceId": "wks_5409725ac8987ef6",
+    "createdAt": "2026-12-25T08:54:24.490Z",
+    "updatedAt": "2026-12-25T09:29:28.708Z",
+    "lastActivityAt": "2026-12-25T09:29:28.708Z",
+    "lastUserMessageAt": null,
+    "title": "VC1-W2-D4D5-BeforeAfterEvidence",
+    "labels": {
+      "paseo.parent-server-id": "srv_DOdAefYt73o6",
+      "paseo.parent-agent-id": "85760a12-e17c-4d91-a1f3-aad865003e5b"
+    },
+    "metadata": {},
+    "lastStatus": "closed",
+    "lastModeId": "build",
+    "config": {
+      "modeId": "build",
+      "model": "freellmapi/auto",
+      "providerOptions": {
+        "auto_accept": true
+      }
+    },
+    "runtimeInfo": {
+      "provider": "opencode",
+      "sessionId": "ses_d53976d2dffe9m4EmummQrHMBS",
+      "model": "freellmapi/auto",
+      "thinkingOptionId": "default",
+      "modeId": "build"
+    },
+    "controls": [
+      {
+        "type": "toggle",
+        "key": "auto_accept",
+        "label": "Auto-accept"
+      }
+    ],
+    "persistence": {
+      "provider": "opencode",
+      "sessionId": "ses_d53976d2dffe9m4EmummQrHMBS",
+      "nativeHandle": "ses_d53976d2dffe9m4EmummQrHMBS",
+      "metadata": {
+        "provider": "opencode",
+        "cwd": "/Users/srujansai/Desktop/Media Second Brain",
+        "modeId": "build",
+        "model": "freellmapi/auto",
+        "title": "VC1-W2-D4D5-BeforeAfterEvidence",
+        "providerOptions": {
+          "auto_accept": true
+        }
+      }
+    },
+    "sessionMetrics": [
+      {
+        "label": "Tokens",
+        "value": "406.9K ↑ · 2.4K ↓"
+      },
+      {
+        "label": "Cache (last reply)",
+        "value": "95%",
+        "tone": "ok"
+      }
+    ],
+    "lastSettledTurnId": "eec1480e-99e1-4298-a466-033aea8e5c4c",
+    "requiresAttention": true,
+    "attentionReason": "finished",
+    "attentionTimestamp": "2026-12-25T09:29:28.707Z",
+    "internal": false,
+    "resumeOnStartup": false,
+    "_path": "/Users/srujansai/.paseo/agents/Users-srujansai-Desktop-Media Second Brain/9fbb141d-57e8-4ce4-ab69-a3a63b250b28.json"
+  },
+  {
+    "id": "a2ed2c73-d5e3-4fe8-8f2d-a92ad71d27ef",
+    "provider": "opencode",
+    "cwd": "/Users/srujansai/Desktop/Media Second Brain",
+    "workspaceId": "wks_5409725ac8987ef6",
+    "createdAt": "2026-12-26T23:38:41.057Z",
+    "updatedAt": "2026-12-27T00:00:51.352Z",
+    "lastActivityAt": "2026-12-27T00:00:51.352Z",
+    "lastUserMessageAt": null,
+    "title": "VC2-W4-ExecutionLoop-EvidenceBar",
+    "labels": {
+      "paseo.parent-server-id": "srv_DOdAefYt73o6",
+      "paseo.parent-agent-id": "85760a12-e17c-4d91-a1f3-aad865003e5b"
+    },
+    "metadata": {},
+    "lastStatus": "closed",
+    "lastModeId": "build",
+    "config": {
+      "modeId": "build",
+      "model": "freellmapi/auto",
+      "providerOptions": {
+        "auto_accept": true
+      }
+    },
+    "runtimeInfo": {
+      "provider": "opencode",
+      "sessionId": "ses_d4b477c3bffb423n9LqI9I6C3T",
+      "model": "freellmapi/auto",
+      "thinkingOptionId": "default",
+      "modeId": "build"
+    },
+    "controls": [
+      {
+        "type": "toggle",
+        "key": "auto_accept",
+        "label": "Auto-accept"
+      }
+    ],
+    "persistence": {
+      "provider": "opencode",
+      "sessionId": "ses_d4b477c3bffb423n9LqI9I6C3T",
+      "nativeHandle": "ses_d4b477c3bffb423n9LqI9I6C3T",
+      "metadata": {
+        "provider": "opencode",
+        "cwd": "/Users/srujansai/Desktop/Media Second Brain",
+        "modeId": "build",
+        "model": "freellmapi/auto",
+        "title": "VC2-W4-ExecutionLoop-EvidenceBar",
+        "providerOptions": {
+          "auto_accept": true
+        }
+      }
+    },
+    "sessionMetrics": [
+      {
+        "label": "Tokens",
+        "value": "752.2K ↑ · 1.7K ↓"
+      },
+      {
+        "label": "Cache (last reply)",
+        "value": "0%"
+      }
+    ],
+    "lastSettledTurnId": "261765e3-0a16-41c5-ac23-604a26b8a93c",
+    "requiresAttention": true,
+    "attentionReason": "finished",
+    "attentionTimestamp": "2026-12-27T00:00:51.352Z",
+    "internal": false,
+    "resumeOnStartup": false,
+    "_path": "/Users/srujansai/.paseo/agents/Users-srujansai-Desktop-Media Second Brain/a2ed2c73-d5e3-4fe8-8f2d-a92ad71d27ef.json"
+  },
+  {
+    "id": "b06366e5-6582-418e-a5a8-0183d9ff613e",
+    "provider": "opencode",
+    "cwd": "/Users/srujansai/Desktop/Media Second Brain",
+    "workspaceId": "wks_5409725ac8987ef6",
+    "createdAt": "2026-12-25T08:54:24.501Z",
+    "updatedAt": "2026-12-25T09:16:52.005Z",
+    "lastActivityAt": "2026-12-25T09:16:52.005Z",
+    "lastUserMessageAt": null,
+    "title": "VC1-W1-VerifierWarningResolution",
+    "labels": {
+      "paseo.parent-server-id": "srv_DOdAefYt73o6",
+      "paseo.parent-agent-id": "85760a12-e17c-4d91-a1f3-aad865003e5b"
+    },
+    "metadata": {},
+    "lastStatus": "closed",
+    "lastModeId": "build",
+    "config": {
+      "modeId": "build",
+      "model": "freellmapi/auto",
+      "providerOptions": {
+        "auto_accept": true
+      }
+    },
+    "runtimeInfo": {
+      "provider": "opencode",
+      "sessionId": "ses_d53976d2effemrjo4ine7k7rEl",
+      "model": "freellmapi/auto",
+      "thinkingOptionId": "default",
+      "modeId": "build"
+    },
+    "controls": [
+      {
+        "type": "toggle",
+        "key": "auto_accept",
+        "label": "Auto-accept"
+      }
+    ],
+    "persistence": {
+      "provider": "opencode",
+      "sessionId": "ses_d53976d2effemrjo4ine7k7rEl",
+      "nativeHandle": "ses_d53976d2effemrjo4ine7k7rEl",
+      "metadata": {
+        "provider": "opencode",
+        "cwd": "/Users/srujansai/Desktop/Media Second Brain",
+        "modeId": "build",
+        "model": "freellmapi/auto",
+        "title": "VC1-W1-VerifierWarningResolution",
+        "providerOptions": {
+          "auto_accept": true
+        }
+      }
+    },
+    "sessionMetrics": [
+      {
+        "label": "Tokens",
+        "value": "1.3M ↑ · 1.5K ↓"
+      },
+      {
+        "label": "Cache (last reply)",
+        "value": "0%"
+      }
+    ],
+    "lastSettledTurnId": "f9f3d23a-83a7-4249-9f0c-705c29b9d4b6",
+    "requiresAttention": true,
+    "attentionReason": "finished",
+    "attentionTimestamp": "2026-12-25T09:16:52.005Z",
+    "internal": false,
+    "resumeOnStartup": false,
+    "_path": "/Users/srujansai/.paseo/agents/Users-srujansai-Desktop-Media Second Brain/b06366e5-6582-418e-a5a8-0183d9ff613e.json"
+  },
+  {
+    "id": "c05d17aa-aa4c-4b9e-b720-dd30312e6048",
+    "provider": "opencode",
+    "cwd": "/Users/srujansai/Desktop/Media Second Brain",
+    "workspaceId": "wks_5409725ac8987ef6",
+    "createdAt": "2026-12-25T08:54:24.610Z",
+    "updatedAt": "2026-12-25T09:01:45.028Z",
+    "lastActivityAt": "2026-12-25T09:01:45.028Z",
+    "lastUserMessageAt": null,
+    "title": "VC1-W5-HarnessSkillAudit",
+    "labels": {
+      "paseo.parent-server-id": "srv_DOdAefYt73o6",
+      "paseo.parent-agent-id": "85760a12-e17c-4d91-a1f3-aad865003e5b"
+    },
+    "metadata": {},
+    "lastStatus": "closed",
+    "lastModeId": "build",
+    "config": {
+      "modeId": "build",
+      "model": "freellmapi/auto",
+      "providerOptions": {
+        "auto_accept": true
+      }
+    },
+    "runtimeInfo": {
+      "provider": "opencode",
+      "sessionId": "ses_d53976d2dffb4Bevh3cLwxbg2O",
+      "model": "freellmapi/auto",
+      "thinkingOptionId": "default",
+      "modeId": "build"
+    },
+    "controls": [
+      {
+        "type": "toggle",
+        "key": "auto_accept",
+        "label": "Auto-accept"
+      }
+    ],
+    "persistence": {
+      "provider": "opencode",
+      "sessionId": "ses_d53976d2dffb4Bevh3cLwxbg2O",
+      "nativeHandle": "ses_d53976d2dffb4Bevh3cLwxbg2O",
+      "metadata": {
+        "provider": "opencode",
+        "cwd": "/Users/srujansai/Desktop/Media Second Brain",
+        "modeId": "build",
+        "model": "freellmapi/auto",
+        "title": "VC1-W5-HarnessSkillAudit",
+        "providerOptions": {
+          "auto_accept": true
+        }
+      }
+    },
+    "sessionMetrics": [
+      {
+        "label": "Tokens",
+        "value": "425.4K ↑ · 1.8K ↓"
+      },
+      {
+        "label": "Cache (last reply)",
+        "value": "0%"
+      }
+    ],
+    "lastSettledTurnId": "c9b39223-ae02-4c41-a08d-583eaedd8bd6",
+    "requiresAttention": true,
+    "attentionReason": "finished",
+    "attentionTimestamp": "2026-12-25T09:01:45.027Z",
+    "internal": false,
+    "resumeOnStartup": false,
+    "_path": "/Users/srujansai/.paseo/agents/Users-srujansai-Desktop-Media Second Brain/c05d17aa-aa4c-4b9e-b720-dd30312e6048.json"
+  },
+  {
+    "id": "d988b050-39c8-4fa9-8f4d-35569c551f17",
+    "provider": "opencode",
+    "cwd": "/Users/srujansai/Desktop/Media Second Brain",
+    "workspaceId": "wks_5409725ac8987ef6",
+    "createdAt": "2026-12-25T08:54:24.583Z",
+    "updatedAt": "2026-12-25T09:29:23.527Z",
+    "lastActivityAt": "2026-12-25T09:29:23.527Z",
+    "lastUserMessageAt": null,
+    "title": "VC1-W4-SourceCorpusReadThrough",
+    "labels": {
+      "paseo.parent-server-id": "srv_DOdAefYt73o6",
+      "paseo.parent-agent-id": "85760a12-e17c-4d91-a1f3-aad865003e5b"
+    },
+    "metadata": {},
+    "lastStatus": "closed",
+    "lastModeId": "build",
+    "config": {
+      "modeId": "build",
+      "model": "freellmapi/auto",
+      "providerOptions": {
+        "auto_accept": true
+      }
+    },
+    "runtimeInfo": {
+      "provider": "opencode",
+      "sessionId": "ses_d53976d2dffcPkP2ton4zYyebV",
+      "model": "freellmapi/auto",
+      "thinkingOptionId": "default",
+      "modeId": "build"
+    },
+    "controls": [
+      {
+        "type": "toggle",
+        "key": "auto_accept",
+        "label": "Auto-accept"
+      }
+    ],
+    "persistence": {
+      "provider": "opencode",
+      "sessionId": "ses_d53976d2dffcPkP2ton4zYyebV",
+      "nativeHandle": "ses_d53976d2dffcPkP2ton4zYyebV",
+      "metadata": {
+        "provider": "opencode",
+        "cwd": "/Users/srujansai/Desktop/Media Second Brain",
+        "modeId": "build",
+        "model": "freellmapi/auto",
+        "title": "VC1-W4-SourceCorpusReadThrough",
+        "providerOptions": {
+          "auto_accept": true
+        }
+      }
+    },
+    "sessionMetrics": [
+      {
+        "label": "Tokens",
+        "value": "485.5K ↑ · 1.9K ↓"
+      },
+      {
+        "label": "Cache (last reply)",
+        "value": "96%",
+        "tone": "ok"
+      }
+    ],
+    "lastSettledTurnId": "97265580-7c50-4e03-b4da-9a2457f1f6e4",
+    "requiresAttention": true,
+    "attentionReason": "finished",
+    "attentionTimestamp": "2026-12-25T09:29:23.527Z",
+    "internal": false,
+    "resumeOnStartup": false,
+    "_path": "/Users/srujansai/.paseo/agents/Users-srujansai-Desktop-Media Second Brain/d988b050-39c8-4fa9-8f4d-35569c551f17.json"
+  },
+  {
+    "id": "db4b9c5f-9142-48a8-993e-d979bd3796d0",
+    "provider": "opencode",
+    "cwd": "/Users/srujansai/Desktop/Media Second Brain",
+    "workspaceId": "wks_5409725ac8987ef6",
+    "createdAt": "2026-12-24T17:47:33.179Z",
+    "updatedAt": "2026-12-24T17:50:11.093Z",
+    "lastActivityAt": "2026-12-24T17:50:11.093Z",
+    "lastUserMessageAt": null,
+    "title": "P05-W3-W05-Reconcile",
+    "labels": {
+      "paseo.parent-server-id": "srv_DOdAefYt73o6",
+      "paseo.parent-agent-id": "85760a12-e17c-4d91-a1f3-aad865003e5b"
+    },
+    "metadata": {},
+    "lastStatus": "closed",
+    "lastModeId": "build",
+    "config": {
+      "modeId": "build",
+      "model": "freellmapi/claude-haiku-4-5",
+      "providerOptions": {
+        "auto_accept": true
+      }
+    },
+    "runtimeInfo": {
+      "provider": "opencode",
+      "sessionId": "ses_d56d5acd0ffeGwU2lOO80p0EeO",
+      "model": "freellmapi/claude-haiku-4-5",
+      "thinkingOptionId": "default",
+      "modeId": "build"
+    },
+    "controls": [
+      {
+        "type": "toggle",
+        "key": "auto_accept",
+        "label": "Auto-accept"
+      }
+    ],
+    "persistence": {
+      "provider": "opencode",
+      "sessionId": "ses_d56d5acd0ffeGwU2lOO80p0EeO",
+      "nativeHandle": "ses_d56d5acd0ffeGwU2lOO80p0EeO",
+      "metadata": {
+        "provider": "opencode",
+        "cwd": "/Users/srujansai/Desktop/Media Second Brain",
+        "modeId": "build",
+        "model": "freellmapi/claude-haiku-4-5",
+        "title": "P05-W3-W05-Reconcile",
+        "providerOptions": {
+          "auto_accept": true
+        }
+      }
+    },
+    "sessionMetrics": [
+      {
+        "label": "Tokens",
+        "value": "295.7K ↑ · 2.4K ↓"
+      },
+      {
+        "label": "Cache (last reply)",
+        "value": "0%"
+      }
+    ],
+    "lastSettledTurnId": "82199285-6451-4f68-a3df-e1bc70220d0f",
+    "requiresAttention": true,
+    "attentionReason": "finished",
+    "attentionTimestamp": "2026-12-24T17:50:11.092Z",
+    "internal": false,
+    "resumeOnStartup": false,
+    "_path": "/Users/srujansai/.paseo/agents/Users-srujansai-Desktop-Media Second Brain/db4b9c5f-9142-48a8-993e-d979bd3796d0.json"
+  },
+  {
+    "id": "ec7e4ebe-0ea1-4b89-b709-b2a5eb3496f1",
+    "provider": "opencode",
+    "cwd": "/Users/srujansai/Desktop/Media Second Brain",
+    "workspaceId": "wks_5409725ac8987ef6",
+    "createdAt": "2026-12-24T19:57:47.908Z",
+    "updatedAt": "2026-12-24T22:18:32.505Z",
+    "lastActivityAt": "2026-12-24T22:18:32.505Z",
+    "lastUserMessageAt": null,
+    "title": "P05-W1-D4D5-G5-Adapters-Retry",
+    "labels": {
+      "paseo.parent-server-id": "srv_DOdAefYt73o6",
+      "paseo.parent-agent-id": "85760a12-e17c-4d91-a1f3-aad865003e5b"
+    },
+    "metadata": {},
+    "lastStatus": "closed",
+    "lastModeId": "build",
+    "config": {
+      "modeId": "build",
+      "model": "freellmapi/auto",
+      "providerOptions": {
+        "auto_accept": true
+      }
+    },
+    "runtimeInfo": {
+      "provider": "opencode",
+      "sessionId": "ses_d565e6e0effeoSQ1lR58D1rI5J",
+      "model": "freellmapi/auto",
+      "thinkingOptionId": "default",
+      "modeId": "build"
+    },
+    "controls": [
+      {
+        "type": "toggle",
+        "key": "auto_accept",
+        "label": "Auto-accept"
+      }
+    ],
+    "persistence": {
+      "provider": "opencode",
+      "sessionId": "ses_d565e6e0effeoSQ1lR58D1rI5J",
+      "nativeHandle": "ses_d565e6e0effeoSQ1lR58D1rI5J",
+      "metadata": {
+        "provider": "opencode",
+        "cwd": "/Users/srujansai/Desktop/Media Second Brain",
+        "modeId": "build",
+        "model": "freellmapi/auto",
+        "title": "P05-W1-D4D5-G5-Adapters-Retry",
+        "providerOptions": {
+          "auto_accept": true
+        }
+      }
+    },
+    "sessionMetrics": [
+      {
+        "label": "Tokens",
+        "value": "701.6K ↑ · 48.3K ↓"
+      },
+      {
+        "label": "Cache (last reply)",
+        "value": "97%",
+        "tone": "ok"
+      }
+    ],
+    "lastSettledTurnId": "d46bfc29-3956-4498-8832-4a5af8c79092",
+    "requiresAttention": true,
+    "attentionReason": "finished",
+    "attentionTimestamp": "2026-12-24T22:18:32.504Z",
+    "internal": false,
+    "resumeOnStartup": false,
+    "_path": "/Users/srujansai/.paseo/agents/Users-srujansai-Desktop-Media Second Brain/ec7e4ebe-0ea1-4b89-b709-b2a5eb3496f1.json"
+  },
+  {
+    "id": "f10fd751-a756-40ee-aa8c-df78ed547709",
+    "provider": "opencode",
+    "cwd": "/Users/srujansai/Desktop/Media Second Brain",
+    "workspaceId": "wks_5409725ac8987ef6",
+    "createdAt": "2026-12-25T04:11:17.165Z",
+    "updatedAt": "2026-12-25T05:10:41.682Z",
+    "lastActivityAt": "2026-12-25T05:10:41.682Z",
+    "lastUserMessageAt": null,
+    "title": "P05-P4-StrayFolderConsolidation",
+    "labels": {
+      "paseo.parent-server-id": "srv_DOdAefYt73o6",
+      "paseo.parent-agent-id": "85760a12-e17c-4d91-a1f3-aad865003e5b"
+    },
+    "metadata": {},
+    "lastStatus": "closed",
+    "lastModeId": "build",
+    "config": {
+      "modeId": "build",
+      "model": "freellmapi/auto",
+      "providerOptions": {
+        "auto_accept": true
+      }
+    },
+    "runtimeInfo": {
+      "provider": "opencode",
+      "sessionId": "ses_d549aa109ffeHwqGFplrJPb46T",
+      "model": "freellmapi/auto",
+      "thinkingOptionId": "default",
+      "modeId": "build"
+    },
+    "controls": [
+      {
+        "type": "toggle",
+        "key": "auto_accept",
+        "label": "Auto-accept"
+      }
+    ],
+    "persistence": {
+      "provider": "opencode",
+      "sessionId": "ses_d549aa109ffeHwqGFplrJPb46T",
+      "nativeHandle": "ses_d549aa109ffeHwqGFplrJPb46T",
+      "metadata": {
+        "provider": "opencode",
+        "cwd": "/Users/srujansai/Desktop/Media Second Brain",
+        "modeId": "build",
+        "model": "freellmapi/auto",
+        "title": "P05-P4-StrayFolderConsolidation",
+        "providerOptions": {
+          "auto_accept": true
+        }
+      }
+    },
+    "sessionMetrics": [
+      {
+        "label": "Tokens",
+        "value": "232.5K ↑ · 8.0K ↓"
+      },
+      {
+        "label": "Cache (last reply)",
+        "value": "97%",
+        "tone": "ok"
+      }
+    ],
+    "lastSettledTurnId": "613c4b67-a5d7-4977-8cd4-5cf29339e90b",
+    "requiresAttention": true,
+    "attentionReason": "finished",
+    "attentionTimestamp": "2026-12-25T05:10:41.681Z",
+    "internal": false,
+    "resumeOnStartup": false,
+    "_path": "/Users/srujansai/.paseo/agents/Users-srujansai-Desktop-Media Second Brain/f10fd751-a756-40ee-aa8c-df78ed547709.json"
+  },
+  {
+    "id": "0bb2c9ae-87e1-403b-aee4-b88c34b49f4e",
+    "provider": "opencode",
+    "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+    "workspaceId": "wks_5ea7ef57c382815c",
+    "createdAt": "2026-12-24T08:48:36.383Z",
+    "updatedAt": "2026-12-27T01:40:49.301Z",
+    "lastActivityAt": "2026-12-27T01:40:49.301Z",
+    "lastUserMessageAt": "2026-12-26T23:26:17.004Z",
+    "title": "L1-A — Theme A Contract OCR (recovery)",
+    "labels": {
+      "lane": "THEME_A",
+      "level": "L1",
+      "project": "zee_theme_a",
+      "role": "L1-A",
+      "paseo.parent-server-id": "srv_DOdAefYt73o6",
+      "paseo.parent-agent-id": "2a3aa31c-bfa3-4bac-8c7e-f7277890d696"
+    },
+    "metadata": {},
+    "lastStatus": "closed",
+    "lastModeId": "build",
+    "config": {
+      "modeId": "build",
+      "model": "freellmapi/claude-opus-4-5",
+      "providerOptions": {
+        "auto_accept": true
+      }
+    },
+    "runtimeInfo": {
+      "provider": "opencode",
+      "sessionId": "ses_d58c317f5ffekQ2spHyws33HWo",
+      "model": "freellmapi/claude-opus-4-5",
+      "thinkingOptionId": "default",
+      "modeId": "build"
+    },
+    "controls": [
+      {
+        "type": "toggle",
+        "key": "auto_accept",
+        "label": "Auto-accept"
+      }
+    ],
+    "persistence": {
+      "provider": "opencode",
+      "sessionId": "ses_d58c317f5ffekQ2spHyws33HWo",
+      "nativeHandle": "ses_d58c317f5ffekQ2spHyws33HWo",
+      "metadata": {
+        "provider": "opencode",
+        "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+        "modeId": "build",
+        "model": "freellmapi/claude-opus-4-5",
+        "title": "L1-A — Theme A Contract OCR (recovery)",
+        "providerOptions": {
+          "auto_accept": true
+        }
+      }
+    },
+    "sessionMetrics": [
+      {
+        "label": "Tokens",
+        "value": "21.1M ↑ · 722.8K ↓"
+      },
+      {
+        "label": "Cache (last reply)",
+        "value": "1%"
+      }
+    ],
+    "lastSettledTurnId": "bbfc0be0-5411-42f0-b41e-65ac6201e580",
+    "requiresAttention": true,
+    "attentionReason": "finished",
+    "attentionTimestamp": "2026-12-27T01:40:49.301Z",
+    "internal": false,
+    "resumeOnStartup": false,
+    "_path": "/Users/srujansai/.paseo/agents/Users-srujansai-Desktop-VS R&D CP/0bb2c9ae-87e1-403b-aee4-b88c34b49f4e.json"
+  },
+  {
+    "id": "1daba984-44dd-4cbe-b89b-6f67b44ecf0e",
+    "provider": "opencode",
+    "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+    "workspaceId": "wks_5ea7ef57c382815c",
+    "createdAt": "2026-12-23T14:28:03.394Z",
+    "updatedAt": "2026-12-26T23:28:19.790Z",
+    "lastActivityAt": "2026-12-26T23:28:19.790Z",
+    "lastUserMessageAt": "2026-12-26T23:26:18.503Z",
+    "title": "L1-MC — MediaCell (close)",
+    "labels": {
+      "level": "L1",
+      "role": "L1-MC",
+      "project": "mediacell",
+      "lane": "MEDIACELL_CLOSE",
+      "paseo.parent-server-id": "srv_DOdAefYt73o6",
+      "paseo.parent-agent-id": "2a3aa31c-bfa3-4bac-8c7e-f7277890d696"
+    },
+    "metadata": {},
+    "lastStatus": "closed",
+    "lastModeId": "build",
+    "config": {
+      "modeId": "build",
+      "model": "freellmapi/claude-sonnet-4-5",
+      "providerOptions": {
+        "auto_accept": true
+      }
+    },
+    "runtimeInfo": {
+      "provider": "opencode",
+      "sessionId": "ses_d5cb2ad66ffeT5vglflgON0Ryy",
+      "model": "freellmapi/claude-sonnet-4-5",
+      "thinkingOptionId": "default",
+      "modeId": "build"
+    },
+    "controls": [
+      {
+        "type": "toggle",
+        "key": "auto_accept",
+        "label": "Auto-accept"
+      }
+    ],
+    "persistence": {
+      "provider": "opencode",
+      "sessionId": "ses_d5cb2ad66ffeT5vglflgON0Ryy",
+      "nativeHandle": "ses_d5cb2ad66ffeT5vglflgON0Ryy",
+      "metadata": {
+        "provider": "opencode",
+        "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+        "modeId": "build",
+        "model": "freellmapi/claude-sonnet-4-5",
+        "title": "L1-MC — MediaCell (close)",
+        "providerOptions": {
+          "auto_accept": true
+        }
+      }
+    },
+    "sessionMetrics": [
+      {
+        "label": "Tokens",
+        "value": "11.7M ↑ · 168.9K ↓"
+      },
+      {
+        "label": "Cache (last reply)",
+        "value": "98%",
+        "tone": "ok"
+      },
+      {
+        "label": "Cost",
+        "value": "$0.327"
+      }
+    ],
+    "lastSettledTurnId": "f5e1cf01-a2c9-4285-9b1e-65738b7a4809",
+    "requiresAttention": true,
+    "attentionReason": "finished",
+    "attentionTimestamp": "2026-12-26T23:28:19.789Z",
+    "internal": false,
+    "archivedAt": null,
+    "resumeOnStartup": false,
+    "_path": "/Users/srujansai/.paseo/agents/Users-srujansai-Desktop-VS R&D CP/1daba984-44dd-4cbe-b89b-6f67b44ecf0e.json"
+  },
+  {
+    "id": "1e8cc17e-fe80-4391-850d-0336dc4969ae",
+    "provider": "opencode",
+    "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+    "workspaceId": "wks_5ea7ef57c382815c",
+    "createdAt": "2026-12-23T14:28:03.207Z",
+    "updatedAt": "2026-12-27T00:28:05.942Z",
+    "lastActivityAt": "2026-12-27T00:28:05.942Z",
+    "lastUserMessageAt": "2026-12-26T23:26:16.865Z",
+    "title": "L1-B — Theme B Video RAG",
+    "labels": {
+      "level": "L1",
+      "role": "L1-B",
+      "project": "zee_theme_b",
+      "lane": "THEME_B",
+      "paseo.parent-server-id": "srv_DOdAefYt73o6",
+      "paseo.parent-agent-id": "2a3aa31c-bfa3-4bac-8c7e-f7277890d696"
+    },
+    "metadata": {},
+    "lastStatus": "closed",
+    "lastModeId": "build",
+    "config": {
+      "modeId": "build",
+      "model": "freellmapi/claude-opus-4-5",
+      "providerOptions": {
+        "auto_accept": true
+      }
+    },
+    "runtimeInfo": {
+      "provider": "opencode",
+      "sessionId": "ses_d5cb2ae32ffe4eqPOISiobfVYE",
+      "model": "freellmapi/claude-opus-4-5",
+      "thinkingOptionId": "default",
+      "modeId": "build"
+    },
+    "controls": [
+      {
+        "type": "toggle",
+        "key": "auto_accept",
+        "label": "Auto-accept"
+      }
+    ],
+    "persistence": {
+      "provider": "opencode",
+      "sessionId": "ses_d5cb2ae32ffe4eqPOISiobfVYE",
+      "nativeHandle": "ses_d5cb2ae32ffe4eqPOISiobfVYE",
+      "metadata": {
+        "provider": "opencode",
+        "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+        "modeId": "build",
+        "model": "freellmapi/claude-opus-4-5",
+        "title": "L1-B — Theme B Video RAG",
+        "providerOptions": {
+          "auto_accept": true
+        }
+      }
+    },
+    "sessionMetrics": [
+      {
+        "label": "Tokens",
+        "value": "21.6M ↑ · 457.7K ↓"
+      },
+      {
+        "label": "Cache (last reply)",
+        "value": "83%",
+        "tone": "ok"
+      }
+    ],
+    "lastSettledTurnId": "83448052-1097-49c2-8c25-ec2b8e31b208",
+    "requiresAttention": true,
+    "attentionReason": "finished",
+    "attentionTimestamp": "2026-12-26T23:43:50.013Z",
+    "internal": false,
+    "resumeOnStartup": false,
+    "_path": "/Users/srujansai/.paseo/agents/Users-srujansai-Desktop-VS R&D CP/1e8cc17e-fe80-4391-850d-0336dc4969ae.json"
+  },
+  {
+    "id": "23cd346f-2ca0-4a04-8c2c-93c911a4920b",
+    "provider": "opencode",
+    "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+    "workspaceId": "wks_5ea7ef57c382815c",
+    "createdAt": "2026-12-23T14:28:03.288Z",
+    "updatedAt": "2026-12-26T23:43:47.340Z",
+    "lastActivityAt": "2026-12-26T23:43:47.340Z",
+    "lastUserMessageAt": "2026-12-26T23:26:17.734Z",
+    "title": "L1-MED — Medical Dataset (close)",
+    "labels": {
+      "level": "L1",
+      "role": "L1-MED",
+      "project": "medical_dataset",
+      "lane": "MEDICAL_CLOSE",
+      "paseo.parent-server-id": "srv_DOdAefYt73o6",
+      "paseo.parent-agent-id": "2a3aa31c-bfa3-4bac-8c7e-f7277890d696"
+    },
+    "metadata": {},
+    "lastStatus": "closed",
+    "lastModeId": "build",
+    "config": {
+      "modeId": "build",
+      "model": "freellmapi/claude-opus-4-5",
+      "providerOptions": {
+        "auto_accept": true
+      }
+    },
+    "runtimeInfo": {
+      "provider": "opencode",
+      "sessionId": "ses_d5cb2adbdffevHcmWaex3yLtip",
+      "model": "freellmapi/claude-opus-4-5",
+      "thinkingOptionId": "default",
+      "modeId": "build"
+    },
+    "controls": [
+      {
+        "type": "toggle",
+        "key": "auto_accept",
+        "label": "Auto-accept"
+      }
+    ],
+    "persistence": {
+      "provider": "opencode",
+      "sessionId": "ses_d5cb2adbdffevHcmWaex3yLtip",
+      "nativeHandle": "ses_d5cb2adbdffevHcmWaex3yLtip",
+      "metadata": {
+        "provider": "opencode",
+        "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+        "modeId": "build",
+        "model": "freellmapi/claude-opus-4-5",
+        "title": "L1-MED — Medical Dataset (close)",
+        "providerOptions": {
+          "auto_accept": true
+        }
+      }
+    },
+    "sessionMetrics": [
+      {
+        "label": "Tokens",
+        "value": "20.5M ↑ · 532.8K ↓"
+      },
+      {
+        "label": "Cache (last reply)",
+        "value": "0%"
+      }
+    ],
+    "lastSettledTurnId": "e2531054-d11b-4e25-8e7f-b6f8dd5d6e4e",
+    "requiresAttention": true,
+    "attentionReason": "finished",
+    "attentionTimestamp": "2026-12-26T23:43:47.339Z",
+    "internal": false,
+    "resumeOnStartup": false,
+    "_path": "/Users/srujansai/.paseo/agents/Users-srujansai-Desktop-VS R&D CP/23cd346f-2ca0-4a04-8c2c-93c911a4920b.json"
+  },
+  {
+    "id": "2a3aa31c-bfa3-4bac-8c7e-f7277890d696",
+    "provider": "hermes",
+    "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+    "workspaceId": "wks_5ea7ef57c382815c",
+    "createdAt": "2026-12-04T14:20:30.045Z",
+    "updatedAt": "2026-12-27T01:37:40.201Z",
+    "lastActivityAt": "2026-12-27T01:37:40.201Z",
+    "lastUserMessageAt": "2026-12-26T23:26:16.230Z",
+    "title": "VS-L2-ORCHESTRATOR",
+    "labels": {},
+    "metadata": {},
+    "lastStatus": "closed",
+    "lastModeId": "full-access",
+    "config": {
+      "modeId": "full-access",
+      "model": "nous:upstage/solar-mini-4-5:free",
+      "thinkingOptionId": "ultra",
+      "systemPrompt": "<paseo_voice_mode>\nPaseo voice mode is now off. Ignore any earlier Paseo voice mode instructions in this thread.\n</paseo_voice_mode>"
+    },
+    "runtimeInfo": {
+      "provider": "hermes",
+      "sessionId": "plugin:{\"version\":1,\"data\":{\"sessionId\":\"local-e82f9c9c747f2cc482f9236fd00ff1a18de1cd4b5f3d9a5434a6c50f16ac379c\"}}",
+      "model": "nous:upstage/solar-mini-4-5:free",
+      "thinkingOptionId": "ultra",
+      "modeId": "full-access"
+    },
+    "controls": [],
+    "persistence": {
+      "provider": "hermes",
+      "sessionId": "plugin:{\"version\":1,\"data\":{\"sessionId\":\"local-e82f9c9c747f2cc482f9236fd00ff1a18de1cd4b5f3d9a5434a6c50f16ac379c\"}}",
+      "metadata": {
+        "pluginProviderPersistence": {
+          "version": 1,
+          "data": {
+            "sessionId": "local-e82f9c9c747f2cc482f9236fd00ff1a18de1cd4b5f3d9a5434a6c50f16ac379c"
+          }
+        },
+        "cwd": "/Users/srujansai/Desktop/VS R&D CP"
+      }
+    },
+    "lastSettledTurnId": "acp:1ab11785-c5eb-4a64-97ed-b20da5fc7f01:idle:971b8705-9c9e-448b-b84e-1b2d139d8411",
+    "requiresAttention": true,
+    "attentionReason": "finished",
+    "attentionTimestamp": "2026-12-27T01:37:40.201Z",
+    "internal": false,
+    "previousSessions": [
+      {
+        "provider": "claude",
+        "sessionId": "35119150-5a72-4504-b32c-97fbea6fefc3",
+        "nativeHandle": "35119150-5a72-4504-b32c-97fbea6fefc3",
+        "metadata": {
+          "provider": "claude",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "modeId": "bypassPermissions",
+          "model": "claude-opus-5-5",
+          "thinkingOptionId": "max"
+        }
+      },
+      {
+        "provider": "antigravity",
+        "sessionId": "plugin:{\"version\":1,\"data\":{\"sessionId\":\"50e133a5-5d03-47d7-94aa-615cd330064e\"}}",
+        "metadata": {
+          "pluginProviderPersistence": {
+            "version": 1,
+            "data": {
+              "sessionId": "50e133a5-5d03-47d7-94aa-615cd330064e"
+            }
+          },
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP"
+        }
+      },
+      {
+        "provider": "opencode",
+        "sessionId": "ses_dbe912691ffeQayAbKoDRcehLD",
+        "nativeHandle": "ses_dbe912691ffeQayAbKoDRcehLD",
+        "metadata": {
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "modeId": "build",
+          "model": "pplx-orch-a/perplexity/glm-5.3-flash"
+        }
+      },
+      {
+        "provider": "codex",
+        "sessionId": "01a245a2-d9a0-7971-a8db-059911067496",
+        "nativeHandle": "01a245a2-d9a0-7971-a8db-059911067496",
+        "metadata": {
+          "provider": "codex",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "title": "hi",
+          "threadId": "01a245a2-d9a0-7971-a8db-059911067496",
+          "modeId": "full-access",
+          "model": "gpt-5.6-luna",
+          "thinkingOptionId": "medium",
+          "asyncQuestions": [],
+          "paseoInstructionReceipt": {
+            "threadId": "01a245a2-d9a0-7971-a8db-059911067496",
+            "digest": "2b54669409f010975abc65e4139bb7f87ec1ba2f21c958a677b3120d4a39df1d"
+          }
+        }
+      },
+      {
+        "provider": "opencode",
+        "sessionId": "ses_dba552b54ffeDGPMQk6OL1KawR",
+        "nativeHandle": "ses_dba552b54ffeDGPMQk6OL1KawR",
+        "metadata": {
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "modeId": "build",
+          "model": "minimax-coding-plan/MiniMax-M4"
+        }
+      },
+      {
+        "provider": "antigravity",
+        "sessionId": "plugin:{\"version\":1,\"data\":{\"sessionId\":\"ac69162d-6571-4ad5-85e9-604756518b4b\"}}",
+        "metadata": {
+          "pluginProviderPersistence": {
+            "version": 1,
+            "data": {
+              "sessionId": "ac69162d-6571-4ad5-85e9-604756518b4b"
+            }
+          },
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP"
+        }
+      },
+      {
+        "provider": "codex",
+        "sessionId": "01a24666-f5f8-7743-9dcf-f38f79b7a2ab",
+        "nativeHandle": "01a24666-f5f8-7743-9dcf-f38f79b7a2ab",
+        "metadata": {
+          "provider": "codex",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "title": "VS-PORTFOLIO-ORCHESTRATOR (L1)",
+          "threadId": "01a24666-f5f8-7743-9dcf-f38f79b7a2ab",
+          "modeId": "full-access",
+          "model": "gpt-6-luna",
+          "thinkingOptionId": "medium",
+          "asyncQuestions": [],
+          "paseoInstructionReceipt": {
+            "threadId": "01a24666-f5f8-7743-9dcf-f38f79b7a2ab",
+            "digest": "2b54669409f010975abc65e4139bb7f87ec1ba2f21c958a677b3120d4a39df1d"
+          }
+        }
+      },
+      {
+        "provider": "opencode",
+        "sessionId": "ses_db9943c14ffer7iyj2VZGz1Zzc",
+        "nativeHandle": "ses_db9943c14ffer7iyj2VZGz1Zzc",
+        "metadata": {
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "modeId": "build",
+          "model": "minimax-coding-plan/MiniMax-M4"
+        }
+      },
+      {
+        "provider": "minimax-code",
+        "sessionId": "mvs_e1b3270410f74a10b566fa6a7aff3c70",
+        "nativeHandle": "mvs_e1b3270410f74a10b566fa6a7aff3c70",
+        "metadata": {
+          "provider": "acp",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "m:minimax:MiniMax-M4:v:thinking",
+          "modeId": "default",
+          "title": "VS-PORTFOLIO-ORCHESTRATOR (L1)"
+        }
+      },
+      {
+        "provider": "opencode",
+        "sessionId": "ses_db8d2d6d1ffeu9RJjKyBrxZ4jc",
+        "nativeHandle": "ses_db8d2d6d1ffeu9RJjKyBrxZ4jc",
+        "metadata": {
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "modeId": "build",
+          "model": "nvidia/moonshotai/kimi-k3.1-pro"
+        }
+      },
+      {
+        "provider": "codex",
+        "sessionId": "01a24735-85f6-7be0-88f4-77fa56c04ac0",
+        "nativeHandle": "01a24735-85f6-7be0-88f4-77fa56c04ac0",
+        "metadata": {
+          "provider": "codex",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "title": "VS-PORTFOLIO-ORCHESTRATOR (L1)",
+          "threadId": "01a24735-85f6-7be0-88f4-77fa56c04ac0",
+          "modeId": "full-access",
+          "model": "gpt-6-luna",
+          "thinkingOptionId": "max",
+          "asyncQuestions": [],
+          "paseoInstructionReceipt": {
+            "threadId": "01a24735-85f6-7be0-88f4-77fa56c04ac0",
+            "digest": "2b54669409f010975abc65e4139bb7f87ec1ba2f21c958a677b3120d4a39df1d"
+          }
+        }
+      },
+      {
+        "provider": "opencode",
+        "sessionId": "ses_db8ad002fffe3tp3CT3aJoCyui",
+        "nativeHandle": "ses_db8ad002fffe3tp3CT3aJoCyui",
+        "metadata": {
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "modeId": "build",
+          "model": "nvidia/moonshotai/kimi-k3.1-pro",
+          "provider": "opencode",
+          "thinkingOptionId": "default",
+          "providerOptions": {
+            "auto_accept": true
+          }
+        }
+      },
+      {
+        "provider": "minimax-code",
+        "sessionId": "mvs_eda3f83ef02e4e27b946b84009f239b9",
+        "nativeHandle": "mvs_eda3f83ef02e4e27b946b84009f239b9",
+        "metadata": {
+          "provider": "acp",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "m:minimax:MiniMax-M3.1-Flash:v:thinking",
+          "modeId": "default",
+          "title": "VS-PORTFOLIO-ORCHESTRATOR (L1)",
+          "thinkingOptionId": "default"
+        }
+      },
+      {
+        "provider": "antigravity",
+        "sessionId": "plugin:{\"version\":1,\"data\":{\"sessionId\":\"436ce312-e28c-4142-b8d4-3b1f32f82a24\"}}",
+        "metadata": {
+          "pluginProviderPersistence": {
+            "version": 1,
+            "data": {
+              "sessionId": "436ce312-e28c-4142-b8d4-3b1f32f82a24"
+            }
+          },
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP"
+        }
+      },
+      {
+        "provider": "opencode",
+        "sessionId": "ses_db55b459fffez1eO7E6qs4XpJx",
+        "nativeHandle": "ses_db55b459fffez1eO7E6qs4XpJx",
+        "metadata": {
+          "provider": "opencode",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+          "modeId": "build",
+          "thinkingOptionId": "default",
+          "providerOptions": {
+            "auto_accept": true
+          },
+          "title": "VS-PORTFOLIO-ORCHESTRATOR (L1)"
+        }
+      },
+      {
+        "provider": "hermes",
+        "sessionId": "plugin:{\"version\":1,\"data\":{\"sessionId\":\"local-3eca984e793d7a1de44d40582f227b0591b4471a4dc5b477d2b930242d6a3104\"}}",
+        "metadata": {
+          "pluginProviderPersistence": {
+            "version": 1,
+            "data": {
+              "sessionId": "local-3eca984e793d7a1de44d40582f227b0591b4471a4dc5b477d2b930242d6a3104"
+            }
+          },
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP"
+        }
+      },
+      {
+        "provider": "minimax-code",
+        "sessionId": "mvs_0de722e3a1114e7c8750a75bd4953c21",
+        "nativeHandle": "mvs_0de722e3a1114e7c8750a75bd4953c21",
+        "metadata": {
+          "provider": "acp",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "m:minimax:MiniMax-M4:v:thinking",
+          "modeId": "default",
+          "title": "Run vs-rdcp-l1-loop L1 watchdog"
+        }
+      },
+      {
+        "provider": "hermes",
+        "sessionId": "plugin:{\"version\":1,\"data\":{\"sessionId\":\"local-8756a9822e906343bf4cd717f1558e51ec63ac303150cb6303a8be0c79a188a9\"}}",
+        "metadata": {
+          "pluginProviderPersistence": {
+            "version": 1,
+            "data": {
+              "sessionId": "local-8756a9822e906343bf4cd717f1558e51ec63ac303150cb6303a8be0c79a188a9"
+            }
+          },
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP"
+        }
+      },
+      {
+        "provider": "minimax-code",
+        "sessionId": "mvs_15957c98dbbd492eb7f3c99967a6ebf8",
+        "nativeHandle": "mvs_15957c98dbbd492eb7f3c99967a6ebf8",
+        "metadata": {
+          "provider": "acp",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "m:minimax:MiniMax-M4:v:thinking",
+          "modeId": "default",
+          "title": "Summarize three project statuses for Viany"
+        }
+      },
+      {
+        "provider": "opencode",
+        "sessionId": "ses_db0a7d22cffe4lFI2KMImTmvrV",
+        "nativeHandle": "ses_db0a7d22cffe4lFI2KMImTmvrV",
+        "metadata": {
+          "provider": "opencode",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "minimax-coding-plan/MiniMax-M4",
+          "modeId": "build",
+          "thinkingOptionId": "default",
+          "providerOptions": {
+            "auto_accept": true
+          },
+          "title": "VS-PORTFOLIO-ORCHESTRATOR (L1)"
+        }
+      },
+      {
+        "provider": "antigravity",
+        "sessionId": "plugin:{\"version\":1,\"data\":{\"sessionId\":\"aad40d04-c45b-4555-987d-e2430775808a\"}}",
+        "metadata": {
+          "pluginProviderPersistence": {
+            "version": 1,
+            "data": {
+              "sessionId": "aad40d04-c45b-4555-987d-e2430775808a"
+            }
+          },
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP"
+        }
+      },
+      {
+        "provider": "opencode",
+        "sessionId": "ses_db0532caaffeGGqflt9YO1CQOs",
+        "nativeHandle": "ses_db0532caaffeGGqflt9YO1CQOs",
+        "metadata": {
+          "provider": "opencode",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "nvidia/moonshotai/kimi-k3.1-pro",
+          "modeId": "build",
+          "thinkingOptionId": "max",
+          "providerOptions": {
+            "auto_accept": true
+          },
+          "title": "VS-PORTFOLIO-ORCHESTRATOR (L1)"
+        }
+      },
+      {
+        "provider": "minimax-code",
+        "sessionId": "mvs_1729b497b7b045a9bf713584125d1e1b",
+        "nativeHandle": "mvs_1729b497b7b045a9bf713584125d1e1b",
+        "metadata": {
+          "provider": "acp",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "m:minimax:MiniMax-M4:v:thinking",
+          "modeId": "default",
+          "title": "Continue VS-PORTFOLIO-ORCHESTRATOR session"
+        }
+      },
+      {
+        "provider": "glm-acp-agent",
+        "sessionId": "c5cb7188-3a09-40df-92a5-a32edc6a8eaa",
+        "nativeHandle": "c5cb7188-3a09-40df-92a5-a32edc6a8eaa",
+        "metadata": {
+          "provider": "acp",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "glm-5.3",
+          "modeId": "default",
+          "thinkingOptionId": "max",
+          "title": "VS-PORTFOLIO-ORCHESTRATOR (L1)"
+        }
+      },
+      {
+        "provider": "opencode",
+        "sessionId": "ses_dae4951bbffe2i9ZavJbm3rpsd",
+        "nativeHandle": "ses_dae4951bbffe2i9ZavJbm3rpsd",
+        "metadata": {
+          "provider": "opencode",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "nvidia/moonshotai/kimi-k3.1-pro",
+          "modeId": "build",
+          "thinkingOptionId": "max",
+          "providerOptions": {
+            "auto_accept": true
+          },
+          "title": "VS-PORTFOLIO-ORCHESTRATOR (L1)"
+        }
+      },
+      {
+        "provider": "antigravity",
+        "sessionId": "plugin:{\"version\":1,\"data\":{\"sessionId\":\"87886e9b-cc33-43ee-90ea-05efd1908618\"}}",
+        "metadata": {
+          "pluginProviderPersistence": {
+            "version": 1,
+            "data": {
+              "sessionId": "87886e9b-cc33-43ee-90ea-05efd1908618"
+            }
+          },
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP"
+        }
+      },
+      {
+        "provider": "opencode",
+        "sessionId": "ses_da4a13c08ffe9ffXZ4NLI9v1a8",
+        "nativeHandle": "ses_da4a13c08ffe9ffXZ4NLI9v1a8",
+        "metadata": {
+          "provider": "opencode",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "nvidia/moonshotai/kimi-k3.1-pro",
+          "modeId": "build",
+          "thinkingOptionId": "max",
+          "providerOptions": {
+            "auto_accept": true
+          },
+          "title": "VS-PORTFOLIO-ORCHESTRATOR (L1)"
+        }
+      },
+      {
+        "provider": "antigravity",
+        "sessionId": "plugin:{\"version\":1,\"data\":{\"sessionId\":\"9fa21879-107c-44b7-9588-dbf0af16e3ef\"}}",
+        "metadata": {
+          "pluginProviderPersistence": {
+            "version": 1,
+            "data": {
+              "sessionId": "9fa21879-107c-44b7-9588-dbf0af16e3ef"
+            }
+          },
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP"
+        }
+      },
+      {
+        "provider": "minimax-code",
+        "sessionId": "mvs_bb8d7c43ab584b069fbdffa1ed6b1480",
+        "nativeHandle": "mvs_bb8d7c43ab584b069fbdffa1ed6b1480",
+        "metadata": {
+          "provider": "acp",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "m:minimax:MiniMax-M4:v:thinking",
+          "modeId": "default",
+          "title": "Check provided zip files"
+        }
+      },
+      {
+        "provider": "opencode",
+        "sessionId": "ses_d9ee9fb58ffeV1aHDO3et2zp45",
+        "nativeHandle": "ses_d9ee9fb58ffeV1aHDO3et2zp45",
+        "metadata": {
+          "provider": "opencode",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "nvidia/moonshotai/kimi-k3.1-pro",
+          "modeId": "build",
+          "thinkingOptionId": "max",
+          "providerOptions": {
+            "auto_accept": true
+          },
+          "title": "VS-PORTFOLIO-ORCHESTRATOR (L1)"
+        }
+      },
+      {
+        "provider": "glm-acp-agent",
+        "sessionId": "a2373e24-7039-49f3-b3b6-df972ed8d08b",
+        "nativeHandle": "a2373e24-7039-49f3-b3b6-df972ed8d08b",
+        "metadata": {
+          "provider": "acp",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "glm-5.3",
+          "modeId": "default",
+          "thinkingOptionId": "max",
+          "title": "VS-PORTFOLIO-ORCHESTRATOR (L1)"
+        }
+      },
+      {
+        "provider": "opencode",
+        "sessionId": "ses_d9eb077e6ffeUGIZwOULQ9XaCr",
+        "nativeHandle": "ses_d9eb077e6ffeUGIZwOULQ9XaCr",
+        "metadata": {
+          "provider": "opencode",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "nvidia/moonshotai/kimi-k3.1-pro",
+          "modeId": "build",
+          "thinkingOptionId": "max",
+          "providerOptions": {
+            "auto_accept": true
+          },
+          "title": "VS-PORTFOLIO-ORCHESTRATOR (L1)"
+        }
+      },
+      {
+        "provider": "minimax-code",
+        "sessionId": "mvs_efc5c6d8e3f14b6d8588de7d797b2deb",
+        "nativeHandle": "mvs_efc5c6d8e3f14b6d8588de7d797b2deb",
+        "metadata": {
+          "provider": "acp",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "m:minimax:MiniMax-M4:v:thinking",
+          "modeId": "default",
+          "title": "Set up multi-session model failover"
+        }
+      },
+      {
+        "provider": "glm-acp-agent",
+        "sessionId": "44123125-5c95-406c-96ac-cb5f59adcd6b",
+        "nativeHandle": "44123125-5c95-406c-96ac-cb5f59adcd6b",
+        "metadata": {
+          "provider": "acp",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "glm-5.3",
+          "modeId": "bypass_permissions",
+          "thinkingOptionId": "max",
+          "title": "VS-PORTFOLIO-ORCHESTRATOR (L1)"
+        }
+      },
+      {
+        "provider": "opencode",
+        "sessionId": "ses_d9aa89e8cffe4q8tGqdoAJIKZs",
+        "nativeHandle": "ses_d9aa89e8cffe4q8tGqdoAJIKZs",
+        "metadata": {
+          "provider": "opencode",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "nvidia/moonshotai/kimi-k3.1-pro",
+          "modeId": "build",
+          "thinkingOptionId": "max",
+          "providerOptions": {
+            "auto_accept": true
+          },
+          "title": "VS-PORTFOLIO-ORCHESTRATOR (L1)"
+        }
+      },
+      {
+        "provider": "grok",
+        "sessionId": "01a26666-4bb6-79f1-8485-c9096a3e9da3",
+        "nativeHandle": "01a26666-4bb6-79f1-8485-c9096a3e9da3",
+        "metadata": {
+          "provider": "acp",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "grok-4.7",
+          "thinkingOptionId": "xhigh",
+          "title": "P05 brief sent to L1, L2 stays quiet"
+        }
+      },
+      {
+        "provider": "claude",
+        "sessionId": "1e9b3130-8a8a-472d-b5a5-59813b4f9504",
+        "nativeHandle": "1e9b3130-8a8a-472d-b5a5-59813b4f9504",
+        "metadata": {
+          "provider": "claude",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "claude-opus-5-5",
+          "modeId": "bypassPermissions",
+          "thinkingOptionId": "max",
+          "title": "VS-L2-ORCHESTRATOR"
+        }
+      },
+      {
+        "provider": "minimax-code",
+        "sessionId": "mvs_80136a63fa6546c4bb4214289330f96f",
+        "nativeHandle": "mvs_80136a63fa6546c4bb4214289330f96f",
+        "metadata": {
+          "provider": "acp",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "m:minimax:MiniMax-M4:v:thinking",
+          "modeId": "default",
+          "systemPrompt": "<paseo_voice_mode>\nPaseo voice mode is now off. Ignore any earlier Paseo voice mode instructions in this thread.\n</paseo_voice_mode>",
+          "title": "Recall recent conversation messages"
+        }
+      },
+      {
+        "provider": "opencode",
+        "sessionId": "ses_d951f410cffewYTT1lhpWUMrY0",
+        "nativeHandle": "ses_d951f410cffewYTT1lhpWUMrY0",
+        "metadata": {
+          "provider": "opencode",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+          "modeId": "build",
+          "thinkingOptionId": "high",
+          "providerOptions": {
+            "auto_accept": true
+          },
+          "systemPrompt": "<paseo_voice_mode>\nPaseo voice mode is now off. Ignore any earlier Paseo voice mode instructions in this thread.\n</paseo_voice_mode>",
+          "title": "VS-L2-ORCHESTRATOR"
+        }
+      },
+      {
+        "provider": "minimax-code",
+        "sessionId": "mvs_9a8fdec25cd8440a9116a7822d172a06",
+        "nativeHandle": "mvs_9a8fdec25cd8440a9116a7822d172a06",
+        "metadata": {
+          "provider": "acp",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "m:minimax:MiniMax-M4:v:thinking",
+          "modeId": "default",
+          "systemPrompt": "<paseo_voice_mode>\nPaseo voice mode is now off. Ignore any earlier Paseo voice mode instructions in this thread.\n</paseo_voice_mode>",
+          "title": "Update L0 and start workers"
+        }
+      },
+      {
+        "provider": "opencode",
+        "sessionId": "ses_d91f5135dffeCThOp1CrRkyH3K",
+        "nativeHandle": "ses_d91f5135dffeCThOp1CrRkyH3K",
+        "metadata": {
+          "provider": "opencode",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+          "modeId": "build",
+          "providerOptions": {
+            "auto_accept": true
+          },
+          "systemPrompt": "<paseo_voice_mode>\nPaseo voice mode is now off. Ignore any earlier Paseo voice mode instructions in this thread.\n</paseo_voice_mode>",
+          "title": "VS-L2-ORCHESTRATOR"
+        }
+      },
+      {
+        "provider": "minimax-code",
+        "sessionId": "mvs_f4816b1f349d4aefa56587fcee57a3c6",
+        "nativeHandle": "mvs_f4816b1f349d4aefa56587fcee57a3c6",
+        "metadata": {
+          "provider": "acp",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "m:minimax:MiniMax-M4:v:thinking",
+          "modeId": "default",
+          "systemPrompt": "<paseo_voice_mode>\nPaseo voice mode is now off. Ignore any earlier Paseo voice mode instructions in this thread.\n</paseo_voice_mode>",
+          "title": "Resume VS-L2-ORCHESTRATOR work"
+        }
+      },
+      {
+        "provider": "opencode",
+        "sessionId": "ses_d8bd2abe0ffeU4nujc5UQs7zx4",
+        "nativeHandle": "ses_d8bd2abe0ffeU4nujc5UQs7zx4",
+        "metadata": {
+          "provider": "opencode",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "nvidia/moonshotai/kimi-k3.1-pro",
+          "modeId": "build",
+          "thinkingOptionId": "max",
+          "providerOptions": {
+            "auto_accept": true
+          },
+          "systemPrompt": "<paseo_voice_mode>\nPaseo voice mode is now off. Ignore any earlier Paseo voice mode instructions in this thread.\n</paseo_voice_mode>",
+          "title": "VS-L2-ORCHESTRATOR"
+        }
+      },
+      {
+        "provider": "minimax-code",
+        "sessionId": "mvs_bfec763e2b334e28b76f92524bcfbfd7",
+        "nativeHandle": "mvs_bfec763e2b334e28b76f92524bcfbfd7",
+        "metadata": {
+          "provider": "acp",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "m:minimax:MiniMax-M4:v:thinking",
+          "modeId": "default",
+          "systemPrompt": "<paseo_voice_mode>\nPaseo voice mode is now off. Ignore any earlier Paseo voice mode instructions in this thread.\n</paseo_voice_mode>",
+          "title": "VS-L2-ORCHESTRATOR"
+        }
+      },
+      {
+        "provider": "opencode",
+        "sessionId": "ses_d8a5f69b3ffej1Ht27zTNo6kV4",
+        "nativeHandle": "ses_d8a5f69b3ffej1Ht27zTNo6kV4",
+        "metadata": {
+          "provider": "opencode",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "nvidia/moonshotai/kimi-k3.1-pro",
+          "modeId": "build",
+          "providerOptions": {
+            "auto_accept": true
+          },
+          "systemPrompt": "<paseo_voice_mode>\nPaseo voice mode is now off. Ignore any earlier Paseo voice mode instructions in this thread.\n</paseo_voice_mode>",
+          "title": "VS-L2-ORCHESTRATOR"
+        }
+      },
+      {
+        "provider": "glm-acp-agent",
+        "sessionId": "f4e8a6f5-87c2-443a-866e-2bc8a1c7da20",
+        "nativeHandle": "f4e8a6f5-87c2-443a-866e-2bc8a1c7da20",
+        "metadata": {
+          "provider": "acp",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "glm-5.3",
+          "modeId": "bypass_permissions",
+          "thinkingOptionId": "max",
+          "systemPrompt": "<paseo_voice_mode>\nPaseo voice mode is now off. Ignore any earlier Paseo voice mode instructions in this thread.\n</paseo_voice_mode>",
+          "title": "VS-L2-ORCHESTRATOR"
+        }
+      },
+      {
+        "provider": "opencode",
+        "sessionId": "ses_d8665224effete16iZQE5Dr2Ms",
+        "nativeHandle": "ses_d8665224effete16iZQE5Dr2Ms",
+        "metadata": {
+          "provider": "opencode",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+          "modeId": "build",
+          "providerOptions": {
+            "auto_accept": true
+          },
+          "systemPrompt": "<paseo_voice_mode>\nPaseo voice mode is now off. Ignore any earlier Paseo voice mode instructions in this thread.\n</paseo_voice_mode>",
+          "title": "VS-L2-ORCHESTRATOR"
+        }
+      },
+      {
+        "provider": "antigravity",
+        "sessionId": "plugin:{\"version\":1,\"data\":{\"sessionId\":\"0a0bf8af-865c-4e87-9b41-7da9d3a2c5b4\"}}",
+        "metadata": {
+          "pluginProviderPersistence": {
+            "version": 1,
+            "data": {
+              "sessionId": "0a0bf8af-865c-4e87-9b41-7da9d3a2c5b4"
+            }
+          },
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP"
+        }
+      },
+      {
+        "provider": "opencode",
+        "sessionId": "ses_d84d16731ffewY6Y0ysuOtH1FV",
+        "nativeHandle": "ses_d84d16731ffewY6Y0ysuOtH1FV",
+        "metadata": {
+          "provider": "opencode",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+          "modeId": "build",
+          "thinkingOptionId": "high",
+          "providerOptions": {
+            "auto_accept": true
+          },
+          "systemPrompt": "<paseo_voice_mode>\nPaseo voice mode is now off. Ignore any earlier Paseo voice mode instructions in this thread.\n</paseo_voice_mode>",
+          "title": "VS-L2-ORCHESTRATOR"
+        }
+      },
+      {
+        "provider": "minimax-code",
+        "sessionId": "mvs_8d5ce345fb074ba4a9a1db6877f3bc2a",
+        "nativeHandle": "mvs_8d5ce345fb074ba4a9a1db6877f3bc2a",
+        "metadata": {
+          "provider": "acp",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "m:minimax:MiniMax-M4:v:thinking",
+          "modeId": "default",
+          "systemPrompt": "<paseo_voice_mode>\nPaseo voice mode is now off. Ignore any earlier Paseo voice mode instructions in this thread.\n</paseo_voice_mode>",
+          "title": "VS-L2-ORCHESTRATOR"
+        }
+      },
+      {
+        "provider": "antigravity",
+        "sessionId": "plugin:{\"version\":1,\"data\":{\"sessionId\":\"52449870-5244-472c-b0ba-02341fd8ac23\"}}",
+        "metadata": {
+          "pluginProviderPersistence": {
+            "version": 1,
+            "data": {
+              "sessionId": "52449870-5244-472c-b0ba-02341fd8ac23"
+            }
+          },
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP"
+        }
+      },
+      {
+        "provider": "minimax-code",
+        "sessionId": "mvs_cbd5b82cfe5a4e57bc5e289388122e1a",
+        "nativeHandle": "mvs_cbd5b82cfe5a4e57bc5e289388122e1a",
+        "metadata": {
+          "provider": "acp",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "m:minimax:MiniMax-M4:v:thinking",
+          "modeId": "default",
+          "systemPrompt": "<paseo_voice_mode>\nPaseo voice mode is now off. Ignore any earlier Paseo voice mode instructions in this thread.\n</paseo_voice_mode>",
+          "title": "Resume VS-L2-ORCHESTRATOR work"
+        }
+      },
+      {
+        "provider": "nvidia-nim",
+        "sessionId": "ses_d832d5d2dffeC04To6YB1FrjDb",
+        "nativeHandle": "ses_d832d5d2dffeC04To6YB1FrjDb",
+        "metadata": {
+          "provider": "opencode",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "nvidia/moonshotai/kimi-k3.1-pro",
+          "modeId": "build",
+          "providerOptions": {
+            "auto_accept": true
+          },
+          "systemPrompt": "<paseo_voice_mode>\nPaseo voice mode is now off. Ignore any earlier Paseo voice mode instructions in this thread.\n</paseo_voice_mode>",
+          "title": "VS-L2-ORCHESTRATOR"
+        }
+      },
+      {
+        "provider": "minimax-code",
+        "sessionId": "mvs_90913c85a07a4522aa81a7159d5ad005",
+        "nativeHandle": "mvs_90913c85a07a4522aa81a7159d5ad005",
+        "metadata": {
+          "provider": "acp",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "m:minimax:MiniMax-M4:v:thinking",
+          "modeId": "default",
+          "systemPrompt": "<paseo_voice_mode>\nPaseo voice mode is now off. Ignore any earlier Paseo voice mode instructions in this thread.\n</paseo_voice_mode>",
+          "title": "VS-L2-ORCHESTRATOR"
+        }
+      },
+      {
+        "provider": "antigravity",
+        "sessionId": "plugin:{\"version\":1,\"data\":{\"sessionId\":\"72d7a683-011f-4848-9f18-f966c1367b56\"}}",
+        "metadata": {
+          "pluginProviderPersistence": {
+            "version": 1,
+            "data": {
+              "sessionId": "72d7a683-011f-4848-9f18-f966c1367b56"
+            }
+          },
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP"
+        }
+      },
+      {
+        "provider": "opencode",
+        "sessionId": "ses_d7d4230d7ffeJFPxdN2VEq6WK8",
+        "nativeHandle": "ses_d7d4230d7ffeJFPxdN2VEq6WK8",
+        "metadata": {
+          "provider": "opencode",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "nvidia/moonshotai/kimi-k3.1-pro",
+          "modeId": "build",
+          "thinkingOptionId": "max",
+          "providerOptions": {
+            "auto_accept": true
+          },
+          "systemPrompt": "<paseo_voice_mode>\nPaseo voice mode is now off. Ignore any earlier Paseo voice mode instructions in this thread.\n</paseo_voice_mode>",
+          "title": "VS-L2-ORCHESTRATOR"
+        }
+      },
+      {
+        "provider": "nvidia-nim",
+        "sessionId": "ses_d7be92c27ffe6eEdJAchPkL6RB",
+        "nativeHandle": "ses_d7be92c27ffe6eEdJAchPkL6RB",
+        "metadata": {
+          "provider": "opencode",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "nvidia/z-ai/glm-5.3-flash",
+          "modeId": "build",
+          "providerOptions": {
+            "auto_accept": true
+          },
+          "systemPrompt": "<paseo_voice_mode>\nPaseo voice mode is now off. Ignore any earlier Paseo voice mode instructions in this thread.\n</paseo_voice_mode>",
+          "title": "VS-L2-ORCHESTRATOR"
+        }
+      },
+      {
+        "provider": "glm-acp-agent",
+        "sessionId": "a874185e-e05f-443a-9a2d-bd2a00600a57",
+        "nativeHandle": "a874185e-e05f-443a-9a2d-bd2a00600a57",
+        "metadata": {
+          "provider": "acp",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "glm-5.3",
+          "modeId": "bypass_permissions",
+          "thinkingOptionId": "max",
+          "systemPrompt": "<paseo_voice_mode>\nPaseo voice mode is now off. Ignore any earlier Paseo voice mode instructions in this thread.\n</paseo_voice_mode>",
+          "title": "VS-L2-ORCHESTRATOR"
+        }
+      },
+      {
+        "provider": "grok",
+        "sessionId": "01a28418-f0d8-7701-ad5a-94d187922657",
+        "nativeHandle": "01a28418-f0d8-7701-ad5a-94d187922657",
+        "metadata": {
+          "provider": "acp",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "grok-4.7",
+          "thinkingOptionId": "xhigh",
+          "systemPrompt": "<paseo_voice_mode>\nPaseo voice mode is now off. Ignore any earlier Paseo voice mode instructions in this thread.\n</paseo_voice_mode>",
+          "title": "L2 Nilesh Zip and Overnight Lanes"
+        }
+      },
+      {
+        "provider": "opencode",
+        "sessionId": "ses_d77abee26ffeQ85ai86oHWjY7F",
+        "nativeHandle": "ses_d77abee26ffeQ85ai86oHWjY7F",
+        "metadata": {
+          "provider": "opencode",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "nvidia/z-ai/glm-5.3-flash",
+          "modeId": "build",
+          "providerOptions": {
+            "auto_accept": true
+          },
+          "systemPrompt": "<paseo_voice_mode>\nPaseo voice mode is now off. Ignore any earlier Paseo voice mode instructions in this thread.\n</paseo_voice_mode>",
+          "title": "VS-L2-ORCHESTRATOR"
+        }
+      },
+      {
+        "provider": "nvidia-nim",
+        "sessionId": "ses_d6e62aeb7ffe6c354lK89s6mMn",
+        "nativeHandle": "ses_d6e62aeb7ffe6c354lK89s6mMn",
+        "metadata": {
+          "provider": "opencode",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "nvidia/moonshotai/kimi-k3.1-pro",
+          "modeId": "build",
+          "providerOptions": {
+            "auto_accept": true
+          },
+          "systemPrompt": "<paseo_voice_mode>\nPaseo voice mode is now off. Ignore any earlier Paseo voice mode instructions in this thread.\n</paseo_voice_mode>",
+          "title": "VS-L2-ORCHESTRATOR"
+        }
+      },
+      {
+        "provider": "opencode",
+        "sessionId": "ses_d6e56e7c6ffeTwzSbDjpY8aYc4",
+        "nativeHandle": "ses_d6e56e7c6ffeTwzSbDjpY8aYc4",
+        "metadata": {
+          "provider": "opencode",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "nvidia/moonshotai/kimi-k3.1-pro",
+          "modeId": "build",
+          "thinkingOptionId": "max",
+          "providerOptions": {
+            "auto_accept": true
+          },
+          "systemPrompt": "<paseo_voice_mode>\nPaseo voice mode is now off. Ignore any earlier Paseo voice mode instructions in this thread.\n</paseo_voice_mode>",
+          "title": "VS-L2-ORCHESTRATOR"
+        }
+      },
+      {
+        "provider": "minimax-code",
+        "sessionId": "mvs_441bb790ef024bff8dd7ece0ea0464ab",
+        "nativeHandle": "mvs_441bb790ef024bff8dd7ece0ea0464ab",
+        "metadata": {
+          "provider": "acp",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "m:minimax:MiniMax-M4:v:thinking",
+          "modeId": "default",
+          "systemPrompt": "<paseo_voice_mode>\nPaseo voice mode is now off. Ignore any earlier Paseo voice mode instructions in this thread.\n</paseo_voice_mode>",
+          "title": "Complete all 7 fields and swarm tasks"
+        }
+      },
+      {
+        "provider": "opencode",
+        "sessionId": "ses_d6de7e5ceffeYOHE395tOIt0t3",
+        "nativeHandle": "ses_d6de7e5ceffeYOHE395tOIt0t3",
+        "metadata": {
+          "provider": "opencode",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "nvidia/moonshotai/kimi-k3.1-pro",
+          "modeId": "build",
+          "thinkingOptionId": "max",
+          "providerOptions": {
+            "auto_accept": true
+          },
+          "systemPrompt": "<paseo_voice_mode>\nPaseo voice mode is now off. Ignore any earlier Paseo voice mode instructions in this thread.\n</paseo_voice_mode>",
+          "title": "VS-L2-ORCHESTRATOR"
+        }
+      },
+      {
+        "provider": "grok",
+        "sessionId": "01a294b4-7bef-7ea0-b8fd-b583fbb3df9b",
+        "nativeHandle": "01a294b4-7bef-7ea0-b8fd-b583fbb3df9b",
+        "metadata": {
+          "provider": "acp",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "grok-4.7",
+          "thinkingOptionId": "xhigh",
+          "systemPrompt": "<paseo_voice_mode>\nPaseo voice mode is now off. Ignore any earlier Paseo voice mode instructions in this thread.\n</paseo_voice_mode>",
+          "title": "Raw Source Census V2 Fixes Count, Table"
+        }
+      },
+      {
+        "provider": "nvidia-nim",
+        "sessionId": "ses_d6af1e1b3ffedVmh97uFRwFJQ3",
+        "nativeHandle": "ses_d6af1e1b3ffedVmh97uFRwFJQ3",
+        "metadata": {
+          "provider": "opencode",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "nvidia/z-ai/glm-5.3-flash",
+          "modeId": "build",
+          "providerOptions": {
+            "auto_accept": true
+          },
+          "systemPrompt": "<paseo_voice_mode>\nPaseo voice mode is now off. Ignore any earlier Paseo voice mode instructions in this thread.\n</paseo_voice_mode>",
+          "title": "VS-L2-ORCHESTRATOR"
+        }
+      },
+      {
+        "provider": "opencode",
+        "sessionId": "ses_d6ad39a84ffeOsg5QRDXcPA6ba",
+        "nativeHandle": "ses_d6ad39a84ffeOsg5QRDXcPA6ba",
+        "metadata": {
+          "provider": "opencode",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+          "modeId": "build",
+          "thinkingOptionId": "high",
+          "providerOptions": {
+            "auto_accept": true
+          },
+          "systemPrompt": "<paseo_voice_mode>\nPaseo voice mode is now off. Ignore any earlier Paseo voice mode instructions in this thread.\n</paseo_voice_mode>",
+          "title": "VS-L2-ORCHESTRATOR"
+        }
+      },
+      {
+        "provider": "nvidia-nim",
+        "sessionId": "ses_d6acbc66bffeOCRYfSeKz6fdqY",
+        "nativeHandle": "ses_d6acbc66bffeOCRYfSeKz6fdqY",
+        "metadata": {
+          "provider": "opencode",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "nvidia/moonshotai/kimi-k3.1-pro",
+          "modeId": "build",
+          "providerOptions": {
+            "auto_accept": true
+          },
+          "systemPrompt": "<paseo_voice_mode>\nPaseo voice mode is now off. Ignore any earlier Paseo voice mode instructions in this thread.\n</paseo_voice_mode>",
+          "title": "VS-L2-ORCHESTRATOR"
+        }
+      },
+      {
+        "provider": "minimax-code",
+        "sessionId": "mvs_d40d6855624d4f7f8f39b064ea1c76aa",
+        "nativeHandle": "mvs_d40d6855624d4f7f8f39b064ea1c76aa",
+        "metadata": {
+          "provider": "acp",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "m:minimax:MiniMax-M4:v:thinking",
+          "modeId": "default",
+          "systemPrompt": "<paseo_voice_mode>\nPaseo voice mode is now off. Ignore any earlier Paseo voice mode instructions in this thread.\n</paseo_voice_mode>",
+          "title": "Continue VS-L2-ORCHESTRATOR tasks"
+        }
+      },
+      {
+        "provider": "opencode",
+        "sessionId": "ses_d6a9e0220ffenpLTccuU9arfXj",
+        "nativeHandle": "ses_d6a9e0220ffenpLTccuU9arfXj",
+        "metadata": {
+          "provider": "opencode",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "nvidia/moonshotai/kimi-k3.1-pro",
+          "modeId": "build",
+          "thinkingOptionId": "max",
+          "providerOptions": {
+            "auto_accept": true
+          },
+          "systemPrompt": "<paseo_voice_mode>\nPaseo voice mode is now off. Ignore any earlier Paseo voice mode instructions in this thread.\n</paseo_voice_mode>",
+          "title": "VS-L2-ORCHESTRATOR"
+        }
+      },
+      {
+        "provider": "nvidia-nim",
+        "sessionId": "ses_d6a7c3361ffevYGIiPZ8l6VUfK",
+        "nativeHandle": "ses_d6a7c3361ffevYGIiPZ8l6VUfK",
+        "metadata": {
+          "provider": "opencode",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "nvidia/moonshotai/kimi-k3.1-pro",
+          "modeId": "build",
+          "providerOptions": {
+            "auto_accept": true
+          },
+          "systemPrompt": "<paseo_voice_mode>\nPaseo voice mode is now off. Ignore any earlier Paseo voice mode instructions in this thread.\n</paseo_voice_mode>",
+          "title": "VS-L2-ORCHESTRATOR"
+        }
+      },
+      {
+        "provider": "minimax-code",
+        "sessionId": "mvs_d09d97ef265d449c98b88854a98d0957",
+        "nativeHandle": "mvs_d09d97ef265d449c98b88854a98d0957",
+        "metadata": {
+          "provider": "acp",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "m:minimax:MiniMax-M4:v:thinking",
+          "modeId": "default",
+          "systemPrompt": "<paseo_voice_mode>\nPaseo voice mode is now off. Ignore any earlier Paseo voice mode instructions in this thread.\n</paseo_voice_mode>",
+          "title": "Apply updated final protocol"
+        }
+      },
+      {
+        "provider": "antigravity",
+        "sessionId": "plugin:{\"version\":1,\"data\":{\"sessionId\":\"715ff829-1575-4a3e-a100-320f0cbf38e5\"}}",
+        "metadata": {
+          "pluginProviderPersistence": {
+            "version": 1,
+            "data": {
+              "sessionId": "715ff829-1575-4a3e-a100-320f0cbf38e5"
+            }
+          },
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP"
+        }
+      },
+      {
+        "provider": "nvidia-nim",
+        "sessionId": "ses_d671787ccffec33Tt6oGi0z0G3",
+        "nativeHandle": "ses_d671787ccffec33Tt6oGi0z0G3",
+        "metadata": {
+          "provider": "opencode",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+          "modeId": "build",
+          "providerOptions": {
+            "auto_accept": true
+          },
+          "systemPrompt": "<paseo_voice_mode>\nPaseo voice mode is now off. Ignore any earlier Paseo voice mode instructions in this thread.\n</paseo_voice_mode>",
+          "title": "VS-L2-ORCHESTRATOR"
+        }
+      },
+      {
+        "provider": "opencode",
+        "sessionId": "ses_d66ec55fdffe6V3rn0Zi6uzuK5",
+        "nativeHandle": "ses_d66ec55fdffe6V3rn0Zi6uzuK5",
+        "metadata": {
+          "provider": "opencode",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "nvidia/z-ai/glm-5.3-flash",
+          "modeId": "build",
+          "thinkingOptionId": "default",
+          "providerOptions": {
+            "auto_accept": true
+          },
+          "systemPrompt": "<paseo_voice_mode>\nPaseo voice mode is now off. Ignore any earlier Paseo voice mode instructions in this thread.\n</paseo_voice_mode>",
+          "title": "VS-L2-ORCHESTRATOR"
+        }
+      },
+      {
+        "provider": "minimax-code",
+        "sessionId": "mvs_cd64646d6c0a47c1b6ffc40068ffb07f",
+        "nativeHandle": "mvs_cd64646d6c0a47c1b6ffc40068ffb07f",
+        "metadata": {
+          "provider": "acp",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "m:minimax:MiniMax-M4:v:thinking",
+          "modeId": "default",
+          "systemPrompt": "<paseo_voice_mode>\nPaseo voice mode is now off. Ignore any earlier Paseo voice mode instructions in this thread.\n</paseo_voice_mode>",
+          "title": "Locate stored call transcripts and outputs"
+        }
+      },
+      {
+        "provider": "nvidia-nim",
+        "sessionId": "ses_d63a3ae83ffe558PCfQZMs7NHi",
+        "nativeHandle": "ses_d63a3ae83ffe558PCfQZMs7NHi",
+        "metadata": {
+          "provider": "opencode",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "nvidia/z-ai/glm-5.3-flash",
+          "modeId": "build",
+          "providerOptions": {
+            "auto_accept": true
+          },
+          "systemPrompt": "<paseo_voice_mode>\nPaseo voice mode is now off. Ignore any earlier Paseo voice mode instructions in this thread.\n</paseo_voice_mode>",
+          "title": "VS-L2-ORCHESTRATOR"
+        }
+      },
+      {
+        "provider": "minimax-code",
+        "sessionId": "mvs_1555b24b6c1147ceac86ec292e3c5a61",
+        "nativeHandle": "mvs_1555b24b6c1147ceac86ec292e3c5a61",
+        "metadata": {
+          "provider": "acp",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "m:minimax:MiniMax-M4:v:thinking",
+          "modeId": "default",
+          "systemPrompt": "<paseo_voice_mode>\nPaseo voice mode is now off. Ignore any earlier Paseo voice mode instructions in this thread.\n</paseo_voice_mode>",
+          "title": "VS-L2-ORCHESTRATOR"
+        }
+      },
+      {
+        "provider": "opencode",
+        "sessionId": "ses_d6251b026ffe3DPM0uTouUvCJI",
+        "nativeHandle": "ses_d6251b026ffe3DPM0uTouUvCJI",
+        "metadata": {
+          "provider": "opencode",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "nvidia/moonshotai/kimi-k3.1-pro",
+          "modeId": "build",
+          "thinkingOptionId": "max",
+          "providerOptions": {
+            "auto_accept": true
+          },
+          "systemPrompt": "<paseo_voice_mode>\nPaseo voice mode is now off. Ignore any earlier Paseo voice mode instructions in this thread.\n</paseo_voice_mode>",
+          "title": "VS-L2-ORCHESTRATOR"
+        }
+      },
+      {
+        "provider": "glm-acp-agent",
+        "sessionId": "4ec28d7c-3b03-414c-ac5a-b7561ffb5fa3",
+        "nativeHandle": "4ec28d7c-3b03-414c-ac5a-b7561ffb5fa3",
+        "metadata": {
+          "provider": "acp",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "glm-5.3",
+          "modeId": "bypass_permissions",
+          "thinkingOptionId": "max",
+          "systemPrompt": "<paseo_voice_mode>\nPaseo voice mode is now off. Ignore any earlier Paseo voice mode instructions in this thread.\n</paseo_voice_mode>",
+          "title": "VS-L2-ORCHESTRATOR"
+        }
+      },
+      {
+        "provider": "nvidia-nim",
+        "sessionId": "ses_d620fba8fffekaBbD8kxrbI1Uq",
+        "nativeHandle": "ses_d620fba8fffekaBbD8kxrbI1Uq",
+        "metadata": {
+          "provider": "opencode",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "nvidia/minimaxai/minimax-m3.1-flash",
+          "modeId": "build",
+          "providerOptions": {
+            "auto_accept": true
+          },
+          "systemPrompt": "<paseo_voice_mode>\nPaseo voice mode is now off. Ignore any earlier Paseo voice mode instructions in this thread.\n</paseo_voice_mode>",
+          "title": "VS-L2-ORCHESTRATOR"
+        }
+      },
+      {
+        "provider": "opencode",
+        "sessionId": "ses_d61ef7c42ffeB5YwKE0QB5DuYU",
+        "nativeHandle": "ses_d61ef7c42ffeB5YwKE0QB5DuYU",
+        "metadata": {
+          "provider": "opencode",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "nvidia/z-ai/glm-5.3-flash",
+          "modeId": "build",
+          "thinkingOptionId": "default",
+          "providerOptions": {
+            "auto_accept": true
+          },
+          "systemPrompt": "<paseo_voice_mode>\nPaseo voice mode is now off. Ignore any earlier Paseo voice mode instructions in this thread.\n</paseo_voice_mode>",
+          "title": "VS-L2-ORCHESTRATOR"
+        }
+      },
+      {
+        "provider": "minimax-code",
+        "sessionId": "mvs_8eb07e9a4fd64b6ba25ac01b400b8bad",
+        "nativeHandle": "mvs_8eb07e9a4fd64b6ba25ac01b400b8bad",
+        "metadata": {
+          "provider": "acp",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "m:minimax:MiniMax-M4:v:thinking",
+          "modeId": "default",
+          "systemPrompt": "<paseo_voice_mode>\nPaseo voice mode is now off. Ignore any earlier Paseo voice mode instructions in this thread.\n</paseo_voice_mode>",
+          "title": "Update raw and refined MD files"
+        }
+      },
+      {
+        "provider": "grok",
+        "sessionId": "01a29eae-5660-7992-8e4e-84592a5ea233",
+        "nativeHandle": "01a29eae-5660-7992-8e4e-84592a5ea233",
+        "metadata": {
+          "provider": "acp",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "grok-4.7",
+          "thinkingOptionId": "xhigh",
+          "systemPrompt": "<paseo_voice_mode>\nPaseo voice mode is now off. Ignore any earlier Paseo voice mode instructions in this thread.\n</paseo_voice_mode>",
+          "title": "<chat-history-summary> Chat history from this Paseo conversation before switching from"
+        }
+      },
+      {
+        "provider": "antigravity",
+        "sessionId": "plugin:{\"version\":1,\"data\":{\"sessionId\":\"fbf75489-7163-49ff-8d71-be28b51f4caf\"}}",
+        "metadata": {
+          "pluginProviderPersistence": {
+            "version": 1,
+            "data": {
+              "sessionId": "fbf75489-7163-49ff-8d71-be28b51f4caf"
+            }
+          },
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP"
+        }
+      },
+      {
+        "provider": "opencode",
+        "sessionId": "ses_d614dbb2fffeXGEw9Q8P6GHJBF",
+        "nativeHandle": "ses_d614dbb2fffeXGEw9Q8P6GHJBF",
+        "metadata": {
+          "provider": "opencode",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "freellmapi/nemotron-3-ultra-550b",
+          "modeId": "build",
+          "providerOptions": {
+            "auto_accept": true
+          },
+          "systemPrompt": "<paseo_voice_mode>\nPaseo voice mode is now off. Ignore any earlier Paseo voice mode instructions in this thread.\n</paseo_voice_mode>",
+          "title": "VS-L2-ORCHESTRATOR"
+        }
+      },
+      {
+        "provider": "nvidia-nim",
+        "sessionId": "ses_d5d02a875ffe80CfA7b30EZkQm",
+        "nativeHandle": "ses_d5d02a875ffe80CfA7b30EZkQm",
+        "metadata": {
+          "provider": "opencode",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+          "modeId": "build",
+          "providerOptions": {
+            "auto_accept": true
+          },
+          "systemPrompt": "<paseo_voice_mode>\nPaseo voice mode is now off. Ignore any earlier Paseo voice mode instructions in this thread.\n</paseo_voice_mode>",
+          "title": "VS-L2-ORCHESTRATOR"
+        }
+      },
+      {
+        "provider": "minimax-code",
+        "sessionId": "mvs_e55eff522fef4caf942179112ba998c3",
+        "nativeHandle": "mvs_e55eff522fef4caf942179112ba998c3",
+        "metadata": {
+          "provider": "acp",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "m:minimax:MiniMax-M4:v:thinking",
+          "modeId": "default",
+          "systemPrompt": "<paseo_voice_mode>\nPaseo voice mode is now off. Ignore any earlier Paseo voice mode instructions in this thread.\n</paseo_voice_mode>",
+          "title": "Orchestrate L0/L1 work from raw files"
+        }
+      },
+      {
+        "provider": "glm-acp-agent",
+        "sessionId": "7fae446a-235e-435c-80b9-15bcf28d6ede",
+        "nativeHandle": "7fae446a-235e-435c-80b9-15bcf28d6ede",
+        "metadata": {
+          "provider": "acp",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "glm-5.3",
+          "modeId": "bypass_permissions",
+          "thinkingOptionId": "max",
+          "systemPrompt": "<paseo_voice_mode>\nPaseo voice mode is now off. Ignore any earlier Paseo voice mode instructions in this thread.\n</paseo_voice_mode>",
+          "title": "VS-L2-ORCHESTRATOR"
+        }
+      },
+      {
+        "provider": "grok",
+        "sessionId": "01a2a352-4124-7513-8872-cfccdd57c2bf",
+        "nativeHandle": "01a2a352-4124-7513-8872-cfccdd57c2bf",
+        "metadata": {
+          "provider": "acp",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "grok-4.7",
+          "thinkingOptionId": "xhigh",
+          "systemPrompt": "<paseo_voice_mode>\nPaseo voice mode is now off. Ignore any earlier Paseo voice mode instructions in this thread.\n</paseo_voice_mode>",
+          "title": "<chat-history-summary> Chat history from this Paseo conversation before switching from"
+        }
+      },
+      {
+        "provider": "opencode",
+        "sessionId": "ses_d5ca9cd51ffe02IlNsQsx3nNk4",
+        "nativeHandle": "ses_d5ca9cd51ffe02IlNsQsx3nNk4",
+        "metadata": {
+          "provider": "opencode",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "opencode/deepseek-v4.1-flash-free",
+          "modeId": "build",
+          "thinkingOptionId": "max",
+          "providerOptions": {
+            "auto_accept": true
+          },
+          "systemPrompt": "<paseo_voice_mode>\nPaseo voice mode is now off. Ignore any earlier Paseo voice mode instructions in this thread.\n</paseo_voice_mode>",
+          "title": "VS-L2-ORCHESTRATOR"
+        }
+      },
+      {
+        "provider": "minimax-code",
+        "sessionId": "mvs_0961d86140484ac0acbaaad978c8f845",
+        "nativeHandle": "mvs_0961d86140484ac0acbaaad978c8f845",
+        "metadata": {
+          "provider": "acp",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "m:minimax:MiniMax-M4:v:thinking",
+          "modeId": "default",
+          "systemPrompt": "<paseo_voice_mode>\nPaseo voice mode is now off. Ignore any earlier Paseo voice mode instructions in this thread.\n</paseo_voice_mode>",
+          "title": "Resume VS-L2-ORCHESTRATOR session"
+        }
+      },
+      {
+        "provider": "nvidia-nim",
+        "sessionId": "ses_d5c3a3bf8ffeiNNp6Ce5Nq2Btu",
+        "nativeHandle": "ses_d5c3a3bf8ffeiNNp6Ce5Nq2Btu",
+        "metadata": {
+          "provider": "opencode",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "nvidia/moonshotai/kimi-k3.1-pro",
+          "modeId": "build",
+          "providerOptions": {
+            "auto_accept": true
+          },
+          "systemPrompt": "<paseo_voice_mode>\nPaseo voice mode is now off. Ignore any earlier Paseo voice mode instructions in this thread.\n</paseo_voice_mode>",
+          "title": "VS-L2-ORCHESTRATOR"
+        }
+      },
+      {
+        "provider": "minimax-code",
+        "sessionId": "mvs_50df65b63bfe410bb169a858b4fe18c5",
+        "nativeHandle": "mvs_50df65b63bfe410bb169a858b4fe18c5",
+        "metadata": {
+          "provider": "acp",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "m:minimax:MiniMax-M4:v:thinking",
+          "modeId": "default",
+          "systemPrompt": "<paseo_voice_mode>\nPaseo voice mode is now off. Ignore any earlier Paseo voice mode instructions in this thread.\n</paseo_voice_mode>",
+          "title": "Process raw transcripts into L0 and L1"
+        }
+      },
+      {
+        "provider": "nvidia-nim",
+        "sessionId": "ses_d5b48ac2cffeyIi6uy1SgZBWoP",
+        "nativeHandle": "ses_d5b48ac2cffeyIi6uy1SgZBWoP",
+        "metadata": {
+          "provider": "opencode",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "nvidia/moonshotai/kimi-k3.1-pro",
+          "modeId": "build",
+          "providerOptions": {
+            "auto_accept": true
+          },
+          "systemPrompt": "<paseo_voice_mode>\nPaseo voice mode is now off. Ignore any earlier Paseo voice mode instructions in this thread.\n</paseo_voice_mode>",
+          "title": "VS-L2-ORCHESTRATOR"
+        }
+      },
+      {
+        "provider": "minimax-code",
+        "sessionId": "mvs_642a8b21e2ac4c6caeaadeef6cb95298",
+        "nativeHandle": "mvs_642a8b21e2ac4c6caeaadeef6cb95298",
+        "metadata": {
+          "provider": "acp",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "m:minimax:MiniMax-M4:v:thinking",
+          "modeId": "default",
+          "systemPrompt": "<paseo_voice_mode>\nPaseo voice mode is now off. Ignore any earlier Paseo voice mode instructions in this thread.\n</paseo_voice_mode>",
+          "title": "Steer L0/L1 workers through raw files"
+        }
+      },
+      {
+        "provider": "hermes",
+        "sessionId": "plugin:{\"version\":1,\"data\":{\"sessionId\":\"local-fcdbdb3e2cf72e195b7cbc0ac4700c648f773ebf52e8dbd31be58c496022fb90\"}}",
+        "metadata": {
+          "pluginProviderPersistence": {
+            "version": 1,
+            "data": {
+              "sessionId": "local-fcdbdb3e2cf72e195b7cbc0ac4700c648f773ebf52e8dbd31be58c496022fb90"
+            }
+          },
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP"
+        }
+      },
+      {
+        "provider": "minimax-code",
+        "sessionId": "mvs_72cc5bc3ff9a4e29b0c108c713f38947",
+        "nativeHandle": "mvs_72cc5bc3ff9a4e29b0c108c713f38947",
+        "metadata": {
+          "provider": "acp",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "m:minimax:MiniMax-M4:v:thinking",
+          "modeId": "default",
+          "systemPrompt": "<paseo_voice_mode>\nPaseo voice mode is now off. Ignore any earlier Paseo voice mode instructions in this thread.\n</paseo_voice_mode>",
+          "title": "<chat-history-summary> Chat history from this Pase"
+        }
+      },
+      {
+        "provider": "antigravity",
+        "sessionId": "plugin:{\"version\":1,\"data\":{\"sessionId\":\"0ad83c5d-369a-4938-ba92-03e04b12c0db\"}}",
+        "metadata": {
+          "pluginProviderPersistence": {
+            "version": 1,
+            "data": {
+              "sessionId": "0ad83c5d-369a-4938-ba92-03e04b12c0db"
+            }
+          },
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP"
+        }
+      },
+      {
+        "provider": "minimax-code",
+        "sessionId": "mvs_75a7551817db4cd79b174ceb8efe8355",
+        "nativeHandle": "mvs_75a7551817db4cd79b174ceb8efe8355",
+        "metadata": {
+          "provider": "acp",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "m:minimax:MiniMax-M4:v:thinking",
+          "modeId": "default",
+          "systemPrompt": "<paseo_voice_mode>\nPaseo voice mode is now off. Ignore any earlier Paseo voice mode instructions in this thread.\n</paseo_voice_mode>",
+          "title": "VS-L2-ORCHESTRATOR"
+        }
+      },
+      {
+        "provider": "grok",
+        "sessionId": "01a2a978-18aa-7202-9ca3-a8db54dc674a",
+        "nativeHandle": "01a2a978-18aa-7202-9ca3-a8db54dc674a",
+        "metadata": {
+          "provider": "acp",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "grok-4.7",
+          "thinkingOptionId": "xhigh",
+          "systemPrompt": "<paseo_voice_mode>\nPaseo voice mode is now off. Ignore any earlier Paseo voice mode instructions in this thread.\n</paseo_voice_mode>",
+          "title": "L2 restores root sources and rejects L1 closures"
+        }
+      },
+      {
+        "provider": "minimax-code",
+        "sessionId": "mvs_3648134551a74a85810157fa083ec66b",
+        "nativeHandle": "mvs_3648134551a74a85810157fa083ec66b",
+        "metadata": {
+          "provider": "acp",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "m:minimax:MiniMax-M4:v:thinking",
+          "modeId": "default",
+          "systemPrompt": "<paseo_voice_mode>\nPaseo voice mode is now off. Ignore any earlier Paseo voice mode instructions in this thread.\n</paseo_voice_mode>",
+          "title": "Complete protocols from seven MD files"
+        }
+      },
+      {
+        "provider": "grok",
+        "sessionId": "01a2ab6a-4155-7153-9b5e-821166997cc7",
+        "nativeHandle": "01a2ab6a-4155-7153-9b5e-821166997cc7",
+        "metadata": {
+          "provider": "acp",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "grok-4.7",
+          "thinkingOptionId": "xhigh",
+          "systemPrompt": "<paseo_voice_mode>\nPaseo voice mode is now off. Ignore any earlier Paseo voice mode instructions in this thread.\n</paseo_voice_mode>",
+          "title": "L2 monitor ticks and L1 provider recovery"
+        }
+      },
+      {
+        "provider": "minimax-code",
+        "sessionId": "mvs_4472f5f890f2434bafa1b213f6fc3a9d",
+        "nativeHandle": "mvs_4472f5f890f2434bafa1b213f6fc3a9d",
+        "metadata": {
+          "provider": "acp",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "m:minimax:MiniMax-M4:v:thinking",
+          "modeId": "default",
+          "systemPrompt": "<paseo_voice_mode>\nPaseo voice mode is now off. Ignore any earlier Paseo voice mode instructions in this thread.\n</paseo_voice_mode>",
+          "title": "Explain the useless markdown files"
+        }
+      },
+      {
+        "provider": "opencode",
+        "sessionId": "ses_d537ee07effeFx1QAfkZw2T4j1",
+        "nativeHandle": "ses_d537ee07effeFx1QAfkZw2T4j1",
+        "metadata": {
+          "provider": "opencode",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "nvidia/moonshotai/kimi-k3.1-pro",
+          "modeId": "build",
+          "thinkingOptionId": "max",
+          "providerOptions": {
+            "auto_accept": true
+          },
+          "systemPrompt": "<paseo_voice_mode>\nPaseo voice mode is now off. Ignore any earlier Paseo voice mode instructions in this thread.\n</paseo_voice_mode>",
+          "title": "VS-L2-ORCHESTRATOR"
+        }
+      },
+      {
+        "provider": "minimax-code",
+        "sessionId": "mvs_8f76529fc22944bd8a26b66e72e61cb9",
+        "nativeHandle": "mvs_8f76529fc22944bd8a26b66e72e61cb9",
+        "metadata": {
+          "provider": "acp",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "m:minimax:MiniMax-M4:v:thinking",
+          "modeId": "default",
+          "systemPrompt": "<paseo_voice_mode>\nPaseo voice mode is now off. Ignore any earlier Paseo voice mode instructions in this thread.\n</paseo_voice_mode>",
+          "title": "Locate final delivery docs and manifest"
+        }
+      },
+      {
+        "provider": "antigravity",
+        "sessionId": "plugin:{\"version\":1,\"data\":{\"sessionId\":\"05dd201f-ec7d-4394-8d25-1c740befb92b\"}}",
+        "metadata": {
+          "pluginProviderPersistence": {
+            "version": 1,
+            "data": {
+              "sessionId": "05dd201f-ec7d-4394-8d25-1c740befb92b"
+            }
+          },
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP"
+        }
+      },
+      {
+        "provider": "nvidia-nim",
+        "sessionId": "ses_d5342053bffeakPKr8aATY5P0J",
+        "nativeHandle": "ses_d5342053bffeakPKr8aATY5P0J",
+        "metadata": {
+          "provider": "opencode",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "nvidia/z-ai/glm-5.3-flash",
+          "modeId": "build",
+          "providerOptions": {
+            "auto_accept": true
+          },
+          "systemPrompt": "<paseo_voice_mode>\nPaseo voice mode is now off. Ignore any earlier Paseo voice mode instructions in this thread.\n</paseo_voice_mode>",
+          "title": "VS-L2-ORCHESTRATOR"
+        }
+      },
+      {
+        "provider": "minimax-code",
+        "sessionId": "mvs_702b71a328494e8eae6f791b195a2bd9",
+        "nativeHandle": "mvs_702b71a328494e8eae6f791b195a2bd9",
+        "metadata": {
+          "provider": "acp",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "m:minimax:MiniMax-M4:v:thinking",
+          "modeId": "default",
+          "systemPrompt": "<paseo_voice_mode>\nPaseo voice mode is now off. Ignore any earlier Paseo voice mode instructions in this thread.\n</paseo_voice_mode>",
+          "title": "Take new zip n ramp man"
+        }
+      },
+      {
+        "provider": "nvidia-nim",
+        "sessionId": "ses_d51a17a23ffekVYDIs4PKK5mff",
+        "nativeHandle": "ses_d51a17a23ffekVYDIs4PKK5mff",
+        "metadata": {
+          "provider": "opencode",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "nvidia/z-ai/glm-5.3-flash",
+          "modeId": "build",
+          "providerOptions": {
+            "auto_accept": true
+          },
+          "systemPrompt": "<paseo_voice_mode>\nPaseo voice mode is now off. Ignore any earlier Paseo voice mode instructions in this thread.\n</paseo_voice_mode>",
+          "title": "VS-L2-ORCHESTRATOR"
+        }
+      },
+      {
+        "provider": "minimax-code",
+        "sessionId": "mvs_f629ce8aff6d4434a308d6fa2f14181c",
+        "nativeHandle": "mvs_f629ce8aff6d4434a308d6fa2f14181c",
+        "metadata": {
+          "provider": "acp",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "m:minimax:MiniMax-M4:v:thinking",
+          "modeId": "default",
+          "systemPrompt": "<paseo_voice_mode>\nPaseo voice mode is now off. Ignore any earlier Paseo voice mode instructions in this thread.\n</paseo_voice_mode>",
+          "title": "Organize sources and update VS-L2-ORCHESTRATOR"
+        }
+      },
+      {
+        "provider": "nvidia-nim",
+        "sessionId": "ses_d4e865040ffeg5AoRBJdLcwWGf",
+        "nativeHandle": "ses_d4e865040ffeg5AoRBJdLcwWGf",
+        "metadata": {
+          "provider": "opencode",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+          "modeId": "build",
+          "providerOptions": {
+            "auto_accept": true
+          },
+          "systemPrompt": "<paseo_voice_mode>\nPaseo voice mode is now off. Ignore any earlier Paseo voice mode instructions in this thread.\n</paseo_voice_mode>",
+          "title": "VS-L2-ORCHESTRATOR"
+        }
+      },
+      {
+        "provider": "opencode",
+        "sessionId": "ses_d4e80fc2cffeSR6On88BTRA3JW",
+        "nativeHandle": "ses_d4e80fc2cffeSR6On88BTRA3JW",
+        "metadata": {
+          "provider": "opencode",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "freellmapi/nemotron-3-ultra-550b",
+          "modeId": "build",
+          "thinkingOptionId": "default",
+          "providerOptions": {
+            "auto_accept": true
+          },
+          "systemPrompt": "<paseo_voice_mode>\nPaseo voice mode is now off. Ignore any earlier Paseo voice mode instructions in this thread.\n</paseo_voice_mode>",
+          "title": "VS-L2-ORCHESTRATOR"
+        }
+      },
+      {
+        "provider": "minimax-code",
+        "sessionId": "mvs_b8a79f2221b448849d93ec4929cf154a",
+        "nativeHandle": "mvs_b8a79f2221b448849d93ec4929cf154a",
+        "metadata": {
+          "provider": "acp",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "m:minimax:MiniMax-M4:v:thinking",
+          "modeId": "default",
+          "systemPrompt": "<paseo_voice_mode>\nPaseo voice mode is now off. Ignore any earlier Paseo voice mode instructions in this thread.\n</paseo_voice_mode>",
+          "title": "Integrate new sources and refresh memory"
+        }
+      },
+      {
+        "provider": "hermes",
+        "sessionId": "plugin:{\"version\":1,\"data\":{\"sessionId\":\"local-a5f1763bb190ee46549c4a1625ca718f0ac79e378f1cbcabb532d114148ff1a4\"}}",
+        "metadata": {
+          "pluginProviderPersistence": {
+            "version": 1,
+            "data": {
+              "sessionId": "local-a5f1763bb190ee46549c4a1625ca718f0ac79e378f1cbcabb532d114148ff1a4"
+            }
+          },
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP"
+        }
+      },
+      {
+        "provider": "opencode",
+        "sessionId": "ses_d4cdfbca6ffebh2tN5IYnaFsXA",
+        "nativeHandle": "ses_d4cdfbca6ffebh2tN5IYnaFsXA",
+        "metadata": {
+          "provider": "opencode",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+          "modeId": "build",
+          "thinkingOptionId": "high",
+          "providerOptions": {
+            "auto_accept": true
+          },
+          "systemPrompt": "<paseo_voice_mode>\nPaseo voice mode is now off. Ignore any earlier Paseo voice mode instructions in this thread.\n</paseo_voice_mode>",
+          "title": "VS-L2-ORCHESTRATOR"
+        }
+      },
+      {
+        "provider": "minimax-code",
+        "sessionId": "mvs_3ce2e814046a4937bf48e5a6abdf8e50",
+        "nativeHandle": "mvs_3ce2e814046a4937bf48e5a6abdf8e50",
+        "metadata": {
+          "provider": "acp",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "m:minimax:MiniMax-M4:v:thinking",
+          "modeId": "default",
+          "systemPrompt": "<paseo_voice_mode>\nPaseo voice mode is now off. Ignore any earlier Paseo voice mode instructions in this thread.\n</paseo_voice_mode>",
+          "title": "Update MD transcripts and copy to Desktop"
+        }
+      },
+      {
+        "provider": "hermes",
+        "sessionId": "plugin:{\"version\":1,\"data\":{\"sessionId\":\"local-fa1390b3e6b133bb62a320b3f0edf372c05871075d102e6aee86930b85260208\"}}",
+        "metadata": {
+          "pluginProviderPersistence": {
+            "version": 1,
+            "data": {
+              "sessionId": "local-fa1390b3e6b133bb62a320b3f0edf372c05871075d102e6aee86930b85260208"
+            }
+          },
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP"
+        }
+      },
+      {
+        "provider": "minimax-code",
+        "sessionId": "mvs_f7e9b91b28434ac3a4e98405b8b598be",
+        "nativeHandle": "mvs_f7e9b91b28434ac3a4e98405b8b598be",
+        "metadata": {
+          "provider": "acp",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "m:minimax:MiniMax-M4:v:thinking",
+          "modeId": "default",
+          "systemPrompt": "<paseo_voice_mode>\nPaseo voice mode is now off. Ignore any earlier Paseo voice mode instructions in this thread.\n</paseo_voice_mode>",
+          "title": "<chat-history-summary> Chat history from this Pase"
+        }
+      },
+      {
+        "provider": "opencode",
+        "sessionId": "ses_d4b6c2b8effe7UmRbL1IPe5wJE",
+        "nativeHandle": "ses_d4b6c2b8effe7UmRbL1IPe5wJE",
+        "metadata": {
+          "provider": "opencode",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "nvidia/z-ai/glm-5.3-flash",
+          "modeId": "build",
+          "thinkingOptionId": "default",
+          "providerOptions": {
+            "auto_accept": true
+          },
+          "systemPrompt": "<paseo_voice_mode>\nPaseo voice mode is now off. Ignore any earlier Paseo voice mode instructions in this thread.\n</paseo_voice_mode>",
+          "title": "VS-L2-ORCHESTRATOR"
+        }
+      }
+    ],
+    "resumeOnStartup": false,
+    "_path": "/Users/srujansai/.paseo/agents/Users-srujansai-Desktop-VS R&D CP/2a3aa31c-bfa3-4bac-8c7e-f7277890d696.json"
+  },
+  {
+    "id": "5e9fa995-f2b2-4fcc-9efa-96e3cc6059be",
+    "provider": "opencode",
+    "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+    "workspaceId": "wks_5ea7ef57c382815c",
+    "createdAt": "2026-12-26T17:55:08.053Z",
+    "updatedAt": "2026-12-26T18:14:33.723Z",
+    "lastActivityAt": "2026-12-26T18:14:33.723Z",
+    "lastUserMessageAt": null,
+    "title": "L1-SB — P05 Ledger (continuation)",
+    "labels": {
+      "paseo.parent-agent-id": "2a3aa31c-bfa3-4bac-8c7e-f7277890d696"
+    },
+    "metadata": {},
+    "lastStatus": "closed",
+    "lastModeId": "build",
+    "config": {
+      "modeId": "build",
+      "model": "freellmapi/claude-opus-4-5"
+    },
+    "runtimeInfo": {
+      "provider": "opencode",
+      "sessionId": "ses_d4c82038cffea4iyqOkicnWzXq",
+      "model": "freellmapi/claude-opus-4-5",
+      "thinkingOptionId": "default",
+      "modeId": "build"
+    },
+    "controls": [
+      {
+        "type": "toggle",
+        "key": "auto_accept",
+        "label": "Auto-accept"
+      }
+    ],
+    "persistence": {
+      "provider": "opencode",
+      "sessionId": "ses_d4c82038cffea4iyqOkicnWzXq",
+      "nativeHandle": "ses_d4c82038cffea4iyqOkicnWzXq",
+      "metadata": {
+        "provider": "opencode",
+        "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+        "model": "freellmapi/claude-opus-4-5",
+        "title": "L1-SB — P05 Ledger (continuation)"
+      }
+    },
+    "sessionMetrics": [
+      {
+        "label": "Tokens",
+        "value": "520.5K ↑ · 3.7K ↓"
+      },
+      {
+        "label": "Cache (last reply)",
+        "value": "0%"
+      }
+    ],
+    "lastSettledTurnId": "b8f6f711-230a-48c9-85ef-90393e5b9757",
+    "requiresAttention": true,
+    "attentionReason": "finished",
+    "attentionTimestamp": "2026-12-26T18:14:33.723Z",
+    "internal": false,
+    "resumeOnStartup": false,
+    "_path": "/Users/srujansai/.paseo/agents/Users-srujansai-Desktop-VS R&D CP/5e9fa995-f2b2-4fcc-9efa-96e3cc6059be.json"
+  },
+  {
+    "id": "d2b0e11f-1da6-4649-8781-02e7fd690ffb",
+    "provider": "minimax-code",
+    "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+    "workspaceId": "wks_5ea7ef57c382815c",
+    "createdAt": "2026-12-17T13:58:18.936Z",
+    "updatedAt": "2026-12-27T08:30:25.808Z",
+    "lastActivityAt": "2026-12-27T08:30:25.808Z",
+    "lastUserMessageAt": "2026-12-27T08:23:22.987Z",
+    "title": "man u ar ejust l2 clon eu ar eisolated u dotn need to connet",
+    "labels": {},
+    "metadata": {},
+    "lastStatus": "idle",
+    "lastModeId": "default",
+    "config": {
+      "modeId": "default",
+      "model": "m:minimax:MiniMax-M4:v:thinking",
+      "providerOptions": {
+        "auto_accept": true
+      }
+    },
+    "runtimeInfo": {
+      "provider": "minimax-code",
+      "sessionId": "mvs_1523ba72191248bbbcb169600f761c0e",
+      "model": "m:minimax:MiniMax-M4:v:thinking",
+      "thinkingOptionId": "max",
+      "modeId": "default",
+      "extra": {
+        "title": "man u ar ejust l2 clon eu ar eisolated u dotn need to connet",
+        "updatedAt": "2026-12-27T08:30:25.405Z"
+      }
+    },
+    "controls": [
+      {
+        "type": "toggle",
+        "key": "auto_accept",
+        "label": "Auto Accept",
+        "description": "Automatically approves ACP permission prompts.",
+        "tooltip": "Auto accept permission prompts",
+        "icon": "shield-check"
+      }
+    ],
+    "persistence": {
+      "provider": "minimax-code",
+      "sessionId": "mvs_1523ba72191248bbbcb169600f761c0e",
+      "nativeHandle": "mvs_1523ba72191248bbbcb169600f761c0e",
+      "metadata": {
+        "provider": "acp",
+        "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+        "model": "m:minimax:MiniMax-M4:v:thinking",
+        "modeId": "default",
+        "title": "man u ar ejust l2 clon eu ar eisolated u dotn need to connet"
+      }
+    },
+    "lastSettledTurnId": "8ff3a33b-25c7-4a47-b3c2-f03379987f5a",
+    "requiresAttention": false,
+    "attentionReason": null,
+    "attentionTimestamp": null,
+    "internal": false,
+    "archivedAt": null,
+    "previousSessions": [
+      {
+        "provider": "grok",
+        "sessionId": "01a2844b-eee0-7572-902d-167eaf1040c2",
+        "nativeHandle": "01a2844b-eee0-7572-902d-167eaf1040c2",
+        "metadata": {
+          "provider": "acp",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "grok-4.7",
+          "thinkingOptionId": "xhigh",
+          "title": "Workspace End-to-End Reconstruction Protocol Blueprint"
+        }
+      },
+      {
+        "provider": "minimax-code",
+        "sessionId": "mvs_af377d86c1804519a3e1944bc86bf59b",
+        "nativeHandle": "mvs_af377d86c1804519a3e1944bc86bf59b",
+        "metadata": {
+          "provider": "acp",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "m:minimax:MiniMax-M4:v:thinking",
+          "modeId": "default",
+          "title": "man u ar ejust l2 clon eu ar eisolated u dotn need to connet"
+        }
+      },
+      {
+        "provider": "opencode",
+        "sessionId": "ses_d5c39dd91ffez1Ouofve5UyKgD",
+        "nativeHandle": "ses_d5c39dd91ffez1Ouofve5UyKgD",
+        "metadata": {
+          "provider": "opencode",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "opencode/subq-savant-1.4-free",
+          "modeId": "build",
+          "thinkingOptionId": "max",
+          "providerOptions": {
+            "auto_accept": true
+          },
+          "title": "man u ar ejust l2 clon eu ar eisolated u dotn need to connet"
+        }
+      },
+      {
+        "provider": "minimax-code",
+        "sessionId": "mvs_6ae1ee61c99c47d7b945558cfdcfa74d",
+        "nativeHandle": "mvs_6ae1ee61c99c47d7b945558cfdcfa74d",
+        "metadata": {
+          "provider": "acp",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "m:minimax:MiniMax-M4:v:thinking",
+          "modeId": "default",
+          "title": "Create Execution 05 evolution report"
+        }
+      },
+      {
+        "provider": "glm-acp-agent",
+        "sessionId": "4dcfd0a2-2a27-4a5e-b1fc-94a28dcb2eda",
+        "nativeHandle": "4dcfd0a2-2a27-4a5e-b1fc-94a28dcb2eda",
+        "metadata": {
+          "provider": "acp",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "glm-5.3",
+          "modeId": "bypass_permissions",
+          "thinkingOptionId": "max",
+          "title": "man u ar ejust l2 clon eu ar eisolated u dotn need to connet"
+        }
+      },
+      {
+        "provider": "opencode",
+        "sessionId": "ses_d58406085ffeTOZX4Lo76yMwZ6",
+        "nativeHandle": "ses_d58406085ffeTOZX4Lo76yMwZ6",
+        "metadata": {
+          "provider": "opencode",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "freellmapi/free-router",
+          "modeId": "build",
+          "thinkingOptionId": "default",
+          "providerOptions": {
+            "auto_accept": true
+          },
+          "title": "man u ar ejust l2 clon eu ar eisolated u dotn need to connet"
+        }
+      },
+      {
+        "provider": "minimax-code",
+        "sessionId": "mvs_cf453e22a0a2479fa4ba5a79db6e07e5",
+        "nativeHandle": "mvs_cf453e22a0a2479fa4ba5a79db6e07e5",
+        "metadata": {
+          "provider": "acp",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "m:minimax:MiniMax-M4:v:thinking",
+          "modeId": "default",
+          "title": "man u ar ejust l2 clon eu ar eisolated u dotn need to connet"
+        }
+      },
+      {
+        "provider": "grok",
+        "sessionId": "01a2a918-8eb8-73b1-907c-05683d60faed",
+        "nativeHandle": "01a2a918-8eb8-73b1-907c-05683d60faed",
+        "metadata": {
+          "provider": "acp",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "grok-4.7",
+          "thinkingOptionId": "xhigh",
+          "title": "Execution 09 fail-closed artifact inventory selector"
+        }
+      },
+      {
+        "provider": "minimax-code",
+        "sessionId": "mvs_19d87b2f85684c1f9cefde573d891e11",
+        "nativeHandle": "mvs_19d87b2f85684c1f9cefde573d891e11",
+        "metadata": {
+          "provider": "acp",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "model": "m:minimax:MiniMax-M4:v:thinking",
+          "modeId": "default",
+          "title": "man u ar ejust l2 clon eu ar eisolated u dotn need to connet"
+        }
+      },
+      {
+        "provider": "claude",
+        "sessionId": "39bfe92b-3329-454d-8dfa-5c7d2e538e20",
+        "nativeHandle": "39bfe92b-3329-454d-8dfa-5c7d2e538e20",
+        "metadata": {
+          "provider": "claude",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "modeId": "bypassPermissions",
+          "model": "auto",
+          "title": "man u ar ejust l2 clon eu ar eisolated u dotn need to connet",
+          "thinkingOptionId": "max",
+          "claudePromptSnapshot": {
+            "sessionId": "39bfe92b-3329-454d-8dfa-5c7d2e538e20",
+            "appendHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      }
+    ],
+    "resumeOnStartup": false,
+    "_path": "/Users/srujansai/.paseo/agents/Users-srujansai-Desktop-VS R&D CP/d2b0e11f-1da6-4649-8781-02e7fd690ffb.json"
+  },
+  {
+    "id": "e0aedde9-2195-485d-b43a-b8d10bd936c3",
+    "provider": "opencode",
+    "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+    "workspaceId": "wks_5ea7ef57c382815c",
+    "createdAt": "2026-12-23T14:28:03.493Z",
+    "updatedAt": "2026-12-27T01:37:12.250Z",
+    "lastActivityAt": "2026-12-27T01:37:12.250Z",
+    "lastUserMessageAt": "2026-12-26T23:26:17.356Z",
+    "title": "L1-SB — Media Second Brain (P05)",
+    "labels": {
+      "level": "L1",
+      "role": "L1-SB",
+      "project": "p05_media_second_brain",
+      "lane": "SECOND_BRAIN",
+      "paseo.parent-server-id": "srv_DOdAefYt73o6",
+      "paseo.parent-agent-id": "2a3aa31c-bfa3-4bac-8c7e-f7277890d696",
+      "paseo.open-agent-tab.cid_c44dcb42c0fe46c88ec402bedc61d309": "true"
+    },
+    "metadata": {},
+    "lastStatus": "closed",
+    "lastModeId": "build",
+    "config": {
+      "modeId": "build",
+      "model": "freellmapi/claude-sonnet-4-5",
+      "providerOptions": {
+        "auto_accept": true
+      }
+    },
+    "runtimeInfo": {
+      "provider": "opencode",
+      "sessionId": "ses_d5cb2acf5ffeZfVXFX1x0RiSHa",
+      "model": "freellmapi/claude-sonnet-4-5",
+      "thinkingOptionId": "default",
+      "modeId": "build"
+    },
+    "controls": [
+      {
+        "type": "toggle",
+        "key": "auto_accept",
+        "label": "Auto-accept"
+      }
+    ],
+    "persistence": {
+      "provider": "opencode",
+      "sessionId": "ses_d5cb2acf5ffeZfVXFX1x0RiSHa",
+      "nativeHandle": "ses_d5cb2acf5ffeZfVXFX1x0RiSHa",
+      "metadata": {
+        "provider": "opencode",
+        "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+        "modeId": "build",
+        "model": "freellmapi/claude-sonnet-4-5",
+        "title": "L1-SB — Media Second Brain (P05)",
+        "providerOptions": {
+          "auto_accept": true
+        }
+      }
+    },
+    "sessionMetrics": [
+      {
+        "label": "Tokens",
+        "value": "19.0M ↑ · 346.6K ↓"
+      },
+      {
+        "label": "Cache (last reply)",
+        "value": "97%",
+        "tone": "ok"
+      }
+    ],
+    "lastSettledTurnId": "971b8705-9c9e-448b-b84e-1b2d139d8411",
+    "requiresAttention": true,
+    "attentionReason": "finished",
+    "attentionTimestamp": "2026-12-27T01:37:12.250Z",
+    "internal": false,
+    "resumeOnStartup": false,
+    "_path": "/Users/srujansai/.paseo/agents/Users-srujansai-Desktop-VS R&D CP/e0aedde9-2195-485d-b43a-b8d10bd936c3.json"
+  },
+  {
+    "id": "e65a08ad-6ce1-439b-8d57-d5461cbea5a3",
+    "provider": "nvidia-nim",
+    "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+    "workspaceId": "wks_5ea7ef57c382815c",
+    "createdAt": "2026-12-26T17:16:25.752Z",
+    "updatedAt": "2026-12-26T17:16:26.203Z",
+    "lastActivityAt": "2026-12-26T17:16:26.203Z",
+    "lastUserMessageAt": null,
+    "title": "L1-MED — Medical Dataset (close, NIM recovery 2)",
+    "labels": {
+      "paseo.parent-agent-id": "2a3aa31c-bfa3-4bac-8c7e-f7277890d696"
+    },
+    "metadata": {},
+    "lastStatus": "closed",
+    "lastModeId": "build",
+    "config": {
+      "modeId": "build",
+      "model": "nvidia/z-ai/glm-5.3-flash"
+    },
+    "runtimeInfo": {
+      "provider": "nvidia-nim",
+      "sessionId": "ses_d4ca57301ffeQVm421ODidhHWj",
+      "model": "nvidia/z-ai/glm-5.3-flash",
+      "thinkingOptionId": "default",
+      "modeId": "build"
+    },
+    "controls": [
+      {
+        "type": "toggle",
+        "key": "auto_accept",
+        "label": "Auto-accept"
+      }
+    ],
+    "persistence": {
+      "provider": "nvidia-nim",
+      "sessionId": "ses_d4ca57301ffeQVm421ODidhHWj",
+      "nativeHandle": "ses_d4ca57301ffeQVm421ODidhHWj",
+      "metadata": {
+        "provider": "opencode",
+        "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+        "model": "nvidia/z-ai/glm-5.3-flash",
+        "title": "L1-MED — Medical Dataset (close, NIM recovery 2)"
+      }
+    },
+    "lastError": "Authorization failed",
+    "lastSettledTurnId": "51be6f2e-0c93-4eca-b246-f75d23a5df76",
+    "requiresAttention": true,
+    "attentionReason": "error",
+    "attentionTimestamp": "2026-12-26T17:16:26.203Z",
+    "internal": false,
+    "resumeOnStartup": false,
+    "_path": "/Users/srujansai/.paseo/agents/Users-srujansai-Desktop-VS R&D CP/e65a08ad-6ce1-439b-8d57-d5461cbea5a3.json"
+  },
+  {
+    "id": "f5c9e4f3-0e50-491b-ab29-7a92f52062d3",
+    "provider": "nvidia-nim",
+    "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+    "workspaceId": "wks_5ea7ef57c382815c",
+    "createdAt": "2026-12-26T17:15:32.764Z",
+    "updatedAt": "2026-12-26T17:15:33.316Z",
+    "lastActivityAt": "2026-12-26T17:15:33.316Z",
+    "lastUserMessageAt": null,
+    "title": "L1-MED — Medical Dataset (close, NIM recovery)",
+    "labels": {
+      "paseo.parent-agent-id": "2a3aa31c-bfa3-4bac-8c7e-f7277890d696"
+    },
+    "metadata": {},
+    "lastStatus": "closed",
+    "lastModeId": "build",
+    "config": {
+      "modeId": "build",
+      "model": "nvidia/z-ai/glm-5.3-flash"
+    },
+    "runtimeInfo": {
+      "provider": "nvidia-nim",
+      "sessionId": "ses_d4ca64333ffeIyj5yK2EQ6lYLi",
+      "model": "nvidia/z-ai/glm-5.3-flash",
+      "thinkingOptionId": "default",
+      "modeId": "build"
+    },
+    "controls": [
+      {
+        "type": "toggle",
+        "key": "auto_accept",
+        "label": "Auto-accept"
+      }
+    ],
+    "persistence": {
+      "provider": "nvidia-nim",
+      "sessionId": "ses_d4ca64333ffeIyj5yK2EQ6lYLi",
+      "nativeHandle": "ses_d4ca64333ffeIyj5yK2EQ6lYLi",
+      "metadata": {
+        "provider": "opencode",
+        "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+        "model": "nvidia/z-ai/glm-5.3-flash",
+        "title": "L1-MED — Medical Dataset (close, NIM recovery)"
+      }
+    },
+    "lastError": "Authorization failed",
+    "lastSettledTurnId": "ea201708-8e6c-4c3b-b41d-64533e4513a7",
+    "requiresAttention": true,
+    "attentionReason": "error",
+    "attentionTimestamp": "2026-12-26T17:15:33.316Z",
+    "internal": false,
+    "resumeOnStartup": false,
+    "_path": "/Users/srujansai/.paseo/agents/Users-srujansai-Desktop-VS R&D CP/f5c9e4f3-0e50-491b-ab29-7a92f52062d3.json"
+  },
+  {
+    "id": "f6d10da1-3a2a-4c81-8fd8-655be1715ccd",
+    "provider": "opencode",
+    "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+    "workspaceId": "wks_5ea7ef57c382815c",
+    "createdAt": "2026-12-26T08:07:18.481Z",
+    "updatedAt": "2026-12-26T08:07:29.861Z",
+    "lastActivityAt": "2026-12-26T08:07:29.861Z",
+    "lastUserMessageAt": null,
+    "title": "P05 VC1 Close-Out — Verify & Record Measured State",
+    "labels": {
+      "paseo.parent-server-id": "srv_DOdAefYt73o6",
+      "paseo.parent-agent-id": "e0aedde9-2195-485d-b43a-b8d10bd936c3"
+    },
+    "metadata": {},
+    "lastStatus": "closed",
+    "lastModeId": "build",
+    "config": {
+      "modeId": "build",
+      "model": "freellmapi/auto",
+      "providerOptions": {
+        "auto_accept": true
+      }
+    },
+    "runtimeInfo": {
+      "provider": "opencode",
+      "sessionId": "ses_d4e9c2f4affeMrj5AM71jAQEf0",
+      "model": "freellmapi/auto",
+      "thinkingOptionId": "default",
+      "modeId": "build"
+    },
+    "controls": [
+      {
+        "type": "toggle",
+        "key": "auto_accept",
+        "label": "Auto-accept"
+      }
+    ],
+    "persistence": {
+      "provider": "opencode",
+      "sessionId": "ses_d4e9c2f4affeMrj5AM71jAQEf0",
+      "nativeHandle": "ses_d4e9c2f4affeMrj5AM71jAQEf0",
+      "metadata": {
+        "provider": "opencode",
+        "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+        "modeId": "build",
+        "model": "freellmapi/auto",
+        "title": "P05 VC1 Close-Out — Verify & Record Measured State",
+        "providerOptions": {
+          "auto_accept": true
+        }
+      }
+    },
+    "sessionMetrics": [
+      {
+        "label": "Tokens",
+        "value": "53.7K ↑ · 178 ↓"
+      },
+      {
+        "label": "Cache (last reply)",
+        "value": "0%"
+      }
+    ],
+    "lastSettledTurnId": "a138566d-ca37-4d07-9728-b7b31a1368c1",
+    "requiresAttention": true,
+    "attentionReason": "finished",
+    "attentionTimestamp": "2026-12-26T08:07:29.860Z",
+    "internal": false,
+    "resumeOnStartup": false,
+    "_path": "/Users/srujansai/.paseo/agents/Users-srujansai-Desktop-VS R&D CP/f6d10da1-3a2a-4c81-8fd8-655be1715ccd.json"
+  },
+  {
+    "id": "27d2e12e-290f-41eb-97b6-16a336888e0b",
+    "provider": "opencode",
+    "cwd": "/Users/srujansai/Desktop/ZEE",
+    "workspaceId": "wks_b6bb33db51071719",
+    "createdAt": "2026-12-23T19:51:31.274Z",
+    "updatedAt": "2026-12-26T23:40:18.651Z",
+    "lastActivityAt": "2026-12-26T23:40:18.651Z",
+    "lastUserMessageAt": "2026-12-26T23:38:47.292Z",
+    "title": "L0-B — Theme B TB-V1.3 Execution (recovery)",
+    "labels": {
+      "paseo.parent-server-id": "srv_DOdAefYt73o6",
+      "paseo.parent-agent-id": "1e8cc17e-fe80-4391-850d-0336dc4969ae"
+    },
+    "metadata": {},
+    "lastStatus": "closed",
+    "lastModeId": "build",
+    "config": {
+      "modeId": "build",
+      "model": "freellmapi/claude-sonnet-4-5",
+      "thinkingOptionId": "default",
+      "providerOptions": {
+        "auto_accept": true
+      }
+    },
+    "runtimeInfo": {
+      "provider": "opencode",
+      "sessionId": "ses_d5b8a894dffe2swg4XEae5LzLN",
+      "model": "freellmapi/claude-sonnet-4-5",
+      "thinkingOptionId": "default",
+      "modeId": "build"
+    },
+    "controls": [
+      {
+        "type": "toggle",
+        "key": "auto_accept",
+        "label": "Auto-accept"
+      }
+    ],
+    "persistence": {
+      "provider": "opencode",
+      "sessionId": "ses_d5b8a894dffe2swg4XEae5LzLN",
+      "nativeHandle": "ses_d5b8a894dffe2swg4XEae5LzLN",
+      "metadata": {
+        "provider": "opencode",
+        "cwd": "/Users/srujansai/Desktop/ZEE",
+        "modeId": "build",
+        "model": "freellmapi/claude-sonnet-4-5",
+        "thinkingOptionId": "default",
+        "title": "L0-B — Theme B TB-V1.3 Execution (recovery)",
+        "providerOptions": {
+          "auto_accept": true
+        }
+      }
+    },
+    "sessionMetrics": [
+      {
+        "label": "Tokens",
+        "value": "10.7M ↑ · 309.1K ↓"
+      },
+      {
+        "label": "Cache (last reply)",
+        "value": "0%"
+      }
+    ],
+    "lastSettledTurnId": "575c9ba2-454e-4c4e-ad48-e1271b522f42",
+    "requiresAttention": true,
+    "attentionReason": "finished",
+    "attentionTimestamp": "2026-12-26T23:40:18.651Z",
+    "internal": false,
+    "resumeOnStartup": false,
+    "_path": "/Users/srujansai/.paseo/agents/Users-srujansai-Desktop-ZEE/27d2e12e-290f-41eb-97b6-16a336888e0b.json"
+  },
+  {
+    "id": "bdf8fe12-4701-40c7-81c0-895361fe3acf",
+    "provider": "opencode",
+    "cwd": "/Users/srujansai/Desktop/ZEE",
+    "workspaceId": "wks_b6bb33db51071719",
+    "createdAt": "2026-12-23T14:00:37.091Z",
+    "updatedAt": "2026-12-27T00:28:06.165Z",
+    "lastActivityAt": "2026-12-27T00:28:06.165Z",
+    "lastUserMessageAt": null,
+    "title": "L0-A — Theme A TA-V1.3 Completion",
+    "labels": {
+      "level": "L0",
+      "lane": "TA_V1_3",
+      "role": "L0-A",
+      "project": "zee_theme_a",
+      "paseo.parent-server-id": "srv_DOdAefYt73o6",
+      "paseo.parent-agent-id": "2a3aa31c-bfa3-4bac-8c7e-f7277890d696"
+    },
+    "metadata": {},
+    "lastStatus": "closed",
+    "lastModeId": "build",
+    "config": {
+      "modeId": "build",
+      "model": "freellmapi/claude-sonnet-4-5",
+      "providerOptions": {
+        "auto_accept": true
+      }
+    },
+    "runtimeInfo": {
+      "provider": "opencode",
+      "sessionId": "ses_d5ccbcc3affe7KjqsRa2fP1cFU",
+      "model": "freellmapi/claude-sonnet-4-5",
+      "thinkingOptionId": "default",
+      "modeId": "build"
+    },
+    "controls": [
+      {
+        "type": "toggle",
+        "key": "auto_accept",
+        "label": "Auto-accept"
+      }
+    ],
+    "persistence": {
+      "provider": "opencode",
+      "sessionId": "ses_d5ccbcc3affe7KjqsRa2fP1cFU",
+      "nativeHandle": "ses_d5ccbcc3affe7KjqsRa2fP1cFU",
+      "metadata": {
+        "provider": "opencode",
+        "cwd": "/Users/srujansai/Desktop/ZEE",
+        "model": "freellmapi/claude-sonnet-4-5",
+        "title": "L0-A — Theme A TA-V1.3 Completion",
+        "providerOptions": {
+          "auto_accept": true
+        },
+        "modeId": "build"
+      }
+    },
+    "sessionMetrics": [
+      {
+        "label": "Tokens",
+        "value": "19.0M ↑ · 745.5K ↓"
+      },
+      {
+        "label": "Cache (last reply)",
+        "value": "2%"
+      }
+    ],
+    "lastSettledTurnId": "cca343c0-d67d-49ac-b7de-04e9595c16f7",
+    "requiresAttention": true,
+    "attentionReason": "finished",
+    "attentionTimestamp": "2026-12-26T23:43:50.199Z",
+    "internal": false,
+    "resumeOnStartup": false,
+    "_path": "/Users/srujansai/.paseo/agents/Users-srujansai-Desktop-ZEE/bdf8fe12-4701-40c7-81c0-895361fe3acf.json"
+  },
+  {
+    "id": "c1587e1c-343d-4f99-9a08-fce930838559",
+    "provider": "opencode",
+    "cwd": "/Users/srujansai/Desktop/mediaCell",
+    "workspaceId": "wks_d90968e3bafc9f67",
+    "createdAt": "2026-12-23T14:30:34.547Z",
+    "updatedAt": "2026-12-24T09:03:53.890Z",
+    "lastActivityAt": "2026-12-24T09:03:53.890Z",
+    "lastUserMessageAt": null,
+    "title": "MediaCell L0-MC",
+    "labels": {},
+    "metadata": {},
+    "lastStatus": "closed",
+    "lastModeId": "build",
+    "config": {
+      "modeId": "build",
+      "model": "freellmapi/claude-sonnet-4-5",
+      "providerOptions": {
+        "auto_accept": true
+      }
+    },
+    "runtimeInfo": {
+      "provider": "opencode",
+      "sessionId": "ses_d5cb05f08ffex7GDFtcyNMDkDS",
+      "model": "freellmapi/claude-sonnet-4-5",
+      "thinkingOptionId": "default",
+      "modeId": "build"
+    },
+    "controls": [
+      {
+        "type": "toggle",
+        "key": "auto_accept",
+        "label": "Auto-accept"
+      }
+    ],
+    "persistence": {
+      "provider": "opencode",
+      "sessionId": "ses_d5cb05f08ffex7GDFtcyNMDkDS",
+      "nativeHandle": "ses_d5cb05f08ffex7GDFtcyNMDkDS",
+      "metadata": {
+        "provider": "opencode",
+        "cwd": "/Users/srujansai/Desktop/mediaCell",
+        "modeId": "build",
+        "model": "freellmapi/claude-sonnet-4-5",
+        "title": "MediaCell L0-MC",
+        "providerOptions": {
+          "auto_accept": true
+        }
+      }
+    },
+    "sessionMetrics": [
+      {
+        "label": "Tokens",
+        "value": "15.7M ↑ · 185.8K ↓"
+      },
+      {
+        "label": "Cache (last reply)",
+        "value": "0%"
+      }
+    ],
+    "requiresAttention": false,
+    "attentionReason": null,
+    "attentionTimestamp": null,
+    "internal": false,
+    "lastSettledTurnId": "b72ad82c-81c7-4b3e-b95d-a3f8de9eb138",
+    "resumeOnStartup": false,
+    "_path": "/Users/srujansai/.paseo/agents/Users-srujansai-Desktop-mediaCell/c1587e1c-343d-4f99-9a08-fce930838559.json"
+  }
+]

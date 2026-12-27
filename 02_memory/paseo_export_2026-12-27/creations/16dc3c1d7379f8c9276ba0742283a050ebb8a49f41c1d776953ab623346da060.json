@@ -1,0 +1,138 @@
+{
+  "fingerprint": "REDACTED_BY_VALUE_SHAPE",
+  "inFlight": null,
+  "snapshot": {
+    "kind": "agent",
+    "idempotencyKey": "285aa506-8dea-4a45-a819-554ff2ba8698",
+    "revision": 3,
+    "phase": "completed",
+    "error": null,
+    "workspaceId": "wks_72b93b7cd9670028",
+    "agentId": "d8ee3cb7-1eab-4b29-af57-597eb74f7fb6",
+    "agent": {
+      "id": "d8ee3cb7-1eab-4b29-af57-597eb74f7fb6",
+      "provider": "opencode",
+      "cwd": "/Users/srujansai/Desktop/Med Dataset",
+      "workspaceId": "wks_72b93b7cd9670028",
+      "model": "freellmapi/claude-sonnet-4-5",
+      "thinkingOptionId": null,
+      "effectiveThinkingOptionId": "default",
+      "runtimeInfo": {
+        "provider": "opencode",
+        "sessionId": "ses_d82fa6978ffeE6xqkNpmPPL0RJ",
+        "model": "freellmapi/claude-sonnet-4-5",
+        "thinkingOptionId": "default",
+        "modeId": "build"
+      },
+      "createdAt": "2026-12-16T04:04:07.961Z",
+      "updatedAt": "2026-12-16T04:04:07.991Z",
+      "lastUserMessageAt": null,
+      "status": "running",
+      "activeTurn": {
+        "turnId": "bfd8eec2-99b2-4f5e-a22b-70a8663704a7",
+        "startedAt": "2026-12-16T04:04:07.990Z"
+      },
+      "capabilities": {
+        "supportsStreaming": true,
+        "supportsSessionPersistence": true,
+        "supportsSessionListing": true,
+        "supportsDynamicModes": true,
+        "supportsMcpServers": true,
+        "supportsAppendSystemPrompt": true,
+        "supportsReasoningStream": true,
+        "supportsToolInvocations": true,
+        "supportsRewindBoth": true,
+        "supportsRewindConversation": true,
+        "supportsRewindFiles": false,
+        "supportsActiveTurnSteering": true
+      },
+      "currentModeId": "build",
+      "availableModes": [
+        {
+          "id": "build",
+          "label": "Build",
+          "description": "The default agent. Executes tools based on configured permissions."
+        },
+        {
+          "id": "plan",
+          "label": "Plan",
+          "description": "Read-only agent for exploring the codebase and planning work before implementation."
+        },
+        {
+          "id": "local",
+          "label": "local",
+          "description": "Lightweight local-agent mode for 24GB machines. Fewer tools = smaller prompt = MLX models fit."
+        },
+        {
+          "id": "minus1rc-uni",
+          "label": "minus1rc-uni",
+          "description": "Srujan's replica. Writes in his measured register and enforces his rules. Use for any project when the work is to write, rule, close or reply in his voice. Not a coding agent for general work."
+        },
+        {
+          "id": "notools",
+          "label": "notools",
+          "description": "A pure text-only agent with no tools enabled. For models that don't support tool calling."
+        },
+        {
+          "id": "med-lead",
+          "label": "med-lead",
+          "description": "Lead of one Med Dataset data window (W1, W3, W4). Does its ACTIVE block from harness/PASTES.md and logs PASS/FAIL/BLOCKED."
+        },
+        {
+          "id": "med-research",
+          "label": "med-research",
+          "description": "Research window of the Med Dataset harness (W2). Web research to cards; no data access."
+        }
+      ],
+      "features": [
+        {
+          "type": "toggle",
+          "id": "auto_accept",
+          "label": "Auto-accept",
+          "value": false
+        }
+      ],
+      "options": {},
+      "controls": [
+        {
+          "type": "toggle",
+          "key": "auto_accept",
+          "label": "Auto-accept"
+        }
+      ],
+      "pendingPermissions": [],
+      "persistence": {
+        "provider": "opencode",
+        "sessionId": "ses_d82fa6978ffeE6xqkNpmPPL0RJ",
+        "nativeHandle": "ses_d82fa6978ffeE6xqkNpmPPL0RJ",
+        "metadata": {
+          "provider": "opencode",
+          "cwd": "/Users/srujansai/Desktop/Med Dataset",
+          "modeId": "build",
+          "model": "freellmapi/claude-sonnet-4-5",
+          "title": "MEDICAL-L0 PRESCRIPTION EXECUTION — MD-024"
+        }
+      },
+      "title": "MEDICAL-L0 PRESCRIPTION EXECUTION — MD-024",
+      "labels": {
+        "project": "medical_dataset",
+        "level": "L0",
+        "status": "ACTIVE_PRESCRIPTION_L0",
+        "reports_to": "97ca5254-3dc7-45eb-91d6-a43e59536002",
+        "replaces": "9058c0e8-6db2-41d5-9686-9eb1debdb51f",
+        "packet": "MD-2026-12-16-024",
+        "paseo.parent-agent-id": "97ca5254-3dc7-45eb-91d6-a43e59536002"
+      },
+      "metadata": {},
+      "archivedAt": null,
+      "usageScopeKey": "3c8aff37-a426-4d74-8534-514099a98f09:freellmapi/claude-sonnet-4-5",
+      "requiresAttention": false,
+      "attentionReason": null,
+      "attentionTimestamp": null,
+      "backgroundWork": {
+        "count": 0
+      },
+      "waitingOn": 0
+    }
+  }
+}

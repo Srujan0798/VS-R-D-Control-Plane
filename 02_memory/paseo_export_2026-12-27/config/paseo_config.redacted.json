@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "daemon": {
+    "listen": "127.0.0.1:6767",
+    "enableTerminalAgentHooks": false,
+    "terminalProfiles": [
+      {
+        "id": "profile_mxjayq0w_g7r63c72nxc",
+        "name": "grok",
+        "command": "grok",
+        "args": [
+          "--dangerously-skip-permissions"
+        ]
+      },
+      {
+        "id": "claude",
+        "name": "Claude Code",
+        "command": "claude",
+        "args": [
+          "{{{prompt}}}"
+        ],
+        "icon": "claude"
+      },
+      {
+        "id": "codex",
+        "name": "Codex",
+        "command": "codex",
+        "args": [
+          "{{{prompt}}}"
+        ],
+        "icon": "codex"
+      },
+      {
+        "id": "opencode",
+        "name": "OpenCode",
+        "command": "opencode",
+        "args": [
+          "--prompt={{{prompt}}}"
+        ],
+        "icon": "opencode"
+      }
+    ],
+    "agentProfiles": [
+      {
+        "id": "agent_profile_mx9evk2h_9bg5t9kho0o",
+        "name": "MiniMax-M4",
+        "provider": "opencode",
+        "model": "minimax-coding-plan/MiniMax-M4",
+        "modeId": "build",
+        "thinkingOptionId": "default"
+      },
+      {
+        "id": "agent_profile_mxbdcg6t_zsrkmw58aqn",
+        "name": "GLM-5.3-Flash",
+        "provider": "opencode",
+        "model": "nvidia/z-ai/glm-5.3-flash",
+        "modeId": "build",
+        "thinkingOptionId": "default"
+      }
+    ],
+    "cors": {
+      "allowedOrigins": [
+        "https://app.paseo.sh"
+      ]
+    },
+    "relay": {
+      "enabled": true
+    }
+  },
+  "app": {
+    "baseUrl": "https://app.paseo.sh"
+  },
+  "agents": {
+    "providers": {
+      "glm-acp-agent": {
+        "extends": "acp",
+        "label": "GLM Agent",
+        "description": "ACP agent powered by Zhipu AI's GLM Coding Plan models (glm-5.3, glm-5.3-flash, glm-5-turbo, glm-4.7). Supports streaming, tool calls, mid-session model switching, image input via Z.AI Coding Plan Vision MCP, and session load/fork/resume with on-disk persistence.",
+        "command": [
+          "npx",
+          "-y",
+          "glm-acp-agent@1.15.0"
+        ],
+        "env": {},
+        "shownModels": [
+          "glm-5.3",
+          "glm-5.3-flash",
+          "glm-5-turbo",
+          "glm-4.7"
+        ],
+        "enabled": true
+      },
+      "antigravity": {
+        "enabled": true
+      },
+      "pi": {
+        "enabled": false
+      },
+      "omp": {
+        "enabled": false
+      },
+      "muse": {
+        "enabled": false
+      },
+      "hermes": {
+        "shownModels": [
+          "nous:upstage/solar-mini-4-5:free",
+          "nous:stealth/tinsel-alpha"
+        ],
+        "enabled": true
+      },
+      "minimax-code": {
+        "extends": "acp",
+        "label": "MiniMax Code",
+        "description": "MiniMax's coding agent for the terminal",
+        "command": [
+          "npx",
+          "-y",
+          "-p",
+          "@minimax-ai/code@0.6.13",
+          "mcode",
+          "acp"
+        ],
+        "env": {
+          "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+        },
+        "enabled": true
+      },
+      "grok": {
+        "extends": "acp",
+        "label": "Grok",
+        "description": "xAI's Grok Build agentic coding CLI with plan mode and parallel subagents. Requires a SuperGrok or X Premium+ subscription.",
+        "command": [
+          "grok",
+          "agent",
+          "stdio"
+        ],
+        "env": {},
+        "shownModels": [
+          "grok-4.7",
+          "grok-4.7-build-fast",
+          "grok-4.6",
+          "grok-4.5"
+        ],
+        "enabled": true
+      },
+      "opencode": {
+        "env": {
+          "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+        },
+        "enabled": true
+      },
+      "nvidia-nim": {
+        "extends": "opencode",
+        "label": "NVIDIA NIM (Orc Acc 2 - L2/L1 Only)",
+        "description": "Isolated NVIDIA NIM Account 2 strictly for L2 and L1 only (4 models; no og acc1 collision)",
+        "env": {
+          "XDG_DATA_HOME": "/Users/srujansai/.paseo/nvidia-nim-acc2/data",
+          "XDG_CONFIG_HOME": "/Users/srujansai/.paseo/nvidia-nim-acc2/config",
+          "XDG_STATE_HOME": "/Users/srujansai/.paseo/nvidia-nim-acc2/state",
+          "OPENCODE_CONFIG_DIR": "/Users/srujansai/.paseo/nvidia-nim-acc2/config/opencode",
+          "OPENCODE_DB": "/Users/srujansai/.paseo/nvidia-nim-acc2/data/opencode/opencode.db",
+          "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+        },
+        "models": [
+          {
+            "id": "nvidia/moonshotai/kimi-k3.1-pro",
+            "label": "Kimi K3.1 Pro"
+          },
+          {
+            "id": "nvidia/z-ai/glm-5.3-flash",
+            "label": "GLM-5.3-Flash",
+            "isDefault": true
+          },
+          {
+            "id": "nvidia/minimaxai/minimax-m3.1-flash",
+            "label": "MiniMax-M3.1-Flash"
+          },
+          {
+            "id": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+            "label": "Nemotron 3 Ultra 550B"
+          }
+        ],
+        "shownModels": [
+          "nvidia/moonshotai/kimi-k3.1-pro",
+          "nvidia/z-ai/glm-5.3-flash",
+          "nvidia/minimaxai/minimax-m3.1-flash",
+          "nvidia/nvidia/nemotron-3-ultra-550b-a55b"
+        ],
+        "enabled": true
+      }
+    }
+  },
+  "features": {
+    "voiceMode": {
+      "enabled": true
+    }
+  }
+}

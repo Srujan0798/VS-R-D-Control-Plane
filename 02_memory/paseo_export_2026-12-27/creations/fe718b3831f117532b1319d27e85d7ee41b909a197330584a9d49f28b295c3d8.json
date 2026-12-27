@@ -1,0 +1,122 @@
+{
+  "fingerprint": "REDACTED_BY_VALUE_SHAPE",
+  "inFlight": null,
+  "snapshot": {
+    "kind": "agent",
+    "idempotencyKey": "draft_msg_1796821997832_53n0nept2:p31tgoh43w",
+    "revision": 3,
+    "phase": "completed",
+    "error": null,
+    "workspaceId": "wks_5ea7ef57c382815c",
+    "agentId": "ecd66471-7adb-486c-a65e-ad23c5c5a334",
+    "agent": {
+      "id": "ecd66471-7adb-486c-a65e-ad23c5c5a334",
+      "provider": "opencode",
+      "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+      "workspaceId": "wks_5ea7ef57c382815c",
+      "model": "nvidia/moonshotai/kimi-k3.1-pro",
+      "thinkingOptionId": "max",
+      "effectiveThinkingOptionId": "max",
+      "runtimeInfo": {
+        "provider": "opencode",
+        "sessionId": "ses_da4ca2ac8ffep09ol38ZRqtp25",
+        "model": "nvidia/moonshotai/kimi-k3.1-pro",
+        "thinkingOptionId": "max",
+        "modeId": "build"
+      },
+      "createdAt": "2026-12-09T14:29:44.501Z",
+      "updatedAt": "2026-12-09T14:29:44.511Z",
+      "lastUserMessageAt": null,
+      "status": "running",
+      "activeTurn": {
+        "turnId": "6690ae83-774c-4108-8d73-519fad09232f",
+        "startedAt": "2026-12-09T14:29:44.511Z"
+      },
+      "capabilities": {
+        "supportsStreaming": true,
+        "supportsSessionPersistence": true,
+        "supportsSessionListing": true,
+        "supportsDynamicModes": true,
+        "supportsMcpServers": true,
+        "supportsReasoningStream": true,
+        "supportsToolInvocations": true,
+        "supportsRewindBoth": true,
+        "supportsRewindConversation": true,
+        "supportsRewindFiles": false
+      },
+      "currentModeId": "build",
+      "availableModes": [
+        {
+          "id": "build",
+          "label": "Build",
+          "description": "The default agent. Executes tools based on configured permissions."
+        },
+        {
+          "id": "plan",
+          "label": "Plan",
+          "description": "Read-only agent for exploring the codebase and planning work before implementation."
+        },
+        {
+          "id": "local",
+          "label": "local",
+          "description": "Lightweight local-agent mode for 24GB machines. Fewer tools = smaller prompt = MLX models fit."
+        },
+        {
+          "id": "minus1rc-uni",
+          "label": "minus1rc-uni",
+          "description": "Srujan's replica. Writes in his measured register and enforces his rules. Use for any project when the work is to write, rule, close or reply in his voice. Not a coding agent for general work."
+        },
+        {
+          "id": "notools",
+          "label": "notools",
+          "description": "A pure text-only agent with no tools enabled. For models that don't support tool calling."
+        }
+      ],
+      "features": [
+        {
+          "type": "toggle",
+          "id": "auto_accept",
+          "label": "Auto-accept",
+          "value": true
+        }
+      ],
+      "options": {
+        "auto_accept": true
+      },
+      "controls": [
+        {
+          "type": "toggle",
+          "key": "auto_accept",
+          "label": "Auto-accept"
+        }
+      ],
+      "pendingPermissions": [],
+      "persistence": {
+        "provider": "opencode",
+        "sessionId": "ses_da4ca2ac8ffep09ol38ZRqtp25",
+        "nativeHandle": "ses_da4ca2ac8ffep09ol38ZRqtp25",
+        "metadata": {
+          "provider": "opencode",
+          "cwd": "/Users/srujansai/Desktop/VS R&D CP",
+          "modeId": "build",
+          "model": "nvidia/moonshotai/kimi-k3.1-pro",
+          "thinkingOptionId": "max",
+          "providerOptions": {
+            "auto_accept": true
+          }
+        }
+      },
+      "title": "hey",
+      "labels": {},
+      "metadata": {},
+      "archivedAt": null,
+      "usageScopeKey": "5f470e6d-2ea5-451e-9823-fc36802154af:nvidia/moonshotai/kimi-k3.1-pro",
+      "requiresAttention": false,
+      "attentionReason": null,
+      "attentionTimestamp": null,
+      "backgroundWork": {
+        "count": 0
+      }
+    }
+  }
+}

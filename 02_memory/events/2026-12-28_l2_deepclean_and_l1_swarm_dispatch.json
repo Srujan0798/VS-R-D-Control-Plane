@@ -232,5 +232,23 @@
     "GPU/SSH 100.105.243.101 claim unverified \u2014 no access attempted",
     "P05: owner/L2 to reactivate or authorize L0-SB executor; L1-SB contract fully specified, waiting",
     "SEALED_BASELINE_DB_HASH_MISMATCH: recorded d6b0aa45c75ad764acff36e2841cb19573c46d0e749c1a1b83dece7aae8a6313 vs on-disk dd2dba8e5d933d83434703fa7f6f5d6dd37345a7a1bec67bc48cd17f1b00dfe0 (data/video_index.sqlite3, mtime 27/12 21:50). L1-B re-verified content 180 frames/3 transcripts, no mutation, no deletion. L2 to investigate provenance. Owner decision needed on which hash is authoritative."
-  ]
+  ],
+  "sealed_baseline_provenance_resolution": {
+    "resolved_at": "2026-12-28T04:50:00+05:30",
+    "resolved_by": "VS-L2-ORCHESTRATOR",
+    "verdict": "NOT A CORRUPTION EVENT \u2014 two distinct instances of the accepted index",
+    "evidence": [
+      "d6b0aa45c75ad764acff36e2841cb19573c46d0e749c1a1b83dece7aae8a6313 measured on REMOTE host: next_stage/l1_review/next_round_remote_integrity.log line 2, L1_REMOTE_CHECK_UTC=2026-12-17T06:40:14Z, /home/srujan/zee-video-venv python PID 2678357 port 8101 (Linux paths)",
+      "dd2dba8e5d933d83434703fa7f6f5d6dd37345a7a1bec67bc48cd17f1b00dfe0 measured on LOCAL Mac: data/video_index.sqlite3, mtime 2026-12-27 21:50 (pre-dates L1-B session)",
+      "file sizes differ: remote 1,163,264 B vs local 1,171,456 B \u2014 different files, same logical content (180 frames / 3 transcripts verified on both by L1-B)",
+      "CP evidence (raw.md 63901/63923, NEXT_ROUND_COMPATIBILITY_CONTRACT.json) consistently records d6b0aa45 as the ACCEPTED REMOTE index \u2014 no CP source ever claimed the local copy shared that hash"
+    ],
+    "consequence": [
+      "No mutation, no corruption, no owner-gate breach",
+      "Local copy is a legitimate local instance; treat it as the local index going forward",
+      "TB-V2 build proceeds unblocked \u2014 no gate depended on local==remote hash identity",
+      "Contract INVESTIGATE_PROVENANCE can be closed by L1-B with this resolution"
+    ],
+    "open_owner_question": "If the owner wants the local copy to BE the canonical sealed baseline, say so and a new attestation should be recorded; otherwise remote remains canonical."
+  }
 }

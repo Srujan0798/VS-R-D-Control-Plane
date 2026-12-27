@@ -22,17 +22,17 @@ Supersedes: nothing. Companion to `02_memory/events/2026-12-28_l2_deepclean_and_
 | 6 | **Knowledge graph over video_finder** — AST layer complete: 2,606 nodes / 4,992 edges (deterministic, no LLM); semantic layer partial: 14/39 chunks (25 failed on rate limits — retry agent running now); 17 communities detected | `graphify-out/GRAPH_REPORT.md` + JSONs |
 | 7 | **Model-agnostic provider map verified** (below) and **7-agent swarm dispatched** across all lanes; event logged | `01_portfolio/orca_fleet.json` (updated 03:30) + event JSON (02:32) |
 
-## 2. What's running right now (7 agents, dispatched ~02:30)
+## 2. Swarm results — ALL 7 agents returned, every claim verified against disk (04:40 IST)
 
-1. **L1-B (Video RAG evolution)** — producing the full 100+ query catalogue (`QUERY_CATALOGUE_100.md`) and the TB-V2 L0 contract (`L0_CONTRACT_TB_V2.md`)
-2. **L1-A (Contract OCR)** — evolution memo for Theme A
-3. **L1-SB (Media Second Brain)** — state memo + next moves
-4. **L1-SOUTH (Vault Vision / Hack7)** — read-only state memo
-5. **L1-MED+MC** — closing-lane audit (no PHI)
-6. **RESEARCH** — production-methods fact-check against Google/Azure/Meta public docs → `docs/research/PRODUCTION_METHODS_FACTCHECK_2026-12-28.md`
-7. **GRAPHIFY-retry** — the 25 failed semantic chunks, one at a time with rate-limit discipline
+1. **L1-B (Video RAG)** — DELIVERED: 120-query catalogue (exceeds Vinay's 100+, classes A–H with filter+rank recipes) + complete L0 contract TB-V2.0 (7 deliverables D1–D7, boundaries intact) + V1 re-verified exit 0. **Now dispatching its L0 build wave** (D3 filter engine first, per Vinay's core directive).
+2. **L1-A (Contract OCR)** — DELIVERED: evolution memo. TA-V1.3 live health re-probed OK; TA-V1.4 verified on disk (26/27 gates, NOT deployed). Top finds: 24% prose-grant false negatives, 16.3% value-typing drops on long quotes, OCR latency unbenchmarked.
+3. **L1-SB (Media Second Brain)** — DELIVERED: state memo. All gates re-run clean (verifier 13/13, D5 25/25, domain 14/14, bridge 43/43, frozen eval 17/17). D4 regression live (52 failed); binding constraint: no live L0-SB executor — owner action needed.
+4. **L1-SOUTH (Vault Vision)** — DELIVERED: state memo. Every artifact hash byte-matches the L0 return; core 0.2.0 sealed; G15 gate failure root-caused as gate-policy defect (not damage); memory layer resolved. **L2-caused finding:** the graphify symlink breakage traces to my own uv-cache cleanup during the disk cleanup — disclosed, fix is a code-level verifier policy.
+5. **L1-MED+MC** — DELIVERED (after rewrite; v1 write was agent error, honestly root-caused). Closing audit verified: MED Track 1 closed (63/63 bundle hashes recomputed — L2 independently confirmed), Track 2 owner-gated; MC 1,244/1,244 OK, both ZIPs intact, all owner gates closed. G-PHI untouched.
+6. **RESEARCH** — DELIVERED: production-methods fact-check. Google VI VERIFIED but sunsets Sept 2027 (strengthens self-hosted V2 case); Azure AVI VERIFIED; Twelve Labs/Milvus StructArray corroborate per-shot metadata filtering; SceneRAG/DiscoGraMS/GHR-VQA corroborate the narrative-graph layer; "LGM" is team terminology (cite Zhou et al. Label Graph Module in client docs).
+7. **GRAPHIFY-retry** — PARTIAL: 3/25 chunks recovered (coverage 14/39 → 17/39); a completion agent is now finishing the remaining ~24 in batch mode.
 
-Each returns to a file; every claim gets verified against disk before it enters the record.
+In flight: L1-B's L0 work order + build dispatch, graphify completion, and a raw-corpus extraction agent mining all 93,177 lines of the owner's raw corpus for every Theme-B query/directive ever stated (the "restimulate 2000+ messages" directive).
 
 ## 3. Providers (verified, redacted — no keys printed)
 
@@ -45,7 +45,7 @@ Each returns to a file; every claim gets verified against disk before it enters 
 
 | Client eval function (Vinay, 27/12) | Status |
 |---|---|
-| Shot Search & Mapping | **V1 working and verified on local corpus** (shot-level, 3-channel RRF fusion). V2 adds label filters + LGMs — designed, contract being written now, not built |
+| Shot Search & Mapping | **V1 working and verified on local corpus** (shot-level, 3-channel RRF fusion). V2 adds label filters + LGMs — designed, contract issued, L0 build wave dispatching now |
 | Synopsis Generation 200/400/500 chars | **Designed** (V2 §5); generator not built |
 | Emotion/stakes filters ("labels, not from scratch") | **Designed** per Vinay's directive (V2 §1–2); label workers not built |
 | Narrative graph analysis | **Designed** (V2 §6); not built |

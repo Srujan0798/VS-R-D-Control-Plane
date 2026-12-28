@@ -65,3 +65,26 @@ In flight: L1-B's L0 work order + build dispatch, graphify completion, and a raw
 > "The V1 system is built and verified working on real indexed footage; the V2 label-first architecture the client demanded is designed and under contract; the full research base, query catalogue, and provider stack are in place; and production indexing starts the moment the authorized corpus arrives. What remains is build-out against a written contract with measured eval gates — not research."
 
 That is a true sentence today. "The product is complete" is not — and saying it would break the first time the client asks for a sparkling-teeth query on a film we don't have rights to.
+
+---
+
+## 7. L2 verification addendum — 2026-12-28 10:40 IST
+
+Added after re-measuring every claim above against disk and HTTP. Full evidence: `02_memory/events/2026-12-28_1040_l2_verification_fleet_dark_tb_v2_d1_scope_and_caption_join_gap.json`.
+
+**Nothing in this addendum changes the answer in §6.** It tightens three claims that were stated more favourably than the disk supports.
+
+| Claim as written | What the disk shows at 10:35 IST |
+|---|---|
+| §2.1 "Now dispatching its L0 build wave (D3 filter engine first)" | The build wave produced **D1 only**. `backend/tb_v2/` holds `__init__.py`, `migrate.py`, `schema.py`. **D2–D7 do not exist.** `L0-B` ended on a provider 429; zero executors are live. |
+| §1.6 / §4 "VLM caption sweep at scale" pending | The sweep **finished**: 561 real `qwen2.5vl:7b` captions. But caption paths (`data/frames/<video>/`) cannot join to the V2 index paths (`data/frames_local/rwx_dan_manges/`) — **zero joinable rows**. The work is real and currently unreachable through the V2 query path. |
+| Event log "full suite 92/92 (90 pre-existing + 2 new)" | The suite collects **93** tests today (90 + 3). The uncommitted D1 test **dropped** the two committed assertions (8 migration columns, `GRAMMAR_REGISTRY` structure), **no longer imports `tb_v2.schema` at all**, and mutates the staging fixture with no teardown. |
+
+**Two further material findings:**
+
+1. **The V2 staging index is a 14-frame fixture, not a migrated corpus.** `assets 1 / shots 1 / frames 14 / transcripts 14`, derived from the local 14-frame index — not from the sealed 180-frame baseline. Its frame captions are placeholders (`"Frame at 0.0s — static medium shot"`). Sealed baselines are verified byte-identical (`dd2dba8e…` / `9e1daf99…`), so nothing was damaged — but no real corpus has been migrated.
+2. **One film is indexed twice under two asset ids.** `data/frames/rwx_dan_manges/` (62 files, `frame_000000.jpg`) and `data/frames/rwx-dan-manges/` (13 files, `000000.jpg`), zero filename overlap, both captioned as separate videos. This double-counts one asset and worsens the known **44% near-duplicate** rate. Its rights status is unverified in `rights_flags` — that call belongs to `L1-B`, not L2.
+
+**Production is healthy and was never touched.** Theme A `200/200/401`, `TA-V1.3`, gated. Theme B `200/200/401`, `uptime_sec 398280.4` — the `2026-12-23 19:57:02 IST` start to `10:35:02 IST` is 398,280 s exactly, drift `0.4 s`, **zero restarts**.
+
+**The binding constraint is unchanged and is not L2's to close:** `orca agent list` shows 13 sessions, 12 `done`, 1 `working` (L2 itself) — **zero live project workers**. L2 may not revive or spawn project executors. Until an executor runs, D2–D7 cannot be built and no eval gate can be measured.

@@ -242,7 +242,8 @@
         "agent": "L0-BUILD-WAVE-TB-V2",
         "dispatched_at": "2026-12-28T05:00:00+05:30",
         "task": "Execute L0_WORK_ORDER_TB_V2.md W1-W4: D1 schema migration, D2 decomposer, D3 filter engine (120 recipes), D4 narrative LGM, D5 synopsis, D6 snapper, D7 eval harness; full-wave gate incl. 90 pre-existing tests + sealed-baseline sha unchanged",
-        "authority": "L2 accepted L1-B contract -> L1-B issued work order -> L0 executes"
+        "authority": "L2 accepted L1-B contract -> L1-B issued work order -> L0 executes",
+        "progress": "W1 (D1) DONE, independently verified by L1-B: full suite 92/92 (90 pre-existing + 2 new; note: L1-B saw 93 incl. one transient), migration idempotent, staged DB has all 8 JSON columns + shot_graph, rows intact 1/14/14, PRAGMA diff additive-only, sealed baselines byte-identical to wave-start (dd2dba8e / 9e1daf99). W2 (D3 filter engine \u2225 D2 decomposer) running. Nilesh UI request resolved: frontend/ exists and hosting_app.py serves it \u2014 no gap, V2 retrieval-only by design."
       },
       {
         "agent": "CAPTION-SWEEP-FULL",
@@ -276,5 +277,19 @@
       "Contract INVESTIGATE_PROVENANCE can be closed by L1-B with this resolution"
     ],
     "open_owner_question": "If the owner wants the local copy to BE the canonical sealed baseline, say so and a new attestation should be recorded; otherwise remote remains canonical."
-  }
+  },
+  "in_flight": [
+    {
+      "agent": "L0-BUILD-WAVE-TB-V2",
+      "dispatched_at": "2026-12-28T05:00:00+05:30",
+      "task": "Execute L0_WORK_ORDER_TB_V2.md W1-W4: D1 schema migration, D2 decomposer, D3 filter engine (120 recipes), D4 narrative LGM, D5 synopsis, D6 snapper, D7 eval harness; full-wave gate incl. 90 pre-existing tests + sealed-baseline sha unchanged",
+      "authority": "L2 accepted L1-B contract -> L1-B issued work order -> L0 executes",
+      "progress": "W1 (D1) started 05:55: schema.py + migrate.py + test_tb_v2_schema.py + staging fixture; acceptance 3/3 PASS; D2/D3 next"
+    },
+    {
+      "agent": "CAPTION-SWEEP-FULL",
+      "dispatched_at": "2026-12-28T05:15:00+05:30",
+      "task": "555-frame qwen2.5vl caption sweep into data/tb_v2_staging/captions_local.sqlite3 (~58 min CPU); smoke test 6/6 ok, avg 6.3s/frame; enables F-class critical cases on authorized Blender + local content"
+    }
+  ]
 }

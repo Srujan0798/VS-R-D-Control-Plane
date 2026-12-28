@@ -1,0 +1,137 @@
+{
+  "schema": "vault-stack-l2-event/1",
+  "event_id": "2026-12-28_1040_l2_verification_fleet_dark_tb_v2_d1_scope_and_caption_join_gap",
+  "recorded_at": "2026-12-28T10:40:00+05:30",
+  "recorded_by": "VS-L2-ORCHESTRATOR (Orca session bda7c648-8a28-497e-be3f-09980d6cc3f6, opencode chat, working)",
+  "event_type": "l2_read_only_verification_and_canon_correction",
+  "importers_callers": "Srujan (owner) reads as portfolio truth; L1-B reads the Theme B gaps as its open deliverable list; 06_reports/2026-12-28_STATUS_REPORT_ONE_LAKH_EVIDENCE.md §7 carries the owner-facing addendum.",
+  "summary": "L2 resumed in the opencode harness and re-verified every live claim against disk and HTTP instead of trusting the 03:35-05:55 IST session record. Production is healthy with zero restarts (Theme B uptime matches the 2026-12-23 19:57:02 IST start to 0.4s). The visible Orca fleet is entirely idle: 12 of 13 sessions report done and the only working session is L2 itself, so there are zero live L1/L0 workers. The TB-V2 build wave produced D1 only, and D1 is narrower than the record claims. The 561-frame qwen2.5vl caption sweep finished but its rows cannot join to the V2 index. Three claims in the 28 Dec event log are stale and are corrected here. L2 wrote no project code, dispatched no project worker, routed no model, touched no production, printed no credential, and pushed nothing.",
+  "production_probe_2026_12_28_1035_ist": {
+    "method": "safe unauthenticated GETs only; no restart, cut-over or rollback",
+    "theme_a": {
+      "url": "https://afe7-2401-4900-8ff9-3e83-91f7-a223-fe0f-6d7a.ngrok-free.app",
+      "get_root": 200,
+      "get_api_health": 200,
+      "get_api_runs": 401,
+      "health_body": "{\"ok\":true,\"engine_version\":\"1.1.0\",\"field_schema_version\":\"zee.theme_a.field_schema.v1\",\"release_version\":\"TA-V1.3\",\"access\":\"gated\",\"busy\":{\"running\":0,\"waiting\":0,\"max_waiting\":2},\"budget_seconds\":180.0}",
+      "verdict": "matches expected 200/200/401; TA-V1.3 live, gated, engine frozen 1.1.0"
+    },
+    "theme_b": {
+      "url": "https://ddf9-2401-4900-8ff9-3e83-91f7-a223-fe0f-6d7a.ngrok-free.app",
+      "get_root": 200,
+      "get_healthz": 200,
+      "get_api_health": 401,
+      "health_body": "{\"status\": \"ok\", \"uptime_sec\": 398280.4}",
+      "uptime_arithmetic": "2026-12-23 19:57:02 IST -> 2026-12-28 10:35:02 IST = 398280 s exactly; reported 398280.4 => drift 0.4 s, zero restarts",
+      "verdict": "matches expected 200/200/401; TB-V1.3 live, zero restarts"
+    }
+  },
+  "fleet_state_2026_12_28_1035_ist": {
+    "source": "orca agent list (read-only)",
+    "sessions_total": 13,
+    "working": ["orca_session_id:bda7c648-8a28-497e-be3f-09980d6cc3f6 (VS-L2-ORCHESTRATOR, opencode chat)"],
+    "done": 12,
+    "live_project_workers": 0,
+    "notable_last_replies": {
+      "L0-B (f09aba44-55a3-4b3f-9ee4-306d598f1edb)": "ended on provider 429: 'Request rejected (429) - 5 keys are paused by provider free limits'",
+      "L1-B (b4d6197d-040a-45ff-ba74-6bb8c00df58e)": "states it is NOT running production full-film indexing from MASTER_LEDGER",
+      "L1-SB (11cd3ea9-ba4d-46c7-88e6-04cb29d2763d)": "its P05 restimulate instruction to L0-SB was 'rejected_before_turn'; no ledger ingestion or indexing began",
+      "L0-A (e888b198-a24c-4870-8720-5d63f40af4fd)": "correctly refused production indexing and refused to replace the ledger with demo baselines (boundary held)"
+    },
+    "finding": "Fourth recurrence of the execution-layer-dark pattern recorded in L2_ACTIVE_ORDER.md 0g/0h. A finished executor is not woken again; L2 is forbidden from reviving or spawning project executors, so this is an owner decision, not an L2 fix."
+  },
+  "tb_v2_build_wave_verified_on_disk": {
+    "workspace": "/Users/srujansai/Desktop/ZEE/video_finder",
+    "head": "27c88e2 chore: L0 W1 D1 verified by L1-B (92/92 suite, sealed baselines intact) + Nilesh UI resolution",
+    "uncommitted": ["backend/tb_v2/__init__.py", "backend/tb_v2/schema.py", "tests/test_tb_v2_schema.py"],
+    "files_present": ["backend/tb_v2/__init__.py", "backend/tb_v2/migrate.py", "backend/tb_v2/schema.py", "tests/test_tb_v2_schema.py"],
+    "deliverables_absent": ["D2 intent decomposer", "D3 filter engine (120 recipes)", "D4 narrative LGM", "D5 synopsis generator (200/400/500)", "D6 boundary snapper", "D7 eval harness"],
+    "staging_db": {
+      "path": "data/tb_v2_staging/video_index_v2.sqlite3",
+      "tables": ["assets", "shots", "frames", "transcripts"],
+      "row_counts": {"assets": 1, "shots": 1, "frames": 14, "transcripts": 14},
+      "derived_from": "data/video_index_local.sqlite3 (14-frame local index)",
+      "not_derived_from": "sealed baseline data/video_index.sqlite3 (frames 180 / text_vectors 180 / transcripts 3)",
+      "frame_path_root": "data/frames_local/rwx_dan_manges/",
+      "frame_captions_are_placeholders": "e.g. 'Frame at 0.0s - static medium shot'",
+      "embed_model": "all-MiniLM-L6-v2",
+      "visual_model": "ViT-B-16-SigLIP2/webli"
+    },
+    "sealed_baselines_unchanged": {
+      "data/video_index.sqlite3": "dd2dba8e5d933d83434703fa7f6f5d6dd37345a7a1bec67bc48cd17f1b00dfe0",
+      "data/video_index_local.sqlite3": "9e1daf99a3d75557c4057868328a95b4a9f00b38a31453b4cdae896c00f57e81",
+      "verdict": "both byte-identical to the wave-start hashes claimed in the 28 Dec event; claim holds"
+    },
+    "d1_acceptance_coverage_regression": {
+      "severity": "material",
+      "committed_head_version_asserted": ["migration columns present (labels, characters, interactions, emotions, narrative, model_versions, rights_flags, intent_version)", "GRAMMAR_REGISTRY structure (keys A and H, list values)"],
+      "uncommitted_working_tree_version_asserts": ["json1 valid writes accepted", "NULL never matches a positive label filter", "empty array never matches a positive filter but stays valid"],
+      "defect_1": "the working-tree tests no longer import tb_v2.schema at all, so the 248-line changed schema/intent module has zero test coverage",
+      "defect_2": "the working-tree tests mutate the staging fixture (UPDATE shots SET labels=NULL then labels='[]' on rwx_dan_manges:shot_000) with no teardown or restore, so a green run leaves the fixture permanently altered",
+      "defect_3": "the two committed assertions were dropped rather than kept alongside the new ones",
+      "l2_action": "reported to L1-B as an open deliverable gap; L2 did not modify project code or tests"
+    },
+    "test_suite_counts_measured": {
+      "method": "pytest --collect-only -q (no test executed, no fixture mutated)",
+      "whole_suite_collected": 93,
+      "test_tb_v2_schema_contributes": 3,
+      "note": "the 28 Dec event's '92/92 (90 pre-existing + 2 new)' does not match current disk state (93 = 90 + 3)"
+    }
+  },
+  "caption_sweep_verified": {
+    "db": "data/tb_v2_staging/captions_local.sqlite3",
+    "rows": 561,
+    "model": "qwen2.5vl:7b",
+    "per_video": {"big_buck_bunny": 126, "sintel": 120, "tears_of_steel": 120, "rwx_dan_manges": 62, "cosmos_laundromat": 60, "elephants_dream": 60, "rwx-dan-manges": 13},
+    "caption_quality": "real descriptive VLM captions naming characters, actions, emotion and setting - fit for the F-class critical cases",
+    "defect_1_join_gap": {
+      "severity": "material",
+      "detail": "caption frame_path root is data/frames/<video>/ while the V2 staging index frame_path root is data/frames_local/rwx_dan_manges/ - zero joinable rows, so no caption is attached to any shot and the F-class enablement is not wired",
+      "consequence": "the sweep is real work that currently cannot be queried through the V2 path"
+    },
+    "defect_2_asset_identity": {
+      "severity": "material",
+      "detail": "the same film exists twice under two asset ids and two naming conventions - data/frames/rwx_dan_manges/ (62 files named frame_000000.jpg) and data/frames/rwx-dan-manges/ (13 files named 000000.jpg), zero filename overlap, both captioned as separate videos",
+      "consequence": "double-counts one asset and directly worsens the known 44 percent near-duplicate rate in Theme B raw ranking"
+    },
+    "defect_3_coverage": "576 frame files exist across the 7 directories but only 561 are captioned; 15 frames have no caption",
+    "rights_note": "the Blender open movies are authorized; rwx_dan_manges is a real-person video whose rights status is unverified in the V2 rights_flags column - L1-B owns that call, L2 does not rule on it"
+  },
+  "lane_boundary_anomaly": {
+    "session": "orca_session_id:e3466cfe-77b6-4a9f-864c-1926ee442887",
+    "title": "L0-MED - MED-RX-05 Local Execution (G-PHI)",
+    "observation": "its last reply reports creating a ZEE Theme B production-scene-index initialization record",
+    "record": "/Users/srujansai/Desktop/ZEE/outputs/l1b/tb_v1.4/PRODUCTION_SCENE_INDEX_START_2026-12-27.md (27 Dec 19:23, pre-existing)",
+    "g_phi_assessment": "no PHI exposure. The record explicitly refused to ingest the control-plane MASTER_LEDGER.json because it contains medical-lane material, states no medical-lane raw content was opened, and records status BLOCKED_CORPUS_NOT_AUTHORIZED_OR_PRESENT with no production index built.",
+    "verdict": "lane-assignment anomaly (a Med-lane executor performing Theme B work), not a privacy breach. Recorded for owner awareness; L1-MED was NOT woken because it is closing/owner-gated."
+  },
+  "corrections_to_2026_12_28_event_log": [
+    {
+      "stale_claim": "W2 (D3 filter engine || D2 decomposer) running",
+      "verified_reality": "no D2 or D3 file exists on disk; L0-B ended on a provider 429 and no executor is live"
+    },
+    {
+      "stale_claim": "CAPTION-SWEEP-FULL in flight (~58 min)",
+      "verified_reality": "complete at 561 rows since roughly 04:10 IST"
+    },
+    {
+      "stale_claim": "full suite 92/92 (90 pre-existing + 2 new)",
+      "verified_reality": "93 tests collect today, of which tests/test_tb_v2_schema.py contributes 3"
+    }
+  ],
+  "l2_action_taken": {
+    "sent_one_bounded_l1_prompt": "L1-B (b4d6197d-040a-45ff-ba74-6bb8c00df58e) - names the verified gaps and requests an evidence-backed return; no worker counts commanded, no model routes specified",
+    "canon_written": [
+      "02_memory/events/2026-12-28_1040_l2_verification_fleet_dark_tb_v2_d1_scope_and_caption_join_gap.json",
+      "01_portfolio/CURRENT_LIVE_STATE.md (new DELTA at top)",
+      "06_reports/2026-12-28_STATUS_REPORT_ONE_LAKH_EVIDENCE.md (section 7 verification addendum)"
+    ],
+    "role_purity": "no project code written, no project worker dispatched or spawned, no model routed, no production touched, no credential printed, no external contact, no git push"
+  },
+  "open_owner_decisions": [
+    "Revive the project executors? Zero live L1/L0 workers is the binding constraint on every build instruction; L2 is forbidden from reviving or spawning them.",
+    "Route capacity: L0-B died on provider 429 free-limit pauses. Add keys or accept cooldown - L2 will not handle credentials.",
+    "TB-V2 D2-D7 are unstarted. The one-lakh report's honest framing stands; nothing in this verification changes the 'product is not complete' answer.",
+    "rwx_dan_manges rights status is unverified and it is now double-indexed under two asset ids."
+  ]
+}

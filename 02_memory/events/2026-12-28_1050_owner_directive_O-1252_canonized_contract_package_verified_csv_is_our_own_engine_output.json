@@ -1,0 +1,144 @@
+{
+  "schema": "vault-stack-l2-event/1",
+  "event_id": "2026-12-28_1050_owner_directive_O-1252_canonized_contract_package_verified_csv_is_our_own_engine_output",
+  "recorded_at": "2026-12-28T10:50:00+05:30",
+  "recorded_by": "VS-L2-ORCHESTRATOR (Orca session bda7c648-8a28-497e-be3f-09980d6cc3f6, opencode chat)",
+  "event_type": "owner_directive_canonized_plus_source_verification",
+  "importers_callers": "Srujan (owner) reads the contract-package answer directly; L1-A owns the Theme A consequences; L1-B owns the Content Intelligence gap analysis; 07_training/2026-12-28_L2_READING_DONE_AGAINST_THE_DISK.md carries the reusable lesson.",
+  "summary": "Owner directive O-1252 was canonized append-only into raw.md (prefix integrity PASS). Its four new items were verified against disk. The official contract-OCR package is present, intact and hash-verified - but the CSV inside it is NOT client gold: it is our own engine's output (engine_version ta-engine-1.1.0, our run_id, our method/tier vocabulary), which the 25 Dec call record confirms Vinay described as 'the OUTPUT of running OCR on the main PDF'. The package's 14 PDFs are only 12 unique documents (two exact SHA-256 duplicate pairs). The Content Intelligence docx was filed into canon and the lane; its mermaid diagrams carry literal 'chatgpt-mermaid-' IDs, corroborating the owner's suspicion that it is AI-generated and should be treated as help, not as an order. No artifact exists anywhere on disk for the Nilesh/Harshil product, so the owner's 10-20 percent claim cannot be verified from this machine.",
+  "owner_directive_O-1252": {
+    "verbatim_source": "00_SOURCE_VAULT/attachments/SOURCE_OWNER_RAW_CONCERN_2026-12-28_O-1252.txt",
+    "bytes": 40279,
+    "sha256": "08ad72128ae0384ca56d7e555b0451a3b606a5980a2c9e7f98c8e936cb50cc1e",
+    "raw_md_before": {"bytes": 7805836, "sha256": "1fdc2174f4fba9e9892ee8c881de207892086c8047a8f7da8178f558252a2bcf"},
+    "raw_md_after": {"bytes": 7809810, "sha256": "491327883a47c18c9a3c50d4be11d5ad4a341bf3a7ee1ab7e303745c0f1e697c"},
+    "prefix_integrity": "PASS - first 7,805,836 bytes still hash to 1fdc2174...; append is strictly additive",
+    "new_items": [
+      "Vinay 28 Dec 02:52 IST Google Doc direction ('We need to build in the direction of whats shared in the doc above', addressed to Harshil and Nilesh), supplied locally as Content Intelligence .docx",
+      "Confirm the official contract-OCR mail package (one folder + one CSV + PDFs) is complete NOW, because the download cannot be repeated",
+      "Benchmark against what Nilesh/Harshil built and explain why we are behind",
+      "Ramp up to production grade and outmatch; do not stop until all official requirements are met"
+    ],
+    "owner_framing_on_the_doc": "verbatim: 'he migh brough form ai those type of ones dotn take as ,, order take as help ok' and 'not just viany blind follwo ok'",
+    "hard_limits_unchanged": "G-PHI, no external contact with Vinay/Nilesh/Harshil, no git push, no production cut-over, no credential printing, no L2 dispatch of project workers or model routing"
+  },
+  "contract_ocr_official_package_verification": {
+    "owner_question": "are we having those clearly or not, because there came from mail so once I downloaded we can't go back we should fix them in the starting only",
+    "answer": "YES - the official package is present, intact and hash-verified. One correction follows that changes what may be claimed from it.",
+    "original_zip": {
+      "path": "ZEE/_inbox_from_L2/2026-12-25_VINAY_CONTRACTS_AND_RIGHTS/original contracts-20261225T110210Z-1-001.zip",
+      "bytes": 31176007,
+      "sha256": "40cd88177ea3b771d2c8d847fcc93e380105d0d9b5b9b19717ae4ff1c3672d54",
+      "unzip_test": "No errors detected",
+      "provenance": "OneDrive export (filename carries the 20261225T110210Z export timestamp); reached Vinay via Nilesh per the 25 Dec call record",
+      "shape_matches_owner_description": "one folder + one CSV + PDFs"
+    },
+    "contents": {
+      "main_pdf": "original contracts/Dubuzz Event - REV_Executed (2).pdf (1,293,142 B)",
+      "csv": "original contracts/TA-C1A12E9C9D313DD1.export.csv (11,135 B)",
+      "other_docs_folder": "original contracts/other docs/ with 13 PDFs",
+      "pdf_total": 14,
+      "files_total": 15,
+      "unpacked_copy": "ZEE/_inbox_from_L2/2026-12-25_VINAY_CONTRACTS_AND_RIGHTS/contracts_unpacked/original contracts/ (identical tree)",
+      "master_rights_workbook": "master data rights.xlsx (30,942 B, sha256 f5f01ee2eaba21c10d0c412cde5c84ea1db8cd5e0b5618e00e94017c676c966f) - matches canon"
+    },
+    "CRITICAL_csv_is_not_client_gold": {
+      "severity": "material",
+      "evidence": {
+        "engine_version_column": "ta-engine-1.1.0 (our engine; production Theme A reports engine_version 1.1.0)",
+        "extraction_version_column": "ta-engine-1.1.0",
+        "run_id": "TA-C1A12E9C9D313DD1 (our 'TA-' run-id convention)",
+        "method_vocabulary": "url_rows/ocr:rapidocr, label_row:table_cell/ocr:rapidocr, sentence_pattern:reserved_rights/ocr:rapidocr - our own tiers",
+        "call_record_27_2026_12_25_item_6": "Vinay: the CSV 'is the OUTPUT of running OCR on the main PDF' [10:53-11:16]"
+      },
+      "conclusion": "The CSV is our own engine's extraction output on one PDF, returned to us through Nilesh and Vinay. It is NOT an independent human or client reference. Accuracy against gold for the 14 documents remains NOT MEASURED.",
+      "csv_scope": {
+        "rows": 14,
+        "columns": 28,
+        "files_covered": 1,
+        "filename_referenced": "Dubuzz Event - REV_Executed (1).pdf (the zip contains (2) and (3); same content hash)",
+        "fields": 14,
+        "state_counts": {"FOUND": 8, "NEEDS_REVIEW": 6},
+        "reason_counts": {"UNREADABLE_PAGES": 3, "TYPED_PARSE_FAILED": 2, "WEAKER_CONFLICT": 1, "MALFORMED_VALUE": 1},
+        "correction": "an earlier session figure of '4 FOUND / 10 NEEDS_REVIEW' does not match this CSV, which shows 8 FOUND / 6 NEEDS_REVIEW"
+      }
+    },
+    "CRITICAL_14_pdfs_are_12_unique_documents": {
+      "severity": "material",
+      "duplicate_pairs_by_sha256": [
+        {"sha256": "0109d5f5f01f3c62a0751ea25f134f654e9586fe5df22d1ba47cf877561653db", "files": ["Dubuzz Event - REV_Executed (2).pdf", "other docs/Dubuzz Event - REV_Executed (3).pdf"]},
+        {"sha256": "f58a8baa7010f6608f8f9c846bcd03cb03aec8d9a61f20ea06862a016fd484d2", "files": ["other docs/Etisalat _ Final_2-compressed_Final (2).pdf", "other docs/Etisalat _ Final_2-compressed_Final (3).pdf"]}
+      ],
+      "conclusion": "Any per-document denominator of 14 is wrong; there are 12 unique documents. This matches contracts_unique_12_2026-12-25.zip (12 PDFs). The CSV's referenced '(1)' copy shows at least three copies of Dubuzz existed at some point.",
+      "l2_action": "reported to L1-A; L2 did not modify any project file"
+    },
+    "derived_zips_all_intact": {
+      "contract_review_owner_2026-12-25.zip": "unzip -t clean; contract_folder_zip/ with contracts/ (14 PDFs) + schema.py; no CSV inside",
+      "contracts_only_owner_2026-12-25.zip": "unzip -t clean; contracts_only_zip/contracts/ (14 PDFs)",
+      "contracts_unique_12_2026-12-25.zip": "unzip -t clean; unique_contracts/contracts/ (12 PDFs, original 14 Dec timestamps preserved)"
+    },
+    "still_open_from_call_record_27": [
+      "PDF viewer rendered white/blank for Vinay while the text indicator worked (top UI blocker)",
+      "resizable PDF window; scrollable with page-jump and full-page highlight; ctrl-F search; page number for photo PDFs whose coordinates cannot map",
+      "'flag for another review' human workflow, worded as opinion not review",
+      "type_of_rights column after exclusivity - BLOCKED on Vinay sending the rights list and the rights-maintenance PDF",
+      "end deliverable: master rights table per master data rights.xlsx with yes/no indicators and references",
+      "Vinay's 25 Dec verdict: 'good start I see like almost 60-70% going in good direction'"
+    ]
+  },
+  "content_intelligence_doc": {
+    "source_file": "/Users/srujansai/Downloads/Content Intelligence .docx",
+    "bytes": 433266,
+    "sha256": "19e27f49984a777ec6d9b596b176acb9235be5318b80e690a69452c3e519f2e5",
+    "filed_to": [
+      "00_SOURCE_VAULT/attachments/SOURCE_VINAY_CONTENT_INTELLIGENCE_DOC_2026-12-28.docx",
+      "ZEE/video_finder/docs/sources/VINAY_CONTENT_INTELLIGENCE_2026-12-28.docx",
+      "ZEE/video_finder/docs/sources/VINAY_CONTENT_INTELLIGENCE_2026-12-28.txt (extracted, sha256 d62e03b3494423029c06b8072cc88678ea806a3c68f2b5f96003a4c55b3cd2ea)"
+    ],
+    "extraction": "1,244 paragraphs, 20 tables, 122,261 characters, 0 embedded media",
+    "original_preserved": "yes - the Downloads original was copied, not moved",
+    "ai_generated_evidence": "the document's mermaid diagrams carry literal 'chatgpt-mermaid-' element IDs, corroborating the owner's suspicion that it is AI-generated; per owner instruction it is treated as help, not as an order",
+    "google_doc_link": "https://docs.google.com/document/d/1SQqBTe9jut8wGOq9fNClfVLkJG6yyiLett1e7E1ygl0/edit?usp=sharing - NOT fetched. The owner supplied the downloaded .docx as the same document, and L2 avoids unnecessary external interaction.",
+    "substance_summary": {
+      "core_decision": "do not build one large multimodal model; build a deterministic evidence and knowledge infrastructure supported by specialised models, multiple retrieval methods and independent verification",
+      "five_engines": ["01 Shot Search", "02 Character Intelligence", "03 Story Intelligence", "04 Emotion & Narrative Intelligence", "05 Synopsis Generation (200/400/500)"],
+      "shared_infrastructure": "one versioned evidence store; the five engines must not maintain separate versions of the truth; a character-identity correction must propagate to appearances, story events, relationships, shot-search filters, synopses and emotional timelines",
+      "non_negotiables": ["no fabricated shot references or timecodes", "no unverified character identities presented as confirmed", "no unsupported story events in synopses", "explicit uncertainty and abstention", "reproducible indexing and retrieval", "measurable accuracy with release-blocking quality gates", "human approval for ambiguous or high-impact interpretations"],
+      "timestamp_rule": "store original PTS, original timebase, frame index, canonical PTS, display timestamp and source media version; do NOT derive seconds from frame number using nominal FPS (variable-frame-rate media breaks this)",
+      "pipeline_rule": "asynchronous, restartable, idempotent; visual, audio and language jobs run in parallel; a failed audio stage must be retryable without rerunning visual inference",
+      "suggested_stack": "S3/GCS, PostgreSQL, Temporal (preferred) or Airflow, Kafka/PubSub/SQS, FFmpeg + GPU inference workers"
+    },
+    "overlap_with_existing_v2": "substantial overlap with ZEE/video_finder/docs/ARCHITECTURE_V2_LABEL_FIRST.md; the document additionally foregrounds Character Intelligence and Story Intelligence as first-class engines, cliffhanger detection, abstention, human review, a model registry, and PTS-accurate timestamps. The delta is an L1-B deliverable, not an L2 judgement."
+  },
+  "nilesh_harshil_benchmark": {
+    "owner_claim": "they have completed at least 10 to 20 percent of the real product, but we haven't completed even 0.001 percent",
+    "verdict": "CANNOT BE VERIFIED FROM THIS MACHINE - no artifact exists on disk",
+    "searched": "00_SOURCE_VAULT/, 02_memory/sources/, raw.md, raw_refined.md, raw_call_transcripts_refined.md, ZEE, Downloads",
+    "what_the_sources_actually_say": [
+      "20 Dec call (Record 25): 'Harshil contact has not happened; Nilesh works separately, Srujan already sent him files/code'",
+      "27 Dec WhatsApp 21:42 IST, Vinay: 'They have put on company server'",
+      "25 Dec call (Record 27): the original contracts zip 'reached him via Nilesh'",
+      "raw.md contains 1 'harshil' occurrence; raw_call_transcripts_refined.md contains 2"
+    ],
+    "conclusion": "There is no URL, screenshot, repository, credential or demo of the Nilesh/Harshil product anywhere in the corpus. L2 cannot compare against it and will not invent a comparison. What is needed from the owner: a URL, screenshots, or a copy of their output. L2 will not contact Nilesh or Harshil.",
+    "what_is_verifiable_about_us": "the gap on our side is already measured and is not a matter of opinion: TB-V2 D2-D7 unbuilt, staging index is a 14-frame fixture, 561 captions with zero joinable rows, one film double-indexed, no authorized Hindi corpus, no unseen holdout, and zero live executors."
+  },
+  "l2_action_taken": {
+    "canon_written": [
+      "raw.md O-1252 block (append-only, prefix integrity PASS)",
+      "00_SOURCE_VAULT/attachments/SOURCE_OWNER_RAW_CONCERN_2026-12-28_O-1252.txt",
+      "00_SOURCE_VAULT/attachments/SOURCE_VINAY_CONTENT_INTELLIGENCE_DOC_2026-12-28.docx",
+      "ZEE/video_finder/docs/sources/VINAY_CONTENT_INTELLIGENCE_2026-12-28.docx and .txt",
+      "this event",
+      "01_portfolio/CURRENT_LIVE_STATE.md DELTA"
+    ],
+    "l1_prompts_sent": "bounded L1-level prompts to L1-A (contract package + CSV provenance + 12-unique denominator + open 25 Dec asks), L1-B (Content Intelligence delta vs V2 + the 6 verified gaps), L1-SB and L1-SOUTH (their own open deliverable gaps). No worker counts commanded, no model routes specified.",
+    "role_purity": "no project code written, no project worker dispatched or spawned, no model routed, no production touched, no credential printed, no external contact, no git push"
+  },
+  "open_owner_decisions": [
+    "Provide a URL, screenshots or output from the Nilesh/Harshil product so a real gap analysis is possible; L2 cannot verify the 10-20 percent claim without it.",
+    "Revive the project executors - zero live workers remains the binding constraint.",
+    "Route capacity - L0-B died on provider 429 free-limit pauses; L2 will not handle credentials.",
+    "type_of_rights remains blocked on Vinay sending the rights vocabulary and the rights-maintenance PDF."
+  ]
+}

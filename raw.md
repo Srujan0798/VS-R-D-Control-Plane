@@ -93183,3 +93183,40 @@ now contineu man — orca with access to all seven projects; access all projects
 ~~~~
 
 **L2 record (2026-12-28):** Swarm dispatched 02:30, all 7 agents returned and verified by 04:40. Deliverables: QUERY_CATALOGUE_100.md (120 queries, exceeds 100+ requirement), L0_CONTRACT_TB_V2.md (7 deliverables), L0_WORK_ORDER_TB_V2.md, L1-A/SB/SOUTH state memos, L1_MED_MC_CLOSING_AUDIT (63/63 bundle hashes L2-verified), PRODUCTION_METHODS_FACTCHECK (Google VI sunsets 2027; SceneRAG/DiscoGraMS/GHR-VQA corroborate narrative-graph design; LGM = team terminology per Zhou et al. Label Graph Module). Sealed-baseline hash discrepancy RESOLVED: remote d6b0aa45 (1,163,264 B, attested) vs local dd2dba8e (1,171,456 B) = two legitimate instances, no corruption. L0 build wave D1-D7 dispatched per L1-B work order. VLM caption sweep proven: qwen2.5vl 6.3s/frame CPU, 555-frame full sweep running; enables F-class critical cases on authorized content. Knowledge graph text-complete (97 fragments, 197 components). Providers verified: 10 OpenCode auths + qwen2.5vl:7b local + freellmapi gateway. Event: 02_memory/events/2026-12-28_l2_deepclean_and_l1_swarm_dispatch.json. Status report: 06_reports/2026-12-28_STATUS_REPORT_ONE_LAKH_EVIDENCE.md (honest answer: NOT complete yet; corpus delivery is the blocking gap). Disk after cleanup: 295Gi used / 115Gi free of 460Gi.
+
+---
+
+## O-1252 — 2026-12-28 ~10:47 IST — Owner raw concern (verbatim preserved)
+
+**Source (immutable):** `00_SOURCE_VAULT/attachments/SOURCE_OWNER_RAW_CONCERN_2026-12-28_O-1252.txt` (40,279 B, SHA-256 `08ad72128ae0384ca56d7e555b0451a3b606a5980a2c9e7f98c8e936cb50cc1e`).
+**Delivery:** pasted into the active L2 session as an Orca attachment.
+**Nature:** re-stimulation of O-1250/O-1251 (read all raw sources, be model-agnostic, never stop, swarm the projects, use free/open models, install what is needed) PLUS four genuinely new items, recorded below verbatim.
+
+### New item 1 — Vinay's 28 Dec direction document (client direction, not an order)
+
+> "[28/12/26, 2:52:34 AM] Vinay Gahlot: https://docs.google.com/document/d/1SQqBTe9jut8wGOq9fNClfVLkJG6yyiLett1e7E1ygl0/edit?usp=sharing
+> [28/12/26, 2:53:15 AM] Vinay Gahlot: Hi @~Harshil @Nilesh
+> We need to build in the direction of whats shared in the doc above"
+
+Owner framing (verbatim): "this is the docs what v9nay mentionede d,, u can see an dtake it fomr the dowlads a mmman" — file supplied as `/Users/srujansai/Downloads/Content Intelligence .docx` (433,266 B, SHA-256 `19e27f49984a777ec6d9b596b176acb9235be5318b80e690a69452c3e519f2e5`). Filed by L2 to `00_SOURCE_VAULT/attachments/SOURCE_VINAY_CONTENT_INTELLIGENCE_DOC_2026-12-28.docx` and `ZEE/video_finder/docs/sources/VINAY_CONTENT_INTELLIGENCE_2026-12-28.docx` (+ extracted `.txt`, SHA-256 `d62e03b3494423029c06b8072cc88678ea806a3c68f2b5f96003a4c55b3cd2ea`; 1,244 paragraphs, 20 tables, 122,261 chars). Original left untouched in Downloads.
+
+Owner instruction on how to treat it (verbatim): "he migh brough form ai those type of ones dotn take as ,, order take as help ok" and "not just viany blind follwo ok".
+
+### New item 2 — Confirm the official contract-OCR package is complete, now
+
+> "ok contineu the work and also once conformae me as per the ofical ,, dta ahave u got thos e,, detiel sna ndofficla file sths ezip fiels with one ofodler n one csv and othe pdf regarign thesee,, contranct ocr once also chek it amna ,, ok,, are we havinghose cleary or not becuse htere are came fomr mail so once i dowlded we cant do go back we should fix them inth estaritng only ok"
+
+### New item 3 — Benchmark against Nilesh / Harshil and say why we are behind
+
+> "And also, man, I have clearly said to you to check what these annihilations Herschel has done, and why Vinay has appreciated them. I mean, is it even just best and excellent? It is because it is really showing, man, it is really from the movies — it is really showing the scene, and where, why they have done so excellent, and why haven't we been able to do those? It is real, man. They have completed at least 10 to 20 percent of the real product, but we haven't completed even 0.001 percent. What we have done is some MVP demo, which is fucking asshole. We don't even have worth to even show it, man."
+
+### New item 4 — Outmatch, production-grade, do not stop
+
+> "so now we can ulimalty ramp up more ,,, deeply man ,,and mroe focude production level to make his for rreal deeal n outmathc all other iitnhis project comepltetion man ok"
+> "dont stop man ,,, untill we rezach alll reqiurments nd lalperfet exclelent state ok, form zll the officl requirment s group chats ,,, and hs words"
+
+### Re-stimulated (already canon, no new authority)
+
+Read `raw.md` + backups + refined + call transcripts + both WhatsApp chats end to end; restimulate all 2,000+ messages; be model-agnostic and store everything in project files; keep the L1s beside L2 and the L0s in project folders; use free LLM APIs and open models; install TransNet/Whisper/Qwen; GPU/SSH access is available; 20–30 agents visible; never stop looping.
+
+**L2 note (not owner text):** O-1252 does not lift any hard limit — G-PHI, no external contact with Vinay/Nilesh/Harshil, no `git push`, no production cut-over, no credential printing, and L2's ban on dispatching project workers or routing models all remain in force.

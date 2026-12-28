@@ -1,0 +1,90 @@
+{
+  "schema": "vault-stack-l2-event/1",
+  "event_id": "2026-12-28_1105_gpu_box_inventory_sceneseek_benchmark_boundary_and_production_host_correction",
+  "recorded_at": "2026-12-28T11:05:00+05:30",
+  "recorded_by": "VS-L2-ORCHESTRATOR (Orca session bda7c648-8a28-497e-be3f-09980d6cc3f6, opencode chat)",
+  "event_type": "infrastructure_discovery_benchmark_and_canon_correction",
+  "importers_callers": "Srujan (owner) reads the benchmark answer; L1-B owns the sceneseek gap analysis and Vinay's tool-by-tool question; L1-A owns the Theme A UI work; 06_reports/2026-12-28_STATUS_REPORT_ONE_LAKH_EVIDENCE.md must be corrected because it calls this host a PC.",
+  "summary": "Acting on the owner's explicit authorisation to search the GPU box, L2 reached vaultstackai over Tailscale SSH and inventoried it read-only. Three material discoveries: (1) Harshil and Nilesh's video-search product is RUNNING LIVE on that box as a multi-service system named sceneseek, with separate speech, listen, judge, embedding and app-worker services plus a tool-calling llama-server, ollama and PostgreSQL; (2) our own production Theme A and Theme B are served from that same box through the two ngrok tunnels canon calls 'PC prod' - the host label in canon is wrong; (3) the 139 GB in /srv/ai is model weights, not movies - there is no movie corpus on the box. Their code and data are 0700 and L2 has no sudo, so a line-by-line gap analysis is blocked by a filesystem permission, not by willingness. L2 also corrected its own framing: a green HTTP probe is not 'healthy' and must never be presented as completeness.",
+  "standing_rule_added": {
+    "rule": "L2 must never present a passing probe, a green test or a sealed hash as 'healthy', 'done' or 'complete'. A probe proves only that a service answered. Product completeness is unprovable by an agent and is not L2's to assert.",
+    "owner_basis": "O-1253: 'if you claim that it is production healthy and untouched, it is fucking bullshit' and 'Never claim you are you haven't completed, you won't complete, you will never complete because you are an agent and AI.'"
+  },
+  "gpu_box_access": {
+    "host": "vaultstackai",
+    "tailnet_ip": "100.105.243.101",
+    "os": "Linux 7.0.0-34-generic",
+    "access_method": "ssh -i ~/.ssh/vinay_ocr_rsa srujan@100.105.243.101 (works; root and id_ed25519 rejected)",
+    "gpu": "NVIDIA GeForce RTX 5090 Laptop GPU, 24,463 MiB total, 20,691 MiB in use, 99 percent utilisation at time of probe",
+    "uptime": "15 days, load average 22.93 / 17.88 / 20.24",
+    "disk": "1.2T total, 918G used, 163G available, 85 percent",
+    "tailscale_peers_seen": "macs-macbook-pro (this Mac), vaultstackai (GPU box, online), nilesh (100.95.174.3, Windows, online), desktop-l844916, jetson-orin (offline 103d), shahid-victus (offline 12d), utkarshgsuv09-1 (offline 8h)"
+  },
+  "FINDING_1_sceneseek_is_live": {
+    "severity": "material - this is the benchmark the owner asked for",
+    "product_name": "sceneseek",
+    "root": "/home/harshil/video-search",
+    "running_services_observed_via_ps": [
+      {"pid": 3383077, "user": "harshil", "cpu": "538 percent", "cmd": "/home/harshil/video-search/listen/venv/bin/python -m uvicorn server:app --host 127.0.0.1 --port 8205"},
+      {"pid": 1016943, "user": "harshil", "cpu": "91.6 percent, 1755 CPU-minutes since Dec 27", "cmd": "/home/harshil/video-search/speech/venv/bin/python -m uvicorn server:app --host 127.0.0.1 --port 8201"},
+      {"pid": 1016977, "user": "harshil", "cpu": "3.7 percent, 71 CPU-minutes", "cmd": "/home/harshil/video-search/judge/venv/bin/python -m uvicorn server:app --host 127.0.0.1 --port 8202"},
+      {"pid": 2807546, "user": "harshil", "cpu": "76.3 percent, 414 CPU-minutes", "cmd": "/home/harshil/video-search/app/.venv/bin/python /home/harshil/video-search/app/.venv/bin/sceneseek-worker"},
+      {"pid": 2224052, "user": "nilesh", "gpu": "3,748 MiB", "cmd": "/home/nilesh/embed-venv/bin/python -m uvicorn server:app --host 127.0.0.1 --port 11435"},
+      {"pid": 2369484, "user": "harshil", "cpu": "182 percent, 1464 CPU-minutes since Dec 27", "cmd": "/srv/ai/llama.cpp/build/bin/llama-server -m /srv/ai/models/gguf/gpt-oss-20b-GGUF/gpt-oss-20b-MXFP4.gguf --host 127.0.0.1 --port 8229 -ngl 0 -t 14 -np 2 -c 32768 --jinja --no-ui"},
+      {"pid": 3384538, "user": "ollama", "gpu": "14,638 MiB", "cmd": "ollama runner"}
+    ],
+    "architecture_read_from_outside": "separate microservices with isolated virtualenvs - speech/ASR (8201), listen (8205), judge/evaluation (8202), embeddings (11435, Nilesh), an app worker named sceneseek-worker, a tool-calling local LLM server (gpt-oss-20b MXFP4, 32k context, --jinja) on 8229, ollama, and PostgreSQL on 5432",
+    "why_this_matters": "This is the service decomposition that Vinay's Content Intelligence document describes and that our V2 architecture only specifies on paper. They have an ASR service, an embedding service and an evaluation judge; we have a single FastAPI app over a 180-frame index plus a design document.",
+    "exposure": "all sceneseek services bind 127.0.0.1 only; the box's two ngrok tunnels are ours, so their product is not publicly reachable through this box"
+  },
+  "FINDING_2_production_host_label_is_wrong": {
+    "severity": "material - canon correction",
+    "canon_claim": "Theme A and Theme B production are described throughout canon and the one-lakh report as 'VaultStack PC' / 'PC prod'",
+    "verified_reality": "both production ngrok tunnels terminate on vaultstackai, the Linux GPU box",
+    "tunnels_from_ngrok_admin_api": [
+      {"name": "zee_theme_a", "public_url": "https://afe7-2401-4900-8ff9-3e83-91f7-a223-fe0f-6d7a.ngrok-free.app", "forwards_to": "http://127.0.0.1:8766", "inspect": false, "conns": 823},
+      {"name": "command_line", "public_url": "https://ddf9-2401-4900-8ff9-3e83-91f7-a223-fe0f-6d7a.ngrok-free.app", "forwards_to": "http://127.0.0.1:8102", "inspect": true, "conns": 1744, "http_requests": 1875}
+    ],
+    "local_ports": "8102 = python pid 3210852, answers /healthz 200, also bound to 100.105.243.101; 8101 = python pid 2678357 (the attested remote instance in canon), /api/health returns 404; 8100 listening, owner not visible",
+    "security_note": "the Theme B production tunnel has ngrok request inspection ENABLED (inspect: true), so request payloads are visible in the ngrok inspector - worth an owner decision",
+    "consequence": "the GPU box is simultaneously our production host, our eval host and the Harshil/Nilesh product host; it is at 99 percent GPU and load 22, so capacity is shared"
+  },
+  "FINDING_3_no_movie_corpus_on_the_box": {
+    "owner_belief": "130 GB of data on the GPU, probably movies",
+    "verified_reality": "/srv/ai is 139 GB and contains model weights, not media",
+    "evidence": "find across /srv for mp4/mkv/mov returns exactly 2 files: /srv/ai/models/nvidia/Nemotron-3-Diarization/nemotron3_tts_8_open_voices.mp4 (2.4 MB) and /srv/ai/llama.cpp/tools/mtmd/test-3.mp4 (0.66 MB)",
+    "srv_contents": "/srv/ai/models/nvidia/Nemotron-3-Diarization/, /srv/ai/models/gguf/gpt-oss-20b-GGUF/, /srv/ai/llama.cpp/",
+    "consequence": "the authorised-corpus blocker is unchanged: there is still no rights-cleared Hindi film corpus on this box or on the Mac. Where Harshil's product gets its real footage is unknown and cannot be determined without read access to their data directory."
+  },
+  "ollama_on_the_box": ["qwen2.5vl:7b", "qwen3:8b", "qwen2.5-coder:7b", "nemotron-nano:latest", "qwen2.5:14b", "nemotron-mini:latest", "bge-m3:latest", "qwen3.6-27b-64k:latest", "gemma2:9b", "gpt-oss:20b", "qwen2.5:7b-instruct"],
+  "mac_ollama_for_comparison": ["qwen2.5vl:7b only"],
+  "srujan_home_on_the_box": ["zee-contract-ocr/", "vinay_ocr_2026-12-16/", "vinay_medgemma_2026-12-16/", "akd/", "level2/", "data/", "AksharDrishti_M2_TestKit_FINAL_2026-10-28.tar.gz (2.69 GB)", "zee-ocr-venv running since Dec 23"],
+  "BLOCKER_filesystem_permission": {
+    "detail": "/home/harshil and /home/nilesh are drwx------ owned by those users; sudo requires a password; /proc/<pid>/cwd is unreadable",
+    "what_l2_can_see": "process list, command lines, ports, GPU memory, CPU time - the external shape of the system",
+    "what_l2_cannot_see": "their source code, schemas, prompts, index contents, corpus, evaluation results, or the footage they search",
+    "needed_to_go_deeper": "a read grant on /home/harshil/video-search and /home/nilesh, or the sudo password, or their repository/docs from Harshil. This is a filesystem permission fact, and it involves another person's files, so it is an owner decision.",
+    "l2_did_not": "attempt privilege escalation, guess passwords, or modify anything on the box"
+  },
+  "provider_state_verified": {
+    "opencode_models_now": {"total": 127, "by_provider": {"openrouter": 59, "freellmapi": 30, "opencode": 9, "nvidia": 7, "google": 4, "cloudflare-workers-ai": 4, "zai-coding-plan": 3, "minimax-coding-plan": 3, "groq": 3, "zai": 2, "pplx-orch-a": 2, "ollama": 1}},
+    "state_record_expected": "73 models across 11 providers (MODEL-PROVIDERS-STATE.md section 3, verified 2026-12-06)",
+    "drift": "127 vs 73; openrouter 59 vs 11 expected; nvidia 7 vs 5; google 4 vs 2; opencode 9 vs 12; ollama is new",
+    "auth_json": "only 2 credential entries: minimax-coding-plan and freellmapi. The other providers' credentials are not in ~/.local/share/opencode/auth.json and not in opencode.json provider blocks (which hold apiKey only for pplx-orch-a and freellmapi).",
+    "keys_backup_file": "~/.config/opencode/keys-backup-local.txt (1,137 B) contains Perplexity keys only (ORG A ending 9LJq, ORG B ending svGu, a console entry) plus wiring notes - no NVIDIA key. No key value was read, printed or copied.",
+    "state_record_rules_that_constrain_l2": [
+      "all providers are final; any change needs the owner to ask first",
+      "freellmapi is never to be added to, edited, or brought up",
+      "Hermes stays exactly {enabled: true} in Paseo and must never be brought into opencode",
+      "PPLX is not fixable locally - key valid, account needs credits",
+      "do the work; do not hand the owner commands to run",
+      "never restart Paseo while an agent is running"
+    ],
+    "owner_conflict": "the owner now asks L2 to add MiniMax, Grok, Hermes and an extra NVIDIA provider and to shift to a second NVIDIA key. That conflicts with the locked-provider rule in the state record, and the NVIDIA key is not present in any local store L2 can read. Reported, not guessed."
+  },
+  "l2_action_taken": {
+    "canon_written": ["this event", "01_portfolio/CURRENT_LIVE_STATE.md DELTA", "raw.md O-1253 append"],
+    "l1_prompts_sent": "L1-B: sceneseek benchmark from observable facts plus Vinay's tool-by-tool incorporation question and the 28 Dec client evaluation functionalities. L1-A: production-host correction, the 25 Dec UI asks, and the 12-unique-document denominator. No worker counts commanded, no model routes specified.",
+    "role_purity": "read-only SSH inventory only; no file on the GPU box was created, modified or deleted; no project code written; no project worker dispatched; no model routed; no production touched; no credential printed; no external contact; no git push"
+  }
+}

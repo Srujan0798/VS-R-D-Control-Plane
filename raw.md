@@ -93220,3 +93220,44 @@ Owner instruction on how to treat it (verbatim): "he migh brough form ai those t
 Read `raw.md` + backups + refined + call transcripts + both WhatsApp chats end to end; restimulate all 2,000+ messages; be model-agnostic and store everything in project files; keep the L1s beside L2 and the L0s in project folders; use free LLM APIs and open models; install TransNet/Whisper/Qwen; GPU/SSH access is available; 20–30 agents visible; never stop looping.
 
 **L2 note (not owner text):** O-1252 does not lift any hard limit — G-PHI, no external contact with Vinay/Nilesh/Harshil, no `git push`, no production cut-over, no credential printing, and L2's ban on dispatching project workers or routing models all remain in force.
+
+---
+
+## O-1253 — 2026-12-28 ~11:00 IST — Owner raw concern (verbatim fragments preserved)
+
+**Provenance:** delivered directly into the active L2 session (Orca `bda7c648-8a28-497e-be3f-09980d6cc3f6`); full text lives in that session transcript. Key verbatim fragments below.
+
+### Standing rule — L2 must never claim completeness
+
+> "if you claim that it is production healthy and untouched, it is fucking bullshit and bloody shit, okay?"
+> "So, don't never claim, never, never, never claim you have completed."
+> "Never claim you are you haven't completed, you won't complete, you will never complete because you are an agent and AI."
+> "Production Level is not something an AI can achieve. So that's why you need to use skills, plugins, optimizations, harness, OS, and all my setups. On all, you should parallelly evolve."
+> "We should never stop, never stop, never stop, man, should continuously evolve."
+
+### Benchmark against Nilesh / Harshil — and go look on the GPU
+
+> "you need to clearly go to the Nihilish and Partials product, what they have done really, and why it is really working on the real videos and the real movies and the real searching and the real pipelines and everything"
+> "you have the access of the entire GPU, man. Go and search it, man."
+> "Vinay has here clearly said it is on the computer, man; it is on the GPU. Why the hell are you asking, man?"
+> "why the hell are you without the benchmarks questions can't be answered?"
+
+### Providers, keys and routing
+
+> "access the free API LLM app from the back end and sort out, see what are working and sort out and keep them in order again and use the API key and use the relevant models"
+> "Minimax and Gemini don't use. Are mainly the NVIDIA once, check those API keys once again, fit them."
+> "I have clearly given you two API keys ... why haven't you shifted the API key? I have said you to shift that now."
+> "I am not seeing Mini Max, Grok, and also Hermes, and also these other extra NVIDIA provider. Add those all, man."
+
+### Contract OCR UI must be built against the real files
+
+> "you could have searched and you have used all those PDFs and seen in every purpose and enhanced the UI and updated the UI. See the scrolling methods and searchways and everything with those PDFs we got and New, I mean, the new CSV file"
+
+### Role: L2 explains and orchestrates, L1/L0/workers do the work
+
+> "You should be explaining me, not doing the labor work. Send all this work to L1, L0, and the workers, man. Parallel-orchestrate this"
+> "Explain me what we are doing, how we are doing continuously. You should explain in every chart again and again and again."
+> "use at least some 40-40-50 skills and plugins continuously"
+> "there is nothing to complete, there is nothing to stop"
+
+**L2 note (not owner text):** O-1253 authorises searching the GPU box and continuously evolving. It lifts no hard limit — G-PHI, no external contact with Vinay/Nilesh/Harshil, no `git push`, no production cut-over, no credential printing, and no privilege escalation on another person's files all remain in force.

@@ -1,0 +1,1269 @@
+End-to-End Production Architecture: Content Intelligence Platform
+Scope: Verified Shot Search, Character & Story Mapping, Emotion Intelligence, Narrative Intelligence, Cliffhanger Detection and Synopsis Generation
+I would approach this as a production engineering programme, not an experimental AI/LLM implementation.
+The objective is to build a system that can process an existing TV-series library, understand every episode at multiple levels, establish reliable relationships between characters and story events, and allow editors, researchers and content teams to retrieve exact moments with a high degree of accuracy.
+I would also make one architectural decision upfront:
+We should not build one large multimodal AI model and expect it to understand the entire catalogue. We should build a deterministic evidence and knowledge infrastructure, supported by specialised AI models, structured processing, multiple retrieval methods and independent verification.
+This distinction is critical.
+A production-grade system cannot promise zero errors from AI interpretation. What we can engineer is:
+No fabricated shot references or timecodes.
+No unverified character identities presented as confirmed.
+No unsupported story events in generated synopses.
+Explicit uncertainty and abstention when evidence is insufficient.
+Reproducible indexing and retrieval.
+Measurable accuracy with release-blocking quality gates.
+Human approval for ambiguous or high-impact interpretations.
+The architecture should make factual errors difficult to introduce, detect them when they occur, and prevent them from reaching the user as verified information.
+1. Product architecture and functional boundaries
+I would divide the platform into five interconnected engines, supported by a shared evidence infrastructure.
+TV Content Intelligence Platform
+Production architecture
+Shared Media Evidence Infrastructure
+Video, audio, transcripts, frame references, characters, events, relationships, timestamps, model provenance and quality records.
+01. Shot Search Engine
+Natural-language search, hybrid retrieval, temporal grounding and verified results.
+02. Character Intelligence
+Identity resolution, appearances, relationships and character timelines.
+03. Story Intelligence
+Scene events, plots, subplots, conflicts and episode/season mapping.
+04. Emotion & Narrative Intelligence
+Emotional trajectories, story shape, volatility and cliffhangers.
+05. Synopsis Generation
+Evidence-grounded synopses in 200, 400 and 500 characters.
+Cross-cutting production services
+Data orchestration and versioning.
+Model registry and evaluation.
+Search quality monitoring.
+Human review and corrections.
+Security, access control and audit logs.
+API gateway and editorial application.
+The five engines must not maintain separate versions of the truth. They should read from the same versioned evidence store.
+For example, if an editor corrects the identity of a character in an episode, that correction must eventually propagate to:
+Character appearance records.
+Story events.
+Character relationships.
+Shot search filters.
+Episode synopses.
+Emotional timelines associated with that character.
+This requires a central entity-resolution and evidence-management architecture.
+2. End-to-end system architecture
+The processing pipeline should operate in two modes:
+Offline catalogue processing: Expensive video understanding and indexing performed once, then incrementally updated.
+Online search and generation: Low-latency retrieval, verification and response generation.
+This separation is essential for performance and cost control.
+#chatgpt-mermaid-_r_1pb_{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;fill:rgb(13, 13, 13);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-_r_1pb_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-_r_1pb_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-_r_1pb_ .error-icon{fill:rgb(243, 243, 243);}#chatgpt-mermaid-_r_1pb_ .error-text{fill:rgb(13, 13, 13);stroke:rgb(13, 13, 13);}#chatgpt-mermaid-_r_1pb_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-_r_1pb_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-_r_1pb_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-_r_1pb_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-_r_1pb_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-_r_1pb_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-_r_1pb_ .marker{fill:rgb(143, 143, 143);stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_1pb_ .marker.cross{stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_1pb_ svg{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;}#chatgpt-mermaid-_r_1pb_ p{margin:0;}#chatgpt-mermaid-_r_1pb_ .label{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_1pb_ .cluster-label text{fill:rgb(13, 13, 13);}#chatgpt-mermaid-_r_1pb_ .cluster-label span{color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_1pb_ .cluster-label span p{background-color:transparent;}#chatgpt-mermaid-_r_1pb_ .label text,#chatgpt-mermaid-_r_1pb_ span{fill:rgb(13, 13, 13);color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_1pb_ .node rect,#chatgpt-mermaid-_r_1pb_ .node circle,#chatgpt-mermaid-_r_1pb_ .node ellipse,#chatgpt-mermaid-_r_1pb_ .node polygon,#chatgpt-mermaid-_r_1pb_ .node path{fill:rgb(222, 234, 251);stroke:rgb(83, 154, 248);stroke-width:1px;}#chatgpt-mermaid-_r_1pb_ .rough-node .label text,#chatgpt-mermaid-_r_1pb_ .node .label text,#chatgpt-mermaid-_r_1pb_ .image-shape .label,#chatgpt-mermaid-_r_1pb_ .icon-shape .label{text-anchor:middle;}#chatgpt-mermaid-_r_1pb_ .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#chatgpt-mermaid-_r_1pb_ .rough-node .label,#chatgpt-mermaid-_r_1pb_ .node .label,#chatgpt-mermaid-_r_1pb_ .image-shape .label,#chatgpt-mermaid-_r_1pb_ .icon-shape .label{text-align:center;}#chatgpt-mermaid-_r_1pb_ .node.clickable{cursor:pointer;}#chatgpt-mermaid-_r_1pb_ .root .anchor path{fill:rgb(143, 143, 143)!important;stroke-width:0;stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_1pb_ .arrowheadPath{fill:rgb(143, 143, 143);}#chatgpt-mermaid-_r_1pb_ .edgePath .path{stroke:rgb(143, 143, 143);stroke-width:1px;}#chatgpt-mermaid-_r_1pb_ .flowchart-link{stroke:rgb(143, 143, 143);fill:none;}#chatgpt-mermaid-_r_1pb_ .edgeLabel{background-color:rgb(252, 252, 252);text-align:center;}#chatgpt-mermaid-_r_1pb_ .edgeLabel p{background-color:rgb(252, 252, 252);}#chatgpt-mermaid-_r_1pb_ .edgeLabel rect{opacity:0.5;background-color:rgb(252, 252, 252);fill:rgb(252, 252, 252);}#chatgpt-mermaid-_r_1pb_ .labelBkg{background-color:rgba(252, 252, 252, 0.5);}#chatgpt-mermaid-_r_1pb_ .cluster rect{fill:rgb(243, 243, 243);stroke:rgba(0, 0, 0, 0.1);stroke-width:1px;}#chatgpt-mermaid-_r_1pb_ .cluster text{fill:rgb(13, 13, 13);}#chatgpt-mermaid-_r_1pb_ .cluster span{color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_1pb_ div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:12px;background:rgb(243, 243, 243);border:1px solid rgba(0, 0, 0, 0.1);border-radius:2px;pointer-events:none;z-index:100;}#chatgpt-mermaid-_r_1pb_ .flowchartTitleText{text-anchor:middle;font-size:18px;fill:rgb(13, 13, 13);}#chatgpt-mermaid-_r_1pb_ rect.text{fill:none;stroke-width:0;}#chatgpt-mermaid-_r_1pb_ .icon-shape,#chatgpt-mermaid-_r_1pb_ .image-shape{background-color:rgb(252, 252, 252);text-align:center;}#chatgpt-mermaid-_r_1pb_ .icon-shape p,#chatgpt-mermaid-_r_1pb_ .image-shape p{background-color:rgb(252, 252, 252);padding:2px;}#chatgpt-mermaid-_r_1pb_ .icon-shape .label rect,#chatgpt-mermaid-_r_1pb_ .image-shape .label rect{opacity:0.5;background-color:rgb(252, 252, 252);fill:rgb(252, 252, 252);}#chatgpt-mermaid-_r_1pb_ .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#chatgpt-mermaid-_r_1pb_ .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#chatgpt-mermaid-_r_1pb_ .node .neo-node{stroke:rgb(83, 154, 248);}#chatgpt-mermaid-_r_1pb_ [data-look="neo"].node rect,#chatgpt-mermaid-_r_1pb_ [data-look="neo"].cluster rect,#chatgpt-mermaid-_r_1pb_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-_r_1pb_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_1pb_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-_r_1pb_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-_r_1pb_-gradient);stroke-width:1px;}#chatgpt-mermaid-_r_1pb_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_1pb_ [data-look="neo"].node .neo-line path{stroke:rgb(83, 154, 248);filter:none;}#chatgpt-mermaid-_r_1pb_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-_r_1pb_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_1pb_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-_r_1pb_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-_r_1pb_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_1pb_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-_r_1pb_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_1pb_ .node text{font-size:14px;font-weight:600;letter-spacing:normal;fill:rgb(0, 79, 153);}#chatgpt-mermaid-_r_1pb_ .edgeLabels text{font-size:13px;font-weight:600;letter-spacing:-0.08px;fill:rgb(0, 79, 153);}#chatgpt-mermaid-_r_1pb_ .node tspan[font-weight="normal"],#chatgpt-mermaid-_r_1pb_ .edgeLabels tspan[font-weight="normal"]{font-weight:600;}#chatgpt-mermaid-_r_1pb_ .edgeLabel .label rect{opacity:1;rx:13px;ry:13px;fill:rgb(245, 250, 255);stroke:rgb(206, 219, 229);stroke-width:1px;}#chatgpt-mermaid-_r_1pb_ .node rect,#chatgpt-mermaid-_r_1pb_ .node circle,#chatgpt-mermaid-_r_1pb_ .node ellipse,#chatgpt-mermaid-_r_1pb_ .node polygon,#chatgpt-mermaid-_r_1pb_ .node path{fill:rgb(229, 243, 255);stroke:rgba(0, 0, 0, 0.1);stroke-width:1px;}#chatgpt-mermaid-_r_1pb_ .node rect{rx:16px;ry:16px;}#chatgpt-mermaid-_r_1pb_ .mermaid-decision .label-container{fill:rgb(245, 250, 255);stroke:rgb(206, 219, 229);stroke-dasharray:2,2;}#chatgpt-mermaid-_r_1pb_ .edgePaths .flowchart-link{stroke:rgb(143, 143, 143);stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;}#chatgpt-mermaid-_r_1pb_ .marker{fill:rgb(143, 143, 143);stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_1pb_ :root{--mermaid-font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";}Existing TV Series LibraryMedia Ingestion & ValidationMedia NormalisationVideo ProcessingAudio ProcessingShot & Scene DetectionFrame / Visual FeatureExtractionASR / Speaker DiarisationAudio Event & Music AnalysisTemporal AlignmentCharacter Identity ResolutionEvent & Story ExtractionEvidence & TemporalKnowledge GraphEmotion & Narrative AnalysisSynopsis GenerationSearch Index GenerationOnline Query ProcessingHybrid RetrievalCandidate RankingEvidence VerificationVerified Search ResultsNarrative Intelligence APISynopsis APICharacter / Story APIEditorial Application
+A critical detail: visual, audio and language processing should run as parallel jobs wherever possible. We should not wait for one large model to process the complete episode.
+The pipeline should be asynchronous, restartable and idempotent. If audio transcription fails, we should be able to retry audio processing without rerunning all visual inference.
+3. Stage 1 — Media ingestion and asset validation
+This is the foundation. If the underlying media files, episode metadata or timestamps are incorrect, everything built on top of them will be unreliable.
+I would implement an ingestion service that treats every episode as a versioned media asset.
+3.1 Input data
+The system should accept:
+Video files: MP4, MOV, MKV, MXF and supported broadcast formats.
+Audio tracks: multiple languages and audio channels.
+Existing subtitles: SRT, VTT, TTML and other supported formats.
+Existing scripts and episode descriptions.
+Series, season and episode metadata.
+Existing character lists and cast metadata, if available.
+Existing editorial annotations, if available.
+Do not assume all metadata is correct. Existing descriptions and character lists should be treated as source information with provenance, not automatically as verified truth.
+3.2 Media validation
+Every file should pass a validation process before processing.
+Use FFprobe/FFmpeg for media inspection and normalisation.
+Preserve the original media file. Never overwrite or re-encode the source just to simplify downstream processing.
+Create a canonical processing representation while retaining the source timebase.
+3.3 Establish a canonical media identity
+Every episode gets a unique identifier.
+For example:
+series_id: SERIES_001
+season_id: SERIES_001_S02
+episode_id: SERIES_001_S02_E024
+
+asset_id: ASSET_001_V1
+source_asset_hash: SHA256(...)
+processing_version: PIPELINE_1.0
+Every downstream record must reference episode_id, asset_id and the corresponding processing version.
+Critical timestamp decision
+Use integer timestamps in milliseconds or, preferably, original presentation timestamps (PTS) with timebase metadata.
+Store:
+Original PTS.
+Original timebase.
+Frame index.
+Canonical presentation timestamp.
+Display timestamp.
+Source media version.
+Do not rely solely on converting frame number into seconds using nominal FPS. Variable-frame-rate media and frame-rate conversion can otherwise create incorrect timecodes.
+For the user interface, expose a familiar timecode such as:
+00:14:32.480
+Internally, preserve the exact source-media mapping needed to seek to the correct frame.
+3.4 Ingestion architecture
+#chatgpt-mermaid-_r_1ps_{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;fill:rgb(13, 13, 13);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-_r_1ps_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-_r_1ps_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-_r_1ps_ .error-icon{fill:rgb(243, 243, 243);}#chatgpt-mermaid-_r_1ps_ .error-text{fill:rgb(13, 13, 13);stroke:rgb(13, 13, 13);}#chatgpt-mermaid-_r_1ps_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-_r_1ps_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-_r_1ps_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-_r_1ps_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-_r_1ps_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-_r_1ps_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-_r_1ps_ .marker{fill:rgb(143, 143, 143);stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_1ps_ .marker.cross{stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_1ps_ svg{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;}#chatgpt-mermaid-_r_1ps_ p{margin:0;}#chatgpt-mermaid-_r_1ps_ .label{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_1ps_ .cluster-label text{fill:rgb(13, 13, 13);}#chatgpt-mermaid-_r_1ps_ .cluster-label span{color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_1ps_ .cluster-label span p{background-color:transparent;}#chatgpt-mermaid-_r_1ps_ .label text,#chatgpt-mermaid-_r_1ps_ span{fill:rgb(13, 13, 13);color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_1ps_ .node rect,#chatgpt-mermaid-_r_1ps_ .node circle,#chatgpt-mermaid-_r_1ps_ .node ellipse,#chatgpt-mermaid-_r_1ps_ .node polygon,#chatgpt-mermaid-_r_1ps_ .node path{fill:rgb(222, 234, 251);stroke:rgb(83, 154, 248);stroke-width:1px;}#chatgpt-mermaid-_r_1ps_ .rough-node .label text,#chatgpt-mermaid-_r_1ps_ .node .label text,#chatgpt-mermaid-_r_1ps_ .image-shape .label,#chatgpt-mermaid-_r_1ps_ .icon-shape .label{text-anchor:middle;}#chatgpt-mermaid-_r_1ps_ .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#chatgpt-mermaid-_r_1ps_ .rough-node .label,#chatgpt-mermaid-_r_1ps_ .node .label,#chatgpt-mermaid-_r_1ps_ .image-shape .label,#chatgpt-mermaid-_r_1ps_ .icon-shape .label{text-align:center;}#chatgpt-mermaid-_r_1ps_ .node.clickable{cursor:pointer;}#chatgpt-mermaid-_r_1ps_ .root .anchor path{fill:rgb(143, 143, 143)!important;stroke-width:0;stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_1ps_ .arrowheadPath{fill:rgb(143, 143, 143);}#chatgpt-mermaid-_r_1ps_ .edgePath .path{stroke:rgb(143, 143, 143);stroke-width:1px;}#chatgpt-mermaid-_r_1ps_ .flowchart-link{stroke:rgb(143, 143, 143);fill:none;}#chatgpt-mermaid-_r_1ps_ .edgeLabel{background-color:rgb(252, 252, 252);text-align:center;}#chatgpt-mermaid-_r_1ps_ .edgeLabel p{background-color:rgb(252, 252, 252);}#chatgpt-mermaid-_r_1ps_ .edgeLabel rect{opacity:0.5;background-color:rgb(252, 252, 252);fill:rgb(252, 252, 252);}#chatgpt-mermaid-_r_1ps_ .labelBkg{background-color:rgba(252, 252, 252, 0.5);}#chatgpt-mermaid-_r_1ps_ .cluster rect{fill:rgb(243, 243, 243);stroke:rgba(0, 0, 0, 0.1);stroke-width:1px;}#chatgpt-mermaid-_r_1ps_ .cluster text{fill:rgb(13, 13, 13);}#chatgpt-mermaid-_r_1ps_ .cluster span{color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_1ps_ div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:12px;background:rgb(243, 243, 243);border:1px solid rgba(0, 0, 0, 0.1);border-radius:2px;pointer-events:none;z-index:100;}#chatgpt-mermaid-_r_1ps_ .flowchartTitleText{text-anchor:middle;font-size:18px;fill:rgb(13, 13, 13);}#chatgpt-mermaid-_r_1ps_ rect.text{fill:none;stroke-width:0;}#chatgpt-mermaid-_r_1ps_ .icon-shape,#chatgpt-mermaid-_r_1ps_ .image-shape{background-color:rgb(252, 252, 252);text-align:center;}#chatgpt-mermaid-_r_1ps_ .icon-shape p,#chatgpt-mermaid-_r_1ps_ .image-shape p{background-color:rgb(252, 252, 252);padding:2px;}#chatgpt-mermaid-_r_1ps_ .icon-shape .label rect,#chatgpt-mermaid-_r_1ps_ .image-shape .label rect{opacity:0.5;background-color:rgb(252, 252, 252);fill:rgb(252, 252, 252);}#chatgpt-mermaid-_r_1ps_ .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#chatgpt-mermaid-_r_1ps_ .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#chatgpt-mermaid-_r_1ps_ .node .neo-node{stroke:rgb(83, 154, 248);}#chatgpt-mermaid-_r_1ps_ [data-look="neo"].node rect,#chatgpt-mermaid-_r_1ps_ [data-look="neo"].cluster rect,#chatgpt-mermaid-_r_1ps_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-_r_1ps_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_1ps_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-_r_1ps_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-_r_1ps_-gradient);stroke-width:1px;}#chatgpt-mermaid-_r_1ps_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_1ps_ [data-look="neo"].node .neo-line path{stroke:rgb(83, 154, 248);filter:none;}#chatgpt-mermaid-_r_1ps_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-_r_1ps_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_1ps_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-_r_1ps_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-_r_1ps_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_1ps_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-_r_1ps_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_1ps_ .node text{font-size:14px;font-weight:600;letter-spacing:normal;fill:rgb(0, 79, 153);}#chatgpt-mermaid-_r_1ps_ .edgeLabels text{font-size:13px;font-weight:600;letter-spacing:-0.08px;fill:rgb(0, 79, 153);}#chatgpt-mermaid-_r_1ps_ .node tspan[font-weight="normal"],#chatgpt-mermaid-_r_1ps_ .edgeLabels tspan[font-weight="normal"]{font-weight:600;}#chatgpt-mermaid-_r_1ps_ .edgeLabel .label rect{opacity:1;rx:13px;ry:13px;fill:rgb(245, 250, 255);stroke:rgb(206, 219, 229);stroke-width:1px;}#chatgpt-mermaid-_r_1ps_ .node rect,#chatgpt-mermaid-_r_1ps_ .node circle,#chatgpt-mermaid-_r_1ps_ .node ellipse,#chatgpt-mermaid-_r_1ps_ .node polygon,#chatgpt-mermaid-_r_1ps_ .node path{fill:rgb(229, 243, 255);stroke:rgba(0, 0, 0, 0.1);stroke-width:1px;}#chatgpt-mermaid-_r_1ps_ .node rect{rx:16px;ry:16px;}#chatgpt-mermaid-_r_1ps_ .mermaid-decision .label-container{fill:rgb(245, 250, 255);stroke:rgb(206, 219, 229);stroke-dasharray:2,2;}#chatgpt-mermaid-_r_1ps_ .edgePaths .flowchart-link{stroke:rgb(143, 143, 143);stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;}#chatgpt-mermaid-_r_1ps_ .marker{fill:rgb(143, 143, 143);stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_1ps_ :root{--mermaid-font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";}Media Upload / ExistingStorageIngestion APIAsset RegistryMetadata ValidationFFprobe / Media InspectionHash & Duplicate CheckValidation Passed?Quarantine / Error QueueImmutable Original AssetProcessing Job QueuePipeline OrchestratorNoYes
+Recommended technology:
+Object storage: S3, Google Cloud Storage or equivalent.
+Metadata database: PostgreSQL.
+Orchestration: Temporal, Airflow or a managed workflow service.
+Messaging: Kafka, Pub/Sub or SQS.
+Processing: FFmpeg and GPU inference workers.
+For this use case, I would lean towards Temporal for long-running, retryable media-processing workflows, with Airflow useful for scheduled catalogue-wide batch operations.
+4. Stage 2 — Video understanding and temporal segmentation
+This is where the video library becomes searchable.
+We should not process an entire 30-minute episode as a single input to a vision-language model.
+We need a hierarchy:
+Series
+Complete programme universe
+Season
+Season-level character and story arcs
+Episode
+Episode-level narrative structure
+Scene
+Continuous narrative situation
+Shot
+Camera-level visual segment
+Frames
+Individual visual evidence and frame-level observations
+The distinction between a shot and a scene is fundamental.
+A scene is a narrative unit. A shot is a continuous camera recording between cuts.
+A scene may contain several shots, and the same character may appear in several shots within that scene.
+4.1 Shot boundary detection
+Use a combination of:
+Pixel-level frame difference.
+Histogram differences.
+Perceptual embeddings.
+Learned shot-boundary detection.
+Transition detection for fades, dissolves and other gradual transitions.
+A production baseline can use PySceneDetect and OpenCV, benchmarked against a learned model.
+Google's Video Intelligence API also provides shot-change detection, which can be used as a baseline or alternative implementation. It identifies video segments around abrupt visual changes. Google shot-change documentation.
+However, do not treat every visual change as a new narrative scene.
+For example:
+A character's close-up followed by a wide shot is usually a shot change, not a scene change.
+A cut from one room to another may or may not represent a scene change.
+A flashback may introduce a new temporal setting without a conventional location change.
+4.2 Scene boundary detection
+Scene detection should combine:
+Use a temporal classification model to identify scene boundaries, followed by a scene-level consistency check.
+I would use a two-stage approach:
+Stage A: Generate scene-boundary candidates from visual and audio signals.
+Stage B: Evaluate whether the adjacent segments represent the same narrative situation.
+An LLM or vision-language model can assist with Stage B, but the final boundary must be tied to actual frame timestamps.
+4.3 Adaptive frame extraction
+A common mistake is extracting one frame every 5 or 10 seconds and assuming that this provides sufficient visual coverage.
+It does not.
+Imagine a character entering a room, picking up a photograph, recognising someone and dropping it. The important action may last only two seconds.
+I recommend three extraction levels:
+These are initial engineering settings, not universal optimal sampling rates. They should be benchmarked against actual catalogue footage.
+For each detected shot, retain:
+First frame.
+Representative middle frame.
+Last frame.
+Additional keyframes where relevant.
+A short temporal sequence when the action requires motion understanding.
+Important: A single frame can establish that a character is present, but it cannot reliably establish that the character is falling, throwing an object or discovering something. Motion-sensitive events need temporal evidence.
+4.4 Visual feature extraction
+I would use specialised models rather than one general-purpose vision model for everything.
+Candidate model families include:
+DINOv2 for visual representations.
+Grounding DINO for open-vocabulary object detection.
+SAM 2 for segmentation and tracking.
+A calibrated face-recognition model for character identity.
+CLIP/SigLIP-family models for image-text retrieval.
+Video-language models for temporal event interpretation.
+These are candidate components, not a claim that any one model will be the most accurate on the target catalogue. We must benchmark them on the broadcaster's actual footage, especially lighting, makeup, costume changes, low resolution and recurring actors.
+4.5 Motion and action understanding
+For shot search, this is particularly important.
+Suppose someone searches:
+"Find the shot where the protagonist throws a glass against the wall."
+A still-image embedding may retrieve:
+A glass on a table.
+A broken glass on the floor.
+A person holding a glass.
+A person throwing a glass.
+Only the last one is the requested action.
+Therefore, implement temporal action recognition over frame sequences.
+Use:
+Video transformers or specialised action-recognition models.
+Optical flow as an additional motion signal.
+Object tracking across frames.
+Before/during/after event representations.
+For important action classes, build a catalogue-specific evaluation set. General-purpose action benchmarks are not sufficient to establish production accuracy.
+5. Stage 3 — Audio intelligence
+Video alone is not enough.
+A scene might visually show two people sitting together, while the dialogue reveals a betrayal, threat or revelation.
+Audio should be processed independently and then aligned with visual evidence.
+5.1 Audio processing pipeline
+#chatgpt-mermaid-_r_1qh_{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;fill:rgb(13, 13, 13);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-_r_1qh_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-_r_1qh_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-_r_1qh_ .error-icon{fill:rgb(243, 243, 243);}#chatgpt-mermaid-_r_1qh_ .error-text{fill:rgb(13, 13, 13);stroke:rgb(13, 13, 13);}#chatgpt-mermaid-_r_1qh_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-_r_1qh_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-_r_1qh_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-_r_1qh_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-_r_1qh_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-_r_1qh_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-_r_1qh_ .marker{fill:rgb(143, 143, 143);stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_1qh_ .marker.cross{stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_1qh_ svg{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;}#chatgpt-mermaid-_r_1qh_ p{margin:0;}#chatgpt-mermaid-_r_1qh_ .label{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_1qh_ .cluster-label text{fill:rgb(13, 13, 13);}#chatgpt-mermaid-_r_1qh_ .cluster-label span{color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_1qh_ .cluster-label span p{background-color:transparent;}#chatgpt-mermaid-_r_1qh_ .label text,#chatgpt-mermaid-_r_1qh_ span{fill:rgb(13, 13, 13);color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_1qh_ .node rect,#chatgpt-mermaid-_r_1qh_ .node circle,#chatgpt-mermaid-_r_1qh_ .node ellipse,#chatgpt-mermaid-_r_1qh_ .node polygon,#chatgpt-mermaid-_r_1qh_ .node path{fill:rgb(222, 234, 251);stroke:rgb(83, 154, 248);stroke-width:1px;}#chatgpt-mermaid-_r_1qh_ .rough-node .label text,#chatgpt-mermaid-_r_1qh_ .node .label text,#chatgpt-mermaid-_r_1qh_ .image-shape .label,#chatgpt-mermaid-_r_1qh_ .icon-shape .label{text-anchor:middle;}#chatgpt-mermaid-_r_1qh_ .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#chatgpt-mermaid-_r_1qh_ .rough-node .label,#chatgpt-mermaid-_r_1qh_ .node .label,#chatgpt-mermaid-_r_1qh_ .image-shape .label,#chatgpt-mermaid-_r_1qh_ .icon-shape .label{text-align:center;}#chatgpt-mermaid-_r_1qh_ .node.clickable{cursor:pointer;}#chatgpt-mermaid-_r_1qh_ .root .anchor path{fill:rgb(143, 143, 143)!important;stroke-width:0;stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_1qh_ .arrowheadPath{fill:rgb(143, 143, 143);}#chatgpt-mermaid-_r_1qh_ .edgePath .path{stroke:rgb(143, 143, 143);stroke-width:1px;}#chatgpt-mermaid-_r_1qh_ .flowchart-link{stroke:rgb(143, 143, 143);fill:none;}#chatgpt-mermaid-_r_1qh_ .edgeLabel{background-color:rgb(252, 252, 252);text-align:center;}#chatgpt-mermaid-_r_1qh_ .edgeLabel p{background-color:rgb(252, 252, 252);}#chatgpt-mermaid-_r_1qh_ .edgeLabel rect{opacity:0.5;background-color:rgb(252, 252, 252);fill:rgb(252, 252, 252);}#chatgpt-mermaid-_r_1qh_ .labelBkg{background-color:rgba(252, 252, 252, 0.5);}#chatgpt-mermaid-_r_1qh_ .cluster rect{fill:rgb(243, 243, 243);stroke:rgba(0, 0, 0, 0.1);stroke-width:1px;}#chatgpt-mermaid-_r_1qh_ .cluster text{fill:rgb(13, 13, 13);}#chatgpt-mermaid-_r_1qh_ .cluster span{color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_1qh_ div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:12px;background:rgb(243, 243, 243);border:1px solid rgba(0, 0, 0, 0.1);border-radius:2px;pointer-events:none;z-index:100;}#chatgpt-mermaid-_r_1qh_ .flowchartTitleText{text-anchor:middle;font-size:18px;fill:rgb(13, 13, 13);}#chatgpt-mermaid-_r_1qh_ rect.text{fill:none;stroke-width:0;}#chatgpt-mermaid-_r_1qh_ .icon-shape,#chatgpt-mermaid-_r_1qh_ .image-shape{background-color:rgb(252, 252, 252);text-align:center;}#chatgpt-mermaid-_r_1qh_ .icon-shape p,#chatgpt-mermaid-_r_1qh_ .image-shape p{background-color:rgb(252, 252, 252);padding:2px;}#chatgpt-mermaid-_r_1qh_ .icon-shape .label rect,#chatgpt-mermaid-_r_1qh_ .image-shape .label rect{opacity:0.5;background-color:rgb(252, 252, 252);fill:rgb(252, 252, 252);}#chatgpt-mermaid-_r_1qh_ .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#chatgpt-mermaid-_r_1qh_ .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#chatgpt-mermaid-_r_1qh_ .node .neo-node{stroke:rgb(83, 154, 248);}#chatgpt-mermaid-_r_1qh_ [data-look="neo"].node rect,#chatgpt-mermaid-_r_1qh_ [data-look="neo"].cluster rect,#chatgpt-mermaid-_r_1qh_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-_r_1qh_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_1qh_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-_r_1qh_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-_r_1qh_-gradient);stroke-width:1px;}#chatgpt-mermaid-_r_1qh_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_1qh_ [data-look="neo"].node .neo-line path{stroke:rgb(83, 154, 248);filter:none;}#chatgpt-mermaid-_r_1qh_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-_r_1qh_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_1qh_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-_r_1qh_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-_r_1qh_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_1qh_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-_r_1qh_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_1qh_ .node text{font-size:14px;font-weight:600;letter-spacing:normal;fill:rgb(0, 79, 153);}#chatgpt-mermaid-_r_1qh_ .edgeLabels text{font-size:13px;font-weight:600;letter-spacing:-0.08px;fill:rgb(0, 79, 153);}#chatgpt-mermaid-_r_1qh_ .node tspan[font-weight="normal"],#chatgpt-mermaid-_r_1qh_ .edgeLabels tspan[font-weight="normal"]{font-weight:600;}#chatgpt-mermaid-_r_1qh_ .edgeLabel .label rect{opacity:1;rx:13px;ry:13px;fill:rgb(245, 250, 255);stroke:rgb(206, 219, 229);stroke-width:1px;}#chatgpt-mermaid-_r_1qh_ .node rect,#chatgpt-mermaid-_r_1qh_ .node circle,#chatgpt-mermaid-_r_1qh_ .node ellipse,#chatgpt-mermaid-_r_1qh_ .node polygon,#chatgpt-mermaid-_r_1qh_ .node path{fill:rgb(229, 243, 255);stroke:rgba(0, 0, 0, 0.1);stroke-width:1px;}#chatgpt-mermaid-_r_1qh_ .node rect{rx:16px;ry:16px;}#chatgpt-mermaid-_r_1qh_ .mermaid-decision .label-container{fill:rgb(245, 250, 255);stroke:rgb(206, 219, 229);stroke-dasharray:2,2;}#chatgpt-mermaid-_r_1qh_ .edgePaths .flowchart-link{stroke:rgb(143, 143, 143);stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;}#chatgpt-mermaid-_r_1qh_ .marker{fill:rgb(143, 143, 143);stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_1qh_ :root{--mermaid-font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";}Original Audio TracksAudio NormalisationVoice Activity DetectionSpeech RecognitionSpeaker DiarisationSpeaker EmbeddingsAudio Event DetectionMusic / Soundtrack AnalysisEmotion & Prosody AnalysisTimestamp AlignmentUnified Audio Evidence
+5.2 Speech recognition
+Use a strong multilingual ASR model, benchmarked on:
+Indian English.
+Hindi.
+Regional Indian languages present in the catalogue.
+Mixed-language dialogue.
+Background speech.
+Music-overlay dialogue.
+Character names and uncommon vocabulary.
+Candidate implementations include Whisper-family models and language-specific or multilingual speech recognition models.
+I would not select the ASR model on general benchmark scores alone.
+We need a custom evaluation set from the actual series library, including names, accents, background noise and code-switching.
+Store:
+transcript_id
+episode_id
+start_time_ms
+end_time_ms
+transcribed_text
+language
+speaker_id
+word_timestamps
+asr_model_version
+confidence
+review_status
+Word-level timestamps are particularly valuable for finding exact dialogue moments.
+5.3 Speaker diarisation
+Diarisation answers:
+"Who spoke when?"
+Use speaker diarisation to identify recurring voice clusters.
+NVIDIA NeMo provides diarisation model families that can be evaluated for this task. Its documentation also explicitly identifies failure cases involving noisy audio and similar-sounding speakers. NVIDIA NeMo diarisation documentation.
+Do not equate a diarisation label such as SPEAKER_03 with a character identity.
+These are two different problems:
+Speaker diarisation: Identify recurring voice characteristics.
+Character identification: Determine which fictional character is speaking.
+They must be connected through identity resolution, not conflated.
+5.4 Audio emotion and sound events
+Extract:
+Anger.
+Sadness.
+Happiness.
+Fear.
+Surprise.
+Neutrality.
+Vocal intensity.
+Speech rate.
+Pitch and pitch variation.
+Pauses and interruptions.
+Laughter and crying.
+Shouting and screaming.
+Music intensity.
+Sound effects.
+We should store raw acoustic features separately from inferred emotional labels.
+For example:
+speaker_id: CHAR_014
+audio_segment: AUD_00231
+pitch_change: high
+speech_rate: elevated
+voice_intensity: high
+emotion_prediction: anger
+model_confidence: 0.84
+The acoustic observations are measurable. The emotional interpretation remains a model inference.
+This separation becomes important when the same acoustic pattern might represent anger, fear or excitement.
+5.5 Audio-video alignment
+Synchronise:
+Spoken words.
+Speaker identity.
+Visible person.
+Shot boundaries.
+Character appearances.
+Soundtrack events.
+Use audiovisual speaker association where possible: identify which visible person is speaking by combining mouth movement and audio activity.
+If a voice is heard off-screen, retain it as an off-screen speaker event rather than incorrectly attaching it to the visible character.
+This is essential for reliable character mapping.
+6. Stage 4 — Character identity and character mapping
+This is one of the most challenging components.
+A series may have hundreds of episodes. The same character can appear:
+In different clothes.
+At different ages.
+With different hairstyles.
+Under different lighting.
+In flashbacks.
+In disguise.
+With other characters who resemble them.
+A simple face-embedding similarity search will not be sufficient.
+I would build a Character Identity Resolution Engine.
+6.1 The identity-resolution architecture
+#chatgpt-mermaid-_r_1r2_{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;fill:rgb(13, 13, 13);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-_r_1r2_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-_r_1r2_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-_r_1r2_ .error-icon{fill:rgb(243, 243, 243);}#chatgpt-mermaid-_r_1r2_ .error-text{fill:rgb(13, 13, 13);stroke:rgb(13, 13, 13);}#chatgpt-mermaid-_r_1r2_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-_r_1r2_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-_r_1r2_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-_r_1r2_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-_r_1r2_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-_r_1r2_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-_r_1r2_ .marker{fill:rgb(143, 143, 143);stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_1r2_ .marker.cross{stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_1r2_ svg{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;}#chatgpt-mermaid-_r_1r2_ p{margin:0;}#chatgpt-mermaid-_r_1r2_ .label{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_1r2_ .cluster-label text{fill:rgb(13, 13, 13);}#chatgpt-mermaid-_r_1r2_ .cluster-label span{color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_1r2_ .cluster-label span p{background-color:transparent;}#chatgpt-mermaid-_r_1r2_ .label text,#chatgpt-mermaid-_r_1r2_ span{fill:rgb(13, 13, 13);color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_1r2_ .node rect,#chatgpt-mermaid-_r_1r2_ .node circle,#chatgpt-mermaid-_r_1r2_ .node ellipse,#chatgpt-mermaid-_r_1r2_ .node polygon,#chatgpt-mermaid-_r_1r2_ .node path{fill:rgb(222, 234, 251);stroke:rgb(83, 154, 248);stroke-width:1px;}#chatgpt-mermaid-_r_1r2_ .rough-node .label text,#chatgpt-mermaid-_r_1r2_ .node .label text,#chatgpt-mermaid-_r_1r2_ .image-shape .label,#chatgpt-mermaid-_r_1r2_ .icon-shape .label{text-anchor:middle;}#chatgpt-mermaid-_r_1r2_ .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#chatgpt-mermaid-_r_1r2_ .rough-node .label,#chatgpt-mermaid-_r_1r2_ .node .label,#chatgpt-mermaid-_r_1r2_ .image-shape .label,#chatgpt-mermaid-_r_1r2_ .icon-shape .label{text-align:center;}#chatgpt-mermaid-_r_1r2_ .node.clickable{cursor:pointer;}#chatgpt-mermaid-_r_1r2_ .root .anchor path{fill:rgb(143, 143, 143)!important;stroke-width:0;stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_1r2_ .arrowheadPath{fill:rgb(143, 143, 143);}#chatgpt-mermaid-_r_1r2_ .edgePath .path{stroke:rgb(143, 143, 143);stroke-width:1px;}#chatgpt-mermaid-_r_1r2_ .flowchart-link{stroke:rgb(143, 143, 143);fill:none;}#chatgpt-mermaid-_r_1r2_ .edgeLabel{background-color:rgb(252, 252, 252);text-align:center;}#chatgpt-mermaid-_r_1r2_ .edgeLabel p{background-color:rgb(252, 252, 252);}#chatgpt-mermaid-_r_1r2_ .edgeLabel rect{opacity:0.5;background-color:rgb(252, 252, 252);fill:rgb(252, 252, 252);}#chatgpt-mermaid-_r_1r2_ .labelBkg{background-color:rgba(252, 252, 252, 0.5);}#chatgpt-mermaid-_r_1r2_ .cluster rect{fill:rgb(243, 243, 243);stroke:rgba(0, 0, 0, 0.1);stroke-width:1px;}#chatgpt-mermaid-_r_1r2_ .cluster text{fill:rgb(13, 13, 13);}#chatgpt-mermaid-_r_1r2_ .cluster span{color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_1r2_ div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:12px;background:rgb(243, 243, 243);border:1px solid rgba(0, 0, 0, 0.1);border-radius:2px;pointer-events:none;z-index:100;}#chatgpt-mermaid-_r_1r2_ .flowchartTitleText{text-anchor:middle;font-size:18px;fill:rgb(13, 13, 13);}#chatgpt-mermaid-_r_1r2_ rect.text{fill:none;stroke-width:0;}#chatgpt-mermaid-_r_1r2_ .icon-shape,#chatgpt-mermaid-_r_1r2_ .image-shape{background-color:rgb(252, 252, 252);text-align:center;}#chatgpt-mermaid-_r_1r2_ .icon-shape p,#chatgpt-mermaid-_r_1r2_ .image-shape p{background-color:rgb(252, 252, 252);padding:2px;}#chatgpt-mermaid-_r_1r2_ .icon-shape .label rect,#chatgpt-mermaid-_r_1r2_ .image-shape .label rect{opacity:0.5;background-color:rgb(252, 252, 252);fill:rgb(252, 252, 252);}#chatgpt-mermaid-_r_1r2_ .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#chatgpt-mermaid-_r_1r2_ .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#chatgpt-mermaid-_r_1r2_ .node .neo-node{stroke:rgb(83, 154, 248);}#chatgpt-mermaid-_r_1r2_ [data-look="neo"].node rect,#chatgpt-mermaid-_r_1r2_ [data-look="neo"].cluster rect,#chatgpt-mermaid-_r_1r2_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-_r_1r2_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_1r2_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-_r_1r2_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-_r_1r2_-gradient);stroke-width:1px;}#chatgpt-mermaid-_r_1r2_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_1r2_ [data-look="neo"].node .neo-line path{stroke:rgb(83, 154, 248);filter:none;}#chatgpt-mermaid-_r_1r2_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-_r_1r2_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_1r2_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-_r_1r2_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-_r_1r2_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_1r2_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-_r_1r2_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_1r2_ .node text{font-size:14px;font-weight:600;letter-spacing:normal;fill:rgb(0, 79, 153);}#chatgpt-mermaid-_r_1r2_ .edgeLabels text{font-size:13px;font-weight:600;letter-spacing:-0.08px;fill:rgb(0, 79, 153);}#chatgpt-mermaid-_r_1r2_ .node tspan[font-weight="normal"],#chatgpt-mermaid-_r_1r2_ .edgeLabels tspan[font-weight="normal"]{font-weight:600;}#chatgpt-mermaid-_r_1r2_ .edgeLabel .label rect{opacity:1;rx:13px;ry:13px;fill:rgb(245, 250, 255);stroke:rgb(206, 219, 229);stroke-width:1px;}#chatgpt-mermaid-_r_1r2_ .node rect,#chatgpt-mermaid-_r_1r2_ .node circle,#chatgpt-mermaid-_r_1r2_ .node ellipse,#chatgpt-mermaid-_r_1r2_ .node polygon,#chatgpt-mermaid-_r_1r2_ .node path{fill:rgb(229, 243, 255);stroke:rgba(0, 0, 0, 0.1);stroke-width:1px;}#chatgpt-mermaid-_r_1r2_ .node rect{rx:16px;ry:16px;}#chatgpt-mermaid-_r_1r2_ .mermaid-decision .label-container{fill:rgb(245, 250, 255);stroke:rgb(206, 219, 229);stroke-dasharray:2,2;}#chatgpt-mermaid-_r_1r2_ .edgePaths .flowchart-link{stroke:rgb(143, 143, 143);stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;}#chatgpt-mermaid-_r_1r2_ .marker{fill:rgb(143, 143, 143);stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_1r2_ :root{--mermaid-font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";}Detected People / FacesFace Quality FilteringFace EmbeddingsPerson / Body EmbeddingsVisual TrackletsVoice ClustersDialogue and ContextCast / Character ReferenceDataMultimodal IdentityResolutionIdentity Confidence &EvidenceCharacter AssignmentHuman ReviewUnknown PersonCharacter Identity RegistryHigh and validatedAmbiguousInsufficient
+6.2 Character reference creation
+The first step is to establish a reference gallery for each known character.
+Possible sources:
+Cast information.
+Existing character databases.
+Approved reference images.
+High-quality face observations from the actual video.
+Manually verified appearances.
+For each character, maintain multiple visual references rather than a single face image.
+For example:
+character_id: CHAR_001
+canonical_name: Ananya
+series_id: SERIES_001
+
+reference_appearances:
+    - adult_present_day
+    - adult_flashback
+    - younger_version
+
+visual_reference_ids:
+    - FACE_001
+    - FACE_002
+    - FACE_003
+
+voice_reference_ids:
+    - VOICE_001
+A younger version of the same fictional character may be played by another actor. The system must represent this as a character-level relationship with separate performer identities.
+6.3 Multi-signal identity resolution
+The identity engine should consider:
+Do not simply sum these scores and assign the highest result.
+Use calibrated identity thresholds, contextual constraints and explicit rejection conditions.
+For example, if two characters are visually similar but both appear in the same shot, they cannot be the same person at that time.
+This is where graph constraints can significantly improve identity resolution.
+6.4 Temporal character tracking
+A person should have continuity within an episode, but that does not automatically establish continuity across episodes.
+Maintain:
+Track ID: temporary visual track.
+Face ID: visual representation.
+Performer ID: actor identity.
+Character ID: fictional character identity.
+Appearance ID: specific occurrence in an episode.
+Alias ID: alternate names and references.
+This separation avoids a major architectural mistake: treating an actor, a character and an appearance as the same entity.
+6.5 Human-in-the-loop identity resolution
+I would introduce a review interface where editors can:
+Confirm an identity.
+Reject an identity.
+Merge two character records.
+Split incorrectly merged identities.
+Assign an unknown appearance.
+Mark an appearance as a younger or older version.
+Confirm off-screen dialogue.
+Every correction must be stored as a versioned identity decision.
+This feedback should update downstream records and trigger selective reprocessing of affected episodes.
+7. Stage 5 — Story and event extraction
+This is where the system starts understanding the fictional world rather than just detecting what is visible.
+I would not ask an LLM to summarise an entire episode and treat that summary as the story database.
+Instead, create an Event Extraction Engine that generates atomic, evidence-backed events.
+7.1 What is an event?
+Consider this fictional sequence:
+Ananya enters the room.
+She notices a photograph.
+She recognises the person in the photograph.
+She asks her father who the person is.
+Her father refuses to answer.
+Ananya accuses him of hiding the truth.
+These should be represented as separate events, linked together in sequence.
+Example:
+{
+  "event_id": "EVT_00031",
+  "episode_id": "SERIES_001_S02_E024",
+  "event_type": "DISCOVERY",
+  "subject": "CHAR_001",
+  "object": "OBJ_004",
+  "action": "recognises",
+  "location": "LOC_012",
+  "start_time_ms": 872400,
+  "end_time_ms": 879200,
+  "evidence": [
+    "SHOT_00091",
+    "SHOT_00092",
+    "DIALOGUE_00132"
+  ],
+  "status": "PROVISIONAL"
+}
+The event type and action are examples of an ontology, not universal labels that must be hard-coded.
+7.2 Event ontology
+Create a controlled event taxonomy.
+The taxonomy should be hierarchical and extensible.
+We should also distinguish between:
+A visually observed action.
+A dialogue-established fact.
+An inferred narrative event.
+An editorially verified event.
+These should not be treated as equivalent evidence.
+7.3 Event extraction process
+For every scene:
+Step A — Build the scene context
+Collect:
+Scene description.
+Characters present.
+Dialogue.
+Shot sequence.
+Audio events.
+Location.
+Temporal setting.
+Step B — Extract atomic events
+Use a specialised event extraction model or constrained LLM output to generate structured event candidates.
+Step C — Validate event references
+Check that:
+Character IDs exist.
+Shot IDs exist.
+Timestamps fall within the episode.
+Evidence supports the event.
+Event sequence is chronologically possible.
+Step D — Resolve ambiguity
+If the event requires inference beyond the available evidence, mark it provisional or send it for review.
+Step E — Connect events
+Establish causal or narrative relationships only when supported.
+For example:
+EVENT_A:
+Ananya discovers a photograph.
+
+EVENT_B:
+Ananya confronts her father.
+
+RELATIONSHIP:
+EVENT_A precedes EVENT_B.
+
+POSSIBLE_CAUSAL_LINK:
+EVENT_A motivates EVENT_B.
+The first relationship can be established from timestamps. The second requires stronger narrative evidence.
+Do not automatically turn chronological sequence into causality.
+8. Stage 6 — Build the Temporal Evidence Knowledge Graph
+This should be the central intelligence infrastructure.
+I would use a graph database alongside relational storage and a vector-search engine.
+Not everything belongs in a graph. Raw media, transcripts and feature arrays have different storage requirements.
+8.1 Recommended architecture
+Neo4j is a reasonable starting candidate for graph relationships; PostgreSQL with appropriate indexing can also support some graph-like workloads at smaller scale.
+I would avoid selecting infrastructure solely because it is popular. Benchmark the expected number of shots, edges, concurrent queries and update patterns.
+8.2 Graph entities
+The graph should contain:
+SERIES
+SEASON
+EPISODE
+SCENE
+SHOT
+FRAME
+CHARACTER
+ACTOR
+LOCATION
+OBJECT
+DIALOGUE
+SPEAKER
+EVENT
+STORYLINE
+RELATIONSHIP
+EMOTION_OBSERVATION
+EMOTIONAL_ARC
+CLIFFHANGER
+SYNOPSIS
+8.3 Graph relationships
+Examples:
+SERIES -> HAS_SEASON -> SEASON
+
+SEASON -> HAS_EPISODE -> EPISODE
+
+EPISODE -> HAS_SCENE -> SCENE
+
+SCENE -> HAS_SHOT -> SHOT
+
+SHOT -> CONTAINS -> CHARACTER
+
+CHARACTER -> PORTRAYED_BY -> ACTOR
+
+CHARACTER -> PARTICIPATES_IN -> EVENT
+
+EVENT -> SUPPORTED_BY -> SHOT
+
+EVENT -> BELONGS_TO -> STORYLINE
+
+CHARACTER -> HAS_RELATIONSHIP_WITH -> CHARACTER
+
+CHARACTER -> HAS_EMOTION_OBSERVATION -> EMOTION_OBSERVATION
+
+EPISODE -> HAS_EMOTIONAL_ARC -> EMOTIONAL_ARC
+Each relationship should carry relevant temporal boundaries and provenance.
+For example, a character may be a sibling of another character throughout the series, but a relationship such as married, separated or reconciled may change over time.
+We should therefore model relationship history rather than storing one permanent relationship label.
+8.4 Evidence and provenance
+Every important assertion should have:
+Entity or relationship ID.
+Source episode.
+Source time range.
+Supporting shot or dialogue.
+Model that generated the assertion.
+Model version.
+Confidence or calibrated uncertainty.
+Review status.
+Validity period.
+Processing version.
+A critical design choice:
+The graph should distinguish the fact from the evidence supporting the fact.
+For example:
+"Ananya is angry."
+This is an interpretation.
+The evidence may be:
+Ananya raises her voice.
+Her facial expression changes.
+Her dialogue contains hostile language.
+Her body movement becomes aggressive.
+The system should preserve both the observation and the interpretation.
+That is how we make later corrections possible without destroying the underlying evidence.
+9. Stage 7 — Emotion Intelligence Engine
+Now we can incorporate the research on emotional volatility and emotional arcs in a technically sound manner.
+I would implement emotion analysis at four levels:
+Character-level.
+Shot-level.
+Scene-level.
+Episode and season-level.
+9.1 Emotion representation
+Do not restrict the system to six or seven emotion labels.
+Use a structured emotion representation with multiple dimensions.
+Valence, arousal and dominance can provide a useful continuous representation, while categorical labels provide more intuitive editorial interpretation.
+Importantly, measure the character's emotion separately from the scene's overall emotional tone.
+9.2 Three independent analysis channels
+Visual emotion
+Facial expressions, posture, gestures and movement.
+Visual evidence
+Audio emotion
+Pitch, voice intensity, speech rate, pauses and prosody.
+Acoustic evidence
+Dialogue emotion
+Semantic meaning, sentiment, intention and conversational context.
+Language evidence
+Multimodal reconciliation
+The three signals are retained independently and combined only after calibration.
+Why is this important?
+A character can say "I'm fine" while visibly crying.
+The system should not label this scene as emotionally positive merely because the dialogue is positive.
+9.3 Temporal aggregation
+Use a consistent hierarchy:
+Frame / Audio Segment
+        ↓
+Shot Emotion
+        ↓
+Scene Emotion
+        ↓
+Episode Emotion Timeline
+        ↓
+Season Emotion Timeline
+Use robust aggregation rather than simply averaging all frames.
+For example:
+Aggregate observations within a shot.
+Aggregate shots within a scene.
+Weight character observations by duration and observation quality.
+Preserve high-intensity emotional events.
+Track uncertainty and missing observations.
+The episode's emotional volatility can then be calculated from the change in scene-level valence, as discussed in the Berger research.
+Use consistent scene windows for comparisons across episodes, and report sensitivity to window size.
+9.4 Emotional arc classification
+I would implement the six Reagan archetypes as a descriptive classification layer.
+However, do not hard-code every episode into one of the six patterns.
+Use:
+Normalised emotional trajectories.
+Change-point detection.
+Curve similarity.
+Clustering.
+Six-archetype classification.
+Residual or unclassified category.
+At character level, the engine should generate separate emotional arcs for the protagonist and important supporting characters.
+At season level, it should connect the character's progression across episodes.
+9.5 Production safeguards
+Emotion is one of the most subjective components.
+Therefore:
+Do not equate facial expressions with actual internal psychological states.
+Distinguish performed emotion from narrative emotion.
+Retain modality-specific predictions.
+Calibrate against human-annotated footage.
+Flag conflicting modalities.
+Do not present low-confidence emotional interpretations as verified facts.
+The final output should say "emotion inferred as anger" rather than claiming the character is objectively angry.
+10. Stage 8 — Narrative Shape and Story Intelligence
+This component uses the research from Toubia, Berger and Eliashberg.
+I would create a Narrative Shape Engine that calculates the structural characteristics of every episode.
+10.1 Narrative speed
+Build a semantic representation of every scene using its:
+Dialogue.
+Event descriptions.
+Character interactions.
+Scene context.
+Calculate the distance between consecutive scene embeddings.
+This provides a narrative-change measure.
+Use separate features for:
+Semantic speed.
+Physical action intensity.
+Editing pace.
+Dialogue rate.
+These are different things and should not be conflated.
+10.2 Narrative volume
+Measure the semantic breadth of the episode.
+For a production implementation, use a stable scene-embedding representation and calculate the spread or coverage of the episode's semantic content.
+I would also separately measure:
+Number of distinct storylines.
+Number of distinct event categories.
+Number of unique characters involved.
+Number of major narrative topics.
+This makes the output more interpretable than a single embedding-volume score.
+10.3 Narrative circuitousness
+Calculate the ratio between the semantic path length of the story and the distance between its beginning and ending representations.
+A very small denominator can make this measure unstable, so introduce numerical safeguards and an explicit undefined/low-information state.
+10.4 Storyline extraction and tracking
+A series can have multiple simultaneous narratives.
+For example:
+Main storyline: Protagonist's family conflict.
+Subplot A: Romantic relationship.
+Subplot B: Business rivalry.
+Subplot C: A hidden family secret.
+We should create a persistent storyline ID for each continuing narrative.
+Each new event should be assessed against existing storyline records.
+A storyline should have:
+storyline_id
+title
+principal_characters
+first_episode
+latest_episode
+central_conflict
+key_events
+current_state
+resolution_status
+supporting_evidence
+The system should track whether a storyline is:
+Introduced.
+Active.
+Escalating.
+Paused.
+Resolved.
+Reopened.
+The LLM can propose storyline associations, but the final system must maintain stable storyline identifiers and support corrections.
+10.5 Cross-episode continuity
+This is where a graph architecture becomes particularly useful.
+Consider:
+Episode 12: A character discovers a hidden letter.
+Episode 13: The character confronts their mother.
+Episode 14: The mother reveals the secret.
+The system should recognise that these are three stages of the same storyline, not three unrelated events.
+I would use a combination of:
+Character overlap.
+Event semantics.
+Temporal sequence.
+Shared objects and locations.
+Explicit dialogue references.
+Existing storyline context.
+The graph should connect the events, while a narrative-resolution process maintains the current state of each storyline.
+10.6 Cliffhanger detection
+The cliffhanger engine should analyse the final narrative sequence rather than simply the final frame.
+It should identify:
+Unresolved goals.
+Pending threats.
+Interrupted revelations.
+Sudden identity discoveries.
+Relationship disruptions.
+Incomplete actions.
+Unanswered narrative questions.
+Then validate whether these unresolved events remain unresolved at the episode boundary.
+For example:
+episode_id: SERIES_001_S02_E024
+
+cliffhanger_type: IDENTITY_REVEAL
+
+characters:
+    - CHAR_001
+    - CHAR_008
+
+unresolved_question:
+    Is the person at the door actually her brother?
+
+supporting_events:
+    - EVT_0031
+    - EVT_0032
+
+supporting_shots:
+    - SHOT_0091
+    - SHOT_0092
+
+resolution_status: UNRESOLVED_AT_EPISODE_END
+When the next episode is processed, a cross-episode resolution job can determine whether the event is resolved.
+The original episode record should remain unchanged; the resolution status should be versioned as new evidence arrives.
+11. Stage 9 — Synopsis generation
+This is a separate production engine.
+The objective is not to produce a fluent paragraph from a transcript.
+The objective is to generate a concise, factually supported synopsis with a strict character limit.
+11.1 Recommended architecture
+#chatgpt-mermaid-_r_1se_{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;fill:rgb(13, 13, 13);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-_r_1se_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-_r_1se_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-_r_1se_ .error-icon{fill:rgb(243, 243, 243);}#chatgpt-mermaid-_r_1se_ .error-text{fill:rgb(13, 13, 13);stroke:rgb(13, 13, 13);}#chatgpt-mermaid-_r_1se_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-_r_1se_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-_r_1se_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-_r_1se_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-_r_1se_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-_r_1se_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-_r_1se_ .marker{fill:rgb(143, 143, 143);stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_1se_ .marker.cross{stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_1se_ svg{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;}#chatgpt-mermaid-_r_1se_ p{margin:0;}#chatgpt-mermaid-_r_1se_ .label{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_1se_ .cluster-label text{fill:rgb(13, 13, 13);}#chatgpt-mermaid-_r_1se_ .cluster-label span{color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_1se_ .cluster-label span p{background-color:transparent;}#chatgpt-mermaid-_r_1se_ .label text,#chatgpt-mermaid-_r_1se_ span{fill:rgb(13, 13, 13);color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_1se_ .node rect,#chatgpt-mermaid-_r_1se_ .node circle,#chatgpt-mermaid-_r_1se_ .node ellipse,#chatgpt-mermaid-_r_1se_ .node polygon,#chatgpt-mermaid-_r_1se_ .node path{fill:rgb(222, 234, 251);stroke:rgb(83, 154, 248);stroke-width:1px;}#chatgpt-mermaid-_r_1se_ .rough-node .label text,#chatgpt-mermaid-_r_1se_ .node .label text,#chatgpt-mermaid-_r_1se_ .image-shape .label,#chatgpt-mermaid-_r_1se_ .icon-shape .label{text-anchor:middle;}#chatgpt-mermaid-_r_1se_ .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#chatgpt-mermaid-_r_1se_ .rough-node .label,#chatgpt-mermaid-_r_1se_ .node .label,#chatgpt-mermaid-_r_1se_ .image-shape .label,#chatgpt-mermaid-_r_1se_ .icon-shape .label{text-align:center;}#chatgpt-mermaid-_r_1se_ .node.clickable{cursor:pointer;}#chatgpt-mermaid-_r_1se_ .root .anchor path{fill:rgb(143, 143, 143)!important;stroke-width:0;stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_1se_ .arrowheadPath{fill:rgb(143, 143, 143);}#chatgpt-mermaid-_r_1se_ .edgePath .path{stroke:rgb(143, 143, 143);stroke-width:1px;}#chatgpt-mermaid-_r_1se_ .flowchart-link{stroke:rgb(143, 143, 143);fill:none;}#chatgpt-mermaid-_r_1se_ .edgeLabel{background-color:rgb(252, 252, 252);text-align:center;}#chatgpt-mermaid-_r_1se_ .edgeLabel p{background-color:rgb(252, 252, 252);}#chatgpt-mermaid-_r_1se_ .edgeLabel rect{opacity:0.5;background-color:rgb(252, 252, 252);fill:rgb(252, 252, 252);}#chatgpt-mermaid-_r_1se_ .labelBkg{background-color:rgba(252, 252, 252, 0.5);}#chatgpt-mermaid-_r_1se_ .cluster rect{fill:rgb(243, 243, 243);stroke:rgba(0, 0, 0, 0.1);stroke-width:1px;}#chatgpt-mermaid-_r_1se_ .cluster text{fill:rgb(13, 13, 13);}#chatgpt-mermaid-_r_1se_ .cluster span{color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_1se_ div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:12px;background:rgb(243, 243, 243);border:1px solid rgba(0, 0, 0, 0.1);border-radius:2px;pointer-events:none;z-index:100;}#chatgpt-mermaid-_r_1se_ .flowchartTitleText{text-anchor:middle;font-size:18px;fill:rgb(13, 13, 13);}#chatgpt-mermaid-_r_1se_ rect.text{fill:none;stroke-width:0;}#chatgpt-mermaid-_r_1se_ .icon-shape,#chatgpt-mermaid-_r_1se_ .image-shape{background-color:rgb(252, 252, 252);text-align:center;}#chatgpt-mermaid-_r_1se_ .icon-shape p,#chatgpt-mermaid-_r_1se_ .image-shape p{background-color:rgb(252, 252, 252);padding:2px;}#chatgpt-mermaid-_r_1se_ .icon-shape .label rect,#chatgpt-mermaid-_r_1se_ .image-shape .label rect{opacity:0.5;background-color:rgb(252, 252, 252);fill:rgb(252, 252, 252);}#chatgpt-mermaid-_r_1se_ .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#chatgpt-mermaid-_r_1se_ .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#chatgpt-mermaid-_r_1se_ .node .neo-node{stroke:rgb(83, 154, 248);}#chatgpt-mermaid-_r_1se_ [data-look="neo"].node rect,#chatgpt-mermaid-_r_1se_ [data-look="neo"].cluster rect,#chatgpt-mermaid-_r_1se_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-_r_1se_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_1se_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-_r_1se_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-_r_1se_-gradient);stroke-width:1px;}#chatgpt-mermaid-_r_1se_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_1se_ [data-look="neo"].node .neo-line path{stroke:rgb(83, 154, 248);filter:none;}#chatgpt-mermaid-_r_1se_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-_r_1se_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_1se_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-_r_1se_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-_r_1se_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_1se_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-_r_1se_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_1se_ .node text{font-size:14px;font-weight:600;letter-spacing:normal;fill:rgb(0, 79, 153);}#chatgpt-mermaid-_r_1se_ .edgeLabels text{font-size:13px;font-weight:600;letter-spacing:-0.08px;fill:rgb(0, 79, 153);}#chatgpt-mermaid-_r_1se_ .node tspan[font-weight="normal"],#chatgpt-mermaid-_r_1se_ .edgeLabels tspan[font-weight="normal"]{font-weight:600;}#chatgpt-mermaid-_r_1se_ .edgeLabel .label rect{opacity:1;rx:13px;ry:13px;fill:rgb(245, 250, 255);stroke:rgb(206, 219, 229);stroke-width:1px;}#chatgpt-mermaid-_r_1se_ .node rect,#chatgpt-mermaid-_r_1se_ .node circle,#chatgpt-mermaid-_r_1se_ .node ellipse,#chatgpt-mermaid-_r_1se_ .node polygon,#chatgpt-mermaid-_r_1se_ .node path{fill:rgb(229, 243, 255);stroke:rgba(0, 0, 0, 0.1);stroke-width:1px;}#chatgpt-mermaid-_r_1se_ .node rect{rx:16px;ry:16px;}#chatgpt-mermaid-_r_1se_ .mermaid-decision .label-container{fill:rgb(245, 250, 255);stroke:rgb(206, 219, 229);stroke-dasharray:2,2;}#chatgpt-mermaid-_r_1se_ .edgePaths .flowchart-link{stroke:rgb(143, 143, 143);stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;}#chatgpt-mermaid-_r_1se_ .marker{fill:rgb(143, 143, 143);stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_1se_ :root{--mermaid-font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";}Verified Episode EvidenceMajor EventsCharacter DevelopmentsStoryline ProgressionEpisode EndingStructured Synopsis FactsSynopsis PlanningLLM Draft GenerationFactual Claim VerificationAll Claims Supported?Revise / RemoveUnsupported ClaimsCharacter Count ValidationWithin Limit?Controlled CompressionFinal SynopsisNoYesNoYes
+11.2 Build a structured intermediate representation
+Before generating prose, create an episode fact sheet.
+For example:
+{
+  "episode_id": "SERIES_001_S02_E024",
+  "main_characters": [
+    "CHAR_001",
+    "CHAR_002"
+  ],
+  "major_events": [
+    {
+      "event": "The protagonist discovers a photograph",
+      "evidence": ["SHOT_091", "DIALOGUE_132"]
+    },
+    {
+      "event": "She confronts her father",
+      "evidence": ["SHOT_104", "DIALOGUE_151"]
+    }
+  ],
+  "central_conflict": "A concealed family secret",
+  "character_development": [
+    "The protagonist begins questioning her father's account"
+  ],
+  "ending": {
+    "type": "UNRESOLVED_REVELATION",
+    "evidence": ["SHOT_201", "SHOT_202"]
+  }
+}
+The intermediate representation is more important than the choice of LLM.
+If the fact sheet is wrong, the synopsis will be wrong.
+Therefore, it must be generated from verified events and character relationships, not simply from an episode-level model's free-form interpretation.
+11.3 Synopsis length specifications
+I would define three distinct writing contracts.
+Use a maximum-length validator, not a target-length approximation.
+Specify whether spaces and punctuation count. My recommendation is that they do.
+11.4 Grounded generation
+The LLM should receive:
+Approved event records.
+Approved character names.
+Storyline context.
+Verified dialogue excerpts.
+Episode resolution state.
+Spoiler policy.
+Character limit.
+The LLM must not invent connective events or assume motivations that are not established.
+After generation, run a claim-level verification step.
+For example:
+Synopsis claim:
+"Ananya discovers that her father has concealed her brother's identity."
+The verifier should locate the supporting events and dialogue.
+If the episode only shows Ananya discovering a photograph, the system must not assert that she has uncovered the brother's identity.
+11.5 Quality gates
+A synopsis is accepted only if:
+Every named character exists in the episode evidence.
+Every major event has supporting evidence.
+No unsupported relationship is introduced.
+No future-episode information leaks into the synopsis.
+No spoiler policy is violated.
+Character count is within the specified limit.
+No contradictory facts are present.
+I would store multiple versions:
+Draft.
+Machine-verified.
+Human-approved.
+Published.
+This ensures that editorial teams can use a synopsis without wondering whether it is still an unreviewed model output.
+12. Stage 10 — The Shot Search Engine
+This is the most critical user-facing capability.
+The search should support natural-language descriptions, but its final output must be grounded in actual video evidence.
+I would design it as a multi-stage retrieval and verification system.
+12.1 Query types to support
+The system should understand queries such as:
+Visual search
+"Find the shot where the protagonist is standing beside a red car."
+Action search
+"Find the moment where the man throws a glass."
+Character search
+"Show every scene where Ananya meets her father."
+Dialogue search
+"Find where the protagonist says she will never forgive him."
+Emotion-based search
+"Find the scenes where the protagonist breaks down crying."
+Story-based search
+"Find the scene where the protagonist discovers her brother's secret."
+Complex relational search
+"Find the moment where the protagonist confronts the person who betrayed her."
+Temporal search
+"Show the first time the antagonist discovers the secret."
+These are different retrieval problems. We should not send all of them through one generic embedding search.
+12.2 Query understanding and compilation
+Convert the user query into a structured query plan.
+Example:
+{
+  "query_type": "NARRATIVE_EVENT",
+  "entities": [
+    {
+      "type": "CHARACTER",
+      "name": "Ananya"
+    },
+    {
+      "type": "CHARACTER",
+      "relationship": "brother"
+    }
+  ],
+  "action": "DISCOVERS",
+  "object": "SECRET",
+  "visual_constraints": [],
+  "temporal_constraints": [],
+  "emotion_constraints": [],
+  "scope": {
+    "series_id": "SERIES_001"
+  }
+}
+The query compiler should resolve aliases, character IDs, episode references and relationships.
+If the character identity is ambiguous, ask for clarification instead of silently selecting a different character.
+12.3 Multi-channel retrieval
+I would run multiple independent retrieval channels in parallel.
+The retrieval results should be merged using Reciprocal Rank Fusion initially.
+Do not directly add raw BM25 scores to cosine similarity scores. Their scales are different. Qdrant documents this issue and supports hybrid retrieval and multi-stage reranking. Qdrant hybrid search documentation.
+The actual fusion method and weights must be selected using labelled catalogue queries, not assumed in advance.
+12.4 Candidate generation
+For a query, generate a candidate pool from all relevant channels.
+For example:
+Lexical retrieval:       30 candidates
+Text semantic retrieval: 50 candidates
+Visual retrieval:        50 candidates
+Video retrieval:         50 candidates
+Graph retrieval:         30 candidates
+These are initial candidate budgets, not fixed production limits.
+Deduplicate by shot and event identity, then merge the evidence.
+A candidate can be retrieved by several channels.
+That is useful information.
+For example, a candidate retrieved through:
+Visual similarity.
+Event graph.
+Dialogue search.
+May be more relevant than one retrieved through only a single channel, although this must be learned and validated rather than assumed.
+12.5 Candidate ranking
+Use a learned ranking model as the primary ranker.
+I would evaluate:
+LightGBM LambdaMART.
+A multimodal cross-encoder.
+A video-language reranker.
+The ranking features should include:
+Train the ranker using editorially labelled search results.
+The Qin et al. pairwise method can be used as an additional reranking method for difficult queries, but not as the only ranker.
+Pairwise comparisons should operate on a small candidate pool, use fixed criteria, and detect inconsistent comparisons.
+12.6 Evidence verification
+This is the most important stage.
+The system should not return the top-ranked candidate automatically.
+It should run explicit verification.
+For a query like:
+"Find the moment where Ananya discovers her brother is alive."
+Verification should check:
+Is Ananya actually present?
+Is the relevant person correctly identified?
+Does the scene show the discovery or merely a later reaction?
+Is there dialogue or visual evidence supporting the event?
+Does the preceding context establish why this is a discovery?
+Does the event occur at the claimed timestamp?
+A candidate that fails a mandatory condition should be rejected or labelled as uncertain.
+Search result states
+Verified
+Strong evidence
+All mandatory query constraints are supported by approved evidence.
+Needs review
+Ambiguous interpretation
+Candidate is relevant but character identity or narrative interpretation needs confirmation.
+Unverified
+Insufficient evidence
+Candidate must not be presented as a confirmed result.
+This is how we prevent the system from confidently presenting a similar-looking but incorrect shot.
+12.7 Pairwise ranking and evidence rules
+I would apply pairwise ranking only after evidence filtering.
+The sequence should be:
+Retrieve candidates
+       ↓
+Remove invalid candidates
+       ↓
+Check mandatory constraints
+       ↓
+Rank remaining candidates
+       ↓
+Pairwise comparison if necessary
+       ↓
+Final evidence validation
+       ↓
+Return verified results
+Do not let a language model use narrative plausibility to overrule contradictory visual or temporal evidence.
+12.8 Search result presentation
+Every result should show:
+Episode identifier.
+Thumbnail.
+Start and end timecode.
+Shot description.
+Characters involved.
+Relevant dialogue.
+Associated story event.
+Why the result matched.
+Verification status.
+Most importantly, clicking the result should seek to the exact original media timestamp.
+The search system should not fabricate or approximate timecodes based on scene descriptions.
+13. Stage 11 — Search index and storage implementation
+The architecture should not depend on a single database.
+Each storage system has a distinct responsibility.
+13.1 Recommended technology stack
+This is my proposed production stack. It is vendor-neutral in principle, with a practical preference for technologies that have mature operational ecosystems.
+A simpler first deployment could use PostgreSQL plus pgvector and full-text search instead of operating three separate search and graph systems. However, I would benchmark that against the expected catalogue size and query load before deciding.
+The key is not the number of technologies. It is the ability to maintain independent, reliable indexes with consistent IDs and versioned data.
+13.2 Data model design
+I would separate the canonical entities from derived AI features.
+Canonical data tables
+series
+seasons
+episodes
+media_assets
+scenes
+shots
+frames
+characters
+actors
+character_appearances
+locations
+dialogue_segments
+speakers
+events
+storylines
+relationships
+Derived intelligence tables
+visual_observations
+audio_observations
+emotion_observations
+emotion_transitions
+emotional_arcs
+narrative_features
+cliffhanger_profiles
+synopsis_versions
+search_embeddings
+Operational tables
+processing_jobs
+model_versions
+model_evaluations
+review_tasks
+editorial_corrections
+evidence_records
+quality_metrics
+audit_logs
+Every derived record should include its model version, pipeline version and source asset version.
+This enables us to reprocess a catalogue when a better model becomes available without destroying existing approved results.
+13.3 Index design
+I would create separate indexes for:
+Shot-level visual representations.
+Shot-level video/action representations.
+Scene-level descriptions.
+Event-level descriptions.
+Dialogue segments.
+Character references.
+Storyline representations.
+Why?
+Because a query for "red car" is different from a query for "the moment she realises her father lied."
+The first is primarily visual.
+The second requires character, dialogue, event and narrative context.
+A single embedding per shot will not adequately represent every retrieval task.
+14. Stage 12 — Human review and editorial correction system
+This is not an optional feature.
+It is a core production requirement.
+An automated system will make mistakes, particularly in:
+Character identity.
+Emotional interpretation.
+Relationship changes.
+Flashbacks.
+Complex story events.
+Ambiguous dialogue.
+Cliffhanger interpretation.
+The platform needs a mechanism to correct these errors.
+14.1 Review queues
+Create separate review queues for:
+14.2 Correction workflow
+#chatgpt-mermaid-_r_1tp_{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;fill:rgb(13, 13, 13);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-_r_1tp_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-_r_1tp_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-_r_1tp_ .error-icon{fill:rgb(243, 243, 243);}#chatgpt-mermaid-_r_1tp_ .error-text{fill:rgb(13, 13, 13);stroke:rgb(13, 13, 13);}#chatgpt-mermaid-_r_1tp_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-_r_1tp_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-_r_1tp_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-_r_1tp_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-_r_1tp_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-_r_1tp_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-_r_1tp_ .marker{fill:rgb(143, 143, 143);stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_1tp_ .marker.cross{stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_1tp_ svg{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;}#chatgpt-mermaid-_r_1tp_ p{margin:0;}#chatgpt-mermaid-_r_1tp_ .label{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_1tp_ .cluster-label text{fill:rgb(13, 13, 13);}#chatgpt-mermaid-_r_1tp_ .cluster-label span{color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_1tp_ .cluster-label span p{background-color:transparent;}#chatgpt-mermaid-_r_1tp_ .label text,#chatgpt-mermaid-_r_1tp_ span{fill:rgb(13, 13, 13);color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_1tp_ .node rect,#chatgpt-mermaid-_r_1tp_ .node circle,#chatgpt-mermaid-_r_1tp_ .node ellipse,#chatgpt-mermaid-_r_1tp_ .node polygon,#chatgpt-mermaid-_r_1tp_ .node path{fill:rgb(222, 234, 251);stroke:rgb(83, 154, 248);stroke-width:1px;}#chatgpt-mermaid-_r_1tp_ .rough-node .label text,#chatgpt-mermaid-_r_1tp_ .node .label text,#chatgpt-mermaid-_r_1tp_ .image-shape .label,#chatgpt-mermaid-_r_1tp_ .icon-shape .label{text-anchor:middle;}#chatgpt-mermaid-_r_1tp_ .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#chatgpt-mermaid-_r_1tp_ .rough-node .label,#chatgpt-mermaid-_r_1tp_ .node .label,#chatgpt-mermaid-_r_1tp_ .image-shape .label,#chatgpt-mermaid-_r_1tp_ .icon-shape .label{text-align:center;}#chatgpt-mermaid-_r_1tp_ .node.clickable{cursor:pointer;}#chatgpt-mermaid-_r_1tp_ .root .anchor path{fill:rgb(143, 143, 143)!important;stroke-width:0;stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_1tp_ .arrowheadPath{fill:rgb(143, 143, 143);}#chatgpt-mermaid-_r_1tp_ .edgePath .path{stroke:rgb(143, 143, 143);stroke-width:1px;}#chatgpt-mermaid-_r_1tp_ .flowchart-link{stroke:rgb(143, 143, 143);fill:none;}#chatgpt-mermaid-_r_1tp_ .edgeLabel{background-color:rgb(252, 252, 252);text-align:center;}#chatgpt-mermaid-_r_1tp_ .edgeLabel p{background-color:rgb(252, 252, 252);}#chatgpt-mermaid-_r_1tp_ .edgeLabel rect{opacity:0.5;background-color:rgb(252, 252, 252);fill:rgb(252, 252, 252);}#chatgpt-mermaid-_r_1tp_ .labelBkg{background-color:rgba(252, 252, 252, 0.5);}#chatgpt-mermaid-_r_1tp_ .cluster rect{fill:rgb(243, 243, 243);stroke:rgba(0, 0, 0, 0.1);stroke-width:1px;}#chatgpt-mermaid-_r_1tp_ .cluster text{fill:rgb(13, 13, 13);}#chatgpt-mermaid-_r_1tp_ .cluster span{color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_1tp_ div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:12px;background:rgb(243, 243, 243);border:1px solid rgba(0, 0, 0, 0.1);border-radius:2px;pointer-events:none;z-index:100;}#chatgpt-mermaid-_r_1tp_ .flowchartTitleText{text-anchor:middle;font-size:18px;fill:rgb(13, 13, 13);}#chatgpt-mermaid-_r_1tp_ rect.text{fill:none;stroke-width:0;}#chatgpt-mermaid-_r_1tp_ .icon-shape,#chatgpt-mermaid-_r_1tp_ .image-shape{background-color:rgb(252, 252, 252);text-align:center;}#chatgpt-mermaid-_r_1tp_ .icon-shape p,#chatgpt-mermaid-_r_1tp_ .image-shape p{background-color:rgb(252, 252, 252);padding:2px;}#chatgpt-mermaid-_r_1tp_ .icon-shape .label rect,#chatgpt-mermaid-_r_1tp_ .image-shape .label rect{opacity:0.5;background-color:rgb(252, 252, 252);fill:rgb(252, 252, 252);}#chatgpt-mermaid-_r_1tp_ .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#chatgpt-mermaid-_r_1tp_ .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#chatgpt-mermaid-_r_1tp_ .node .neo-node{stroke:rgb(83, 154, 248);}#chatgpt-mermaid-_r_1tp_ [data-look="neo"].node rect,#chatgpt-mermaid-_r_1tp_ [data-look="neo"].cluster rect,#chatgpt-mermaid-_r_1tp_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-_r_1tp_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_1tp_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-_r_1tp_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-_r_1tp_-gradient);stroke-width:1px;}#chatgpt-mermaid-_r_1tp_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_1tp_ [data-look="neo"].node .neo-line path{stroke:rgb(83, 154, 248);filter:none;}#chatgpt-mermaid-_r_1tp_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-_r_1tp_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_1tp_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-_r_1tp_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-_r_1tp_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_1tp_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-_r_1tp_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_1tp_ .node text{font-size:14px;font-weight:600;letter-spacing:normal;fill:rgb(0, 79, 153);}#chatgpt-mermaid-_r_1tp_ .edgeLabels text{font-size:13px;font-weight:600;letter-spacing:-0.08px;fill:rgb(0, 79, 153);}#chatgpt-mermaid-_r_1tp_ .node tspan[font-weight="normal"],#chatgpt-mermaid-_r_1tp_ .edgeLabels tspan[font-weight="normal"]{font-weight:600;}#chatgpt-mermaid-_r_1tp_ .edgeLabel .label rect{opacity:1;rx:13px;ry:13px;fill:rgb(245, 250, 255);stroke:rgb(206, 219, 229);stroke-width:1px;}#chatgpt-mermaid-_r_1tp_ .node rect,#chatgpt-mermaid-_r_1tp_ .node circle,#chatgpt-mermaid-_r_1tp_ .node ellipse,#chatgpt-mermaid-_r_1tp_ .node polygon,#chatgpt-mermaid-_r_1tp_ .node path{fill:rgb(229, 243, 255);stroke:rgba(0, 0, 0, 0.1);stroke-width:1px;}#chatgpt-mermaid-_r_1tp_ .node rect{rx:16px;ry:16px;}#chatgpt-mermaid-_r_1tp_ .mermaid-decision .label-container{fill:rgb(245, 250, 255);stroke:rgb(206, 219, 229);stroke-dasharray:2,2;}#chatgpt-mermaid-_r_1tp_ .edgePaths .flowchart-link{stroke:rgb(143, 143, 143);stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;}#chatgpt-mermaid-_r_1tp_ .marker{fill:rgb(143, 143, 143);stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_1tp_ :root{--mermaid-font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";}AI Generated RecordAutomated ValidationQuality GatePublish as VerifiedHuman Review QueueEditor Corrects / ConfirmsVersioned Editorial DecisionUpdate Evidence GraphRebuild Affected IndexesRegression EvaluationPassFail / Ambiguous
+Do not retrain a model immediately every time an editor changes one identity.
+First, use the correction to update the canonical data and dependent indexes.
+Periodically, aggregate reviewed corrections into training datasets for future model improvements.
+This prevents one-off corrections from destabilising a production model.
+14.3 Editorial auditability
+Every correction should record:
+Previous value.
+New value.
+Editor or reviewer.
+Timestamp.
+Reason for correction.
+Affected evidence.
+Reprocessing status.
+The original AI output should remain accessible for audit purposes.
+15. Stage 13 — Reliability engineering and production safeguards
+This is where I would spend considerable engineering effort.
+A model that achieves good accuracy in a demo can still fail in production because of corrupted media, retries, incorrect IDs, version mismatches, index inconsistency and poor monitoring.
+I would establish the following controls.
+15.1 Processing reliability
+Use deterministic job IDs and idempotency keys.
+A repeated job should not create duplicate shots, scenes or character records.
+15.2 Data consistency
+There must be a single authoritative mapping between:
+episode_id
+asset_id
+scene_id
+shot_id
+frame_id
+character_id
+event_id
+All systems must use the same identifiers.
+The vector database should never become the source of truth for character identities or episode metadata.
+Those should be resolved from the canonical database and graph.
+15.3 Search reliability
+Implement:
+Query timeouts.
+Retrieval fallbacks.
+Candidate deduplication.
+Search index health checks.
+Stale-index detection.
+Version compatibility checks.
+Evidence validation.
+Explicit abstention.
+If the graph database is unavailable, a lexical or semantic fallback may still provide results, but those results must not be represented as fully verified if the verification dependency is missing.
+15.4 Model versioning and reproducibility
+Every inference should be traceable to:
+model_name
+model_version
+model_checksum
+inference_configuration
+pipeline_version
+input_asset_version
+output_version
+Never silently replace a production model.
+Use a controlled deployment process:
+Train or select candidate model.
+Evaluate against fixed benchmarks.
+Run shadow inference.
+Compare with existing production output.
+Canary deployment.
+Monitor performance.
+Promote or roll back.
+15.5 Security
+For an internal media-company deployment, I would insist on:
+Encryption at rest and in transit.
+Role-based access control.
+Series and catalogue-level permissions.
+Signed URLs or authenticated media access.
+Audit logging.
+Secret management.
+Network isolation for inference services.
+Restricted access to original media.
+Model and dependency vulnerability scanning.
+Data retention policies.
+The media files, derived frames and transcripts should all inherit the access restrictions of the source catalogue.
+16. Stage 14 — Evaluation framework: How we establish actual reliability
+This is perhaps the most important part of the implementation.
+We should not accept a model because it produces convincing examples.
+We should accept it because it passes measurable tests on representative, previously unseen footage.
+I would establish an independently labelled ground-truth dataset before production development is considered complete.
+16.1 Build the gold-standard dataset
+Select episodes across:
+Different series.
+Different seasons.
+Different genres.
+Different languages.
+Different production styles.
+Different video quality.
+Different character densities.
+Different editing styles.
+For each selected episode, have trained annotators mark:
+Shot boundaries.
+Scene boundaries.
+Character appearances.
+Speaker identities.
+Dialogue and timestamps.
+Major events.
+Character relationships.
+Emotional observations.
+Cliffhanger categories.
+Synopsis facts.
+Use double annotation for high-impact labels, followed by adjudication.
+Maintain a separate locked test set that model developers cannot use during tuning.
+16.2 Evaluation metrics
+For search, I would also measure the proportion of queries where the correct shot appears in the top 1, top 5 and top 10 results.
+16.3 Proposed initial acceptance gates
+These are proposed engineering targets, not claims of achievable accuracy before testing. They must be refined using the actual catalogue and business requirements.
+Some of these thresholds will be difficult to achieve on all footage, particularly multilingual ASR and character recognition across flashbacks.
+That is precisely why we need an abstention and review mechanism.
+A 99% character-identification precision target is more meaningful if the system only automatically confirms high-confidence cases and sends ambiguous cases for review.
+For search, the denominator must be clearly defined: relevant shots, query set, annotation protocol and supported search scope.
+16.4 Reliability should be measured at two levels
+Model-level accuracy
+Does the individual model correctly identify the relevant object, character, event or emotion?
+End-to-end accuracy
+Does the complete user workflow return the correct shot, with the correct character and correct timestamp?
+The second is the metric that ultimately matters.
+A face model may achieve high accuracy but the full system may still fail because the wrong face-to-character mapping was used.
+We should therefore run end-to-end tests across the entire pipeline.
+17. Stage 15 — Production monitoring and continuous improvement
+Once deployed, the platform should continuously monitor both infrastructure and AI quality.
+17.1 Operational dashboard
+17.2 AI quality dashboard
+Track:
+Search result corrections.
+Search queries with no relevant result.
+Incorrect character identification reports.
+Missed character appearances.
+Incorrect event associations.
+Synopsis factual corrections.
+Emotion disagreements.
+Cliffhanger false positives.
+Do not use model confidence as the only quality metric.
+A model can be confidently wrong.
+Measure confidence calibration against independently labelled outcomes.
+17.3 Drift monitoring
+Over time, new seasons may introduce:
+New characters.
+New performers.
+New camera styles.
+New languages.
+New editing patterns.
+Different production quality.
+The system should detect when input distributions change.
+If a new season has significantly different characteristics, trigger targeted evaluation rather than assuming the previous model remains equally accurate.
+18. Stage 16 — API and application design
+I would expose the engines through separate APIs behind a common gateway.
+This avoids making the application dependent on the internal architecture.
+18.1 API design
+18.2 Example shot-search response
+{
+  "query": "Find the moment Ananya discovers her brother is alive",
+  "results": [
+    {
+      "shot_id": "SHOT_0091",
+      "episode_id": "SERIES_001_S02_E024",
+      "start_ms": 872400,
+      "end_ms": 879200,
+      "characters": [
+        "CHAR_001",
+        "CHAR_008"
+      ],
+      "event_id": "EVT_0031",
+      "verification_status": "VERIFIED",
+      "supporting_evidence": [
+        "SHOT_0091",
+        "DIALOGUE_00132"
+      ]
+    }
+  ],
+  "index_version": "INDEX_1.4",
+  "query_status": "SUCCESS"
+}
+The response should also include the media seek reference or an authorised playback URL generated by the media service.
+The application should be able to:
+Search the complete series.
+Filter by season and episode.
+Filter by character.
+Browse character timelines.
+Browse storylines.
+View emotional progression.
+Generate and edit synopses.
+Review uncertain AI-generated records.
+19. Stage 17 — Deployment architecture
+I would deploy this as a set of independently scalable services.
+The video-processing workload and online search workload have very different compute requirements.
+Do not put them on the same compute pool.
+19.1 Separate offline and online infrastructure
+#chatgpt-mermaid-_r_1ug_{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;fill:rgb(13, 13, 13);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-_r_1ug_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-_r_1ug_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-_r_1ug_ .error-icon{fill:rgb(243, 243, 243);}#chatgpt-mermaid-_r_1ug_ .error-text{fill:rgb(13, 13, 13);stroke:rgb(13, 13, 13);}#chatgpt-mermaid-_r_1ug_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-_r_1ug_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-_r_1ug_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-_r_1ug_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-_r_1ug_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-_r_1ug_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-_r_1ug_ .marker{fill:rgb(143, 143, 143);stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_1ug_ .marker.cross{stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_1ug_ svg{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;}#chatgpt-mermaid-_r_1ug_ p{margin:0;}#chatgpt-mermaid-_r_1ug_ .label{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_1ug_ .cluster-label text{fill:rgb(13, 13, 13);}#chatgpt-mermaid-_r_1ug_ .cluster-label span{color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_1ug_ .cluster-label span p{background-color:transparent;}#chatgpt-mermaid-_r_1ug_ .label text,#chatgpt-mermaid-_r_1ug_ span{fill:rgb(13, 13, 13);color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_1ug_ .node rect,#chatgpt-mermaid-_r_1ug_ .node circle,#chatgpt-mermaid-_r_1ug_ .node ellipse,#chatgpt-mermaid-_r_1ug_ .node polygon,#chatgpt-mermaid-_r_1ug_ .node path{fill:rgb(222, 234, 251);stroke:rgb(83, 154, 248);stroke-width:1px;}#chatgpt-mermaid-_r_1ug_ .rough-node .label text,#chatgpt-mermaid-_r_1ug_ .node .label text,#chatgpt-mermaid-_r_1ug_ .image-shape .label,#chatgpt-mermaid-_r_1ug_ .icon-shape .label{text-anchor:middle;}#chatgpt-mermaid-_r_1ug_ .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#chatgpt-mermaid-_r_1ug_ .rough-node .label,#chatgpt-mermaid-_r_1ug_ .node .label,#chatgpt-mermaid-_r_1ug_ .image-shape .label,#chatgpt-mermaid-_r_1ug_ .icon-shape .label{text-align:center;}#chatgpt-mermaid-_r_1ug_ .node.clickable{cursor:pointer;}#chatgpt-mermaid-_r_1ug_ .root .anchor path{fill:rgb(143, 143, 143)!important;stroke-width:0;stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_1ug_ .arrowheadPath{fill:rgb(143, 143, 143);}#chatgpt-mermaid-_r_1ug_ .edgePath .path{stroke:rgb(143, 143, 143);stroke-width:1px;}#chatgpt-mermaid-_r_1ug_ .flowchart-link{stroke:rgb(143, 143, 143);fill:none;}#chatgpt-mermaid-_r_1ug_ .edgeLabel{background-color:rgb(252, 252, 252);text-align:center;}#chatgpt-mermaid-_r_1ug_ .edgeLabel p{background-color:rgb(252, 252, 252);}#chatgpt-mermaid-_r_1ug_ .edgeLabel rect{opacity:0.5;background-color:rgb(252, 252, 252);fill:rgb(252, 252, 252);}#chatgpt-mermaid-_r_1ug_ .labelBkg{background-color:rgba(252, 252, 252, 0.5);}#chatgpt-mermaid-_r_1ug_ .cluster rect{fill:rgb(243, 243, 243);stroke:rgba(0, 0, 0, 0.1);stroke-width:1px;}#chatgpt-mermaid-_r_1ug_ .cluster text{fill:rgb(13, 13, 13);}#chatgpt-mermaid-_r_1ug_ .cluster span{color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_1ug_ div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:12px;background:rgb(243, 243, 243);border:1px solid rgba(0, 0, 0, 0.1);border-radius:2px;pointer-events:none;z-index:100;}#chatgpt-mermaid-_r_1ug_ .flowchartTitleText{text-anchor:middle;font-size:18px;fill:rgb(13, 13, 13);}#chatgpt-mermaid-_r_1ug_ rect.text{fill:none;stroke-width:0;}#chatgpt-mermaid-_r_1ug_ .icon-shape,#chatgpt-mermaid-_r_1ug_ .image-shape{background-color:rgb(252, 252, 252);text-align:center;}#chatgpt-mermaid-_r_1ug_ .icon-shape p,#chatgpt-mermaid-_r_1ug_ .image-shape p{background-color:rgb(252, 252, 252);padding:2px;}#chatgpt-mermaid-_r_1ug_ .icon-shape .label rect,#chatgpt-mermaid-_r_1ug_ .image-shape .label rect{opacity:0.5;background-color:rgb(252, 252, 252);fill:rgb(252, 252, 252);}#chatgpt-mermaid-_r_1ug_ .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#chatgpt-mermaid-_r_1ug_ .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#chatgpt-mermaid-_r_1ug_ .node .neo-node{stroke:rgb(83, 154, 248);}#chatgpt-mermaid-_r_1ug_ [data-look="neo"].node rect,#chatgpt-mermaid-_r_1ug_ [data-look="neo"].cluster rect,#chatgpt-mermaid-_r_1ug_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-_r_1ug_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_1ug_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-_r_1ug_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-_r_1ug_-gradient);stroke-width:1px;}#chatgpt-mermaid-_r_1ug_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_1ug_ [data-look="neo"].node .neo-line path{stroke:rgb(83, 154, 248);filter:none;}#chatgpt-mermaid-_r_1ug_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-_r_1ug_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_1ug_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-_r_1ug_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-_r_1ug_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_1ug_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-_r_1ug_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_1ug_ .node text{font-size:14px;font-weight:600;letter-spacing:normal;fill:rgb(0, 79, 153);}#chatgpt-mermaid-_r_1ug_ .edgeLabels text{font-size:13px;font-weight:600;letter-spacing:-0.08px;fill:rgb(0, 79, 153);}#chatgpt-mermaid-_r_1ug_ .node tspan[font-weight="normal"],#chatgpt-mermaid-_r_1ug_ .edgeLabels tspan[font-weight="normal"]{font-weight:600;}#chatgpt-mermaid-_r_1ug_ .edgeLabel .label rect{opacity:1;rx:13px;ry:13px;fill:rgb(245, 250, 255);stroke:rgb(206, 219, 229);stroke-width:1px;}#chatgpt-mermaid-_r_1ug_ .node rect,#chatgpt-mermaid-_r_1ug_ .node circle,#chatgpt-mermaid-_r_1ug_ .node ellipse,#chatgpt-mermaid-_r_1ug_ .node polygon,#chatgpt-mermaid-_r_1ug_ .node path{fill:rgb(229, 243, 255);stroke:rgba(0, 0, 0, 0.1);stroke-width:1px;}#chatgpt-mermaid-_r_1ug_ .node rect{rx:16px;ry:16px;}#chatgpt-mermaid-_r_1ug_ .mermaid-decision .label-container{fill:rgb(245, 250, 255);stroke:rgb(206, 219, 229);stroke-dasharray:2,2;}#chatgpt-mermaid-_r_1ug_ .edgePaths .flowchart-link{stroke:rgb(143, 143, 143);stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;}#chatgpt-mermaid-_r_1ug_ .marker{fill:rgb(143, 143, 143);stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_1ug_ :root{--mermaid-font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";}ONLINE SERVING PLANESHARED DATA PLANEOFFLINE PROCESSING PLANEAPI GatewayQuery UnderstandingHybrid RetrievalRanking / VerificationCharacter / Story APIsSynopsis APIEditorial ApplicationPostgreSQLGraph DatabaseVector DatabaseText Search IndexObject StorageMedia StorageWorkflow OrchestratorGPU Video WorkersGPU Audio WorkersCharacter / Event WorkersEmotion / Narrative WorkersSynopsis Workers
+Offline processing plane
+Responsible for:
+Video processing.
+Audio processing.
+Model inference.
+Character mapping.
+Story extraction.
+Emotion analysis.
+Narrative feature generation.
+Synopsis generation.
+It can scale horizontally according to the number of episodes being processed.
+Online serving plane
+Responsible for:
+Search.
+Query understanding.
+Retrieval.
+Ranking.
+Verification.
+Character and story browsing.
+Synopsis retrieval.
+It should remain responsive even while the offline processing pipeline is processing new episodes.
+Shared data plane
+Holds:
+Original media.
+Canonical metadata.
+Evidence graph.
+Search indexes.
+Derived features.
+Approved outputs.
+The serving plane should use read-optimised replicas and caches where appropriate.
+20. Stage 18 — How to roll this out without compromising reliability
+I would not process the entire TV library on day one.
+The best approach is a controlled catalogue rollout.
+Phase 1: Establish the foundation
+First priority
+Deliverables:
+Media ingestion service.
+Asset registry.
+Timestamp management.
+Shot and scene segmentation.
+Audio extraction.
+Transcription.
+Basic visual indexing.
+Initial character detection.
+Acceptance: Every processed episode can be navigated by shot and scene, with valid source timecodes.
+Phase 2: Character and story intelligence
+Deliverables:
+Character reference gallery.
+Face and voice association.
+Identity-resolution engine.
+Character appearance timelines.
+Event extraction.
+Relationship mapping.
+Storyline continuity.
+Temporal knowledge graph.
+Acceptance: Editors can browse a character's appearances and trace major story events back to the source footage.
+Phase 3: Verified shot search
+Critical user-facing milestone
+Deliverables:
+Query compiler.
+Text, visual and video retrieval.
+Graph filtering.
+Hybrid search.
+Learned ranking.
+Pairwise reranking.
+Evidence verification.
+Search evaluation benchmark.
+Acceptance: Search queries return relevant, correctly identified and time-aligned footage, with explicit uncertainty when evidence is insufficient.
+Phase 4: Emotion and narrative intelligence
+Deliverables:
+Visual, audio and dialogue emotion observations.
+Character-specific emotion timelines.
+Emotional volatility.
+Six emotional arc classification.
+Narrative speed, volume and circuitousness.
+Storyline progression.
+Cliffhanger detection.
+Acceptance: Editorial users can inspect episode and season-level emotional and narrative profiles, with supporting evidence.
+Phase 5: Synopsis engine
+Deliverables:
+Structured episode fact sheets.
+200-character synopsis.
+400-character synopsis.
+500-character synopsis.
+Claim-level verification.
+Character-count validation.
+Editorial approval workflow.
+Acceptance: All published synopsis claims are supported by the approved episode evidence and comply with the character limits.
+Phase 6: Catalogue-wide production deployment
+Deliverables:
+Incremental processing.
+Model registry.
+Monitoring.
+Failure recovery.
+Review workflows.
+Search index reconciliation.
+Security and access controls.
+Production SLAs.
+Acceptance: New episodes can be processed without rebuilding the complete catalogue, and existing records remain traceable and reproducible.
+21. Critical engineering decisions I would not compromise on
+There are several shortcuts that I would explicitly prohibit during implementation.
+22. Final technical blueprint
+Here is the implementation stack I would take into architecture review.
+These are starting candidates. I would not lock any model or vendor until a benchmark on the actual catalogue establishes its accuracy, throughput, licensing suitability and deployment requirements.
+23. What I would require before signing off as CTO
+I would establish five non-negotiable release gates.
+Gate 1 — Evidence integrity
+Every returned shot, event and synopsis claim must have traceable source evidence. Invalid references must be rejected.
+Gate 2 — Identity integrity
+No ambiguous character identity should be silently published as confirmed.
+Gate 3 — Search quality
+Search must pass independently labelled, held-out evaluation across all supported query types.
+Gate 4 — Operational reliability
+Failed jobs must be recoverable, processing must be idempotent and indexes must be reconcilable.
+Gate 5 — Editorial acceptance
+The editorial team must be able to inspect evidence, correct mistakes and approve published metadata.
+24. The most important recommendation: Build the evidence layer first
+If I were responsible for delivering this system, I would allocate engineering effort in the following order.
+Indicative allocation of engineering effort across the initial programme. These are planning assumptions, not measured estimates.
+0%6%12%18%24%Media and temporal…Character and story…Search and retrievalEmotion and narrati…Synopsis generationQA, reliability and…
+These allocations are indicative and should be adjusted after a catalogue and infrastructure assessment.
+The reason I am giving such importance to the evidence layer is simple:
+If we get character identity, shot boundaries, timestamps and story events right, multiple capabilities become significantly easier to build.
+If we get those wrong, improving the LLM or adding more complex models will not solve the underlying problem.
+The final product should have one fundamental property: every piece of intelligence must be traceable to the original content, and every uncertainty must be visible rather than hidden.
+That is the architecture I would be comfortable taking towards production for a serious broadcaster or streaming-media organisation.
+

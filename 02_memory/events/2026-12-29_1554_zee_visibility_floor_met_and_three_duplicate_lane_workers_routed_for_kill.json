@@ -1,0 +1,56 @@
+{
+  "event_id": "2026-12-29_1554_zee_visibility_floor_met_and_three_duplicate_lane_workers_routed_for_kill",
+  "timestamp_ist": "2026-12-29T15:54:00+05:30",
+  "actor": "VS-L2-ORCHESTRATOR",
+  "standing_rules": ["O-1253", "O-1254", "protocol_22_section_5", "protocol_22_section_7"],
+  "probe": {
+    "script": "scripts/wep_control_plane_probe.py",
+    "exit_code": 0,
+    "all_ok": true,
+    "out_sha256": "a5af7460e6bc6ce5270e268362ad2a0b9d1cfa5a069f58d191f5d99561981cfe",
+    "failed_tabs_needing_failover": 0
+  },
+  "zee_visibility": {
+    "total_visible_tabs": 30,
+    "working": 10,
+    "done": 20,
+    "failed": 0,
+    "working_titles": [
+      "L0-B v3 (OpenCode): runnable pilot on 4 local MP4s, 6 keep-open workers",
+      "V3-audio-speech-layer",
+      "V3-visual-cue-extractor",
+      "V3-multihop-narrative-graph",
+      "V3-synopsis-200-fix-and-otio",
+      "V3-unified-bench-and-cli",
+      "V3-red-team",
+      "V3-red-team (duplicate session)",
+      "V3-unified-bench-and-cli (duplicate session)",
+      "V3-synopsis-200-fix-and-otio (duplicate session)"
+    ],
+    "visibility_floor": "L1 + L0 + 5-10 visible --keep-open worker tabs",
+    "visibility_floor_met": true
+  },
+  "duplicate_live_workers": {
+    "V3-red-team": ["3238abb7-d199-443c-a078-4cc98a446234", "a616994e-be1e-4b6b-965c-26ebe92c0578"],
+    "V3-unified-bench-and-cli": ["727d2e57-660b-4ece-983f-5a73a441d704", "77a43915-38bc-4f0e-ac87-e63d53ce8852"],
+    "V3-synopsis-200-fix-and-otio": ["5e211bae-7f05-42fa-9032-6d9503bfde1c", "c71a1371-8485-4f20-ad62-d57e548dee66"],
+    "evidence": "distinct orcaSessionId values for identical lane titles in visible_tabs_in_orca_agent_list",
+    "precedent_damage": "two agents writing one lane directory already corrupted V2-hybrid-p95-bench at 15:26 (build_store removed by an overwrite)",
+    "rule": "protocol 22 section 5: an unnecessary worker dies; no zombie workers, no busywork",
+    "action": "handoff msg_53bb4c994730 (priority high) to dispatch:ctx_b442479df389 instructing L1-B to stop one worker of each pair, keep the one that has already written files, and record the stopped session ID in the lane report"
+  },
+  "v3_lane_file_counts_1554_ist": {
+    "V3-audio-speech-layer": 7,
+    "V3-visual-cue-extractor": 3,
+    "V3-multihop-narrative-graph": 3,
+    "shared": 4,
+    "V3-red-team": 0,
+    "V3-synopsis-200-fix-and-otio": 0,
+    "V3-unified-bench-and-cli": 0
+  },
+  "forbidden_agents_not_used": ["codex", "claude", "antigravity"],
+  "external_contact_made": false,
+  "owner_pinged": false,
+  "completion_claimed": false,
+  "product_metrics": "NOT_MEASURED"
+}

@@ -1,0 +1,770 @@
+{
+  "schema_version": "wecp-skill-capability-registry-v1",
+  "generated_at_utc": "2026-12-29T11:52:07.732071+00:00",
+  "root_inventory": {
+    "agents": {
+      "path": "/Users/srujansai/.agents/skills",
+      "exists": true,
+      "count": 79
+    },
+    "ecc_codex": {
+      "path": "/Users/srujansai/.codex/plugins/cache/ecc/ecc/2.2.3/skills",
+      "exists": true,
+      "count": 329
+    },
+    "opencode": {
+      "path": "/Users/srujansai/.config/opencode/skills",
+      "exists": true,
+      "count": 217
+    },
+    "south_recipes": {
+      "path": "/Users/srujansai/Desktop/South/harness/kb/recipes",
+      "exists": true,
+      "count": 132
+    },
+    "hack7_cp": {
+      "path": "/Users/srujansai/Desktop/VS R&D CP/09_hack7_adaptation",
+      "exists": true,
+      "count": 7
+    }
+  },
+  "capabilities": [
+    {
+      "id": "ecc-pack",
+      "name": "ECC (everything-claude-code) Codex plugin cache",
+      "root": "ecc_codex",
+      "rel": "",
+      "kind": "skill_pack",
+      "task_fit": [
+        "research",
+        "eval",
+        "verification",
+        "architecture",
+        "market",
+        "security"
+      ],
+      "data_boundary": "local_only_docs",
+      "g_phi_safe": true,
+      "path": "/Users/srujansai/.codex/plugins/cache/ecc/ecc/2.2.3/skills",
+      "status": "INSTALLED_PACK",
+      "skill_dir_count": 329,
+      "sha256": null,
+      "callable": true
+    },
+    {
+      "id": "ecc-opencode",
+      "name": "ECC (everything-claude-code) OpenCode mirror",
+      "root": "opencode",
+      "rel": "",
+      "kind": "skill_pack",
+      "task_fit": [
+        "research",
+        "eval",
+        "verification",
+        "video",
+        "cost",
+        "loop"
+      ],
+      "data_boundary": "local_only_docs",
+      "g_phi_safe": true,
+      "path": "/Users/srujansai/.config/opencode/skills",
+      "status": "INSTALLED_PACK",
+      "skill_dir_count": 217,
+      "sha256": null,
+      "callable": true
+    },
+    {
+      "id": "ecc-deep-research",
+      "name": "ECC deep-research",
+      "root": "ecc_codex",
+      "rel": "deep-research/SKILL.md",
+      "kind": "skill",
+      "task_fit": [
+        "research",
+        "v2_evolution",
+        "market"
+      ],
+      "data_boundary": "local_plus_web_if_allowed",
+      "g_phi_safe": true,
+      "path": "/Users/srujansai/.codex/plugins/cache/ecc/ecc/2.2.3/skills/deep-research/SKILL.md",
+      "status": "INSTALLED",
+      "bytes": 6057,
+      "sha256": "ca02a97ff8cd794c55a1313ab423a6a165fdf2ce59059a73e08f7cfd957b5319",
+      "callable": true
+    },
+    {
+      "id": "ecc-market-research",
+      "name": "ECC market-research",
+      "root": "ecc_codex",
+      "rel": "market-research/SKILL.md",
+      "kind": "skill",
+      "task_fit": [
+        "market",
+        "commercialization",
+        "v2_evolution"
+      ],
+      "data_boundary": "local_plus_web_if_allowed",
+      "g_phi_safe": true,
+      "path": "/Users/srujansai/.codex/plugins/cache/ecc/ecc/2.2.3/skills/market-research/SKILL.md",
+      "status": "INSTALLED",
+      "bytes": 3816,
+      "sha256": "f27f30f5b2eccca123e6f2bd7fb193294b2f9da56f867eadf0c4b00babc6dd8c",
+      "callable": true
+    },
+    {
+      "id": "ecc-search-first",
+      "name": "ECC search-first",
+      "root": "ecc_codex",
+      "rel": "search-first/SKILL.md",
+      "kind": "skill",
+      "task_fit": [
+        "onboarding",
+        "audit",
+        "taxonomy",
+        "teardown"
+      ],
+      "data_boundary": "local_only",
+      "g_phi_safe": true,
+      "path": "/Users/srujansai/.codex/plugins/cache/ecc/ecc/2.2.3/skills/search-first/SKILL.md",
+      "status": "INSTALLED",
+      "bytes": 8395,
+      "sha256": "7d79d88b98436d7e75799ad07c3ba0b44bb95a65fe93dba7338a078e0a2c8c85",
+      "callable": true
+    },
+    {
+      "id": "ecc-iterative-retrieval",
+      "name": "ECC iterative-retrieval",
+      "root": "ecc_codex",
+      "rel": "iterative-retrieval/SKILL.md",
+      "kind": "skill",
+      "task_fit": [
+        "video_rag",
+        "graph",
+        "retrieval"
+      ],
+      "data_boundary": "local_only",
+      "g_phi_safe": true,
+      "path": "/Users/srujansai/.codex/plugins/cache/ecc/ecc/2.2.3/skills/iterative-retrieval/SKILL.md",
+      "status": "INSTALLED",
+      "bytes": 6786,
+      "sha256": "b453b16d3e36174b8487c05ab807d0321a66c2d058812b2ae129d82824183725",
+      "callable": true
+    },
+    {
+      "id": "ecc-eval-harness",
+      "name": "ECC eval-harness",
+      "root": "ecc_codex",
+      "rel": "eval-harness/SKILL.md",
+      "kind": "skill",
+      "task_fit": [
+        "eval",
+        "exit_criteria",
+        "regression"
+      ],
+      "data_boundary": "local_only",
+      "g_phi_safe": true,
+      "path": "/Users/srujansai/.codex/plugins/cache/ecc/ecc/2.2.3/skills/eval-harness/SKILL.md",
+      "status": "INSTALLED",
+      "bytes": 8738,
+      "sha256": "3a5339a5a80099a5c9d55da9b6c8e05a690f5befc6f78d779c75dd79d818ca07",
+      "callable": true
+    },
+    {
+      "id": "ecc-benchmark-methodology",
+      "name": "ECC benchmark-methodology",
+      "root": "ecc_codex",
+      "rel": "benchmark-methodology/SKILL.md",
+      "kind": "skill",
+      "task_fit": [
+        "benchmark",
+        "competitor",
+        "ablation"
+      ],
+      "data_boundary": "local_only",
+      "g_phi_safe": true,
+      "path": "/Users/srujansai/.codex/plugins/cache/ecc/ecc/2.2.3/skills/benchmark-methodology/SKILL.md",
+      "status": "INSTALLED",
+      "bytes": 9942,
+      "sha256": "f24585262b9c3e106dc27d45f75c4b965501680a16ff6dc5a9995a53322549df",
+      "callable": true
+    },
+    {
+      "id": "ecc-verification-loop",
+      "name": "ECC verification-loop",
+      "root": "ecc_codex",
+      "rel": "verification-loop/SKILL.md",
+      "kind": "skill",
+      "task_fit": [
+        "verification",
+        "red_team",
+        "release_gate"
+      ],
+      "data_boundary": "local_only",
+      "g_phi_safe": true,
+      "path": "/Users/srujansai/.codex/plugins/cache/ecc/ecc/2.2.3/skills/verification-loop/SKILL.md",
+      "status": "INSTALLED",
+      "bytes": 16501,
+      "sha256": "cf417253fe0768476c8a8b6c984ca833932cbe67ed120a0e96890e89bd98d1eb",
+      "callable": true
+    },
+    {
+      "id": "ecc-cost-aware-llm-pipeline",
+      "name": "ECC cost-aware-llm-pipeline",
+      "root": "ecc_codex",
+      "rel": "cost-aware-llm-pipeline/SKILL.md",
+      "kind": "skill",
+      "task_fit": [
+        "model_routing",
+        "cost",
+        "cascade"
+      ],
+      "data_boundary": "local_only",
+      "g_phi_safe": true,
+      "path": "/Users/srujansai/.codex/plugins/cache/ecc/ecc/2.2.3/skills/cost-aware-llm-pipeline/SKILL.md",
+      "status": "INSTALLED",
+      "bytes": 5992,
+      "sha256": "2d6c19c2d21a473db8720c4f723f17d265eeec48f84614f0169be2df2fbe28ff",
+      "callable": true
+    },
+    {
+      "id": "ecc-continuous-agent-loop",
+      "name": "ECC continuous-agent-loop",
+      "root": "ecc_codex",
+      "rel": "continuous-agent-loop/SKILL.md",
+      "kind": "skill",
+      "task_fit": [
+        "orchestration",
+        "version_ladder",
+        "monitoring"
+      ],
+      "data_boundary": "local_only",
+      "g_phi_safe": true,
+      "path": "/Users/srujansai/.codex/plugins/cache/ecc/ecc/2.2.3/skills/continuous-agent-loop/SKILL.md",
+      "status": "INSTALLED",
+      "bytes": 1190,
+      "sha256": "f228cd383a9063b3a0116c5aea02565e859992f63fae5e799adf9c9e44e2454d",
+      "callable": true
+    },
+    {
+      "id": "ecc-competitive-platform-analysis",
+      "name": "ECC competitive-platform-analysis",
+      "root": "ecc_codex",
+      "rel": "competitive-platform-analysis/SKILL.md",
+      "kind": "skill",
+      "task_fit": [
+        "teardown",
+        "competitor",
+        "commercialization"
+      ],
+      "data_boundary": "local_only",
+      "g_phi_safe": true,
+      "path": "/Users/srujansai/.codex/plugins/cache/ecc/ecc/2.2.3/skills/competitive-platform-analysis/SKILL.md",
+      "status": "INSTALLED",
+      "bytes": 11978,
+      "sha256": "9d868bf06258b7228dc9cd91fe8d0e5b3e2edfd0da5caba6366a188fc830826e",
+      "callable": true
+    },
+    {
+      "id": "ecc-santa-method",
+      "name": "ECC santa-method",
+      "root": "ecc_codex",
+      "rel": "santa-method/SKILL.md",
+      "kind": "skill",
+      "task_fit": [
+        "red_team",
+        "adversarial_qa"
+      ],
+      "data_boundary": "local_only",
+      "g_phi_safe": true,
+      "path": "/Users/srujansai/.codex/plugins/cache/ecc/ecc/2.2.3/skills/santa-method/SKILL.md",
+      "status": "INSTALLED",
+      "bytes": 12991,
+      "sha256": "942eb2301d759aec427771866779b431fa10129d11a4f058583770f68ca6baa7",
+      "callable": true
+    },
+    {
+      "id": "ecc-council-multi-model",
+      "name": "ECC council-multi-model",
+      "root": "ecc_codex",
+      "rel": "council-multi-model/SKILL.md",
+      "kind": "skill",
+      "task_fit": [
+        "model_routing",
+        "review"
+      ],
+      "data_boundary": "local_only",
+      "g_phi_safe": true,
+      "path": "/Users/srujansai/.codex/plugins/cache/ecc/ecc/2.2.3/skills/council-multi-model/SKILL.md",
+      "status": "INSTALLED",
+      "bytes": 5987,
+      "sha256": "3c67816efdab97c89f8433b8a88d720ca736871467f7d6d1ff344fee59f18ce5",
+      "callable": true
+    },
+    {
+      "id": "ecc-security-review",
+      "name": "ECC security-review",
+      "root": "ecc_codex",
+      "rel": "security-review/SKILL.md",
+      "kind": "skill",
+      "task_fit": [
+        "security",
+        "g_phi",
+        "credential_hygiene"
+      ],
+      "data_boundary": "local_only",
+      "g_phi_safe": true,
+      "path": "/Users/srujansai/.codex/plugins/cache/ecc/ecc/2.2.3/skills/security-review/SKILL.md",
+      "status": "INSTALLED",
+      "bytes": 20736,
+      "sha256": "b9e8fec532aee270df810f980eb9b9f5a929bd5c0150c2b907e363e316252903",
+      "callable": true
+    },
+    {
+      "id": "ecc-videodb",
+      "name": "ECC videodb",
+      "root": "opencode",
+      "rel": "videodb/SKILL.md",
+      "kind": "skill",
+      "task_fit": [
+        "video_rag",
+        "indexing"
+      ],
+      "data_boundary": "local_only_docs",
+      "g_phi_safe": true,
+      "path": "/Users/srujansai/.config/opencode/skills/videodb/SKILL.md",
+      "status": "INSTALLED",
+      "bytes": 14245,
+      "sha256": "1d252c32d309be70786e5b97e40423ec654c6ec1e61180499449b4b52e624798",
+      "callable": true
+    },
+    {
+      "id": "ecc-video-editing",
+      "name": "ECC video-editing",
+      "root": "opencode",
+      "rel": "video-editing/SKILL.md",
+      "kind": "skill",
+      "task_fit": [
+        "video_rag",
+        "timeline"
+      ],
+      "data_boundary": "local_only_docs",
+      "g_phi_safe": true,
+      "path": "/Users/srujansai/.config/opencode/skills/video-editing/SKILL.md",
+      "status": "INSTALLED",
+      "bytes": 9737,
+      "sha256": "828d210fa227d83dfdc234f89e39b0b2a5ce4883494e3a5049acea754b0986cc",
+      "callable": true
+    },
+    {
+      "id": "ecc-regex-vs-llm",
+      "name": "ECC regex-vs-llm-structured-text",
+      "root": "opencode",
+      "rel": "regex-vs-llm-structured-text/SKILL.md",
+      "kind": "skill",
+      "task_fit": [
+        "deterministic_labels",
+        "contract_ocr"
+      ],
+      "data_boundary": "local_only",
+      "g_phi_safe": true,
+      "path": "/Users/srujansai/.config/opencode/skills/regex-vs-llm-structured-text/SKILL.md",
+      "status": "INSTALLED",
+      "bytes": 6493,
+      "sha256": "35ba82a9b1b7253fd84b6873c4350b974528c744ffd825544f2a4f8ccbef6d44",
+      "callable": true
+    },
+    {
+      "id": "ecc-production-audit",
+      "name": "ECC production-audit",
+      "root": "opencode",
+      "rel": "production-audit/SKILL.md",
+      "kind": "skill",
+      "task_fit": [
+        "production_readiness",
+        "red_team"
+      ],
+      "data_boundary": "local_only",
+      "g_phi_safe": true,
+      "path": "/Users/srujansai/.config/opencode/skills/production-audit/SKILL.md",
+      "status": "INSTALLED",
+      "bytes": 7727,
+      "sha256": "3ab3dd8a364ee17566e9361f0ebed2aec3b3146ede44e1db0a72c5ceae1ca0a4",
+      "callable": true
+    },
+    {
+      "id": "graphify",
+      "name": "graphify",
+      "root": "agents",
+      "rel": "graphify/SKILL.md",
+      "kind": "skill",
+      "task_fit": [
+        "knowledge_graph",
+        "architecture",
+        "onboarding"
+      ],
+      "data_boundary": "local_only",
+      "g_phi_safe": true,
+      "path": "/Users/srujansai/.agents/skills/graphify/SKILL.md",
+      "status": "INSTALLED",
+      "bytes": 41000,
+      "sha256": "7a6d60d8c3fd4384252c23c69c1c82643c6a86dee967f5dfa9f23169fea2cb1a",
+      "callable": true
+    },
+    {
+      "id": "mandela",
+      "name": "mandela (eval leakage audit)",
+      "root": "agents",
+      "rel": "mandela/SKILL.md",
+      "kind": "skill",
+      "task_fit": [
+        "eval_leakage",
+        "red_team"
+      ],
+      "data_boundary": "local_only",
+      "g_phi_safe": true,
+      "path": "/Users/srujansai/.agents/skills/mandela/SKILL.md",
+      "status": "INSTALLED",
+      "bytes": 3226,
+      "sha256": "5efc42ffa98a67ea98c901f8106d346f36c397cd9b11dc0774ba4fa32fbdef40",
+      "callable": true
+    },
+    {
+      "id": "factchk",
+      "name": "factchk",
+      "root": "agents",
+      "rel": "factchk/SKILL.md",
+      "kind": "skill",
+      "task_fit": [
+        "verification",
+        "fact_check"
+      ],
+      "data_boundary": "local_plus_web_if_allowed",
+      "g_phi_safe": true,
+      "path": "/Users/srujansai/.agents/skills/factchk/SKILL.md",
+      "status": "INSTALLED",
+      "bytes": 2895,
+      "sha256": "17ff29bec3afb93b22854756637119c4d24dbde223a6ef023656486cd2501d8d",
+      "callable": true
+    },
+    {
+      "id": "re0-loop",
+      "name": "re0-loop",
+      "root": "agents",
+      "rel": "re0-loop/SKILL.md",
+      "kind": "skill",
+      "task_fit": [
+        "version_ladder",
+        "recursive_evolution"
+      ],
+      "data_boundary": "local_only",
+      "g_phi_safe": true,
+      "path": "/Users/srujansai/.agents/skills/re0-loop/SKILL.md",
+      "status": "INSTALLED",
+      "bytes": 2316,
+      "sha256": "31eeb611bf1eef72ab77e5e949bc55f7eb2630f0997d55b8dd98ade8a0c47719",
+      "callable": true
+    },
+    {
+      "id": "laya-gate",
+      "name": "laya-gate",
+      "root": "agents",
+      "rel": "laya-gate/SKILL.md",
+      "kind": "skill",
+      "task_fit": [
+        "boundary_gate",
+        "risk_escalation"
+      ],
+      "data_boundary": "local_only",
+      "g_phi_safe": true,
+      "path": "/Users/srujansai/.agents/skills/laya-gate/SKILL.md",
+      "status": "INSTALLED",
+      "bytes": 1999,
+      "sha256": "d862fe457bb68bb881bdf3de8b26ac613eb54af82d8b0f601a09a567000425e5",
+      "callable": true
+    },
+    {
+      "id": "nba",
+      "name": "nba (next best action)",
+      "root": "agents",
+      "rel": "nba/SKILL.md",
+      "kind": "skill",
+      "task_fit": [
+        "prioritization",
+        "orchestration"
+      ],
+      "data_boundary": "local_only",
+      "g_phi_safe": true,
+      "path": "/Users/srujansai/.agents/skills/nba/SKILL.md",
+      "status": "INSTALLED",
+      "bytes": 2157,
+      "sha256": "ca95493abdbcd3c21b50692392f1d731591b72e87f98cf6a710d6b6c4103ba15",
+      "callable": true
+    },
+    {
+      "id": "readchk",
+      "name": "readchk",
+      "root": "agents",
+      "rel": "readchk/SKILL.md",
+      "kind": "skill",
+      "task_fit": [
+        "instruction_audit",
+        "onboarding"
+      ],
+      "data_boundary": "local_only",
+      "g_phi_safe": true,
+      "path": "/Users/srujansai/.agents/skills/readchk/SKILL.md",
+      "status": "INSTALLED",
+      "bytes": 2751,
+      "sha256": "ad031663c912f08c7ac90ea011a4bd208ab4940577751c8433e7f25538c3aa63",
+      "callable": true
+    },
+    {
+      "id": "ssotize",
+      "name": "ssotize",
+      "root": "agents",
+      "rel": "ssotize/SKILL.md",
+      "kind": "skill",
+      "task_fit": [
+        "ssot",
+        "dedup",
+        "governance"
+      ],
+      "data_boundary": "local_only",
+      "g_phi_safe": true,
+      "path": "/Users/srujansai/.agents/skills/ssotize/SKILL.md",
+      "status": "INSTALLED",
+      "bytes": 5396,
+      "sha256": "65a5097919bf5fd787b50217c33e84237a77d33bca641f57acfc2fd9dabc35ce",
+      "callable": true
+    },
+    {
+      "id": "shower",
+      "name": "shower (cold-read review)",
+      "root": "agents",
+      "rel": "shower/SKILL.md",
+      "kind": "skill",
+      "task_fit": [
+        "red_team",
+        "handoff_qa"
+      ],
+      "data_boundary": "local_only",
+      "g_phi_safe": true,
+      "path": "/Users/srujansai/.agents/skills/shower/SKILL.md",
+      "status": "INSTALLED",
+      "bytes": 3293,
+      "sha256": "8e81a802dcd3a74390b0bf9703d8e1da9f31c46d06a779abbe47635022792dc1",
+      "callable": true
+    },
+    {
+      "id": "sip",
+      "name": "sip (taste-test review)",
+      "root": "agents",
+      "rel": "sip/SKILL.md",
+      "kind": "skill",
+      "task_fit": [
+        "qa",
+        "artifact_review"
+      ],
+      "data_boundary": "local_only",
+      "g_phi_safe": true,
+      "path": "/Users/srujansai/.agents/skills/sip/SKILL.md",
+      "status": "INSTALLED",
+      "bytes": 3068,
+      "sha256": "e92f71a7519789257069d4db36da892c997b2b2a64f015c030322469dc2c0e9e",
+      "callable": true
+    },
+    {
+      "id": "recipe-agent-reach",
+      "name": "Agent-Reach (Hack7 recipe)",
+      "root": "south_recipes",
+      "rel": "w1-agent-reach/RECIPE.yaml",
+      "kind": "recipe",
+      "task_fit": [
+        "market",
+        "social_research",
+        "last30days"
+      ],
+      "data_boundary": "recipe_read_only_clone_before_run",
+      "g_phi_safe": true,
+      "path": "/Users/srujansai/Desktop/South/harness/kb/recipes/w1-agent-reach/RECIPE.yaml",
+      "status": "RECIPE_ON_DISK",
+      "bytes": 10317,
+      "sha256": "4a629d6222a51e8905d2138280e374afbeaa12e001dae906ce37cffb9e745e2f",
+      "callable": false
+    },
+    {
+      "id": "recipe-real-agent-reach",
+      "name": "Agent-Reach real (Hack7 recipe)",
+      "root": "south_recipes",
+      "rel": "w1-real-agent-reach/RECIPE.yaml",
+      "kind": "recipe",
+      "task_fit": [
+        "market",
+        "social_research"
+      ],
+      "data_boundary": "recipe_read_only",
+      "g_phi_safe": true,
+      "path": "/Users/srujansai/Desktop/South/harness/kb/recipes/w1-real-agent-reach/RECIPE.yaml",
+      "status": "RECIPE_ON_DISK",
+      "bytes": 2515,
+      "sha256": "8eb58c9353734aac7e2dec82dec43a5fa6ab26ddbd9bb534dc470f5a29074165",
+      "callable": false
+    },
+    {
+      "id": "recipe-last-30-days",
+      "name": "Last 30 Days (Hack7 recipe)",
+      "root": "south_recipes",
+      "rel": "w1-last-30-days/RECIPE.yaml",
+      "kind": "recipe",
+      "task_fit": [
+        "market",
+        "trend_scan",
+        "v2_evolution"
+      ],
+      "data_boundary": "recipe_read_only_clone_before_run",
+      "g_phi_safe": true,
+      "path": "/Users/srujansai/Desktop/South/harness/kb/recipes/w1-last-30-days/RECIPE.yaml",
+      "status": "RECIPE_ON_DISK",
+      "bytes": 9212,
+      "sha256": "84c1c9d3fffe72c9af84f572dc5899560463f465df7fcbc3a3b2241afbf6f83b",
+      "callable": false
+    },
+    {
+      "id": "recipe-karpathy-skills",
+      "name": "Karpathy Skills (Hack7 recipe)",
+      "root": "south_recipes",
+      "rel": "w1-karpathy-skills/RECIPE.yaml",
+      "kind": "recipe",
+      "task_fit": [
+        "engineering_discipline",
+        "eval",
+        "minimal_diff"
+      ],
+      "data_boundary": "recipe_read_only",
+      "g_phi_safe": true,
+      "path": "/Users/srujansai/Desktop/South/harness/kb/recipes/w1-karpathy-skills/RECIPE.yaml",
+      "status": "RECIPE_ON_DISK",
+      "bytes": 4896,
+      "sha256": "e043f72e6e3d384322f8dd69c21a661e58ef3420c1c33528f1df6c23981c06ef",
+      "callable": false
+    },
+    {
+      "id": "recipe-real-karpathy",
+      "name": "Karpathy discipline applied (Hack7 recipe)",
+      "root": "south_recipes",
+      "rel": "w1-real-karpathy-discipline-applied/RECIPE.yaml",
+      "kind": "recipe",
+      "task_fit": [
+        "engineering_discipline",
+        "red_team"
+      ],
+      "data_boundary": "recipe_read_only",
+      "g_phi_safe": true,
+      "path": "/Users/srujansai/Desktop/South/harness/kb/recipes/w1-real-karpathy-discipline-applied/RECIPE.yaml",
+      "status": "RECIPE_ON_DISK",
+      "bytes": 2160,
+      "sha256": "f6e8004b698bcfcfdf0963f25c31fa7cd138aab5ed748c2df33bcfdeaa34d492",
+      "callable": false
+    },
+    {
+      "id": "recipe-gstack",
+      "name": "gstack / Garry Tan (Hack7 recipe)",
+      "root": "south_recipes",
+      "rel": "w1-gstack/RECIPE.yaml",
+      "kind": "recipe",
+      "task_fit": [
+        "product_engineering",
+        "planning",
+        "review"
+      ],
+      "data_boundary": "recipe_read_only",
+      "g_phi_safe": true,
+      "path": "/Users/srujansai/Desktop/South/harness/kb/recipes/w1-gstack/RECIPE.yaml",
+      "status": "RECIPE_ON_DISK",
+      "bytes": 9267,
+      "sha256": "57b9b8241e16d30f0783579a4223512af2725210e1be1e67501b1597255a06fb",
+      "callable": false
+    },
+    {
+      "id": "recipe-real-gstack",
+      "name": "gstack real (Hack7 recipe)",
+      "root": "south_recipes",
+      "rel": "w1-real-gstack/RECIPE.yaml",
+      "kind": "recipe",
+      "task_fit": [
+        "product_engineering",
+        "review"
+      ],
+      "data_boundary": "recipe_read_only",
+      "g_phi_safe": true,
+      "path": "/Users/srujansai/Desktop/South/harness/kb/recipes/w1-real-gstack/RECIPE.yaml",
+      "status": "RECIPE_ON_DISK",
+      "bytes": 2490,
+      "sha256": "fbbe2037b2deabadd973d6c0723f932e3ac6b08e5cc6724751d3116e9edd1ee3",
+      "callable": false
+    },
+    {
+      "id": "hack7-master-spec",
+      "name": "Hack7 Master Spec",
+      "root": "hack7_cp",
+      "rel": "HACK7_MASTER_SPEC.md",
+      "kind": "spec",
+      "task_fit": [
+        "harness_evolution",
+        "wecp"
+      ],
+      "data_boundary": "local_only",
+      "g_phi_safe": true,
+      "path": "/Users/srujansai/Desktop/VS R&D CP/09_hack7_adaptation/HACK7_MASTER_SPEC.md",
+      "status": "SPEC_ON_DISK",
+      "bytes": 16375,
+      "sha256": "7aa4504ca744499ac157aed4bcf1539ef3e267e7f4191cb0e2a1fc233cf996ac",
+      "callable": false
+    },
+    {
+      "id": "hack7-30-catalogue",
+      "name": "Hack7 30-item Catalogue",
+      "root": "hack7_cp",
+      "rel": "HACK7_30_ITEM_CATALOGUE.md",
+      "kind": "spec",
+      "task_fit": [
+        "harness_inventory",
+        "coverage"
+      ],
+      "data_boundary": "local_only",
+      "g_phi_safe": true,
+      "path": "/Users/srujansai/Desktop/VS R&D CP/09_hack7_adaptation/HACK7_30_ITEM_CATALOGUE.md",
+      "status": "SPEC_ON_DISK",
+      "bytes": 4340,
+      "sha256": "444af14854f26dca819f9277da60c2ef51fec7394280ab96794a2fdbeeae276f",
+      "callable": false
+    }
+  ],
+  "external_uninstalled_tracked": [
+    {
+      "id": "gbrain-upstream",
+      "name": "gbrain (Garry Tan)",
+      "status": "NOT_FOUND_ON_DISK",
+      "note": "gstack recipes exist in South/harness/kb/recipes/w1-gstack; standalone gbrain repo NOT FOUND locally as of 2026-12-29."
+    },
+    {
+      "id": "agent-reach-installed",
+      "name": "Agent-Reach (live CLI/skill install)",
+      "status": "RECIPE_ONLY_NOT_INSTALLED",
+      "note": "Hack7 recipe exists at South/harness/kb/recipes/w1-agent-reach; live skill not installed in ~/.agents/skills."
+    },
+    {
+      "id": "last30days-installed",
+      "name": "last30days (live CLI/skill install)",
+      "status": "RECIPE_ONLY_NOT_INSTALLED",
+      "note": "Hack7 recipe exists at South/harness/kb/recipes/w1-last-30-days; live skill not installed in ~/.agents/skills."
+    },
+    {
+      "id": "karpathy-installed",
+      "name": "Karpathy skills (live CLI/skill install)",
+      "status": "RECIPE_ONLY_NOT_INSTALLED",
+      "note": "Hack7 recipe exists at South/harness/kb/recipes/w1-karpathy-skills; live skill not installed in ~/.agents/skills."
+    }
+  ],
+  "missing_count": 0
+}

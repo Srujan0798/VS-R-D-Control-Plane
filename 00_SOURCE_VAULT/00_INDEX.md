@@ -156,3 +156,17 @@ Moved out of the active tree, bytes preserved, no deletion of source or evidence
 
 **Never delete:** raw audio, chat exports, transcripts, project code, datasets, test results,
 deployment evidence, long-chat exception sessions.
+
+---
+## Update 2026-12-28 — 6 new owner sources ingested (copy, immutably, sha256-verified)
+
+Ingested 2026-12-28 22:02–22:06 IST by the ingestion worker. Originals in `~/Downloads` preserved untouched; every source sha256 verified before copy — all matched expected values, no STOP triggered.
+
+- **3 × .docx → `00_SOURCE_VAULT/attachments/`** with `SOURCE_2026-12-28_` prefix, each with verbatim extracted `.txt` next to it (python zipfile + `word/document.xml`, paragraph breaks preserved, not summarised):
+  - `SOURCE_2026-12-28_Brainstorming before final architecture.docx` — 269,084 B, `3e066d9d…`
+  - `SOURCE_2026-12-28_Content Intelligence .docx` — 433,266 B, `19e27f49…`
+  - `SOURCE_2026-12-28_serial intelligence and search architecture - implementation plan.docx` — 423,973 B, `e1c590eb…`
+- **WhatsApp zip → `00_SOURCE_VAULT/attachments/SOURCE_2026-12-28_WhatsApp Chat with Vinay Gahlot.zip`** — 7,882,280 B, `66decde8…`; contents extracted to `02_memory/sources/whatsapp/2026-12-28/` (37 files). Prescription images (`IMG-20261215-WA0002..0006`, `IMG-20261218-WA0004..0008`) and `DOC-20261216-WA0001..0005.txt` present but **not opened** (G-PHI convention).
+- **28 Dec 13:28 mp3 → new call folder `00_SOURCE_VAULT/calls/28_2026-12-28_1328_vinay-gahlot/`** — 1,481,472 B, `79a7b801…`, with `ATTACHMENTS.md` (size + sha256) and `CALL_HYBRID.md`. **Transcribed locally (exit 0): sherpa-onnx parakeet-tdt-0.6b-v2-int8, 16 kHz mono, silence-split into 20 segments; no speaker diarization.**
+- **25 Dec 16:05 mp3 already ingested as call 27** — Downloads copy hash/size **matches call 27** exactly (6,753,600 B, `994d7166…`); recorded as match, not duplicated.
+- **Provenance manifest:** `00_SOURCE_VAULT/attachments/PROVENANCE_2026-12-28.md` (full paths, bytes, sha256, ingest times).

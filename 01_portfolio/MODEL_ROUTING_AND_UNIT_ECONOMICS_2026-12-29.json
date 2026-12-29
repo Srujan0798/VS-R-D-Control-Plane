@@ -1,0 +1,171 @@
+{
+  "schema_version": "we-05-06-model-routing-economics-v1",
+  "generated_at": "2026-12-29T15:33:50+05:30",
+  "secret_safe": true,
+  "credential_files_read": [],
+  "endpoints": {
+    "opencode_local_server": {
+      "url": "http://127.0.0.1:49375/",
+      "reachable": true,
+      "http_status": 200,
+      "latency_ms": 19.11,
+      "error": null,
+      "expected_http_status": 200,
+      "matches_expected": true
+    },
+    "freellmapi_unauth_models": {
+      "url": "http://127.0.0.1:31415/v1/models",
+      "reachable": true,
+      "http_status": 401,
+      "latency_ms": 3.44,
+      "error": null,
+      "expected_http_status": 401,
+      "matches_expected": true,
+      "note": "401 without key confirms listener alive; no credential read or sent"
+    }
+  },
+  "opencode_catalog": {
+    "error": null,
+    "total_models": 95,
+    "provider_counts": {
+      "cloudflare-workers-ai": 4,
+      "freellmapi": 30,
+      "google": 4,
+      "groq": 3,
+      "minimax-coding-plan": 3,
+      "nvds": 7,
+      "nvidia": 7,
+      "ollama": 1,
+      "opencode": 9,
+      "openrouter": 20,
+      "pplx-orch-a": 2,
+      "zai": 2,
+      "zai-coding-plan": 3
+    },
+    "approved_verified_count": 7,
+    "approved_total": 7,
+    "approved_models": [
+      {
+        "id": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "tier": "primary_interactive",
+        "present_in_opencode_catalog": true
+      },
+      {
+        "id": "nvds/nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "tier": "primary_interactive_acct2",
+        "present_in_opencode_catalog": true
+      },
+      {
+        "id": "freellmapi/auto",
+        "tier": "failover_router",
+        "present_in_opencode_catalog": true
+      },
+      {
+        "id": "nvidia/thinkingmachines/inkling-2-mini",
+        "tier": "fast_secondary",
+        "present_in_opencode_catalog": true
+      },
+      {
+        "id": "nvds/thinkingmachines/inkling-2-mini",
+        "tier": "fast_secondary_acct2",
+        "present_in_opencode_catalog": true
+      },
+      {
+        "id": "nvidia/qwen/qwen4-35b-a3b",
+        "tier": "batch_only_slow",
+        "present_in_opencode_catalog": true
+      },
+      {
+        "id": "nvds/qwen/qwen4-35b-a3b",
+        "tier": "batch_only_slow_acct2",
+        "present_in_opencode_catalog": true
+      }
+    ]
+  },
+  "circuit_breakers": [
+    {
+      "route": "codex",
+      "state": "OPEN",
+      "reason": "usageLimitReached across saved accounts; resetsAt 2027-01-27T05:08:22Z"
+    },
+    {
+      "route": "claude",
+      "state": "OPEN",
+      "reason": "HTTP 429 quota/rate-limit observed"
+    },
+    {
+      "route": "cli:antigravity",
+      "state": "OPEN",
+      "reason": "CLI license error in worker launches"
+    },
+    {
+      "route": "openrouter/*",
+      "state": "OPEN",
+      "reason": "0 credits balance"
+    },
+    {
+      "route": "nvidia|nvds/moonshotai/kimi-k3.1-pro",
+      "state": "OPEN",
+      "reason": "upstream hang/504 (>400s)"
+    },
+    {
+      "route": "nvidia|nvds/minimaxai/minimax-m3.1-flash",
+      "state": "OPEN",
+      "reason": "upstream hang/504 (>400s)"
+    },
+    {
+      "route": "nvidia|nvds/nvidia/nemotron-3-ultra-550b-a55b",
+      "state": "OPEN",
+      "reason": "HTTP 404 account not authorized"
+    }
+  ],
+  "unit_economics": {
+    "benchmark_json_path": "/Users/srujansai/Desktop/ZEE/outputs/l1b/v2_2026-12-29/V2-hybrid-p95-bench/benchmark_results.json",
+    "benchmark_json_exists": true,
+    "benchmark_json_sha256": "cfac9b6928bcddd57491a9e5c70dc4a544eba49b57dbf1145df66f2cb37bf418",
+    "local_query_latency": {
+      "scope": "local_fixture_lexical_plus_empty_metadata_graph (visual_vector unavailable)",
+      "p95_target_ms": 800,
+      "warm_fused_p50_ms": 0.15724992752075195,
+      "warm_fused_p95_ms": 0.16987502574920654,
+      "warm_samples": 500,
+      "warm_failures": 0,
+      "warm_abstentions": 500,
+      "cold_fused_p50_ms": 0.29133403301239014,
+      "cold_fused_p95_ms": 0.33354103565216064,
+      "cold_samples": 300,
+      "cold_failures": 0,
+      "cold_abstentions": 300,
+      "p95_pass_warm_under_800ms": true,
+      "p95_pass_cold_under_800ms": true,
+      "quality": "NOT_MEASURED"
+    },
+    "fixture_inventory": [
+      {
+        "asset_id": "",
+        "size_bytes": null,
+        "duration_sec": null
+      },
+      {
+        "asset_id": "",
+        "size_bytes": null,
+        "duration_sec": null
+      },
+      {
+        "asset_id": "",
+        "size_bytes": null,
+        "duration_sec": null
+      },
+      {
+        "asset_id": "",
+        "size_bytes": null,
+        "duration_sec": null
+      }
+    ],
+    "full_hour_gpu_indexing_cost_usd": "NOT_MEASURED",
+    "full_hour_hindi_tv_throughput": "NOT_MEASURED",
+    "retrieval_quality_recall_at_10": "NOT_MEASURED",
+    "fixture_total_bytes": 0
+  },
+  "standing_rule": "O-1253 (local fixture latency != full-film quality or GPU indexing cost)"
+}

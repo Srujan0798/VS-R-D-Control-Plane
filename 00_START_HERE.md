@@ -1,6 +1,6 @@
 # START HERE — Vault Stack R&D Control Plane (`VS R&D CP`)
 
-Updated: `2026-12-27` (Full Paseo + Hermes → Orca migration). Single canonical bootstrap router for **any**
+Updated: `2026-12-29` (Workspace Elite Protocol v1 / 15 Workspace Elites + Full Paseo/Hermes → Orca migration). Single canonical bootstrap router for **any**
 agent, model or harness entering `/Users/srujansai/Desktop/VS R&D CP`. Harness-neutral by design: nothing
 here requires a specific model, provider or runtime.
 
@@ -20,6 +20,11 @@ here requires a specific model, provider or runtime.
 8. `01_portfolio/project_registry.yaml` — authoritative lane map and verified state.
 9. `01_portfolio/CURRENT_LIVE_STATE.md` — current projection.
 10. `01_portfolio/orca_fleet.json` — live visible Orca session IDs for L2 / 6 L1 / 5 L0 (`opencode_fleet.json` is superseded).
+11. `00_governance/CURRENT_PROTOCOLS_2026-12-23/22_WORKSPACE_ELITE_PROTOCOL_2026-12-29.md` — governing WEP v1 hierarchy, version ladder, Commandment, G-PHI ZIP rule, and secret-safe roster rule (`O-1254`).
+12. `01_portfolio/WORKSPACE_ELITE_REGISTRY.yaml` — v2 registry of all 15 Workspace Elites (`WE-01..WE-08` Capability Elites + `WE-09..WE-15` Project Elites + desktop incubators).
+13. `01_portfolio/SKILL_CAPABILITY_REGISTRY_2026-12-29.json` — machine-verified skill & Hack7 recipe paths (`scripts/verify_skill_capability_registry.py`).
+14. `06_reports/2026-12-29_L2_FULL_HISTORY_CONCERN_AND_BACKUP_AUDIT.md` — 5-tier backup & 1,254-concern audit (`scripts/wep_corpus_and_backup_miner_2026-12-29.py`).
+15. `scripts/wep_control_plane_probe.py` — mandatory secret-safe fleet, registry-mirror, skill-registry, G-PHI, and ZEE v1 progress probe (replaces raw `orca worktree ps`).
 
 ## 2. Portfolio (7 lanes)
 

@@ -1,0 +1,59 @@
+{
+  "event_id": "2026-12-29_1602_l1b_v3_worker_done_verified_three_evidence_defects_routed",
+  "timestamp_ist": "2026-12-29T16:02:00+05:30",
+  "actor": "VS-L2-ORCHESTRATOR",
+  "standing_rules": ["O-1253", "O-1254", "protocol_22_section_3", "protocol_22_section_4"],
+  "l1b_worker_done": {
+    "message_id": "msg_75060c226147",
+    "task_id": "task_586d4dd0dcbd",
+    "dispatch_id": "ctx_b442479df389",
+    "outcome": "succeeded",
+    "note": "first attempt was rejected by Orca for a missing --task-id; the resend landed"
+  },
+  "l2_verification_of_v3": {
+    "lane_file_counts": {
+      "V3-synopsis-200-fix-and-otio": 15,
+      "V3-audio-speech-layer": 7,
+      "V3-visual-cue-extractor": 5,
+      "V3-multihop-narrative-graph": 5,
+      "V3-red-team": 3,
+      "shared": 3,
+      "V3-unified-bench-and-cli": 0
+    },
+    "synopsis_tests": "python3 -m pytest -q test_synopsis_cli.py -> 9 passed, 12 subtests passed, exit 0",
+    "red_team_files": ["FINAL_REVIEW.md", "SHA256SUMS", "verification_commands.log"],
+    "unified_bench": "0 files; L1 reports a re-dispatched worker ctx_210950390081 on inkling-2-mini with no artifacts yet"
+  },
+  "defects_found_by_l2": [
+    {
+      "id": "V3-E1",
+      "title": "red-team artifact contradicts the return",
+      "evidence": "V3-red-team/FINAL_REVIEW.md still lists open 'Synopsis CLI unit tests: 3 failures' and 'V3-unified-bench-and-cli directory is empty', while L2 measured 9 passed exit 0 for the synopsis tests and the return claims both gaps are resolved",
+      "fix": "refresh FINAL_REVIEW.md and its SHA256SUMS so artifact and return agree"
+    },
+    {
+      "id": "V3-E2",
+      "title": "checksum manifest is not portable from the ZEE root",
+      "evidence": "shasum -a 256 -c outputs/l1b/v3_2026-12-29/V3-red-team/SHA256SUMS from the ZEE root -> 'FINAL_REVIEW.md: FAILED open or read' and 'verification_commands.log: FAILED open or read'; the manifest lists bare filenames and only verifies from the lane cwd; the lane's own FINAL_REVIEW names this as gap 3",
+      "fix": "regenerate manifests with ZEE-root-relative paths, or state the exact cwd in the manifest header and the return"
+    },
+    {
+      "id": "V3-E3",
+      "title": "canonical p95 drift in V2-hybrid-p95-bench",
+      "evidence": "README.md states all p50 about 0.05 ms and p95 about 0.06 ms for warm and cold, while BENCHMARK_REPORT.md in the same lane documents warm_fused_p95 0.1699 ms and cold_fused_p95 0.3335 ms; benchmark_results.json carries abstentions_warm 500 and abstentions_cold 300 with candidate_count 0, so both figures measure an empty index",
+      "fix": "pick one canonical set, align README, BENCHMARK_REPORT and benchmark_results.json, and state that the figure is pipeline latency on an empty abstaining index, not retrieval performance"
+    }
+  ],
+  "action_taken": {
+    "type": "handoff",
+    "follow_up_dispatch": "ctx_bcb7ed8b86af",
+    "task_id": "task_ad6b1b10806a",
+    "exit_code": 0,
+    "content": "three evidence defects with exact commands, plus the still-empty unified-bench lane; fix before writing L1-B-RETURN-V3"
+  },
+  "forbidden_agents_not_used": ["codex", "claude", "antigravity"],
+  "external_contact_made": false,
+  "owner_pinged": false,
+  "completion_claimed": false,
+  "product_metrics": "NOT_MEASURED"
+}

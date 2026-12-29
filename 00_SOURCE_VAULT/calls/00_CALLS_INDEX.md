@@ -67,4 +67,11 @@ Appended by VS-L2-ORCHESTRATOR on 2026-12-26. Nothing above this line was edited
 
 - The pre-append state of each file is recoverable exactly: it is the byte prefix of the current file (the appends are strictly additive).
 - **Not updated:** `00_governance/CURRENT_PROTOCOLS_2026-12-23/SOURCE_RAW_CALL_TRANSCRIPTS_26_RECORDS.md` and its `OWNER_UPLOAD_2026-12-25` twin are dated 26-record snapshots and were deliberately left as they are.
-- **Meetings with Vinay on record:** 2026-12-09 (Record 14), 2026-12-11 (Record 17), 2026-12-25 16:05 (Record 27). The first two have **no local audio** — their sources carry Fathom recording links only. A dated register of every Vinay meeting and call, with source hashes and recording status, is in the addendum at the end of `raw_call_transcripts.md`.
+- **Meetings with Vinay on record:** 2026-12-09 (Record 14), 2026-12-11 (Record 17), 2026-12-25 16:05 (Record 27), 2026-12-28 13:28 (Record 28). The 12-09 and 12-11 meetings have **no local audio** — their sources carry Fathom recording links only. A dated register of every Vinay meeting and call, with source hashes and recording status, is in the addendum at the end of `raw_call_transcripts.md`.
+
+---
+## Update 2026-12-28 — CALL-28 registered (dated bullet appended; nothing above edited)
+
+- **CALL-28 (2026-12-28 13:28 IST, Vinay Gahlot)** — new call folder `calls/28_2026-12-28_1328_vinay-gahlot/` with `CALL_HYBRID.md` (machine-transcribed locally, exit code 0; sherpa-onnx parakeet-tdt-0.6b-v2-int8, 16 kHz mono, silence-split into 20 segments; no speaker diarization; transcript is verbatim decoder output, not summarised or invented) and `ATTACHMENTS.md`.
+- Audio on disk: yes — `calls/28_2026-12-28_1328_vinay-gahlot/Vinay Gahlot(00917976828201)_20261228132802.mp3`, 1,481,472 B, sha256 `79a7b8017f505481e64a0e691b54a4cc62d1fd0d09d59ff7fecfe296a33bc435` (hash-identical to Downloads original, verified before copy).
+- Provenance: `00_SOURCE_VAULT/attachments/PROVENANCE_2026-12-28.md`; ingest logged in `00_SOURCE_VAULT/00_INDEX.md` "Update 2026-12-28".

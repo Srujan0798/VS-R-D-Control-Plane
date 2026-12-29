@@ -1,0 +1,73 @@
+{
+  "event_id": "2026-12-29_1555_o1254_pack_delivered_v2_closed_backfill_worker_started_loop_retargeted",
+  "timestamp_ist": "2026-12-29T15:55:00+05:30",
+  "actor": "VS-L2-ORCHESTRATOR",
+  "standing_rules": ["O-1253", "O-1254", "G-PHI", "owner_silence_e48"],
+  "owner_directive_source": "O-1254 (raw.md:93265) delivered in the Orca bot chat on 2026-12-29; already canonized in raw.md, no new append required",
+  "actions_taken": [
+    {
+      "type": "handoff",
+      "to": "dispatch:ctx_b442479df389 (L1-B, Z Team 2)",
+      "message_id": "msg_29ba6b86c849",
+      "exit_code": 0,
+      "artifact": "04_dispatch/outbox/L2-TO-L1B-ENTIRE-PROJECT-PACK-2026-12-29.md",
+      "artifact_bytes": 11414,
+      "artifact_sha256": "748b132db84b7a8b686dcffb36a0832defd086bb1eb82264ab0d23e05a539a86",
+      "content": "one full project pack per protocol 22 section 2: owner verbatim mandate, entire concern corpus back to the first Z video-RAG anchor, Vinay acceptance basis (governing contract, 3 docs, Vinay chat, 26 call records, Nilesh context, Harshal/SceneSeek access gate), L2-verified state, skills and model routes, hard limits, reporting contract"
+    },
+    {
+      "type": "worker_start",
+      "dispatch_id": "ctx_1c25ad9087bb",
+      "task_id": "task_db3364a7a161",
+      "agent": "opencode",
+      "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "kept_open": true,
+      "workspace": "/Users/srujansai/Desktop/VS R&D CP",
+      "purpose": "L2 message backfill 1000-1500 messages back plus Z Team 2 concern ledger with citations",
+      "deliverables": [
+        "02_memory/knowledge/Z_TEAM2_CONCERN_LEDGER_2026-12-29.md",
+        "06_reports/2026-12-29_L2_MESSAGE_BACKFILL_INDEX.md"
+      ]
+    },
+    {
+      "type": "automation_edit",
+      "automation_id": "5994cbb9-7417-44a2-a63b-85bde5c7d6a3",
+      "schedule": "hourly at :20",
+      "exit_code": 0,
+      "change": "prompt retargeted to the O-1254 loop: probe, L1+L0+>=5 visible keep-open worker floor in ZEE, backfill deliverable check, opencode-only failover routes, control-plane evolution in O-1254 priority order, never claim completion, no owner disturbance"
+    }
+  ],
+  "v2_final_state_verified_by_l2": {
+    "test_store_py": "Ran 3 tests, OK, exit 0",
+    "test_hybrid_retrieval_py": "12 passed, exit 0",
+    "test_bench_py": "12 passed, exit 0",
+    "test_variants_py": "11 passed, 19 subtests passed, exit 0 at 15:51 IST",
+    "variant_lane_checksums": "shasum -a 256 -c SH256SUMS -> variants.py OK, test_variants.py OK, exit 0",
+    "red_team_checksums_from_zee_root": "FINAL_REVIEW.md OK, exit 0",
+    "return_wording": "05_returns/zee/L1-B-RETURN-V2-2026-12-29.md sha256 67d616fcc63663ba68929e90eaf354de62001d0aec2ecc2ae5c92be876f2a9bd now reads TESTED on local fixtures; product/release BLOCKED; metrics NOT_MEASURED",
+    "package_title_wording": "V2_PACKAGE.md retitled without FINAL at 15:52:37 IST",
+    "audit_defects_open": 0,
+    "product_acceptance": "BLOCKED; all six Vinay exit metrics NOT MEASURED"
+  },
+  "v3_state": {
+    "lane_file_counts_1555_ist": {
+      "V3-audio-speech-layer": 5,
+      "V3-visual-cue-extractor": 3,
+      "V3-multihop-narrative-graph": 1,
+      "shared": 3,
+      "V3-red-team": 0,
+      "V3-synopsis-200-fix-and-otio": 0,
+      "V3-unified-bench-and-cli": 0
+    },
+    "visibility_floor_met": false,
+    "standing_floor": "L1 + L0 + 5 to 10 visible --keep-open worker tabs"
+  },
+  "worker_acknowledgements_received": ["msg_0a8c9f271158", "msg_509488f0739d"],
+  "replies_sent_to_status_mail": 0,
+  "forbidden_agents_not_used": ["codex", "claude", "antigravity"],
+  "external_contact_made": false,
+  "items_untouched": [6, 7],
+  "owner_pinged": false,
+  "completion_claimed": false,
+  "product_metrics": "NOT_MEASURED"
+}

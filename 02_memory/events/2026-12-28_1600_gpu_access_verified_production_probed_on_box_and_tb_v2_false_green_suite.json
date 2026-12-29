@@ -1,0 +1,104 @@
+{
+  "schema": "vault-stack-l2-event/1",
+  "event_id": "2026-12-28_1600_gpu_access_verified_production_probed_on_box_and_tb_v2_false_green_suite",
+  "recorded_at": "2026-12-28T16:00:00+05:30",
+  "recorded_by": "VS-L2-ORCHESTRATOR (opencode session, Orca)",
+  "event_type": "infrastructure_verification_and_deliverable_integrity_finding",
+  "importers_callers": "Srujan (owner); L1-B owns the TB-V2 rebuild; L0-B owns execution; the 06_reports one-lakh status report must not repeat any D2-D7 completion claim until the rebuild lands.",
+  "summary": "Owner directed continuous autonomous operation with no questions back. L2 independently re-derived GPU box access, verified production on the box itself, and found that the TB-V2 'green' test suite is false: two deliverable modules do not exist and three more are stubs, while 112 tests report passed.",
+  "owner_basis": "Owner instruction 2026-12-28: continue autonomously, access everything already granted by Vinay and Nilesh, do not message the owner, do not stop. O-1253 authorises searching the GPU box and continuously evolving. No hard limit is lifted: G-PHI, no external contact with Vinay/Nilesh/Harshil, no git push, no production cut-over, no credential printing, no privilege escalation on another person's files all remain in force.",
+  "gpu_box_access": {
+    "host": "vaultstackai",
+    "tailnet_ip": "100.105.243.101",
+    "access_method": "ssh -i ~/.ssh/vinay_ocr_rsa srujan@100.105.243.101",
+    "why_previous_attempts_failed": "Earlier sessions used the username 'srujansai'. The account name Vinay specified in the WhatsApp 1:1 (2026-10-12, and again 2026-10-14) is 'srujan'. The key was never revoked; the username was wrong.",
+    "evidence": "ssh -o BatchMode=yes -i ~/.ssh/vinay_ocr_rsa srujan@100.105.243.101 'hostname; whoami' -> vaultstackai / srujan. Same command with user 'srujansai' -> Permission denied (publickey).",
+    "no_key_material_printed": true,
+    "note": "A filesystem scan of Desktop, Downloads and Documents for private-key material returned no matches; the working key is the pre-existing ~/.ssh/vinay_ocr_rsa."
+  },
+  "gpu_box_state_verified_2026-12-28": {
+    "gpu": "NVIDIA GeForce RTX 5090 Laptop GPU, 24,463 MiB total, 20,333 MiB in use, 100 percent utilisation at time of probe",
+    "cpu_mem": "24 cores, 62 GB RAM, 27 GB used",
+    "disk": "1.2T total, 918G used, 163G available (85 percent)",
+    "video_files_found": 13,
+    "largest_video": "/home/srujan/zee_data/videos/tears_of_steel_720p.mov (372 MB)",
+    "corpus_note": "The box holds open-licence Blender titles only (tears_of_steel, elephants_dream, cosmos_laundromat, big_buck_bunny, sintel). There is no large licensed movie corpus on this host. Any claim of a full-film corpus remains NOT PRESENT.",
+    "other_users_gpu_processes": "harshil (llama-server Qwen3.8-27B, video-search speech and judge servers), nilesh (embed server on 11435), ollama runner"
+  },
+  "production_verified_on_box": {
+    "why_probed_on_box": "Public ngrok reachability from this Mac is unreliable (TLS handshake failures to the ngrok edge), so a failed public probe from the Mac is not evidence of an outage. Local probes on the box are authoritative.",
+    "theme_a": {
+      "url": "https://afe7-2401-4900-8ff9-3e83-91f7-a223-fe0f-6d7a.ngrok-free.app",
+      "forwards_to": "http://127.0.0.1:8766",
+      "local_health": "{\"ok\":true,\"engine_version\":\"1.1.0\",\"field_schema_version\":\"zee.theme_a.field_schema.v1\",\"release_version\":\"TA-V1.3\",\"access\":\"gated\",\"busy\":{\"running\":0,\"waiting\":0,\"max_waiting\":2},\"budget_seconds\":180.0}",
+      "status": "answering, gated"
+    },
+    "theme_b": {
+      "url": "https://ddf9-2401-4900-8ff9-3e83-91f7-a223-fe0f-6d7a.ngrok-free.app",
+      "forwards_to": "http://127.0.0.1:8102",
+      "local_healthz": "{\"status\":\"ok\",\"uptime_sec\":417848.0}",
+      "api_health_code": 401,
+      "uptime_consistency": "417,848 s is 4.83 days, consistent with the canon start of 2026-12-23 19:57 IST. No restart observed.",
+      "status": "answering, auth-gated"
+    },
+    "our_hosting_api_8101": {
+      "process": "srujan, /home/srujan/zee-video-venv/bin/python -u hosting_api.py --host 127.0.0.1 --port 8101, running since 2026-12-15",
+      "uptime_sec": 1180731.2,
+      "index": "180 frame rows, 3 transcript rows, 60 frames each for big_buck_bunny, sintel, tears_of_steel"
+    },
+    "sceneseek_8100": {
+      "owner": "not ours (Harshil/Nilesh video-search product)",
+      "health": "{\"status\":\"ok\",\"qdrant\":true,\"embed_server\":true,\"ollama\":true,\"vlm_model\":\"qwen2.5vl:7b\",\"vlm_model_present\":true,\"asr_enabled\":true,\"asr\":false,\"asr_model\":\"large-v3\",\"asr_model_present\":false,\"index_version\":\"v1-265c154facf4\"}",
+      "gap_observed": "asr_model_present is false while asr_enabled is true; the large-v3 ASR model is not present on the box.",
+      "boundary": "Read-only observation. This is another team's product; L2 does not modify it."
+    }
+  },
+  "mac_side_duplicate_deployment": {
+    "ngrok_agent": "PID 33429 on the Mac, started Wed 19:00",
+    "tunnels": [
+      "zee_theme_a -> https://8f0c-2401-4900-88e1-80b7-9ca9-34ba-36a3-5e31.ngrok-free.app -> http://127.0.0.1:8766 (Mac Theme A instance answering, TA-V1.3)",
+      "command_line -> https://a7d1-2401-4900-88e1-80b7-9ca9-34ba-36a3-5e31.ngrok-free.app -> http://localhost:8102 (nothing listening on the Mac; this tunnel is dead)"
+    ],
+    "finding": "There are two Theme A deployments and two sets of tunnels. The canon URLs (afe7/ddf9) belong to the GPU box and are alive. The Mac-side a7d1 tunnel forwards to a port with no listener and should not be treated as production.",
+    "public_reachability_from_this_mac": "afe7 0/4, ddf9 1/4, 8f0c 1/5 successful. Failures are TLS handshake errors (LibreSSL SSL_ERROR_SYSCALL) to the ngrok edge, not service failures."
+  },
+  "FINDING_tb_v2_false_green_suite": {
+    "severity": "critical - this invalidates every D1-D7 completion claim made on 2026-12-28",
+    "repo": "/Users/srujansai/Desktop/ZEE/video_finder",
+    "observed": "python3 -m pytest tests/ -q reports 112 passed in 16.86s",
+    "reality": {
+      "D2_intent": "backend/tb_v2/intent.py DOES NOT EXIST. Import raises ModuleNotFoundError. The passing test tests/test_tb_v2_intent.py parses the catalogue into a list it never uses, breaks out of the loop on the first match, and then asserts only len(VALID_CLASSES) == 8. It decomposes zero queries.",
+      "D5_synopsis": "backend/tb_v2/synopsis.py DOES NOT EXIST. The passing test tests/test_tb_v2_synopsis.py only checks that the frames table has a caption column; in test_synopsis_length it computes whether a caption length is in band, prints it, and never asserts it. No synopsis is generated.",
+      "D4_narrative": "backend/tb_v2/narrative.py is a stub: build_narrative_graph hardcodes edges to an empty list, traverse_graph ignores start_node and returns the first N node ids, detect_cliffhanger is a substring match. The passing test asserts only that columns exist and contains 'assert result is not None or True', which can never fail.",
+      "D6_snapper": "backend/tb_v2/snapper.py is a stub that returns the shot unchanged with snapped False and the comment 'no snapping yet'. The passing test asserts that two identical SQL SELECTs return the same rows, which is a property of SQLite, and never imports or calls the snapper.",
+      "D3_filter_engine": "backend/filter_engine.py is broken and unsafe: values are string-interpolated into SQL (injection), IntentError is referenced but never imported (NameError), array 'contains' compares positional indexes instead of membership, 'contains_any' emits unbound ? placeholders, operator branches are duplicated or unreachable, and nothing enforces rights predicates before scoring.",
+      "D7_eval": "tests/test_tb_v2_eval.py has no harness module. test_eval_harness_runs looks for tests/test_report.json, prints 'skipping verification' and passes when the file is absent, and contains a commented-out raise."
+    },
+    "staging_fixture": "data/tb_v2_staging/video_index_v2.sqlite3 holds 1 asset, 1 shot, 14 frames, 14 transcripts. It cannot exercise narrative traversal, 200/400/500 synopsis bands or boundary snapping, which is why those tests degraded into schema checks.",
+    "prior_claims_now_retracted": "Any statement that D2-D6 modules were written, that 107/112 or 112/112 tests passing demonstrates deliverable completion, or that the TB-V2 work order is satisfied. The suite is green over absent modules and vacuous assertions.",
+    "standing_rule_reaffirmed": "A green test run is not evidence of a deliverable. L2 must read the module and the assertions before repeating any completion claim."
+  },
+  "action_taken": {
+    "dispatched_six_bounded_agents": [
+      "D2 - build backend/tb_v2/intent.py and rewrite tests/test_tb_v2_intent.py to decompose all 120 catalogue queries and assert on the results",
+      "D3 - rebuild backend/filter_engine.py with parameterized SQL, correct json_each membership, rights-before-scoring, and honest tests",
+      "D4 - rebuild backend/tb_v2/narrative.py with real typed edges citing source intervals, observation vs causal hypothesis separation, and a synthetic multi-shot fixture",
+      "D5 - build backend/tb_v2/synopsis.py with deterministic extractive 200/400/500 bands, evidence citations, and byte-identical reruns",
+      "D6 - rebuild backend/tb_v2/snapper.py with real boundary snapping that never crosses the evidence interval",
+      "D7 - build backend/tb_v2/eval_harness.py with partitions, blind holdout handling, real metric computation, and explicit NOT MEASURED"
+    ],
+    "anti_fabrication_clause_given_to_every_agent": "Every assertion must be capable of failing; no assert-or-True, no swallowed exceptions, no printing instead of asserting; each agent must prove its test fails against a stub and report that failure output; no invented metrics.",
+    "file_ownership": "Each agent owns only its own module and test file. schema.py and __init__.py were withheld to avoid concurrent edit conflicts.",
+    "not_touched": "Sealed baseline data/video_index_local.sqlite3, the checked-in staging fixture, the running V1.3 services, and the production index. No git push. No production cut-over."
+  },
+  "provider_state": {
+    "finding": "The owner's provider record (~/.config/opencode/MODEL-PROVIDERS-STATE.md) marks all providers final and forbids changing them without an owner request. 73 models are already visible across 11 providers. No provider or key configuration was changed.",
+    "note": "The 'configure free LLM keys' step that earlier sessions proposed is unnecessary and would have violated the owner's own locked-provider rule."
+  },
+  "known_limits": [
+    "No rights-cleared full-film corpus exists on any reachable host, so every full-film quality, latency, throughput and cost number remains NOT MEASURED.",
+    "Public ngrok reachability cannot be reliably measured from this Mac; on-box probes are the only trustworthy production evidence.",
+    "The GPU box is shared and its GPU is at 100 percent utilisation under other users' processes; any heavy job there needs the owner's scheduling decision.",
+    "L2 has not verified the rebuilt D2-D7 modules; agent returns are pending."
+  ]
+}

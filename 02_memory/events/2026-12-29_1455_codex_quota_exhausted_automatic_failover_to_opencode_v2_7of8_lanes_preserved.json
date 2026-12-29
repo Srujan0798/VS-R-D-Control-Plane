@@ -1,0 +1,38 @@
+{
+  "event_id": "2026-12-29_1455_codex_quota_exhausted_automatic_failover_to_opencode_v2_7of8_lanes_preserved",
+  "recorded_at_utc": "2026-12-29T09:24:30+00:00",
+  "actor": "VS-L2-ORCHESTRATOR (Orca bot vs-R&D control plane)",
+  "standing_rule": "O-1253 (never claim complete, done, or healthy)",
+  "codex_incident": {
+    "failure_kind": "usageLimitReached",
+    "resets_at": "2027-01-27T05:08:22.000Z",
+    "fenced_dispatch": "ctx_0daeb4ea2c3b (stop_unknown on external tab; 4 duplicate helpers already stopped)"
+  },
+  "preserved_v2_outputs": {
+    "V2-manifest-probe": 4,
+    "V2-shot-index": 7,
+    "V2-label-graph-store": 6,
+    "V2-query-compiler-filter": 6,
+    "V2-synopsis-cli": 7,
+    "V2-market-hindi-tv": 3,
+    "V2-red-team": 2,
+    "V2-hybrid-p95-bench": 0
+  },
+  "failover_launch": {
+    "dispatch_id": "ctx_b442479df389",
+    "task_id": "task_586d4dd0dcbd",
+    "agent": "opencode",
+    "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "kept_open": true,
+    "workspace": "VS R&D CP (main)",
+    "worker_spread_pool": [
+      "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "nvds/nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "freellmapi/auto",
+      "nvidia/thinkingmachines/inkling-2-mini",
+      "nvds/thinkingmachines/inkling-2-mini"
+    ],
+    "forbidden_routes": ["codex", "claude", "cli-antigravity", "openrouter/*", "nvidia/kimi-k3.1-pro", "nvidia/minimax-m3.1-flash", "nvidia/nemotron-3-ultra-550b-a55b"]
+  },
+  "zee_visible_keep_open_v1_v2_tabs": 10
+}

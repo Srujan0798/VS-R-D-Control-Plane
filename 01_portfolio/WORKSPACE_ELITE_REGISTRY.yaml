@@ -1,0 +1,280 @@
+# WORKSPACE ELITE REGISTRY — v2 (2026-12-29, 15 Workspace Elites)
+# Protocol: 00_governance/CURRENT_PROTOCOLS_2026-12-23/22_WORKSPACE_ELITE_PROTOCOL_2026-12-29.md
+# Source: owner concern O-1254 (00_SOURCE_VAULT/attachments/SOURCE_OWNER_RAW_CONCERN_2026-12-29_O-1254.txt)
+# Standing rule O-1253: completion_state uses strict ROLE_CHARTERS enum; never claim "done" or "healthy".
+
+schema_version: "wecp-registry-v2"
+control_plane: "/Users/srujansai/Desktop/VS R&D CP"
+updated_at: "2026-12-29T15:35:00+05:30"
+updated_by: "VS-L2-ORCHESTRATOR (Orca bot vs-R&D control plane)"
+skill_capability_registry: "01_portfolio/SKILL_CAPABILITY_REGISTRY_2026-12-29.json"
+probe_script: "scripts/wep_control_plane_probe.py"
+total_workspace_elites: 15
+
+workspace_elites:
+  # === 8 Capability Elites (WE-01..WE-08) in O-1254 exact priority order ===
+  - id: WE-01
+    kind: capability_elite
+    priority: 1
+    name: "Hack7 Harness OS (resolved from owner dictation 'Hack 1?')"
+    owner_terms: ["Hack 1?", "hacks on harness", "Hack7 harness", "ECC + Agent-Reach + last30days + Karpathy + gstack/gbrain"]
+    workspace: "/Users/srujansai/Desktop/South"
+    l1_session: "L1-SOUTH orca_session_id:e0b44c4a-abec-4050-a829-5464df1401e5"
+    l0_session: "L0-SOUTH orca_session_id:b039a5ca (per 27 Dec registry)"
+    active_dispatch: "NOT_DISPATCHED_2026-12-29"
+    current_version: "H7-0..H7-8 (2026-12-29 capability registry v1)"
+    governing_contract: "00_governance/CURRENT_PROTOCOLS_2026-12-23/15_OWNER_ULTIMATE_EXECUTION_AND_CONTINUOUS_EVOLUTION_DIRECTIVE_2026-12-27.md"
+    completion_state: "IMPLEMENTED"
+    verification_command: "python3 '/Users/srujansai/Desktop/VS R&D CP/scripts/verify_skill_capability_registry.py'"
+    measured_evidence: "raw.md:91245 resolves 'hacks on harness'; South/harness/kb/recipes/ holds w1-agent-reach, w1-last-30-days, w1-karpathy-skills, w1-gstack"
+    open_blockers: ["South harness/ launcher still opencode-coupled", "queue_runner does not invoke provider_router", "standalone gbrain NOT FOUND on disk"]
+    next_evolution_step: "Decouple South launcher from opencode; wire provider_router; clone/benchmark live Agent-Reach/last30days/Karpathy in isolated workspace"
+
+  - id: WE-02
+    kind: capability_elite
+    priority: 2
+    name: "Orca L1/L2 Supervision Topology (resolved from owner dictation 'Arc 11, Arc, Arc L2')"
+    owner_terms: ["Arc 11", "Arc", "Arc L2", "ARC L2 process", "Orca L1/L2"]
+    workspace: "/Users/srujansai/Desktop/VS R&D CP"
+    l1_session: "VS-L2-ORCHESTRATOR (Orca bot vs-R&D control plane)"
+    l0_session: "N/A (control-plane capability)"
+    active_dispatch: "automations: 5994cbb9-7417-44a2-a63b-85bde5c7d6a3 (hourly :20 IST), 9908e5c1-bb8a-46c2-8c89-a5d4c788ce7e (daily 09:30 IST)"
+    current_version: "WEP v1 (2026-12-29)"
+    governing_contract: "00_governance/CURRENT_PROTOCOLS_2026-12-23/22_WORKSPACE_ELITE_PROTOCOL_2026-12-29.md"
+    completion_state: "TESTED"
+    verification_command: "python3 '/Users/srujansai/Desktop/VS R&D CP/scripts/wep_control_plane_probe.py'"
+    measured_evidence: "raw.md:91245 'ARC L2 process'; cross-note YC RFS #11 'Own Your Intelligence' in AirG.A.P; ZEE has 10 visible --keep-open V1/V2 tabs; automatic failover from exhausted codex to opencode executed live (ctx_b442479df389)"
+    open_blockers: ["Prior 3 fleet collapses came from missing keep-alives", "Unfiltered orca worktree ps exposed unrelated prompt nvapi prefix"]
+    next_evolution_step: "Enforce secret-safe JSON probe everywhere; expand L2 visibility check to all active Project Elites"
+
+  - id: WE-03
+    kind: capability_elite
+    priority: 3
+    name: "Ownership -> CEO -> Executable"
+    owner_terms: ["ownership to CEO", "CEO to executable", "direct to Vinay"]
+    workspace: "/Users/srujansai/Desktop/VS R&D CP"
+    l1_session: "VS-L2-ORCHESTRATOR"
+    l0_session: "N/A (control-plane capability)"
+    active_dispatch: "Item 6 (ZEE Theme B)"
+    current_version: "v2 (2026-12-29 executable requirement matrix)"
+    governing_contract: "01_portfolio/VINAY_CEO_INTENT_AND_OWNERSHIP_PLAYBOOK.md"
+    completion_state: "TESTED"
+    verification_command: "python3 '/Users/srujansai/Desktop/VS R&D CP/scripts/build_vinay_ceo_requirement_matrix.py'"
+    measured_evidence: "2026-12-29: exit 0; 22 requirements traced across Theme B/A, P05, MediaCell, South/Hack7, CP; all_cited_paths_exist=true (0 missing); JSON 9046394a..., MD ba5f9ed6...; 5 client exit metrics explicit NOT_MEASURED"
+    open_blockers: ["No lane currently has stakeholder-accepted production metrics", "5 Theme B client exit metrics and Theme A 168-cell gold remain NOT_MEASURED"]
+    next_evolution_step: "Bind L0-B V3 return and TA-V1.6 return directly into requirement matrix JSON"
+
+  - id: WE-04
+    kind: capability_elite
+    priority: 4
+    name: "Commercialization Pipeline"
+    owner_terms: ["making it commercialized", "sell and commercialise"]
+    workspace: "/Users/srujansai/Desktop/VS R&D CP"
+    l1_session: "VS-L2-ORCHESTRATOR"
+    l0_session: "N/A (control-plane capability)"
+    active_dispatch: "CP executable gate validator"
+    current_version: "v2 (2026-12-29 8-gate scorecard + jargon lint)"
+    governing_contract: "01_portfolio/COMMERCIAL_EVOLUTION_MAP.md"
+    completion_state: "TESTED"
+    verification_command: "python3 '/Users/srujansai/Desktop/VS R&D CP/scripts/verify_commercial_and_production_gates.py'"
+    measured_evidence: "2026-12-29: exit 0; WE-09..WE-15 scored across G1..G8 -> 0 SELLABLE / 7 NOT_SELLABLE (O-1253); Counterparty Jargon Lint 0 hits across 26 banned patterns on stakeholder brief draft (1bb7b6d6...); scorecard JSON f5873fd2..., MD 41237759..."
+    open_blockers: ["ZEE Theme B lacks independent unseen gold holdout", "ZEE Theme A lacks human gold and Vinay type_of_rights vocabulary", "MED-RX-05 owner-gated"]
+    next_evolution_step: "Re-run scorecard after each vN return until all 8 gates close on a rights-cleared pilot"
+
+  - id: WE-05
+    kind: capability_elite
+    priority: 5
+    name: "Model Routing and Efficiency"
+    owner_terms: ["model routing", "model highly efficient"]
+    workspace: "/Users/srujansai/Desktop/VS R&D CP"
+    l1_session: "VS-L2-ORCHESTRATOR"
+    l0_session: "per-project L0s own project model allocation"
+    active_dispatch: "CP secret-safe route probe"
+    current_version: "v2 (2026-12-29 secret-safe live probe)"
+    governing_contract: "04_dispatch/outbox/L1-B-CONTRACT-V1-2026-12-29.md"
+    completion_state: "TESTED"
+    verification_command: "python3 '/Users/srujansai/Desktop/VS R&D CP/scripts/probe_model_routes_and_unit_economics_safe.py'"
+    measured_evidence: "2026-12-29: exit 0; zero credential files read; opencode 127.0.0.1:49375 HTTP 200; freellmapi 127.0.0.1:31415/v1/models HTTP 401 (auth-gated alive); 7/7 approved models verified in 95-model catalog; JSON 955def2a..., MD 494da208...; 7 active circuit breakers logged"
+    open_blockers: ["codex exhausted until 2027-01-27", "nvapi key rotation parked per owner e48", "Qwen4 batch-only"]
+    next_evolution_step: "Add cost/latency telemetry and automatic failover in South provider_router"
+
+  - id: WE-06
+    kind: capability_elite
+    priority: 6
+    name: "Efficiency to Real Market"
+    owner_terms: ["highly efficient and making it to the real market"]
+    workspace: "/Users/srujansai/Desktop/VS R&D CP"
+    l1_session: "VS-L2-ORCHESTRATOR"
+    l0_session: "N/A (control-plane capability)"
+    active_dispatch: "ZEE V2-hybrid-p95-bench + CP probe"
+    current_version: "v2 (2026-12-29 fixture latency wired)"
+    governing_contract: "00_governance/CURRENT_PROTOCOLS_2026-12-23/22_WORKSPACE_ELITE_PROTOCOL_2026-12-29.md"
+    completion_state: "TESTED"
+    verification_command: "python3 '/Users/srujansai/Desktop/VS R&D CP/scripts/probe_model_routes_and_unit_economics_safe.py'"
+    measured_evidence: "2026-12-29: benchmark_results.json warm fused p95=0.170 ms (n=500), cold fused p95=0.334 ms (n=300), 0 failures, 100% abstaining (quality NOT_MEASURED); full_hour_gpu_indexing_cost_usd=NOT_MEASURED; report 06_reports/2026-12-29_WECP_MODEL_ROUTING_AND_MARKET_UNIT_ECONOMICS.md (494da208...)"
+    open_blockers: ["Live GPU indexing cost per video-hour NOT_MEASURED", "Full-film Hindi TV throughput NOT_MEASURED", "No visual encoder vector latency measured"]
+    next_evolution_step: "Measure wall-time and GPU cost/hour once dedicated compute + authorized episodes are cleared"
+
+  - id: WE-07
+    kind: capability_elite
+    priority: 7
+    name: "Graphs and Loops Orchestration to Real Market"
+    owner_terms: ["not doing loop but making it graphs and loops"]
+    workspace: "/Users/srujansai/Desktop/VS R&D CP"
+    l1_session: "VS-L2-ORCHESTRATOR"
+    l0_session: "N/A (control-plane capability)"
+    active_dispatch: "CP graphify AST + ZEE V2-label-graph-store"
+    current_version: "v2 (2026-12-29 merged CP graphify-out)"
+    governing_contract: "00_governance/CURRENT_PROTOCOLS_2026-12-23/22_WORKSPACE_ELITE_PROTOCOL_2026-12-29.md"
+    completion_state: "TESTED"
+    verification_command: "test -f '/Users/srujansai/Desktop/VS R&D CP/graphify-out/graph.json' && test -f '/Users/srujansai/Desktop/VS R&D CP/graphify-out/GRAPH_REPORT.md'"
+    measured_evidence: "2026-12-29: graphify-out rebuilt losslessly (259/259 semantic governance nodes preserved; #479 shrink-guard passed without --force); 8,265 nodes, 13,502 edges, 720 communities; 6/6 WECP scripts indexed (61 CP scripts AST, medical image helpers skipped); graph.json cf32fe18..., GRAPH_REPORT.md 97398677...; health note: 1,354 dangling cross-file edges, 0 missing-endpoint edges"
+    open_blockers: ["Control-plane execution still uses scripted/prompt DAG rather than executable graph engine", "1,354 dangling cross-file AST edges logged for hygiene"]
+    next_evolution_step: "Connect deterministic label+narrative graph schema to real indexed shot outputs in TB-V3"
+
+  - id: WE-08
+    kind: capability_elite
+    priority: 8
+    name: "Real Production-Level Commercialization"
+    owner_terms: ["real commercialization", "real production level thing"]
+    workspace: "/Users/srujansai/Desktop/VS R&D CP"
+    l1_session: "VS-L2-ORCHESTRATOR"
+    l0_session: "N/A (control-plane capability)"
+    active_dispatch: "CP commercial & production gate scorecard"
+    current_version: "v2 (2026-12-29 G1..G8 gate enforcement)"
+    governing_contract: "00_governance/CURRENT_PROTOCOLS_2026-12-23/15_OWNER_ULTIMATE_EXECUTION_AND_CONTINUOUS_EVOLUTION_DIRECTIVE_2026-12-27.md"
+    completion_state: "BLOCKED"
+    verification_command: "python3 '/Users/srujansai/Desktop/VS R&D CP/scripts/verify_commercial_and_production_gates.py'"
+    measured_evidence: "2026-12-29: 0/7 lanes SELLABLE (7/7 NOT_SELLABLE under O-1253 8/8 gate bar); shared GPU box vaultstackai at ~99% load (2026-12-28 snapshot); WECP probe governance_integrity_ok=true"
+    open_blockers: ["No rights-cleared full-title movie/serial corpus", "No production TLS/static domain gate D2", "No independent human gold sets", "Unmeasured unit economics"]
+    next_evolution_step: "Close rights/corpus/eval/TLS/economics gates before any client SLA or production claim"
+
+  # === 7 Portfolio Project Elites (WE-09..WE-15) ===
+  - id: WE-09
+    kind: project_elite
+    priority: 1
+    name: "ZEE Theme B — Video RAG / Content Intelligence"
+    owner_terms: ["Z Team 2", "Z Theme 2", "zee theme B", "Xeno", "the Z"]
+    workspace: "/Users/srujansai/Desktop/ZEE"
+    l1_session: "L1-B v2 (OpenCode failover) dispatch:ctx_b442479df389 (VS R&D CP, nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b, --keep-open)"
+    l0_session: "L0-B v2 (OpenCode) dispatch:ctx_859fc6fc1a0c (settled, keptOpen=true in ZEE); L0-B v3 (OpenCode) tab working in ZEE; visibility floor (L1 + L0 + 5-10 visible --keep-open worker tabs) NOT met at 2026-12-29 15:55 IST"
+    active_dispatch: "L1-B v2 ctx_b442479df389 (task_586d4dd0dcbd, live/working) executing the L2 entire project pack 04_dispatch/outbox/L2-TO-L1B-ENTIRE-PROJECT-PACK-2026-12-29.md (msg_29ba6b86c849): define the version from the whole concern corpus + Vinay basis + market research, staff the three still-empty V3 lanes, write the next version while the swarm runs; prior codex ctx_0daeb4ea2c3b fenced on usageLimitReached"
+    current_version: "v1 INDEPENDENTLY_VERIFIED (design/evidence only; release BLOCKED); v2 all five L2 audit defects closed, L2-reverified 15:51 and 16:05 IST, canonical p95 set; v3 return written 16:05 IST with one blocking defect open (V3-E4)"
+    governing_contract: "04_dispatch/outbox/L0-B-CONTRACT-V2-2026-12-29.md"
+    completion_state: "INDEPENDENTLY_VERIFIED"
+    verification_command: "python3 '/Users/srujansai/Desktop/VS R&D CP/scripts/wep_control_plane_probe.py'"
+    measured_evidence: "V1: 5/5 validators exit 0. V2 re-verified by L2 at 16:05 IST: test_store, test_hybrid_retrieval, test_bench, test_variants, validate.py, test_synopsis_cli, integration_cli --run all and V2 red-team SHA256SUMS from the ZEE root, all exit 0; canonical latency warm fused p50 0.15725 ms / p95 0.16988 ms, cold fused p50 0.29133 ms / p95 0.33354 ms, p95_target_ms 800 with both pass flags true and quality NOT_MEASURED. V3 lanes at 16:06 IST: synopsis-200-fix-and-otio 18 files (pytest 9 passed exit 0), audio-speech-layer 7, multihop-narrative-graph 5, visual-cue-extractor 5, unified-bench-and-cli 8, red-team 3, shared 3; V3-red-team SHA256SUMS verifies from the ZEE root exit 0; 6/6 Vinay exit metrics NOT MEASURED"
+    open_blockers: ["V3-E4: V3-unified-bench-and-cli suite cannot run (9 errors at setup, AttributeError at test_tb_v3_cli.py:29 from cls.assertEqual inside setUpClass) while L1-B-RETURN-V3 and V3-red-team/FINAL_REVIEW.md both still call that lane empty", "V2 and V3 latency sets measure different stores and must stay separate and labelled", "Full-film Hindi TV serial corpus rights-gated", "6/6 Vinay exit metrics NOT MEASURED", "SceneSeek /home/harshil read-gated"]
+    next_evolution_step: "L1-B fixes the unified-bench test harness to green, refreshes FINAL_REVIEW.md and L1-B-RETURN-V3 with the real lane file set and observation time, returns V3 once, then issues the next version from the corpus and market research while the swarm runs"
+
+  - id: WE-10
+    kind: project_elite
+    priority: 2
+    name: "South / Vault Vision (Hack7 Evolution Host)"
+    owner_terms: ["South", "Vault Vision", "first project is South"]
+    workspace: "/Users/srujansai/Desktop/South"
+    l1_session: "L1-SOUTH orca_session_id:e0b44c4a-abec-4050-a829-5464df1401e5 (idle)"
+    l0_session: "L0-SOUTH orca_session_id:b039a5ca (per 27 Dec registry)"
+    active_dispatch: "IDLE_NO_ACTIVE_2026-12-29_DISPATCH"
+    current_version: "2026-12-27 ACTIVE override"
+    governing_contract: "04_dispatch/outbox/L1-SOUTH-CONTRACT-2026-12-27.md"
+    completion_state: "SOURCE_RECONSTRUCTED"
+    verification_command: "python3 '/Users/srujansai/Desktop/VS R&D CP/scripts/verify_skill_capability_registry.py'"
+    measured_evidence: "132 w1-* recipes under South/harness/kb/recipes/; core.sha256 verified 54/54 historically (2026-12-24), NOT FOUND at top-level South/ on 2026-12-29; ~16 GB harness/ untracked"
+    open_blockers: ["Disk tight", "Launcher hard-wired to opencode", "No valid model benchmark", "Top-level core.sha256 / tools/seal_core.py absent on 2026-12-29"]
+    next_evolution_step: "Re-activate L1-SOUTH with WECP v1 contract focused on launcher decoupling and capability registry sync"
+
+  - id: WE-11
+    kind: project_elite
+    priority: 3
+    name: "ZEE Theme A — Contract OCR / Master Rights"
+    owner_terms: ["ZEE Theme A", "Contract OCR", "TA-V1.5"]
+    workspace: "/Users/srujansai/Desktop/ZEE"
+    l1_session: "L1-A orca_session_id:7ce4d23a-d1ab-4f31-aeb6-82b7ce7c3eb3 (idle)"
+    l0_session: "L0-A orca_session_id:e888b198-a24c-4870-8720-5d63f40af4fd (idle)"
+    active_dispatch: "IDLE"
+    current_version: "TA-V1.5"
+    governing_contract: "05_returns/zee/L0-A-TA-V1.5-COMPLETION-2026-12-27.md"
+    completion_state: "TESTED"
+    verification_command: "test -f '/Users/srujansai/Desktop/VS R&D CP/05_returns/zee/L0-A-TA-V1.5-COMPLETION-2026-12-27.md'"
+    measured_evidence: "Live prod TA-V1.3; TA-V1.4 local only; draft rows 85/139 unsupported span history"
+    open_blockers: ["type_of_rights vocabulary BLOCKED_ON_VINAY", "Human gold worksheet empty (0/168)", "TA-V1.3->V1.4 cut-over owner-gated"]
+    next_evolution_step: "Issue TA-V1.6 contract after Vinay type_of_rights + human gold input"
+
+  - id: WE-12
+    kind: project_elite
+    priority: 4
+    name: "Media Second Brain (P05)"
+    owner_terms: ["Media Second Brain", "P05"]
+    workspace: "/Users/srujansai/Desktop/Media Second Brain"
+    l1_session: "L1-SB orca_session_id:11cd3ea9-ba4d-46c7-88e6-04cb29d2763d (idle)"
+    l0_session: "L0-SB orca_session_id:7340d712 (per 27 Dec registry)"
+    active_dispatch: "IDLE"
+    current_version: "P05-VC2"
+    governing_contract: "05_returns/p05_media_second_brain/P05_VC2_RETURN_2026-12-27.md"
+    completion_state: "TESTED"
+    verification_command: "test -f '/Users/srujansai/Desktop/VS R&D CP/05_returns/p05_media_second_brain/P05_VC2_RETURN_2026-12-27.md'"
+    measured_evidence: "VERIFIER_V2.VERIFY.py exit 0 (13 checks, 0 warnings) on 2026-12-27"
+    open_blockers: ["d4/d5 canonicalizers not wired natively into ingestion", "3 duplicate alias pairs pending retirement"]
+    next_evolution_step: "Native ingestion wiring + alias retirement manifest"
+
+  - id: WE-13
+    kind: project_elite
+    priority: 5
+    name: "Medical Dataset (Track 1 closed; MED-RX-05 G-PHI owner-gated)"
+    owner_terms: ["Medical Dataset", "MED-RX-05", "five prescriptions"]
+    workspace: "/Users/srujansai/Desktop/Med Dataset"
+    l1_session: "L1-MED orca_session_id:0f98fce1-617f-4730-a855-956b1458675c (idle)"
+    l0_session: "L0-MED orca_session_id:e3466cfe-77b6-4a9f-864c-1926ee442887 (idle)"
+    active_dispatch: "OWNER_GATED_DO_NOT_SWARM"
+    current_version: "MED-RX-05"
+    governing_contract: "00_governance/CURRENT_PROTOCOLS_2026-12-23/14_MED_RX_05_OWNER_CONCERN_TRUE_PII_ERASURE_CORRECTION_2026-12-25.md"
+    completion_state: "BLOCKED"
+    verification_command: "echo 'G-PHI: verify locally inside Med Dataset only'"
+    measured_evidence: "Track 1 Bengali audio 4/4 WAV hashes matched; Track 2 pages_pass 3/5, approved_boxes=0"
+    open_blockers: ["Owner visual + clinical review", "MEDICAL_REVIEW_FINAL G-PHI incident NOT CLOSED", "A-vs-B redaction ruling"]
+    next_evolution_step: "Wait for owner G-PHI/visual rulings; keep clinical material strictly inside Med Dataset"
+
+  - id: WE-14
+    kind: project_elite
+    priority: 6
+    name: "MediaCell (P04 closeout)"
+    owner_terms: ["MediaCell", "P04"]
+    workspace: "/Users/srujansai/Desktop/mediaCell"
+    l1_session: "L1-MC orca_session_id:ba0bd7f0-af80-457b-b539-0f68da0ce5d3 (stood down)"
+    l0_session: "NONE"
+    active_dispatch: "STOOD_DOWN"
+    current_version: "Closeout verified 2026-12-27"
+    governing_contract: "05_returns/mediacell/L1-MC-RETURN-2026-12-27.md"
+    completion_state: "INDEPENDENTLY_VERIFIED"
+    verification_command: "test -f '/Users/srujansai/Desktop/VS R&D CP/05_returns/mediacell/L1-MC-RETURN-2026-12-27.md'"
+    measured_evidence: "MANIFEST.sha256 1,244/1,244 OK (df9271ed...); both ZIPs pass unzip -t"
+    open_blockers: ["External send DO_NOT_SEND (owner only)", "10/10 rights dimensions missing"]
+    next_evolution_step: "Remain stood down until owner clears send/rights"
+
+  - id: WE-15
+    kind: project_elite
+    priority: 7
+    name: "RAG-RL (HOLD)"
+    owner_terms: ["RAG-RL", "RAGRL"]
+    workspace: "/Users/srujansai/Desktop/RAGRL"
+    l1_session: "NONE (HOLD)"
+    l0_session: "NONE (HOLD)"
+    active_dispatch: "HOLD_NO_SWARM"
+    current_version: "Branch ragrl-2026-11-17 HEAD aac13c6"
+    governing_contract: "01_portfolio/project_registry.yaml"
+    completion_state: "BLOCKED"
+    verification_command: "test -d '/Users/srujansai/Desktop/RAGRL'"
+    measured_evidence: "34 root backup files intact; harness/hack7 untouched"
+    open_blockers: ["Owner directive: HOLD"]
+    next_evolution_step: "Preserve only; do not wake or swarm"
+
+desktop_incubators:
+  - name: "AirG.A.P — AI for the Air-Gapped Economy (YC RFS #10, adjacent #11)"
+    workspace: "/Users/srujansai/Desktop/AirG.A.P"
+    registered_in_project_registry: false
+    status: "strategy docs only; no L1/L0"
+  - name: "M.U.N.I"
+    workspace: "/Users/srujansai/Desktop/M.U.N.I"
+    registered_in_project_registry: false
+    status: "docs only; no L1/L0 (boundary preserved per OWNER_INSTRUCTION_REGISTER.md)"

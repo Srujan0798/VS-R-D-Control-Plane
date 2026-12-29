@@ -1,0 +1,56 @@
+{
+  "event_id": "2026-12-29_1608_l2_verified_three_v3_fixes_and_found_unified_bench_suite_unrunnable",
+  "timestamp_ist": "2026-12-29T16:08:00+05:30",
+  "actor": "VS-L2-ORCHESTRATOR",
+  "standing_rules": ["O-1253", "O-1254", "protocol_22_section_3", "protocol_22_section_5"],
+  "l1b_report": {
+    "message": "L1-B Return V3 complete; three defects fixed",
+    "task_id": "task_ad6b1b10806a",
+    "dispatch_id": "ctx_bcb7ed8b86af",
+    "outcome": "succeeded"
+  },
+  "l2_verification_of_claimed_fixes": {
+    "V3-E1_red_team_artifact": "FIXED - FINAL_REVIEW.md no longer lists the synopsis gap; records 9 tests / 12 subtests exit 0; only the unified-bench gap is listed as blocking",
+    "V3-E2_checksum_portability": "FIXED - shasum -a 256 -c outputs/l1b/v3_2026-12-29/V3-red-team/SHA256SUMS from the ZEE root exits 0 (FINAL_REVIEW.md OK, verification_commands.log OK)",
+    "V3-E3_p95_canonical": "FIXED - README.md and BENCHMARK_REPORT.md both state warm fused p50 0.15725 ms / p95 0.16988 ms and cold fused p50 0.29133 ms / p95 0.33354 ms; benchmark_results.json carries the same values at results.warm.fused_ms and results.cold.fused_ms with p95_target_ms 800, p95_pass_warm_under_800ms true, p95_pass_cold_under_800ms true, quality NOT_MEASURED with reason"
+  },
+  "v2_reverification_1605_ist": {
+    "test_store": "exit 0",
+    "test_hybrid_retrieval": "exit 0",
+    "test_bench": "exit 0",
+    "test_variants": "exit 0",
+    "validate_py": "exit 0",
+    "test_synopsis_cli": "exit 0",
+    "integration_cli_run_all": "exit 0",
+    "v2_red_team_sha256sums_from_zee_root": "exit 0",
+    "all_green": true
+  },
+  "new_defect_V3-E4": {
+    "title": "V3-unified-bench-and-cli suite cannot run, and the return plus red-team review call the lane empty",
+    "lane_files": ["tb_v3_cli.py (12,445 B)", "test_tb_v3_cli.py (5,249 B)", "__pycache__"],
+    "pytest": "python3 -m pytest -q test_tb_v3_cli.py -> 9 errors at setup, exit non-zero",
+    "root_cause": "test_tb_v3_cli.py line 29 calls cls.assertEqual inside setUpClass; assertEqual is an instance method, raising AttributeError: 'int' object has no attribute '_getAssertEqualityFunc'",
+    "cli_itself": "tb_v3_cli.py --help exit 0; tb_v3_cli.py bench exit 0",
+    "stale_claims": "L1-B-RETURN-V3-2026-12-29.md and V3-red-team/FINAL_REVIEW.md both state the lane is empty, which is now false",
+    "action": "handoff to dispatch ctx_bcb7ed8b86af; follow-up dispatch ctx_88af286396b9, task task_e34d34258c0d"
+  },
+  "measurement_separation_note": "V2 canonical latency (warm 0.157/0.170 ms, cold 0.291/0.334 ms, 800 ms target) and V3 bench output (per-channel p95 about 0.016 ms) measure different stores and must not be merged",
+  "return_artifacts": {
+    "cp": "/Users/srujansai/Desktop/VS R&D CP/05_returns/zee/L1-B-RETURN-V3-2026-12-29.md (8,042 B, 16:05:46 IST)",
+    "zee_mirror": "/Users/srujansai/Desktop/ZEE/05_returns/zee/L1-B-RETURN-V3-2026-12-29.md (8,042 B, 16:05:49 IST)"
+  },
+  "v3_lane_file_counts_1606_ist": {
+    "V3-synopsis-200-fix-and-otio": 18,
+    "V3-audio-speech-layer": 7,
+    "V3-multihop-narrative-graph": 5,
+    "V3-visual-cue-extractor": 5,
+    "V3-unified-bench-and-cli": 8,
+    "V3-red-team": 3,
+    "shared": 3
+  },
+  "forbidden_agents_not_used": ["codex", "claude", "antigravity"],
+  "external_contact_made": false,
+  "owner_pinged": false,
+  "completion_claimed": false,
+  "product_metrics": "NOT_MEASURED"
+}

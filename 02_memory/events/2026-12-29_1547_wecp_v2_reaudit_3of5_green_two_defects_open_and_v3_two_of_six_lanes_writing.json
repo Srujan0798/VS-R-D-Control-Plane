@@ -1,0 +1,70 @@
+{
+  "event_id": "2026-12-29_1547_wecp_v2_reaudit_3of5_green_two_defects_open_and_v3_two_of_six_lanes_writing",
+  "timestamp_ist": "2026-12-29T15:47:00+05:30",
+  "actor": "VS-L2-ORCHESTRATOR",
+  "standing_rules": ["O-1253", "O-1254", "G-PHI", "owner_silence_e48"],
+  "control_plane_probe": {
+    "script": "scripts/wep_control_plane_probe.py",
+    "exit_code": 0,
+    "all_ok": true,
+    "out": "06_reports/WEP_CONTROL_PLANE_PROBE_LATEST.json",
+    "out_sha256": "fea1382db7c5531056e93aea630a31ee0c76860c76f10267a5b555e53e9af2a8",
+    "failed_tabs_needing_failover": 0,
+    "gphi_ok": true
+  },
+  "l1b_v2_dispatch": {
+    "dispatch_id": "ctx_b442479df389",
+    "liveness": "live",
+    "activity": "working",
+    "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "agent": "opencode"
+  },
+  "v2_reaudit_1546_ist": {
+    "reproduced_green": [
+      "V2-label-graph-store: python3 test_store.py -> Ran 3 tests, OK, exit 0",
+      "V2-hybrid-p95-bench: python3 -m pytest -q test_hybrid_retrieval.py -> 12 passed, exit 0",
+      "V2-hybrid-p95-bench: python3 -m pytest -q test_bench.py -> 12 passed, exit 0",
+      "V2-red-team: shasum -c outputs/l1b/v2_2026-12-29/V2-red-team/SHA256SUMS from ZEE root -> FINAL_REVIEW.md OK, exit 0"
+    ],
+    "still_red": [
+      "V2-variant-hardening: python3 -m pytest -q test_variants.py -> 1 failed, 10 passed, exit 1; test_v7_correction_invalidation_downstream at test_variants.py:213, \"'invalidated' != 'active'\" on detail[\"proj-unrelated_downstream\"]; re-run at 15:46:46 IST after the 15:46:15 edit to variants.py",
+      "05_returns/zee/L1-B-RETURN-V2-2026-12-29.md line 5 \"Status: V2 returned COMPLETE\" and line 86 \"L1-B V2 return complete\" still violate O-1253 bounded wording"
+    ],
+    "self_contradiction_noted": "variants.py docstring says a projection targeting an unrelated non-descendant node stays active, while the code also invalidates projections whose target_id references a descendant node; lane report must state one rule and code plus test must agree"
+  },
+  "zee_visible_tabs": {
+    "total": 21,
+    "working": 2,
+    "done": 19,
+    "failed": 0,
+    "working_titles": [
+      "TB-V2 V2-variant-hardening: bounded runnable deliverable (opencode)",
+      "L0-B v3 (OpenCode): runnable pilot on 4 local MP4s, 6 keep-open workers (opencode)"
+    ],
+    "standing_requirement": "at least 5 visible --keep-open worker tabs while a version is active",
+    "requirement_met": false
+  },
+  "v3_lane_file_counts": {
+    "V3-audio-speech-layer": 5,
+    "V3-visual-cue-extractor": 1,
+    "shared": 2,
+    "V3-multihop-narrative-graph": 0,
+    "V3-red-team": 0,
+    "V3-synopsis-200-fix-and-otio": 0,
+    "V3-unified-bench-and-cli": 0
+  },
+  "actions_taken": [
+    {
+      "type": "handoff",
+      "to": "dispatch:ctx_b442479df389",
+      "message_id": "msg_54581c5067e2",
+      "exit_code": 0,
+      "content": "3 of 5 V2 defects reproduce green; defect 3 and defect 5 still red with exact repro; start the missing V3 lane workers as --keep-open --agent opencode across nvds/nvidia/nemotron-3.5-super-vl-120b-a12b, nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b, freellmapi/auto, inkling-2-mini; never codex, claude or antigravity; put the exact worker_done CLI command in every V3 lane spec"
+    }
+  ],
+  "forbidden_agents_not_used": ["codex", "claude", "antigravity"],
+  "items_untouched": [6, 7],
+  "owner_pinged": false,
+  "completion_claimed": false,
+  "product_metrics": "NOT_MEASURED"
+}

@@ -1,0 +1,378 @@
+{
+  "schema_version": "we-04-08-commercial-gates-v1",
+  "generated_at": "2026-12-29T15:33:50+05:30",
+  "standing_rule": "O-1253 (SELLABLE only when 8/8 gates PASS)",
+  "verdict_counts": {
+    "SELLABLE": 0,
+    "NOT_SELLABLE": 7
+  },
+  "gate_pass_totals": {
+    "G1_SOURCE_PROVENANCE": 7,
+    "G2_RIGHTS_AND_LICENSE": 1,
+    "G3_INDEPENDENT_GOLD_EVAL": 0,
+    "G4_RUNNABLE_LOCAL_PIPELINE": 3,
+    "G5_PRODUCTION_HOST_AND_TLS": 0,
+    "G6_SECURITY_GPHI_HYGIENE": 4,
+    "G7_UNIT_ECONOMICS_MEASURED": 0,
+    "G8_STAKEHOLDER_SIGN_OFF": 0
+  },
+  "stakeholder_brief_path": "/Users/srujansai/Desktop/VS R&D CP/06_reports/2026-12-29_STAKEHOLDER_EXECUTIVE_BRIEF_DRAFT_DO_NOT_SEND.md",
+  "stakeholder_brief_sha256": "1bb7b6d6308468990a4fda935a8860cd14440d45507c545ed453c48124aa774a",
+  "counterparty_jargon_lint": {
+    "patterns_checked": 26,
+    "hit_count": 0,
+    "passed": true,
+    "hits": []
+  },
+  "lanes": [
+    {
+      "we_id": "WE-09",
+      "project": "ZEE Theme B \u2014 Video RAG / Content Intelligence",
+      "verdict": "NOT_SELLABLE",
+      "gates_passed": 2,
+      "gates_total": 8,
+      "blocking_gates": [
+        "G2_RIGHTS_AND_LICENSE=BLOCKED",
+        "G3_INDEPENDENT_GOLD_EVAL=NOT_MEASURED",
+        "G5_PRODUCTION_HOST_AND_TLS=BLOCKED",
+        "G6_SECURITY_GPHI_HYGIENE=PARTIAL",
+        "G7_UNIT_ECONOMICS_MEASURED=NOT_MEASURED",
+        "G8_STAKEHOLDER_SIGN_OFF=BLOCKED"
+      ],
+      "revenue_blocker": "Rights-cleared Hindi TV episode cut + independent human gold set + dedicated compute budget.",
+      "gates": {
+        "G1_SOURCE_PROVENANCE": {
+          "status": "PASS",
+          "detail": "O-1252, O-1254, 3 Vinay docx, Calls 27/28 hashed in Source Vault"
+        },
+        "G2_RIGHTS_AND_LICENSE": {
+          "status": "BLOCKED",
+          "detail": "Full-film Hindi TV serial corpus rights-gated; 4 local MP4s authorized for pipeline fixtures only"
+        },
+        "G3_INDEPENDENT_GOLD_EVAL": {
+          "status": "NOT_MEASURED",
+          "detail": "6/6 client exit metrics NOT MEASURED; no independent unseen human gold holdout"
+        },
+        "G4_RUNNABLE_LOCAL_PIPELINE": {
+          "status": "PASS",
+          "detail": "V1 taxonomy/graph validators exit 0; V2 5-stage local CLI + latency benches present on disk"
+        },
+        "G5_PRODUCTION_HOST_AND_TLS": {
+          "status": "BLOCKED",
+          "detail": "Shared vaultstackai box ~99% GPU (2026-12-28 snapshot); ngrok inspect:true; no dedicated TLS domain gate D2"
+        },
+        "G6_SECURITY_GPHI_HYGIENE": {
+          "status": "PARTIAL",
+          "detail": "0 unpacked RX files in ZEE; duplicate unopened WhatsApp ZIP quarantined pending owner cleanup"
+        },
+        "G7_UNIT_ECONOMICS_MEASURED": {
+          "status": "NOT_MEASURED",
+          "detail": "Local fixture query latency measured; full-hour GPU indexing cost/hour NOT MEASURED"
+        },
+        "G8_STAKEHOLDER_SIGN_OFF": {
+          "status": "BLOCKED",
+          "detail": "No client acceptance on real Hindi TV serials"
+        }
+      }
+    },
+    {
+      "we_id": "WE-10",
+      "project": "South / Vault Vision (Indic OCR & Harness Host)",
+      "verdict": "NOT_SELLABLE",
+      "gates_passed": 2,
+      "gates_total": 8,
+      "blocking_gates": [
+        "G3_INDEPENDENT_GOLD_EVAL=NOT_MEASURED",
+        "G4_RUNNABLE_LOCAL_PIPELINE=PARTIAL",
+        "G5_PRODUCTION_HOST_AND_TLS=BLOCKED",
+        "G6_SECURITY_GPHI_HYGIENE=PARTIAL",
+        "G7_UNIT_ECONOMICS_MEASURED=NOT_MEASURED",
+        "G8_STAKEHOLDER_SIGN_OFF=BLOCKED"
+      ],
+      "revenue_blocker": "Decouple launcher, run clean held-out OCR benchmark, ship intern labelling pack.",
+      "gates": {
+        "G1_SOURCE_PROVENANCE": {
+          "status": "PASS",
+          "detail": "Call 3/4/10 records + AksharDrishti assets documented"
+        },
+        "G2_RIGHTS_AND_LICENSE": {
+          "status": "PASS",
+          "detail": "Bodhan rejected; Apache-2.0 / MIT open-source base path selected"
+        },
+        "G3_INDEPENDENT_GOLD_EVAL": {
+          "status": "NOT_MEASURED",
+          "detail": "No fresh benchmark run post-migration; intern labelling pack unsent"
+        },
+        "G4_RUNNABLE_LOCAL_PIPELINE": {
+          "status": "PARTIAL",
+          "detail": "38/38 capability registry paths verified; launcher opencode-coupled; top-level seal_core.py absent"
+        },
+        "G5_PRODUCTION_HOST_AND_TLS": {
+          "status": "BLOCKED",
+          "detail": "No production host cutover; local disk tight (~16 GB harness/)"
+        },
+        "G6_SECURITY_GPHI_HYGIENE": {
+          "status": "PARTIAL",
+          "detail": "No secrets printed; untracked harness/ needs isolation review"
+        },
+        "G7_UNIT_ECONOMICS_MEASURED": {
+          "status": "NOT_MEASURED",
+          "detail": "Cost per 1,000 OCR pages NOT MEASURED"
+        },
+        "G8_STAKEHOLDER_SIGN_OFF": {
+          "status": "BLOCKED",
+          "detail": "SOP/sample pack unsent; fine-tuning GPU run pending"
+        }
+      }
+    },
+    {
+      "we_id": "WE-11",
+      "project": "ZEE Theme A \u2014 Contract OCR / Master Rights",
+      "verdict": "NOT_SELLABLE",
+      "gates_passed": 3,
+      "gates_total": 8,
+      "blocking_gates": [
+        "G2_RIGHTS_AND_LICENSE=BLOCKED",
+        "G3_INDEPENDENT_GOLD_EVAL=NOT_MEASURED",
+        "G5_PRODUCTION_HOST_AND_TLS=PARTIAL",
+        "G7_UNIT_ECONOMICS_MEASURED=NOT_MEASURED",
+        "G8_STAKEHOLDER_SIGN_OFF=BLOCKED"
+      ],
+      "revenue_blocker": "Vinay type_of_rights vocabulary + independent 168-cell human gold review.",
+      "gates": {
+        "G1_SOURCE_PROVENANCE": {
+          "status": "PASS",
+          "detail": "12 unique executed PDFs hashed (14 files = 2 exact duplicates); Call 27 verified"
+        },
+        "G2_RIGHTS_AND_LICENSE": {
+          "status": "BLOCKED",
+          "detail": "type_of_rights controlled vocabulary BLOCKED_ON_VINAY"
+        },
+        "G3_INDEPENDENT_GOLD_EVAL": {
+          "status": "NOT_MEASURED",
+          "detail": "Human gold worksheet 0/168; attached CSV is own engine output (ta-engine-1.1.0), not gold"
+        },
+        "G4_RUNNABLE_LOCAL_PIPELINE": {
+          "status": "PASS",
+          "detail": "Live TA-V1.3 serves on vaultstackai:8766; TA-V1.4 tested locally"
+        },
+        "G5_PRODUCTION_HOST_AND_TLS": {
+          "status": "PARTIAL",
+          "detail": "Live ngrok tunnel active; shared host load high; TA-V1.3->V1.4 cut-over owner-gated"
+        },
+        "G6_SECURITY_GPHI_HYGIENE": {
+          "status": "PASS",
+          "detail": "Access-gated endpoint; no secrets printed"
+        },
+        "G7_UNIT_ECONOMICS_MEASURED": {
+          "status": "NOT_MEASURED",
+          "detail": "Cost per 1,000 contract pages NOT MEASURED"
+        },
+        "G8_STAKEHOLDER_SIGN_OFF": {
+          "status": "BLOCKED",
+          "detail": "No signed legal-team gold acceptance; draft rows 85/139 unsupported span history"
+        }
+      }
+    },
+    {
+      "we_id": "WE-12",
+      "project": "Media Second Brain (P05)",
+      "verdict": "NOT_SELLABLE",
+      "gates_passed": 2,
+      "gates_total": 8,
+      "blocking_gates": [
+        "G2_RIGHTS_AND_LICENSE=BLOCKED",
+        "G3_INDEPENDENT_GOLD_EVAL=PARTIAL",
+        "G4_RUNNABLE_LOCAL_PIPELINE=PARTIAL",
+        "G5_PRODUCTION_HOST_AND_TLS=NOT_STARTED",
+        "G7_UNIT_ECONOMICS_MEASURED=NOT_MEASURED",
+        "G8_STAKEHOLDER_SIGN_OFF=BLOCKED"
+      ],
+      "revenue_blocker": "Client data + native ingestion wiring + senior-ready proposal approval.",
+      "gates": {
+        "G1_SOURCE_PROVENANCE": {
+          "status": "PASS",
+          "detail": "P05-VC2 return dual-path written; frozen eval v3 sealed"
+        },
+        "G2_RIGHTS_AND_LICENSE": {
+          "status": "BLOCKED",
+          "detail": "No client dataset received; PDF of requirements never received"
+        },
+        "G3_INDEPENDENT_GOLD_EVAL": {
+          "status": "PARTIAL",
+          "detail": "Frozen synthetic eval v3 17/17 PASS; zero real client data eval"
+        },
+        "G4_RUNNABLE_LOCAL_PIPELINE": {
+          "status": "PARTIAL",
+          "detail": "VERIFIER_V2.VERIFY.py 13/13 PASS; D4/D5 canonicalizers not wired natively"
+        },
+        "G5_PRODUCTION_HOST_AND_TLS": {
+          "status": "NOT_STARTED",
+          "detail": "No production deployment target defined"
+        },
+        "G6_SECURITY_GPHI_HYGIENE": {
+          "status": "PASS",
+          "detail": "Cleanly separated from MediaCell; 0 secrets"
+        },
+        "G7_UNIT_ECONOMICS_MEASURED": {
+          "status": "NOT_MEASURED",
+          "detail": "Operating cost per show/season NOT MEASURED"
+        },
+        "G8_STAKEHOLDER_SIGN_OFF": {
+          "status": "BLOCKED",
+          "detail": "Proposal folder flagged by owner as not yet senior-ready"
+        }
+      }
+    },
+    {
+      "we_id": "WE-13",
+      "project": "Medical Dataset (Owner-Gated Clinical Lane)",
+      "verdict": "NOT_SELLABLE",
+      "gates_passed": 1,
+      "gates_total": 8,
+      "blocking_gates": [
+        "G2_RIGHTS_AND_LICENSE=OWNER_GATED",
+        "G3_INDEPENDENT_GOLD_EVAL=BLOCKED",
+        "G4_RUNNABLE_LOCAL_PIPELINE=PARTIAL",
+        "G5_PRODUCTION_HOST_AND_TLS=BLOCKED",
+        "G6_SECURITY_GPHI_HYGIENE=BLOCKED",
+        "G7_UNIT_ECONOMICS_MEASURED=NOT_MEASURED",
+        "G8_STAKEHOLDER_SIGN_OFF=OWNER_GATED"
+      ],
+      "revenue_blocker": "Owner clinical/privacy sign-off and incident closure before any external sharing.",
+      "gates": {
+        "G1_SOURCE_PROVENANCE": {
+          "status": "PASS",
+          "detail": "Track 1 audio hashes matched locally; clinical files isolated outside CP"
+        },
+        "G2_RIGHTS_AND_LICENSE": {
+          "status": "OWNER_GATED",
+          "detail": "Clinical/patient consent and release rulings strictly owner-only"
+        },
+        "G3_INDEPENDENT_GOLD_EVAL": {
+          "status": "BLOCKED",
+          "detail": "Track 2 approved_boxes=0; owner visual + clinical review pending"
+        },
+        "G4_RUNNABLE_LOCAL_PIPELINE": {
+          "status": "PARTIAL",
+          "detail": "Track 2 pages_pass 3/5; A-vs-B redaction ruling open"
+        },
+        "G5_PRODUCTION_HOST_AND_TLS": {
+          "status": "BLOCKED",
+          "detail": "Not cleared for hosted or external processing"
+        },
+        "G6_SECURITY_GPHI_HYGIENE": {
+          "status": "BLOCKED",
+          "detail": "Prior MEDICAL_REVIEW_FINAL incident still OPEN pending owner closure"
+        },
+        "G7_UNIT_ECONOMICS_MEASURED": {
+          "status": "NOT_MEASURED",
+          "detail": "NOT MEASURED"
+        },
+        "G8_STAKEHOLDER_SIGN_OFF": {
+          "status": "OWNER_GATED",
+          "detail": "Blocked on owner visual/clinical rulings"
+        }
+      }
+    },
+    {
+      "we_id": "WE-14",
+      "project": "MediaCell (P04 Closeout)",
+      "verdict": "NOT_SELLABLE",
+      "gates_passed": 3,
+      "gates_total": 8,
+      "blocking_gates": [
+        "G2_RIGHTS_AND_LICENSE=BLOCKED",
+        "G3_INDEPENDENT_GOLD_EVAL=NOT_MEASURED",
+        "G5_PRODUCTION_HOST_AND_TLS=NOT_STARTED",
+        "G7_UNIT_ECONOMICS_MEASURED=NOT_MEASURED",
+        "G8_STAKEHOLDER_SIGN_OFF=OWNER_GATED"
+      ],
+      "revenue_blocker": "Owner send decision + 10 missing rights dimensions before dataset sale.",
+      "gates": {
+        "G1_SOURCE_PROVENANCE": {
+          "status": "PASS",
+          "detail": "MANIFEST.sha256 1,244/1,244 OK; both ZIPs pass unzip -t"
+        },
+        "G2_RIGHTS_AND_LICENSE": {
+          "status": "BLOCKED",
+          "detail": "10/10 rights dimensions missing for dataset licensing"
+        },
+        "G3_INDEPENDENT_GOLD_EVAL": {
+          "status": "NOT_MEASURED",
+          "detail": "Exploratory outreach list; no conversion/buyer validation yet"
+        },
+        "G4_RUNNABLE_LOCAL_PIPELINE": {
+          "status": "PASS",
+          "detail": "Closeout package verified on disk; lane stood down"
+        },
+        "G5_PRODUCTION_HOST_AND_TLS": {
+          "status": "NOT_STARTED",
+          "detail": "No software service required (static deliverable)"
+        },
+        "G6_SECURITY_GPHI_HYGIENE": {
+          "status": "PASS",
+          "detail": "Verified clean archive; DO_NOT_SEND gate held"
+        },
+        "G7_UNIT_ECONOMICS_MEASURED": {
+          "status": "NOT_MEASURED",
+          "detail": "Unit pricing with Vinay; willingness-to-pay NOT MEASURED"
+        },
+        "G8_STAKEHOLDER_SIGN_OFF": {
+          "status": "OWNER_GATED",
+          "detail": "External send held strictly for owner"
+        }
+      }
+    },
+    {
+      "we_id": "WE-15",
+      "project": "RAG-RL (HOLD)",
+      "verdict": "NOT_SELLABLE",
+      "gates_passed": 2,
+      "gates_total": 8,
+      "blocking_gates": [
+        "G2_RIGHTS_AND_LICENSE=PARTIAL",
+        "G3_INDEPENDENT_GOLD_EVAL=PARTIAL",
+        "G4_RUNNABLE_LOCAL_PIPELINE=PARTIAL",
+        "G5_PRODUCTION_HOST_AND_TLS=NOT_STARTED",
+        "G7_UNIT_ECONOMICS_MEASURED=NOT_MEASURED",
+        "G8_STAKEHOLDER_SIGN_OFF=OWNER_GATED"
+      ],
+      "revenue_blocker": "Owner HOLD; reopen only when video/contract lanes stabilize or CEO prioritizes bank demo.",
+      "gates": {
+        "G1_SOURCE_PROVENANCE": {
+          "status": "PASS",
+          "detail": "34 root backup files intact; branch HEAD preserved"
+        },
+        "G2_RIGHTS_AND_LICENSE": {
+          "status": "PARTIAL",
+          "detail": "Public financial filings used historically; commercial bank terms undefined"
+        },
+        "G3_INDEPENDENT_GOLD_EVAL": {
+          "status": "PARTIAL",
+          "detail": "Prior checklist runs preserved; RL policy did not yet beat BM25 zero-wrong bar"
+        },
+        "G4_RUNNABLE_LOCAL_PIPELINE": {
+          "status": "PARTIAL",
+          "detail": "Historic scripts preserved; lane on owner HOLD"
+        },
+        "G5_PRODUCTION_HOST_AND_TLS": {
+          "status": "NOT_STARTED",
+          "detail": "HOLD \u2014 no active deployment"
+        },
+        "G6_SECURITY_GPHI_HYGIENE": {
+          "status": "PASS",
+          "detail": "Preserved read-only"
+        },
+        "G7_UNIT_ECONOMICS_MEASURED": {
+          "status": "NOT_MEASURED",
+          "detail": "Current 10k-doc run cost NOT MEASURED post-HOLD"
+        },
+        "G8_STAKEHOLDER_SIGN_OFF": {
+          "status": "OWNER_GATED",
+          "detail": "Owner directive: HOLD"
+        }
+      }
+    }
+  ]
+}

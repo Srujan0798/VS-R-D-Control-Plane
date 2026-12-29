@@ -1,0 +1,1109 @@
+Final architecture: High-accuracy serial intelligence and search
+After combining the original architecture with the filter-first proposal and the subsequent design review, I recommend one clear architecture:
+Extract structured, evidence-backed information from every episode once; organise it into a temporal knowledge model; then answer search queries through deterministic filters, graph relationships and temporal logic, using semantic AI only where necessary.
+The system should not depend on an LLM trying to understand and search the entire video every time someone asks a question.
+1. What exactly should we extract from videos?
+The extraction should happen at four levels: shot, scene, character and episode/story.
+The distinction between these levels is important:
+Shot: What is visible, who is visible, what action is happening and how the scene is filmed.
+Scene: Where it happens, who participates, what the scene is about and its mood.
+Character: Who the person is, their actions, emotions, relationships and appearances over time.
+Episode/story: What happened, why it matters, how events connect and how the storyline progresses.
+This combines the original media-intelligence requirements with the controlled label vocabulary in the workshop proposal.
+Filter-First Serial Search.md
+2. How should the extraction pipeline work?
+Input: Episode video, subtitles, cast list and metadata
+A. Media processing
+Shot detection · scene detection · audio extraction · keyframes · timestamps
+B. Visual pipeline
+Characters · actions · emotions · objects · locations · cinematography
+C. Audio pipeline
+Transcription · language · speaker · dialogue · music · sound events
+D. Multimodal evidence fusion
+Connect visual and audio evidence; resolve character identities; assign labels, confidence and timestamps
+E. Event and story extraction
+Relationships · interactions · events · chronology · character arcs · episode facts
+F. Canonical, evidence-backed media knowledge base
+Versioned records, source references, confidence and human corrections
+Three essential implementation principles
+1. Every prediction must have evidence.
+For example, a record that Meera is crying should identify the character, time interval, supporting frames/audio, confidence and model version.
+2. Separate observed behaviour from interpretation.
+Crying is observable behaviour; sadness is an inferred emotional state. A character being angry does not automatically mean an argument is taking place.
+3. Preserve uncertainty.
+Every label should support yes, no and unknown. A missing detection must not be treated as proof of absence. Low-confidence character identities, emotions and actions should not become authoritative facts.
+This prevents errors in the extraction process from silently propagating into every subsequent search.
+3. How should the knowledge base be designed?
+Use three connected layers.
+The most important structure is the temporal knowledge graph.
+For example:
+Meera → MOTHER_IN_LAW → Sudha
+Meera + Sudha → PARTICIPATED_IN → Argument_102
+Argument_102 → OCCURRED_IN → Scene_45
+Meera → CRYING → Shot_451
+Each relationship has a time range and evidence. This allows the system to answer questions through exact relationships rather than guessing from similarity.
+The graph must also distinguish actors from characters and accommodate recasts and changing relationships.
+4. How should the search architecture work?
+This is where the filter-first design becomes the central architecture.
+Do not start by searching embeddings across the entire video library. Start by understanding the query and compiling it into a structured search plan.
+User query
+“Find Meera crying after her argument with Sudha in season 2, close-up, excluding flashbacks.”
+1. Query understanding
+A constrained LLM converts natural language into approved fields: character, season, event, action/emotion, shot type, temporal condition and exclusions.
+2. Entity resolution
+Resolve Meera and Sudha through the character registry and relationship graph. Resolve aliases and ambiguous references.
+3. Filter and graph execution
+Season = 2
+Character = Meera
+Event = argument involving Meera and Sudha
+Behaviour = crying
+Shot = close-up
+Segment ≠ flashback
+4. Temporal reasoning
+Find Meera's crying shots after the argument, within the specified story/time scope.
+5. Semantic fallback, only if needed
+Search visually or semantically for any query component not covered reliably by existing labels.
+6. Verification and ranking
+Rank matches using constraint satisfaction, evidence quality, identity confidence and temporal relevance.
+Results
+Exact episode · scene · shot · timestamp · playable clip · matched evidence
+The three search modes
+This is a key accuracy safeguard: a predicted label should only become a hard filter when its precision and coverage have been demonstrated. Otherwise it can eliminate the correct shot before the semantic search has a chance to find it.
+For follow-up queries, preserve and modify the existing search plan rather than interpreting the entire conversation from scratch.
+5. What makes this architecture highly accurate?
+I would make the following five rules non-negotiable.
+1. Accuracy at extraction level: Every important label must have an independently measured precision and recall. Do not make all labels searchable as hard filters by default.
+2. Identity before interpretation: Character identity must be sufficiently established before attributing an emotion, action or dialogue to that character.
+3. Evidence-backed graph: Every event and relationship must link to supporting shots, dialogue and time intervals. Do not rely on an LLM's unsupported story interpretation.
+4. Safe negative results: When a user asks for something that does not exist, return an empty result only when indexing coverage is sufficient. Clearly distinguish absence from missing or uncertain indexing.
+5. Continuous evaluation: Maintain annotated episodes and a benchmark of real queries. Measure extraction quality, query-plan accuracy, search precision and recall separately.
+Recommended starting search benchmarks are at least 95% precision for labels used as hard filters, at least 90% Precision@10 for the search pilot, and Recall@20 alongside those figures. These are proposed targets, not established performance.
+6. Final scope and build priority
+I would implement the system in this order:
+The central design decision: build a reliable media knowledge base first and a highly controlled search engine on top of it. Do not build a generic video chatbot and expect it to become a dependable serial-search platform.
+This gives the platform one common foundation for shot discovery, character mapping, story exploration, narrative intelligence and synopsis generation—without requiring separate, disconnected systems for each capability.
+
+
+Processing techniques in detail:Detailed implementation: How to extract intelligence from serial videos
+The important question is not simply which AI models to use. It is how to turn a raw episode into reliable, searchable records that can answer specific questions about characters, actions, dialogue, emotions and story events.
+I recommend a hybrid implementation using four types of techniques:
+Deterministic processing: algorithms and rules that produce repeatable results, such as timestamps, duration calculations, exact text matching and interval relationships.
+Pre-trained AI models: models already trained on large datasets that can detect faces, recognise speech, identify objects and understand video.
+Empirical, show-specific models: models evaluated and, where necessary, fine-tuned on manually annotated examples from the actual serials. These are particularly important for Indian television actions, characters, rituals, clothing and dialogue.
+LLM-based interpretation: used to interpret dialogue, infer structured events and connect evidence into story information. It must not be treated as an independent source of truth.
+The recommended design is not to train every model from scratch. Start with pre-trained models, run them on representative episodes, measure their errors, fine-tune only where the results are inadequate, and use human review for uncertain or important facts.
+1. First, understand what “empirical” means in this architecture
+An AI model makes predictions based on patterns learned from training data. The prediction is not automatically reliable on a different serial, language, camera style or production quality.
+For this project, there are three different questions:
+Has the model learned the capability from representative training data?
+Does that capability transfer to our actual serial footage?
+At what confidence threshold can we trust its output for search?
+For example, an object detector may recognise a car very well in general footage but struggle with a small mangalsutra or sindoor container. A general action model may recognise running but fail to distinguish touching someone's feet from bending down.
+I would therefore classify the extraction methods as follows.
+This distinction is fundamental. We should not use an LLM for a problem that can be solved accurately with timestamp arithmetic, nor expect a rule to recognise a complex visual action that requires a trained model.
+2. The actual video-processing pipeline
+Before discussing each model, this is how processing should execute for every episode.
+Input episode
+Original video · subtitles · cast sheet · episode metadata
+Step 1 — Technical preprocessing
+Validate file · extract streams · preserve presentation timestamps · create processing manifest
+Step 2 — Structural segmentation
+Detect shots · group shots into scenes · select keyframes · create time-aligned audio windows
+Visual workers
+Faces · people · objects · actions · locations · visual attributes
+Audio workers
+ASR · language · speaker · dialogue · music · sound events
+Step 3 — Multimodal reconciliation
+Match characters, speakers, actions and objects across the same time intervals
+Step 4 — Scene and narrative understanding
+Events · participants · relationships · emotional progression · storyline
+Step 5 — Evidence-backed records
+Save labels, IDs, time intervals, confidence, model version and supporting media references
+These are independently retryable processing stages. If an ASR job fails, there is no reason to repeat shot detection or face tracking.
+I would orchestrate them through a workflow engine such as Temporal. Store original media and derived frame/audio assets in object storage; store canonical records in PostgreSQL.
+3. Extract video structure: episodes, shots, scenes and frames
+This is the first real implementation task. Every other extraction depends on having reliable time boundaries.
+3.1 Technical preprocessing
+Input: Original episode file.
+Implementation:
+Use FFmpeg/FFprobe to extract:
+Duration.
+Frame rate and variable-frame-rate information.
+Frame dimensions.
+Video codec.
+Audio tracks and sample rates.
+Subtitle tracks.
+Presentation timestamps (PTS).
+File checksum.
+Do not assume that frame number divided by the nominal frame rate always gives the correct playback timestamp. Preserve presentation timestamps, particularly when the source is variable-frame-rate or has been edited.
+Create a canonical time mapping:
+episode_id
+asset_id
+source_pts
+time_ms
+frame_number
+stream_id
+The asset_id identifies the particular video master. If a replacement master is supplied, it gets a new asset version.
+Method: Deterministic media processing. No ML training required.
+3.2 Shot-boundary detection
+A shot is a continuous camera take between two edits. It is not the same thing as a scene.
+Recommended implementation: two complementary detectors.
+First detector: visual difference
+Use PySceneDetect with its AdaptiveDetector and ContentDetector.
+These detectors compare adjacent frames using colour and image-content differences. Also run a fade detector for gradual transitions. PySceneDetect includes different detectors for fast cuts, fades and other transitions.
+PySceneDetect 0.7.4 documentation+1
+Second detector: learned video shot detector
+Evaluate a learned detector on difficult transitions:
+Rapid camera cuts.
+Very fast motion.
+Flash transitions.
+Fades and dissolves.
+Montage editing.
+Also compare against Google Video Intelligence shot detection as a candidate benchmark or service, subject to deployment and data-governance requirements. Its output includes segments with start and end times.
+docs.cloud.google.com+1
+How the result is created:
+Decode video frames in presentation-time order.
+Compute frame-content change scores.
+Propose candidate cuts.
+Run the second detector on difficult regions.
+Combine the boundary candidates.
+Apply minimum-duration and transition rules.
+Review uncertain boundaries.
+Save shot start and end timestamps.
+Do not assume that every abrupt image change is a new shot. A camera flash, explosion effect or rapid movement can cause a false boundary.
+Output record
+{
+  "shot_id": "S00125",
+  "episode_id": "EP001",
+  "start_ms": 124000,
+  "end_ms": 128600,
+  "start_frame": 3720,
+  "end_frame": 3857,
+  "boundary_method": "adaptive_cv",
+  "boundary_confidence": 0.98,
+  "verification_status": "auto_accepted"
+}
+The confidence and status values are illustrative. They must be generated by the actual detector and calibration process.
+Validation: Annotate true boundaries on representative episodes. Measure precision, recall and F1 with a stated frame tolerance. Keep hard cuts and gradual transitions as separate evaluation categories. PySceneDetect publishes benchmark methodology and results against several public datasets, but the actual serial footage still needs its own benchmark.
+PySceneDetect+1
+3.3 Scene-boundary detection
+A scene is a continuous story situation. It may contain many camera shots.
+For example:
+Meera enters the living room.
+The camera cuts to Sudha.
+It cuts back to Meera.
+There are several close-ups and reaction shots.
+The scene ends when the characters leave or the story moves elsewhere.
+All those shots may belong to one scene.
+There is no universally reliable pixel-difference rule for detecting a scene change. I recommend a learned boundary model combined with continuity evidence.
+Implementation
+For each shot, calculate:
+Visual embedding of its representative frames.
+Character IDs present.
+Estimated location/set ID.
+Audio and background-music features.
+Dialogue continuity.
+Time gap between consecutive shots.
+Narrative context from the transcript.
+Then construct features for each adjacent pair of shots:
+visual_similarity
+character_overlap
+location_similarity
+audio_similarity
+dialogue_continuity
+time_gap
+transition_type
+Train a small binary classifier—LightGBM is a good initial candidate—to estimate:
+same_scene versus new_scene.
+The training data consists of manually annotated pairs of adjacent shots. The labels are straightforward: same scene or different scene.
+Post-process the predictions to prevent implausible fragmented scenes, but do not force all consecutive similar shots into one scene. The same living room can contain two different conversations or story situations.
+A human review tool should allow an editor to join or split scenes.
+Why this approach? It is empirical where meaning is involved, but it is much simpler and more controllable than using an LLM to invent scene boundaries.
+3.4 Keyframe extraction
+Do not sample one image every ten seconds. That would miss many short shots, actions and character expressions.
+Use a multi-stage sampling strategy:
+For a practical first pass, test a low-cost baseline of roughly 1–2 frames per second for broad indexing, then use denser extraction in candidate regions. These are starting engineering settings, not universal optimal sampling rates.
+Store the original timestamp for every sampled frame.
+3.5 What should be produced from each shot?
+A shot should become an indexed media object with:
+Start and end time.
+Scene ID.
+Keyframe references.
+Character-track references.
+Objects.
+Actions and time intervals.
+Dialogue overlaps.
+Camera and framing attributes.
+Visual caption and embedding.
+Evidence and confidence.
+This gives us a dependable foundation for character, action and visual search.
+4. Character extraction: Who is actually present?
+Character identification is more difficult than face detection. The system must distinguish a person appearing on screen from the fictional character they represent.
+I recommend a five-stage pipeline.
+4.1 Detect faces and people
+Run a face detector and a person detector on selected frames.
+Candidate technologies:
+InsightFace for face detection and recognition embeddings.
+A person detector such as YOLO or RT-DETR for whole-person detection.
+A tracker such as ByteTrack for linking detections over nearby frames.
+Face detection tells us where a face is. It does not tell us who the character is.
+For every detection, save:
+frame_id
+bbox_x
+bbox_y
+bbox_width
+bbox_height
+face_quality
+person_track_id
+face_embedding_ref
+Discard or flag poor-quality crops rather than forcing an identity decision.
+4.2 Build face tracks
+A person may appear across multiple consecutive frames and shots.
+Use tracking to associate detections over time. Inside a continuous shot, this is a conventional tracking problem. Across cuts, a new track may be needed.
+For each track, aggregate:
+Face embeddings.
+Face quality.
+Clothing and appearance descriptors.
+Body/person embeddings.
+Temporal continuity.
+Do not assume that the first and last appearance of a track represent different or identical people without checking the evidence.
+4.3 Resolve tracks to known characters
+This is where an empirical identity model is required.
+A. Create the cast reference gallery
+For each important character, collect multiple confirmed reference examples:
+Clear frontal face.
+Different angles.
+Different lighting.
+Different costumes.
+Different stages of the serial.
+Different actors for recast characters, where applicable.
+These references are linked to the official cast sheet.
+B. Generate face embeddings
+Use a pre-trained face-recognition model such as ArcFace to convert face crops into numerical identity representations. ArcFace is an established method for learning discriminative face embeddings.
+arxiv.org
+For a detected face, compare its embedding with the verified references using cosine similarity.
+Example:
+\[ s = \frac{e_{\text{query}}\cdot e_{\text{reference}}} {\|e_{\text{query}}\|\|e_{\text{reference}}\|} \]
+The score is a similarity measure, not a probability that the person is the character.
+C. Calibrate thresholds empirically
+Build positive and negative pairs from the actual serial:
+Same character, similar angle.
+Same character, different costume.
+Same character, different episode.
+Similar-looking different characters.
+Different actors playing the same character.
+Poor lighting and partial faces.
+Choose the threshold that achieves the required precision on held-out episodes. Do not copy a generic cosine threshold from an online example.
+D. Combine additional identity evidence
+When face evidence is poor, use:
+Body appearance and person track continuity.
+Voice-to-character links.
+Scene continuity.
+Previously verified adjacent shots.
+Cast validity by episode.
+These should increase or decrease identity confidence, not automatically override strong contradictory evidence.
+E. Make the final mapping
+The result should be a character association, not an actor label alone.
+For example:
+actor_17 ── PLAYS ── character_meera
+episode_range = 1–95
+
+actor_41 ── PLAYS ── character_meera
+episode_range = 96–180
+This is how the system handles recasting without treating the second actor as a new fictional character.
+Important: ambiguous faces must remain unresolved. A wrong identity can corrupt every subsequent action, emotion and story record, so automatic identity merging needs a particularly high precision threshold.
+4.4 Generate character appearance timelines
+Once a track is linked to a character, create appearance intervals.
+For each appearance, record:
+Character ID.
+Shot ID and scene ID.
+Start and end time.
+Visibility state.
+Whether the character is speaking.
+Face visibility and quality.
+Identity confidence.
+For screen time, calculate the union of verified appearance intervals for that character. Do not add overlapping detections from different frames or tracks.
+Validation: Evaluate character identity precision, recall, false merges, false splits and unresolved-track rate separately. A high recall obtained by merging similar-looking people is not acceptable.
+5. Audio and dialogue extraction
+Audio is an independent evidence stream. Do not wait for the visual pipeline to finish before processing it.
+5.1 Extract and normalise audio
+Use FFmpeg to:
+Separate audio from video.
+Preserve source channels.
+Create a mono 16 kHz analysis copy where needed.
+Preserve original audio and time mapping.
+Detect clipping, silence and low-quality sections.
+Keep separate audio tracks when the source contains multiple language or commentary streams.
+5.2 Automatic speech recognition
+Run a multilingual ASR model to generate:
+Transcript.
+Word or phrase timestamps.
+Language.
+Confidence, where available.
+Speaker-neutral utterances.
+Candidates include Whisper-family models and other multilingual ASR systems benchmarked on the actual languages in the library.
+Whisper is a pre-trained empirical speech model; it is not deterministic transcription. Its outputs must be checked for the specific audio conditions, especially overlapping speech, music, background noise and regional pronunciation.
+Actual execution:
+Split audio into manageable chunks with overlapping context.
+Run ASR.
+Align words to source audio timestamps.
+Merge chunks without duplicating words.
+Preserve both original transcript and normalised text.
+Flag low-confidence and overlapping regions for review.
+The system should store both the verbatim transcript and normalised forms for search. For example, a Hindi phrase in Devanagari can also have a separate transliterated Roman representation.
+5.3 Speaker diarisation
+ASR answers: What was said?
+Diarisation answers: Who spoke when?
+Use a pretrained diarisation system such as NVIDIA NeMo or pyannote speaker diarisation. These systems identify speaker segments and speaker clusters, but a cluster such as speaker_03 does not inherently identify a fictional character.
+NeMo-Speech+1
+The pipeline is:
+Detect speech regions.
+Compute voice embeddings.
+Cluster similar voice segments.
+Assign speaker IDs.
+Preserve overlapping speech.
+Evaluate speaker consistency over episodes.
+Store:
+utterance_id
+start_ms
+end_ms
+speaker_id
+transcript
+language
+asr_confidence
+diarization_confidence
+5.4 Link speakers to characters
+This requires a separate linking stage.
+Suppose the diarisation system identifies speaker_03. To determine whether this is Meera:
+Find high-confidence speech intervals.
+Check whether Meera is visibly speaking in the corresponding shots.
+Use verified cast and voice references.
+Accumulate evidence across multiple scenes.
+Have an editor confirm uncertain speaker-character links.
+A character may speak off-screen or in a voiceover, so absence of visible lip movement must not imply a different speaker.
+5.5 Extract dialogue acts and mentions
+Once utterances and speakers are available, classify:
+Question.
+Threat.
+Apology.
+Confession.
+Request.
+Praise.
+Accusation.
+Promise.
+Warning.
+Relationship mention.
+Character mention.
+Use a constrained LLM or a smaller text classifier over an utterance plus its surrounding conversational context.
+For every classification, return:
+speaker_id
+addressee_id
+dialogue_act
+mentioned_entities
+supporting_text
+start_ms
+end_ms
+confidence
+The addressee is especially important. Sudha being angry while Meera is present does not establish that Sudha is scolding Meera. The dialogue and interaction context must support that link.
+5.6 Music and sound effects
+Use audio event classification to detect:
+Song.
+Background music.
+Dramatic sting.
+Thunder.
+Doorbell.
+Knock.
+Bell or conch.
+Silence and speech/music intervals.
+Run a classifier on time-windowed audio segments. Compare sound labels with repeated audio patterns and source metadata.
+For example, a recurring title song can be found through audio fingerprints rather than relying only on an LLM caption that says “music is playing.”
+6. Action and gesture extraction
+This is one of the areas where I would invest in show-specific model training. General-purpose video models recognise broad activities, but serial searches often involve very specific gestures and interpersonal actions.
+The goal is not simply to label a shot as hug. It is to establish:
+Who performed the action?
+Who or what was the target?
+What action occurred?
+When did it start and end?
+What visual evidence supports it?
+6.1 Define the action taxonomy first
+Start with a manageable list rather than trying to recognise 80 actions immediately.
+Initial action classes:
+Each action needs a written annotation definition.
+For instance, touch_feet should not include every instance of a person bending down. It should require visible contact or sufficiently strong evidence of the feet-touching gesture.
+6.2 Create the training clips
+For action extraction, use the following process:
+Identify shots with one or more people.
+Generate candidate clips around visible movement or relevant dialogue.
+Extract short overlapping video windows.
+Annotate the action class, start time, end time, actor and target.
+Include negative examples that look similar but are not the action.
+Train and evaluate action classifiers.
+A reasonable pilot starting point is 2–4 second clips with overlapping windows. This is not a universal duration: the correct window depends on the action.
+For example:
+A slap may take less than a second.
+A hug may last several seconds.
+Cooking may be a longer activity.
+Fainting may require seeing the character lose balance and fall.
+For actions crossing a shot boundary, retain neighbouring shots in the context window.
+6.3 Train a video action-recognition model
+A practical model family to benchmark is:
+VideoMAE.
+SlowFast.
+X3D.
+These are candidates for learning temporal visual patterns from video clips. The Hugging Face video-classification workflow, for example, supports fine-tuning VideoMAE for video-label classification.
+Hugging Face
+The implementation:
+A. Pre-trained inference
+Run the base model on annotated candidate clips and establish its baseline accuracy.
+B. Fine-tuning
+Fine-tune on your manually annotated action clips.
+Input:
+video clip
+sequence of frames
+Output:
+action probabilities
+For classes with substantial class imbalance, use class-weighted loss or focal loss and ensure the training set contains enough difficult negative examples.
+C. Temporal localisation
+A simple clip classifier predicts what happens within the clip. It does not necessarily identify the exact beginning and ending of the action.
+For accurate timestamps, use either:
+A temporal action-localisation model that predicts start/end intervals.
+A frame-level action-state classifier followed by temporal post-processing.
+A combination of both.
+Use overlapping windows to find candidate action intervals, merge adjacent predictions and refine boundaries using frame-level evidence.
+6.4 Add actor and target attribution
+An action is not complete until its participants are identified.
+Example:
+Meera slaps Sudha
+The processing logic is:
+Detect the candidate slap.
+Identify visible person tracks in the clip.
+Determine the agent's body/hand movement.
+Determine the recipient's position and reaction.
+Associate the action interval with the two person tracks.
+Resolve each track to a character ID.
+Save the agent-target relation.
+For an important action such as a slap, the system should require strong visual support. Dialogue saying “you slapped her” alone should not create a visually verified slap event.
+Output
+action_event_id
+action_type = slap
+agent_character_id = character_meera
+target_character_id = character_sudha
+start_ms
+end_ms
+source_shot_ids[]
+supporting_frames[]
+confidence
+verification_status
+6.5 Use pose estimation selectively
+For difficult gestures, add human-pose estimation.
+Pose estimation provides body keypoints such as wrists, elbows, shoulders, hips, knees and feet.
+This can help identify:
+Hand raised towards another person.
+Bending down.
+Touching someone's feet.
+Falling.
+Running.
+Dancing.
+Hands joined in prayer.
+However, pose estimation alone does not prove what an action means. Combine it with object/person tracks, visual evidence and temporal classification.
+My recommendation: start with the video model. Add pose-based features for classes where it provides a measurable improvement. Do not build a large rule engine for every gesture.
+7. Object extraction and tracking
+This capability must distinguish between seeing an object and identifying what a character is doing with it.
+For example:
+A phone is present.
+Meera is holding the phone.
+Meera is speaking on the phone.
+These are three different facts.
+7.1 Object detection
+Start with a general open-vocabulary model such as Grounding DINO.
+It takes an image and text descriptions as input and returns bounding boxes with similarity scores for the prompted objects. This makes it useful for bootstrapping detection of objects such as phones, cars, dogs, letters and furniture.
+GitHub
+Run it on selected keyframes with a curated list of object names.
+Then evaluate its performance on the show's footage.
+Broad and fine-grained object categories
+Some objects, particularly small jewellery and cultural objects, will require show-specific examples and possibly a fine-tuned detector.
+7.2 Object segmentation and tracking
+Once an object is detected, use a segmentation/tracking model such as SAM 2 to propagate its mask through subsequent frames. SAM 2 supports prompted object segmentation and video tracking with a memory mechanism.
+ai.meta.com
+This allows the system to maintain an object track even when its position changes within a shot.
+7.3 Link an object to a character
+To establish held_by = Meera:
+Detect the object.
+Track the object across frames.
+Track person and hand positions.
+Calculate the spatial relationship between the hand and object.
+Confirm that the object remains associated with the person's hand.
+Store the relationship over the interval.
+Use a trained relation classifier if simple spatial overlap is insufficient.
+Do not infer object usage from co-occurrence alone. A phone on a table while Meera is present does not mean Meera is holding the phone.
+8. Location and recurring-set extraction
+This needs two separate capabilities:
+Identify the broad type of location.
+Identify the specific recurring set within the serial.
+For example, living_room is a location type; mehta_living_room is a specific set ID.
+8.1 Broad location classification
+Use a scene-image classifier to categorise:
+Bedroom.
+Kitchen.
+Living room.
+Dining room.
+Hospital.
+Court.
+Office.
+Temple.
+Terrace.
+Garden.
+Road.
+Use representative scene frames and a pre-trained image classifier as the baseline.
+Fine-tune where the distinction matters. For example, many Indian serials have visually similar living rooms or hospital corridors.
+8.2 Recurring set identification
+I would use visual embeddings and clustering.
+Execution:
+Extract representative frames from each scene.
+Generate visual embeddings.
+Cluster scenes with similar visual appearance.
+Identify candidate recurring sets.
+Display clusters to an editor.
+Assign one canonical set ID to each verified cluster.
+Train a simple set classifier using these labels.
+Run the classifier on new episodes.
+Send ambiguous scenes for review.
+For instance:
+SET_001 = MEHTA_LIVING_ROOM
+SET_002 = MEHTA_KITCHEN
+SET_003 = MEHTA_TERRACE
+SET_004 = CITY_HOSPITAL_CORRIDOR
+This is an empirical clustering and classification pipeline, with human confirmation of the actual set names.
+8.3 Environment information
+Extract:
+Indoor/outdoor.
+Day/night.
+Weather.
+Visible rain/snow.
+Lighting conditions.
+Some of these can be inferred using classifiers. Some should use simpler visual measures.
+For example, rain_visible and thunder_audible must be different labels. Thunder in the soundtrack does not prove that rain is visible.
+9. Emotion extraction
+This requires more care than the other visual labels.
+A facial expression is not a definitive measurement of a character's emotional state. A person may smile while being uncomfortable, or look serious while being calm. Research on emotional expression has specifically highlighted the limitations of inferring an emotional state from facial movements without considering context.
+SAGE Journals+1
+I therefore recommend separating observable cues from perceived emotions.
+9.1 Create two separate taxonomies
+Observable expressions and behaviour
+Crying.
+Laughing.
+Smiling.
+Shouting.
+Trembling.
+Head lowered.
+Eyes closed.
+Wiping tears.
+Perceived character emotions
+Sad.
+Happy.
+Angry.
+Fearful.
+Shocked.
+Affectionate.
+Tense.
+Ashamed.
+The first group is primarily visual/audio recognition. The second involves interpretation.
+9.2 Extract observable cues
+Use:
+Face and facial-landmark detection.
+Facial-action-unit or expression features, where appropriate.
+Body pose.
+Eye and head movement.
+Audio prosody.
+Crying/sobbing sounds.
+Dialogue.
+These features are observations. Do not directly convert them into a definitive emotion.
+9.3 Build a multimodal emotion classifier
+For a character/time interval, aggregate:
+facial_expression_features
+body_pose_features
+speech_prosody_features
+dialogue_semantics
+audio_cues
+scene_context
+Run the features through a supervised multimodal classifier.
+I recommend starting with a relatively simple late-fusion design:
+A visual branch produces an emotion feature vector.
+An audio branch produces an emotion feature vector.
+A dialogue branch produces semantic features.
+A fusion classifier combines the three.
+A temporal layer checks consistency across adjacent observations.
+This is easier to diagnose than one large black-box model.
+9.4 Annotate the actual serials
+Human annotators should label representative clips according to a carefully written annotation guide.
+They should see enough surrounding context to make an informed judgement, not just a cropped face.
+For ambiguous examples, allow multiple labels or an uncertain value. Measure inter-annotator agreement before treating a category as a reliable target.
+Fine-tune the multimodal model on these examples. Calibrate thresholds separately for sad, angry, shocked and other labels.
+For an emotion query, use two paths:
+Strongly supported emotion observations may be applied as filters.
+Weaker emotion predictions should be used for candidate ranking, with evidence displayed.
+Do not automatically smooth away sudden emotional changes. A sudden shocked reaction can be precisely the shot the editor is looking for.
+9.5 Scene mood
+Scene mood is not simply the average of all character emotions.
+Use:
+Character emotion observations.
+Dialogue context.
+Event type.
+Music mood.
+Visual context.
+Then classify the scene as, for example, suspenseful, romantic, comic, joyful or grief-oriented.
+Store scene mood separately from character-level emotion.
+10. Cinematic and editorial extraction
+This is particularly useful for editors looking for a particular framing, reaction, or promo clip.
+The mistake to avoid is assuming that every cinematic attribute requires a large AI model. Some can be calculated from geometry; others require a classifier or contextual understanding.
+10.1 Shot size: close-up, medium shot, wide shot
+Use two signals:
+Face/person bounding-box size relative to the frame.
+A trained shot-size classifier.
+Example:
+
+
+If a face occupies a large proportion of the frame, it is evidence for a close-up. But a large face can also appear in a medium shot if other parts of the body are out of frame.
+Therefore, train or calibrate a classifier on shot-size labels:
+Extreme close-up.
+Close-up.
+Medium close-up.
+Medium shot.
+Medium wide.
+Wide shot.
+Extreme wide.
+Use the shot as the unit of annotation. An editor should be able to correct its classification.
+10.2 Camera angle
+Extract:
+Eye-level.
+High-angle.
+Low-angle.
+Overhead.
+Dutch angle.
+Start with a visual classifier using representative full-shot frames. Use horizon, visible body geometry and framing as additional signals where possible.
+Camera angle is an empirical classification problem, not a reliable rule based on one face's position.
+10.3 Camera movement
+This can use optical flow.
+Compute pixel motion between successive frames, then separate:
+Global camera motion.
+Local object/person motion.
+For instance, if most of the background moves consistently in one direction, that is evidence of camera panning. If the background stays still while the character moves, it is more likely subject movement.
+Classify:
+Static.
+Pan left/right.
+Tilt up/down.
+Zoom in/out.
+Tracking/dolly movement.
+Handheld motion.
+Validate separately, because optical flow can confuse camera movement with a moving subject.
+10.4 Reaction shots
+A reaction shot is contextual: it often follows someone else's dialogue or action.
+Implementation:
+Identify a dialogue/action event.
+Locate the next relevant shot.
+Detect a different character.
+Check whether that character appears to react.
+Use preceding dialogue and temporal context.
+Classify as a candidate reaction shot.
+Store the event being reacted to.
+A close-up of a shocked character is not automatically a reaction to the immediately preceding shot. The contextual connection must be checked.
+10.5 Other cinematic attributes
+For slow motion, visual motion alone is not definitive: a slowly moving person in real time is not necessarily a slow-motion effect. Use multiple signals and keep it as a confidence-backed classification.
+11. Recaps, flashbacks, precaps and repeated footage
+This is especially important in serials. The system must distinguish the original narrative occurrence of an event from its repetition.
+11.1 Detect exact and near-duplicate footage
+Use two kinds of fingerprints:
+Visual fingerprint
+Perceptual image hashes.
+Frame embeddings.
+Short video-segment embeddings.
+Audio fingerprint
+Acoustic fingerprints.
+Music similarity.
+Dialogue/audio sequence similarity.
+For each episode, compare its segments against earlier episodes and known title sequences.
+The result is a set of repeated-content candidates.
+A repeat may have been edited, cropped, shortened, colour-graded or overlaid with narration. Therefore, exact hash equality is insufficient.
+11.2 Classify segment type
+Use a multi-signal classifier to identify:
+Recap.
+Precap.
+Title song.
+Credits.
+Flashback.
+Dream sequence.
+Promo.
+Original episode footage.
+The features should include:
+Duplicate match to earlier footage.
+Position within the episode.
+Visual treatment.
+Dialogue markers such as “that day” or “remember.”
+Narrative chronology.
+Music/title-theme similarity.
+For example, finding a match to footage from episode 12 in episode 40 is strong evidence of a recap or flashback, but not sufficient by itself. The later episode may be deliberately replaying that memory as part of a new scene.
+11.3 Keep occurrence and source footage separate
+Suppose an argument originally occurred in episode 12 and is replayed in episode 40.
+Store:
+Original event ID.
+Original footage interval.
+Recap/flashback occurrence ID.
+Duplicate-content group ID.
+Relationship between the two occurrences.
+Do not delete the later occurrence. Some searches need it; story-event counts often do not.
+12. Narrative-event and relationship extraction
+This is where structured visual and audio observations become a representation of the serial's story.
+I recommend using a combination of:
+Deterministic entity resolution.
+LLM-based event proposal.
+Structured event rules.
+Temporal graph construction.
+Evidence verification.
+Human approval for uncertain narrative facts.
+12.1 Build an evidence bundle for every scene
+Before asking an LLM to identify events, assemble its actual evidence.
+For example:
+SCENE_ID: SC_0045
+EPISODE: EP_0012
+START: 00:12:10
+END: 00:14:25
+
+CHARACTERS:
+- Meera
+- Sudha
+- Arjun
+
+DIALOGUE:
+00:12:24 Meera: "You have no right to do this."
+00:12:42 Sudha: "This is my house."
+
+ACTIONS:
+- Meera points towards Sudha.
+- Sudha raises her hand.
+
+VISUAL:
+- Living room.
+- Meera and Sudha in close-up/reverse shots.
+
+CONTEXT:
+- Previous scene shows Meera discovering a letter.
+These are illustrative values. The actual evidence bundle must be constructed from validated records.
+12.2 Extract structured events with an LLM
+Pass the scene evidence to a constrained LLM with an approved event ontology.
+Request:
+Event type.
+Participants.
+Agent and target roles.
+What happened.
+Start/end interval.
+Supporting dialogue IDs.
+Supporting shot IDs.
+Confidence.
+Uncertainty or ambiguity.
+For instance:
+{
+  "event_type": "argument",
+  "participants": [
+    {
+      "character_id": "MEERA",
+      "role": "participant"
+    },
+    {
+      "character_id": "SUDHA",
+      "role": "participant"
+    }
+  ],
+  "evidence": {
+    "dialogue_ids": ["D_102", "D_105"],
+    "shot_ids": ["S_120", "S_121"]
+  },
+  "verification_status": "candidate"
+}
+An LLM is useful here because it can infer that multiple utterances and actions form a single interaction. But it can still invent details, so the output is a candidate event, not a final fact.
+12.3 Verify the proposed event
+Use a separate validation stage:
+Does each referenced character exist?
+Does each character appear in the referenced scene or have a valid off-screen role?
+Are the supporting dialogue and shot records real?
+Does the proposed interval overlap the evidence?
+Is the event consistent with the approved ontology?
+Do its participants and roles have direct support?
+Does the confidence meet the automatic acceptance gate?
+For high-impact events such as betrayal, marriage, confession, death or revelation, require a stronger evidence standard and often editorial approval.
+12.4 Extract relationships
+Use the cast sheet as the starting point, then extract relationship evidence from:
+Dialogue and kinship terms.
+Explicit introductions.
+Events.
+Previous verified relationship records.
+Editor corrections.
+The graph should store a relationship type, valid story period, supporting evidence and review state.
+For example:
+MEERA
+  └── MARRIED_TO ── ARJUN
+
+SUDHA
+  └── MOTHER_OF ── ARJUN
+
+MEERA
+  └── MOTHER_IN_LAW ── SUDHA
+A rule may derive MOTHER_IN_LAW from a verified spouse relationship and a verified parent relationship. It must not do so when the supporting premises are uncertain or temporally inconsistent.
+12.5 Build story arcs
+Do not ask an LLM to read 500 episodes and invent a complete story.
+Build the narrative incrementally:
+Extract events episode by episode.
+Resolve the participants.
+Connect events chronologically.
+Identify recurring conflicts and character goals.
+Connect reveals, decisions and consequences.
+Group candidate events into storylines.
+Generate a storyline description from evidence.
+Review important arcs.
+A graph-clustering algorithm can suggest related events, but it should not determine that a group is a coherent plotline without narrative evidence.
+What this produces
+For each character:
+Appearance history.
+Relationship history.
+Major events.
+Conflicts.
+Decisions.
+Reveals.
+Story arc participation.
+Emotional and behavioural progression.
+This is the underlying structure required for queries such as “When does Meera find out about the will?” or “Show the events leading up to Vikram's plan being revealed.”
+13. How the actual extraction is made empirical
+This is the part I would treat as a formal model-development programme, rather than simply connecting pretrained models to a video pipeline.
+13.1 Build an annotated training and evaluation set
+The workshop document proposes starting with 20 annotated episodes, alongside the 137-query catalogue and 200 real queries.
+Filter-First Serial Search.md
+I would use that as the initial pilot, not as the final training-data size.
+Select episodes to cover:
+Early, middle and late parts of the serial.
+Multiple seasons and leaps.
+Main and secondary characters.
+Multiple actors and recasts.
+Day/night and indoor/outdoor scenes.
+Different production and lighting conditions.
+Common and rare actions.
+Different dialogue languages.
+Recaps and flashbacks.
+Low-quality footage and difficult scenes.
+Then annotate each capability separately.
+For example, a person/character dataset needs visible person tracks and identity IDs. An action dataset needs action start/end times, agents and targets. An event dataset needs scene-level event labels, participants and evidence.
+Do not use one generic annotation exercise for every task.
+13.2 Use separate training, validation and test sets
+Split by entire episodes, not random frames from the same scene.
+Otherwise, nearly identical neighbouring frames could occur in both training and test data, making the reported result misleading.
+If the system will serve several serials, create a further unseen-series test. That reveals whether the model has learned general visual patterns or merely memorised a particular production's actors, sets and appearance.
+13.3 Train only where needed
+Use this decision sequence:
+Evaluate a pretrained model on actual serial footage
+Does it pass the target quality threshold?
+Yes
+Deploy with calibrated confidence, monitoring and periodic evaluation.
+No
+Annotate representative failures and fine-tune or replace the model.
+Evaluate on an untouched episode-level test set
+Approve, retain as review-only, or reject for production use
+This prevents unnecessary model training and gives the team a defensible basis for deciding where engineering effort is required.
+13.4 Create a human review and active-learning loop
+Every model should send difficult examples to review.
+Examples:
+Two similar-looking characters.
+An action that is between two classes.
+A low-confidence object.
+A dialogue with uncertain speaker.
+An event with ambiguous participants.
+Conflicting emotion predictions.
+Prioritise review based on uncertainty, importance and likely search frequency.
+Store reviewer corrections. Periodically retrain or recalibrate using accumulated corrections, but do not automatically retrain production models on each individual correction.
+13.5 Calibrate confidence
+Raw model scores are not comparable across models and labels.
+For example, a score of 0.9 from a face model does not necessarily mean the same thing as 0.9 from an emotion model.
+Calibrate separately using held-out predictions and labels. Methods include temperature scaling, Platt scaling and isotonic regression, depending on the model and sample size.
+Set thresholds to meet the desired precision for a label being used as a hard search filter. Track recall as well—high precision alone can make the search engine miss too many relevant shots.
+14. How all extracted information should be stored
+An extraction pipeline is only useful when its outputs can be queried reliably. I would use a common evidence-record format for every model-generated observation.
+14.1 Standard observation record
+Every prediction—whether an object, emotion, action, location or character—should conform to the same underlying structure.
+{
+  "observation_id": "OBS_00125",
+  "episode_id": "EP_001",
+  "asset_id": "ASSET_001",
+  "subject_id": "CHAR_MEERA",
+  "subject_type": "character",
+  "predicate": "observable_behaviour",
+  "value": "crying",
+  "start_ms": 124000,
+  "end_ms": 127500,
+  "confidence_raw": 0.91,
+  "confidence_calibrated": 0.94,
+  "state": "yes",
+  "model_name": "crying_classifier",
+  "model_version": "1.2.0",
+  "pipeline_version": "v3",
+  "evidence": {
+    "shot_ids": ["S_125"],
+    "frame_ids": ["F_3720", "F_3740"],
+    "audio_segments": ["AUD_45"]
+  },
+  "review_status": "auto_accepted"
+}
+The numerical values are illustrative, not model results.
+For a relationship or an event, use additional fields for participants, their roles and the relation to other entities.
+14.2 Core database tables
+14.3 Build search indexes from these canonical tables
+The search index should not become the original source of truth.
+Build derived indexes containing the fields required for efficient retrieval:
+episode_id
+scene_id
+shot_id
+start_ms
+end_ms
+character_ids
+action_labels
+emotion_labels
+object_labels
+location_id
+event_ids
+dialogue_text
+speaker_ids
+shot_size
+segment_type
+verification_status
+confidence_by_label
+visual_embedding
+text_embedding
+asset_version
+This gives us fast filtering while preserving a canonical record for every claim.
+15. How the processing will run in production
+I would make the episode workflow event-driven, with independent workers and checkpointed stages.
+15.1 Execution sequence
+These jobs should be idempotent: running the same job again on the same asset and model version must not create duplicate canonical observations.
+If a new model version is deployed, the system should create a new derived processing version rather than silently overwriting the previous outputs.
+15.2 Worker design
+I would split execution into four worker types:
+CPU workers: decoding, metadata, sampling, image quality, fingerprints, text normalisation and index preparation.
+GPU visual workers: detection, tracking, embeddings, classification and action recognition.
+GPU/audio workers: ASR, diarisation, speech embeddings and audio event detection.
+LLM workers: dialogue acts, event extraction, relationship proposals, narrative summaries and synopsis generation.
+The orchestration service should track the status of every episode and individual stage. This allows reprocessing only the components affected by an error or model change.
+15.3 What happens when an extraction fails?
+Suppose the visual action model fails for one episode.
+The shots remain available.
+Character appearance records remain available.
+Dialogue search remains available.
+Action extraction is marked as incomplete.
+The action stage is retried.
+The search service knows that action coverage is incomplete.
+It must not tell a user that no slap occurs in that episode simply because the action worker failed.
+This is an important production distinction between not detected, not present and not processed.
+16. How the high-accuracy search engine will use the extracted data
+Now we connect the extraction output to the search architecture.
+The query engine should have six stages.
+Stage 1 — Understand the query
+A constrained LLM parses the request into a validated query schema.
+Example:
+Find every time Meera slaps Sudha in season 2, excluding recaps.
+The parser returns:
+{
+  "series_id": "SERIES_01",
+  "season": 2,
+  "character_id": "MEERA",
+  "action": "SLAP",
+  "agent": "MEERA",
+  "target": "SUDHA",
+  "exclude_segments": ["RECAP"],
+  "result_type": "event_and_shots"
+}
+The parser is responsible for language interpretation, not for deciding which shots are relevant.
+Stage 2 — Resolve entities
+The alias service resolves:
+Meera → canonical character ID.
+Sudha → canonical character ID.
+“Her mother-in-law” → graph relationship lookup.
+Character nicknames → approved aliases.
+An ambiguous character match must be resolved before execution.
+Stage 3 — Execute the exact constraints
+Use OpenSearch filters and PostgreSQL/graph queries.
+For the example:
+episode.season = 2
+event.type = SLAP
+event.agent = MEERA
+event.target = SUDHA
+segment.type NOT IN (RECAP)
+event.verification_status is acceptable
+The event table identifies unique slap events. The shot mapping then returns all supporting shots for each event.
+Stage 4 — Handle uncertain labels
+Not every action or emotion has perfect detection.
+For a class such as touch_feet, the system can use:
+High-confidence confirmed events as the exact result set.
+Lower-confidence model candidates as a separate candidate group.
+A semantic/visual retrieval path for any remaining uncertainty.
+This prevents a low-recall hard filter from eliminating the correct shot.
+Stage 5 — Rank and verify
+Rank results using:
+Character identity evidence.
+Action confidence.
+Agent-target correctness.
+Temporal alignment.
+Exact constraint satisfaction.
+Evidence completeness.
+Semantic relevance where applicable.
+For more complex queries, use a two-stage search:
+Retrieve candidates with exact and/or vector search.
+Rerank the limited candidate set using a text/vision cross-encoder or a VLM where justified.
+Hybrid dense, sparse and keyword retrieval is supported by systems such as Qdrant and OpenSearch. Filter execution must be tested with the intended engine and index design; for example, OpenSearch documents efficient k-NN filters as well as post-filtering, which can return fewer than the requested number of results when filters are restrictive.
+Qdrant+2
+Stage 6 — Return evidence, not just a match
+A search result should show:
+Series, season and episode.
+Scene and shot.
+Timestamp.
+Preview image or playable clip.
+Identified character(s).
+Matched action, emotion or object.
+Evidence supporting the match.
+Verification status.
+Any uncertainty or relaxed constraint.
+The explanation should be generated from the execution plan and the underlying records, not invented by another free-form LLM response.
+17. How to prove extraction quality before making it searchable
+This is the most important production control. A model's confidence score is not enough to establish that it works.
+For each extraction capability, prepare an annotated test dataset and measure it independently.
+17.1 One important technique: active learning
+Do not annotate random footage forever.
+Instead:
+Run the initial model across the pilot episodes.
+Collect low-confidence and disagreement cases.
+Identify categories with frequent mistakes.
+Ask annotators to correct those examples.
+Add them to the training set.
+Fine-tune or calibrate the model.
+Test on an untouched episode set.
+This focuses annotation effort on the examples that most improve performance.
+For example, if the action model recognises hugs accurately but regularly confuses slaps with hand gestures, annotate more slap and difficult-negative clips—not hundreds of additional easy hugs.
+17.2 Define different acceptance levels
+I would use three levels:
+This prevents a high-confidence but poorly calibrated model from becoming an invisible source of search errors.
+18. What I would actually build first
+Do not implement all 13 extraction capabilities at once. The platform should grow in a controlled order.
+Recommended engineering execution
+Foundation: media and time structureIngestion, PTS preservation, shot boundaries, scene boundaries, keyframes and asset registry.Build first
+Character and dialogue foundationFace/person tracking, cast gallery, character identity, ASR, diarisation, subtitle alignment and exact dialogue search.Build second
+Core visual extractionObjects, locations, shot types, segment types and a selected set of common actions.Build third
+Character interactions and story eventsActor/target identification, dialogue acts, relationship extraction, event records and temporal graph.Build fourth
+Filter-first searchQuery parser, alias resolution, deterministic filters, temporal execution, semantic fallback and evidence-based ranking.Build fifth
+Advanced intelligenceEmotion, narrative arcs, cliffhanger detection and three-length synopsis generation.After core quality gates
+My recommended initial technology candidates
+These are candidates to benchmark, not a commitment to deploy every model. Their licence terms, inference cost, on-prem compatibility and performance on the actual footage must be checked before selection.
+19. The most important architectural decisions
+I would freeze the following decisions before development teams start building separate components.
+Final recommendation
+There is one development principle I would particularly insist on:
+Build the extraction pipeline and the search benchmark together, not one after the other.
+For example, while developing the action detector, immediately test whether the actual search engine can correctly answer “Who slapped Meera?” That test will reveal whether action recognition, character identity, agent-target attribution, temporal boundaries and event deduplication all work together.
+A model can score well on an isolated dataset and still fail to produce a correct search result.
+For the initial pilot, I would use the proposed 20-episode annotated sample, the 137 supplied catalogue queries and 200 real editor queries. Then expand the sample using observed errors. The initial deliverable should be a working pipeline that can take an episode from raw media to verified shots, characters, dialogue, core actions and searchable records—not an impressive collection of independent model demonstrations.
+The technical references that are particularly useful for implementation are the PySceneDetect detector documentation, NVIDIA NeMo diarisation guide, Grounding DINO implementation, Meta SAM 2 and OpenSearch hybrid retrieval documentation.
+This approach produces a system in which the AI does the difficult perception and interpretation, while deterministic data structures, validation and search execution provide the accuracy and repeatability required in production.
+

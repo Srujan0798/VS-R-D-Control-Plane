@@ -1,0 +1,989 @@
+{
+  "schema_version": "we-03-requirement-matrix-v1",
+  "generated_at": "2026-12-29T15:33:50+05:30",
+  "standing_rule": "O-1253 (no completion/healthy claims without reproducible evidence; missing metrics stay NOT_MEASURED)",
+  "total_requirements": 22,
+  "all_cited_paths_exist": true,
+  "missing_paths": [],
+  "state_counts": {
+    "TESTED": 8,
+    "INDEPENDENTLY_VERIFIED": 4,
+    "NOT_MEASURED": 5,
+    "SOURCE_RECONSTRUCTED": 1,
+    "NOT_STARTED": 1,
+    "BLOCKED": 1,
+    "IMPLEMENTED": 2
+  },
+  "requirements": [
+    {
+      "req_id": "REQ-TB-01",
+      "lane": "ZEE Theme B (WE-09)",
+      "category": "Architecture",
+      "owner_or_ceo_source": "Vinay Content Intelligence doc + O-1252",
+      "requirement": "Shared media evidence infrastructure serving 5 surfaces: Shot Search, Character Intelligence, Story Intelligence, Emotion/Narrative, Synopsis.",
+      "source_paths": [
+        "/Users/srujansai/Desktop/VS R&D CP/00_SOURCE_VAULT/attachments/vinay_2026-12-28/Content_Intelligence_.txt",
+        "/Users/srujansai/Desktop/VS R&D CP/00_SOURCE_VAULT/attachments/SOURCE_OWNER_RAW_CONCERN_2026-12-28_O-1252.txt"
+      ],
+      "executable_evidence_paths": [
+        "/Users/srujansai/Desktop/VS R&D CP/05_returns/zee/L1-B-RETURN-V1-2026-12-29.md",
+        "/Users/srujansai/Desktop/ZEE/outputs/l1b/v2_2026-12-29/V2-integration-cli/V2_PACKAGE_REPORT.json"
+      ],
+      "verification_command": "python3 '/Users/srujansai/Desktop/ZEE/outputs/l1b/v2_2026-12-29/V2-integration-cli/integration_cli.py' --run all",
+      "completion_state": "TESTED",
+      "metric_status": "Fixture pipeline 5/5 stages PASS; full-film Hindi TV NOT MEASURED",
+      "blocker": "No authorized rights-cleared Hindi TV serial episodes or independent gold labels.",
+      "source_checks": [
+        {
+          "path": "/Users/srujansai/Desktop/VS R&D CP/00_SOURCE_VAULT/attachments/vinay_2026-12-28/Content_Intelligence_.txt",
+          "exists": true,
+          "size_bytes": 120485,
+          "sha256": "01efe5f4cbf9f496bda864c192467238b9e2d3397d235895c0d9f68388735ca0",
+          "is_dir": false
+        },
+        {
+          "path": "/Users/srujansai/Desktop/VS R&D CP/00_SOURCE_VAULT/attachments/SOURCE_OWNER_RAW_CONCERN_2026-12-28_O-1252.txt",
+          "exists": true,
+          "size_bytes": 40279,
+          "sha256": "08ad72128ae0384ca56d7e555b0451a3b606a5980a2c9e7f98c8e936cb50cc1e",
+          "is_dir": false
+        }
+      ],
+      "evidence_checks": [
+        {
+          "path": "/Users/srujansai/Desktop/VS R&D CP/05_returns/zee/L1-B-RETURN-V1-2026-12-29.md",
+          "exists": true,
+          "size_bytes": 6305,
+          "sha256": "faa96e1872d05b7d2f0dc2b35e8b8c5da5e1ab2efaf32ba7ea94153a5a73c496",
+          "is_dir": false
+        },
+        {
+          "path": "/Users/srujansai/Desktop/ZEE/outputs/l1b/v2_2026-12-29/V2-integration-cli/V2_PACKAGE_REPORT.json",
+          "exists": true,
+          "size_bytes": 4971,
+          "sha256": "b94d2af38751c9fda5397aad533cdf2efd04bba066155ed867d971a8e0eedfb8",
+          "is_dir": false
+        }
+      ]
+    },
+    {
+      "req_id": "REQ-TB-02",
+      "lane": "ZEE Theme B (WE-09)",
+      "category": "Ingestion & Timestamps",
+      "owner_or_ceo_source": "Vinay Content Intelligence doc \u00a73 + O-1254",
+      "requirement": "Versioned media identity with SHA-256 hash, ffprobe stream metadata, and PTS-safe timestamps (never frame index / nominal FPS).",
+      "source_paths": [
+        "/Users/srujansai/Desktop/VS R&D CP/00_SOURCE_VAULT/attachments/vinay_2026-12-28/Content_Intelligence_.txt",
+        "/Users/srujansai/Desktop/VS R&D CP/00_SOURCE_VAULT/attachments/SOURCE_OWNER_RAW_CONCERN_2026-12-29_O-1254.txt"
+      ],
+      "executable_evidence_paths": [
+        "/Users/srujansai/Desktop/ZEE/outputs/l1b/v2_2026-12-29/V2-manifest-probe/manifest/assets.jsonl",
+        "/Users/srujansai/Desktop/ZEE/outputs/l1b/v2_2026-12-29/V2-shot-index/shot_index.py"
+      ],
+      "verification_command": "python3 '/Users/srujansai/Desktop/ZEE/outputs/l1b/v2_2026-12-29/V2-shot-index/shot_index.py' --stage all",
+      "completion_state": "TESTED",
+      "metric_status": "4 local MP4 fixtures verified (1/12288 and 1/15360 time bases); 4 VISUAL_CACHE_HIT",
+      "blocker": "Broadcast MXF/MKV multi-language audio/subtitle streams not tested.",
+      "source_checks": [
+        {
+          "path": "/Users/srujansai/Desktop/VS R&D CP/00_SOURCE_VAULT/attachments/vinay_2026-12-28/Content_Intelligence_.txt",
+          "exists": true,
+          "size_bytes": 120485,
+          "sha256": "01efe5f4cbf9f496bda864c192467238b9e2d3397d235895c0d9f68388735ca0",
+          "is_dir": false
+        },
+        {
+          "path": "/Users/srujansai/Desktop/VS R&D CP/00_SOURCE_VAULT/attachments/SOURCE_OWNER_RAW_CONCERN_2026-12-29_O-1254.txt",
+          "exists": true,
+          "size_bytes": 13161,
+          "sha256": "d224d3729f799aadba47cd71d07b792a4d66697cb925346b9c1eff84f89eaf9b",
+          "is_dir": false
+        }
+      ],
+      "evidence_checks": [
+        {
+          "path": "/Users/srujansai/Desktop/ZEE/outputs/l1b/v2_2026-12-29/V2-manifest-probe/manifest/assets.jsonl",
+          "exists": true,
+          "size_bytes": 15564,
+          "sha256": "9835a1d0f7d008747d4b6dfa0c3c23a1164ce60b847c1625d851408b7dbb7cd2",
+          "is_dir": false
+        },
+        {
+          "path": "/Users/srujansai/Desktop/ZEE/outputs/l1b/v2_2026-12-29/V2-shot-index/shot_index.py",
+          "exists": true,
+          "size_bytes": 8660,
+          "sha256": "f72235af2145a4ffefeade677499a5e362ed9181f54bec835a02f52c77921d8b",
+          "is_dir": false
+        }
+      ]
+    },
+    {
+      "req_id": "REQ-TB-03",
+      "lane": "ZEE Theme B (WE-09)",
+      "category": "Taxonomy & Filter Semantics",
+      "owner_or_ceo_source": "Brainstorming & serial intelligence docs + Call 28",
+      "requirement": "100-query / 77-facet / 5-class taxonomy with deterministic three-valued Kleene filter logic preserving UNKNOWN without silent coercion.",
+      "source_paths": [
+        "/Users/srujansai/Desktop/VS R&D CP/00_SOURCE_VAULT/attachments/vinay_2026-12-28/Brainstorming_before_final_architecture.txt",
+        "/Users/srujansai/Desktop/VS R&D CP/00_SOURCE_VAULT/attachments/vinay_2026-12-28/serial_intelligence_and_search_architecture_-_implementation_plan.txt",
+        "/Users/srujansai/Desktop/VS R&D CP/00_SOURCE_VAULT/calls/28_2026-12-28_1328_vinay-gahlot/CALL_HYBRID.md"
+      ],
+      "executable_evidence_paths": [
+        "/Users/srujansai/Desktop/ZEE/outputs/l1b/v2_2026-12-29/V2-query-compiler-filter/validate.py",
+        "/Users/srujansai/Desktop/ZEE/outputs/l1b/v1_2026-12-29/V1_PACKAGE.md"
+      ],
+      "verification_command": "python3 '/Users/srujansai/Desktop/ZEE/outputs/l1b/v2_2026-12-29/V2-query-compiler-filter/validate.py'",
+      "completion_state": "INDEPENDENTLY_VERIFIED",
+      "metric_status": "100 queries / 77 facets / 20 per class verified; legacy 60->77 crosswalk unapproved",
+      "blocker": "No approved 60-to-77 semantic crosswalk for legacy media labels (finding G-1).",
+      "source_checks": [
+        {
+          "path": "/Users/srujansai/Desktop/VS R&D CP/00_SOURCE_VAULT/attachments/vinay_2026-12-28/Brainstorming_before_final_architecture.txt",
+          "exists": true,
+          "size_bytes": 67007,
+          "sha256": "8f49a79ccd78a49f1739d6a68300f784bbb4f3e5223b5128432cdb45256d3c7c",
+          "is_dir": false
+        },
+        {
+          "path": "/Users/srujansai/Desktop/VS R&D CP/00_SOURCE_VAULT/attachments/vinay_2026-12-28/serial_intelligence_and_search_architecture_-_implementation_plan.txt",
+          "exists": true,
+          "size_bytes": 71141,
+          "sha256": "cc70279a834419ec0f6818b5af576728804838bf7333d9ffabf110ae14de8db8",
+          "is_dir": false
+        },
+        {
+          "path": "/Users/srujansai/Desktop/VS R&D CP/00_SOURCE_VAULT/calls/28_2026-12-28_1328_vinay-gahlot/CALL_HYBRID.md",
+          "exists": true,
+          "size_bytes": 6355,
+          "sha256": "52aedc65cb5984b7b5e08b9e43ea202cff06e4062e9c53dc9a483851c523be20",
+          "is_dir": false
+        }
+      ],
+      "evidence_checks": [
+        {
+          "path": "/Users/srujansai/Desktop/ZEE/outputs/l1b/v2_2026-12-29/V2-query-compiler-filter/validate.py",
+          "exists": true,
+          "size_bytes": 6753,
+          "sha256": "d5b5fe35d6116692a96dba037120327c7064f7221a289dd34edd2405aece088a",
+          "is_dir": false
+        },
+        {
+          "path": "/Users/srujansai/Desktop/ZEE/outputs/l1b/v1_2026-12-29/V1_PACKAGE.md",
+          "exists": true,
+          "size_bytes": 10531,
+          "sha256": "cc01bd56273864719ce4c942c1aea65126df46ab1d90a7216beb3d8de94b4c46",
+          "is_dir": false
+        }
+      ]
+    },
+    {
+      "req_id": "REQ-TB-04",
+      "lane": "ZEE Theme B (WE-09)",
+      "category": "Label & Graph Store",
+      "owner_or_ceo_source": "Serial intelligence implementation plan",
+      "requirement": "SQLite evidence graph where identity corrections deterministically invalidate dependent labels, edges, filters, synopsis claims, and emotion timelines.",
+      "source_paths": [
+        "/Users/srujansai/Desktop/VS R&D CP/00_SOURCE_VAULT/attachments/vinay_2026-12-28/serial_intelligence_and_search_architecture_-_implementation_plan.txt"
+      ],
+      "executable_evidence_paths": [
+        "/Users/srujansai/Desktop/ZEE/outputs/l1b/v2_2026-12-29/V2-label-graph-store/store.py",
+        "/Users/srujansai/Desktop/ZEE/outputs/l1b/v2_2026-12-29/V2-label-graph-store/test_store.py"
+      ],
+      "verification_command": "python3 '/Users/srujansai/Desktop/ZEE/outputs/l1b/v2_2026-12-29/V2-label-graph-store/test_store.py'",
+      "completion_state": "TESTED",
+      "metric_status": "3/3 unit tests reported PASS; multi-hop narrative graph queued in V3",
+      "blocker": "No populated Hindi serial cast/character entity annotations.",
+      "source_checks": [
+        {
+          "path": "/Users/srujansai/Desktop/VS R&D CP/00_SOURCE_VAULT/attachments/vinay_2026-12-28/serial_intelligence_and_search_architecture_-_implementation_plan.txt",
+          "exists": true,
+          "size_bytes": 71141,
+          "sha256": "cc70279a834419ec0f6818b5af576728804838bf7333d9ffabf110ae14de8db8",
+          "is_dir": false
+        }
+      ],
+      "evidence_checks": [
+        {
+          "path": "/Users/srujansai/Desktop/ZEE/outputs/l1b/v2_2026-12-29/V2-label-graph-store/store.py",
+          "exists": true,
+          "size_bytes": 6757,
+          "sha256": "0c20a89d9a9631602b6ab0b33013df2264e72e5f8a3a325334ef92e3cf8d7cb3",
+          "is_dir": false
+        },
+        {
+          "path": "/Users/srujansai/Desktop/ZEE/outputs/l1b/v2_2026-12-29/V2-label-graph-store/test_store.py",
+          "exists": true,
+          "size_bytes": 2779,
+          "sha256": "3f613d2dd4afb2775ed08db8172538bebadfe454b0d9296258c0c1e137b4dbc8",
+          "is_dir": false
+        }
+      ]
+    },
+    {
+      "req_id": "REQ-TB-05",
+      "lane": "ZEE Theme B (WE-09)",
+      "category": "Retrieval Latency (p95 < 800 ms)",
+      "owner_or_ceo_source": "Vinay Content Intelligence doc + L1-B Contract V1/V2",
+      "requirement": "Hybrid lexical + graph/label retrieval meeting <800 ms p95 latency with abstention on missing evidence.",
+      "source_paths": [
+        "/Users/srujansai/Desktop/VS R&D CP/04_dispatch/outbox/L1-B-CONTRACT-V1-2026-12-29.md",
+        "/Users/srujansai/Desktop/VS R&D CP/04_dispatch/outbox/L0-B-CONTRACT-V2-2026-12-29.md"
+      ],
+      "executable_evidence_paths": [
+        "/Users/srujansai/Desktop/ZEE/outputs/l1b/v2_2026-12-29/V2-hybrid-p95-bench/benchmark_results.json",
+        "/Users/srujansai/Desktop/ZEE/outputs/l1b/v2_2026-12-29/V2-hybrid-p95-bench/hybrid_retrieval.py"
+      ],
+      "verification_command": "python3 '/Users/srujansai/Desktop/ZEE/outputs/l1b/v2_2026-12-29/V2-hybrid-p95-bench/test_bench.py'",
+      "completion_state": "TESTED",
+      "metric_status": "Fixture latency p95 PASS (0.170 ms warm / 0.334 ms cold in run_bench; 3.68/3.76 ms in hybrid_retrieval); visual_vector & quality NOT MEASURED",
+      "blocker": "Two parallel bench scripts exist in V2-hybrid-p95-bench; full-scale corpus latency and quality NOT MEASURED.",
+      "source_checks": [
+        {
+          "path": "/Users/srujansai/Desktop/VS R&D CP/04_dispatch/outbox/L1-B-CONTRACT-V1-2026-12-29.md",
+          "exists": true,
+          "size_bytes": 24591,
+          "sha256": "2ad5458a6435d1497394d500cc871b40cd997240e59dfb85b65dc83ba3c9dbfc",
+          "is_dir": false
+        },
+        {
+          "path": "/Users/srujansai/Desktop/VS R&D CP/04_dispatch/outbox/L0-B-CONTRACT-V2-2026-12-29.md",
+          "exists": true,
+          "size_bytes": 15012,
+          "sha256": "fc1f628edba5b4999f2ea1f0d58c9e1141eca7797726802ad05b141a89e04b24",
+          "is_dir": false
+        }
+      ],
+      "evidence_checks": [
+        {
+          "path": "/Users/srujansai/Desktop/ZEE/outputs/l1b/v2_2026-12-29/V2-hybrid-p95-bench/benchmark_results.json",
+          "exists": true,
+          "size_bytes": 55515,
+          "sha256": "cfac9b6928bcddd57491a9e5c70dc4a544eba49b57dbf1145df66f2cb37bf418",
+          "is_dir": false
+        },
+        {
+          "path": "/Users/srujansai/Desktop/ZEE/outputs/l1b/v2_2026-12-29/V2-hybrid-p95-bench/hybrid_retrieval.py",
+          "exists": true,
+          "size_bytes": 9745,
+          "sha256": "eae8a908be798e9a96c07a897b86d98bd5b04954f542846b1da4365d7fae77ca",
+          "is_dir": false
+        }
+      ]
+    },
+    {
+      "req_id": "REQ-TB-06",
+      "lane": "ZEE Theme B (WE-09)",
+      "category": "Synopsis & Citations",
+      "owner_or_ceo_source": "Vinay Content Intelligence doc \u00a705 + Call 28",
+      "requirement": "Exact 200 / 400 / 500 Unicode code-point cited synopsis outputs with explicit abstention on unsupported claims.",
+      "source_paths": [
+        "/Users/srujansai/Desktop/VS R&D CP/00_SOURCE_VAULT/attachments/vinay_2026-12-28/Content_Intelligence_.txt",
+        "/Users/srujansai/Desktop/VS R&D CP/00_SOURCE_VAULT/calls/28_2026-12-28_1328_vinay-gahlot/CALL_HYBRID.md"
+      ],
+      "executable_evidence_paths": [
+        "/Users/srujansai/Desktop/ZEE/outputs/l1b/v2_2026-12-29/V2-synopsis-cli/synopsis_cli.py",
+        "/Users/srujansai/Desktop/ZEE/outputs/l1b/v2_2026-12-29/V2-synopsis-cli/test_synopsis_cli.py"
+      ],
+      "verification_command": "python3 '/Users/srujansai/Desktop/ZEE/outputs/l1b/v2_2026-12-29/V2-synopsis-cli/test_synopsis_cli.py'",
+      "completion_state": "TESTED",
+      "metric_status": "Canonical CLI 3/3 PASS (base 168-195 cp); V3 unifies longer citation rule + EDL/OTIO export",
+      "blocker": "Editor OTIO/EDL cut-list export not yet built (assigned to V3-synopsis-200-fix-and-otio).",
+      "source_checks": [
+        {
+          "path": "/Users/srujansai/Desktop/VS R&D CP/00_SOURCE_VAULT/attachments/vinay_2026-12-28/Content_Intelligence_.txt",
+          "exists": true,
+          "size_bytes": 120485,
+          "sha256": "01efe5f4cbf9f496bda864c192467238b9e2d3397d235895c0d9f68388735ca0",
+          "is_dir": false
+        },
+        {
+          "path": "/Users/srujansai/Desktop/VS R&D CP/00_SOURCE_VAULT/calls/28_2026-12-28_1328_vinay-gahlot/CALL_HYBRID.md",
+          "exists": true,
+          "size_bytes": 6355,
+          "sha256": "52aedc65cb5984b7b5e08b9e43ea202cff06e4062e9c53dc9a483851c523be20",
+          "is_dir": false
+        }
+      ],
+      "evidence_checks": [
+        {
+          "path": "/Users/srujansai/Desktop/ZEE/outputs/l1b/v2_2026-12-29/V2-synopsis-cli/synopsis_cli.py",
+          "exists": true,
+          "size_bytes": 3127,
+          "sha256": "61338dc4fcda2b0ef5739174c8a1bf6959046cdc90635c4126467971e8466780",
+          "is_dir": false
+        },
+        {
+          "path": "/Users/srujansai/Desktop/ZEE/outputs/l1b/v2_2026-12-29/V2-synopsis-cli/test_synopsis_cli.py",
+          "exists": true,
+          "size_bytes": 1320,
+          "sha256": "c15ef3e500bcdc769f70c8b9fd663532192df54ffad033629e97a1ccc8992b9e",
+          "is_dir": false
+        }
+      ]
+    },
+    {
+      "req_id": "REQ-TB-07",
+      "lane": "ZEE Theme B (WE-09)",
+      "category": "Client Exit Metric: Recall@10",
+      "owner_or_ceo_source": "Vinay docs + L1-B Contract V1 \u00a712",
+      "requirement": "Full-film Hindi serial retrieval Recall@10 measured on an independent unseen gold holdout.",
+      "source_paths": [
+        "/Users/srujansai/Desktop/VS R&D CP/04_dispatch/outbox/L1-B-CONTRACT-V1-2026-12-29.md",
+        "/Users/srujansai/Desktop/VS R&D CP/05_returns/zee/L1-B-RETURN-V1-2026-12-29.md"
+      ],
+      "executable_evidence_paths": [
+        "/Users/srujansai/Desktop/ZEE/outputs/l1b/v1_2026-12-29/V1_PACKAGE.md",
+        "/Users/srujansai/Desktop/VS R&D CP/05_returns/zee/L1-B-RETURN-V2-2026-12-29.md"
+      ],
+      "verification_command": "python3 '/Users/srujansai/Desktop/ZEE/outputs/l1b/v1_2026-12-29/eval/score_eval.py'",
+      "completion_state": "NOT_MEASURED",
+      "metric_status": "NOT MEASURED (O-1253)",
+      "blocker": "No rights-cleared Hindi TV corpus and no independent human gold relevance set.",
+      "source_checks": [
+        {
+          "path": "/Users/srujansai/Desktop/VS R&D CP/04_dispatch/outbox/L1-B-CONTRACT-V1-2026-12-29.md",
+          "exists": true,
+          "size_bytes": 24591,
+          "sha256": "2ad5458a6435d1497394d500cc871b40cd997240e59dfb85b65dc83ba3c9dbfc",
+          "is_dir": false
+        },
+        {
+          "path": "/Users/srujansai/Desktop/VS R&D CP/05_returns/zee/L1-B-RETURN-V1-2026-12-29.md",
+          "exists": true,
+          "size_bytes": 6305,
+          "sha256": "faa96e1872d05b7d2f0dc2b35e8b8c5da5e1ab2efaf32ba7ea94153a5a73c496",
+          "is_dir": false
+        }
+      ],
+      "evidence_checks": [
+        {
+          "path": "/Users/srujansai/Desktop/ZEE/outputs/l1b/v1_2026-12-29/V1_PACKAGE.md",
+          "exists": true,
+          "size_bytes": 10531,
+          "sha256": "cc01bd56273864719ce4c942c1aea65126df46ab1d90a7216beb3d8de94b4c46",
+          "is_dir": false
+        },
+        {
+          "path": "/Users/srujansai/Desktop/VS R&D CP/05_returns/zee/L1-B-RETURN-V2-2026-12-29.md",
+          "exists": true,
+          "size_bytes": 7696,
+          "sha256": "344cb174281509de49e518d827a94632e8e15539314c605a2cbb2b428b548154",
+          "is_dir": false
+        }
+      ]
+    },
+    {
+      "req_id": "REQ-TB-08",
+      "lane": "ZEE Theme B (WE-09)",
+      "category": "Client Exit Metric: Temporal IoU >= 0.7",
+      "owner_or_ceo_source": "Vinay docs + L1-B Contract V1 \u00a712",
+      "requirement": "Shot/scene boundary localization temporal IoU >= 0.7 against human-annotated cuts.",
+      "source_paths": [
+        "/Users/srujansai/Desktop/VS R&D CP/04_dispatch/outbox/L1-B-CONTRACT-V1-2026-12-29.md"
+      ],
+      "executable_evidence_paths": [
+        "/Users/srujansai/Desktop/VS R&D CP/05_returns/zee/L1-B-RETURN-V1-2026-12-29.md"
+      ],
+      "verification_command": "python3 '/Users/srujansai/Desktop/ZEE/outputs/l1b/v1_2026-12-29/eval/score_eval.py'",
+      "completion_state": "NOT_MEASURED",
+      "metric_status": "NOT MEASURED (O-1253)",
+      "blocker": "No human-annotated Hindi TV temporal boundary gold set.",
+      "source_checks": [
+        {
+          "path": "/Users/srujansai/Desktop/VS R&D CP/04_dispatch/outbox/L1-B-CONTRACT-V1-2026-12-29.md",
+          "exists": true,
+          "size_bytes": 24591,
+          "sha256": "2ad5458a6435d1497394d500cc871b40cd997240e59dfb85b65dc83ba3c9dbfc",
+          "is_dir": false
+        }
+      ],
+      "evidence_checks": [
+        {
+          "path": "/Users/srujansai/Desktop/VS R&D CP/05_returns/zee/L1-B-RETURN-V1-2026-12-29.md",
+          "exists": true,
+          "size_bytes": 6305,
+          "sha256": "faa96e1872d05b7d2f0dc2b35e8b8c5da5e1ab2efaf32ba7ea94153a5a73c496",
+          "is_dir": false
+        }
+      ]
+    },
+    {
+      "req_id": "REQ-TB-09",
+      "lane": "ZEE Theme B (WE-09)",
+      "category": "Client Exit Metric: Emotion IAA",
+      "owner_or_ceo_source": "Vinay Content Intelligence doc \u00a704 + Call 28",
+      "requirement": "Emotion and narrative agreement measured against human inter-annotator agreement (IAA).",
+      "source_paths": [
+        "/Users/srujansai/Desktop/VS R&D CP/00_SOURCE_VAULT/attachments/vinay_2026-12-28/Content_Intelligence_.txt"
+      ],
+      "executable_evidence_paths": [
+        "/Users/srujansai/Desktop/VS R&D CP/05_returns/zee/L1-B-RETURN-V2-2026-12-29.md"
+      ],
+      "verification_command": "python3 '/Users/srujansai/Desktop/ZEE/outputs/l1b/v1_2026-12-29/eval/score_eval.py'",
+      "completion_state": "NOT_MEASURED",
+      "metric_status": "NOT MEASURED (O-1253)",
+      "blocker": "No human emotion annotation panel or IAA baseline.",
+      "source_checks": [
+        {
+          "path": "/Users/srujansai/Desktop/VS R&D CP/00_SOURCE_VAULT/attachments/vinay_2026-12-28/Content_Intelligence_.txt",
+          "exists": true,
+          "size_bytes": 120485,
+          "sha256": "01efe5f4cbf9f496bda864c192467238b9e2d3397d235895c0d9f68388735ca0",
+          "is_dir": false
+        }
+      ],
+      "evidence_checks": [
+        {
+          "path": "/Users/srujansai/Desktop/VS R&D CP/05_returns/zee/L1-B-RETURN-V2-2026-12-29.md",
+          "exists": true,
+          "size_bytes": 7696,
+          "sha256": "344cb174281509de49e518d827a94632e8e15539314c605a2cbb2b428b548154",
+          "is_dir": false
+        }
+      ]
+    },
+    {
+      "req_id": "REQ-TB-10",
+      "lane": "ZEE Theme B (WE-09)",
+      "category": "Client Exit Metric: Indexing Cost / Source-Hour",
+      "owner_or_ceo_source": "O-1254 + L1-B Contract V1 \u00a712",
+      "requirement": "Measured GPU/CPU wall-time and rupee/dollar indexing cost per source video-hour.",
+      "source_paths": [
+        "/Users/srujansai/Desktop/VS R&D CP/00_SOURCE_VAULT/attachments/SOURCE_OWNER_RAW_CONCERN_2026-12-29_O-1254.txt"
+      ],
+      "executable_evidence_paths": [
+        "/Users/srujansai/Desktop/VS R&D CP/05_returns/zee/L1-B-RETURN-V2-2026-12-29.md"
+      ],
+      "verification_command": "python3 '/Users/srujansai/Desktop/VS R&D CP/scripts/probe_model_routes_and_unit_economics_safe.py'",
+      "completion_state": "NOT_MEASURED",
+      "metric_status": "NOT MEASURED (O-1253)",
+      "blocker": "Shared GPU box vaultstackai overloaded (~99% snapshotted 2026-12-28); no approved indexing budget.",
+      "source_checks": [
+        {
+          "path": "/Users/srujansai/Desktop/VS R&D CP/00_SOURCE_VAULT/attachments/SOURCE_OWNER_RAW_CONCERN_2026-12-29_O-1254.txt",
+          "exists": true,
+          "size_bytes": 13161,
+          "sha256": "d224d3729f799aadba47cd71d07b792a4d66697cb925346b9c1eff84f89eaf9b",
+          "is_dir": false
+        }
+      ],
+      "evidence_checks": [
+        {
+          "path": "/Users/srujansai/Desktop/VS R&D CP/05_returns/zee/L1-B-RETURN-V2-2026-12-29.md",
+          "exists": true,
+          "size_bytes": 7696,
+          "sha256": "344cb174281509de49e518d827a94632e8e15539314c605a2cbb2b428b548154",
+          "is_dir": false
+        }
+      ]
+    },
+    {
+      "req_id": "REQ-TB-11",
+      "lane": "ZEE Theme B (WE-09)",
+      "category": "Client Exit Metric: Editor Task Time & Language Quality",
+      "owner_or_ceo_source": "Vinay Content Intelligence doc + L1-B Contract V1 \u00a712",
+      "requirement": "Editor time-to-find reduction and Hindi/Hinglish/English language quality on real editorial tasks.",
+      "source_paths": [
+        "/Users/srujansai/Desktop/VS R&D CP/00_SOURCE_VAULT/attachments/vinay_2026-12-28/Content_Intelligence_.txt"
+      ],
+      "executable_evidence_paths": [
+        "/Users/srujansai/Desktop/VS R&D CP/05_returns/zee/L1-B-RETURN-V2-2026-12-29.md"
+      ],
+      "verification_command": "python3 '/Users/srujansai/Desktop/ZEE/outputs/l1b/v1_2026-12-29/eval/score_eval.py'",
+      "completion_state": "NOT_MEASURED",
+      "metric_status": "NOT MEASURED (O-1253)",
+      "blocker": "No editor study conducted; no Hindi/Hinglish broadcast audio evaluated.",
+      "source_checks": [
+        {
+          "path": "/Users/srujansai/Desktop/VS R&D CP/00_SOURCE_VAULT/attachments/vinay_2026-12-28/Content_Intelligence_.txt",
+          "exists": true,
+          "size_bytes": 120485,
+          "sha256": "01efe5f4cbf9f496bda864c192467238b9e2d3397d235895c0d9f68388735ca0",
+          "is_dir": false
+        }
+      ],
+      "evidence_checks": [
+        {
+          "path": "/Users/srujansai/Desktop/VS R&D CP/05_returns/zee/L1-B-RETURN-V2-2026-12-29.md",
+          "exists": true,
+          "size_bytes": 7696,
+          "sha256": "344cb174281509de49e518d827a94632e8e15539314c605a2cbb2b428b548154",
+          "is_dir": false
+        }
+      ]
+    },
+    {
+      "req_id": "REQ-TB-12",
+      "lane": "ZEE Theme B (WE-09)",
+      "category": "Competitor Boundary (SceneSeek)",
+      "owner_or_ceo_source": "O-1253 + O-1254 (Harshil/Nilesh product comparison)",
+      "requirement": "Benchmark observable sceneseek service decomposition without unauthorized access to private directories.",
+      "source_paths": [
+        "/Users/srujansai/Desktop/VS R&D CP/00_SOURCE_VAULT/attachments/SOURCE_OWNER_RAW_CONCERN_2026-12-29_O-1254.txt",
+        "/Users/srujansai/Desktop/VS R&D CP/02_memory/events/2026-12-28_1105_gpu_box_inventory_sceneseek_benchmark_boundary_and_production_host_correction.json"
+      ],
+      "executable_evidence_paths": [
+        "/Users/srujansai/Desktop/ZEE/outputs/l1b/v1_2026-12-29/teardown"
+      ],
+      "verification_command": "ls -la '/Users/srujansai/Desktop/ZEE/outputs/l1b/v1_2026-12-29/teardown'",
+      "completion_state": "SOURCE_RECONSTRUCTED",
+      "metric_status": "Observable topology documented; internal schemas/evals permission-gated",
+      "blocker": "/home/harshil and /home/nilesh are mode 0700; requires repo/read grant from owner/team.",
+      "source_checks": [
+        {
+          "path": "/Users/srujansai/Desktop/VS R&D CP/00_SOURCE_VAULT/attachments/SOURCE_OWNER_RAW_CONCERN_2026-12-29_O-1254.txt",
+          "exists": true,
+          "size_bytes": 13161,
+          "sha256": "d224d3729f799aadba47cd71d07b792a4d66697cb925346b9c1eff84f89eaf9b",
+          "is_dir": false
+        },
+        {
+          "path": "/Users/srujansai/Desktop/VS R&D CP/02_memory/events/2026-12-28_1105_gpu_box_inventory_sceneseek_benchmark_boundary_and_production_host_correction.json",
+          "exists": true,
+          "size_bytes": 11213,
+          "sha256": "d1a7721c6567c95f39d79bc0cf46a0744843484dcc365e058e7f471f1e063b47",
+          "is_dir": false
+        }
+      ],
+      "evidence_checks": [
+        {
+          "path": "/Users/srujansai/Desktop/ZEE/outputs/l1b/v1_2026-12-29/teardown",
+          "exists": true,
+          "size_bytes": null,
+          "sha256": null,
+          "is_dir": true
+        }
+      ]
+    },
+    {
+      "req_id": "REQ-TB-13",
+      "lane": "ZEE Theme B (WE-09)",
+      "category": "Rights & G-PHI Hard Gate",
+      "owner_or_ceo_source": "G-PHI standing rule + L1-B Contract V2/V3",
+      "requirement": "Block unverified assets before ranking; quarantine restricted WhatsApp ZIP containing 5 MED-RX-05 images unopened.",
+      "source_paths": [
+        "/Users/srujansai/Desktop/VS R&D CP/00_governance/CURRENT_PROTOCOLS_2026-12-23/22_WORKSPACE_ELITE_PROTOCOL_2026-12-29.md"
+      ],
+      "executable_evidence_paths": [
+        "/Users/srujansai/Desktop/ZEE/outputs/l1b/v2_2026-12-29/V2-integration-cli/V2_PACKAGE_REPORT.json",
+        "/Users/srujansai/Desktop/VS R&D CP/06_reports/WEP_CONTROL_PLANE_PROBE_LATEST.json"
+      ],
+      "verification_command": "python3 '/Users/srujansai/Desktop/VS R&D CP/scripts/wep_control_plane_probe.py'",
+      "completion_state": "INDEPENDENTLY_VERIFIED",
+      "metric_status": "gphi_ok=true (0 unpacked RX files in ZEE); duplicate ZIP quarantined unopened; retrieval-level hard pre-rank gate open for V3",
+      "blocker": "Retrieval-level hard pre-rank block not yet enforced outside integration CLI.",
+      "source_checks": [
+        {
+          "path": "/Users/srujansai/Desktop/VS R&D CP/00_governance/CURRENT_PROTOCOLS_2026-12-23/22_WORKSPACE_ELITE_PROTOCOL_2026-12-29.md",
+          "exists": true,
+          "size_bytes": 8834,
+          "sha256": "07dfe11685f1195aed1f2b78bf917a653f8ec549feefb45b3fe5fab8043fb784",
+          "is_dir": false
+        }
+      ],
+      "evidence_checks": [
+        {
+          "path": "/Users/srujansai/Desktop/ZEE/outputs/l1b/v2_2026-12-29/V2-integration-cli/V2_PACKAGE_REPORT.json",
+          "exists": true,
+          "size_bytes": 4971,
+          "sha256": "b94d2af38751c9fda5397aad533cdf2efd04bba066155ed867d971a8e0eedfb8",
+          "is_dir": false
+        },
+        {
+          "path": "/Users/srujansai/Desktop/VS R&D CP/06_reports/WEP_CONTROL_PLANE_PROBE_LATEST.json",
+          "exists": true,
+          "size_bytes": 41957,
+          "sha256": "6e7003b364f3c163452423a7d47d62558d0c3ca91f36a89b8ed1287ef52a51a5",
+          "is_dir": false
+        }
+      ]
+    },
+    {
+      "req_id": "REQ-TB-14",
+      "lane": "ZEE Theme B (WE-09)",
+      "category": "V3 Multimodal Local Pilot",
+      "owner_or_ceo_source": "O-1254 recursive V1->V2->V3 ladder",
+      "requirement": "Local audio VAD/segmentation, OpenCV visual cues, multi-hop graph, 200-cp unified synopsis + OTIO/EDL, unified CLI + pytest, adversarial red-team on 4 local MP4s.",
+      "source_paths": [
+        "/Users/srujansai/Desktop/VS R&D CP/04_dispatch/outbox/L0-B-CONTRACT-V3-2026-12-29.md"
+      ],
+      "executable_evidence_paths": [
+        "/Users/srujansai/Desktop/ZEE/04_dispatch/v3_2026-12-29"
+      ],
+      "verification_command": "test -f '/Users/srujansai/Desktop/VS R&D CP/04_dispatch/outbox/L0-B-CONTRACT-V3-2026-12-29.md'",
+      "completion_state": "NOT_STARTED",
+      "metric_status": "V3 contract drafted and mirrored; awaiting L0-B v3 dispatch & 6 --keep-open workers",
+      "blocker": "V2 independent re-verification + V3 worker launch pending.",
+      "source_checks": [
+        {
+          "path": "/Users/srujansai/Desktop/VS R&D CP/04_dispatch/outbox/L0-B-CONTRACT-V3-2026-12-29.md",
+          "exists": true,
+          "size_bytes": 7126,
+          "sha256": "ec636b5a198e56df020fd035bdb2109ec0b73d0ac1826cafb4d174ffa6abdc53",
+          "is_dir": false
+        }
+      ],
+      "evidence_checks": [
+        {
+          "path": "/Users/srujansai/Desktop/ZEE/04_dispatch/v3_2026-12-29",
+          "exists": true,
+          "size_bytes": null,
+          "sha256": null,
+          "is_dir": true
+        }
+      ]
+    },
+    {
+      "req_id": "REQ-TA-01",
+      "lane": "ZEE Theme A (WE-11)",
+      "category": "Contract OCR & Provenance",
+      "owner_or_ceo_source": "Call 27 + O-1252 + COMMERCIAL_EVOLUTION_MAP Path 1",
+      "requirement": "Extract 14 legal attributes across 12 unique contracts with exact page/box provenance; never force OPEN/NOT_PRESENT.",
+      "source_paths": [
+        "/Users/srujansai/Desktop/VS R&D CP/00_SOURCE_VAULT/calls/27_2026-12-25_1605_vinay-gahlot/CALL_HYBRID.md",
+        "/Users/srujansai/Desktop/VS R&D CP/01_portfolio/COMMERCIAL_EVOLUTION_MAP.md"
+      ],
+      "executable_evidence_paths": [
+        "/Users/srujansai/Desktop/VS R&D CP/05_returns/zee/L0-A-TA-V1.5-COMPLETION-2026-12-27.md"
+      ],
+      "verification_command": "test -f '/Users/srujansai/Desktop/VS R&D CP/05_returns/zee/L0-A-TA-V1.5-COMPLETION-2026-12-27.md'",
+      "completion_state": "TESTED",
+      "metric_status": "Live prod TA-V1.3 on vaultstackai:8766; TA-V1.4 local only; 12 unique PDFs (not 14)",
+      "blocker": "TA-V1.3->V1.4 cut-over owner-gated; draft rows 85/139 unsupported span history.",
+      "source_checks": [
+        {
+          "path": "/Users/srujansai/Desktop/VS R&D CP/00_SOURCE_VAULT/calls/27_2026-12-25_1605_vinay-gahlot/CALL_HYBRID.md",
+          "exists": true,
+          "size_bytes": 4729,
+          "sha256": "00f156f93c2ec326c2c9a80eeddd27f29eb828bba77825c7f7f1f8e38a4cc743",
+          "is_dir": false
+        },
+        {
+          "path": "/Users/srujansai/Desktop/VS R&D CP/01_portfolio/COMMERCIAL_EVOLUTION_MAP.md",
+          "exists": true,
+          "size_bytes": 7250,
+          "sha256": "223557427f4d2134d65f4f27c170762078821ca8161e57b7a688b582b7d392d0",
+          "is_dir": false
+        }
+      ],
+      "evidence_checks": [
+        {
+          "path": "/Users/srujansai/Desktop/VS R&D CP/05_returns/zee/L0-A-TA-V1.5-COMPLETION-2026-12-27.md",
+          "exists": true,
+          "size_bytes": 17051,
+          "sha256": "cad6f04669a3d2cd16cd9ad05eac17623e8519c8eceb8669761ba9c6488d39d3",
+          "is_dir": false
+        }
+      ]
+    },
+    {
+      "req_id": "REQ-TA-02",
+      "lane": "ZEE Theme A (WE-11)",
+      "category": "Client Gold & Vocabulary",
+      "owner_or_ceo_source": "COMMERCIAL_READINESS_GAP_LEDGER + Call 27",
+      "requirement": "Human gold accuracy evaluation (168 cells) and Vinay-approved type_of_rights controlled vocabulary.",
+      "source_paths": [
+        "/Users/srujansai/Desktop/VS R&D CP/06_reports/2026-12-27_COMMERCIAL_READINESS_GAP_LEDGER.md"
+      ],
+      "executable_evidence_paths": [
+        "/Users/srujansai/Desktop/VS R&D CP/05_returns/zee/L0-A-TA-V1.5-COMPLETION-2026-12-27.md"
+      ],
+      "verification_command": "test -f '/Users/srujansai/Desktop/VS R&D CP/06_reports/2026-12-27_COMMERCIAL_READINESS_GAP_LEDGER.md'",
+      "completion_state": "BLOCKED",
+      "metric_status": "Human gold 0/168 (NOT MEASURED); TA-C1A12E9C9D313DD1.export.csv is own engine output, not gold",
+      "blocker": "BLOCKED_ON_VINAY for type_of_rights vocabulary and independent human gold worksheet.",
+      "source_checks": [
+        {
+          "path": "/Users/srujansai/Desktop/VS R&D CP/06_reports/2026-12-27_COMMERCIAL_READINESS_GAP_LEDGER.md",
+          "exists": true,
+          "size_bytes": 12053,
+          "sha256": "b64a8448fbdf0243f6306a46bac05bae88fc31c97eed81903f463a2d80f4960e",
+          "is_dir": false
+        }
+      ],
+      "evidence_checks": [
+        {
+          "path": "/Users/srujansai/Desktop/VS R&D CP/05_returns/zee/L0-A-TA-V1.5-COMPLETION-2026-12-27.md",
+          "exists": true,
+          "size_bytes": 17051,
+          "sha256": "cad6f04669a3d2cd16cd9ad05eac17623e8519c8eceb8669761ba9c6488d39d3",
+          "is_dir": false
+        }
+      ]
+    },
+    {
+      "req_id": "REQ-P05-01",
+      "lane": "Media Second Brain P05 (WE-12)",
+      "category": "Schema & Verifier Discipline",
+      "owner_or_ceo_source": "COMMERCIAL_EVOLUTION_MAP Path 2 + P05-VC2",
+      "requirement": "Native D4/D5 schema conformance + clean verifier + senior-ready proposal before external send.",
+      "source_paths": [
+        "/Users/srujansai/Desktop/VS R&D CP/01_portfolio/COMMERCIAL_EVOLUTION_MAP.md",
+        "/Users/srujansai/Desktop/VS R&D CP/05_returns/p05_media_second_brain/P05_VC2_RETURN_2026-12-27.md"
+      ],
+      "executable_evidence_paths": [
+        "/Users/srujansai/Desktop/Media Second Brain/10_DELIVERABLES_AND_HANDOFF/VERIFIER_V2.VERIFY.py",
+        "/Users/srujansai/Desktop/Media Second Brain/05_ARCHITECTURE/domain_contract_v1.0/p05-schema-v1.0.json"
+      ],
+      "verification_command": "python3 '/Users/srujansai/Desktop/Media Second Brain/10_DELIVERABLES_AND_HANDOFF/VERIFIER_V2.VERIFY.py'",
+      "completion_state": "TESTED",
+      "metric_status": "VERIFIER_V2.VERIFY.py 13/13 PASS (2026-12-27); D4/D5 raw 0 pass without adapter, 39/39 pass with adapter",
+      "blocker": "Canonicalizers not wired natively into ingestion; no client PDF/data received.",
+      "source_checks": [
+        {
+          "path": "/Users/srujansai/Desktop/VS R&D CP/01_portfolio/COMMERCIAL_EVOLUTION_MAP.md",
+          "exists": true,
+          "size_bytes": 7250,
+          "sha256": "223557427f4d2134d65f4f27c170762078821ca8161e57b7a688b582b7d392d0",
+          "is_dir": false
+        },
+        {
+          "path": "/Users/srujansai/Desktop/VS R&D CP/05_returns/p05_media_second_brain/P05_VC2_RETURN_2026-12-27.md",
+          "exists": true,
+          "size_bytes": 17187,
+          "sha256": "686cbf0b6a72bb90a87d80fe21ef8940915a60b66fc11de31b752c21c6d7d8ff",
+          "is_dir": false
+        }
+      ],
+      "evidence_checks": [
+        {
+          "path": "/Users/srujansai/Desktop/Media Second Brain/10_DELIVERABLES_AND_HANDOFF/VERIFIER_V2.VERIFY.py",
+          "exists": true,
+          "size_bytes": 11734,
+          "sha256": "b97878bfb189b0eff90ca182ff646ebcab672b54a16bb52d3db63a7d644706eb",
+          "is_dir": false
+        },
+        {
+          "path": "/Users/srujansai/Desktop/Media Second Brain/05_ARCHITECTURE/domain_contract_v1.0/p05-schema-v1.0.json",
+          "exists": true,
+          "size_bytes": 10837,
+          "sha256": "333dd6425b422de5c010fe9a082b5653b80bc5e38b487b0975d0d5f02aa11477",
+          "is_dir": false
+        }
+      ]
+    },
+    {
+      "req_id": "REQ-MC-01",
+      "lane": "MediaCell P04 (WE-14)",
+      "category": "Closeout Integrity & Send Gate",
+      "owner_or_ceo_source": "COMMERCIAL_EVOLUTION_MAP Path 4 + Vinay 08 Dec",
+      "requirement": "Verified deliverable manifest and ZIP integrity for model-lab outreach list; strictly DO_NOT_SEND until owner approves.",
+      "source_paths": [
+        "/Users/srujansai/Desktop/VS R&D CP/01_portfolio/COMMERCIAL_EVOLUTION_MAP.md"
+      ],
+      "executable_evidence_paths": [
+        "/Users/srujansai/Desktop/VS R&D CP/05_returns/mediacell/L1-MC-RETURN-2026-12-27.md",
+        "/Users/srujansai/Desktop/mediaCell/MANIFEST.sha256"
+      ],
+      "verification_command": "test -f '/Users/srujansai/Desktop/mediaCell/MANIFEST.sha256'",
+      "completion_state": "INDEPENDENTLY_VERIFIED",
+      "metric_status": "MANIFEST.sha256 1,244/1,244 OK (2026-12-27); both ZIPs unzip -t clean",
+      "blocker": "External send DO_NOT_SEND (owner only); 10/10 rights dimensions missing.",
+      "source_checks": [
+        {
+          "path": "/Users/srujansai/Desktop/VS R&D CP/01_portfolio/COMMERCIAL_EVOLUTION_MAP.md",
+          "exists": true,
+          "size_bytes": 7250,
+          "sha256": "223557427f4d2134d65f4f27c170762078821ca8161e57b7a688b582b7d392d0",
+          "is_dir": false
+        }
+      ],
+      "evidence_checks": [
+        {
+          "path": "/Users/srujansai/Desktop/VS R&D CP/05_returns/mediacell/L1-MC-RETURN-2026-12-27.md",
+          "exists": true,
+          "size_bytes": 2705,
+          "sha256": "c5f3d18ee123f7ea2ea5a93b98ae7eb240ef5bc24cc31f344e6fdc2d122466ee",
+          "is_dir": false
+        },
+        {
+          "path": "/Users/srujansai/Desktop/mediaCell/MANIFEST.sha256",
+          "exists": true,
+          "size_bytes": 167259,
+          "sha256": "df9271ed94fdd90ace4594a4cf470ef4e89abf9d02a81a9cf155757b9e618e29",
+          "is_dir": false
+        }
+      ]
+    },
+    {
+      "req_id": "REQ-VV-01",
+      "lane": "South / Hack7 (WE-01 / WE-10)",
+      "category": "Open-License OCR & Capability Registry",
+      "owner_or_ceo_source": "Vinay Call 3 (11 Nov) + O-1254 ('Hack 1?' -> Hack7)",
+      "requirement": "Fully open-source commercializable OCR IP (no Bodhan lock-in) plus unified capability/skill registry (ECC, Agent-Reach, last30days, Karpathy, gstack).",
+      "source_paths": [
+        "/Users/srujansai/Desktop/VS R&D CP/01_portfolio/VINAY_CEO_INTENT_AND_OWNERSHIP_PLAYBOOK.md",
+        "/Users/srujansai/Desktop/VS R&D CP/00_SOURCE_VAULT/attachments/SOURCE_OWNER_RAW_CONCERN_2026-12-29_O-1254.txt"
+      ],
+      "executable_evidence_paths": [
+        "/Users/srujansai/Desktop/VS R&D CP/01_portfolio/SKILL_CAPABILITY_REGISTRY_2026-12-29.json",
+        "/Users/srujansai/Desktop/VS R&D CP/05_returns/vault_vision/L0-SOUTH-ORCA-READINESS-2026-12-27.md",
+        "/Users/srujansai/Desktop/South/harness/kb/recipes"
+      ],
+      "verification_command": "python3 '/Users/srujansai/Desktop/VS R&D CP/scripts/verify_skill_capability_registry.py'",
+      "completion_state": "IMPLEMENTED",
+      "metric_status": "38/38 capability paths verified (0 missing); 132 South w1-* recipes present; standalone gbrain NOT_FOUND_ON_DISK",
+      "blocker": "South launcher still opencode-coupled; core.sha256 / tools/seal_core.py absent at top-level South path (needs L1-SOUTH verification).",
+      "source_checks": [
+        {
+          "path": "/Users/srujansai/Desktop/VS R&D CP/01_portfolio/VINAY_CEO_INTENT_AND_OWNERSHIP_PLAYBOOK.md",
+          "exists": true,
+          "size_bytes": 16658,
+          "sha256": "51d8e0c3035ffbfdacfdc08da11d9f5e1f12bd91bff678d8d3655025d14e8ed7",
+          "is_dir": false
+        },
+        {
+          "path": "/Users/srujansai/Desktop/VS R&D CP/00_SOURCE_VAULT/attachments/SOURCE_OWNER_RAW_CONCERN_2026-12-29_O-1254.txt",
+          "exists": true,
+          "size_bytes": 13161,
+          "sha256": "d224d3729f799aadba47cd71d07b792a4d66697cb925346b9c1eff84f89eaf9b",
+          "is_dir": false
+        }
+      ],
+      "evidence_checks": [
+        {
+          "path": "/Users/srujansai/Desktop/VS R&D CP/01_portfolio/SKILL_CAPABILITY_REGISTRY_2026-12-29.json",
+          "exists": true,
+          "size_bytes": 23751,
+          "sha256": "d981063bd559058436a8d343b610b72ca57ad8b9e1b072a1dbf3d3b36f6299a6",
+          "is_dir": false
+        },
+        {
+          "path": "/Users/srujansai/Desktop/VS R&D CP/05_returns/vault_vision/L0-SOUTH-ORCA-READINESS-2026-12-27.md",
+          "exists": true,
+          "size_bytes": 7147,
+          "sha256": "5fe018a35ee7ca4b70ead694509b41d743eaeb959dcaff57fb628f2096ea5436",
+          "is_dir": false
+        },
+        {
+          "path": "/Users/srujansai/Desktop/South/harness/kb/recipes",
+          "exists": true,
+          "size_bytes": null,
+          "sha256": null,
+          "is_dir": true
+        }
+      ]
+    },
+    {
+      "req_id": "REQ-CP-01",
+      "lane": "Control Plane (WE-02 / WE-03)",
+      "category": "CEO Reporting Discipline & Jargon Separation",
+      "owner_or_ceo_source": "VINAY_CEO_INTENT_AND_OWNERSHIP_PLAYBOOK \u00a71 + Call 4 & 11",
+      "requirement": "Separate owner technical report from plain-English CEO brief; zero internal harness/protocol jargon in Vinay-facing text.",
+      "source_paths": [
+        "/Users/srujansai/Desktop/VS R&D CP/01_portfolio/VINAY_CEO_INTENT_AND_OWNERSHIP_PLAYBOOK.md"
+      ],
+      "executable_evidence_paths": [
+        "/Users/srujansai/Desktop/VS R&D CP/scripts/verify_commercial_and_production_gates.py"
+      ],
+      "verification_command": "python3 '/Users/srujansai/Desktop/VS R&D CP/scripts/verify_commercial_and_production_gates.py'",
+      "completion_state": "IMPLEMENTED",
+      "metric_status": "Automated Counterparty Jargon Lint enforced over stakeholder brief draft",
+      "blocker": "Final owner approval required before any external send.",
+      "source_checks": [
+        {
+          "path": "/Users/srujansai/Desktop/VS R&D CP/01_portfolio/VINAY_CEO_INTENT_AND_OWNERSHIP_PLAYBOOK.md",
+          "exists": true,
+          "size_bytes": 16658,
+          "sha256": "51d8e0c3035ffbfdacfdc08da11d9f5e1f12bd91bff678d8d3655025d14e8ed7",
+          "is_dir": false
+        }
+      ],
+      "evidence_checks": [
+        {
+          "path": "/Users/srujansai/Desktop/VS R&D CP/scripts/verify_commercial_and_production_gates.py",
+          "exists": true,
+          "size_bytes": 18151,
+          "sha256": "2886727fa2392ec55d0494ceb05a7f429e57c2a9cf86c9a9d4152357d6958b51",
+          "is_dir": false
+        }
+      ]
+    },
+    {
+      "req_id": "REQ-CP-02",
+      "lane": "Control Plane (WE-02 / WE-05)",
+      "category": "Continuous Multi-Tier Fleet + Auto-Failover",
+      "owner_or_ceo_source": "O-1254 + Item 7 owner answer e48",
+      "requirement": "Visible --keep-open L2->L1->L0->5-10 workers hierarchy with automatic provider failover and zero credential leakage.",
+      "source_paths": [
+        "/Users/srujansai/Desktop/VS R&D CP/00_governance/CURRENT_PROTOCOLS_2026-12-23/22_WORKSPACE_ELITE_PROTOCOL_2026-12-29.md"
+      ],
+      "executable_evidence_paths": [
+        "/Users/srujansai/Desktop/VS R&D CP/scripts/wep_control_plane_probe.py",
+        "/Users/srujansai/Desktop/VS R&D CP/06_reports/WEP_CONTROL_PLANE_PROBE_LATEST.json"
+      ],
+      "verification_command": "python3 '/Users/srujansai/Desktop/VS R&D CP/scripts/wep_control_plane_probe.py'",
+      "completion_state": "TESTED",
+      "metric_status": "20 visible tabs in ZEE; live codex->opencode failover executed; secret-safe JSON probe exit 0",
+      "blocker": "codex exhausted until 2027-01-27; nvapi prompt-history rotation parked per owner e48.",
+      "source_checks": [
+        {
+          "path": "/Users/srujansai/Desktop/VS R&D CP/00_governance/CURRENT_PROTOCOLS_2026-12-23/22_WORKSPACE_ELITE_PROTOCOL_2026-12-29.md",
+          "exists": true,
+          "size_bytes": 8834,
+          "sha256": "07dfe11685f1195aed1f2b78bf917a653f8ec549feefb45b3fe5fab8043fb784",
+          "is_dir": false
+        }
+      ],
+      "evidence_checks": [
+        {
+          "path": "/Users/srujansai/Desktop/VS R&D CP/scripts/wep_control_plane_probe.py",
+          "exists": true,
+          "size_bytes": 13755,
+          "sha256": "0dab14c84c416376010e202a6aa850b0fdac655ba4edafcaf894e24870c8352f",
+          "is_dir": false
+        },
+        {
+          "path": "/Users/srujansai/Desktop/VS R&D CP/06_reports/WEP_CONTROL_PLANE_PROBE_LATEST.json",
+          "exists": true,
+          "size_bytes": 41957,
+          "sha256": "6e7003b364f3c163452423a7d47d62558d0c3ca91f36a89b8ed1287ef52a51a5",
+          "is_dir": false
+        }
+      ]
+    },
+    {
+      "req_id": "REQ-CP-03",
+      "lane": "Control Plane (WE-03 / WE-08)",
+      "category": "5-Tier Full-History Concern Audit",
+      "owner_or_ceo_source": "O-1254 ('go 1,000 to 1,500 messages back')",
+      "requirement": "Secret-safe deterministic audit across raw.md, Orca exports, Paseo exports, Hermes rules, and call vault.",
+      "source_paths": [
+        "/Users/srujansai/Desktop/VS R&D CP/00_SOURCE_VAULT/attachments/SOURCE_OWNER_RAW_CONCERN_2026-12-29_O-1254.txt"
+      ],
+      "executable_evidence_paths": [
+        "/Users/srujansai/Desktop/VS R&D CP/scripts/wep_corpus_and_backup_miner_2026-12-29.py",
+        "/Users/srujansai/Desktop/VS R&D CP/06_reports/2026-12-29_L2_FULL_HISTORY_CONCERN_AND_BACKUP_AUDIT.md"
+      ],
+      "verification_command": "python3 '/Users/srujansai/Desktop/VS R&D CP/scripts/wep_corpus_and_backup_miner_2026-12-29.py'",
+      "completion_state": "INDEPENDENTLY_VERIFIED",
+      "metric_status": "1,254 O-* concerns, 14 Orca exports, 2,009 Paseo scopes, 132 Hermes files, 27 calls; 62 redactions, 0 secret hits",
+      "blocker": "iCloud Drive top-level matched 0 VaultStack backup containers.",
+      "source_checks": [
+        {
+          "path": "/Users/srujansai/Desktop/VS R&D CP/00_SOURCE_VAULT/attachments/SOURCE_OWNER_RAW_CONCERN_2026-12-29_O-1254.txt",
+          "exists": true,
+          "size_bytes": 13161,
+          "sha256": "d224d3729f799aadba47cd71d07b792a4d66697cb925346b9c1eff84f89eaf9b",
+          "is_dir": false
+        }
+      ],
+      "evidence_checks": [
+        {
+          "path": "/Users/srujansai/Desktop/VS R&D CP/scripts/wep_corpus_and_backup_miner_2026-12-29.py",
+          "exists": true,
+          "size_bytes": 29447,
+          "sha256": "a855755ecc8107bafdd608cd1977d022feb36266b8104cc55f757c82ac00cef1",
+          "is_dir": false
+        },
+        {
+          "path": "/Users/srujansai/Desktop/VS R&D CP/06_reports/2026-12-29_L2_FULL_HISTORY_CONCERN_AND_BACKUP_AUDIT.md",
+          "exists": true,
+          "size_bytes": 22444,
+          "sha256": "a12eab2d9b8e38ecbd6ba20e8b7fa471b10869536a51c597a257904a673cb989",
+          "is_dir": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "event_id": "2026-12-29_1450_zee_theme_b_v1_independently_verified_and_v2_keep_open_dispatched",
+  "recorded_at_utc": "2026-12-29T09:16:30+00:00",
+  "actor": "VS-L2-ORCHESTRATOR (Orca bot vs-R&D control plane)",
+  "standing_rule": "O-1253 (never claim complete, done, or healthy)",
+  "v1_independent_verification": {
+    "l1_b_v1_dispatch": "ctx_e6c46004e712 (settled succeeded)",
+    "l0_b_v1_dispatch": "ctx_af1a298e200b (settled succeeded, reached autoReleaseAt)",
+    "return_file": "05_returns/zee/L1-B-RETURN-V1-2026-12-29.md",
+    "return_sha256": "faa96e1872d05b7d2f0dc2b35e8b8c5da5e1ab2efaf32ba7ea94153a5a73c496",
+    "v1_package_sha256": "cc01bd56273864719ce4c942c1aea65126df46ab1d90a7216beb3d8de94b4c46",
+    "final_review_sha256": "666fe62ddb46d5cb09927fd22fbf3beeec7e593e60196dd7356eabb6ed4d60b3",
+    "red_team_status_sha256": "1e25e5ed794f521848c02da3774930cafefdf638b296d594d1049e658866c84c",
+    "all_5_validators_exit_0": true,
+    "verdict_design_evidence": "ACCEPTED",
+    "verdict_product_release": "BLOCKED",
+    "vinay_6_exit_metrics": "NOT MEASURED"
+  },
+  "v2_dispatch": {
+    "l1_b_v2_dispatch": "ctx_0daeb4ea2c3b",
+    "l1_b_v2_task": "task_da514ea5c82f",
+    "l1_b_terminal": "orca_session_id:b4d6197d-040a-45ff-ba74-6bb8c00df58e",
+    "kept_open": true,
+    "contract_v2_pre_mirror_sha256": "838cd1f2fd9b70de04306432e91c997ed0b919e5970adcf47bdac7fb4f0076f8",
+    "fixes_included": [
+      "Mirror V1 return + 7 read-only Hack7 RECIPE.yaml files into ZEE for sandboxed Codex access",
+      "Add §1.1 explicit CC-BY / owner-fixture authorization provenance for 4 local MP4s",
+      "Fresh --keep-open L0-B v2 launching 6-8 --keep-open visible TB-V2 workers",
+      "Automatic failover codex -> opencode --model freellmapi/auto (no claude, no CLI antigravity)",
+      "Parallel drafting of L0-B-CONTRACT-V3-2026-12-29.md"
+    ]
+  },
+  "owner_silence_rule": "Item 6 and Item 7 remain Done; zero Needs you prompts; silent NO_REPLY ticks until evening per e48."
+}

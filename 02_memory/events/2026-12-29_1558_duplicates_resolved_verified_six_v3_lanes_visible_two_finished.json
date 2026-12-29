@@ -1,0 +1,52 @@
+{
+  "event_id": "2026-12-29_1558_duplicates_resolved_verified_six_v3_lanes_visible_two_finished",
+  "timestamp_ist": "2026-12-29T15:58:00+05:30",
+  "actor": "VS-L2-ORCHESTRATOR",
+  "standing_rules": ["O-1253", "O-1254", "protocol_22_section_5", "protocol_22_section_7"],
+  "verification": {
+    "probe_exit_code": 0,
+    "probe_all_ok": true,
+    "probe_out_sha256": "a9b9ef1b907c1627aefe72689dd05bfbb678a602842965674a77d83176f04f97",
+    "failed_tabs_needing_failover": 0
+  },
+  "zee_visibility": {
+    "total_visible_tabs": 27,
+    "working": 5,
+    "done": 22,
+    "failed": 0,
+    "working_titles": [
+      "L0-B v3 (OpenCode): runnable pilot on 4 local MP4s, 6 keep-open workers",
+      "V3-multihop-narrative-graph",
+      "V3-unified-bench-and-cli",
+      "V3-red-team",
+      "V3-synopsis-200-fix-and-otio"
+    ],
+    "duplicate_lane_titles_present": false,
+    "lane_tabs_visible": 6,
+    "visibility_floor_met": true
+  },
+  "duplicate_resolution_verified": {
+    "reported_by": "L1-B status msg_c556b4c1855f",
+    "stopped_dispatches": ["ctx_2f100a8920f2", "ctx_4fc38a08372e", "ctx_7eb3ceddcd2a"],
+    "kept_dispatch": "ctx_09eea7045177 (V3-synopsis-200-fix-and-otio)",
+    "l2_confirmation": "no two visible tabs share a lane title and every working tab has a distinct orcaSessionId"
+  },
+  "v3_lane_file_counts_1558_ist": {
+    "V3-audio-speech-layer": 7,
+    "V3-visual-cue-extractor": 5,
+    "V3-synopsis-200-fix-and-otio": 11,
+    "V3-multihop-narrative-graph": 3,
+    "V3-red-team": 1,
+    "V3-unified-bench-and-cli": 0,
+    "shared": 3
+  },
+  "lanes_reported_done_by_l1": ["V3-audio-speech-layer", "V3-visual-cue-extractor", "V3-multihop-narrative-graph"],
+  "still_empty": ["V3-unified-bench-and-cli"],
+  "not_verified_by_l2": "lane-level acceptance of the finished lanes; only file counts and tab state were measured",
+  "replies_sent_to_status_mail": 0,
+  "forbidden_agents_not_used": ["codex", "claude", "antigravity"],
+  "external_contact_made": false,
+  "owner_pinged": false,
+  "completion_claimed": false,
+  "product_metrics": "NOT_MEASURED"
+}

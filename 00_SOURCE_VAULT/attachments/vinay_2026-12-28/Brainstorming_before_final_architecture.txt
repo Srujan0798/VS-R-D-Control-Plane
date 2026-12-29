@@ -1,0 +1,1211 @@
+Architecture review: Filter-first serial search
+I reviewed the uploaded Filter-first serial search proposal against its full 137-query catalogue and the production requirements of a library containing 300–500 episodes.
+Executive verdict
+The proposal should materially change the architecture, but it should not be adopted exactly as written. Its strongest idea is to move from generic retrieval-first search to a structured query compiler operating over precomputed, evidence-backed metadata. That is the right direction for questions such as:
+“Show every scene where Meera appears.”
+“Find Meera crying after her argument with Sudha.”
+“Show Arjun’s reaction within 30 seconds of the revelation.”
+“Find every time Sudha slaps someone.”
+“How much screen time does each character get in season one?”
+However, the proposal overstates how reliably current models can assign some labels. A wrong character, action or emotion label can eliminate the correct shot before search even begins. The production design therefore needs filter-first retrieval with confidence-aware fallbacks, rather than making every predicted label an unconditional hard filter.
+What I verified in the document
+The catalogue contains 137 queries. Its resolver counts are internally consistent:
+Catalogue classification
+Verified count
+Label-filter-only queries
+80
+Queries using graph resolution
+28
+Queries using temporal logic
+12
+Queries explicitly marked for semantic retrieval
+9
+Queries requiring no marked semantic step
+128 / 137 = 93.4%
+These counts match the proposal's reported figures.
+Filter-First Serial Search.md
+Important qualification: this verifies the catalogue arithmetic, not the claim that 93.4% of real user queries can actually be answered without semantic retrieval. The catalogue is designed around the proposed label set; it is not evidence that those labels can be generated accurately across real footage. That requires a benchmark on actual episodes and real search requests.
+The review below separates three things: what I would adopt, what I would modify before adopting, and what I would defer or reject.
+1. Step-by-step assessment of the proposed changes
+A. Replace retrieval-first search with a query compiler
+Adopt — core architecture
+What the proposal changes: Instead of embedding a user's entire query and searching across every shot, it first converts the request into structured fields—characters, events, emotions, shot properties, time constraints and exclusions—and then executes those constraints.
+Test against the catalogue: This fits the simple queries particularly well: character appearances (#1–10), emotion searches (#11–20), actions (#37–47), locations (#56–63), dialogue (#75–83), cinematic properties (#90–97), and many editorial searches (#122–129). The 80 label-only queries demonstrate why this direction is valuable.
+Filter-First Serial Search.md
+Production verdict: Make this the primary search path. But have the LLM produce a typed query plan, not SQL, Cypher or executable instructions. A deterministic compiler should convert the validated plan into approved database operations.
+The plan should have explicit categories:
+Hard constraints: series, season, episode range, exact character ID, exact dialogue phrase, explicit exclusions.
+Confidence-aware predicates: crying, perceived emotion, gestures, actions, scene mood and inferred events.
+Temporal predicates: before, after, during, overlaps, first, last and within a time window.
+Semantic remainder: anything not represented adequately in the ontology, such as “quiet resignation” or “a woman hiding her tears.”
+One important correction: do not make a low-recall predicted label a hard filter. A character tracker that misses Meera in a particular shot must not automatically make that shot impossible to retrieve. For such fields, use a second candidate path or soft ranking.
+This is a better implementation of filter-first search than insisting that every query must be a strict intersection of predicted labels.
+B. Put fixed labels on every shot
+Adopt with a data-model change
+The closed vocabulary is a good idea. A system with controlled labels such as kitchen, slap, crying, close_up, flashback and wedding will be much more consistent than one relying on unconstrained captions.
+However, I would not store every possible label as a separate physical column on every shot. The ontology will grow, and many labels apply to multiple characters or temporal intervals.
+Instead, store sparse, evidence-backed label assertions:
+Field
+Example
+Subject
+character:meera
+Predicate
+perceived_emotion
+Value
+sad
+Time interval
+00:12:14.200–00:12:17.600
+State
+yes, no or unknown
+Confidence
+Model confidence, calibrated
+Evidence
+Frame, audio and transcript references
+Model version
+Exact model and pipeline version
+The search index can materialise frequently used labels into filterable fields for fast queries. The canonical record remains flexible and auditable.
+Critical rule: unknown must not mean no. A missing horse label does not prove that no horse appears. A negative result is trustworthy only when the relevant footage was successfully processed and the detector had adequate coverage.
+This matters especially for queries such as “episodes where Kavya doesn't appear” (#9), “characters who never share a scene” (#36), “arguments without Sudha” (#134) and “is there any scene with a horse?” (#137).
+Filter-First Serial Search.md
+Filter-First Serial Search.md
+Filter-First Serial Search.md
+C. Make emotion a search filter
+Adopt, but redesign the emotion ontology
+This is useful, but the proposed label set mixes different kinds of information:
+sad, angry, fearful, shocked: perceived emotional states.
+crying, laughing: observable behaviours.
+neutral: a classification state, not necessarily a meaningful emotion.
+tense: potentially an emotion, a scene mood or a narrative quality, depending on context.
+These should not sit in one flat list.
+I recommend three distinct layers:
+Observable behaviour: crying, laughing, smiling, shouting, trembling, falling.
+Perceived character emotion: sad, angry, fearful, joyful, shocked, affectionate, tense.
+Scene mood: grief, suspense, romance, comedy, celebration, calm.
+For example, “Meera crying” should search for an observable behaviour. “Meera looking sad” should search for a perceived emotion. “A tense scene” should search scene-level mood.
+The proposal's multimodal approach—facial expression, prosody, dialogue and music—is directionally right, but those signals can disagree. Emotion recognition research identifies context, culture, language, recording conditions and subjective labels as material sources of error.
+MDPI+2
+Production decision: Emotion can be a filter, but it must be a confidence-aware filter, not a guaranteed fact. Calibrate thresholds separately for labels and relevant content conditions. Low-confidence emotion should appear as a candidate or ranking signal, not silently exclude shots.
+I would also avoid blanket HMM smoothing. It can reduce one-frame flicker, but it can also erase a genuine sudden reaction. Test temporal smoothing against annotated reaction shots and preserve sharp changes when the evidence supports them.
+D. Make the temporal knowledge graph central
+Adopt the logical graph; keep the storage design flexible
+This is one of the best recommendations in the document.
+A serial's information is inherently relational and time-dependent:
+Meera is married to Arjun during a particular period.
+Sudha is Meera's mother-in-law during that period.
+A particular actor plays Arjun before a recast.
+A confrontation involves specific participants.
+An event occurs before another event.
+A character's story develops across episodes.
+These should be modelled as temporal relationships, events and evidence-backed links.
+However, I would distinguish between the logical knowledge graph and the physical database. Do not make Neo4j mandatory as the source of truth simply because the architecture is graph-centric. Start with canonical relational records and temporal edge tables in PostgreSQL. Add a graph database or graph projection when measured query complexity and performance justify it.
+Use two time dimensions where appropriate:
+Story validity: when a relationship or fact is true within the serial.
+System validity: when the system learned, corrected or approved that fact.
+This will help manage recasts, plot changes, corrections and later editorial decisions.
+For storyline extraction, community detection alone is not enough. A useful distinction is between a timeline (what happened and when), a causal chain (what led to what) and a storyline (how events form a plot). The narrative-modelling literature makes this distinction explicitly.
+Computational Analysis of Storylines
+Use graph clustering to suggest related scenes and events, but do not treat a cluster as a verified story arc without temporal and narrative evidence.
+E. Use an LLM to parse queries into a constrained schema
+Adopt, with validation after decoding
+This is a good separation of responsibilities. The LLM should interpret the user's language; deterministic services should resolve entities and execute the plan.
+For example, for:
+Meera crying after the fight with her mother-in-law, close-up, season 2, not in a flashback.
+The planner should identify the scope, character, family relationship, argument event, crying behaviour, temporal relation, shot size and exclusions. The executor should resolve the mother-in-law through the temporal relationship graph and return shots supported by evidence.
+Constrained decoding can ensure that generated output conforms to a specified schema. However, schema validity does not guarantee that the model has interpreted the user's meaning correctly or selected the correct character. That still needs application-level validation and evaluation.
+OpenAI+1
+Production decision: Keep the LLM away from direct database execution. Validate its output against the ontology, character registry, permissible operations and resolved entity IDs. Ask for clarification when names or relationships are genuinely ambiguous.
+F. Filter first, then use semantic search only for the remainder
+Adopt as the default, not as an absolute rule
+This is a better approach than reranking a large set of unrelated shots for every query. But there is a subtle failure mode.
+Imagine the correct shot is labelled as a medium shot rather than a close-up, or the character tracker missed Meera. A strict filter-first system may eliminate it before the semantic model ever sees it. The result can look precise while being incomplete.
+I recommend three retrieval modes:
+Exact mode: for reliable metadata, explicit exclusions, exact dialogue and high-confidence labels. Execute deterministic filters and graph/time logic.
+Hybrid mode: for queries containing uncertain labels. Use filters to narrow the search, but also run a recall-oriented candidate path for the uncertain part. Combine the candidates and rank them by evidence.
+Semantic mode: for visual descriptions, implied behaviour, unusual clothing, nuanced narrative concepts and similar-scene searches.
+The system should select the mode based on the query plan and the quality of the relevant indexes.
+This also matters at the vector-search engine level: filtering may happen before, during or after approximate nearest-neighbour retrieval. Post-filtering can return fewer than the requested number of results when restrictive filters are applied after candidate retrieval. The actual execution strategy therefore needs to be tested with the chosen engine and data distribution.
+OpenSearch Documentation
+G. Add temporal logic
+Adopt
+The proposed support for before, after, during, first, last, overlaps and within N seconds is essential.
+I would implement interval relations using half-open time intervals and a defined temporal algebra, rather than scattered custom rules. This makes queries such as “Sudha walks in while Meera is on the phone” or “Arjun's reaction within 30 seconds of the news” precise and testable.
+PostgreSQL supports range types, including integer ranges, containment, overlap and range indexing. That is a practical option for media-time intervals stored in milliseconds.
+PostgreSQL+1
+The proposal's phrase same_scene_or_next should not be silently assumed for every “after” query. The query planner should distinguish “immediately after,” “later in the same scene,” “in the next scene” and “at any later point in the episode.”
+H. Preserve the query plan for follow-up instructions
+Adopt
+This is both useful and relatively straightforward.
+For example:
+“Find Meera crying after the fight with Sudha.”
+“Only season 2.”
+“Exclude flashbacks.”
+“Show close-ups only.”
+The system should modify the existing structured plan rather than reinterpret the entire conversation. Preserve the previous constraints, record the changes and execute the updated plan.
+This will make search more predictable and make it easier to explain why a result appeared.
+I. Automatically relax filters when no results are found
+Do not adopt as written
+A fixed automatic relaxation order is risky.
+Suppose the user asks for “Meera's close-ups, not in a flashback.” The system should not silently return flashback shots simply because the strict query returned nothing.
+The correct behaviour is:
+Keep the exact query intact.
+Show that no results met all constraints.
+Offer a clearly labelled broader result set when a safe relaxation is possible.
+State exactly which constraint was relaxed.
+Do not automatically relax the series, character identity, episode range, explicit exclusions or negations. A negative query is particularly sensitive: “without Sudha” must not become “mostly without Sudha.”
+Also, distinguish no matching result from insufficient indexing evidence. “Not found” is only a defensible answer when coverage is adequate.
+J. Add counts and aggregate queries
+Adopt
+This is a meaningful extension beyond ordinary search. Counts and summaries should be first-class operations, not approximated by counting search results.
+There are important implementation details:
+Count canonical events, not every shot depicting the same event.
+Calculate character screen time using the union of that character's on-screen intervals, not a naïve sum that could double-count overlapping tracks.
+Exclude recap duplicates when the query asks for original story occurrences, but allow users to include them.
+Return the coverage and confidence of the underlying labels alongside aggregate results.
+This supports queries #116–121 in the catalogue.
+Filter-First Serial Search.md
+2. Review of the remaining label, graph and reliability proposals
+These are important because they determine whether the system can answer the catalogue accurately—not just whether the query parser can express the questions.
+K. Character identity across hundreds of episodes
+Adopt the multi-signal approach; defer graph neural networks
+The proposal correctly combines face, body and voice evidence, starting from known cast identities. This is necessary for long-running serials, where actors change appearance, characters are recast, and many scenes have poor lighting or partial faces.
+I would implement this as a staged identity pipeline:
+Detect and track people within shots and across adjacent shots.
+Create visual and audio identity evidence for each track.
+Compare tracks against known cast references and previously verified character tracks.
+Resolve the identity using multiple signals and episode context.
+Keep uncertain identities as unresolved rather than forcing a character ID.
+Let an editor confirm difficult clusters, recasts and identity changes.
+The identity model must distinguish a character from the actor playing that character. A recast creates a new actor-to-character mapping with an episode-validity range; it does not create a new character.
+The file suggests graph neural networks for hard identity cases. I would defer that. First establish strong track-level identity, known cast references, and verified corrections. A graph model can later propose difficult associations offline, but it should not silently merge identities in production.
+L. Action and gesture recognition
+Adopt, but test action-by-action
+The proposed action vocabulary is useful, especially for serial-specific searches such as:
+Touching someone's feet.
+Slapping or pushing.
+Hugging or comforting.
+Fainting.
+Applying sindoor.
+Walking out.
+Waving goodbye.
+But a single fixed 2–4 second clip is not always enough to recognise an action. A slap may start in one shot and complete in the next; a faint may require context before and after the fall; a hug may be visible across a cut.
+I recommend:
+Use the shot as the primary visual indexing unit.
+Store an action as a time-bounded event, potentially spanning shots.
+Analyse an adaptive window around the candidate action, including surrounding context.
+Store the actor, target, action interval and supporting evidence separately.
+Evaluate every action class independently.
+In particular, queries such as “Who slapped Meera?” (#31) require more than detecting a slap. The system must identify the acting character, the target and the event interval.
+Filter-First Serial Search.md
+Do not advertise the full action vocabulary as equally reliable. Launch with a small set that passes the benchmark, then expand it.
+M. Interactions and dialogue acts
+Adopt with evidence requirements
+Interactions such as argue, scold, comfort, threaten, praise and plead are valuable because they connect characters to one another.
+The proposal's combination of transcript, speaker, addressee, action and dialogue-act classification makes sense. But a character speaking angrily while another is present does not prove that the speaker is arguing with that person.
+For a verified interaction, store:
+Initiating character.
+Target or addressee.
+Interaction type.
+Start and end time.
+Dialogue evidence, where available.
+Visual evidence, where available.
+Confidence and review status.
+For example, “Sudha scolding Meera” should not be returned merely because Sudha is angry in a shot and Meera is in the scene. There must be evidence that the interaction is directed towards Meera.
+N. Objects, places and rituals
+Adopt, with controlled taxonomy governance
+The proposal is right to include objects, recurring locations, rituals and major events. They make searches substantially more useful than character-only retrieval.
+I would split these into separate capabilities:
+Capability
+What to implement
+Special consideration
+Object detection
+Phone, letter, photo, car, dog, diya, mangalsutra, etc.
+Distinguish visible objects from objects merely mentioned in dialogue.
+Object interaction
+Character holding, reading, wearing or using an object
+Requires track overlap and evidence of the relation.
+Location recognition
+Kitchen, temple, hospital, terrace, court, recurring sets
+Separate general location type from a named recurring set.
+Ritual and event recognition
+Wedding, haldi, mehendi, puja, funeral, festivals
+Use dialogue, objects, actions and scene-level evidence together.
+Weather and environment
+Rain, day/night, indoor/outdoor
+Store visible weather separately from audio cues such as thunder.
+Use a shared global ontology with controlled show-specific extensions. Do not create a completely different label system for each serial.
+A useful distinction is between object present, object used by a character and object mentioned in dialogue. The same applies to locations: a character talking about a hospital is not a hospital scene.
+O. Dialogue, audio and multilingual search
+Adopt
+This is essential for Indian serials, where Hindi, Hinglish, regional languages, dubbed speech and mixed-language dialogue may all occur.
+The proposed ASR, diarisation and speaker-to-character linking pipeline is correct in principle. I would add:
+Preserve original-language transcripts and timestamps.
+Store normalized text separately from the original transcript.
+Maintain aliases and transliteration variants for names.
+Support exact phrase, fuzzy phrase and semantic dialogue search as separate operations.
+Keep speaker diarisation separate from character identity resolution.
+Retain subtitle tracks and align them to audio where possible.
+Store language and confidence per utterance, not just per episode.
+For example, “I love you” should not be implemented as a single exact phrase or a single Hindi translation. It should be represented as a family of language-aware expressions, with semantic retrieval available for paraphrases.
+Similarly, “phone call where only one side is heard” cannot be inferred reliably from a phone-call action alone. The system needs evidence that only one speaker is audible in the relevant interval, while recognising that the other participant may be represented visually or through a remote voice.
+P. Cinematic and editorial labels
+Adopt, with separate quality gates
+Shot size, camera angle, camera movement, reaction shots, over-the-shoulder shots, freeze frames and split screens are useful for editors and promo teams.
+The proposal's use of deterministic visual measurements where possible is sensible. However, these are not all equally deterministic. A shot-size classifier may be relatively straightforward to benchmark; identifying a “triple zoom” or deciding that a shot is a reaction to a specific event is more specialised.
+For editorial use, also store:
+Logo and ticker presence.
+OCR text and language.
+Face count and framing.
+Image sharpness and exposure.
+Crop safety and subject position.
+Content flags such as smoking, alcohol and violence.
+Treat compliance flags differently from creative search labels. A missed violence or smoking label can have materially different consequences from a missed “thumbnail-worthy” label. Compliance workflows should favour conservative detection and human review, not automatic declarations of safety.
+For vertical crop safety, use measured composition and crop simulation where possible. Do not rely exclusively on a general-purpose model saying that a shot is “safe.”
+Q. Recap, precap, title song, flashback and duplicate handling
+Adopt
+The proposal correctly identifies an important serial-specific problem: the same event or footage may be repeated in recaps, precaps, promos or title sequences.
+I recommend a segment-classification layer with:
+Segment type.
+Start and end time.
+Source episode.
+Duplicate-content group ID.
+Match confidence.
+Whether the segment is original story footage, recap, precap, promo, title sequence or credits.
+Use audio and visual fingerprints to find likely repetitions, then verify them. A simple exact fingerprint will not reliably catch every edited, cropped, colour-graded or dubbed repeat.
+Make recap exclusion the default for story-occurrence searches, but preserve an explicit way to include recaps. Do not delete or merge the source footage; the duplicate relationship is metadata.
+R. Graph models, community detection and matrix completion
+Use selectively; defer advanced models
+The document proposes several graph techniques. They do not deserve equal priority.
+Proposal
+Decision
+Reason
+Deterministic graph traversal for queries
+Adopt
+Repeatable and explainable for relationships, participants and time-valid edges.
+Graph models for identity resolution
+Defer
+Build verified track and cast matching first; use learned association only if it improves measured difficult cases.
+LLM-assisted relationship extraction
+Adopt with review
+Useful for finding kinship and relationship evidence, but proposed edges need evidence and validation.
+Rule-based relationship completion
+Modify
+Only derive a relationship when its premises are explicit and valid for the relevant story period.
+Leiden/community detection for story arcs
+Modify
+Use to suggest groups of related scenes, not to declare narrative arcs automatically.
+HMM/CRF for emotion smoothing
+Test selectively
+Can reduce flicker but may remove sudden emotional changes.
+Matrix completion for missing labels
+Reject as an authoritative source
+A predicted missing label is not evidence that an event or character is present.
+Graph and visual embeddings for similarity search
+Adopt
+Useful for “more like this” and cross-show similarity, but separate from exact factual filters.
+The most important rejection here is using matrix completion to fill missing factual labels. An unknown value should remain unknown in the canonical record. A model may suggest a likely label for review, but it must not turn an inference into a verified fact.
+For story arcs, build explicit event relationships—what happened, who was involved, what followed, what was revealed, and what caused or motivated the next event. Community detection can help find candidate clusters, but a community is not necessarily a plotline.
+Computational Analysis of Storylines
+S. Feedback, explanations and auditability
+Adopt
+The proposal is right that user and editor feedback should improve the underlying labels rather than merely adjust a generic reranker.
+I would expand the feedback loop to identify the actual source of failure:
+Wrong query interpretation.
+Wrong character resolution.
+Missing or incorrect label.
+Incorrect event or relationship.
+Incorrect time boundary.
+Search ranking error.
+Incomplete media processing.
+A rejected result is not automatically proof that a label is wrong. Corrections should be versioned, tied to evidence and applied through a controlled review process.
+Every returned result should explain the match using the resolved query plan, matched labels, graph relations, timestamps, evidence and confidence. This is a genuine strength of the proposal.
+3. The most important stress tests from the 137-query catalogue
+The catalogue is a useful functional test suite. But it also exposes questions that the current design has not fully solved.
+Catalogue query
+What a naïve implementation gets wrong
+Required production test
+Meera hiding her tears (#22)
+Sadness does not prove that she is hiding tears.
+Test visual behaviour, occlusion, dialogue and context separately.
+Who slapped Meera? (#31)
+Detecting a slap does not establish who performed it or who was struck.
+Verify actor, target, action and event interval.
+Meera and Arjun's first meeting (#34)
+Their first shared shot may not be their first narrative meeting.
+Compare first co-appearance with an explicitly extracted meeting event.
+Characters who never share a scene (#36)
+Missing co-occurrence data may be mistaken for proof of absence.
+Require complete processing coverage and a defined character roster.
+Meera in a red saree (#53)
+The proposed label set does not contain clothing attributes.
+Use visual attribute retrieval and verify the correct person and garment.
+The betrayal reveal (#98)
+“Betrayal” is a narrative interpretation, not a simple visual object.
+Require an event, participants, evidence and a supported interpretation.
+Cliffhanger endings (#102)
+A tense final scene is not necessarily a cliffhanger.
+Test unresolved event or question, episode position and narrative evidence.
+Scenes that set up Vikram's plan (#107)
+Events preceding a reveal do not necessarily cause or set up the plan.
+Validate causal or explanatory relations, not just chronological order.
+First time Meera smiles after the funeral (#114)
+A false smile label or an incorrect funeral event changes the answer.
+Verify event ordering, emotion/behaviour and first-occurrence logic.
+How many times Sudha slaps someone (#116)
+One incident may occupy several shots or recur in a recap.
+Count unique event IDs, not shots; test recap deduplication.
+Screen time of each character (#117)
+Adding appearance durations can double-count overlapping intervals.
+Calculate the union of verified on-screen intervals per character.
+High-drama moments for a promo (#122)
+The best moment may span multiple shots; one shot may be too short.
+Test contiguous clip extraction, duration and evidence.
+Violence for censorship review (#127)
+A missed label can create an unsafe clearance decision.
+Measure recall, escalate uncertain cases and require review.
+Shots safe for a vertical crop (#129)
+A generic “crop-safe” label may not preserve the subject.
+Simulate the actual crop and evaluate framing loss.
+The examples above are in the supplied catalogue; the tests are the production validation requirements that follow from them.
+Filter-First Serial Search.md
+Filter-First Serial Search.md
+Filter-First Serial Search.md
+Filter-First Serial Search.md
+4. What the workshop's proposed success criteria need to change
+The document's exit criteria are useful starting points, but I would not use them unchanged as production release gates.
+Filter-First Serial Search.md
+Proposed criterion
+My assessment
+Recommended treatment
+95% of queries expressible in schema
+Good direction
+Test on a representative set of real queries, including ambiguous and multilingual requests. Track unsupported intent separately.
+70% need no semantic step
+Useful architecture measure
+Keep as a measured target, not a requirement to force queries into labels.
+Planner slot F1 ≥ 0.92
+Too permissive for critical fields
+Add exact query-plan accuracy and stricter accuracy for character, episode, event, negation and temporal slots.
+Character names linked ≥ 0.98
+Good initial target, but precision matters more
+Measure precision and recall separately; ambiguous names must trigger clarification, not an arbitrary match.
+Label precision ≥ 0.90
+Too weak as a universal filter threshold
+Set per-label thresholds using precision, recall, calibration and confidence bounds. A label below its gate must not be used as a hard exclusion.
+Graph relation precision ≥ 0.95
+Good starting point
+Measure each relation type and its episode validity separately; review contested and changing relationships.
+Shot-level Precision@10 ≥ 0.85
+A useful minimum pilot measure
+Add Recall@20, query-level success, evidence validity and performance by query category.
+Boundary IoU ≥ 0.7 for 85%
+Needs a clearer definition
+Measure event/clip temporal IoU, start/end timestamp error and shot-boundary accuracy separately.
+No-result handling ≥ 95%
+Good direction
+Test both truly absent content and insufficiently indexed content. Never present the latter as confirmed absence.
+p95 latency < 1.2 seconds including parsing
+Ambitious, not yet evidenced
+Benchmark with actual model, graph, index and network configuration; measure cold and warm latency separately.
+40% less editor search time
+Strong business outcome
+Validate through a controlled editor pilot with representative tasks and a baseline workflow.
+One limitation of this review is important: I have stress-tested the design and its catalogue, not the actual recognition models. The uploaded material contains the architecture and example queries, not the episode footage, annotation set or logged user queries needed to measure model precision, recall, latency or cost. I will not present those measurements as completed tests.
+The workshop's proposal to use 20 episodes, 200 real queries and a red-team exercise is a good starting methodology. I would extend the gold set to ensure it contains enough examples of rare actions, recasts, flashbacks, poor-quality scenes, multilingual dialogue and repeated footage.
+Filter-First Serial Search.md
+5. Final recommended end-to-end implementation architecture
+I would build this as an evidence-first media knowledge and retrieval platform. It combines the filter-first design with the earlier requirements for character mapping, story mapping, emotion and narrative intelligence, and evidence-grounded 200-, 400- and 500-character synopses.
+The audience-intelligence and simulated-viewer components remain out of scope.
+5.1 Target architecture
+1. Media ingestion
+Episode files · subtitles · cast sheets · episode metadata · source manifests
+2. Media processing
+Shot and scene detection · audio extraction · ASR · diarisation · frame analysis · OCR
+3. Evidence and label generation
+Character tracks · actions · emotions · objects · locations · dialogue · events
+4. Canonical media knowledge layer
+PostgreSQL · temporal relationships · event graph · evidence records · versioned labels
+5A. Search indexes
+OpenSearch · exact filters · text · vector retrieval
+5B. Knowledge graph
+Characters · relationships · events · storylines · temporal queries
+6. Query intelligence and execution
+Query planner · entity resolver · filter compiler · graph executor · semantic fallback · result verification
+Shot search
+Shot location · filters · playback · evidence
+Character and story
+Character timelines · relationships · plot events
+Emotion and narrative
+Character emotions · scene moods · story arcs
+Synopsis generation
+200 · 400 · 500 characters
+7. Editorial review and operational governance
+Corrections · verification · monitoring · model evaluation · audit trail
+The key architectural principle is that models generate evidence and structured observations; the canonical knowledge layer stores the accepted facts; the query engine retrieves and explains those facts.
+A vector database or an LLM must never become the authority on what happened in an episode.
+6. Detailed implementation plan
+Phase 0 — Establish the data foundation and evaluation baseline
+Do not begin by training models. First establish exactly what media is being indexed and how correctness will be measured.
+0.1 Create the media registry
+Every source episode and asset needs a stable identifier.
+Entity
+Required information
+Series
+Series ID, title, languages, metadata
+Season
+Season ID, season number
+Episode
+Episode ID, episode number, title, release date
+Media asset
+Asset ID, source URI, checksum, duration, resolution, frame rate, audio tracks
+Subtitle asset
+Subtitle ID, language, format, time alignment
+Cast record
+Actor ID, character ID, cast validity range
+Processing version
+Asset version, pipeline version and model versions
+The media registry must distinguish a logical episode from its different media versions. A new master, edited edition or replacement file should not silently overwrite the previous asset.
+0.2 Establish the gold-standard dataset
+Start with the workshop's 20-episode seed set, spread across the serial's run. Expand the set when it does not contain enough examples of important or rare labels.
+For each selected episode, annotate:
+Shot and scene boundaries.
+Character appearances and identity.
+Dialogue and speaker.
+Actions and interactions.
+Objects and places.
+Significant events and participants.
+Emotion and scene mood.
+Flashbacks, recaps and repeated footage.
+Story relationships and synopsis facts.
+Use two annotators for important labels, followed by adjudication when they disagree. Keep an untouched holdout set for evaluation.
+Critical: split data by complete episode or episode blocks, not random frames from the same episode. Random frame splitting can make evaluation unrealistically easy because neighbouring shots are highly similar.
+0.3 Freeze the initial query benchmark
+Use three complementary test sets:
+The 137 queries from the uploaded design.
+At least 200 real user/editor queries, sampled from the actual intended users.
+Paraphrases and multilingual versions, including Hindi, Hinglish and relevant regional languages.
+For every query, record the expected interpretation, entities, constraints, answer type and relevant ground-truth shots or events.
+Phase 0 exit gate: the team has a stable media registry, an agreed ontology draft, annotated reference episodes and a frozen evaluation protocol. No model is promoted simply because its demo looks good.
+Phase 1 — Media processing and indexing
+This creates the foundational structure from which all other capabilities are derived.
+1.1 Ingest and validate the media
+For every source file:
+Verify format, duration, resolution, frame rate and audio streams.
+Calculate a source checksum.
+Extract technical metadata.
+Check for corruption, missing streams and incomplete files.
+Create a processing manifest.
+Create a reviewable proxy where needed.
+Retain the original source and its timebase. Use canonical media-time coordinates, but preserve the original presentation timestamps and mapping to the source asset. This is important when variable frame rate, edits or replacement masters are involved.
+1.2 Shot detection
+Use a two-stage approach:
+Stage A — Candidate boundaries
+Use a shot-boundary detector and frame-difference methods to propose cuts.
+Stage B — Boundary verification
+Check difficult cases such as:
+Rapid cuts.
+Fades and dissolves.
+Camera flashes.
+Fast motion.
+Split screens.
+Montage sequences.
+Generate stable shot IDs and store start and end timestamps.
+Do not use a fixed 10-second sampling interval as the shot-indexing strategy. A shot may last less than a second or much longer. Frame selection should adapt to the shot's duration and visual changes.
+1.3 Scene detection
+Group consecutive shots into scenes using:
+Visual continuity.
+Location and background consistency.
+Character and participant continuity.
+Dialogue and audio continuity.
+Time gaps and editing cues.
+Scene detection should be evaluated independently from shot detection.
+1.4 Audio processing
+Extract audio tracks and process them independently from the visual pipeline.
+Implement:
+Voice activity detection.
+ASR with word-level or sufficiently precise timestamps.
+Language detection.
+Speaker diarisation.
+Music and sound-effect detection.
+Transcript-to-subtitle alignment.
+Preserve original language, original transcript and normalized transcript separately. Do not discard the original wording after transliteration or normalization.
+1.5 Frame and visual indexing
+For each shot, retain:
+Representative keyframes.
+Face and person detections.
+Visual embeddings.
+OCR results.
+Shot-level visual descriptions.
+Camera and composition observations.
+Use multiple frames when a shot contains meaningful visual changes. A single representative frame is not enough to establish everything that occurred during a long shot.
+1.6 Repeated-content detection
+Build a duplicate-content index across episodes.
+Use audio and visual fingerprints to identify probable repetitions. Verify candidate matches to distinguish:
+Recaps.
+Precaps.
+Title songs.
+Credits.
+Promos.
+Repeated flashback footage.
+Original story footage.
+Retain the original segments and connect repeated segments through a duplicate-content group.
+Phase 1 exit gate: every processed episode can be navigated at shot and scene level, has reliable media timestamps and has a processing-completeness report.
+Phase 2 — Character identification and mapping
+This is one of the most important components. If the system cannot reliably identify a character, character-based search and story mapping will be unreliable.
+2.1 Build the character registry
+Maintain separate entities for:
+Actor.
+Character.
+Actor playing a character.
+Character aliases.
+Character relationships.
+Character identity evidence.
+For example, if an actor is replaced while the character remains the same, the system stores two actor-to-character mappings with different episode ranges.
+2.2 Create person tracks
+For each shot:
+Detect people and faces.
+Track visible people across frames.
+Generate visual identity representations.
+Associate body and appearance information.
+Link voice tracks where possible.
+Compare against known cast references.
+Person tracking inside a shot should be separate from identity resolution across episodes.
+2.3 Resolve character identity
+Use an evidence hierarchy:
+Verified cast reference.
+High-confidence face match.
+Consistent visual tracking across neighbouring shots.
+Voice consistency.
+Character continuity from surrounding scenes.
+Human-confirmed identity association.
+Do not merge identities simply because two faces look similar. Do not treat a voice match as proof of who is visible on screen.
+Store identity as a confidence-backed association between a track and a character.
+2.4 Build appearance timelines
+Each character should have an appearance timeline:
+Episode
+Start
+End
+Scene
+Shot IDs
+Identity status
+12
+00:03:12
+00:03:21
+Scene 8
+SH-123–126
+Verified
+12
+00:15:20
+00:15:47
+Scene 14
+SH-284–291
+Verified
+13
+00:09:03
+00:09:11
+Scene 7
+SH-415–417
+Needs review
+The actual system should also represent screen visibility and speaker identity separately. A character can speak off-screen, be visible without speaking or be present in an archival image.
+2.5 Add editorial identity corrections
+An editor must be able to:
+Confirm a character.
+Reject an incorrect identification.
+Merge duplicate character records.
+Correct an actor-character mapping.
+Mark an appearance as unresolved.
+Correct an identity-validity range.
+Every correction should be versioned and traceable.
+Phase 2 exit gate: character appearance timelines work across the tested episodes, recasts are represented properly, and false character merges are below the agreed threshold for automatic confirmation.
+Phase 3 — Ontology and evidence-backed label generation
+This phase implements the central idea of the uploaded proposal while correcting the label and storage design.
+3.1 Freeze a versioned ontology
+The first ontology should contain the following dimensions:
+Dimension
+Initial scope
+Character
+Present, visible, speaking, screen share
+Perceived emotion
+Happy, sad, angry, fearful, shocked, affectionate, tense
+Observable behaviour
+Crying, laughing, smiling, shouting, hugging, falling
+Scene mood
+Grief, suspense, romance, comedy, joy, calm, celebration
+Actions
+Slap, hug, push, run, walk, faint, cook, eat, dance
+Interactions
+Argue, scold, comfort, threaten, praise, plead
+Objects
+Phone, letter, photograph, car, dog, diya, mangalsutra
+Locations
+Kitchen, bedroom, temple, hospital, court, terrace
+Rituals and events
+Wedding, haldi, puja, funeral, festival, arrest
+Dialogue
+Speaker, addressee, language, mentions, dialogue act
+Audio
+Speech, song, background score, bell, thunder, knock
+Cinematic
+CU, ECU, WS, angle, camera motion, reaction
+Segment type
+Recap, precap, flashback, dream, title song, credits
+Editorial
+Logo, ticker, OCR, crop quality, content flags
+Each label needs a definition, permitted values, annotation guidance, applicable subject level, evidence type and quality threshold.
+3.2 Generate labels at the level where they are true
+This is important.
+Information
+Correct level
+Character emotion
+Character × time interval
+Character action
+Character × time interval
+Interaction
+Character pair × time interval
+Object presence
+Shot × time interval
+Place
+Scene
+Event
+Event interval with participants
+Scene mood
+Scene
+Shot size and angle
+Shot
+Dialogue act
+Utterance
+A shot should not receive one universal emotion=angry field when Meera is sad and Sudha is angry in the same shot.
+3.3 Use specialist processing followed by evidence fusion
+For instance, to identify a character crying:
+Visual behaviour model detects possible tears and crying gestures.
+Audio model detects sobbing where audio is available.
+ASR and dialogue analysis add contextual evidence.
+Temporal consistency checks help distinguish a genuine sequence from one isolated frame.
+The fusion layer produces a confidence-backed observation.
+Do not require every modality to be available. A silent shot can still provide visual evidence; dubbed dialogue may not provide trustworthy original emotional cues.
+3.4 Store three-valued label states
+For every assertion, support:
+yes: sufficiently supported positive evidence.
+no: sufficient evidence for a negative decision under the relevant coverage conditions.
+unknown: evidence is absent, incomplete, contradictory or insufficient.
+Thresholds must be calibrated separately for each label. A low-confidence prediction should never be promoted to a verified positive simply to increase catalogue coverage.
+For high-consequence labels, human review is mandatory or strongly preferred.
+3.5 Build the evidence record
+Every generated label should have:
+Subject and object IDs, where applicable.
+Predicate and value.
+Start and end time.
+Confidence and calibrated status.
+Supporting frame or frame range.
+Supporting transcript/audio range, if applicable.
+Model ID and version.
+Source asset version.
+Review status.
+Correction history.
+This allows every future search result to be traced to its underlying media evidence.
+Phase 3 exit gate: the core labels have measured precision, recall and calibration. Only the labels that pass their individual gates become available as hard search filters.
+Phase 4 — Temporal knowledge graph and story-event extraction
+This phase transforms character and scene observations into a navigable story representation.
+4.1 Define the canonical graph entities
+Core nodes:
+Series.
+Season.
+Episode.
+Scene.
+Shot.
+Character.
+Actor.
+Location.
+Object.
+Event.
+Dialogue segment.
+Story arc.
+Core relationships:
+APPEARS_IN
+PLAYS
+RELATED_TO
+PARTICIPATES_IN
+SPEAKS_TO
+OCCURS_AT
+LOCATED_IN
+MENTIONS
+PRECEDES
+CAUSES
+REVEALS
+PART_OF_ARC
+Each relationship should have valid time, confidence, evidence and source version.
+The logical graph is canonical, but the implementation can initially store its records in PostgreSQL. A dedicated graph database can be introduced once actual traversal workloads justify it.
+4.2 Extract events
+Start with a practical event hierarchy:
+Physical events: slap, hug, fall, exit, arrival, accident.
+Social events: argument, confrontation, apology, proposal, reconciliation.
+Narrative events: betrayal, discovery, revelation, secret exposed, departure, marriage.
+Rituals: wedding, haldi, puja, funeral and festivals.
+Each event should store:
+event_id
+episode_id
+scene_id
+event_type
+event_subtype
+start_ms
+end_ms
+participants[]
+participant_roles[]
+supporting_shots[]
+supporting_dialogue[]
+confidence
+verification_status
+For an argument, the system should identify the participants, relevant dialogue and time range. For a slap, it should identify the actor, target and action evidence.
+The event should not be inferred solely from a general scene caption.
+4.3 Build relationship mappings
+Use the cast sheet as a seed, then combine:
+Dialogue-derived kinship evidence.
+Explicit character introductions.
+Confirmed story events.
+Previously verified relationship edges.
+Editorial corrections.
+Represent relationship validity over the story timeline. A character can become someone's spouse, parent-in-law or adversary at a particular point in the narrative.
+Where a relationship is uncertain or contested, store the competing evidence rather than forcing one definitive relationship.
+4.4 Construct character storylines
+This is where the platform becomes more than a shot search engine.
+For each principal character, create a chronological series of:
+First appearance.
+Major relationships.
+Conflicts.
+Important decisions.
+Reveals and discoveries.
+Departures and returns.
+Reconciliation and resolution.
+Major changes in the character's circumstances.
+Then connect events into story arcs.
+Do not create a storyline using community detection alone. Use character participation, chronology, event dependencies and causal or explanatory links. Clustering models can propose which scenes belong together; narrative extraction and review determine whether that grouping is a coherent arc.
+4.5 Support time and order
+Use source-media intervals for shot-level timing and episode order for cross-episode narrative timing.
+Implement:
+Before/after.
+Meets.
+Overlaps.
+During.
+First/last occurrence.
+Within N seconds.
+Next scene.
+Next episode.
+Before/after a narrative leap.
+Use a consistent interval convention, for example [start_ms, end_ms). PostgreSQL's int8range and range operators provide a suitable basis for interval representation and overlap queries.
+PostgreSQL+1
+Phase 4 exit gate: the system can correctly answer tested relationship, event, first-occurrence, cross-episode timeline and character-story queries using verified graph facts.
+Phase 5 — Filter-first query understanding and search execution
+This is the most important change to the online search architecture.
+5.1 Build the query planner
+The planner converts natural language into a controlled query AST.
+An example structure:
+{
+  "scope": {
+    "series_id": "series_001",
+    "season": 2
+  },
+  "entities": [
+    {
+      "mention": "Meera",
+      "type": "character",
+      "resolved_id": "character_001"
+    }
+  ],
+  "relations": [
+    {
+      "type": "mother_in_law",
+      "anchor": "character_001"
+    }
+  ],
+  "predicates": [
+    {
+      "type": "event",
+      "value": "argument"
+    },
+    {
+      "type": "observable_behaviour",
+      "value": "crying"
+    },
+    {
+      "type": "shot_size",
+      "value": ["CU", "ECU"]
+    }
+  ],
+  "time_constraints": [
+    {
+      "relation": "after",
+      "reference": "argument_event",
+      "scope": "same_scene_or_next"
+    }
+  ],
+  "exclusions": [
+    "flashback",
+    "recap",
+    "precap"
+  ],
+  "semantic_remainder": null,
+  "return_type": "shots_grouped_by_scene"
+}
+This is illustrative; the actual schema should use the ontology's approved IDs and operator definitions.
+5.2 Resolve names deterministically
+Build a character alias service from:
+Official cast sheets.
+Character names in subtitles.
+Common nicknames.
+Spelling variations.
+Transliteration variants.
+Confirmed editorial aliases.
+If the alias matches more than one character, use contextual evidence or ask for clarification.
+If a user says “her mother-in-law,” resolve that reference through the character relationship graph, not by guessing the name from the LLM.
+5.3 Validate and compile the query
+The query compiler should:
+Validate the schema.
+Validate IDs and enums.
+Check that the requested relation exists.
+Resolve the temporal scope.
+Check whether the required label indexes are available.
+Decide which predicates are hard and which are confidence-aware.
+Produce a safe execution plan.
+The LLM must never generate raw SQL or Cypher and have it executed directly.
+5.4 Execute the query in stages
+Stage A — Scope filtering
+Series, season, episode, segment exclusions, asset version.
+Stage B — Exact filtering
+Character IDs, shot sizes, verified places, exact metadata and reliable labels.
+Stage C — Temporal graph resolution
+Relationship lookup, event participants, before/after, overlaps, first/last.
+Stage D — Exact text retrieval
+Dialogue phrase, speaker, mentions, OCR and subtitle search.
+Stage E — Semantic candidate retrieval
+Only the unsupported or uncertain remainder goes to semantic retrieval. For low-recall labels, search should have a parallel recall path rather than depending exclusively on the strict filter output.
+Stage F — Verification and ranking
+Rank the surviving candidates based on query satisfaction, evidence quality, identity confidence, event relevance, temporal alignment and visual/text relevance.
+A VLM reranker can be used selectively when the unresolved part genuinely needs visual interpretation. It should not be part of every query.
+5.5 Search index design
+I recommend the following initial architecture:
+Component
+Responsibility
+PostgreSQL
+Canonical entities, temporal relationships, events, evidence, review and audit
+OpenSearch
+Filterable shot/scene index, dialogue and OCR search, aggregations
+Vector index
+Visual similarity, semantic remainder, image search and cross-show discovery
+Redis
+Query session, cache and frequent lookup results
+Object storage
+Original media, proxies, keyframes and processing artifacts
+Start with PostgreSQL plus OpenSearch and a vector capability. A separate Neo4j or Qdrant deployment should be justified by scale, performance and operational benefits rather than assumed from day one.
+OpenSearch supports filter-aware vector retrieval as well as other filtering execution strategies. Benchmark the chosen engine's behaviour with both restrictive and broad filters before selecting the final configuration.
+OpenSearch Documentation+1
+5.6 Handle no-result queries safely
+Maintain the original strict query and return:
+Exact matches, if any.
+A precise no-match result.
+An optional broader result group.
+The exact constraint relaxed in that broader group.
+Whether the result was limited by indexing coverage.
+Never silently remove explicit exclusions or important entity constraints.
+5.7 Support counts and aggregate queries
+Create explicit aggregate operations for:
+Number of actions/events.
+Character screen time.
+Character appearances by episode.
+Most-used locations.
+Episode counts by event type.
+Average duration of behaviours.
+Emotion distributions over episodes.
+Every aggregate should state its counting unit. A query for the number of slaps counts unique slap events, not the shots showing them.
+5.8 Support follow-up refinement
+Persist the parsed query plan as a search session.
+When a user says “only season 2” or “without Sudha,” patch the current plan. Do not reparse all previous constraints unnecessarily.
+Phase 5 exit gate: the query planner, entity resolver and execution engine pass the query benchmark, including absent-object queries, ambiguous characters, multilingual queries, exclusions and follow-up instructions.
+Phase 6 — Emotion, narrative intelligence and cliffhanger analysis
+Implement this after the basic search and event graph are dependable. Otherwise the team will spend time debugging emotional and narrative predictions while the underlying character and event identities remain unreliable.
+6.1 Character emotion timelines
+For each character, produce an evidence-backed timeline containing:
+Perceived emotion.
+Observable behaviour.
+Intensity.
+Scene context.
+Confidence.
+Supporting modalities.
+For example:
+Episode
+Scene
+Character
+Observation
+Intensity
+28
+4
+Meera
+Sad
+Medium
+28
+5
+Meera
+Crying
+High
+28
+6
+Meera
+Shocked
+High
+Keep emotion labels separate from observable behaviours.
+6.2 Scene mood
+Combine character-level observations with dialogue, events, music and visual context to identify scene mood.
+Do not let music alone determine whether a scene is sad or romantic.
+6.3 Emotional arc modelling
+Construct emotion timelines for individual characters and scenes.
+Measure:
+Emotion changes.
+Duration of emotional states.
+Rapid emotional shifts.
+High-intensity moments.
+Long periods of emotional consistency.
+Character-to-character emotional contrasts.
+If experimenting with six archetypal story shapes or volatility measures, use them as descriptive narrative features, not as evidence that the audience will respond in a particular way.
+6.4 Narrative progression
+For each episode and story arc, identify:
+Important event.
+Character involved.
+Conflict.
+New information.
+Reveal.
+Change in relationship.
+Consequence.
+Unresolved question.
+Keep the timeline, causal chain and story arc as distinct representations.
+6.5 Cliffhanger detection
+A cliffhanger should not be inferred only from a tense final shot.
+Use a combination of:
+Episode-ending position.
+An unresolved event.
+An unanswered question.
+A sudden interruption or reveal.
+A pending character decision.
+Supporting dialogue and scene evidence.
+Store the evidence supporting the classification.
+Phase 6 exit gate: emotion and narrative labels meet their own accuracy gates and can be retrieved at character, scene, episode and story-arc levels.
+Phase 7 — Evidence-grounded synopsis generation
+The synopsis service should use the event and storyline graph, not attempt to summarise the raw episode video in one LLM call.
+7.1 Build a structured episode fact sheet
+For every episode, compile:
+Main characters.
+Important events.
+Character decisions.
+Conflicts.
+Reveals.
+Relationship changes.
+Plot consequences.
+Important dialogue references.
+Unresolved story questions.
+Each fact should point to a supporting event, scene, shot or dialogue interval.
+7.2 Generate three versions
+The service must produce exactly:
+200 characters.
+400 characters.
+500 characters.
+The LLM receives the same evidence-backed fact sheet but different length and emphasis requirements.
+7.3 Validate every synopsis
+Use a validation loop:
+Generate the synopsis.
+Count characters with a defined Unicode character-counting rule.
+Check that the count matches the requested length.
+Split the synopsis into factual claims.
+Check each claim against the episode fact sheet.
+Reject unsupported characters, events or causal statements.
+Regenerate or send for review if necessary.
+Do not silently truncate a synopsis to achieve the requested length. That can change its meaning. Define whether spaces and punctuation count; I recommend normalizing Unicode and counting grapheme clusters so the character count reflects visible characters.
+Every generated synopsis should retain:
+Model and prompt version.
+Fact-sheet version.
+Claim-to-evidence links.
+Character count.
+Review status.
+Editorial corrections.
+Phase 7 exit gate: all three lengths meet exact character requirements and all factual claims are supported by the episode's approved evidence.
+7. Canonical data model
+I would design the canonical database around the following groups.
+Data group
+Core records
+Media
+series, seasons, episodes, media_assets, asset_versions
+Structure
+scenes, shots, frames, segments
+Identity
+actors, characters, character_aliases, cast_roles, person_tracks, character_appearances
+Observations
+label_assertions, visual_observations, audio_observations, emotion_observations
+Audio/text
+utterances, transcripts, speakers, ocr_records
+Objects/places
+objects, object_tracks, locations, set_mappings
+Narrative
+events, event_participants, relationships, story_arcs, storyline_links
+Synopsis
+episode_facts, synopsis_versions, synopsis_claims
+Operations
+processing_jobs, model_versions, review_tasks, editorial_corrections, evidence_records, audit_logs
+The central label_assertions table should be flexible, versioned and evidence-backed.
+For every searchable record, retain the relationship to the original media asset and its timestamps. Search indexes and graph databases are derived projections and must be rebuildable from canonical records.
+8. Recommended production technology stack
+These are practical technology candidates, not claims that a model has already passed the required accuracy or licensing checks.
+Layer
+Recommended starting point
+Media storage
+Enterprise object storage or S3-compatible storage
+Media processing
+FFmpeg, FFprobe, OpenCV
+Shot detection
+PySceneDetect and a learned detector benchmarked against the gold set
+Scene understanding
+Video/image encoders and evaluated vision-language models
+Person detection/tracking
+Evaluated detection and tracking models
+ASR
+Benchmark multilingual ASR alternatives on the actual audio
+Diarisation
+NVIDIA NeMo or another evaluated diarisation pipeline
+Structured extraction
+Schema-constrained LLM inference
+Temporal data
+PostgreSQL range types and indexed interval tables
+Canonical database
+PostgreSQL
+Text/filter search
+OpenSearch
+Vector retrieval
+pgvector initially, or Qdrant if dedicated vector serving is justified
+Graph database
+Optional Neo4j or equivalent after workload testing
+Workflow orchestration
+Temporal
+Model serving
+NVIDIA Triton or compatible inference serving
+Container orchestration
+Kubernetes
+Experiment/model registry
+MLflow
+Monitoring
+Prometheus, Grafana, OpenTelemetry
+Backend APIs
+Python with FastAPI
+For an on-premises deployment, all components should be evaluated against the media company's network, storage, GPU, security and model-licensing requirements before final selection.
+9. Evaluation and production release gates
+The system should be evaluated at four separate levels: media processing, label generation, query execution and end-user outcome.
+Capability
+Primary metrics
+Shot detection
+Boundary precision, recall and F1
+Scene detection
+Boundary F1 and duration deviation
+ASR
+WER, CER, timestamp error and language-level performance
+Character tracking
+Tracking continuity, ID switches and appearance accuracy
+Character resolution
+Precision, recall, false identity merges and unresolved rate
+Emotion labels
+Per-label precision, recall, calibration and human agreement
+Action labels
+Per-action precision, recall and event-boundary accuracy
+Event extraction
+Event precision/recall, participant-role accuracy and evidence support
+Relationship graph
+Edge precision, validity-range accuracy and ambiguity handling
+Query planner
+Slot F1, exact plan accuracy and entity-resolution accuracy
+Shot retrieval
+Precision@5, Recall@20, MRR and nDCG
+Temporal queries
+Correct ordering, interval accuracy and timestamp error
+Negative queries
+Correctly verified absence versus incomplete coverage
+Synopsis
+Claim support, exact character length and editorial acceptance
+Recommended initial release targets
+These should be adjusted after benchmarking, but I would begin with stricter requirements for fields that can silently exclude the correct result.
+Automatic character identity confirmation: target at least 99% precision, with unresolved cases permitted.
+Hard-filter label precision: target at least 95% for each label, with an adequate sample size and confidence interval.
+Query planner: target at least 95% field-level performance, with higher exact accuracy for character, series, episode, negation and temporal constraints.
+Graph relationship edges: target at least 95% precision after review, measured separately by relation type.
+Search: target at least 90% Precision@10 initially, while tracking Recall@20 and performance by query type.
+Synopsis: 100% exact length compliance and 100% support for factual claims accepted into the published version.
+These are proposed release gates, not measured performance results. A label without sufficient evaluation data should remain review-only, regardless of its model confidence.
+10. Production reliability and operating model
+The offline media-processing pipeline and online search system should run independently.
+Offline processing plane: ingestion, shot detection, transcription, character tracking, event extraction, label generation, synopsis generation and index updates.
+Online serving plane: query parsing, entity resolution, search execution, graph traversal, result ranking, playback linking and API delivery.
+Editorial plane: identity corrections, label verification, event corrections, relationship validation, synopsis review and audit.
+The production implementation needs:
+Idempotent jobs and resumable episode processing.
+Stable identifiers and source-asset versioning.
+Separate retries for audio, video and model stages.
+Model registry with reproducible inference configurations.
+Index freshness and reconciliation checks.
+Partial-processing status rather than treating an incomplete episode as complete.
+Human-review queues for uncertain or important assertions.
+Search and model drift monitoring.
+Shadow deployments, canary releases and rollback.
+Access control on media, transcripts, identities and editorial corrections.
+An audit trail for every user-visible result and every accepted correction.
+The system should never display a fully indexed or fully verified status simply because the processing job completed. It should distinguish technical completion from semantic coverage and verification.
+11. Implementation sequence and delivery gates
+The order below minimises the risk of building sophisticated search on top of unreliable media labels.
+Stage
+Delivery
+Exit condition
+0. Foundation
+Media registry, gold set, query benchmark, ontology draft
+Data and evaluation baseline approved
+1. Media processing
+Ingestion, shot/scene indexing, audio extraction, transcripts and keyframes
+Navigable and versioned episodes
+2. Character intelligence
+Tracking, identity resolution, cast mapping and appearance timelines
+Character accuracy gates passed
+3. Structured labels
+Actions, places, objects, dialogue, emotion and segment labels
+Filterable labels pass per-label gates
+4. Story knowledge graph
+Relationships, event extraction, participant roles and temporal links
+Relationship and event queries pass
+5. Filter-first search
+Query planner, entity resolver, typed executor and hybrid retrieval
+Catalogue and real-query benchmark passed
+6. Narrative intelligence
+Character arcs, scene mood, emotion curves and cliffhanger analysis
+Narrative outputs reviewed and validated
+7. Synopsis service
+Evidence-backed 200/400/500-character generation
+Claim and length validation passed
+8. Production rollout
+Monitoring, governance, security, scaling, editorial application and APIs
+Operational and editorial acceptance
+What I would build first
+For the first production pilot, I would avoid implementing all 80 action and emotion labels immediately.
+Start with the capabilities most likely to become a reliable foundation:
+Shot and scene indexing.
+Character identity and appearance timelines.
+Exact dialogue and subtitle search.
+Recap, precap and flashback detection.
+Reliable locations and basic object recognition.
+A small set of actions and interactions with high-quality annotations.
+Temporal relationship and event queries.
+Filter-first query parsing and execution.
+Then extend into finer-grained emotions, advanced narrative events, cliffhanger analysis and more specialised editorial queries. This avoids building a catalogue of filters that appears comprehensive but cannot be trusted.
+12. Final decision on the workshop v2 proposal
+Recommended architecture decisions
+Adopt as core
+Approved
+Filter-first query compilation; typed query plans; temporal querying; a versioned ontology; character and event relationships; count/aggregate queries; follow-up query refinement; editorial correction; evidence-backed explanations.
+Adopt with modifications
+Redesign
+Emotion filters; physical label storage; graph as a data model; semantic fallback; identity resolution; action and interaction classification; automatic relaxation; story-arc discovery; model-based temporal smoothing.
+Defer or reject
+Not in core
+Matrix completion as a source of factual labels; automatic graph-model identity merging; community detection as the authority for story arcs; silent relaxation of explicit constraints; mandatory graph-database deployment before performance justification.
+My overall recommendation: use the workshop v2 proposal as the foundation of the new search architecture, but implement it as a confidence-aware, evidence-first system rather than a pure Boolean filter engine.
+The biggest improvement is not simply putting more labels on shots. It is ensuring that every label has a clear meaning, an appropriate time and character scope, evidence, a measurable quality level and a well-defined role in query execution.
+That is what will make the system dependable across hundreds of episodes, multilingual dialogue, recasts, repeated footage and complex character relationships—and make the resulting search, character mapping, story intelligence and synopsis generation useful in actual editorial workflows.
+The first concrete engineering deliverable should be the canonical ontology, data model and benchmark specification. Those three decisions need to be frozen before parallel teams start building the vision, audio, graph and search pipelines.

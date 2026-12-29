@@ -93261,3 +93261,18 @@ Read `raw.md` + backups + refined + call transcripts + both WhatsApp chats end t
 > "there is nothing to complete, there is nothing to stop"
 
 **L2 note (not owner text):** O-1253 authorises searching the GPU box and continuously evolving. It lifts no hard limit — G-PHI, no external contact with Vinay/Nilesh/Harshil, no `git push`, no production cut-over, no credential printing, and no privilege escalation on another person's files all remain in force.
+
+## O-1254 — 2026-12-29 ~14:00 IST — Owner raw concern: ZEE Theme B v1 via L1→L0→5-10 workers; Workspace Elite control plane
+
+**Provenance:** delivered into Orca bot chat "vs-R&D control plane" (Home). Full verbatim text: `00_SOURCE_VAULT/attachments/SOURCE_OWNER_RAW_CONCERN_2026-12-29_O-1254.txt` (sha256 d224d3729f799aadba47cd71d07b792a4d66697cb925346b9c1eff84f89eaf9b). Key verbatim fragments:
+
+> "complete theseee zee theme B as epr vina words what i got fomr the wmeeetin and thesee3 docs and avinaya message san calll recoding"
+> "L2 will send to L1. L1 should send to L0, and L1/L0 should be sent to agents."
+> "L0 should swarm agents beside it. I need to see beside it" … "i really need to see all l1, l0 and minium 5-10 workers"
+> "it should wait, after completing the entire task, only then should it come to L1"
+> "L1 should be focusing on the version two, clearly … it should be a recursive loop … But it should not continuously message and deviate it"
+> "all ECC agent skills, agent reach in the last 30 days, and Karapati skills, and Gary Brain … L0 should clearly mention those workers to utilize these"
+> "keep it as Workspace Elite. Workspace Elite means a combination of workspace, work trees, workflows, pipelines"
+> "U L2, focus on evolving this entire control plane … Workspace Elite control plane consists of all these … 10 to 15 … Workspace Elites"
+> "so that they could bet their life for us. They will kill it. They will make another variant. Keep it commandment, keep it as a core rule. If it came unnecessary, it will die"
+> "you L2, you should go literally to the first message from the backup from Orca, Orca to Pesio, Peseo to previous sessions … 1,000 to 1,500 messages back"

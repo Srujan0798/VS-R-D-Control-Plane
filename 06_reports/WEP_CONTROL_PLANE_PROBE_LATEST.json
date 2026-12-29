@@ -1,0 +1,1530 @@
+{
+  "schema_version": "wep-control-plane-probe-v2",
+  "generated_at_utc": "2026-12-29T11:52:07.881984+00:00",
+  "governance_integrity_ok": true,
+  "workspace_elite_registry": {
+    "ok": true,
+    "path": "01_portfolio/WORKSPACE_ELITE_REGISTRY.yaml",
+    "sha256": "52ea9e1243a45a9511bb0acf116a5538a4f57242a57de620826b3027c022d868",
+    "top_keys": [
+      "schema_version",
+      "control_plane",
+      "updated_at",
+      "updated_by",
+      "skill_capability_registry",
+      "probe_script",
+      "total_workspace_elites",
+      "workspace_elites",
+      "desktop_incubators"
+    ]
+  },
+  "project_registry": {
+    "ok": true,
+    "path": "01_portfolio/project_registry.yaml",
+    "sha256": "312fd1b51cfa1a0293745bec799fc4043a94ffa1dbf761e241a5ee4a71dee7f0",
+    "top_keys": [
+      "portfolio_name",
+      "control_plane",
+      "updated_at",
+      "updated_by",
+      "authority",
+      "roles",
+      "fleet_verified_2026_12_24_2305_ist",
+      "fleet_verified_2026_12_27_0357_ist",
+      "l2_takeover_and_dispatch_2026_12_27_0455_ist",
+      "harness_migration_2026_12_27_1400_ist",
+      "portfolio_state",
+      "projects",
+      "change_log"
+    ]
+  },
+  "project_registry_mirror": {
+    "ok": true,
+    "primary_sha256": "312fd1b51cfa1a0293745bec799fc4043a94ffa1dbf761e241a5ee4a71dee7f0",
+    "mirror_sha256": "312fd1b51cfa1a0293745bec799fc4043a94ffa1dbf761e241a5ee4a71dee7f0"
+  },
+  "skill_capability_registry": {
+    "ok": true,
+    "exit_code": 0,
+    "summary": {
+      "status": "OK",
+      "output": "/Users/srujansai/Desktop/VS R&D CP/01_portfolio/SKILL_CAPABILITY_REGISTRY_2026-12-29.json",
+      "output_sha256": "b7db4ba067857bb38f34e3e541ab51eae98b81c88531f8c6a47afb9e4810ea95",
+      "capabilities_verified": 38,
+      "missing": [],
+      "root_inventory": {
+        "agents": {
+          "path": "/Users/srujansai/.agents/skills",
+          "exists": true,
+          "count": 79
+        },
+        "ecc_codex": {
+          "path": "/Users/srujansai/.codex/plugins/cache/ecc/ecc/2.2.3/skills",
+          "exists": true,
+          "count": 329
+        },
+        "opencode": {
+          "path": "/Users/srujansai/.config/opencode/skills",
+          "exists": true,
+          "count": 217
+        },
+        "south_recipes": {
+          "path": "/Users/srujansai/Desktop/South/harness/kb/recipes",
+          "exists": true,
+          "count": 132
+        },
+        "hack7_cp": {
+          "path": "/Users/srujansai/Desktop/VS R&D CP/09_hack7_adaptation",
+          "exists": true,
+          "count": 7
+        }
+      }
+    }
+  },
+  "orca_fleet_safe": {
+    "ok": true,
+    "dropped_fields": [
+      "comment",
+      "lastAsked",
+      "lastAssistantMessage",
+      "lastSaid",
+      "last_asked",
+      "last_said",
+      "preview",
+      "prompt",
+      "toolInput"
+    ],
+    "total_worktrees": 11,
+    "zee_summary": {
+      "found": true,
+      "total_agents": 29,
+      "working_agents": 2,
+      "state_counts": {
+        "done": 27,
+        "working": 2
+      }
+    },
+    "workspaces": [
+      {
+        "displayName": "main",
+        "path": "/Users/srujansai/Desktop/VS R&D CP",
+        "agent_count": 11,
+        "state_counts": {
+          "done": 11
+        },
+        "working_count": 0,
+        "agents": [
+          {
+            "orcaSessionId": "ba0bd7f0-af80-457b-b539-0f68da0ce5d3",
+            "agentType": "codex",
+            "state": "done",
+            "activity": {
+              "listed": true,
+              "status": "done",
+              "unread": false,
+              "clearable": true,
+              "sortAt": 1798380291521,
+              "title": "L1-MC \u2014 MediaCell (P04 Closeout)"
+            },
+            "taskTitle": null,
+            "updatedAt": 1798380291521
+          },
+          {
+            "orcaSessionId": "0f98fce1-617f-4730-a855-956b1458675c",
+            "agentType": "opencode",
+            "state": "done",
+            "activity": {
+              "listed": true,
+              "status": "failed",
+              "unread": true,
+              "clearable": true,
+              "sortAt": 1798436337443,
+              "title": "L1-MED \u2014 Medical & MED-RX-05"
+            },
+            "taskTitle": null,
+            "updatedAt": 1798496763129
+          },
+          {
+            "orcaSessionId": "e0b44c4a-abec-4050-a829-5464df1401e5",
+            "agentType": "opencode",
+            "state": "done",
+            "activity": {
+              "listed": true,
+              "status": "failed",
+              "unread": true,
+              "clearable": true,
+              "sortAt": 1798436398159,
+              "title": "L1-SOUTH \u2014 Vault Vision & Hack7"
+            },
+            "taskTitle": null,
+            "updatedAt": 1798496763129
+          },
+          {
+            "orcaSessionId": "11cd3ea9-ba4d-46c7-88e6-04cb29d2763d",
+            "agentType": "codex",
+            "state": "done",
+            "activity": {
+              "listed": true,
+              "status": "done",
+              "unread": true,
+              "clearable": true,
+              "sortAt": 1798451951460,
+              "title": "L1-SB \u2014 Media Second Brain (P05)"
+            },
+            "taskTitle": null,
+            "updatedAt": 1798451951460
+          },
+          {
+            "orcaSessionId": "7ce4d23a-d1ab-4f31-aeb6-82b7ce7c3eb3",
+            "agentType": "opencode",
+            "state": "done",
+            "activity": {
+              "listed": true,
+              "status": "done",
+              "unread": true,
+              "clearable": true,
+              "sortAt": 1798452435491,
+              "title": "L1-A \u2014 ZEE Theme A (Contract OCR)"
+            },
+            "taskTitle": null,
+            "updatedAt": 1798452435491
+          },
+          {
+            "orcaSessionId": "bda7c648-8a28-497e-be3f-09980d6cc3f6",
+            "agentType": "opencode",
+            "state": "done",
+            "activity": {
+              "listed": true,
+              "status": "done",
+              "unread": false,
+              "clearable": true,
+              "sortAt": 1798458827744,
+              "title": "VS-L2-ORCHESTRATOR"
+            },
+            "taskTitle": null,
+            "updatedAt": 1798458827744
+          },
+          {
+            "orcaSessionId": "f375f473-1959-482b-aeaa-d7bb763e29c7",
+            "agentType": "opencode",
+            "state": "done",
+            "activity": {
+              "listed": true,
+              "status": "done",
+              "unread": true,
+              "clearable": true,
+              "sortAt": 1798476038696,
+              "title": "Ingest 6 new owner sources into Source Vault"
+            },
+            "taskTitle": null,
+            "updatedAt": 1798476038696
+          },
+          {
+            "orcaSessionId": "770ae6d7-4927-4a69-92ce-10a7a0670614",
+            "agentType": "antigravity",
+            "state": "done",
+            "activity": {
+              "listed": true,
+              "status": "done",
+              "unread": true,
+              "clearable": true,
+              "sortAt": 1798516862145,
+              "title": "L2 Daily Hack7, Plugin, Graphify & Ecosystem Evolution run 2"
+            },
+            "taskTitle": null,
+            "updatedAt": 1798516866107
+          },
+          {
+            "orcaSessionId": "b4d6197d-040a-45ff-ba74-6bb8c00df58e",
+            "agentType": "codex",
+            "state": "done",
+            "activity": {
+              "listed": true,
+              "status": "failed",
+              "unread": true,
+              "clearable": true,
+              "sortAt": 1798536173950,
+              "title": "L1-B \u2014 ZEE Theme B (Video RAG)",
+              "childOf": "structured-agent-session-74d8c489-7cc3-4f34-bdd6-3b8c153d79fe:681e91a5-f83e-4a01-a106-c6e843f08c79",
+              "foldedChild": true
+            },
+            "taskTitle": "L1-B v2: launch & verify L0-B v2 (6-8 visible --keep-open workers), verify V2...",
+            "updatedAt": 1798536173965
+          },
+          {
+            "orcaSessionId": "9b9455e4-67ef-4b19-869d-da8891762f7d",
+            "agentType": "opencode",
+            "state": "done",
+            "activity": {
+              "listed": true,
+              "status": "done",
+              "unread": true,
+              "clearable": true,
+              "sortAt": 1798541640908,
+              "title": "L2 backfill: Z Team 2 concern ledger + message backfill index",
+              "childOf": "structured-agent-session-74d8c489-7cc3-4f34-bdd6-3b8c153d79fe:681e91a5-f83e-4a01-a106-c6e843f08c79",
+              "foldedChild": true
+            },
+            "taskTitle": null,
+            "updatedAt": 1798541640910
+          },
+          {
+            "orcaSessionId": "e83c3a17-2662-4d4b-9cc2-eca359c51dba",
+            "agentType": "opencode",
+            "state": "done",
+            "activity": {
+              "listed": true,
+              "status": "done",
+              "unread": true,
+              "clearable": true,
+              "sortAt": 1798541895651,
+              "title": "L1-B v2 (OpenCode failover): complete V2 runnable pipeline + visible workers...",
+              "childOf": "structured-agent-session-74d8c489-7cc3-4f34-bdd6-3b8c153d79fe:681e91a5-f83e-4a01-a106-c6e843f08c79",
+              "foldedChild": true
+            },
+            "taskTitle": null,
+            "updatedAt": 1798541895655
+          }
+        ]
+      },
+      {
+        "displayName": "Med \u2695",
+        "path": "/Users/srujansai/Desktop/Med Dataset",
+        "agent_count": 1,
+        "state_counts": {
+          "done": 1
+        },
+        "working_count": 0
+      },
+      {
+        "displayName": "Media Second Brain",
+        "path": "/Users/srujansai/Desktop/Media Second Brain",
+        "agent_count": 1,
+        "state_counts": {
+          "done": 1
+        },
+        "working_count": 0
+      },
+      {
+        "displayName": "vs-R&D control plane",
+        "path": "/Users/srujansai/.orca/bots/vs-r-d-control-plane",
+        "agent_count": 3,
+        "state_counts": {
+          "done": 1,
+          "working": 2
+        },
+        "working_count": 2
+      },
+      {
+        "displayName": "mediaCell",
+        "path": "/Users/srujansai/Desktop/mediaCell",
+        "agent_count": 0,
+        "state_counts": {},
+        "working_count": 0
+      },
+      {
+        "displayName": "maya",
+        "path": "/Users/srujansai/.orca/bots/maya",
+        "agent_count": 0,
+        "state_counts": {},
+        "working_count": 0
+      },
+      {
+        "displayName": "M.U.N.I",
+        "path": "/Users/srujansai/Desktop/M.U.N.I",
+        "agent_count": 0,
+        "state_counts": {},
+        "working_count": 0
+      },
+      {
+        "displayName": "ragrl-2026-11-17",
+        "path": "/Users/srujansai/Desktop/RAGRL",
+        "agent_count": 0,
+        "state_counts": {},
+        "working_count": 0
+      },
+      {
+        "displayName": "vault \ud83d\udc41\ufe0f\u200d\ud83d\udde8\ufe0f",
+        "path": "/Users/srujansai/Desktop/South",
+        "agent_count": 1,
+        "state_counts": {
+          "done": 1
+        },
+        "working_count": 0
+      },
+      {
+        "displayName": "ZEE",
+        "path": "/Users/srujansai/Desktop/ZEE",
+        "agent_count": 29,
+        "state_counts": {
+          "done": 27,
+          "working": 2
+        },
+        "working_count": 2,
+        "agents": [
+          {
+            "orcaSessionId": "0da7d0b7-bdc0-4d8a-a85a-6d2349b60162",
+            "agentType": "claude",
+            "state": "done",
+            "activity": {
+              "listed": true,
+              "status": "done",
+              "unread": false,
+              "clearable": true,
+              "sortAt": 1798379493955,
+              "title": "WP0 no-op capability probe",
+              "childOf": "structured-agent-session-e888b198-a24c-4870-8720-5d63f40af4fd:135dfecd-6b1c-442d-a4ad-125743dc4752",
+              "foldedChild": true
+            },
+            "taskTitle": "WP0 no-op capability probe",
+            "updatedAt": 1798379493999
+          },
+          {
+            "orcaSessionId": "e888b198-a24c-4870-8720-5d63f40af4fd",
+            "agentType": "codex",
+            "state": "done",
+            "activity": {
+              "listed": true,
+              "status": "done",
+              "unread": false,
+              "clearable": true,
+              "sortAt": 1798451869685,
+              "title": "L0-A \u2014 ZEE Theme A (Contract OCR) Execution"
+            },
+            "taskTitle": null,
+            "updatedAt": 1798451869685
+          },
+          {
+            "orcaSessionId": "f09aba44-55a3-4b3f-9ee4-306d598f1edb",
+            "agentType": "claude",
+            "state": "done",
+            "activity": {
+              "listed": true,
+              "status": "failed",
+              "unread": false,
+              "clearable": true,
+              "sortAt": 1798472167170,
+              "title": "L0-B \u2014 ZEE Theme B (Video RAG) Execution"
+            },
+            "taskTitle": null,
+            "updatedAt": 1798472167170
+          },
+          {
+            "orcaSessionId": "19252426-e9b7-4556-9357-dcddd82a0fe3",
+            "agentType": "antigravity",
+            "state": "done",
+            "activity": {
+              "listed": true,
+              "status": "done",
+              "unread": false,
+              "clearable": true,
+              "sortAt": 1798475432904,
+              "title": "Theme B TB-V1.4 eval integrity and retrieval accuracy"
+            },
+            "taskTitle": null,
+            "updatedAt": 1798475432904
+          },
+          {
+            "orcaSessionId": "43161112-2120-43cd-b6bf-8a04c67aec2a",
+            "agentType": "opencode",
+            "state": "done",
+            "activity": {
+              "listed": true,
+              "status": "done",
+              "unread": true,
+              "clearable": true,
+              "sortAt": 1798476255454,
+              "title": "Theme B TB-V1.4 eval integrity and retrieval accuracy"
+            },
+            "taskTitle": null,
+            "updatedAt": 1798476255454
+          },
+          {
+            "orcaSessionId": "64a6f985-a2dd-4123-9b7f-63df79716b63",
+            "agentType": "codex",
+            "state": "done",
+            "activity": {
+              "listed": true,
+              "status": "done",
+              "unread": true,
+              "clearable": true,
+              "sortAt": 1798536090431,
+              "title": "TB-V2 V2-label-graph-store: versioned evidence store and correction graph"
+            },
+            "taskTitle": null,
+            "updatedAt": 1798536090431
+          },
+          {
+            "orcaSessionId": "d653c846-1d7b-4f3d-b39c-7d8f07f2fa1e",
+            "agentType": "codex",
+            "state": "done",
+            "activity": {
+              "listed": true,
+              "status": "done",
+              "unread": true,
+              "clearable": true,
+              "sortAt": 1798536155387,
+              "title": "TB-V2 V2-shot-index: CPU PTS-safe resumable visual index"
+            },
+            "taskTitle": null,
+            "updatedAt": 1798536155387
+          },
+          {
+            "orcaSessionId": "45a8db25-7510-4855-885e-f9f910c910c3",
+            "agentType": "codex",
+            "state": "done",
+            "activity": {
+              "listed": true,
+              "status": "failed",
+              "unread": true,
+              "clearable": true,
+              "sortAt": 1798536159877,
+              "title": "L0-B v2: runnable shot search, narrative graph, p95 bench & synopsis (6-8 --k...",
+              "childOf": "structured-agent-session-b4d6197d-040a-45ff-ba74-6bb8c00df58e:41918099-8baa-4e04-a923-00b3b233a4f6",
+              "foldedChild": true
+            },
+            "taskTitle": null,
+            "updatedAt": 1798536165723
+          },
+          {
+            "orcaSessionId": "dbaa5963-f66a-455b-88de-61660b1d1fb6",
+            "agentType": "codex",
+            "state": "done",
+            "activity": {
+              "listed": true,
+              "status": "done",
+              "unread": true,
+              "clearable": true,
+              "sortAt": 1798536159901,
+              "title": "TB-V2 V2-manifest-probe: exact asset manifest and ffprobe metadata"
+            },
+            "taskTitle": null,
+            "updatedAt": 1798536159902
+          },
+          {
+            "orcaSessionId": "b3598767-83a5-43a2-9afd-59e3928e9cfe",
+            "agentType": "codex",
+            "state": "done",
+            "activity": {
+              "listed": true,
+              "status": "failed",
+              "unread": true,
+              "clearable": true,
+              "sortAt": 1798536171959,
+              "title": "TB-V2 V2-query-compiler-filter: typed deterministic filters and category vectors"
+            },
+            "taskTitle": "TB-V2 V2-query-compiler-filter: typed deterministic filters and category vectors",
+            "updatedAt": 1798536171975
+          },
+          {
+            "orcaSessionId": "7153cad4-63b3-4b1d-80d9-24ae29d952db",
+            "agentType": "codex",
+            "state": "done",
+            "activity": {
+              "listed": true,
+              "status": "failed",
+              "unread": true,
+              "clearable": true,
+              "sortAt": 1798536172025,
+              "title": "TB-V2 V2-hybrid-p95-bench: local channel and fused benchmark"
+            },
+            "taskTitle": "Benchmark scope: no-match control path only",
+            "updatedAt": 1798536172032
+          },
+          {
+            "orcaSessionId": "5648fae0-09cd-4e7e-82cf-758aa47d8489",
+            "agentType": "codex",
+            "state": "done",
+            "activity": {
+              "listed": true,
+              "status": "failed",
+              "unread": true,
+              "clearable": true,
+              "sortAt": 1798536182733,
+              "title": "TB-V2 V2-synopsis-cli: cited local fixture exact-length synopsis"
+            },
+            "taskTitle": "TB-V2 V2-synopsis-cli: cited local fixture exact-length synopsis",
+            "updatedAt": 1798536182746
+          },
+          {
+            "orcaSessionId": "97718601-d6e4-49c1-944b-5b23230ddaed",
+            "agentType": "codex",
+            "state": "done",
+            "activity": {
+              "listed": true,
+              "status": "failed",
+              "unread": true,
+              "clearable": true,
+              "sortAt": 1798536221169,
+              "title": "TB-V2 V2-red-team: adversarial V1 fix trace and V2 review"
+            },
+            "taskTitle": "TB-V2 V2-red-team: adversarial V1 fix trace and V2 review",
+            "updatedAt": 1798536221180
+          },
+          {
+            "orcaSessionId": "287c0e27-5518-4e0c-b71f-bd30090522e4",
+            "agentType": "codex",
+            "state": "done",
+            "activity": {
+              "listed": true,
+              "status": "failed",
+              "unread": true,
+              "clearable": true,
+              "sortAt": 1798536236574,
+              "title": "TB-V2 V2-market-hindi-tv: dated evidence and option pruning"
+            },
+            "taskTitle": "TB-V2 V2-market-hindi-tv: dated evidence and option pruning",
+            "updatedAt": 1798536236585
+          },
+          {
+            "orcaSessionId": "9bfd51d9-2711-4a9c-b12d-5418d45a41db",
+            "agentType": "opencode",
+            "state": "done",
+            "activity": {
+              "listed": true,
+              "status": "done",
+              "unread": true,
+              "clearable": true,
+              "sortAt": 1798537140838,
+              "title": "TB-V2 V2-hindi-tv-e2e: bounded runnable deliverable",
+              "childOf": "structured-agent-session-888509f4-e37d-404d-89ce-e14bc3f96bec:81eeb0f5-51ca-4f64-ac40-82ce51f79a86",
+              "foldedChild": true
+            },
+            "taskTitle": null,
+            "updatedAt": 1798537140840
+          },
+          {
+            "orcaSessionId": "888509f4-e37d-404d-89ce-e14bc3f96bec",
+            "agentType": "opencode",
+            "state": "done",
+            "activity": {
+              "listed": true,
+              "status": "done",
+              "unread": true,
+              "clearable": true,
+              "sortAt": 1798537431968,
+              "title": "L0-B v2 (OpenCode): finish p95 bench, unify V2 pipeline, 5-6 --keep-open workers",
+              "childOf": "structured-agent-session-e83c3a17-2662-4d4b-9cc2-eca359c51dba:dc71ab51-f0fa-45b7-acdd-dd2f5d86fd43",
+              "foldedChild": true
+            },
+            "taskTitle": null,
+            "updatedAt": 1798537431972
+          },
+          {
+            "orcaSessionId": "6b31624b-5e9b-4d2e-ac1b-cae1b06a38c5",
+            "agentType": "opencode",
+            "state": "done",
+            "activity": {
+              "listed": true,
+              "status": "done",
+              "unread": true,
+              "clearable": true,
+              "sortAt": 1798538098641,
+              "title": "TB-V2 V2-hybrid-p95-bench: bounded runnable deliverable",
+              "childOf": "structured-agent-session-888509f4-e37d-404d-89ce-e14bc3f96bec:81eeb0f5-51ca-4f64-ac40-82ce51f79a86",
+              "foldedChild": true
+            },
+            "taskTitle": null,
+            "updatedAt": 1798538098645
+          },
+          {
+            "orcaSessionId": "eed47d2e-3d6c-4794-ae58-6c84b7d2a396",
+            "agentType": "opencode",
+            "state": "done",
+            "activity": {
+              "listed": true,
+              "status": "done",
+              "unread": true,
+              "clearable": true,
+              "sortAt": 1798538127122,
+              "title": "TB-V2 V2-integration-cli: bounded runnable deliverable",
+              "childOf": "structured-agent-session-888509f4-e37d-404d-89ce-e14bc3f96bec:81eeb0f5-51ca-4f64-ac40-82ce51f79a86",
+              "foldedChild": true
+            },
+            "taskTitle": null,
+            "updatedAt": 1798538127125
+          },
+          {
+            "orcaSessionId": "4e7efeba-e084-432f-b147-1999272a4c36",
+            "agentType": "opencode",
+            "state": "done",
+            "activity": {
+              "listed": true,
+              "status": "done",
+              "unread": true,
+              "clearable": true,
+              "sortAt": 1798538812832,
+              "title": "TB-V2 V2-red-team: bounded runnable deliverable",
+              "childOf": "structured-agent-session-888509f4-e37d-404d-89ce-e14bc3f96bec:81eeb0f5-51ca-4f64-ac40-82ce51f79a86",
+              "foldedChild": true
+            },
+            "taskTitle": "TB-V2 V2-red-team: bounded runnable deliverable",
+            "updatedAt": 1798538812837
+          },
+          {
+            "orcaSessionId": "ac1d6f48-dd8e-452f-870f-b57828172ec0",
+            "agentType": "opencode",
+            "state": "done",
+            "activity": {
+              "listed": true,
+              "status": "done",
+              "unread": true,
+              "clearable": true,
+              "sortAt": 1798539686501,
+              "title": "TB-V2 V2-variant-hardening: bounded runnable deliverable",
+              "childOf": "structured-agent-session-888509f4-e37d-404d-89ce-e14bc3f96bec:81eeb0f5-51ca-4f64-ac40-82ce51f79a86",
+              "foldedChild": true
+            },
+            "taskTitle": null,
+            "updatedAt": 1798539686511
+          },
+          {
+            "orcaSessionId": "dadf2b56-b0b3-463f-9c61-fc1f79e21da7",
+            "agentType": "opencode",
+            "state": "done",
+            "activity": {
+              "listed": true,
+              "status": "done",
+              "unread": true,
+              "clearable": true,
+              "sortAt": 1798539844106,
+              "title": "V3-audio-speech-layer: CPU-local audio probe + VAD segmentation on 4 fixtures",
+              "childOf": "structured-agent-session-e83c3a17-2662-4d4b-9cc2-eca359c51dba:dc71ab51-f0fa-45b7-acdd-dd2f5d86fd43",
+              "foldedChild": true
+            },
+            "taskTitle": null,
+            "updatedAt": 1798539844109
+          },
+          {
+            "orcaSessionId": "c078ceab-6294-4442-8304-485812736c2f",
+            "agentType": "opencode",
+            "state": "done",
+            "activity": {
+              "listed": true,
+              "status": "done",
+              "unread": true,
+              "clearable": true,
+              "sortAt": 1798539972663,
+              "title": "V3-visual-cue-extractor: deterministic OpenCV per-shot visual cues",
+              "childOf": "structured-agent-session-e83c3a17-2662-4d4b-9cc2-eca359c51dba:dc71ab51-f0fa-45b7-acdd-dd2f5d86fd43",
+              "foldedChild": true
+            },
+            "taskTitle": null,
+            "updatedAt": 1798539972666
+          },
+          {
+            "orcaSessionId": "5a921a5a-03cb-4dfa-8904-efee3cb067ce",
+            "agentType": "opencode",
+            "state": "working",
+            "activity": {
+              "listed": true,
+              "status": "working",
+              "unread": true,
+              "clearable": false,
+              "sortAt": 1798539999813,
+              "title": "V3-unified-bench-and-cli: tb_v3_cli + pytest p50/p95 bench",
+              "childOf": "structured-agent-session-e83c3a17-2662-4d4b-9cc2-eca359c51dba:dc71ab51-f0fa-45b7-acdd-dd2f5d86fd43"
+            },
+            "taskTitle": "V3-unified-bench-and-cli: tb_v3_cli + pytest p50/p95 bench",
+            "updatedAt": 1798545060323
+          },
+          {
+            "orcaSessionId": "3238abb7-d199-443c-a078-4cc98a446234",
+            "agentType": "opencode",
+            "state": "done",
+            "activity": {
+              "listed": true,
+              "status": "done",
+              "unread": true,
+              "clearable": true,
+              "sortAt": 1798540026669,
+              "title": "V3-red-team: adversarial verification of V2\u2192V3 fixes",
+              "childOf": "structured-agent-session-e83c3a17-2662-4d4b-9cc2-eca359c51dba:dc71ab51-f0fa-45b7-acdd-dd2f5d86fd43",
+              "foldedChild": true
+            },
+            "taskTitle": null,
+            "updatedAt": 1798540026671
+          },
+          {
+            "orcaSessionId": "d123dbc0-a602-4714-baed-4bd8ff1bed87",
+            "agentType": "opencode",
+            "state": "done",
+            "activity": {
+              "listed": true,
+              "status": "done",
+              "unread": true,
+              "clearable": true,
+              "sortAt": 1798540037328,
+              "title": "V3-red-team: adversarial verification of V2\u2192V3 fixes",
+              "childOf": "structured-agent-session-e83c3a17-2662-4d4b-9cc2-eca359c51dba:dc71ab51-f0fa-45b7-acdd-dd2f5d86fd43",
+              "foldedChild": true
+            },
+            "taskTitle": null,
+            "updatedAt": 1798540037334
+          },
+          {
+            "orcaSessionId": "bed112ab-0044-4747-adff-254de0975fe2",
+            "agentType": "opencode",
+            "state": "done",
+            "activity": {
+              "listed": true,
+              "status": "done",
+              "unread": true,
+              "clearable": true,
+              "sortAt": 1798540082048,
+              "title": "V3-multihop-narrative-graph: multi-shot scene grouping & temporal adjacency g...",
+              "childOf": "structured-agent-session-e83c3a17-2662-4d4b-9cc2-eca359c51dba:dc71ab51-f0fa-45b7-acdd-dd2f5d86fd43",
+              "foldedChild": true
+            },
+            "taskTitle": null,
+            "updatedAt": 1798540082049
+          },
+          {
+            "orcaSessionId": "c71a1371-8485-4f20-ad62-d57e548dee66",
+            "agentType": "opencode",
+            "state": "done",
+            "activity": {
+              "listed": true,
+              "status": "done",
+              "unread": true,
+              "clearable": true,
+              "sortAt": 1798540532282,
+              "title": "V3-synopsis-200-fix-and-otio: synopsis 200-char fix + OpenTimelineIO export",
+              "childOf": "structured-agent-session-e83c3a17-2662-4d4b-9cc2-eca359c51dba:dc71ab51-f0fa-45b7-acdd-dd2f5d86fd43",
+              "foldedChild": true
+            },
+            "taskTitle": null,
+            "updatedAt": 1798540532286
+          },
+          {
+            "orcaSessionId": "39ffe23c-7e84-4f77-b4fd-06480f9cec85",
+            "agentType": "opencode",
+            "state": "working",
+            "activity": {
+              "listed": true,
+              "status": "monitoring",
+              "unread": false,
+              "clearable": false,
+              "sortAt": 1798542621545,
+              "title": "L0-B v3 (OpenCode): runnable pilot on 4 local MP4s, 6 keep-open workers, NOT...",
+              "childOf": "structured-agent-session-e83c3a17-2662-4d4b-9cc2-eca359c51dba:dc71ab51-f0fa-45b7-acdd-dd2f5d86fd43"
+            },
+            "taskTitle": null,
+            "updatedAt": 1798542621615
+          },
+          {
+            "orcaSessionId": "3d22d251-206e-4bbb-9cbe-bd94e0bed339",
+            "agentType": "opencode",
+            "state": "done",
+            "activity": {
+              "listed": true,
+              "status": "done",
+              "unread": true,
+              "clearable": true,
+              "sortAt": 1798543492428,
+              "title": "V3-unified-bench-and-cli: tb_v3_cli + pytest p50/p95 bench",
+              "childOf": "structured-agent-session-74d8c489-7cc3-4f34-bdd6-3b8c153d79fe:681e91a5-f83e-4a01-a106-c6e843f08c79",
+              "foldedChild": true
+            },
+            "taskTitle": null,
+            "updatedAt": 1798543492429
+          }
+        ]
+      },
+      {
+        "displayName": "main",
+        "path": "/Users/srujansai/Desktop/AirG.A.P",
+        "agent_count": 0,
+        "state_counts": {},
+        "working_count": 0
+      }
+    ]
+  },
+  "visible_tabs_in_orca_agent_list": {
+    "ok": true,
+    "dropped_fields": [
+      "lastAssistantMessage",
+      "prompt",
+      "toolInput"
+    ],
+    "total_visible_tabs": 46,
+    "failed_tabs_needing_failover": [],
+    "by_workspace": {
+      "main": {
+        "total_visible_tabs": 11,
+        "working": 0,
+        "done": 11,
+        "failed_or_error": 0,
+        "tabs": [
+          {
+            "orcaSessionId": "ba0bd7f0-af80-457b-b539-0f68da0ce5d3",
+            "agent": "codex",
+            "kind": "chat",
+            "state": "done",
+            "mainAgentState": "done",
+            "title": "L1-MC \u2014 MediaCell (P04 Closeout)"
+          },
+          {
+            "orcaSessionId": "0f98fce1-617f-4730-a855-956b1458675c",
+            "agent": "opencode",
+            "kind": "chat",
+            "state": "done",
+            "mainAgentState": "done",
+            "title": "L1-MED \u2014 Medical & MED-RX-05"
+          },
+          {
+            "orcaSessionId": "e0b44c4a-abec-4050-a829-5464df1401e5",
+            "agent": "opencode",
+            "kind": "chat",
+            "state": "done",
+            "mainAgentState": "done",
+            "title": "L1-SOUTH \u2014 Vault Vision & Hack7"
+          },
+          {
+            "orcaSessionId": "11cd3ea9-ba4d-46c7-88e6-04cb29d2763d",
+            "agent": "codex",
+            "kind": "chat",
+            "state": "done",
+            "mainAgentState": "done",
+            "title": "L1-SB \u2014 Media Second Brain (P05)"
+          },
+          {
+            "orcaSessionId": "7ce4d23a-d1ab-4f31-aeb6-82b7ce7c3eb3",
+            "agent": "opencode",
+            "kind": "chat",
+            "state": "done",
+            "mainAgentState": "done",
+            "title": "L1-A \u2014 ZEE Theme A (Contract OCR)"
+          },
+          {
+            "orcaSessionId": "bda7c648-8a28-497e-be3f-09980d6cc3f6",
+            "agent": "opencode",
+            "kind": "chat",
+            "state": "done",
+            "mainAgentState": "done",
+            "title": "VS-L2-ORCHESTRATOR"
+          },
+          {
+            "orcaSessionId": "f375f473-1959-482b-aeaa-d7bb763e29c7",
+            "agent": "opencode",
+            "kind": "chat",
+            "state": "done",
+            "mainAgentState": "done",
+            "title": "Ingest 6 new owner sources into Source Vault"
+          },
+          {
+            "orcaSessionId": "770ae6d7-4927-4a69-92ce-10a7a0670614",
+            "agent": "antigravity",
+            "kind": "terminal",
+            "state": "done",
+            "mainAgentState": "done",
+            "title": "L2 Daily Hack7, Plugin, Graphify & Ecosystem Evolution run 2"
+          },
+          {
+            "orcaSessionId": "b4d6197d-040a-45ff-ba74-6bb8c00df58e",
+            "agent": "codex",
+            "kind": "chat",
+            "state": "done",
+            "mainAgentState": "done",
+            "title": "L1-B \u2014 ZEE Theme B (Video RAG)"
+          },
+          {
+            "orcaSessionId": "9b9455e4-67ef-4b19-869d-da8891762f7d",
+            "agent": "opencode",
+            "kind": "chat",
+            "state": "done",
+            "mainAgentState": "done",
+            "title": "L2 backfill: Z Team 2 concern ledger + message backfill index"
+          },
+          {
+            "orcaSessionId": "e83c3a17-2662-4d4b-9cc2-eca359c51dba",
+            "agent": "opencode",
+            "kind": "chat",
+            "state": "done",
+            "mainAgentState": "done",
+            "title": "L1-B v2 (OpenCode failover): complete V2 runnable pipeline + visible workers..."
+          }
+        ]
+      },
+      "Med \u2695": {
+        "total_visible_tabs": 1,
+        "working": 0,
+        "done": 1,
+        "failed_or_error": 0,
+        "tabs": [
+          {
+            "orcaSessionId": "e3466cfe-77b6-4a9f-864c-1926ee442887",
+            "agent": "codex",
+            "kind": "chat",
+            "state": "done",
+            "mainAgentState": "done",
+            "title": "L0-MED \u2014 MED-RX-05 Local Execution (G-PHI)"
+          }
+        ]
+      },
+      "Media Second Brain": {
+        "total_visible_tabs": 1,
+        "working": 0,
+        "done": 1,
+        "failed_or_error": 0,
+        "tabs": [
+          {
+            "orcaSessionId": "7340d712-762c-4eeb-bce4-bb91120665f4",
+            "agent": "antigravity",
+            "kind": "chat",
+            "state": "done",
+            "mainAgentState": "done",
+            "title": "L0-SB \u2014 Media Second Brain (P05) Execution"
+          }
+        ]
+      },
+      "vs-R&D control plane": {
+        "total_visible_tabs": 3,
+        "working": 2,
+        "done": 1,
+        "failed_or_error": 0,
+        "tabs": [
+          {
+            "orcaSessionId": "3bf299f8-99e3-4460-b165-85c215aecf85",
+            "agent": "opencode",
+            "kind": "terminal",
+            "state": "done",
+            "mainAgentState": "done",
+            "title": "OC | Greeting"
+          },
+          {
+            "orcaSessionId": "567cc687-5624-4e01-a0b8-fa6fd105a8a8",
+            "agent": "opencode",
+            "kind": "chat",
+            "state": "working",
+            "mainAgentState": "working",
+            "title": "Greeting"
+          },
+          {
+            "orcaSessionId": "74d8c489-7cc3-4f34-bdd6-3b8c153d79fe",
+            "agent": "claude",
+            "kind": "chat",
+            "state": "working",
+            "mainAgentState": "working",
+            "title": "vs-R&D control plane"
+          }
+        ]
+      },
+      "vault \ud83d\udc41\ufe0f\u200d\ud83d\udde8\ufe0f": {
+        "total_visible_tabs": 1,
+        "working": 0,
+        "done": 1,
+        "failed_or_error": 0,
+        "tabs": [
+          {
+            "orcaSessionId": "b039a5ca-266a-4d81-a2f4-f25df4048b97",
+            "agent": "codex",
+            "kind": "chat",
+            "state": "done",
+            "mainAgentState": "done",
+            "title": "L0-SOUTH \u2014 Vault Vision & Hack7 Execution"
+          }
+        ]
+      },
+      "ZEE": {
+        "total_visible_tabs": 29,
+        "working": 2,
+        "done": 27,
+        "failed_or_error": 0,
+        "tabs": [
+          {
+            "orcaSessionId": "0da7d0b7-bdc0-4d8a-a85a-6d2349b60162",
+            "agent": "claude",
+            "kind": "chat",
+            "state": "done",
+            "mainAgentState": "done",
+            "title": "WP0 no-op capability probe"
+          },
+          {
+            "orcaSessionId": "e888b198-a24c-4870-8720-5d63f40af4fd",
+            "agent": "codex",
+            "kind": "chat",
+            "state": "done",
+            "mainAgentState": "done",
+            "title": "L0-A \u2014 ZEE Theme A (Contract OCR) Execution"
+          },
+          {
+            "orcaSessionId": "f09aba44-55a3-4b3f-9ee4-306d598f1edb",
+            "agent": "claude",
+            "kind": "chat",
+            "state": "done",
+            "mainAgentState": "done",
+            "title": "L0-B \u2014 ZEE Theme B (Video RAG) Execution"
+          },
+          {
+            "orcaSessionId": "19252426-e9b7-4556-9357-dcddd82a0fe3",
+            "agent": "antigravity",
+            "kind": "chat",
+            "state": "done",
+            "mainAgentState": "done",
+            "title": "Theme B TB-V1.4 eval integrity and retrieval accuracy"
+          },
+          {
+            "orcaSessionId": "43161112-2120-43cd-b6bf-8a04c67aec2a",
+            "agent": "opencode",
+            "kind": "chat",
+            "state": "done",
+            "mainAgentState": "done",
+            "title": "Theme B TB-V1.4 eval integrity and retrieval accuracy"
+          },
+          {
+            "orcaSessionId": "64a6f985-a2dd-4123-9b7f-63df79716b63",
+            "agent": "codex",
+            "kind": "chat",
+            "state": "done",
+            "mainAgentState": "done",
+            "title": "TB-V2 V2-label-graph-store: versioned evidence store and correction graph"
+          },
+          {
+            "orcaSessionId": "d653c846-1d7b-4f3d-b39c-7d8f07f2fa1e",
+            "agent": "codex",
+            "kind": "chat",
+            "state": "done",
+            "mainAgentState": "done",
+            "title": "TB-V2 V2-shot-index: CPU PTS-safe resumable visual index"
+          },
+          {
+            "orcaSessionId": "45a8db25-7510-4855-885e-f9f910c910c3",
+            "agent": "codex",
+            "kind": "chat",
+            "state": "done",
+            "mainAgentState": "done",
+            "title": "L0-B v2: runnable shot search, narrative graph, p95 bench & synopsis (6-8 --k..."
+          },
+          {
+            "orcaSessionId": "dbaa5963-f66a-455b-88de-61660b1d1fb6",
+            "agent": "codex",
+            "kind": "chat",
+            "state": "done",
+            "mainAgentState": "done",
+            "title": "TB-V2 V2-manifest-probe: exact asset manifest and ffprobe metadata"
+          },
+          {
+            "orcaSessionId": "b3598767-83a5-43a2-9afd-59e3928e9cfe",
+            "agent": "codex",
+            "kind": "chat",
+            "state": "done",
+            "mainAgentState": "done",
+            "title": "TB-V2 V2-query-compiler-filter: typed deterministic filters and category vectors"
+          },
+          {
+            "orcaSessionId": "7153cad4-63b3-4b1d-80d9-24ae29d952db",
+            "agent": "codex",
+            "kind": "chat",
+            "state": "done",
+            "mainAgentState": "done",
+            "title": "TB-V2 V2-hybrid-p95-bench: local channel and fused benchmark"
+          },
+          {
+            "orcaSessionId": "5648fae0-09cd-4e7e-82cf-758aa47d8489",
+            "agent": "codex",
+            "kind": "chat",
+            "state": "done",
+            "mainAgentState": "done",
+            "title": "TB-V2 V2-synopsis-cli: cited local fixture exact-length synopsis"
+          },
+          {
+            "orcaSessionId": "97718601-d6e4-49c1-944b-5b23230ddaed",
+            "agent": "codex",
+            "kind": "chat",
+            "state": "done",
+            "mainAgentState": "done",
+            "title": "TB-V2 V2-red-team: adversarial V1 fix trace and V2 review"
+          },
+          {
+            "orcaSessionId": "287c0e27-5518-4e0c-b71f-bd30090522e4",
+            "agent": "codex",
+            "kind": "chat",
+            "state": "done",
+            "mainAgentState": "done",
+            "title": "TB-V2 V2-market-hindi-tv: dated evidence and option pruning"
+          },
+          {
+            "orcaSessionId": "9bfd51d9-2711-4a9c-b12d-5418d45a41db",
+            "agent": "opencode",
+            "kind": "chat",
+            "state": "done",
+            "mainAgentState": "done",
+            "title": "TB-V2 V2-hindi-tv-e2e: bounded runnable deliverable"
+          },
+          {
+            "orcaSessionId": "888509f4-e37d-404d-89ce-e14bc3f96bec",
+            "agent": "opencode",
+            "kind": "chat",
+            "state": "done",
+            "mainAgentState": "done",
+            "title": "L0-B v2 (OpenCode): finish p95 bench, unify V2 pipeline, 5-6 --keep-open workers"
+          },
+          {
+            "orcaSessionId": "6b31624b-5e9b-4d2e-ac1b-cae1b06a38c5",
+            "agent": "opencode",
+            "kind": "chat",
+            "state": "done",
+            "mainAgentState": "done",
+            "title": "TB-V2 V2-hybrid-p95-bench: bounded runnable deliverable"
+          },
+          {
+            "orcaSessionId": "eed47d2e-3d6c-4794-ae58-6c84b7d2a396",
+            "agent": "opencode",
+            "kind": "chat",
+            "state": "done",
+            "mainAgentState": "done",
+            "title": "TB-V2 V2-integration-cli: bounded runnable deliverable"
+          },
+          {
+            "orcaSessionId": "4e7efeba-e084-432f-b147-1999272a4c36",
+            "agent": "opencode",
+            "kind": "chat",
+            "state": "done",
+            "mainAgentState": "done",
+            "title": "TB-V2 V2-red-team: bounded runnable deliverable"
+          },
+          {
+            "orcaSessionId": "ac1d6f48-dd8e-452f-870f-b57828172ec0",
+            "agent": "opencode",
+            "kind": "chat",
+            "state": "done",
+            "mainAgentState": "done",
+            "title": "TB-V2 V2-variant-hardening: bounded runnable deliverable"
+          },
+          {
+            "orcaSessionId": "dadf2b56-b0b3-463f-9c61-fc1f79e21da7",
+            "agent": "opencode",
+            "kind": "chat",
+            "state": "done",
+            "mainAgentState": "done",
+            "title": "V3-audio-speech-layer: CPU-local audio probe + VAD segmentation on 4 fixtures"
+          },
+          {
+            "orcaSessionId": "c078ceab-6294-4442-8304-485812736c2f",
+            "agent": "opencode",
+            "kind": "chat",
+            "state": "done",
+            "mainAgentState": "done",
+            "title": "V3-visual-cue-extractor: deterministic OpenCV per-shot visual cues"
+          },
+          {
+            "orcaSessionId": "5a921a5a-03cb-4dfa-8904-efee3cb067ce",
+            "agent": "opencode",
+            "kind": "chat",
+            "state": "working",
+            "mainAgentState": "working",
+            "title": "V3-unified-bench-and-cli: tb_v3_cli + pytest p50/p95 bench"
+          },
+          {
+            "orcaSessionId": "3238abb7-d199-443c-a078-4cc98a446234",
+            "agent": "opencode",
+            "kind": "chat",
+            "state": "done",
+            "mainAgentState": "done",
+            "title": "V3-red-team: adversarial verification of V2\u2192V3 fixes"
+          },
+          {
+            "orcaSessionId": "d123dbc0-a602-4714-baed-4bd8ff1bed87",
+            "agent": "opencode",
+            "kind": "chat",
+            "state": "done",
+            "mainAgentState": "done",
+            "title": "V3-red-team: adversarial verification of V2\u2192V3 fixes"
+          },
+          {
+            "orcaSessionId": "bed112ab-0044-4747-adff-254de0975fe2",
+            "agent": "opencode",
+            "kind": "chat",
+            "state": "done",
+            "mainAgentState": "done",
+            "title": "V3-multihop-narrative-graph: multi-shot scene grouping & temporal adjacency g..."
+          },
+          {
+            "orcaSessionId": "c71a1371-8485-4f20-ad62-d57e548dee66",
+            "agent": "opencode",
+            "kind": "chat",
+            "state": "done",
+            "mainAgentState": "done",
+            "title": "V3-synopsis-200-fix-and-otio: synopsis 200-char fix + OpenTimelineIO export"
+          },
+          {
+            "orcaSessionId": "39ffe23c-7e84-4f77-b4fd-06480f9cec85",
+            "agent": "opencode",
+            "kind": "chat",
+            "state": "working",
+            "mainAgentState": "done",
+            "title": "L0-B v3 (OpenCode): runnable pilot on 4 local MP4s, 6 keep-open workers, NOT..."
+          },
+          {
+            "orcaSessionId": "3d22d251-206e-4bbb-9cbe-bd94e0bed339",
+            "agent": "opencode",
+            "kind": "chat",
+            "state": "done",
+            "mainAgentState": "done",
+            "title": "V3-unified-bench-and-cli: tb_v3_cli + pytest p50/p95 bench"
+          }
+        ]
+      }
+    }
+  },
+  "g_phi_unpacked_rx_check": {
+    "ok": true,
+    "unpacked_rx_image_leaks": []
+  },
+  "zee_v1_progress": {
+    "zee_v1_dir_exists": true,
+    "lanes": {
+      "eval": {
+        "file_count": 4,
+        "total_bytes": 18079,
+        "newest_files": [
+          "EVAL_PROTOCOL.md",
+          "NOT_MEASURED.json",
+          "SHA256SUMS",
+          "score_eval.py"
+        ]
+      },
+      "graph": {
+        "file_count": 5,
+        "total_bytes": 25165,
+        "newest_files": [
+          "GRAPH_ARCHITECTURE_V1.md",
+          "VALIDATION_AND_SKILLS.md",
+          "filter_recipes_v1.json",
+          "label_graph_schema_v1.json",
+          "validate_graph_contract.py"
+        ]
+      },
+      "ingest": {
+        "file_count": 8,
+        "total_bytes": 16314634,
+        "newest_files": [
+          "INGEST_MANIFEST.md",
+          "originals/2026-12-27_ULTIMATE_EVOLUTION_EXECUTION_21.md",
+          "originals/Vinay Gahlot(00917976828201)_20261225160544.mp3",
+          "originals/Vinay Gahlot(00917976828201)_20261228132802.mp3",
+          "originals/WhatsApp Chat with Vinay Gahlot.zip",
+          "transcripts/call27/CALL_HYBRID.md",
+          "transcripts/call28/CALL_HYBRID.md",
+          "whatsapp/WhatsApp Chat with Vinay Gahlot.txt"
+        ]
+      },
+      "integration": {
+        "file_count": 1,
+        "total_bytes": 13586,
+        "newest_files": [
+          "V1_INTEGRATION_DESIGN.md"
+        ]
+      },
+      "market": {
+        "file_count": 1,
+        "total_bytes": 11705,
+        "newest_files": [
+          "market_snapshot.md"
+        ]
+      },
+      "red-team": {
+        "file_count": 3,
+        "total_bytes": 22003,
+        "newest_files": [
+          "FINAL_REVIEW.md",
+          "FINAL_REVIEW_SHA256SUMS",
+          "RED_TEAM_REVIEW_STATUS.md"
+        ]
+      },
+      "synopsis": {
+        "file_count": 1,
+        "total_bytes": 4731,
+        "newest_files": [
+          "ASSESSMENT.md"
+        ]
+      },
+      "taxonomy": {
+        "file_count": 4,
+        "total_bytes": 146159,
+        "newest_files": [
+          "README.md",
+          "SKILLS.md",
+          "taxonomy.json",
+          "validate_taxonomy.py"
+        ]
+      },
+      "teardown": {
+        "file_count": 1,
+        "total_bytes": 22334,
+        "newest_files": [
+          "CONTENT_INTELLIGENCE_V14_AUDIT.md"
+        ]
+      }
+    },
+    "l1b_return_v1": {
+      "exists": true,
+      "path": "/Users/srujansai/Desktop/VS R&D CP/05_returns/zee/L1-B-RETURN-V1-2026-12-29.md",
+      "bytes": 6305,
+      "sha256": "faa96e1872d05b7d2f0dc2b35e8b8c5da5e1ab2efaf32ba7ea94153a5a73c496"
+    },
+    "l0b_contract_v2": {
+      "exists": true,
+      "path": "/Users/srujansai/Desktop/VS R&D CP/04_dispatch/outbox/L0-B-CONTRACT-V2-2026-12-29.md",
+      "bytes": 15012,
+      "sha256": "fc1f628edba5b4999f2ea1f0d58c9e1141eca7797726802ad05b141a89e04b24"
+    }
+  },
+  "zee_v2_progress": {
+    "zee_v2_dir_exists": true,
+    "lanes": {
+      "V2-hybrid-p95-bench": {
+        "file_count": 21,
+        "total_bytes": 323334,
+        "newest_files": [
+          ".pytest_cache/.gitignore",
+          ".pytest_cache/CACHEDIR.TAG",
+          ".pytest_cache/README.md",
+          ".pytest_cache/v/cache/nodeids",
+          "BENCHMARK_REPORT.md",
+          "README.md",
+          "SHA256SUMS",
+          "SKILLS_RECORD.md",
+          "__pycache__/baseline.cpython-314.pyc",
+          "__pycache__/hybrid_retrieval.cpython-314.pyc",
+          "__pycache__/test_bench.cpython-314-pytest-9.0.3.pyc",
+          "__pycache__/test_hybrid_retrieval.cpython-314-pytest-9.0.3.pyc"
+        ]
+      },
+      "V2-integration-cli": {
+        "file_count": 12,
+        "total_bytes": 366934,
+        "newest_files": [
+          ".pytest_cache/.gitignore",
+          ".pytest_cache/CACHEDIR.TAG",
+          ".pytest_cache/README.md",
+          ".pytest_cache/v/cache/lastfailed",
+          ".pytest_cache/v/cache/nodeids",
+          "LANE_REPORT.md",
+          "V2_PACKAGE_REPORT.json",
+          "integration_cli.py",
+          "stages/run_manifest.json",
+          "stages/v2_staging.db",
+          "tests/__pycache__/test_integration_cli.cpython-314-pytest-9.0.3.pyc",
+          "tests/test_integration_cli.py"
+        ]
+      },
+      "V2-label-graph-store": {
+        "file_count": 6,
+        "total_bytes": 33592,
+        "newest_files": [
+          "LANE_REPORT.md",
+          "README.md",
+          "__pycache__/store.cpython-314.pyc",
+          "__pycache__/test_store.cpython-314.pyc",
+          "store.py",
+          "test_store.py"
+        ]
+      },
+      "V2-manifest-probe": {
+        "file_count": 4,
+        "total_bytes": 26007,
+        "newest_files": [
+          "SHA256SUMS",
+          "STAGE_MANIFEST.md",
+          "manifest/assets.jsonl",
+          "probe_manifest.py"
+        ]
+      },
+      "V2-market-hindi-tv": {
+        "file_count": 3,
+        "total_bytes": 19328,
+        "newest_files": [
+          "README.md",
+          "evidence-appendix.md",
+          "option-pruning.md"
+        ]
+      },
+      "V2-query-compiler-filter": {
+        "file_count": 6,
+        "total_bytes": 177679,
+        "newest_files": [
+          "README.md",
+          "__pycache__/compiler.cpython-314.pyc",
+          "__pycache__/validate.cpython-314.pyc",
+          "compiler.py",
+          "v1_taxonomy_vectors.json",
+          "validate.py"
+        ]
+      },
+      "V2-red-team": {
+        "file_count": 2,
+        "total_bytes": 11803,
+        "newest_files": [
+          "FINAL_REVIEW.md",
+          "SHA256SUMS"
+        ]
+      },
+      "V2-shot-index": {
+        "file_count": 7,
+        "total_bytes": 165265,
+        "newest_files": [
+          "README.md",
+          "assets/big_buck_bunny.json",
+          "assets/rwx_dan_manges.json",
+          "assets/sintel.json",
+          "assets/tears_of_steel.json",
+          "manifest.json",
+          "shot_index.py"
+        ]
+      },
+      "V2-synopsis-cli": {
+        "file_count": 13,
+        "total_bytes": 1490202,
+        "newest_files": [
+          ".pytest_cache/.gitignore",
+          ".pytest_cache/CACHEDIR.TAG",
+          ".pytest_cache/README.md",
+          ".pytest_cache/v/cache/nodeids",
+          "__pycache__/synopsis_cli.cpython-314.pyc",
+          "__pycache__/test_synopsis_cli.cpython-314-pytest-9.0.3.pyc",
+          "evidence.json",
+          "synopsis_cli.py",
+          "test_synopsis_cli.py",
+          "work/big_buck_bunny.png",
+          "work/rwx_dan_manges.png",
+          "work/sintel.png"
+        ]
+      },
+      "V2-variant-hardening": {
+        "file_count": 13,
+        "total_bytes": 123465,
+        "newest_files": [
+          ".pytest_cache/.gitignore",
+          ".pytest_cache/CACHEDIR.TAG",
+          ".pytest_cache/README.md",
+          ".pytest_cache/v/cache/lastfailed",
+          ".pytest_cache/v/cache/nodeids",
+          "LANE_REPORT.md",
+          "README.md",
+          "SH256SUMS",
+          "__pycache__/test_variants.cpython-314-pytest-9.0.3.pyc",
+          "__pycache__/test_variants.cpython-314.pyc",
+          "__pycache__/variants.cpython-314.pyc",
+          "test_variants.py"
+        ]
+      }
+    },
+    "v1_return_mirrored_in_zee": true,
+    "v2_contract_mirrored_in_zee": true,
+    "hack7_recipes_mirrored_count": 7,
+    "l1b_return_v2": {
+      "exists": true,
+      "path": "/Users/srujansai/Desktop/VS R&D CP/05_returns/zee/L1-B-RETURN-V2-2026-12-29.md",
+      "bytes": 7803,
+      "sha256": "67d616fcc63663ba68929e90eaf354de62001d0aec2ecc2ae5c92be876f2a9bd"
+    },
+    "l0b_contract_v3": {
+      "exists": true,
+      "path": "/Users/srujansai/Desktop/VS R&D CP/04_dispatch/outbox/L0-B-CONTRACT-V3-2026-12-29.md",
+      "bytes": 7126,
+      "sha256": "ec636b5a198e56df020fd035bdb2109ec0b73d0ac1826cafb4d174ffa6abdc53"
+    }
+  }
+}

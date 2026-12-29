@@ -1,0 +1,71 @@
+{
+  "event_id": "2026-12-29_1538_wecp_we03_to_we08_built_graphify_refreshed_and_v2_independent_audit_caught_5_defects",
+  "timestamp_ist": "2026-12-29T15:38:00+05:30",
+  "actor": "VS-L2-ORCHESTRATOR",
+  "standing_rules": ["O-1253", "O-1254", "G-PHI", "owner_silence_e48"],
+  "wecp_upgrades_exit_0": {
+    "WE-03": {
+      "script": "scripts/build_vinay_ceo_requirement_matrix.py",
+      "exit_code": 0,
+      "requirements_traced": 22,
+      "missing_paths": 0,
+      "json_sha256": "9046394a57c62736c74d08490c019640fea211a3f5cbd7a7106ae5dc6247170d",
+      "md_sha256": "ba5f9ed63e6c1549ce355bbe185e5e096e23f7b1f48172492d4e7ba013ad99ac"
+    },
+    "WE-04_WE-08": {
+      "script": "scripts/verify_commercial_and_production_gates.py",
+      "exit_code": 0,
+      "sellable": 0,
+      "not_sellable": 7,
+      "jargon_lint_hits": 0,
+      "scorecard_json_sha256": "f5873fd2486f27ff4bf0b011b4c7928237269aae58e7828e59f0d9d577bd6c19",
+      "scorecard_md_sha256": "41237759ed830171958c1c6dbf03de32364564a98d415234bea1f69a31b4851d",
+      "stakeholder_brief_sha256": "1bb7b6d6308468990a4fda935a8860cd14440d45507c545ed453c48124aa774a"
+    },
+    "WE-05_WE-06": {
+      "script": "scripts/probe_model_routes_and_unit_economics_safe.py",
+      "exit_code": 0,
+      "credential_files_read": 0,
+      "opencode_49375_http": 200,
+      "freellmapi_31415_http": 401,
+      "approved_models_present": "7/7",
+      "total_catalog_models": 95,
+      "fixture_warm_p95_ms": 0.16987502574920654,
+      "fixture_cold_p95_ms": 0.33354103565216064,
+      "full_hour_gpu_indexing_cost_usd": "NOT_MEASURED",
+      "json_sha256": "955def2acf45432dafd3f81ac10910d8685b9e4dbde0bf61212be01cebbaf3bd",
+      "md_sha256": "494da20880935a108cdea50528ea197794e0cbec0e579b83c789055c6e1faf2c"
+    },
+    "WE-07": {
+      "graph_json": "graphify-out/graph.json",
+      "graph_json_sha256": "cf32fe186609e2c632cbecf62628f8c0eaf79117176fc00b23a4693189a3b881",
+      "report_sha256": "97398677b05d930fa98f81fb31dd6b8894b9b9f4a61fc061b117747e6dd612c2",
+      "nodes": 8265,
+      "edges": 13502,
+      "communities": 720,
+      "semantic_gov_nodes_preserved": "259/259",
+      "shrink_guard_479_passed_without_force": true,
+      "dangling_cross_file_edges": 1354,
+      "missing_endpoint_edges": 0
+    }
+  },
+  "zee_theme_b_v2_independent_audit": {
+    "verdict": "REJECTED_PENDING_5_FIXES",
+    "handoff_recipient": "dispatch:ctx_b442479df389",
+    "passed_exit_0": [
+      "V2-query-compiler-filter/validate.py",
+      "V2-synopsis-cli/test_synopsis_cli.py",
+      "V2-hybrid-p95-bench/test_bench.py (7/7 OK)",
+      "V2-integration-cli pytest -q tests/test_integration_cli.py (17/17 OK)"
+    ],
+    "failed_exit_1": [
+      "V2-label-graph-store/test_store.py: test_correction_invalidates_descendants_only ('active' != 'invalidated')",
+      "V2-hybrid-p95-bench/test_hybrid_retrieval.py: missing build_store attribute after 15:26 overwrite",
+      "V2-variant-hardening/variants.py (9/10) & test_variants.py (10/11): v7 unrelated_stays_active='invalidated'",
+      "V2-red-team/SHA256SUMS from ZEE root: FINAL_REVIEW.md FAILED checksum mismatch",
+      "L1-B-RETURN-V2-2026-12-29.md wording defect: claimed 'COMPLETE' violating O-1253"
+    ]
+  },
+  "items_untouched": [6, 7],
+  "owner_pinged": false
+}
